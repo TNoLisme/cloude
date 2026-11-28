@@ -598,6 +598,42 @@ class TransferT2PostgreSqlIntegrationTest {
     }
 
     @Test
+    void customerGuardTimeoutBeforeClaimRecoversOriginalIntent() throws Exception {
+        Actor a = actor();
+        Actor b = actor();
+        Order order = order(a, b, "2000.00");
+        long id = ageNextIntent(() -> prepare(a, order));
+        try (var blocker = observer.getDataSource().getConnection();
+             var lock = blocker.prepareStatement("SELECT pg_advisory_xact_lock(hashtextextended(?,0))")) {
+            blocker.setAutoCommit(false);
+            lock.setString(1, "limit:customer:" + a.customer);
+            lock.executeQuery().close();
+            assertThatThrownBy(() -> handoff.settle(id)).isInstanceOfSatisfying(BankingBusinessException.class,
+                    ex -> assertThat(ex.code()).isEqualTo(ErrorCode.SERVICE_UNAVAILABLE));
+            blocker.rollback();
+        }
+
+        assertPending(id, "IDLE");
+        assertBalance(a.account, "90000000.00");
+        assertBalance(b.account, "90000000.00");
+        assertNoUsage(a);
+        mvc.perform(post(a, order, "m5-pending-retry")).andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("IDEMPOTENCY_IN_PROGRESS"))
+                .andExpect(header().exists("Retry-After"));
+        assertPending(id, "IDLE");
+
+        newRecoveryJob().run();
+        assertTerminal(id, true, 1);
+        assertMoneyPostedExactlyOnce(id, a, b);
+        var response = observer.queryForObject(
+                "SELECT response_body::text FROM banking.idempotency_record WHERE transfer_id=?", String.class, id);
+        mvc.perform(post(a, order, "m5-terminal-replay")).andExpect(status().isCreated())
+                .andExpect(header().string("Idempotent-Replayed", "true"))
+                .andExpect(r -> assertThat(json.readTree(r.getResponse().getContentAsString())).isEqualTo(json.readTree(response)));
+        assertMoneyPostedExactlyOnce(id, a, b);
+    }
+
+    @Test
     void readsExactDurableResponseAfterCommitAcknowledgementFails() throws Exception {
         Actor a = actor();
         Actor b = actor();

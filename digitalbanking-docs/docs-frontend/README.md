@@ -35,6 +35,8 @@ Bộ tài liệu mô tả phạm vi FE, thiết kế triển khai, công việc 
 | Kế hoạch ghép FE với BE v1 theo bàn giao dev2 | [[digitalbanking-docs/docs-frontend/management/09-v1-fe-be-merge-plan.md]] |
 | Nhật ký tích hợp và sổ vấn đề FE–BE v1 | [[digitalbanking-docs/docs-frontend/management/10-fe-be-integration-log.md]], [[digitalbanking-docs/docs-frontend/management/11-fe-be-integration-issues.md]] |
 | GAP-09: FE đối chiếu theo API BE hiện có | [[digitalbanking-docs/docs-frontend/management/17-gap09-fe-recovery-decision.md]] |
+| GAP-08 / M5: submit, OTP, replay và giới hạn kiểm chứng | [[digitalbanking-docs/docs-frontend/management/18-gap08-m5-handoff.md]] |
+| Các phần M5 còn mở và bắt đầu M6 | [[digitalbanking-docs/docs-frontend/management/19-m5-open-items-m6-handoff.md]] |
 | Quy trình kiểm tra mỗi lần chạy task | [[digitalbanking-docs/docs-frontend/guides/03-task-execution-lifecycle.md]] |
 | Phiếu chạy task | [[digitalbanking-docs/docs-frontend/templates/task-run-template.md]] |
 | Kiến trúc, route, state | [[digitalbanking-docs/docs-frontend/standards/01-architecture.md]] |

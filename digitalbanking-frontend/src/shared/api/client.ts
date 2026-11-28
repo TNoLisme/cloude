@@ -123,6 +123,7 @@ type Options = {
   signal?: AbortSignal;
   csrf?: "required" | "optional";
   csrfToken?: string;
+  idempotencyKey?: string;
 };
 export type ApiClient = ReturnType<typeof createApiClient>;
 
@@ -170,6 +171,13 @@ export function createApiClient(config: {
         "Expected an API path inside the configured base URL",
       );
     const method = options.method ?? "GET";
+    if (
+      options.idempotencyKey !== undefined &&
+      (method !== "POST" ||
+        !/^[A-Za-z0-9._:~-]{1,255}$/.test(options.idempotencyKey))
+    ) {
+      throw new ApiError("INVALID_REQUEST", emptyMeta());
+    }
     let serializedBody: string | undefined;
     try {
       serializedBody =
@@ -191,6 +199,8 @@ export function createApiClient(config: {
     if (options.body !== undefined)
       headers.set("Content-Type", "application/json");
     if (method !== "GET" && token) headers.set("X-CSRF-Token", token);
+    if (options.idempotencyKey !== undefined)
+      headers.set("Idempotency-Key", options.idempotencyKey);
     const meta = emptyMeta();
     meta.correlationId = headers.get("X-Correlation-ID");
     const requestEpoch = epoch;

@@ -79,6 +79,8 @@ Khi xác nhận form, tạo một intent chứa payload chuẩn hóa và key ng�
 
 Nếu có reference thì query getTransfer. Chưa có reference và reload mất key/intent theo GAP-09, UI dẫn tới lịch sử để xác minh trước khi tạo intent mới. Key/payload chưa được chốt lưu bền trong browser. Server TTL từ nguồn, UI không tự coi hết TTL là giao dịch chưa xảy ra.
 
+**GAP-09 / DEC-INT-023, 28/11/2026:** FE chọn BE hiện hữu, không persist key/payload. Guard ghi cờ không dữ liệu trước callback gửi ở GAP-08 sau này; Web Locks serialize admission/ack, lỗi storage/lock fail closed. Chỉ GET terminal đúng reference đã bind trong memory của live attempt mới tự xóa cờ; PENDING/404/403/timeout và lịch sử rỗng không xóa. Reload/đổi phiên mất binding nên phải đối chiếu history/tra soát; không tự ghép dòng lịch sử theo amount/time. Acknowledge manual là khai báo người dùng đã xác định kết quả cũ, không phải BE proof; không tự gửi lại. Lát GAP-09 chỉ GET thủ công một lần/click, chưa áp poll/retry budget và chưa mở POST. Handoff [[digitalbanking-docs/docs-frontend/management/17-gap09-fe-recovery-decision.md]].
+
 ## API-CACHE-01 — Cache và invalidation
 
 Query key bắt đầu bằng userId và capability scope của session hiện tại. Account/history/limit cập nhật sau transfer xác nhận terminal. Approval mutation invalidate list/detail và dữ liệu đích khi applied. Fraud review invalidate flag list. Logout/đổi user hủy request, xóa cache/intent.
@@ -111,3 +113,6 @@ Chi tiết code/AC/test/giới hạn và cách tái lập: [[digitalbanking-docs
 ### FE-04-01-MOCK ngày 19/11/2026 — query GET an toàn
 
 Shared JSON client nhận `URLSearchParams` qua option `query` và ghép sau base/path đã kiểm tra; path tiếp tục từ chối `?`, `#`, traversal. FE-04 chỉ đưa các filter đã đối chiếu từ contract vào query, không tự retry. Chi tiết [[digitalbanking-docs/docs-frontend/evidence/FE-04-01-MOCK/2026-11-18-b9ba604/run-01.md]].
+## M5 / v1 — chốt ngày 28/11/2026
+
+DEC-INT-024: transfer chỉ retry POST thủ công cùng immutable key/body, tối đa3 retry trong15 phút monotonic từ send đầu; OTP continuation không tính retry lỗi. Tôn trọng Retry-After. Hết ngân sách hoặc unknown qua reload chỉ đọc/tra soát, không xoay key. 202 phòng vệ PENDING không là runtime promise của BE. GET reference/history theo GAP-09, không lookup-by-key. Chi tiết management/18 và evidence M5 run-04; không mở rộng policy này sang Admin mutation chưa chốt.

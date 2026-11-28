@@ -1,7 +1,14 @@
 // @vitest-environment jsdom
 import "../../../test/setup-dom";
 import { afterEach, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+  waitFor,
+} from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { ConfigProvider } from "antd";
@@ -19,6 +26,132 @@ import { limitsFixture } from "../../../mocks/limits-fixtures";
 import { V1CustomerDashboard } from "./V1CustomerDashboard";
 
 afterEach(cleanup);
+
+it("reviews and submits the integrated M5 form once and shows an authoritative receipt", async () => {
+  localStorage.clear();
+  Object.defineProperty(navigator, "locks", {
+    configurable: true,
+    value: {
+      request: async (
+        _name: string,
+        _options: unknown,
+        callback: (lock: object) => Promise<void>,
+      ) => callback({}),
+    },
+  });
+  const fetcher = vi.fn<typeof fetch>().mockImplementation(async (url) => {
+    const path = String(url);
+    if (path === "/api/v1/accounts") return Response.json(accounts);
+    if (path.startsWith("/api/v1/limits")) return Response.json(limitsFixture);
+    if (path.endsWith("/resolve"))
+      return Response.json({
+        recipientName: "Nguyễn Văn An Fixture",
+        accountNumberMasked: "**** **** 0012",
+        accountNumberLast4: "0012",
+        correlationId: "fixture",
+      });
+    if (path === "/api/v1/transfers")
+      return Response.json(
+        {
+          reference: "TXN20261128ABCDEFGH",
+          status: "COMPLETED",
+          amount: "2000.00",
+          currency: "VND",
+          sourceAccount: account,
+          destinationAccount: {
+            ...account,
+            accountId: "3002",
+            accountNumberMasked: "**** **** 0012",
+            accountNumberLast4: "0012",
+          },
+          createdAt: account.createdAt,
+          correlationId: "original-fixture",
+        },
+        { status: 201 },
+      );
+    throw new Error("Unexpected test request");
+  });
+  const unmount = mount("/customer/transfers/new", fetcher);
+  try {
+    fireEvent.mouseDown(
+      await screen.findByRole("combobox", { name: "Tài khoản nguồn" }),
+    );
+    fireEvent.click(
+      await screen.findByText("**** **** 3001 · 25000000.00 VND"),
+    );
+    fireEvent.change(screen.getByLabelText("Số tài khoản người nhận"), {
+      target: { value: "000000000012" },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: "Xác minh người nhận" }),
+    );
+    await screen.findByText("Nguyễn Văn An Fixture");
+    const amount = screen.getByLabelText("Số tiền (VND)");
+    const review = screen.getByRole("button", { name: "Xem lại giao dịch" });
+    fireEvent.change(amount, { target: { value: "20000" } });
+    fireEvent.blur(amount);
+    expect(amount.getAttribute("aria-invalid")).toBe("true");
+    expect(screen.getByRole("alert").textContent).toContain("20000.00");
+    expect((review as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(amount, {
+      target: { value: "2000.00" },
+    });
+    expect(amount.getAttribute("aria-invalid")).toBe("false");
+    await waitFor(() =>
+      expect((review as HTMLButtonElement).disabled).toBe(false),
+    );
+    fireEvent.click(review);
+    const confirm = screen.getByRole("button", {
+      name: "Xác nhận chuyển tiền",
+    });
+    fireEvent.click(confirm);
+    fireEvent.click(confirm);
+    expect(await screen.findByText("Chuyển tiền thành công")).toBeTruthy();
+    const posts = fetcher.mock.calls.filter(
+      ([url]) => String(url) === "/api/v1/transfers",
+    );
+    expect(posts).toHaveLength(1);
+    expect(
+      new Headers(posts[0][1]?.headers).get("Idempotency-Key"),
+    ).toBeTruthy();
+    expect(new Headers(posts[0][1]?.headers).get("X-CSRF-Token")).toBe(
+      authFixture().session.csrfToken,
+    );
+    expect(localStorage.getItem("db.transfer-review-required.v1")).toBeNull();
+  } finally {
+    unmount();
+    Reflect.deleteProperty(navigator, "locks");
+    localStorage.clear();
+  }
+});
+
+it("opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation", async () => {
+  const fetcher = vi.fn<typeof fetch>().mockImplementation(async (url) =>
+    String(url) === "/api/v1/accounts"
+      ? Response.json(accounts)
+      : Response.json({
+          recipientName: "Nguyễn Văn An Fixture",
+          accountNumberMasked: "**** **** 3456",
+          accountNumberLast4: "3456",
+          correlationId: "gap02-fixture",
+        }),
+  );
+  const unmount = mount("/customer/transfers/new", fetcher);
+  fireEvent.change(screen.getByLabelText("Số tài khoản người nhận"), {
+    target: { value: "0000123456" },
+  });
+  fireEvent.click(
+    within(screen.getByRole("main")).getByRole("button", {
+      name: "Xác minh người nhận",
+    }),
+  );
+  expect(await screen.findByText("Nguyễn Văn An Fixture")).toBeTruthy();
+  expect(fetcher.mock.calls.map(([url]) => String(url))).toEqual([
+    "/api/v1/accounts",
+    "/api/v1/transfer-recipients/resolve",
+  ]);
+  unmount();
+});
 
 function mount(path: string, fetcher: typeof fetch) {
   const reader = createV1CustomerReadApi({

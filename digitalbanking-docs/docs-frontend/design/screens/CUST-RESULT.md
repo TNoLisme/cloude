@@ -42,3 +42,6 @@ Tái sử dụng Heading/Panel và Ant tokens, không thêm palette/ảnh/icon m
 ## 6. Evidence và giới hạn
 
 [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M5/2026-11-28-b368888/run-03.md]]. UI/component/guard checks ghi kết quả thực tế theo run. E2E mutation timeout→reload→recovery và FET-07 vẫn chờ GAP-08 nối guard và API/browser, không đóng M5.
+# Trạng thái v1 mới nhất — M5 ngày 28/11/2026
+
+M5TransferPage hiển thị receipt 201 COMPLETED, 422 FAILED có reference; correlation request hiện tại và body gốc tách nhãn. Kết quả terminal invalidate tài khoản/hạn mức, lỗi refresh không đổi trạng thái tiền. 202/PENDING/network/5xx là chưa xác định; GET thủ công theo reference. Cờ GAP-09 đã nối mutation; reload/rời trang giữ cảnh báo, không giữ key/body/reference/OTP. Manual reconciliation là khai báo user. Tài liệu management/18, run-04 ghi giới hạn API/component/browser và gate merge thực tế. Thiết kế cuối vẫn mở.

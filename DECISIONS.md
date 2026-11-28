@@ -893,6 +893,13 @@ Kết quả của hai quyết định ở mục này được ghi tại DEC-INT-
 - Ngoại lệ Security chỉ cho tên người nhận tại endpoint này; không đổi public account/profile/log masking. Module Customer cấp tên qua port riêng, Account giữ blind index. Lookup không thay validation/binding/idempotency của POST transfer.
 - Chi tiết hợp đồng và kiểm chứng: docs-frontend/management/15-gap02-be-handoff.md, 16-gap02-security-handoff.md và evidence FE-REL-V1-M5/2026-11-28-b368888/run-02.md. Không ghi BE/Security trực tiếp ký duyệt; review và API/browser evidence theo trạng thái thực tế. GAP-08/09 giữ mở.
 
+## DEC-INT-024 — GAP-08 / M5 theo BE v1, retry có giới hạn
+
+- Ngày 28/11/2026, nguồn chat người phụ trách FE: “tôi đồng ý với đề xuất đó của bạn hãy thực hiện theo”. Triển khai GAP-08 và nối M5 theo common/BE; ghi nhận chốt đề xuất 3 retry POST thủ công trong 15 phút monotonic từ send đầu. OTP continuation cùng intent không tính retry lỗi; không auto retry, không key mới thay unknown.
+- Giữ replay 201/422 exact body/status, correlation header hiện tại/body gốc, TTL terminal và binding đã có. Runtime BE chưa phát 202; FE chỉ parser phòng vệ PENDING, không công bố async hỗ trợ.
+- Transport/controller/form/review/OTP/result nối GAP-02 và guard GAP-09; key/body/OTP chỉ memory. Không thay auth/routing hoặc quyết định server; thu hồi cờ chỉ theo binding terminal hoặc pre-T1 được xác định.
+- Chi tiết management/18-gap08-m5-handoff.md, BE GAP-08-M5-runtime-handoff.md, Security GAP-08-M5-security-review.md và evidence run-04. Đây là chỉ đạo FE, không giả chữ ký trực tiếp BE/Security. Browser/review/merge gate theo kết quả thực tế, chưa merge main.
+
 ## DEC-INT-021 — Projection privilege trong AuthResponse v1.1.0
 
 - **Ngày/nguồn chỉ đạo:** 24/11/2026, người phụ trách FE trong chat yêu cầu sửa response backend sau khi được trình bày sai lệch INT-10 và đề xuất giữ đúng OpenAPI v1.1.0. Đây là chỉ đạo triển khai trên nhánh FE–BE; chưa ghi nhận review/phê duyệt riêng của owner BE hoặc Security.

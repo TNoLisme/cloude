@@ -85,6 +85,7 @@ export function createTransferRecoveryGate(config: {
     async runSubmission<T>(
       operation: (attempt: {
         observeReference(reference: string): void;
+        confirmNoCreation(): void;
       }) => Promise<T>,
     ): Promise<T> {
       return config.exclusive(async () => {
@@ -94,6 +95,10 @@ export function createTransferRecoveryGate(config: {
         const attemptGeneration = ++generation;
         setFlag();
         return operation({
+          confirmNoCreation() {
+            // Only call for an authoritative pre-T1 rejection/cancel, never after an ambiguous send.
+            if (generation === attemptGeneration && !liveReference) clearFlag();
+          },
           observeReference(reference) {
             if (generation !== attemptGeneration) return;
             if (read() !== "review-required") return;

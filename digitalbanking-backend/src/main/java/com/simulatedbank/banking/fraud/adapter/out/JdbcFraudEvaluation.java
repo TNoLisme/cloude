@@ -32,6 +32,8 @@ import org.springframework.transaction.interceptor.TransactionAspectSupport;
 
 /** JDBC-only work so rolling back Fraud never invalidates managed JPA state in T2. */
 @Repository
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
+        name = "app.fraud.enabled", havingValue = "true", matchIfMissing = true)
 public class JdbcFraudEvaluation implements FraudEvaluation {
     private static final Logger LOG = LoggerFactory.getLogger(JdbcFraudEvaluation.class);
     private static final String EFFECTIVE_RULES = """

@@ -18,7 +18,7 @@ import type { createV1HistoryReadApi } from "../../history/v1/history-read-api";
 import type { createV1LimitsReadApi } from "../../limits/v1/limits-read-api";
 import { HistoryView } from "../../history/v2/HistoryView";
 import { LimitsView } from "../../limits/v2/LimitsView";
-import { RecipientResolvePanel } from "../../transfers/v1/RecipientResolvePanel";
+import { M5TransferPage } from "../../transfers/v1/M5TransferPage";
 import {
   TransferRecoveryNotice,
   TransferRecoveryView,
@@ -169,7 +169,7 @@ export function V1CustomerDashboard({
             onClick={() => go("/customer/transfers/new")}
             aria-current={view === "recipient" ? "page" : undefined}
           >
-            <Icon name="account" /> <span>Xác minh người nhận</span>
+            <Icon name="account" /> <span>Chuyển tiền</span>
           </button>
           <button
             type="button"
@@ -255,9 +255,11 @@ export function V1CustomerDashboard({
             />
           )}
           {view === "recipient" && (
-            <RecipientResolvePanel
+            <M5TransferPage
               key={auth.user.userId}
-              client={reader.client}
+              reader={reader}
+              limits={limits}
+              userId={auth.user.userId}
               csrfToken={auth.session.csrfToken}
             />
           )}

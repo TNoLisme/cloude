@@ -54,7 +54,7 @@ Challenge controller dùng cho LOGIN, TRANSFER_STEP_UP và SENSITIVE_ACTION như
 | Mutation variables | Không persist, clear/reset sau xử lý, review devtools/telemetry để tránh giữ secret |
 | URL | Route ID/reference và filter an toàn theo allowlist, tránh password/OTP/token/full PII trong query/hash |
 | Logs/telemetry | Chỉ code, correlation và metadata đã allowlist, không log request body nhạy cảm |
-| Browser local/session storage | Chỉ preference vô hại được phân loại, key/payload recovery chờ GAP-09 |
+| Browser local/session storage | Preference vô hại; GAP-09/DEC-INT-023 chỉ thêm cờ db.transfer-review-required.v1 = 1 không định danh/tài chính. Không lưu key/payload/reference/user/token/CSRF/OTP/PII; không TTL tự xóa; logout giữ cờ và xóa memory context. Cờ không là security boundary hoặc bằng chứng outcome. |
 | Ảnh/video/test fixture | Dữ liệu tổng hợp, mask trước lưu evidence |
 
 Số tài khoản và PII lấy masked fields từ server. UI render text qua React, HTML bên ngoài cần sanitize theo policy được review. Clipboard/export chỉ cho field và quyền đã chốt. Build env VITE_* là public, secret thuộc backend/secret store.
@@ -96,3 +96,6 @@ Sau giai đoạn mục4, controller có verifyOtp/resend cho challenge LOGIN_MFA
 Host preview v2 đã nối onSessionCleared để hủy/xóa query cache, transfer/operator intent và legacy metadata; render thông báo khi peer invalidate, không tự fetch hoặc tự retry. User chốt màn metadata/logout chung mọi role, chưa nối nghiệp vụ; GAP-07 không đóng. User cũng cho phép một cờ fixture dev/test không secret trong sessionStorage, xóa khi logout; key/value và giới hạn tại guide local. Đây là ngoại lệ fixture được chốt cho FE-01-01, không cho phép persist session metadata thật hoặc key/body recovery GAP-09. Kiểm chứng hiện tại source/unit/component/MSW; browser và API thật chưa đạt. [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-17-6bceb5d/result.md]].
 
 Cập nhật18/11/2026: browser17/11 đã hiển thị login và màn phiên chung sau reload; lỗi first-load đã thêm gate chờ ServiceWorker.controller trước mount. Bản sửa chưa retest browser do IAB18/11 không attach được. Các giới hạn browser nêu trên tiếp tục mở; kết quả cuối ở [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-17-6bceb5d/result.md]].
+## M5 / v1 — wiring ngày 28/11/2026
+
+Transfer POST/OTP/resend dùng session cookie do BE quản lý và CSRF hiện hành; 428 TRANSFER_STEP_UP kiểm metadata/schema, OTP verify rồi tiếp tục cùng intent/key/body. Không thêm Bearer, không threshold/rule FE, chưa FIDO/PASSCODE. Key/body/OTP chỉ memory; Web Lock+cờ không dữ liệu trước submit theo GAP-09, dispose giữ cờ đối chiếu khi chưa rõ. DEC-INT-024, management/18; Security handoff riêng docs-common/design/GAP-08-M5-security-review.md, không giả owner ký.
