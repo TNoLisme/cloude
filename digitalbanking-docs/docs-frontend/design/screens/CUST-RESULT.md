@@ -1,32 +1,44 @@
-# CUST-RESULT — Kết quả chuyển tiền theo reference
+# CUST-RESULT — Kiểm tra kết quả chuyển tiền và đối chiếu
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Phiên bản / ngày | 1.0 / 09/11/2026 |
-| Trạng thái tài liệu | Khung tài liệu đã chốt — chờ bổ sung khi có UI |
-| Phê duyệt v1.2 | Người phụ trách Frontend chốt trong chat ngày 09/11/2026 |
+| Phiên bản / ngày | 1.1 / 28/11/2026 |
+| Trạng thái tài liệu | Đã mô tả lát GAP-09; kiểm chứng tích hợp M5 còn mở |
+| Baseline | Khung được FE chốt 09/11/2026; cập nhật GAP-09 theo ủy quyền FE trong chat 28/11/2026, không ghi duyệt UI cuối |
 | Screen ID | CUST-RESULT |
-| Trạng thái UI | Chưa có UI màn đích — chờ cập nhật |
-| Route đích | /customer/transfers/:reference (đề xuất) |
-| Đặc tả | [[digitalbanking-docs/docs-frontend/features/FE-03-transfers.md]] |
-| Task thực hiện | FE-03-02 |
+| Trạng thái UI | Có GET status/reconciliation; chưa có receipt sau submit M5 |
+| Route hiện tại | /customer/transfers/recovery |
+| Route receipt đích trước đây | /customer/transfers/:reference là đề xuất, chưa mở |
+| Task | FE-03-02 / GAP-09, DEC-INT-023 |
+| Source | src/features/transfers/v1/TransferRecoveryView.tsx, transfer-status-api.ts, transfer-recovery.ts |
 | Owner | Frontend |
-| Component tham chiếu khi triển khai | [[digitalbanking-docs/docs-frontend/design/screens/CUST-TRANSFER.md]], [[digitalbanking-docs/docs-frontend/design/screens/CUST-TX.md]] |
 
-## 1. Nguồn UI và phạm vi
+## 1. Nguồn và phạm vi
 
-## 2. Bố cục và thứ tự vùng
+Common 07 §5.3/5.4 và GET transfer reference/history; FE-03; API-IDEM-01/FE-SEC-03; management/17-gap09-fe-recovery-decision.md. Chỉ GET theo contract BE v1, không thêm lookup-by-key hoặc mutation. Nút gửi tiền vẫn chờ GAP-08.
 
-## 3. Component và cấu hình
+## 2. Bố cục
 
-## 4. Style và kích thước
+Customer dashboard shell/Ant theme hiện có → banner cảnh báo nếu flag còn → Heading “Kiểm tra kết quả chuyển tiền” → Panel tra mã giao dịch, link lịch sử, kết quả masked và vùng xác nhận manual khi cần đối chiếu.
 
-## 5. Trạng thái và tương tác
+## 3. Thành phần và trạng thái
 
-## 6. Responsive
+Input Mã giao dịch có label/autocomplete off, validate Reference YAML. Button Kiểm tra trạng thái gọi GET một lần/click và loading, không tự poll/retry; 429 có Retry-After hợp lệ thì khóa nút tới deadline server, sửa reference không reset cooldown. Descriptions một cột gồm reference/status/amount/source masked/destination masked/thời điểm tạo/correlation, không render raw Problem detail. Nếu GET thành công nhưng gỡ cờ storage lỗi, UI giữ kết quả server và báo riêng lỗi cập nhật cảnh báo.
 
-## 7. Accessibility và nội dung
+PENDING ghi “Đang xử lý — tiếp tục đối chiếu”, không cho acknowledge kết thúc. 404 ghi chưa tìm thấy không chứng minh yêu cầu cũ chưa thực hiện; 403/network lỗi giữ flag. Input đổi abort/bỏ response cũ, xóa kết quả/checkbox.
 
-## 8. Cập nhật khi triển khai
+Khi sau reload không còn binding attempt, terminal GET bất kỳ không tự xóa flag. Checkbox “Tôi đã xác định được kết quả…” và nút Kết thúc đối chiếu là khai báo manual sau history/tra soát, không BE proof hoặc lệnh tài chính. Không thấy lịch sử chưa chứng minh thất bại; không auto resend.
 
-## 9. Nhật ký
+## 4. Guard và dữ liệu
+
+Flag localStorage db.transfer-review-required.v1 = 1 không chứa user/reference/key/payload/PII; không TTL và không bị xóa khi logout. Reference chỉ memory, detach khi phiên đổi. Web Locks serialize admission/ack cùng origin; storage/lock không dùng được thì không chạy callback gửi ở GAP-08. Clear marker không là bằng chứng tài chính.
+
+GET terminal chỉ tự clear cho reference đã được live attempt bind từ response tin cậy; sau reload mất binding, không suy ra dựa amount/time/history.
+
+## 5. Style / responsive / accessibility
+
+Tái sử dụng Heading/Panel và Ant tokens, không thêm palette/ảnh/icon mới. Input full width, descriptions 1 cột; label gắn input, checkbox có text, button disabled/loading, trạng thái có chữ và warning. Browser responsive/focus chưa kiểm trong run này, không ghi audit screenshot giả.
+
+## 6. Evidence và giới hạn
+
+[[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M5/2026-11-28-b368888/run-03.md]]. UI/component/guard checks ghi kết quả thực tế theo run. E2E mutation timeout→reload→recovery và FET-07 vẫn chờ GAP-08 nối guard và API/browser, không đóng M5.

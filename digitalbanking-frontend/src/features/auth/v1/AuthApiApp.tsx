@@ -17,6 +17,7 @@ import { createV1LimitsReadApi } from "../../limits/v1/limits-read-api";
 import { createApiClient } from "../../../shared/api/client";
 import { canOpenStaffWorkspace } from "../../../shared/auth/feature-policy";
 import { V1StaffWorkspace } from "../../staff/v1/V1StaffWorkspace";
+import { transferRecovery } from "../../transfers/v1/transfer-recovery";
 
 const v1Path = (path: string) => path;
 
@@ -48,6 +49,7 @@ export function AuthApiApp() {
       baseUrl,
       sync: browserSessionSync(),
       onSessionCleared() {
+        transferRecovery.detachSession();
         reader.invalidate();
         history.invalidate();
         limits.invalidate();

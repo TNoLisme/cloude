@@ -120,6 +120,9 @@ export function V2AuthFlow({
       (customerDashboard &&
         pathFor("/customer") === "/customer" &&
         location.pathname === "/customer/transfers/new") ||
+      (customerDashboard &&
+        pathFor("/customer") === "/customer" &&
+        location.pathname === "/customer/transfers/recovery") ||
       /^\/customer\/history\/[^/]+$/.test(location.pathname);
     const staffPath =
       location.pathname === "/staff/customers" ||

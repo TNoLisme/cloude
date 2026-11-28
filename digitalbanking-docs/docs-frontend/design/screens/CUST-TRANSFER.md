@@ -78,6 +78,10 @@ Khi UI đổi, cập nhật component/selector và nội dung tại file này c�
 
 ## 10. Phần UI chưa có code
 
+### GAP-09 — guard đối chiếu trước intent mới
+
+28/11/2026 / DEC-INT-023: dashboard v1 dùng TransferRecoveryNotice ở mọi màn customer. Cờ chưa đối chiếu hiện warning và link /customer/transfers/recovery; không gắn label FAILED cho timeout/404/history rỗng. Cờ chỉ giá trị 1, không chứa dữ liệu, không reset khi logout. GAP-08 chưa mở gửi tiền nên chưa nối runSubmission vào callback POST; khi nối phải ghi guard trước mạng và giữ key/payload ở memory. Đây là điều kiện bắt buộc, không được bật gửi bằng cách bỏ guard.
+
 ### GAP-02 v1 — xác minh người nhận ngày 28/11/2026
 
 Source mới src/features/transfers/v1/RecipientResolvePanel.tsx và recipient-api.ts, được mở từ dashboard v1 tại /customer/transfers/new. Dùng layout/tokens Ant hiện hành, không đổi preview legacy/v2. Panel gồm input số nhận, nút Xác minh, tên đầy đủ từ response + số che, nút Xem lại người nhận và Gửi lệnh disabled. Chưa có dữ liệu xác minh khóa xem lại; input đổi xóa kết quả ngay, abort/bỏ response cũ. Status quota có thời gian chờ; 422 chung không tiết lộ trạng thái nội bộ. Tên chỉ component memory, xóa khi rời màn/đổi phiên. Đây là lát GAP-02, không là hoàn tất form submit/OTP/result của M5. Người dùng chọn full name và quota qua chat 28/11; browser/manual review vẫn cần kết quả thực tế.

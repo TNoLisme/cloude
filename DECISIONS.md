@@ -879,6 +879,13 @@ Kết quả của hai quyết định ở mục này được ghi tại DEC-INT-
 - `AccountDetail.owner` chính thức là `AccountOwner {customerId,status}` theo hướng giảm PII. `AUDITOR` giữ `ACCOUNT_READ` và không có `CUSTOMER_READ`. OpenAPI v1 lên 1.1.0. Client đã suy kiểu owner có tên cần sinh lại types từ schema mới.
 - QA dùng Compose override, DB riêng, dữ liệu synthetic, mật khẩu do người chạy cung cấp và mailbox SMS loopback có token. Bootstrap PostgreSQL chuyển sang psql init để tránh thực thi script qua bind mount và cấp quyền đúng DB đã cấu hình.
 
+## DEC-INT-023 — GAP-09 FE đối chiếu theo BE hiện hữu
+
+- 28/11/2026, người dùng ủy quyền: “vẫn ưu tiên phía be hãy thực hiện fe phù hợp với be và nếu như be chưa chốt cho fe thì bạn có thể giúp tôi chốt cho fe để hoàn thành gap 9”. Quyết định FE, không ghi BE/BA/Security trực tiếp ký.
+- Chọn GET reference/history hiện có và đối chiếu manual khi mất reference; không thêm BE lookup-by-key, không persist key/payload/PII/reference/session secret. Một flag localStorage không dữ liệu giữ qua reload/logout; Web Locks và storage fail closed cho admission future mutation.
+- Chỉ reference tin cậy của live attempt + terminal server mới tự gỡ flag; sau reload lịch sử không tự chứng minh tương quan. User chủ động xác nhận đã xác định kết quả cũ mới kết thúc manual; không auto resend, không coi empty history/404/timeout/TTL là FAILED.
+- Chi tiết management/17-gap09-fe-recovery-decision.md, evidence M5/run-03. Guard/read UI độc lập trước GAP-08; chưa mở POST hoặc tuyên bố FET-07/M5 E2E đạt.
+
 ## DEC-INT-022 — GAP-02 xác minh người nhận trước chuyển tiền
 
 - Ngày/nguồn: người phụ trách FE chốt trong chat 28/11/2026, yêu cầu thực hiện riêng GAP-02 và ghi thay đổi BE/Security. Chọn tên đầy đủ thay cho tên masked; quota PostgreSQL chia sẻ 10/user/phút, 30/IP/phút, configurable; lỗi 429 Retry-After, 503 quota fail closed và 422 RECIPIENT_UNAVAILABLE chung.
