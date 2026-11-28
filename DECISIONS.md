@@ -879,6 +879,13 @@ Kết quả của hai quyết định ở mục này được ghi tại DEC-INT-
 - `AccountDetail.owner` chính thức là `AccountOwner {customerId,status}` theo hướng giảm PII. `AUDITOR` giữ `ACCOUNT_READ` và không có `CUSTOMER_READ`. OpenAPI v1 lên 1.1.0. Client đã suy kiểu owner có tên cần sinh lại types từ schema mới.
 - QA dùng Compose override, DB riêng, dữ liệu synthetic, mật khẩu do người chạy cung cấp và mailbox SMS loopback có token. Bootstrap PostgreSQL chuyển sang psql init để tránh thực thi script qua bind mount và cấp quyền đúng DB đã cấu hình.
 
+## DEC-INT-022 — GAP-02 xác minh người nhận trước chuyển tiền
+
+- Ngày/nguồn: người phụ trách FE chốt trong chat 28/11/2026, yêu cầu thực hiện riêng GAP-02 và ghi thay đổi BE/Security. Chọn tên đầy đủ thay cho tên masked; quota PostgreSQL chia sẻ 10/user/phút, 30/IP/phút, configurable; lỗi 429 Retry-After, 503 quota fail closed và 422 RECIPIENT_UNAVAILABLE chung.
+- Bổ sung additive POST /api/v1/transfer-recipients/resolve, OpenAPI 1.2.0, input accountNumber 6–20 chữ số; response recipientName đầy đủ, accountNumberMasked, accountNumberLast4, correlationId. Session CUSTOMER/TRANSFER_CREATE, CSRF; no-store; không side effect tài chính.
+- Ngoại lệ Security chỉ cho tên người nhận tại endpoint này; không đổi public account/profile/log masking. Module Customer cấp tên qua port riêng, Account giữ blind index. Lookup không thay validation/binding/idempotency của POST transfer.
+- Chi tiết hợp đồng và kiểm chứng: docs-frontend/management/15-gap02-be-handoff.md, 16-gap02-security-handoff.md và evidence FE-REL-V1-M5/2026-11-28-b368888/run-02.md. Không ghi BE/Security trực tiếp ký duyệt; review và API/browser evidence theo trạng thái thực tế. GAP-08/09 giữ mở.
+
 ## DEC-INT-021 — Projection privilege trong AuthResponse v1.1.0
 
 - **Ngày/nguồn chỉ đạo:** 24/11/2026, người phụ trách FE trong chat yêu cầu sửa response backend sau khi được trình bày sai lệch INT-10 và đề xuất giữ đúng OpenAPI v1.1.0. Đây là chỉ đạo triển khai trên nhánh FE–BE; chưa ghi nhận review/phê duyệt riêng của owner BE hoặc Security.

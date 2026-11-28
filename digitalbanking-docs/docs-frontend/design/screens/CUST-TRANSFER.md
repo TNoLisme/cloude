@@ -78,6 +78,10 @@ Khi UI đổi, cập nhật component/selector và nội dung tại file này c�
 
 ## 10. Phần UI chưa có code
 
+### GAP-02 v1 — xác minh người nhận ngày 28/11/2026
+
+Source mới src/features/transfers/v1/RecipientResolvePanel.tsx và recipient-api.ts, được mở từ dashboard v1 tại /customer/transfers/new. Dùng layout/tokens Ant hiện hành, không đổi preview legacy/v2. Panel gồm input số nhận, nút Xác minh, tên đầy đủ từ response + số che, nút Xem lại người nhận và Gửi lệnh disabled. Chưa có dữ liệu xác minh khóa xem lại; input đổi xóa kết quả ngay, abort/bỏ response cũ. Status quota có thời gian chờ; 422 chung không tiết lộ trạng thái nội bộ. Tên chỉ component memory, xóa khi rời màn/đổi phiên. Đây là lát GAP-02, không là hoàn tất form submit/OTP/result của M5. Người dùng chọn full name và quota qua chat 28/11; browser/manual review vẫn cần kết quả thực tế.
+
 ### Step-up 428 trước create theo contract mới
 
 ### Trạng thái PENDING và receipt theo reference của contract mới

@@ -263,6 +263,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/transfer-recipients/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Xác minh người nhận trước chuyển tiền
+         * @description CUSTOMER với TRANSFER_CREATE tra chính xác số tài khoản. Ngoại lệ GAP-02 cho phép trả tên đầy đủ để đối chiếu, số tài khoản vẫn masked. Không có side effect tiền, OTP hoặc idempotency record. Quota chia sẻ 10/user/phút và 30/IP/phút; quota lỗi fail closed. Lookup không thay kiểm tra lại ở POST /transfers. Response no-store.
+         */
+        post: operations["resolveTransferRecipient"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/transfers": {
         parameters: {
             query?: never;
@@ -630,7 +650,7 @@ export interface components {
         /** @enum {string} */
         AuditActorType: "USER" | "SYSTEM";
         /** @enum {string} */
-        ErrorCode: "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_LOCKED" | "AUTH_SESSION_EXPIRED" | "AUTH_FORBIDDEN" | "AUTH_DEVICE_NOT_TRUSTED" | "AUTH_CHALLENGE_NOT_FOUND" | "AUTH_CHALLENGE_EXPIRED" | "AUTH_CHALLENGE_LOCKED" | "AUTH_OTP_INVALID" | "AUTH_OTP_EXPIRED" | "STEP_UP_REQUIRED" | "STEP_UP_CHALLENGE_MISMATCH" | "OTP_DISPATCH_FAILED" | "VALIDATION_ERROR" | "MALFORMED_REQUEST" | "UNSUPPORTED_MEDIA_TYPE" | "REQUEST_TOO_LARGE" | "METHOD_NOT_ALLOWED" | "NOT_FOUND" | "RATE_LIMITED" | "ACCOUNT_NOT_FOUND" | "ACCOUNT_INACTIVE" | "INSUFFICIENT_BALANCE" | "LIMIT_EXCEEDED" | "LIMIT_OUT_OF_POLICY" | "TRANSFER_NOT_FOUND" | "TRANSFER_FAILED" | "FRAUD_BLOCKED" | "FRAUD_FLAG_NOT_FOUND" | "FRAUD_FLAG_ALREADY_CLOSED" | "INVALID_STATE_TRANSITION" | "CUSTOMER_NOT_FOUND" | "AUDIT_NOT_FOUND" | "EXPORT_TOO_LARGE" | "IDEMPOTENCY_CONFLICT" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_NOT_FOUND" | "APPROVAL_ALREADY_DECIDED" | "ROLE_CONFLICT" | "ROLE_NOT_FOUND" | "USER_NOT_FOUND" | "LEGAL_HOLD_ACTIVE" | "AUDIT_WRITE_FAILED" | "INTERNAL_ERROR" | "SERVICE_UNAVAILABLE" | "GATEWAY_TIMEOUT";
+        ErrorCode: "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_LOCKED" | "AUTH_SESSION_EXPIRED" | "AUTH_FORBIDDEN" | "AUTH_DEVICE_NOT_TRUSTED" | "AUTH_CHALLENGE_NOT_FOUND" | "AUTH_CHALLENGE_EXPIRED" | "AUTH_CHALLENGE_LOCKED" | "AUTH_OTP_INVALID" | "AUTH_OTP_EXPIRED" | "STEP_UP_REQUIRED" | "STEP_UP_CHALLENGE_MISMATCH" | "OTP_DISPATCH_FAILED" | "VALIDATION_ERROR" | "MALFORMED_REQUEST" | "UNSUPPORTED_MEDIA_TYPE" | "REQUEST_TOO_LARGE" | "METHOD_NOT_ALLOWED" | "NOT_FOUND" | "RATE_LIMITED" | "ACCOUNT_NOT_FOUND" | "RECIPIENT_UNAVAILABLE" | "ACCOUNT_INACTIVE" | "INSUFFICIENT_BALANCE" | "LIMIT_EXCEEDED" | "LIMIT_OUT_OF_POLICY" | "TRANSFER_NOT_FOUND" | "TRANSFER_FAILED" | "FRAUD_BLOCKED" | "FRAUD_FLAG_NOT_FOUND" | "FRAUD_FLAG_ALREADY_CLOSED" | "INVALID_STATE_TRANSITION" | "CUSTOMER_NOT_FOUND" | "AUDIT_NOT_FOUND" | "EXPORT_TOO_LARGE" | "IDEMPOTENCY_CONFLICT" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_NOT_FOUND" | "APPROVAL_ALREADY_DECIDED" | "ROLE_CONFLICT" | "ROLE_NOT_FOUND" | "USER_NOT_FOUND" | "LEGAL_HOLD_ACTIVE" | "AUDIT_WRITE_FAILED" | "INTERNAL_ERROR" | "SERVICE_UNAVAILABLE" | "GATEWAY_TIMEOUT";
         Problem: {
             /** Format: uri */
             type: string;
@@ -830,6 +850,16 @@ export interface components {
         };
         DestinationAccountNumber: {
             accountNumber: string;
+        };
+        RecipientResolveRequest: {
+            accountNumber: string;
+        };
+        RecipientResolveResponse: {
+            /** @description Tên đầy đủ; ngoại lệ Security GAP-02 chỉ cho xác minh trước chuyển */
+            recipientName: string;
+            accountNumberMasked: string;
+            accountNumberLast4: string;
+            correlationId: string;
         };
         Destination: components["schemas"]["DestinationAccountId"] | components["schemas"]["DestinationAccountNumber"];
         TransferCreateRequest: {
@@ -1795,6 +1825,54 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    resolveTransferRecipient: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecipientResolveRequest"];
+            };
+        };
+        responses: {
+            /** @description Snapshot tên người nhận, chỉ phục vụ đối chiếu */
+            200: {
+                headers: {
+                    "Cache-Control"?: "no-store";
+                    "X-Correlation-ID": components["headers"]["XCorrelationId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecipientResolveResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            413: components["responses"]["PayloadTooLarge"];
+            415: components["responses"]["UnsupportedMediaType"];
+            /** @description Không thể xác minh; không tiết lộ không tồn tại hoặc bị khóa */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            429: components["responses"]["TooManyRequests"];
             500: components["responses"]["InternalServerError"];
             503: components["responses"]["ServiceUnavailable"];
         };

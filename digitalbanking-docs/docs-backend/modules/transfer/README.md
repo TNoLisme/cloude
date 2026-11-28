@@ -1,5 +1,7 @@
 # Module `transfer` — Chỉ mục
 
+**GAP-02 / 28/11/2026:** bổ sung API recipient resolve độc lập, full name theo ngoại lệ và quota DB chia sẻ, không thay create/replay/recovery transfer. Bản ghi thay đổi cho BE: [[digitalbanking-docs/docs-backend/modules/transfer/GAP-02-recipient-resolve-handoff.md]]; Security: [[digitalbanking-docs/docs-common/design/GAP-02-recipient-disclosure-review.md]]. Mức kiểm chứng theo phiếu, chưa ghi release/merge.
+
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-MOD-TRANSFER-00`
 > **Phiên bản:** v1.5

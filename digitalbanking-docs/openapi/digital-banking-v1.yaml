@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Digital Banking API
-  version: 1.1.0
+  version: 1.2.0
   summary: Hợp đồng API MVP cho Digital Banking
   description: >-
     Hợp đồng máy đọc được của Digital Banking MVP. Tài liệu ngữ nghĩa và quy tắc
@@ -706,6 +706,63 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /transfer-recipients/resolve:
+    post:
+      tags: [Transfer]
+      summary: Xác minh người nhận trước chuyển tiền
+      operationId: resolveTransferRecipient
+      description: >-
+        CUSTOMER với TRANSFER_CREATE tra chính xác số tài khoản. Ngoại lệ GAP-02
+        cho phép trả tên đầy đủ để đối chiếu, số tài khoản vẫn masked.
+        Không có side effect tiền, OTP hoặc idempotency record.
+        Quota chia sẻ 10/user/phút và 30/IP/phút; quota lỗi fail closed.
+        Lookup không thay kiểm tra lại ở POST /transfers. Response no-store.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecipientResolveRequest'
+      responses:
+        '200':
+          description: Snapshot tên người nhận, chỉ phục vụ đối chiếu
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+            X-Correlation-ID:
+              $ref: '#/components/headers/XCorrelationId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipientResolveResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          description: Không thể xác minh; không tiết lộ không tồn tại hoặc bị khóa
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalServerError'
         '503':
@@ -2126,6 +2183,7 @@ components:
         - NOT_FOUND
         - RATE_LIMITED
         - ACCOUNT_NOT_FOUND
+        - RECIPIENT_UNAVAILABLE
         - ACCOUNT_INACTIVE
         - INSUFFICIENT_BALANCE
         - LIMIT_EXCEEDED
@@ -2648,6 +2706,32 @@ components:
         accountNumber:
           type: string
           pattern: '^[0-9]{6,20}$'
+    RecipientResolveRequest:
+      type: object
+      additionalProperties: false
+      required: [accountNumber]
+      properties:
+        accountNumber:
+          type: string
+          pattern: '^[0-9]{6,20}$'
+    RecipientResolveResponse:
+      type: object
+      additionalProperties: false
+      required: [recipientName, accountNumberMasked, accountNumberLast4, correlationId]
+      properties:
+        recipientName:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: Tên đầy đủ; ngoại lệ Security GAP-02 chỉ cho xác minh trước chuyển
+        accountNumberMasked:
+          type: string
+          pattern: '^\*{4} \*{4} [0-9]{4}$'
+        accountNumberLast4:
+          type: string
+          pattern: '^[0-9]{4}$'
+        correlationId:
+          type: string
     Destination:
       oneOf:
         - $ref: '#/components/schemas/DestinationAccountId'

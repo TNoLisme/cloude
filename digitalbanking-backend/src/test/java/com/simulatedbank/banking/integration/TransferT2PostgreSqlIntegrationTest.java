@@ -362,7 +362,7 @@ class TransferT2PostgreSqlIntegrationTest {
     @Test
     void commitsMoneyLedgerBothScopesAuditAndOutboxThenReplaysExactBody() throws Exception {
         flyway.validate();
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("25");
+        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("26");
         Actor a = actor();
         Actor b = actor();
         addAccountConfig(a, a.account, "2000.00", "2500.00", "2020-01-01T00:00:00Z");

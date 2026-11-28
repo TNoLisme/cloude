@@ -9,6 +9,7 @@ import com.simulatedbank.banking.account.api.AccountBalance;
 import com.simulatedbank.banking.account.api.AccountQuery;
 import com.simulatedbank.banking.customer.api.CustomerQuery;
 import com.simulatedbank.banking.customer.api.CustomerDeliveryContact;
+import com.simulatedbank.banking.customer.api.RecipientNameQuery;
 import com.tngtech.archunit.base.DescribedPredicate;
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.junit.AnalyzeClasses;
@@ -35,6 +36,7 @@ class ModuleBoundaryArchTest {
                             "..banking.audit..",
                             "..banking.fraud..",
                             "..banking.notification..",
+                            "..banking.recipient..",
                             "..banking.admin.."
                     )
                     .allowEmptyShould(true)
@@ -197,11 +199,20 @@ class ModuleBoundaryArchTest {
             fields()
                     .that().areDeclaredInClassesThat().resideInAPackage("..banking.customer.api..")
                     .and(DescribedPredicate.describe("are outside the internal SMS handoff",
-                            field -> !field.getOwner().isEquivalentTo(CustomerDeliveryContact.Available.class)
-                                    || !field.getName().equals("phone")))
+                            field -> !(field.getOwner().isEquivalentTo(CustomerDeliveryContact.Available.class)
+                                    && field.getName().equals("phone"))
+                                    && !(field.getOwner().isEquivalentTo(RecipientNameQuery.RecipientName.class)
+                                    && field.getName().equals("value"))))
                     .should().notHaveRawType(String.class)
                     .allowEmptyShould(true)
-                    .because("BE-CUS-IMP-04: CustomerQuery snapshot carries identifiers/status only, never textual PII");
+                    .because("CustomerQuery stays minimal; DEC-INT-022 permits only the recipient-name port exception");
+
+    @ArchTest
+    static final ArchRule recipientNamePortMustNotBeUsedOutsideApprovedConsumers =
+            noClasses().that().resideOutsideOfPackages("..banking.customer..", "..banking.recipient..")
+                    .should().dependOnClassesThat().haveNameMatching(
+                            "com[.]simulatedbank[.]banking[.]customer[.]api[.]RecipientNameQuery.*")
+                    .because("DEC-INT-022 permits full name only for the recipient-resolve use case");
 
     @ArchTest
     static final ArchRule adminInternalsMustNotBeConsumedByOtherModules =

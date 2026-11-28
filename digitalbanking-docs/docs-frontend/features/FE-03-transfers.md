@@ -99,7 +99,9 @@ FE-03-01 và FE-03-02 trong [[digitalbanking-docs/docs-frontend/management/03-wo
 
 ## 12. Vấn đề cần chốt
 
-GAP-02 recipient lookup/UX, GAP-08 binding, GAP-09 reload khi chưa có reference. Ngưỡng/TTL cấu hình giữ trạng thái của 07. GAP-01 cho PIN legacy. Tất cả quyết định ở tracker.
+**28/11/2026 — GAP-02 đã chốt phương án qua chat FE (DEC-INT-022):** bổ sung `resolveTransferRecipient` POST /api/v1/transfer-recipients/resolve, full name theo ngoại lệ Security, số che/last4, quota PostgreSQL 10/user/phút và 30/IP/phút. Lát FE v1 tại /customer/transfers/new chỉ xác minh/xem lại người nhận; sửa số nhận hoặc đóng flow xóa tên/kết quả, bỏ response cũ. Không persist hoặc đưa tên vào Query cache/URL/log. Lỗi 422 dùng thông báo chung; 429 tôn trọng Retry-After. Nút gửi giữ khóa GAP-08/09; không đổi behavior createTransfer hoặc mock v2. Handoff BE/Security và kết quả thực tế tại management/15,16 và evidence M5/run-02.
+
+GAP-02 và GAP-09 đã có quyết định FE theo cập nhật 28/11 phía trên; kiểm chứng tích hợp còn theo tracker. GAP-08 binding/response/retry và toàn luồng submit còn mở. Ngưỡng/TTL giữ theo 07; GAP-01 cho PIN legacy vẫn độc lập. Không coi quyết định thiết kế là nghiệm thu runtime/browser.
 
 ## 13. Đối chiếu nguồn mới ngày 17/11/2026
 

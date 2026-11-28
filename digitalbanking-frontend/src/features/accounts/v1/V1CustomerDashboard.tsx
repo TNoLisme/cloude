@@ -18,6 +18,7 @@ import type { createV1HistoryReadApi } from "../../history/v1/history-read-api";
 import type { createV1LimitsReadApi } from "../../limits/v1/limits-read-api";
 import { HistoryView } from "../../history/v2/HistoryView";
 import { LimitsView } from "../../limits/v2/LimitsView";
+import { RecipientResolvePanel } from "../../transfers/v1/RecipientResolvePanel";
 import styles from "../../../layouts/AppLayout.module.css";
 import homeStyles from "../../../mocks/CustomerHome.module.css";
 
@@ -104,17 +105,20 @@ export function V1CustomerDashboard({
   const detailMatch = useMatch("/customer/accounts/:accountId");
   const transactionMatch = useMatch("/customer/history/:reference");
   const accountId = detailMatch?.params.accountId ?? "";
-  const view = transactionMatch
-    ? "transaction"
-    : location.pathname === "/customer/history"
-      ? "history"
-      : location.pathname === "/customer/limits"
-        ? "limits"
-        : detailMatch
-          ? "detail"
-          : location.pathname === "/customer/profile"
-            ? "profile"
-            : "accounts";
+  const view =
+    location.pathname === "/customer/transfers/new"
+      ? "recipient"
+      : transactionMatch
+        ? "transaction"
+        : location.pathname === "/customer/history"
+          ? "history"
+          : location.pathname === "/customer/limits"
+            ? "limits"
+            : detailMatch
+              ? "detail"
+              : location.pathname === "/customer/profile"
+                ? "profile"
+                : "accounts";
   const scope = ["v1", auth.user.userId, auth.user.customerId, "customer"];
   const profile = useQuery({
     queryKey: [...scope, "profile"],
@@ -145,6 +149,14 @@ export function V1CustomerDashboard({
     <div className={`${styles.shell} ${styles.customer} ${homeStyles.shell}`}>
       <aside className={`${styles.sidebar} ${homeStyles.sidebar}`}>
         <nav className={homeStyles.nav} aria-label="Điều hướng khách hàng">
+          <button
+            type="button"
+            className={homeStyles.navItem}
+            onClick={() => go("/customer/transfers/new")}
+            aria-current={view === "recipient" ? "page" : undefined}
+          >
+            <Icon name="account" /> <span>Xác minh người nhận</span>
+          </button>
           <button
             type="button"
             className={`${homeStyles.navItem} ${view === "accounts" ? homeStyles.active : ""}`}
@@ -221,6 +233,13 @@ export function V1CustomerDashboard({
           </div>
         </header>
         <main className={`${styles.main} ${homeStyles.main}`}>
+          {view === "recipient" && (
+            <RecipientResolvePanel
+              key={auth.user.userId}
+              client={reader.client}
+              csrfToken={auth.session.csrfToken}
+            />
+          )}
           <div className={styles.customerPreviewNav}>
             <Button onClick={() => go("/customer")}>Trang chủ</Button>
             <Button onClick={() => go("/customer/profile")}>Hồ sơ</Button>
@@ -245,6 +264,7 @@ export function V1CustomerDashboard({
             />
           )}
           {view !== "history" &&
+            view !== "recipient" &&
             view !== "transaction" &&
             view !== "limits" && (
               <Heading
@@ -266,6 +286,7 @@ export function V1CustomerDashboard({
             <Button onClick={() => go("/customer")}>Quay lại danh sách</Button>
           )}
           {view !== "history" &&
+            view !== "recipient" &&
             view !== "transaction" &&
             view !== "limits" &&
             current.isPending && (
@@ -274,6 +295,7 @@ export function V1CustomerDashboard({
               </div>
             )}
           {view !== "history" &&
+            view !== "recipient" &&
             view !== "transaction" &&
             view !== "limits" &&
             current.isError && (

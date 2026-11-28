@@ -82,6 +82,10 @@ info:
     version: ${APP_VERSION:dev}
 
 app:
+  recipient:
+    enabled: ${APP_RECIPIENT_ENABLED:true}
+    resolve-per-user-per-minute: ${APP_RECIPIENT_RESOLVE_PER_USER_PER_MINUTE:10}
+    resolve-per-ip-per-minute: ${APP_RECIPIENT_RESOLVE_PER_IP_PER_MINUTE:30}
   timezone: ${APP_TIMEZONE:Asia/Ho_Chi_Minh}
 
   identity:
