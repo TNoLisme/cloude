@@ -1,14 +1,36 @@
 // @vitest-environment jsdom
 import "../../../test/setup-dom";
-import { afterEach, expect, it, vi } from "vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { AuthResponse } from "../../../shared/auth/contracts";
-import type { ApiClient } from "../../../shared/api/client";
+import { createApiClient, type ApiClient } from "../../../shared/api/client";
 import { V1StaffWorkspace } from "./V1StaffWorkspace";
 
-afterEach(cleanup);
+beforeEach(() => {
+  const computeStyle = window.getComputedStyle.bind(window);
+  // JSDOM does not implement scrollbar pseudo-elements used by the modal portal.
+  vi.spyOn(window, "getComputedStyle").mockImplementation((element) =>
+    computeStyle(element),
+  );
+});
+
+afterEach(() => {
+  cleanup();
+  vi.mocked(window.getComputedStyle).mockRestore();
+  if (vi.isMockFunction(HTMLAnchorElement.prototype.click)) {
+    vi.mocked(HTMLAnchorElement.prototype.click).mockRestore();
+  }
+  vi.unstubAllGlobals();
+});
 
 const auth: AuthResponse = {
   user: {
@@ -28,7 +50,7 @@ const auth: AuthResponse = {
   correlationId: "fixture-only",
 };
 
-function mount(path: string, client: ApiClient) {
+function mount(path: string, client: ApiClient, roles = auth.user.roles) {
   const query = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   });
@@ -36,7 +58,7 @@ function mount(path: string, client: ApiClient) {
     <QueryClientProvider client={query}>
       <MemoryRouter initialEntries={[path]}>
         <V1StaffWorkspace
-          auth={auth}
+          auth={{ ...auth, user: { ...auth.user, roles } }}
           client={client}
           logout={async () => {}}
           ending={false}
@@ -54,6 +76,144 @@ it("blocks an auditor's direct approval URL without requesting approval data", (
   );
   expect(screen.queryByRole("link", { name: "Yêu cầu phê duyệt" })).toBeNull();
   expect(request).not.toHaveBeenCalled();
+});
+
+const auditPage = {
+  items: [],
+  page: {
+    number: 0,
+    size: 20,
+    totalElements: 0,
+    totalPages: 0,
+    first: true,
+    last: true,
+  },
+  asOf: "2026-11-29T00:00:00Z",
+};
+
+it("does not expose audit export to an Admin with read access", async () => {
+  const request = vi.fn().mockResolvedValue({ status: 200, data: auditPage });
+  mount("/staff/audit", { request } as unknown as ApiClient, ["ADMIN"]);
+  await screen.findByText("Không có bản ghi phù hợp.");
+  expect(screen.queryByRole("button", { name: "Xuất nhật ký" })).toBeNull();
+  expect(request).toHaveBeenCalledTimes(1);
+});
+
+it.each([
+  [413, "EXPORT_TOO_LARGE", "Kết quả vượt giới hạn dòng"],
+  [403, "AUTH_FORBIDDEN", "Bạn không có quyền xuất nhật ký"],
+  [429, "RATE_LIMITED", "Đã đạt giới hạn số lần xuất"],
+] as const)(
+  "shows export HTTP %s without downloading or retrying",
+  async (status, code, message) => {
+    const fetcher = vi.fn<typeof fetch>(async (url) => {
+      if (!String(url).includes("/audit/export?"))
+        return Response.json(auditPage);
+      return Response.json(
+        {
+          type: "about:blank",
+          title: "Fixture",
+          status,
+          code,
+          correlationId: "qa-correlation",
+          detail: "untrusted server detail",
+          instance: "/api/v1/audit/export",
+          timestamp: "2026-11-29T00:00:00Z",
+          retryable: false,
+        },
+        {
+          status,
+          headers: {
+            "X-Correlation-ID": "qa-correlation",
+            ...(status === 429 ? { "Retry-After": "60" } : {}),
+          },
+        },
+      );
+    });
+    const client = createApiClient({ baseUrl: "/api/v1", fetch: fetcher });
+    mount("/staff/audit", client);
+    const reference = screen.getByRole("textbox", { name: "Reference" });
+    fireEvent.change(reference, {
+      target: { value: "TXN538482496MK35UJPYC5V" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Tra cứu" }));
+    fireEvent.change(reference, { target: { value: "not-applied" } });
+    fireEvent.click(screen.getByRole("button", { name: "Xuất nhật ký" }));
+    const dialog = await screen.findByRole("dialog");
+    expect(
+      within(dialog).getByText(
+        "Reference đang áp dụng: TXN538482496MK35UJPYC5V",
+      ),
+    ).toBeTruthy();
+    const download = within(dialog).getByRole("button", { name: "Tải tệp" });
+    fireEvent.click(download);
+    fireEvent.click(download);
+    expect(await within(dialog).findByText(new RegExp(message))).toBeTruthy();
+    expect(within(dialog).getByText("Mã hỗ trợ qa-correlation")).toBeTruthy();
+    expect(within(dialog).queryByText("untrusted server detail")).toBeNull();
+    const exports = fetcher.mock.calls.filter(([url]) =>
+      String(url).includes("/audit/export?"),
+    );
+    expect(exports.map(([url]) => url)).toEqual([
+      "/api/v1/audit/export?format=CSV&maxRows=10000&reference=TXN538482496MK35UJPYC5V",
+    ]);
+    if (status === 403 || status === 429) {
+      expect(
+        (
+          within(dialog).getByRole("button", {
+            name: "Tải tệp",
+          }) as HTMLButtonElement
+        ).disabled,
+      ).toBe(true);
+    }
+  },
+);
+
+it("hands a successful export to the browser once and releases its object URL", async () => {
+  const fetcher = vi.fn<typeof fetch>(async (url) => {
+    if (!String(url).includes("/audit/export?"))
+      return Response.json(auditPage);
+    return new Response('{"auditId":"42"}\n', {
+      headers: {
+        "Content-Type": "application/x-ndjson",
+        "Content-Disposition": 'attachment; filename="audit-fixture.jsonl"',
+      },
+    });
+  });
+  const createObjectURL = vi.fn(() => "blob:qa-export");
+  const revokeObjectURL = vi.fn();
+  vi.stubGlobal(
+    "URL",
+    class extends URL {
+      static createObjectURL = createObjectURL;
+      static revokeObjectURL = revokeObjectURL;
+    },
+  );
+  const saved = vi.fn();
+  vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (
+    this: HTMLAnchorElement,
+  ) {
+    saved(this.download, this.href);
+  });
+
+  mount(
+    "/staff/audit",
+    createApiClient({ baseUrl: "/api/v1", fetch: fetcher }),
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Xuất nhật ký" }));
+  const dialog = await screen.findByRole("dialog");
+  fireEvent.click(within(dialog).getByRole("radio", { name: "JSONL" }));
+  fireEvent.click(within(dialog).getByRole("button", { name: "Tải tệp" }));
+  await screen.findByText("Đã gửi tệp đến trình duyệt để tải xuống.");
+  expect(createObjectURL).toHaveBeenCalledTimes(1);
+  expect(saved).toHaveBeenCalledExactlyOnceWith(
+    "audit-fixture.jsonl",
+    "blob:qa-export",
+  );
+  await waitFor(
+    () => expect(revokeObjectURL).toHaveBeenCalledWith("blob:qa-export"),
+    { timeout: 2500 },
+  );
 });
 
 it("reads only masked accounts for an auditor's exact-ID customer URL", async () => {

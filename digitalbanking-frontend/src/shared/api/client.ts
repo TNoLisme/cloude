@@ -145,9 +145,10 @@ export function createApiClient(config: {
     pending.clear();
   };
 
-  async function request<T = unknown>(
+  async function perform<T>(
     path: string,
-    options: Options = {},
+    options: Options,
+    download?: { contentType: string },
   ): Promise<ApiResponse<T>> {
     if (closed) throw new DOMException("Client disposed", "AbortError");
     // Paths stay inside the configured API base; no absolute URL or traversal.
@@ -193,7 +194,7 @@ export function createApiClient(config: {
     )
       throw new ApiError("CSRF_REQUIRED", emptyMeta());
     const headers = new Headers({
-      Accept: "application/json, application/problem+json",
+      Accept: `${download?.contentType ?? "application/json"}, application/problem+json`,
       "X-Correlation-ID": crypto.randomUUID(),
     });
     if (options.body !== undefined)
@@ -244,6 +245,26 @@ export function createApiClient(config: {
       meta.idempotentReplayed =
         response.headers.get("Idempotent-Replayed") === "true";
       assertCurrent();
+      if (download && response.ok) {
+        const contentType = response.headers
+          .get("Content-Type")
+          ?.split(";", 1)[0]
+          .trim()
+          .toLowerCase();
+        const disposition = response.headers.get("Content-Disposition");
+        if (
+          response.status !== 200 ||
+          contentType !== download.contentType ||
+          !disposition ||
+          !/^attachment\s*;/i.test(disposition)
+        ) {
+          await response.body?.cancel();
+          throw new ApiError("INVALID_RESPONSE", meta);
+        }
+        const blob = await response.blob();
+        assertCurrent();
+        return { ...meta, data: { blob, disposition } as T };
+      }
       if (response.status === 204) return { ...meta, data: undefined as T };
       let data: unknown;
       try {
@@ -275,7 +296,12 @@ export function createApiClient(config: {
   }
   // Retry/poll policy is deliberately owned by approved feature flows.
   return {
-    request,
+    request: <T = unknown>(path: string, options: Options = {}) =>
+      perform<T>(path, options),
+    download: (
+      path: string,
+      options: Pick<Options, "query" | "signal"> & { contentType: string },
+    ) => perform<{ blob: Blob; disposition: string }>(path, options, options),
     invalidate,
     dispose() {
       closed = true;

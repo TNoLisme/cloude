@@ -33,3 +33,12 @@ export function canReadStaffCustomerAccounts(user: User): boolean {
       user.roles.includes("AUDITOR"))
   );
 }
+
+// GAP-12 display gate. The API checks AUDITOR and AUDIT_EXPORT on every request.
+export function canExportAudit(user: User): boolean {
+  return (
+    user.userType === "STAFF" &&
+    !user.roles.includes("CUSTOMER") &&
+    user.roles.includes("AUDITOR")
+  );
+}

@@ -72,6 +72,10 @@ Khi UI đổi, cập nhật component/selector và nội dung tại file này c�
 
 ### Trạng thái tải file và kết quả export
 
+### Audit Export M6 v1 · đã chốt ngày 29/11/2026
+
+Trên danh sách `/staff/audit`, action **Xuất nhật ký** dành cho `AUDITOR`. Hộp xác nhận hiển thị reference đang áp dụng, CSV/JSONL và số dòng tối đa từ 1 đến 10.000, mặc định 10.000. Export dùng filter đã áp dụng từ nút Tra cứu và bỏ tham số phân trang. Trong lúc tải, khóa nút gửi lại và cho dừng chờ. Khi nhận 413, giữ filter và hướng dẫn thu hẹp bộ lọc. Lỗi 403 khóa xuất trong màn hiện hành và hiện mã hỗ trợ, 429 có Retry-After khóa xác nhận đến thời điểm cho phép. FE chuyển file cho trình duyệt khi API trả đúng MIME và attachment có tên hợp lệ. Kết quả [M6 run-02](../../evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md).
+
 ## FE-07-01-MOCK — preview audit ngày 21/11/2026
 
 Mở `/staff/audit?auditPreview=v2` để xem danh sách audit mock, bộ lọc actor/action/outcome/from/to, trạng thái rỗng/chậm/lỗi/403 và phân trang. Nút “Xem chi tiết” tới `/staff/audit/{auditId}?auditPreview=v2` gọi GET chi tiết, hiển thị ID/thời gian/actor/action/entity/outcome/correlation/request ID theo allowlist. Không render beforeState/afterState object tự do. Nút xuất file disabled, có nhãn chờ GAP-12. Layout này là demo, chưa chốt thiết kế cuối; preview độc lập với phiên staff. [[digitalbanking-docs/docs-frontend/evidence/FE-07-01-MOCK/2026-11-21-70eb0ea/run-01.md]].

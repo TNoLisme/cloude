@@ -210,3 +210,10 @@ Lượt này dùng Compose project riêng `banking-qa-m5`, backend18088, SMS1808
 ### CORS của QA5176 — sửa lỗi 403 ngày28/11/2026
 
 Backend `.env` local/ignored của project banking-qa-m5 phải có `APP_CORS_ALLOWED_ORIGINS=http://localhost:5173,https://localhost:8443,http://127.0.0.1:5176`. Sau đổi env, recreate backend bằng compose QA; Vite changeOrigin không xóa header Origin của browser. Mặc định compose chỉ cho localhost5173/httpslocalhost8443 nên request từ127.0.0.1:5176 từng bị403 trước controller dù credential đúng. Không dùng wildcard hoặc tắt CORS/CSRF để sửa. Đã kiểm HTTP có Origin qua Vite: login/OTP/session/accounts/logout đạt và origin ngoài allowlist vẫn403. Evidence M5 run-05; chưa là browser nghiệm thu.
+
+### QA M6 Audit Export
+
+1. Mở `http://127.0.0.1:5176/staff/audit` sau đăng nhập `qa-auditor`. Dùng thông tin đăng nhập của project QA local và lấy OTP cho `0900000024` từ hộp thư SMS QA.
+2. Tra cứu một reference có dữ liệu tổng hợp. Chọn **Xuất nhật ký**, kiểm reference hiển thị trong hộp xác nhận, chọn CSV hoặc JSONL rồi bấm **Tải tệp**. Kiểm trình duyệt nhận attachment đúng phần mở rộng và file có bản ghi trong phạm vi.
+3. Đặt giới hạn 1 với bộ lọc khớp ít nhất hai bản ghi để kiểm hướng dẫn 413. Mở lại bằng `qa-admin` để kiểm nút xuất không xuất hiện. Nếu BE trả 429, chờ đến mốc hiển thị theo `Retry-After` rồi thử lại.
+4. Từ thư mục backend, `node scripts/qa-m6-audit-export.mjs <reference-QA>` kiểm CSV/JSONL, hash C2, 413/400 và Admin 403 qua API. Mỗi lần chạy dùng hạn mức xuất của user QA. [Phiếu M6 run-02](../evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md).

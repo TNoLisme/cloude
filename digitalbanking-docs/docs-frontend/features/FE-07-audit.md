@@ -78,7 +78,7 @@ FE-07-01 trong tracker. Source ReadOnlyPages.tsx cũ chỉ là phần tham khả
 
 ## 12. Vấn đề cần chốt
 
-GAP-07 quyền export khác nhau giữa nguồn, GAP-12 export sync/giới hạn và GAP-10 retention/legal hold. Giá trị 10000 là schema baseline, ngưỡng ngữ nghĩa vẫn được đánh dấu đề xuất tại 07.
+GAP-07 quyền export và GAP-12 đã có quyết định cho lát M6 v1 tại DEC-INT-025. Người phụ trách FE chốt tải trực tiếp `exportAudit` cho Auditor theo filter đang áp dụng, CSV hoặc JSONL, mặc định và tối đa 10.000 dòng. FE dùng permission gate của BE, kiểm MIME/tên attachment và xử lý 413/403/429. File không đi qua cache ứng dụng. Job export/giới hạn khác thuộc `OI-API-11` và retention/legal hold thuộc GAP-10. [M6 run-02](../evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md).
 
 ### FE-07-01-MOCK ngày 21/11/2026
 

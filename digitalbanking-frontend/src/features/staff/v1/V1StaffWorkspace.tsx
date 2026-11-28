@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { AuthResponse } from "../../../shared/auth/contracts";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
 import {
+  canExportAudit,
   canReadStaffCustomerAccounts,
   canReadStaffCustomerProfile,
 } from "../../../shared/auth/feature-policy";
@@ -19,6 +20,7 @@ import {
   fraudStatuses,
 } from "../../fraud/v2/fraud-api";
 import { auditApi } from "../../audit/v2/audit-api";
+import { AuditExportAction } from "../../audit/v1/AuditExportAction";
 import styles from "../../../layouts/AppLayout.module.css";
 
 type User = AuthResponse["user"];
@@ -432,7 +434,15 @@ function FraudRead({ user, client }: { user: User; client: ApiClient }) {
   );
 }
 
-function AuditRead({ user, client }: { user: User; client: ApiClient }) {
+function AuditRead({
+  user,
+  client,
+  ending,
+}: {
+  user: User;
+  client: ApiClient;
+  ending: boolean;
+}) {
   const location = useLocation();
   const navigate = useNavigate();
   const auditId = location.pathname.match(/^\/staff\/audit\/([^/]+)$/)?.[1];
@@ -526,6 +536,13 @@ function AuditRead({ user, client }: { user: User; client: ApiClient }) {
             >
               Tra cứu
             </Button>
+            {!ending && canExportAudit(user) && (
+              <AuditExportAction
+                key={user.userId}
+                client={client}
+                reference={filter}
+              />
+            )}
           </Panel>
           <Panel title="Danh sách">
             {list.isPending && <Spin />}
@@ -559,7 +576,6 @@ function AuditRead({ user, client }: { user: User; client: ApiClient }) {
           </Panel>
         </>
       )}
-      <Button disabled>Xuất bằng chứng · chờ task export</Button>
     </>
   );
 }
@@ -633,7 +649,7 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
             <FraudRead user={user} client={client} />
           )}
           {section === "audit" && mayAudit && (
-            <AuditRead user={user} client={client} />
+            <AuditRead user={user} client={client} ending={ending} />
           )}
           {((section === "customers" && !mayProfile && !mayAccounts) ||
             (section === "approvals" && !mayApprovals) ||

@@ -900,6 +900,12 @@ Kết quả của hai quyết định ở mục này được ghi tại DEC-INT-
 - Transport/controller/form/review/OTP/result nối GAP-02 và guard GAP-09; key/body/OTP chỉ memory. Không thay auth/routing hoặc quyết định server; thu hồi cờ chỉ theo binding terminal hoặc pre-T1 được xác định.
 - Chi tiết management/18-gap08-m5-handoff.md, BE GAP-08-M5-runtime-handoff.md, Security GAP-08-M5-security-review.md và evidence run-04. Đây là chỉ đạo FE, không giả chữ ký trực tiếp BE/Security. Browser/review/merge gate theo kết quả thực tế, chưa merge main.
 
+## DEC-INT-025 — GAP-12 / Audit Export cho M6
+
+- Ngày 29/11/2026, người phụ trách FE chốt qua chat “Chốt GAP-12 theo đề xuất, triển khai Audit Export cho M6”. Dùng `GET /api/v1/audit/export` trả file trực tiếp theo `07. API contracts` §8.6.3, OpenAPI `exportAudit` và runtime BE. CSV mặc định, hỗ trợ JSONL, `maxRows` mặc định và tối đa 10.000. Dùng bộ lọc đã áp dụng, bỏ phân trang. Vượt hạn mức trả 413 và hướng dẫn thu hẹp bộ lọc.
+- Hiển thị thao tác cho Auditor. BE kiểm tra `AUDITOR` và `AUDIT_EXPORT`, ghi `AUDIT_EXPORTED` gồm SHA-256 trước khi trả file. FE kiểm status, MIME, attachment/tên file, chỉ giữ bytes trong bộ nhớ đến lúc giao trình duyệt. Dừng chờ khi rời màn/đổi phiên, tôn trọng Retry-After, thử lại bằng thao tác người dùng.
+- Quyết định trên áp dụng cho lát tích hợp M6 của FE. Phương án job và thay đổi giới hạn thuộc `OI-API-11`, Audit/BE xác nhận nếu mở phạm vi. Kết quả và review tại `docs-frontend/evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md`.
+
 ## DEC-INT-021 — Projection privilege trong AuthResponse v1.1.0
 
 - **Ngày/nguồn chỉ đạo:** 24/11/2026, người phụ trách FE trong chat yêu cầu sửa response backend sau khi được trình bày sai lệch INT-10 và đề xuất giữ đúng OpenAPI v1.1.0. Đây là chỉ đạo triển khai trên nhánh FE–BE; chưa ghi nhận review/phê duyệt riêng của owner BE hoặc Security.

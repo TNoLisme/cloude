@@ -43,3 +43,10 @@ Theo user chốt đề xuất, nối `/customer/transfers/new` với BE `/api/v1
 ### 28/11/2026 — M5 run-05: khắc phục login QA5176
 
 User gửi correlation9af94bcb-a8b6-4278-86ba-3abe43decf5a: BE log POST403 AUTH_FORBIDDEN/UNMATCHED trước controller. Tái hiện có Origin5176→403, defaultlocalhost5173→202; nguyên nhân allowlist env QA thiếu địa chỉ FE đang chạy. Thêm đúng127.0.0.1:5176 vào APP_CORS_ALLOWED_ORIGINS trong `.env` ignored, giữ default, recreate backend QA riêng. Kiểm qua Vite với Origin đúng: login202/OTP200/session200/accounts200/logout204; origin ngoài list403. Không thay app code/contract/quyền hoặc mật khẩu; không đóng gate M5/stress/browser. Evidence M5 run-05.
+### 29/11/2026 · Chuyển từ M5 sang M6
+
+Người dùng yêu cầu ghi lại phần M5 còn mở và chuyển sang M6. Tracker đặt M5 tạm hoãn nghiệm thu, lưu hai ca stress T2, browser và review tại management/19. M6 bắt đầu Audit Export với QA v1. Auditor tải CSV/JSONL 200, SHA-256 và số dòng khớp audit, Admin nhận 403 và ngưỡng thấp trả 413. GAP-12 và UI đang chờ chốt. Phiếu M6 run-01 lưu lệnh và phạm vi kiểm chứng.
+
+### 29/11/2026 · M6 run-02 nối Audit Export
+
+Người phụ trách FE chốt GAP-12 theo phương án tải trực tiếp tại DEC-INT-025. Audit Export v1 đã nối vào danh sách `/staff/audit` cho Auditor. Transport kiểm MIME và attachment, giữ bộ lọc đã áp dụng và xử lý lỗi 403/413/429. QA HTTP xác nhận CSV/JSONL và C2 SHA-256. Còn kiểm tải file trên Chrome và review merge. [M6 run-02](../evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md).
