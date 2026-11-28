@@ -1,5 +1,7 @@
 # OPS-CUSTOMER — Tra cứu và thao tác tài khoản tại quầy
 
+> M4 v1 ngày 27/11/2026: shell staff sau login đã nối GET hồ sơ và tài khoản theo customerId từ `/api/v1`; Operations/Admin xem cả hai, Auditor chỉ đọc tài khoản. Tìm số điện thoại và thao tác ghi tiếp tục khóa. Browser QA toàn bộ M4 đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Phiên bản / ngày | 1.0 / 09/11/2026 |

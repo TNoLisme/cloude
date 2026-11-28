@@ -130,6 +130,7 @@ export function createApiClient(config: {
   baseUrl: string;
   getCsrfToken?: () => string | undefined;
   onSessionExpired?: () => void;
+  onForbidden?: () => void;
   fetch?: typeof fetch;
 }) {
   const base = config.baseUrl.replace(/\/$/, "");
@@ -248,6 +249,7 @@ export function createApiClient(config: {
         const error = new ApiError(data.code, meta, data);
         if (response.status === 401 && data.code === "AUTH_SESSION_EXPIRED")
           config.onSessionExpired?.();
+        if (response.status === 403) config.onForbidden?.();
         throw error;
       }
       return { ...meta, data: data as T };

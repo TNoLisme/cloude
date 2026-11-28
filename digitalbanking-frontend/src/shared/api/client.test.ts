@@ -19,6 +19,27 @@ const baseUrl = "http://localhost/api/v2";
 afterEach(() => vi.useRealTimers());
 
 describe("shared transport primitives (fetch doubles, no business handlers)", () => {
+  it("notifies the staff host on a valid 403 without treating it as session expiry", async () => {
+    const onForbidden = vi.fn();
+    const onSessionExpired = vi.fn();
+    const client = createApiClient({
+      baseUrl: "/api/v1",
+      onForbidden,
+      onSessionExpired,
+      fetch: vi
+        .fn<typeof fetch>()
+        .mockResolvedValue(
+          Response.json(problem("AUTH_FORBIDDEN", 403), { status: 403 }),
+        ),
+    });
+    await expect(client.request("/audit")).rejects.toMatchObject({
+      code: "AUTH_FORBIDDEN",
+      meta: { status: 403 },
+    });
+    expect(onForbidden).toHaveBeenCalledOnce();
+    expect(onSessionExpired).not.toHaveBeenCalled();
+    client.dispose();
+  });
   it("preserves status and original body correlation separately from request headers", async () => {
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
       Response.json(

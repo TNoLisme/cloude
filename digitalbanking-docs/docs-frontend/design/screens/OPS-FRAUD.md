@@ -1,5 +1,7 @@
 # OPS-FRAUD — Cờ rủi ro
 
+> M4 v1 ngày 27/11/2026: shell staff đã nối GET `/api/v1/fraud-flags` với lọc status/severity và phân trang; chi tiết đọc từ item hiện có, quyết định review vẫn khóa. Browser và response có flag đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Phiên bản / ngày | 1.0 / 09/11/2026 |

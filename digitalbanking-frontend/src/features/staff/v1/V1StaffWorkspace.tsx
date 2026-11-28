@@ -1,0 +1,653 @@
+import { useState } from "react";
+import { Alert, Button, Descriptions, Input, Select, Spin } from "antd";
+import { useQuery } from "@tanstack/react-query";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import type { AuthResponse } from "../../../shared/auth/contracts";
+import { ApiError, type ApiClient } from "../../../shared/api/client";
+import {
+  canReadStaffCustomerAccounts,
+  canReadStaffCustomerProfile,
+} from "../../../shared/auth/feature-policy";
+import { isApiId } from "../../../shared/lib/id";
+import { formatMoney } from "../../../shared/lib/money";
+import { Brand, Heading, Panel, date } from "../../../components/shared";
+import { staffCustomerApi } from "../v2/staff-customer-api";
+import { approvalApi } from "../../approvals/v2/approval-api";
+import {
+  fraudApi,
+  fraudSeverities,
+  fraudStatuses,
+} from "../../fraud/v2/fraud-api";
+import { auditApi } from "../../audit/v2/audit-api";
+import styles from "../../../layouts/AppLayout.module.css";
+
+type User = AuthResponse["user"];
+type Props = {
+  auth: AuthResponse;
+  client: ApiClient;
+  logout: () => Promise<void>;
+  ending: boolean;
+};
+const staffKey = (user: User, ...parts: unknown[]) => [
+  "staff-v1",
+  user.userId,
+  [...user.roles].sort().join(","),
+  ...parts,
+];
+const queryOptions = { retry: false as const, staleTime: 0, gcTime: 0 };
+
+function Problem({ error, retry }: { error: unknown; retry: () => void }) {
+  const message =
+    error instanceof ApiError && error.meta.status === 403
+      ? "Bạn không còn quyền xem dữ liệu này."
+      : error instanceof ApiError && error.meta.status === 404
+        ? "Không tìm thấy dữ liệu trong phạm vi được phép."
+        : "Không thể tải dữ liệu. Vui lòng thử lại.";
+  return (
+    <Alert
+      type="error"
+      role="alert"
+      message={message}
+      action={<Button onClick={retry}>Thử lại</Button>}
+    />
+  );
+}
+
+function CustomerRead({ user, client }: { user: User; client: ApiClient }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const customerId =
+    location.pathname.match(/^\/staff\/customers\/([^/]+)$/)?.[1] ?? "";
+  const [inputId, setInputId] = useState(customerId);
+  const valid = isApiId(customerId);
+  const mayProfile = canReadStaffCustomerProfile(user);
+  const mayAccounts = canReadStaffCustomerAccounts(user);
+  const profile = useQuery({
+    queryKey: staffKey(user, "customer", customerId),
+    queryFn: ({ signal }) =>
+      staffCustomerApi.profile(client, customerId, signal),
+    enabled: valid && mayProfile,
+    ...queryOptions,
+  });
+  const accounts = useQuery({
+    queryKey: staffKey(user, "accounts", customerId),
+    queryFn: ({ signal }) =>
+      staffCustomerApi.accounts(client, customerId, signal),
+    enabled: valid && mayAccounts,
+    ...queryOptions,
+  });
+  return (
+    <>
+      <Heading
+        title="Thông tin khách hàng"
+        sub="Tra cứu chỉ đọc theo customerId trong phạm vi quyền của phiên."
+      />
+      <Panel title="Tra cứu theo ID">
+        <label htmlFor="staff-customer-id">Customer ID</label>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+          <Input
+            id="staff-customer-id"
+            value={inputId}
+            onChange={(event) => setInputId(event.target.value)}
+            style={{ maxWidth: 300 }}
+          />
+          <Button
+            type="primary"
+            disabled={!isApiId(inputId)}
+            onClick={() => void navigate(`/staff/customers/${inputId}`)}
+          >
+            Xem
+          </Button>
+        </div>
+        <p role="note">Tìm theo số điện thoại chờ contract BE/BA.</p>
+      </Panel>
+      {customerId && !valid && (
+        <Alert
+          type="warning"
+          role="alert"
+          message="Customer ID không hợp lệ."
+        />
+      )}
+      {valid && mayProfile && (
+        <Panel title="Hồ sơ">
+          {profile.isPending && <Spin />}
+          {profile.isError && (
+            <Problem
+              error={profile.error}
+              retry={() => void profile.refetch()}
+            />
+          )}
+          {profile.data && (
+            <Descriptions
+              column={1}
+              items={[
+                {
+                  key: "id",
+                  label: "Customer ID",
+                  children: profile.data.customerId,
+                },
+                {
+                  key: "name",
+                  label: "Họ tên",
+                  children: profile.data.fullName,
+                },
+                {
+                  key: "phone",
+                  label: "Điện thoại",
+                  children: profile.data.phoneMasked ?? "—",
+                },
+                {
+                  key: "email",
+                  label: "Email",
+                  children: profile.data.emailMasked ?? "—",
+                },
+              ]}
+            />
+          )}
+        </Panel>
+      )}
+      {valid && mayAccounts && (
+        <Panel title="Tài khoản">
+          {accounts.isPending && <Spin />}
+          {accounts.isError && (
+            <Problem
+              error={accounts.error}
+              retry={() => void accounts.refetch()}
+            />
+          )}
+          {accounts.data &&
+            (accounts.data.items.length ? (
+              <ul>
+                {accounts.data.items.map((item) => (
+                  <li key={item.accountId}>
+                    {item.accountNumberMasked} ·{" "}
+                    {formatMoney(item.availableBalance)} · {item.status}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>Không có tài khoản trong phạm vi được phép.</p>
+            ))}
+        </Panel>
+      )}
+    </>
+  );
+}
+
+function ApprovalRead({ user, client }: { user: User; client: ApiClient }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const approvalId = location.pathname.match(
+    /^\/staff\/approvals\/([^/]+)$/,
+  )?.[1];
+  const [page, setPage] = useState(0);
+  const [requestType, setRequestType] = useState<
+    "LIMIT_CHANGE" | "ROLE_CHANGE" | undefined
+  >();
+  const list = useQuery({
+    queryKey: staffKey(user, "approvals", page, requestType),
+    queryFn: ({ signal }) =>
+      approvalApi.list(client, { page, requestType }, signal),
+    enabled: !approvalId,
+    ...queryOptions,
+  });
+  const detail = useQuery({
+    queryKey: staffKey(user, "approval", approvalId),
+    queryFn: ({ signal }) =>
+      approvalApi.detail(client, approvalId ?? "", signal),
+    enabled: !!approvalId && isApiId(approvalId),
+    ...queryOptions,
+  });
+  return (
+    <>
+      <Heading
+        title={approvalId ? "Chi tiết yêu cầu phê duyệt" : "Yêu cầu phê duyệt"}
+        sub="Chỉ hiển thị metadata được phép; thao tác duyệt/từ chối thuộc task sau."
+      />
+      {approvalId ? (
+        <Panel title="Chi tiết">
+          <Button onClick={() => void navigate("/staff/approvals")}>
+            Về danh sách
+          </Button>
+          {!isApiId(approvalId) && (
+            <Alert type="warning" message="Approval ID không hợp lệ." />
+          )}
+          {detail.isPending && isApiId(approvalId) && <Spin />}
+          {detail.isError && (
+            <Problem error={detail.error} retry={() => void detail.refetch()} />
+          )}
+          {detail.data && (
+            <Descriptions
+              column={1}
+              items={[
+                {
+                  key: "id",
+                  label: "Approval ID",
+                  children: detail.data.approvalId,
+                },
+                {
+                  key: "type",
+                  label: "Loại yêu cầu",
+                  children: detail.data.requestType,
+                },
+                {
+                  key: "target",
+                  label: "Đối tượng",
+                  children: `${detail.data.targetType} · ${detail.data.targetId}`,
+                },
+                {
+                  key: "status",
+                  label: "Trạng thái",
+                  children: detail.data.status,
+                },
+                {
+                  key: "maker",
+                  label: "Người tạo",
+                  children: detail.data.maker.displayName,
+                },
+                {
+                  key: "created",
+                  label: "Tạo lúc",
+                  children: date(detail.data.createdAt),
+                },
+                {
+                  key: "correlation",
+                  label: "Correlation ID",
+                  children: detail.data.correlationId,
+                },
+              ]}
+            />
+          )}
+          <Button disabled>Duyệt / từ chối · chờ task ghi</Button>
+        </Panel>
+      ) : (
+        <Panel title="Danh sách">
+          <Select
+            aria-label="Loại yêu cầu"
+            value={requestType ?? "ALL"}
+            style={{ width: 200 }}
+            onChange={(value) => {
+              setRequestType(
+                value === "LIMIT_CHANGE" || value === "ROLE_CHANGE"
+                  ? value
+                  : undefined,
+              );
+              setPage(0);
+            }}
+            options={[
+              { value: "ALL", label: "Tất cả" },
+              { value: "LIMIT_CHANGE", label: "Hạn mức" },
+              { value: "ROLE_CHANGE", label: "Vai trò" },
+            ]}
+          />
+          {list.isPending && <Spin />}
+          {list.isError && (
+            <Problem error={list.error} retry={() => void list.refetch()} />
+          )}
+          {list.data &&
+            (list.data.items.length ? (
+              <ul>
+                {list.data.items.map((item) => (
+                  <li key={item.approvalId}>
+                    <Link to={`/staff/approvals/${item.approvalId}`}>
+                      #{item.approvalId}
+                    </Link>{" "}
+                    · {item.requestType} · {item.status} ·{" "}
+                    {date(item.createdAt)}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>Không có yêu cầu trong phạm vi được phép.</p>
+            ))}
+          <Button disabled={!page} onClick={() => setPage(page - 1)}>
+            Trước
+          </Button>
+          <Button
+            disabled={!list.data || list.data.page.last}
+            onClick={() => setPage(page + 1)}
+          >
+            Sau
+          </Button>
+        </Panel>
+      )}
+    </>
+  );
+}
+
+function FraudRead({ user, client }: { user: User; client: ApiClient }) {
+  const [page, setPage] = useState(0);
+  const [status, setStatus] = useState<
+    (typeof fraudStatuses)[number] | undefined
+  >();
+  const [severity, setSeverity] = useState<
+    (typeof fraudSeverities)[number] | undefined
+  >();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const list = useQuery({
+    queryKey: staffKey(user, "fraud", page, status, severity),
+    queryFn: ({ signal }) =>
+      fraudApi.list(client, { page, status, severity }, signal),
+    ...queryOptions,
+  });
+  const selected = list.data?.items.find((item) => item.flagId === selectedId);
+  return (
+    <>
+      <Heading
+        title="Cờ rủi ro"
+        sub="Danh sách và chi tiết chỉ đọc từ GET fraud-flags."
+      />
+      <Panel title="Bộ lọc">
+        <Select
+          aria-label="Trạng thái cờ"
+          value={status ?? "ALL"}
+          style={{ width: 200 }}
+          onChange={(value) => {
+            setStatus(fraudStatuses.find((item) => item === value));
+            setPage(0);
+            setSelectedId(null);
+          }}
+          options={[
+            { value: "ALL", label: "Tất cả" },
+            ...fraudStatuses.map((value) => ({ value, label: value })),
+          ]}
+        />
+        <Select
+          aria-label="Mức độ"
+          value={severity ?? "ALL"}
+          style={{ width: 200 }}
+          onChange={(value) => {
+            setSeverity(fraudSeverities.find((item) => item === value));
+            setPage(0);
+            setSelectedId(null);
+          }}
+          options={[
+            { value: "ALL", label: "Tất cả" },
+            ...fraudSeverities.map((value) => ({ value, label: value })),
+          ]}
+        />
+      </Panel>
+      <Panel title="Danh sách">
+        {list.isPending && <Spin />}
+        {list.isError && (
+          <Problem error={list.error} retry={() => void list.refetch()} />
+        )}
+        {list.data &&
+          (list.data.items.length ? (
+            <ul>
+              {list.data.items.map((item) => (
+                <li key={item.flagId}>
+                  <Button
+                    type="link"
+                    onClick={() => setSelectedId(item.flagId)}
+                  >
+                    #{item.flagId}
+                  </Button>{" "}
+                  · {item.rule.code} · {item.severity} · {item.status}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>Không có cờ rủi ro trong phạm vi được phép.</p>
+          ))}
+        <Button disabled={!page} onClick={() => setPage(page - 1)}>
+          Trước
+        </Button>
+        <Button
+          disabled={!list.data || list.data.page.last}
+          onClick={() => setPage(page + 1)}
+        >
+          Sau
+        </Button>
+      </Panel>
+      {selected && (
+        <Panel title="Chi tiết cờ rủi ro">
+          <Descriptions
+            column={1}
+            items={[
+              {
+                key: "reference",
+                label: "Reference",
+                children: selected.transferReference,
+              },
+              { key: "rule", label: "Quy tắc", children: selected.rule.code },
+              { key: "severity", label: "Mức độ", children: selected.severity },
+              { key: "status", label: "Trạng thái", children: selected.status },
+              {
+                key: "created",
+                label: "Tạo lúc",
+                children: date(selected.createdAt),
+              },
+              {
+                key: "correlation",
+                label: "Correlation ID",
+                children: selected.correlationId,
+              },
+            ]}
+          />
+          <Button disabled>Quyết định review · chờ task ghi</Button>
+        </Panel>
+      )}
+    </>
+  );
+}
+
+function AuditRead({ user, client }: { user: User; client: ApiClient }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const auditId = location.pathname.match(/^\/staff\/audit\/([^/]+)$/)?.[1];
+  const [page, setPage] = useState(0);
+  const [reference, setReference] = useState("");
+  const [filter, setFilter] = useState("");
+  const list = useQuery({
+    queryKey: staffKey(user, "audit", page, filter),
+    queryFn: ({ signal }) =>
+      auditApi.search(client, { page, reference: filter || undefined }, signal),
+    enabled: !auditId,
+    ...queryOptions,
+  });
+  const detail = useQuery({
+    queryKey: staffKey(user, "audit-detail", auditId),
+    queryFn: ({ signal }) => auditApi.detail(client, auditId ?? "", signal),
+    enabled: !!auditId && isApiId(auditId),
+    ...queryOptions,
+  });
+  return (
+    <>
+      <Heading
+        title="Nhật ký kiểm toán"
+        sub="Tra cứu và xem chi tiết chỉ đọc theo quyền AUDIT_READ."
+      />
+      {auditId ? (
+        <Panel title="Chi tiết">
+          <Button onClick={() => void navigate("/staff/audit")}>
+            Về danh sách
+          </Button>
+          {!isApiId(auditId) && (
+            <Alert type="warning" message="Audit ID không hợp lệ." />
+          )}
+          {detail.isPending && isApiId(auditId) && <Spin />}
+          {detail.isError && (
+            <Problem error={detail.error} retry={() => void detail.refetch()} />
+          )}
+          {detail.data && (
+            <Descriptions
+              column={1}
+              items={[
+                { key: "id", label: "Audit ID", children: detail.data.auditId },
+                {
+                  key: "time",
+                  label: "Thời gian",
+                  children: date(detail.data.occurredAt),
+                },
+                {
+                  key: "action",
+                  label: "Hành động",
+                  children: detail.data.action,
+                },
+                {
+                  key: "outcome",
+                  label: "Kết quả",
+                  children: detail.data.outcome,
+                },
+                {
+                  key: "actor",
+                  label: "Actor",
+                  children: detail.data.actor.role,
+                },
+                {
+                  key: "entity",
+                  label: "Đối tượng",
+                  children: `${detail.data.entity.type} · ${detail.data.entity.id}`,
+                },
+                {
+                  key: "correlation",
+                  label: "Correlation ID",
+                  children: detail.data.correlationId,
+                },
+              ]}
+            />
+          )}
+        </Panel>
+      ) : (
+        <>
+          <Panel title="Bộ lọc">
+            <Input
+              aria-label="Reference"
+              value={reference}
+              onChange={(event) => setReference(event.target.value)}
+              style={{ maxWidth: 320 }}
+            />
+            <Button
+              onClick={() => {
+                setFilter(reference.trim());
+                setPage(0);
+              }}
+            >
+              Tra cứu
+            </Button>
+          </Panel>
+          <Panel title="Danh sách">
+            {list.isPending && <Spin />}
+            {list.isError && (
+              <Problem error={list.error} retry={() => void list.refetch()} />
+            )}
+            {list.data &&
+              (list.data.items.length ? (
+                <ul>
+                  {list.data.items.map((item) => (
+                    <li key={item.auditId}>
+                      <Link to={`/staff/audit/${item.auditId}`}>
+                        #{item.auditId}
+                      </Link>{" "}
+                      · {item.action} · {item.outcome} · {date(item.occurredAt)}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>Không có bản ghi phù hợp.</p>
+              ))}
+            <Button disabled={!page} onClick={() => setPage(page - 1)}>
+              Trước
+            </Button>
+            <Button
+              disabled={!list.data || list.data.page.last}
+              onClick={() => setPage(page + 1)}
+            >
+              Sau
+            </Button>
+          </Panel>
+        </>
+      )}
+      <Button disabled>Xuất bằng chứng · chờ task export</Button>
+    </>
+  );
+}
+
+export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
+  const user = auth.user;
+  const location = useLocation();
+  const mayProfile = canReadStaffCustomerProfile(user);
+  const mayAccounts = canReadStaffCustomerAccounts(user);
+  const mayApprovals =
+    user.userType === "STAFF" &&
+    user.roles.some((role) => role === "OPERATIONS" || role === "ADMIN");
+  const mayFraud =
+    user.userType === "STAFF" &&
+    user.roles.some((role) =>
+      ["OPERATIONS", "ADMIN", "AUDITOR"].includes(role),
+    );
+  const mayAudit = mayFraud;
+  const section = location.pathname.startsWith("/staff/customers")
+    ? "customers"
+    : location.pathname.startsWith("/staff/approvals")
+      ? "approvals"
+      : location.pathname === "/staff/risk"
+        ? "risk"
+        : location.pathname.startsWith("/staff/audit")
+          ? "audit"
+          : "unknown";
+  return (
+    <div className={styles.shell}>
+      <aside className={styles.sidebar}>
+        <Brand compact />
+        <nav aria-label="Điều hướng staff">
+          {(mayProfile || mayAccounts) && (
+            <p>
+              <Link to="/staff/customers">Khách hàng / tài khoản</Link>
+            </p>
+          )}
+          {mayApprovals && (
+            <p>
+              <Link to="/staff/approvals">Yêu cầu phê duyệt</Link>
+            </p>
+          )}
+          {mayFraud && (
+            <p>
+              <Link to="/staff/risk">Cờ rủi ro</Link>
+            </p>
+          )}
+          {mayAudit && (
+            <p>
+              <Link to="/staff/audit">Nhật ký kiểm toán</Link>
+            </p>
+          )}
+        </nav>
+      </aside>
+      <div className={styles.workspace}>
+        <header className={styles.topbar}>
+          <Brand compact />
+          <span>{user.displayName}</span>
+          <Button onClick={() => void logout()} loading={ending}>
+            Đăng xuất
+          </Button>
+        </header>
+        <main className={styles.main}>
+          {section === "customers" && (mayProfile || mayAccounts) && (
+            <CustomerRead user={user} client={client} />
+          )}
+          {section === "approvals" && mayApprovals && (
+            <ApprovalRead user={user} client={client} />
+          )}
+          {section === "risk" && mayFraud && (
+            <FraudRead user={user} client={client} />
+          )}
+          {section === "audit" && mayAudit && (
+            <AuditRead user={user} client={client} />
+          )}
+          {((section === "customers" && !mayProfile && !mayAccounts) ||
+            (section === "approvals" && !mayApprovals) ||
+            (section === "risk" && !mayFraud) ||
+            (section === "audit" && !mayAudit) ||
+            section === "unknown") && (
+            <Alert
+              type="error"
+              role="alert"
+              message="Bạn không có quyền mở khu vực này."
+            />
+          )}
+        </main>
+      </div>
+    </div>
+  );
+}

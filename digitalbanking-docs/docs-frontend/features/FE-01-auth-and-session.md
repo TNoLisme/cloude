@@ -1,5 +1,7 @@
 # FE-01 — Xác thực và phiên
 
+> M4 v1 ngày 27/11/2026: phiên staff Operations/Admin/Auditor được điều hướng vào khu vực staff chỉ đọc; role ở FE chỉ quyết định menu/route, GET vẫn do BE gate. 403 từ BE loại cache staff, 401 quay lại đăng nhập; logout/đổi phiên xóa cache và hủy request. Browser M4 đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-01 |

@@ -186,3 +186,9 @@ Trong dev mock đã bật, mở `/customer/transfers/new?transferPreview=v2`. Ch
 
 Trong dev mock đã bật, mở `/admin/roles?rolePreview=v2`. Chọn một trong bốn thao tác role/privilege, đổi role hoặc xem đặc quyền CHECKER, nhập lý do và bấm “Kiểm tra yêu cầu”. `4002` là user ID tổng hợp cố định; nút “Tạo yêu cầu” bị khóa. Panel dưới dùng GET `listApprovals` lọc `ROLE_CHANGE` từ MSW, có chọn kịch bản dữ liệu mẫu/rỗng/chậm/lỗi và liên kết sang preview approval chỉ đọc. Không có POST role/approval hoặc fallback BE. Preview độc lập, không chứng minh quyền phiên hay step-up. [[digitalbanking-docs/docs-frontend/evidence/FE-08-01-MOCK/2026-11-21-cd07f27/run-01.md]].
 > Đồng bộ 23/11/2026: mock `/api/v1/auth/login` trả session 200 tức thì đã bỏ vì BE v1.1.0 yêu cầu MFA. Request v1 login chưa có handler sẽ fail closed; preview session fixture và mock auth v2 vẫn phục vụ xem UI, không chứng minh BE. Chi tiết [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-V1/2026-11-23-282de76/run-01.md]].
+
+## M4 — kiểm staff GET trên BE v1 cục bộ
+
+Chạy FE với `VITE_API_MODE=api`, `VITE_API_BASE_URL=/api/v1` và Vite proxy trỏ BE QA v1; không bật MSW. Đăng nhập tài khoản QA tổng hợp bằng MFA qua SMS fixture. OPERATIONS/ADMIN mở `/staff/approvals` sau login, AUDITOR mở `/staff/audit`. Menu staff gồm customer/account exact-ID, approval metadata, fraud list/item và audit list/detail theo role; BE vẫn quyết định quyền từng GET. Nhập `customerId` fixture có thật để xem hồ sơ/tài khoản; không dùng số điện thoại. Đăng xuất và đăng nhập role khác để kiểm cache/route. Không ghi mật khẩu, OTP hoặc cookie vào tài liệu/screenshot.
+
+Lát đọc này chưa có phone search, approval/fraud mutation hoặc audit export. QA script và kết quả từng lần chạy nằm tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]]; chỉ coi M4 đạt khi browser critical flow và dữ liệu có scope/masking được ghi pass, không suy từ fixture/list rỗng.

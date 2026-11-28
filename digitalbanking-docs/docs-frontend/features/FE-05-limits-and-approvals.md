@@ -1,5 +1,7 @@
 # FE-05 — Hạn mức và quy trình phê duyệt
 
+> M4 v1 ngày 27/11/2026: staff Operations/Admin đã có route list/detail approval chỉ đọc qua GET v1; UI chỉ render metadata có schema, không render payload/result và không gửi quyết định. Browser/detail có dữ liệu còn đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-05 |

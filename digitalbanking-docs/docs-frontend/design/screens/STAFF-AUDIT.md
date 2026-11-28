@@ -1,5 +1,7 @@
 # STAFF-AUDIT — Nhật ký kiểm toán
 
+> M4 v1 ngày 27/11/2026: shell staff đã nối GET danh sách và chi tiết `/api/v1/audit`; chỉ hiển thị metadata, export vẫn khóa. Browser, masking và correlation đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Phiên bản / ngày | 1.0 / 09/11/2026 |

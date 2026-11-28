@@ -8,6 +8,14 @@ export function canOpenCustomerDashboard(user: User): boolean {
   return user.userType === "CUSTOMER" && user.roles.includes("CUSTOMER");
 }
 
+export function canOpenStaffWorkspace(user: User): boolean {
+  return (
+    user.userType === "STAFF" &&
+    !user.roles.includes("CUSTOMER") &&
+    user.roles.some((role) => ["OPERATIONS", "ADMIN", "AUDITOR"].includes(role))
+  );
+}
+
 export function canReadStaffCustomerProfile(user: User): boolean {
   return (
     user.userType === "STAFF" &&

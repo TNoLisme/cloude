@@ -1,5 +1,7 @@
 # FE-07 — Audit và bằng chứng tra soát
 
+> M4 v1 ngày 27/11/2026: khu vực staff đã nối GET audit list/detail chỉ đọc qua v1; export khóa. QA browser, masking và correlation đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-07 |

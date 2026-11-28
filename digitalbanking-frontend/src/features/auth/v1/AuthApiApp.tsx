@@ -14,12 +14,15 @@ import { createV1CustomerReadApi } from "../../accounts/v1/customer-read-api";
 import { V1CustomerDashboard } from "../../accounts/v1/V1CustomerDashboard";
 import { createV1HistoryReadApi } from "../../history/v1/history-read-api";
 import { createV1LimitsReadApi } from "../../limits/v1/limits-read-api";
+import { createApiClient } from "../../../shared/api/client";
+import { canOpenStaffWorkspace } from "../../../shared/auth/feature-policy";
+import { V1StaffWorkspace } from "../../staff/v1/V1StaffWorkspace";
 
 const v1Path = (path: string) => path;
 
 /** Real v1 auth entry. No MSW, fixture state, bearer or refresh endpoint. */
 export function AuthApiApp() {
-  const [{ controller, reader, history, limits }] = useState(() => {
+  const [{ controller, reader, history, limits, staff }] = useState(() => {
     const baseUrl = import.meta.env.VITE_API_BASE_URL || "/api/v1";
     const reader = createV1CustomerReadApi({
       baseUrl,
@@ -33,6 +36,14 @@ export function AuthApiApp() {
       baseUrl,
       onSessionExpired: () => controller.restartLogin(),
     });
+    const staff = createApiClient({
+      baseUrl,
+      onSessionExpired: () => controller.restartLogin(),
+      onForbidden: () => {
+        void queryClient.cancelQueries({ queryKey: ["staff-v1"] });
+        queryClient.removeQueries({ queryKey: ["staff-v1"] });
+      },
+    });
     const controller = createV1Session({
       baseUrl,
       sync: browserSessionSync(),
@@ -40,6 +51,7 @@ export function AuthApiApp() {
         reader.invalidate();
         history.invalidate();
         limits.invalidate();
+        staff.invalidate();
         void queryClient.cancelQueries();
         queryClient.clear();
         transferFlow.getState().clear();
@@ -47,7 +59,7 @@ export function AuthApiApp() {
         legacySession.getState().clear();
       },
     });
-    return { controller, reader, history, limits };
+    return { controller, reader, history, limits, staff };
   });
   useEffect(
     () => () => {
@@ -55,14 +67,16 @@ export function AuthApiApp() {
       reader.dispose();
       history.dispose();
       limits.dispose();
+      staff.dispose();
     },
-    [controller, reader, history, limits],
+    [controller, reader, history, limits, staff],
   );
   return (
     <BrowserRouter>
       <V2AuthFlow
         session={controller}
         customerDashboard
+        staffDashboard
         pathFor={v1Path}
         renderFrame={(content) => <AuthSplitLayout>{content}</AuthSplitLayout>}
         renderAuthenticated={(auth, logout, ending) =>
@@ -72,6 +86,13 @@ export function AuthApiApp() {
               reader={reader}
               history={history}
               limits={limits}
+              logout={logout}
+              ending={ending}
+            />
+          ) : canOpenStaffWorkspace(auth.user) ? (
+            <V1StaffWorkspace
+              auth={auth}
+              client={staff}
               logout={logout}
               ending={ending}
             />
