@@ -99,4 +99,23 @@ FE-03-01 và FE-03-02 trong [[digitalbanking-docs/docs-frontend/management/03-wo
 
 ## 12. Vấn đề cần chốt
 
-GAP-02 recipient lookup/UX, GAP-08 binding, GAP-09 reload khi chưa có reference. Ngưỡng/TTL cấu hình giữ trạng thái của 07. GAP-01 cho PIN legacy. Tất cả quyết định ở tracker.
+**28/11/2026 — GAP-09 theo ủy quyền FE / DEC-INT-023:** giữ GET transfer reference và history hiện có, không thêm BE lookup-by-key. Guard localStorage chỉ cờ 1 không dữ liệu, không TTL, giữ qua reload/logout; key/payload/reference/user/PII không persist. UI /customer/transfers/recovery cho GET thủ công, history link và kết thúc đối chiếu bằng khai báo user đã xác định outcome; không xem empty history/404/timeout là FAILED, không tự resend. Reference tin cậy của live attempt + terminal GET mới tự gỡ cờ; reload làm mất binding nên không tự clear theo dòng lịch sử bất kỳ. GAP-08 bắt buộc dùng guard trước callback POST và cấp reference từ đúng response; chưa wire mutation thì không tuyên bố FET-07/M5 E2E đạt. Quyết định chi tiết management/17; kết quả thực tế M5/run-03.
+
+**28/11/2026 — GAP-02 đã chốt phương án qua chat FE (DEC-INT-022):** bổ sung `resolveTransferRecipient` POST /api/v1/transfer-recipients/resolve, full name theo ngoại lệ Security, số che/last4, quota PostgreSQL 10/user/phút và 30/IP/phút. Lát FE v1 tại /customer/transfers/new chỉ xác minh/xem lại người nhận; sửa số nhận hoặc đóng flow xóa tên/kết quả, bỏ response cũ. Không persist hoặc đưa tên vào Query cache/URL/log. Lỗi 422 dùng thông báo chung; 429 tôn trọng Retry-After. Nút gửi giữ khóa GAP-08/09; không đổi behavior createTransfer hoặc mock v2. Handoff BE/Security và kết quả thực tế tại management/15,16 và evidence M5/run-02.
+
+GAP-02 và GAP-09 đã có quyết định FE theo cập nhật 28/11 phía trên; kiểm chứng tích hợp còn theo tracker. GAP-08 binding/response/retry và toàn luồng submit còn mở. Ngưỡng/TTL giữ theo 07; GAP-01 cho PIN legacy vẫn độc lập. Không coi quyết định thiết kế là nghiệm thu runtime/browser.
+
+## 13. Đối chiếu nguồn mới ngày 17/11/2026
+
+Mô tả 200 replay ở mục 4 phản ánh baseline YAML trước audit. Main 07 yêu cầu replay nguyên status/body; DEC-TRF-004/005/012 và YAML dev2/rework đã chọn replay 201/422, nonterminal 409 + Retry-After, TTL tối thiểu 24h từ terminal, correlation body gốc/header hiện tại và customer source-or-destination ownership. Đây chưa phải quyết định đổi contract FE/mock v2 hoặc bằng chứng runtime. Trước migration phải xác nhận snapshot/version và đồng bộ máy đọc/test theo bước 0 tại [[digitalbanking-docs/docs-frontend/management/05-fe-be-contract-handoff.md]]; không tiếp tục dùng mô tả 200 làm căn cứ bất chấp nguồn mới. Các phần unknown/reload, staff scope và integration chờ input BE Q-01..05 và quyết định FE tương ứng ở handoff mục 4.2, sau phản hồi BE.
+
+## 14. FE-03-01-MOCK ngày 21/11/2026
+
+Theo yêu cầu tiếp tục task, preview độc lập `/customer/transfers/new?transferPreview=v2` chỉ làm form và bước kiểm tra. Tài khoản nguồn đọc từ `GET /api/v2/accounts` fixture tổng hợp, chỉ cho chọn account ACTIVE/VND. Destination là accountNumber theo schema 6–20 chữ số; Money phải đúng hai số lẻ và >0 theo FE-03, description tối đa255; không áp min/max cũ. Review hiển thị dữ liệu người dùng nhập và nhãn người nhận **chưa xác minh**. Nút gửi bị khóa; không có POST `/transfers`, key, OTP, 428, result hay recovery mock. GAP-02/08/09 và bản handoff BE v1/v2 còn mở; preview không chứng minh ownership, balance/limit hoặc ledger. [[digitalbanking-docs/docs-frontend/evidence/FE-03-01-MOCK/2026-11-21-fb0db95/run-01.md]].
+# Cập nhật tích hợp M5 — 28/11/2026
+
+DEC-INT-024 / management/18 là trạng thái mới hơn những ghi chú trước đó về gửi lệnh còn khóa ở v1. Dashboard API v1 đã nối M5TransferPage: own/intra-bank, recipient resolve, GET accounts/limits, review, POST, 428 OTP, same-key continuation/retry, terminal receipt và GAP-09 guard/GET. Mock v2/legacy không đổi phạm vi.
+
+Retry chỉ thủ công tối đa 3 lần/15 phút monotonic; OTP continuation không tính retry lỗi. Không thêm ngưỡng tiền FE; server quyết định eligibility/limit/fraud. Unknown/reload không tạo key mới, không persist PII/key/body/reference/OTP. `202` chỉ phòng vệ, runtime chưa phát. Tiêu chí đóng FE-03-01/02/M5 vẫn cần browser critical flow, invariant và review; không suy API hoặc component pass thành nghiệm thu. Kết quả/lệnh thực tế tại evidence FE-REL-V1-M5/2026-11-28-b368888/run-04.md.
+
+29/11/2026 — form v1 hướng dẫn định dạng Money tại ô số tiền và báo lỗi sau khi rời ô. FET-04 bao gồm thao tác nhập `20000`, thấy lỗi và nút xem lại khóa, sau đó sửa thành số tiền hợp lệ với hai chữ số thập phân. Evidence M5 `2026-11-29-b368888/run-06.md`.

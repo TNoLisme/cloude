@@ -50,8 +50,7 @@ public class SessionViewService {
                     .filter(active -> "ACTIVE".equals(active.status()))
                     .orElseThrow(SessionViewService::sessionExpired);
             // Actor chỉ từ snapshot; roles/privileges đã được SPI nạp từ RBAC seed theo request.
-            List<String> roles = snapshot.authorities().stream().filter(a -> a.startsWith("ROLE_"))
-                    .map(a -> a.substring("ROLE_".length())).sorted().toList();
+            List<String> roles = SessionRoleProjection.publicRoles(snapshot.authorities());
             Set<String> privileges = snapshot.authorities().stream()
                     .filter(a -> !a.startsWith("ROLE_")).collect(java.util.stream.Collectors.toUnmodifiableSet());
             String rawCsrfToken = freshToken();

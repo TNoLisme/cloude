@@ -93,6 +93,9 @@ public class SecurityFilterChainConfig {
                                 .hasAuthority("ACCOUNT_READ_SELF")
                         .requestMatchers(HttpMethod.GET, "/api/v1/accounts/*").hasAnyAuthority("ACCOUNT_READ_SELF", "ACCOUNT_READ")
                         .requestMatchers(HttpMethod.POST, "/api/v1/transfers").hasAuthority("TRANSFER_CREATE")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/transfer-recipients/resolve")
+                                .access(AuthorizationManagers.allOf(AuthorityAuthorizationManager.hasRole("CUSTOMER"),
+                                        AuthorityAuthorizationManager.hasAuthority("TRANSFER_CREATE")))
                         .requestMatchers(HttpMethod.GET, "/api/v1/transfers/*", "/api/v1/transactions", "/api/v1/transactions/*")
                                 .hasAnyAuthority("TRANSACTION_READ_SELF", "TRANSACTION_READ")
                         .requestMatchers(HttpMethod.GET, "/api/v1/limits").hasAuthority("LIMIT_READ_SELF")

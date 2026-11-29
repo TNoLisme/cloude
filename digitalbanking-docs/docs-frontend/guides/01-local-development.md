@@ -1,5 +1,18 @@
 # Chạy local, debug và giao ước build
 
+> Tích hợp v1 25/11/2026: `dev:api` bật auth và ba GET customer thật qua proxy cùng origin (`http://localhost:5173`, lưu ý `127.0.0.1:5173` bị CORS 403 do `APP_CORS_ALLOWED_ORIGINS` mặc định là `http://localhost:5173,https://localhost:8443`); sau khi sửa projection `AuthResponse.user.privileges` (`INT-10` / `DEC-INT-021`), luồng browser E2E customer (OTP → `/customer` → `/customer/accounts/:accountId` → `/customer/profile` → reload → logout) đã chạy đạt trên QA local và UI M2 được người phụ trách FE chốt ngày 25/11/2026. Chờ review BE/Security trước khi merge `main`. Xem [[digitalbanking-docs/docs-frontend/evidence/FE-BE-INT-10/2026-11-24-ce0d36e/run-01.md]].
+
+> Tích hợp v1 24/11/2026: `dev:api` bật auth và ba GET customer thật qua proxy cùng origin; sau OTP customer vào `/customer`, `/customer/profile`, `/customer/accounts/:accountId`. BE QA `740ab5f` hiện trả permission code trong `AuthResponse.user.privileges` trái `PrivilegeCode` OpenAPI v1.1.0, nên browser chặn response sau OTP (INT-10). Không nới parser hoặc coi đây là bản demo đã nghiệm thu. Xem [[digitalbanking-docs/docs-frontend/evidence/FE-02-01-V1-API/2026-11-24-eb4e2e7/run-01.md]].
+
+> FE-02-01 ngày18/11: đã có preview customer v2 riêng theo chốt user tại `/customer?customerPreview=v2`; mock fixture được seed cho preview và không chứng minh API thật. Xem chi tiết tại [[digitalbanking-docs/docs-frontend/evidence/FE-02-01/2026-11-18-b9ba604/run-02.md]].
+
+## FE-02-01 — Xem customer mock riêng
+
+Chạy `pnpm dev:mock --port 5174` từ digitalbanking-frontend rồi mở `http://127.0.0.1:5174/customer?customerPreview=v2`. Đây là viewer fixture riêng, không phải trang đích sau login: dùng sidebar/nút mobile chuyển tài khoản/hồ sơ, “Xem chi tiết tài khoản” mở detail và quay lại. Mở “Điều khiển bản xem thử” chọn dữ liệu mẫu/rỗng/tải chậm/lỗi dịch vụ; hai nút fixture403 (account3002 của customer khác) và404 (account9999) giúp xem lỗi. Chuyển về Dữ liệu mẫu để xem bình thường; link auth v2 dẫn bản login/session riêng.
+
+Fixture seed chỉ có customer tổng hợp, không dùng dữ liệu thật. Không cung cấp PIN/transfer/history, role staff hay backend session/security. Nếu mở trực tiếp detail, giữ query `customerPreview=v2`. Không tự suy diễn browser/mock là bằng chứng ownership server; xem result và phiếu chạy để biết các kiểm tra, giới hạn và lỗi còn theo dõi.
+
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-LOCAL |
@@ -81,3 +94,126 @@ SPA build tạo dist theo công cụ đã chốt. Handoff cho Cloud gồm commit
 ## 8. Cập nhật design khi làm UI
 
 Mở file của Screen ID tại [[digitalbanking-docs/docs-frontend/design/README.md]] trước khi sửa UI. Khi tạo màn chưa có code, điền khung mô tả trong file đã tạo. Khi sửa màn đã có code, cập nhật phần component/style/state/responsive và nguồn commit, ghi PR/evidence theo [[digitalbanking-docs/docs-frontend/design/README.md#UI-DOC-01 — Cập nhật theo màn hình]].
+
+## 9. Preview mock được cung cấp ngày 13/11/2026
+
+Node 22.14.0, pnpm 10.34.9, Vite 7.3.8, Ant Design 5.26.7; các dependency được pin trong package/lockfile của digitalbanking-frontend. Chạy `pnpm install --frozen-lockfile`, sau đó `pnpm dev:mock --port 5174`; mở http://127.0.0.1:5174/customer và dùng thanh chọn màn/trạng thái. `pnpm dev` cũng mặc định mock. Từ FE-01-01-V1-API, `pnpm dev:api` mở entry auth v1, không khởi động MSW/legacy; API/browser QA chưa nghiệm thu.
+
+## FE-01-01-V1-API — chạy auth với BE QA local
+
+BE QA dùng `compose.yaml` và `compose.qa.yaml` theo [[digitalbanking-docs/docs-backend/deployment/qa-backend-local.md]], profile `local`, API mặc định `http://localhost:18080/api/v1`. Cần Docker Engine chạy và cấu hình QA/secret dùng một lần theo tài liệu BE. Từ `digitalbanking-frontend`, dùng Node/pnpm đúng phiên bản project, đặt `API_PROXY_TARGET=http://localhost:18080`, `VITE_API_BASE_URL=/api/v1`, `VITE_ENABLE_MOCKS=false`, rồi chạy `pnpm dev:api`; mở `/login` trên cùng hostname với API/proxy. Không nhập tài khoản thật vào local QA. Trong phiên chat 23/11/2026 Docker Engine chưa kết nối, nên đây là hướng dẫn tái lập, chưa phải kết quả browser đã đạt.
+
+Entry v1 gọi `POST /auth/login` nhận `202 LOGIN_NEW_DEVICE`, verify OTP qua `POST /auth/otp/verify`, bootstrap/reload qua `GET /auth/session` lấy CSRF mới và logout `POST /auth/logout` với `X-CSRF-Token`. Cookie `DB_SESSION` do BE cấp/xóa và browser gửi qua `credentials: include`; FE không đọc cookie hoặc lưu token. Màn sau login hiện là phiên metadata chung; customer dashboard v1 sẽ nối ở FE-02-01-API. Bản mock v2 vẫn xem riêng ở `?authPreview=v2` trong `dev:mock`.
+
+Người dùng đã duyệt fixture chỉ xem và khóa thao tác thiếu contract. MSW đáp ứng auth/account theo YAML mới; adapter UI tách biệt cho source cũ chưa đồng bộ, không bổ sung contract BE. Không cần đăng nhập; persona tổng hợp chỉ phục vụ xem bố cục. Form legacy bị khóa, không nhập thông tin thật. Staff lookup có fixture sau khi nhập 0900000123; các nút ghi bị khóa.
+
+Scripts hiện có: typecheck, test, api:generate/check, format/check, build/preview. Đã bổ sung lint/check trong FE-FND-01-TOOLING; chưa có test:e2e, RHF/Zod mới dùng cho thanh preview; không coi các task cha đã hoàn thành. Xem README package và [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-MOCK/2026-11-13-c1760f1/run-01.md]].
+
+## 10. Gate nền tảng FE-FND-01-TOOLING
+
+`pnpm lint` chạy ESLint 10.14.0 với recommended JS/TypeScript, rules-of-hooks và exhaustive-deps, zero warnings. Generated types và MSW worker không được lint thủ công. `pnpm check` chạy lần lượt lint → typecheck → api:check → format:check → test → build và dừng nếu có lỗi. Các script format bao gồm eslint.config.js. Node engine yêu cầu tối thiểu 22.14.0 và dưới 23, khớp .node-version/CI.
+
+Workflow `.github/workflows/frontend.yml` dùng Actions pin SHA, Node từ .node-version, pnpm từ packageManager, `pnpm install --frozen-lockfile` và `pnpm check`; trigger PR hoặc push frontend/main có thay đổi FE/OpenAPI/workflow. Chưa chạy trên GitHub trong lần này. Browser E2E/API thật và các GAP scope/security vẫn là gate riêng. Chi tiết clean install ở [[digitalbanking-docs/docs-frontend/evidence/FE-FND-01/2026-11-14-cfde9ad/run-01.md]].
+
+## Shared client/session mock v2 — 17/11/2026
+
+Phần mới FE-FND-02-CLIENT-SESSION (17/11/2026) hiện là module nền tảng, chưa thay route preview. Chạy tập trung từ digitalbanking-frontend: `node node_modules/vitest/vitest.mjs run src/shared/api/client.test.ts src/shared/auth`. Full gate dùng scripts package theo quy trình hiện hành. [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-CLIENT-SESSION/2026-11-17-6bceb5d/result.md]] ghi kết quả, code và giới hạn. Không dùng dev:api để chứng minh controller v2 đã tích hợp; runtime v2 vẫn cần readiness BE/Security.
+
+## FE-01-01 — xem login/session mock v2 (17/11/2026)
+
+Từ `digitalbanking-frontend`, chạy `pnpm dev:mock --port 5174`, mở `http://127.0.0.1:5174/login?authPreview=v2`. Lần chạy này Vite báo ready tại port5174 và HTTP local được kiểm tra; công cụ browser tích hợp timeout và native Chrome approval timeout nên chưa xác nhận UI trong browser. Nếu port bận, dùng đúng port Vite báo. Link “Xem đăng nhập v2” cũng có ở thanh viewer cũ. Đây là mode dev mock riêng; `dev:api` và build production chưa nối UI v2.
+
+| Cách thử | Kết quả fixture dự kiến, cần review browser |
+|---|---|
+| fixture-customer / fixture-only | Login200, màn “Phiên hiện tại”, chỉ metadata và logout |
+| fixture-mfa / fixture-only | Login202, OTP ban đầu123456; nút “Xem mã OTP fixture” trên toolbar lấy mã hiện tại |
+| Nhập000000 | OTP sai; resend tạo mã fixture mới, mã cũ không còn hợp lệ, attempts giữ theo server fixture |
+| fixture-invalid / fixture-only | Credential401, giữ username/xóa password |
+| fixture-locked / fixture-only | Account423 |
+| Toolbar → Chưa đăng nhập / Khôi phục fixture đã đăng nhập | Mở lại kịch bản rõ ràng, reset fixture của preview |
+| Toolbar → Khôi phục chậm / Lỗi khôi phục phiên | Loading1500ms hoặc503 một lần; retry rõ ràng/đến login |
+| Toolbar → Lỗi logout máy chủ → login rồi logout |503 một lần; clear UI/flag, báo chưa xác nhận máy chủ; kiểm tra lại phiên có thể khôi phục trong cùng trang |
+| Toolbar → OTP đã hết hạn → fixture-mfa | Challenge hết hạn, khóa verify/resend, còn đăng nhập lại |
+
+Chọn dropdown rồi “Mở kịch bản”. Mã/password trên là dữ liệu tổng hợp, không dùng thông tin thật. Toolbar OTP nằm ngoài flow sản phẩm. Username khác hợp lệ cũng dùng cùng session tổng hợp; đây không phải authentication thực. Fixture TTL/attempts/các lỗi dùng để xem trạng thái, không tự chốt policy còn mở.
+
+Theo chốt người phụ trách FE17/11, key duy nhất `digitalbanking.fixture.v2.signedIn` có giá trị `1` trong sessionStorage giúp reload dựng lại fixture; xóa khi logout. Không chứa user/password/OTP/CSRF/token; nếu storage bị chặn thì chỉ dùng memory. Challenge không persist. BroadcastChannel fixture chỉ “signed-in/signed-out”, channel session chỉ “invalidate”; tab khác clear UI, dùng “Kiểm tra lại phiên” để đối chiếu fixture. Chưa kiểm chứng ordering/đa tab bằng browser; không coi đây là session/cookie thật hay policy v1/v2 coexistence.
+
+Kiểm tra tự động: `pnpm check`; tập trung: `pnpm test src/features/auth/v2 src/shared/auth/mfa.test.ts src/mocks/v2-auth-persistence.test.ts src/mocks/AuthPreview.test.tsx`. Browser checklist và kết quả chi tiết: [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-17-6bceb5d/result.md]]. Không đổi backend baseline, không đóng readiness runtime v2/GAP-05/07/04 và không nghiệm thu FE-01-01 từ mock.
+
+Cập nhật18/11/2026: browser17/11 đã hiển thị login và màn phiên chung sau reload; lỗi first-load đã thêm gate chờ ServiceWorker.controller trước mount. Bản sửa chưa retest browser do IAB18/11 không attach được. Các giới hạn browser nêu trên tiếp tục mở; kết quả cuối ở [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-17-6bceb5d/result.md]].
+
+### Xem bố cục mới theo ảnh18/11
+
+URL vẫn `/login?authPreview=v2`. Form mới dùng hình trái/logoDB và Digital Banking bên phải; mobile ẩn hình. Thanh chọn kịch bản/OTP fixture được thu gọn: mở “Điều khiển bản xem thử” ở góc dưới trái trước khi chọn scenario hoặc lấy mã sau resend. User/password/OTP thử và API version không đổi. Có browser smoke login/reload/logout và ảnh1440/768/360 tại [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-18-6bceb5d/layout-result.md]]; chưa phải full browser/security acceptance.
+
+
+### Cập nhật ngày 18/11/2026 — CUSTOMER sau đăng nhập
+
+Người phụ trách FE chốt trong chat: “tôi muốn sau khi đăng nhập thành công thì vào phần dashboard của customer, và trên màn hình chính của customer thì bỏ phần hiển thị trạng thái hoạt động của tài khoản ( đang hoạt động )”. Quyết định này thay thế phần giữ màn phiên chung sau login **đối với CUSTOMER**: trong preview auth v2, người dùng có userType và role CUSTOMER đến tổng quan `/customer?authPreview=v2`, dùng cùng controller phiên; không seed phiên customer riêng. Màn tổng quan không hiển thị status tài khoản; chi tiết vẫn đọc status theo contract. Vai trò khác giữ màn phiên chung; chưa chốt mapping GAP-07. Preview riêng vẫn tồn tại. Bản mock đang chờ review, không chứng minh runtime v2 hay quyền/ownership BE. Chi tiết: [[digitalbanking-docs/docs-frontend/evidence/FE-02-01/2026-11-18-b9ba604/run-03.md]].
+
+
+### Run-04 ngày 18/11/2026 — trang chủ customer theo ảnh tham khảo
+
+Theo yêu cầu người phụ trách FE trong chat 18/11, trang chủ mock dùng topbar thương hiệu/lời chào, sidebar trắng với icon và vùng active kiểu ảnh tham khảo. Menu chỉ có Trang chủ, Thông tin tài khoản và Hồ sơ của tôi, là các màn v2 đã nối trong FE-02-01. Nội dung chính hiển thị masked account, số dư khả dụng/asOf và thông tin tài khoản đọc từ GET /accounts; không dựng lãi suất, thẻ, vay, hóa đơn, khuyến mãi hoặc số liệu tổng hợp không có nguồn. Transfer/history có contract nhưng UI v2 thuộc task khác nên chưa mở menu ở đây. Dashboard tiếp tục không có nhãn trạng thái; màn chi tiết vẫn hiển thị status. Browser mock đã xem tại `/customer?authPreview=v2`; ảnh và giới hạn ở [[digitalbanking-docs/docs-frontend/evidence/FE-02-01/2026-11-18-b9ba604/run-04.md]]. Chờ review UI, không khẳng định API thật.
+
+
+## FE-04-01-MOCK — demo customer ngày 19/11/2026
+
+Theo yêu cầu người phụ trách FE ngày 18/11 và tiếp tục ngày 19/11, đã dựng demo CUSTOMER đọc danh sách `/transactions` và chi tiết `/transactions/{reference}` theo v2 FE/mock: status/account/direction/from-to/min-max/page20, masked counterparty, Money string, loading/empty/error và 403/404. `sort` dùng mặc định server theo chốt trong chat ngày 18/11: “Dùng thứ tự mặc định, chờ BE (đề xuất)”; whitelist sort của endpoint vẫn cần BE xác nhận trước bộ chọn. Không triển khai staff scope, transfer mutation/recovery hoặc kết luận quyền BE từ fixture. UI demo còn sửa sau, không ghi duyệt UI. Kết quả và giới hạn tại [[digitalbanking-docs/docs-frontend/evidence/FE-04-01-MOCK/2026-11-18-b9ba604/run-01.md]].
+
+## FE-05-02-MOCK — preview approval chỉ đọc
+
+Trong dev mock đã bật, mở `/staff/approvals?approvalPreview=v2` để xem danh sách và `/staff/approvals/8001?approvalPreview=v2` để xem chi tiết fixture. Đây là preview staff độc lập, không chứng minh session/quyền BE. Thanh kịch bản cho dữ liệu mẫu/rỗng/chậm/lỗi; UI không render `payload/result` và nút duyệt/từ chối bị khóa theo chốt người phụ trách FE ngày 19/11/2026. [[digitalbanking-docs/docs-frontend/evidence/FE-05-02-MOCK/2026-11-19-65bd72f/run-01.md]].
+
+## FE-06-01-MOCK — preview staff đọc customer theo ID
+
+Trong dev mock đã bật, mở `/staff/customers/2001?staffPreview=v2`. ID 2001 là fixture tổng hợp; ID khác cho kịch bản không tìm thấy. Có chọn dữ liệu mẫu, tài khoản rỗng, tải chậm, lỗi dịch vụ và 403. Ô tìm số điện thoại và nút Tra cứu bị khóa vì GAP-03 chưa có contract; preview không gọi search API và không chứng minh quyền/scope BE. [[digitalbanking-docs/docs-frontend/evidence/FE-06-01-MOCK/2026-11-20-797d9bc/run-01.md]].
+
+## FE-06-02-MOCK — preview cờ rủi ro chỉ đọc
+
+Trong dev mock đã bật, mở `/staff/risk?fraudPreview=v2`. Có danh sách flag fixture, filter status/severity, chi tiết từ item và các kịch bản dữ liệu/rỗng/chậm/lỗi/403. Bốn nút review bị khóa; không có request POST hoặc GET detail theo ID. Không dùng fixture để kết luận quyền staff, rule/threshold fraud hay tác động BLOCK. [[digitalbanking-docs/docs-frontend/evidence/FE-06-02-MOCK/2026-11-20-ec8d548/run-01.md]].
+
+## FE-07-01-MOCK — preview audit chỉ đọc
+
+Trong dev mock đã bật, mở `/staff/audit?auditPreview=v2`; bấm “Xem chi tiết #8001” hoặc mở `/staff/audit/8001?auditPreview=v2`. Có fixture danh sách/chi tiết, bộ lọc actor/action/outcome/from/to, phân trang và kịch bản dữ liệu/rỗng/chậm/lỗi/403. Nút xuất file bị khóa vì GAP-12 và quyền runtime GAP-07; preview độc lập không chứng minh session, audit chain hoặc export BE. Dùng dữ liệu tổng hợp; handler thiếu phải báo lỗi qua MSW. [[digitalbanking-docs/docs-frontend/evidence/FE-07-01-MOCK/2026-11-21-70eb0ea/run-01.md]].
+
+## FE-03-01-MOCK — preview form/review chuyển tiền
+
+Trong dev mock đã bật, mở `/customer/transfers/new?transferPreview=v2`. Chọn tài khoản nguồn từ fixture, nhập số tài khoản nhận 6–20 chữ số và số tiền dạng `150000.00`, rồi bấm “Xem lại thông tin”. Cảnh báo người nhận chưa xác minh luôn hiển thị và nút Gửi lệnh bị khóa; không có request POST. Có kịch bản tài khoản rỗng/tải chậm/lỗi để xem UI. Đây là form demo, không tạo transfer hoặc xác nhận số dư/hạn mức. [[digitalbanking-docs/docs-frontend/evidence/FE-03-01-MOCK/2026-11-21-fb0db95/run-01.md]].
+
+## FE-08-01-MOCK — preview quản trị role/privilege
+
+Trong dev mock đã bật, mở `/admin/roles?rolePreview=v2`. Chọn một trong bốn thao tác role/privilege, đổi role hoặc xem đặc quyền CHECKER, nhập lý do và bấm “Kiểm tra yêu cầu”. `4002` là user ID tổng hợp cố định; nút “Tạo yêu cầu” bị khóa. Panel dưới dùng GET `listApprovals` lọc `ROLE_CHANGE` từ MSW, có chọn kịch bản dữ liệu mẫu/rỗng/chậm/lỗi và liên kết sang preview approval chỉ đọc. Không có POST role/approval hoặc fallback BE. Preview độc lập, không chứng minh quyền phiên hay step-up. [[digitalbanking-docs/docs-frontend/evidence/FE-08-01-MOCK/2026-11-21-cd07f27/run-01.md]].
+> Đồng bộ 23/11/2026: mock `/api/v1/auth/login` trả session 200 tức thì đã bỏ vì BE v1.1.0 yêu cầu MFA. Request v1 login chưa có handler sẽ fail closed; preview session fixture và mock auth v2 vẫn phục vụ xem UI, không chứng minh BE. Chi tiết [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-V1/2026-11-23-282de76/run-01.md]].
+
+## M4 — kiểm staff GET trên BE v1 cục bộ
+
+Chạy FE với `VITE_API_MODE=api`, `VITE_API_BASE_URL=/api/v1` và Vite proxy trỏ BE QA v1; không bật MSW. Đăng nhập tài khoản QA tổng hợp bằng MFA qua SMS fixture. OPERATIONS/ADMIN mở `/staff/approvals` sau login, AUDITOR mở `/staff/audit`. Menu staff gồm customer/account exact-ID, approval metadata, fraud list/item và audit list/detail theo role; BE vẫn quyết định quyền từng GET. Nhập `customerId` fixture có thật để xem hồ sơ/tài khoản; không dùng số điện thoại. Đăng xuất và đăng nhập role khác để kiểm cache/route. Không ghi mật khẩu, OTP hoặc cookie vào tài liệu/screenshot.
+
+Lát đọc này chưa có phone search, approval/fraud mutation hoặc audit export. QA script và kết quả từng lần chạy nằm tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]]; chỉ coi M4 đạt khi browser critical flow và dữ liệu có scope/masking được ghi pass, không suy từ fixture/list rỗng.
+
+## GAP-02 — xem bước xác minh người nhận v1
+
+Source GAP-02 dùng OpenAPI 1.2.0 trên /api/v1; cần build BE mới và chạy Flyway V26, không dùng image QA cũ. Khởi động QA synthetic theo hướng dẫn BE, mở FE dev:api, đăng nhập CUSTOMER rồi chọn “Xác minh người nhận” hoặc mở /customer/transfers/new. Nhập số tài khoản QA người nhận 000000000012, bấm Xác minh: kỳ vọng tên đầy đủ từ BE và số che; Xem lại chỉ mở bước kiểm tra, Gửi lệnh vẫn disabled GAP-08/09. Sửa số nhận phải xóa tên/kết quả; thử số không tồn tại và tài khoản LOCKED để thấy cùng thông báo chung; sau quota 10/user/phút cần chờ Retry-After. Không dùng tài khoản thật hoặc ghi credential/OTP vào screenshot.
+
+Config quota APP_RECIPIENT_RESOLVE_PER_USER_PER_MINUTE=10, APP_RECIPIENT_RESOLVE_PER_IP_PER_MINUTE=30, APP_RECIPIENT_ENABLED=true; remoteAddr lấy từ kết nối thật, server không tin forwarding headers. Tên chỉ memory, không persist/query-cache. Bước này chưa chứng minh transfer/step-up/recovery hoặc đóng M5. Lệnh/kết quả thực tế ở M5/run-02; đây là hướng dẫn tái lập, không phải browser evidence đã đạt.
+
+## GAP-09 — kiểm tra kết quả theo reference
+
+Sau khi chạy QA BE và FE dev:api rồi đăng nhập CUSTOMER, mở /customer/transfers/recovery hoặc menu “Kiểm tra kết quả chuyển tiền”. Nhập reference của giao dịch QA trong scope của user, bấm kiểm tra để gọi GET /api/v1/transfers/{reference} một lần; không có lookup-by-key hoặc auto resend. Link lịch sử dùng màn M3 hiện có. PENDING hoặc lỗi/missing không có nghĩa FAILED; Retry-After hợp lệ khóa GET tới thời gian server cho thử lại.
+
+Guard chỉ ghi localStorage cờ db.transfer-review-required.v1 = 1, không reference/key/payload/user/PII. Khi GAP-08 nối POST phải dùng runSubmission để ghi guard trước callback mạng; hiện chưa có đường gửi v1 nên không tự tạo flag trong demo production hoặc gửi tiền để dựng bằng chứng. Reload nếu có flag sẽ cảnh báo; chỉ khai báo kết thúc đối chiếu sau khi đã xác định được kết quả đúng yêu cầu cũ. Checkbox là user declaration, không BE proof. Browser/manual/E2E theo evidence run-03, không suy từ hướng dẫn này.
+## QA M5 — lượt kiểm tra 28/11/2026
+
+Lượt này dùng Compose project riêng `banking-qa-m5`, backend18088, SMS18089, PostgreSQL15438 và FE5176 với `API_PROXY_TARGET=http://127.0.0.1:18088`, `VITE_ENABLE_MOCKS=false`. Credential disposable chỉ backend `.env` ignored; không commit hoặc in OTP/password/cookie. Mở `/customer/transfers/new` sau login customer. Chạy `node scripts/qa-m5-contract.mjs` trong backend để kiểm HTTP vectors loopback, không gọi script này lên dữ liệu thật. Node repo yêu cầu22; lượt này dùng `C:\Program Files\nodejs\node.exe` v22.14.0 vì pnpm mặc định của host trỏ runtime khác. Script không thay browser/ledger proof. Kết quả và cleanup theo M5 run-04; không suy stack luôn đang chạy.
+### CORS của QA5176 — sửa lỗi 403 ngày28/11/2026
+
+Backend `.env` local/ignored của project banking-qa-m5 phải có `APP_CORS_ALLOWED_ORIGINS=http://localhost:5173,https://localhost:8443,http://127.0.0.1:5176`. Sau đổi env, recreate backend bằng compose QA; Vite changeOrigin không xóa header Origin của browser. Mặc định compose chỉ cho localhost5173/httpslocalhost8443 nên request từ127.0.0.1:5176 từng bị403 trước controller dù credential đúng. Không dùng wildcard hoặc tắt CORS/CSRF để sửa. Đã kiểm HTTP có Origin qua Vite: login/OTP/session/accounts/logout đạt và origin ngoài allowlist vẫn403. Evidence M5 run-05; chưa là browser nghiệm thu.
+
+### QA M6 Audit Export
+
+1. Mở `http://127.0.0.1:5176/staff/audit` sau đăng nhập `qa-auditor`. Dùng thông tin đăng nhập của project QA local và lấy OTP cho `0900000024` từ hộp thư SMS QA.
+2. Tra cứu một reference có dữ liệu tổng hợp. Chọn **Xuất nhật ký**, kiểm reference hiển thị trong hộp xác nhận, chọn CSV hoặc JSONL rồi bấm **Tải tệp**. Kiểm trình duyệt nhận attachment đúng phần mở rộng và file có bản ghi trong phạm vi.
+3. Đặt giới hạn 1 với bộ lọc khớp ít nhất hai bản ghi để kiểm hướng dẫn 413. Mở lại bằng `qa-admin` để kiểm nút xuất không xuất hiện. Nếu BE trả 429, chờ đến mốc hiển thị theo `Retry-After` rồi thử lại.
+4. Từ thư mục backend, `node scripts/qa-m6-audit-export.mjs <reference-QA>` kiểm CSV/JSONL, hash C2, 413/400 và Admin 403 qua API. Mỗi lần chạy dùng hạn mức xuất của user QA. [Phiếu M6 run-02](../evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md).

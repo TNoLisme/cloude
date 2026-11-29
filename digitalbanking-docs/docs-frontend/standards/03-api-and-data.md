@@ -12,9 +12,17 @@
 
 Nguồn là [[digitalbanking-docs/docs-common/07. API contracts.md]], [[digitalbanking-docs/openapi/digital-banking-v1.yaml]] và [[digitalbanking-docs/openapi/README.md]]. Base path /api/v1. OperationId trong feature phải có trong YAML baseline.
 
+Ngày 23/11/2026 generated v1 được sinh từ OpenAPI 1.1.0 của dev2: `AccountDetail.owner` là `AccountOwner` gồm customerId/status, không có fullName; Admin proposal/decision cần Idempotency-Key và transfer terminal replay giữ 201/422. V2 mock là snapshot riêng, không chứng minh BE v2. Điều phối session v1/API thật và mutation vẫn chờ GAP-05/08 cùng kiểm chứng. [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-V1/2026-11-23-282de76/run-01.md]].
+
+Adapter read-only v1 cho `getMyProfile`, `listAccounts`, `getAccount` có schema check và chỉ chấp nhận base `/api/v1`. Ngày 24/11/2026 FE-02-01-V1-API đã gắn vào session/UI customer, cancel/xóa cache theo phiên; HTTP QA thật của ba GET và ownership 403 đạt. Browser end-to-end còn bị chặn tại auth response do INT-10: BE trả permission codes trong `user.privileges`, trái enum OpenAPI v1.1.0; không tự nới parser. [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-V1-READ/2026-11-23-9832fa7/run-01.md]], [[digitalbanking-docs/docs-frontend/evidence/FE-02-01-V1-API/2026-11-24-eb4e2e7/run-01.md]].
+
+Transport dùng chung đã tham chiếu type Problem v1 và kiểm bằng các example YAML v1 cho 422 replay, 428 và 409 Retry-After. Unit dùng fetch double, không gửi POST hay chứng minh runtime/idempotency/binding BE. [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-V1-TRANSPORT/2026-11-23-44c0a77/run-01.md]].
+
 ## API-CLIENT-01 — Transport tập trung
 
 shared/api sở hữu base URL, credentials include, header CSRF/correlation, timeout, JSON/Problem Details, xử lý 204 và download stream. Feature gọi function theo operationId. Sinh types từ YAML hiện hành bằng công cụ được chốt tại ADR-001, file generated có quy trình regeneration/check trong CI.
+
+Audit Export v1 theo DEC-INT-025 dùng nhánh `download` của shared API client. Phản hồi thành công phải là HTTP 200, đúng MIME và attachment. Adapter `exportAudit` kiểm tên file và phần mở rộng, FE dùng Blob tạm để giao file cho trình duyệt. Lỗi vẫn qua Problem/correlation/session callbacks. Tác vụ xuất chạy theo thao tác người dùng và tôn trọng `Retry-After` khi nhận 429.
 
 Mọi request có cancellation, bỏ qua kết quả response cũ sau khi user/filter/session đổi. Abort một request mutation chỉ hủy chờ phía browser, trạng thái server vẫn cần query lại. Timeout theo 07, giá trị hiện 10 giây cho API thường. API env và build contract theo local guide.
 
@@ -73,6 +81,8 @@ Khi xác nhận form, tạo một intent chứa payload chuẩn hóa và key ng�
 
 Nếu có reference thì query getTransfer. Chưa có reference và reload mất key/intent theo GAP-09, UI dẫn tới lịch sử để xác minh trước khi tạo intent mới. Key/payload chưa được chốt lưu bền trong browser. Server TTL từ nguồn, UI không tự coi hết TTL là giao dịch chưa xảy ra.
 
+**GAP-09 / DEC-INT-023, 28/11/2026:** FE chọn BE hiện hữu, không persist key/payload. Guard ghi cờ không dữ liệu trước callback gửi ở GAP-08 sau này; Web Locks serialize admission/ack, lỗi storage/lock fail closed. Chỉ GET terminal đúng reference đã bind trong memory của live attempt mới tự xóa cờ; PENDING/404/403/timeout và lịch sử rỗng không xóa. Reload/đổi phiên mất binding nên phải đối chiếu history/tra soát; không tự ghép dòng lịch sử theo amount/time. Acknowledge manual là khai báo người dùng đã xác định kết quả cũ, không phải BE proof; không tự gửi lại. Lát GAP-09 chỉ GET thủ công một lần/click, chưa áp poll/retry budget và chưa mở POST. Handoff [[digitalbanking-docs/docs-frontend/management/17-gap09-fe-recovery-decision.md]].
+
 ## API-CACHE-01 — Cache và invalidation
 
 Query key bắt đầu bằng userId và capability scope của session hiện tại. Account/history/limit cập nhật sau transfer xác nhận terminal. Approval mutation invalidate list/detail và dữ liệu đích khi applied. Fraud review invalidate flag list. Logout/đổi user hủy request, xóa cache/intent.
@@ -82,3 +92,29 @@ Thông tin tài chính lấy authoritative server, stale data có asOf và actio
 ## 2. Phụ thuộc
 
 [[digitalbanking-docs/docs-frontend/management/03-work-tracker.md]] giữ GAP-05/08/09 và task FE-FND-02. Session/step-up tại [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md]].
+
+## 3. Hiện thực Money/ID ngày 14/11/2026 — được FE duyệt
+
+FE-FND-02-DATA cung cấp `digitalbanking-frontend/src/shared/lib/money.ts` và `id.ts`. Các type Money/ApiId tham chiếu types sinh từ YAML mới, không dùng schema legacy. `moneyToMinorUnits(unknown)` nhận đúng Money wire format và trả BigInt minor units; `minorUnitsToMoney(bigint)` serialize đúng hai decimals, từ chối kết quả âm/vượt precision. `formatMoney(Money)` dùng Intl trên phần nguyên BigInt, ghép hai số thập phân và đơn vị VND để không mất precision. Input sai scale/kiểu/leading zero/whitespace không được tự sửa hoặc làm tròn.
+
+`isApiId/parseApiId` chỉ nhận string theo pattern ID, không đi qua Number hoặc tự thêm giới hạn số nguyên DB ngoài schema. Đây là kiểm tra định dạng; không xác nhận ID tồn tại hay quyền sở hữu. Money 0.00 hợp lệ ở cấp schema; rule amount chuyển tiền >0 thuộc feature/BE, không áp cho số dư hoặc hạn mức nullable. Caller phải phân biệt null/missing trước khi gọi formatter; helper không tự thay chúng bằng 0.
+
+Các utility chưa thay renderer/DTO/client cũ của preview. Unit tests tại shared/lib kiểm tra biên schema, cộng decimal, overflow, format và ID vượt MAX_SAFE_INTEGER. Bằng chứng/thực trạng task tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-DATA/2026-11-14-cfde9ad/run-02.md]]. Đây không phải kết quả tích hợp API hoặc nghiệm thu toàn bộ FE-FND-02.
+
+## 4. Shared JSON client ngày 17/11/2026 — chờ review
+
+FE-FND-02-CLIENT-SESSION bổ sung `src/shared/api/client.ts` dùng cùng HTTP conventions của 07, với `baseUrl` được consumer truyền tường minh. API `request` trả `{status, data, correlationId, requestId, retryAfter, idempotentReplayed}`; lỗi `ApiError` giữ `code`, metadata header và Problem Details riêng. Không ghi đè correlation trong body bằng header. Đây là primitive giữ dữ liệu HTTP theo schema đã duyệt, chưa tiếp nhận semantics Transfer mới trên dev2 vào v2 FE/mock.
+
+Client gửi credentials include/cache no-store, request correlation UUID, mặc định CSRF bắt buộc cho POST; public login chọn optional và vẫn mang CSRF nếu có giá trị đã biết. Hủy bằng AbortSignal, timeout 10 giây theo 07 §2 và invalidate/dispose để hủy mọi request cũ; response vẫn bị loại nếu fetch implementation bỏ qua abort. Không tự retry, refresh token hoặc polling: các budget/policy đề xuất vẫn chờ quyết định của task feature.
+
+204 không parse JSON. HTML/JSON hỏng hoặc Problem sai shape/status trả lỗi transport an toàn; API error message từ catalog chung, không render raw detail. Form errors chỉ bind theo allowlist field; caller dùng ErrorPanel cho phần còn lại. Catalog hiện cung cấp thông báo nền tảng auth/transport/validation và fallback tiếng Việt; nội dung theo feature bổ sung khi triển khai feature. Chỉ AUTH_SESSION_EXPIRED/401 kích hoạt callback hết phiên, không gộp OTP/credential 401 thành logout. Adapter JSON không đọc/ghi cookie HttpOnly và không nhận Bearer; download/stream, query-key factory và feature integrations còn theo task cha.
+
+Chi tiết code/AC/test/giới hạn và cách tái lập: [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-CLIENT-SESSION/2026-11-17-6bceb5d/result.md]]. Types/YAML v1/v2 và preview legacy chưa được đổi bởi task này.
+
+
+### FE-04-01-MOCK ngày 19/11/2026 — query GET an toàn
+
+Shared JSON client nhận `URLSearchParams` qua option `query` và ghép sau base/path đã kiểm tra; path tiếp tục từ chối `?`, `#`, traversal. FE-04 chỉ đưa các filter đã đối chiếu từ contract vào query, không tự retry. Chi tiết [[digitalbanking-docs/docs-frontend/evidence/FE-04-01-MOCK/2026-11-18-b9ba604/run-01.md]].
+## M5 / v1 — chốt ngày 28/11/2026
+
+DEC-INT-024: transfer chỉ retry POST thủ công cùng immutable key/body, tối đa3 retry trong15 phút monotonic từ send đầu; OTP continuation không tính retry lỗi. Tôn trọng Retry-After. Hết ngân sách hoặc unknown qua reload chỉ đọc/tra soát, không xoay key. 202 phòng vệ PENDING không là runtime promise của BE. GET reference/history theo GAP-09, không lookup-by-key. Chi tiết management/18 và evidence M5 run-04; không mở rộng policy này sang Admin mutation chưa chốt.

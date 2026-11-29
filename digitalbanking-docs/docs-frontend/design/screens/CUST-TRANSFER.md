@@ -78,6 +78,29 @@ Khi UI đổi, cập nhật component/selector và nội dung tại file này c�
 
 ## 10. Phần UI chưa có code
 
+### GAP-09 — guard đối chiếu trước intent mới
+
+28/11/2026 / DEC-INT-023: dashboard v1 dùng TransferRecoveryNotice ở mọi màn customer. Cờ chưa đối chiếu hiện warning và link /customer/transfers/recovery; không gắn label FAILED cho timeout/404/history rỗng. Cờ chỉ giá trị 1, không chứa dữ liệu, không reset khi logout. GAP-08 chưa mở gửi tiền nên chưa nối runSubmission vào callback POST; khi nối phải ghi guard trước mạng và giữ key/payload ở memory. Đây là điều kiện bắt buộc, không được bật gửi bằng cách bỏ guard.
+
+### GAP-02 v1 — xác minh người nhận ngày 28/11/2026
+
+Source mới src/features/transfers/v1/RecipientResolvePanel.tsx và recipient-api.ts, được mở từ dashboard v1 tại /customer/transfers/new. Dùng layout/tokens Ant hiện hành, không đổi preview legacy/v2. Panel gồm input số nhận, nút Xác minh, tên đầy đủ từ response + số che, nút Xem lại người nhận và Gửi lệnh disabled. Chưa có dữ liệu xác minh khóa xem lại; input đổi xóa kết quả ngay, abort/bỏ response cũ. Status quota có thời gian chờ; 422 chung không tiết lộ trạng thái nội bộ. Tên chỉ component memory, xóa khi rời màn/đổi phiên. Đây là lát GAP-02, không là hoàn tất form submit/OTP/result của M5. Người dùng chọn full name và quota qua chat 28/11; browser/manual review vẫn cần kết quả thực tế.
+
 ### Step-up 428 trước create theo contract mới
 
 ### Trạng thái PENDING và receipt theo reference của contract mới
+
+## FE-03-01-MOCK — form/review ngày 21/11/2026
+
+Preview độc lập ở `/customer/transfers/new?transferPreview=v2` có Steps Nhập thông tin → Kiểm tra → Kết quả chờ contract. Form lấy tài khoản nguồn ACTIVE/VND từ GET accounts fixture; có kịch bản dữ liệu/rỗng/chậm/lỗi. Input accountNumber 6–20 chữ số, Money string đúng hai số lẻ/dương và lời nhắn tối đa255. Review trình bày nguồn masked, số tài khoản nhận chưa xác minh, số tiền, VND và lời nhắn. Không có thẻ recipient “Đã xác minh”, PIN, OTP hoặc receipt; nút Gửi lệnh disabled với lý do GAP-02/08/09. Không áp các ngưỡng legacy 8–34 hay 2.000–10.000.000. Layout demo chưa duyệt UI cuối. [[digitalbanking-docs/docs-frontend/evidence/FE-03-01-MOCK/2026-11-21-fb0db95/run-01.md]].
+
+Browser 22/11/2026 đã xem form, review và kịch bản tài khoản rỗng; nút gửi vẫn disabled. Kết quả chi tiết tại [[digitalbanking-docs/docs-frontend/evidence/FE-03-01-MOCK/2026-11-22-07ccdaf/result.md]]. Chưa duyệt UI hoặc tích hợp BE.
+
+## Bổ sung preview ngày 13/11/2026 — được duyệt UI/mock ngày 14/11/2026
+
+Source tham chiếu đã được khôi phục tại digitalbanking-frontend. Màn này có thể mở qua thanh Preview UI; APP-BOOTSTRAP dùng trạng thái Khôi phục phiên. Khung preview tại src/mocks/PreviewShell.tsx, adapter tại src/mocks/legacy-preview.ts. Đây là fixture chỉ xem được người phụ trách FE cho phép ngày 13/11/2026; thao tác thiếu contract bị khóa, không thay đặc tả nghiệp vụ đích. Các trạng thái sâu của form register/recovery/PIN chưa được mô phỏng. Task FE-FND-02-MOCK được người phụ trách FE duyệt UI/mock trong chat ngày 14/11/2026; nhiệm vụ đồng bộ contract và tích hợp vẫn mở; bằng chứng và giới hạn ở [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-MOCK/2026-11-13-c1760f1/run-01.md]].
+# Trạng thái v1 mới nhất — M5 ngày 28/11/2026
+
+Lát v1 `/customer/transfers/new` nay dùng M5TransferPage, thay panel recipient độc lập bằng form/review/OTP/submit/result. Đây là wiring M5 user cho phép, chưa duyệt thiết kế cuối; preview mock v2/legacy bên dưới giữ nguyên. Form nguồn ACTIVE/VND, loại own/intra-bank, destination own accountId hoặc resolver embedded, Money hai số lẻ dương, nội dung255 và hạn mức server. Review khóa sửa khi bắt đầu intent. OTP/resend/cooldown theo BE; không FIDO/PASSCODE. Unknown hiện cùng-key retry có giới hạn và kiểm tra reference; không có nút tạo key thay thế. Chi tiết DEC-INT-024, management/18 và run-04; browser critical flow còn mở.
+
+29/11/2026 — ô Số tiền (VND) hiển thị ví dụ `20000.00`. Khi rời ô có số tiền chưa hợp lệ, ô báo lỗi và giải thích yêu cầu số dương, đúng hai chữ số sau dấu chấm. Nhập hợp lệ gỡ lỗi. Trợ năng liên kết thông báo với ô nhập qua `aria-describedby`. Nút xem lại vẫn yêu cầu các điều kiện form và xác minh hiện hành.

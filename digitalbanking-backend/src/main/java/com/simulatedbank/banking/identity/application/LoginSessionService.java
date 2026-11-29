@@ -112,8 +112,7 @@ public class LoginSessionService {
         users.recordAuthAttempt(new UserAccountRepository.AuthAttemptRecord(
                 userId, "SUCCESS", null, client.correlationId(), client.clientInfoJson(), method));
         Set<String> auths = authorities.loadAuthorities(userId);
-        List<String> roles = auths.stream().filter(a -> a.startsWith("ROLE_"))
-                .map(a -> a.substring("ROLE_".length())).sorted().toList();
+        List<String> roles = SessionRoleProjection.publicRoles(auths);
         Set<String> privileges = auths.stream().filter(a -> !a.startsWith("ROLE_"))
                 .collect(Collectors.toUnmodifiableSet());
         LoginResult result = new LoginResult(userId, user.username(), user.userType(), roles, privileges, customerId,

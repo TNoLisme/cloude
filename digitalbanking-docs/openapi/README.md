@@ -2,11 +2,13 @@
 
 > **Dự án:** Digital Banking MVP
 > **Tệp:** `digital-banking-v1.yaml`
-> **Phiên bản:** 1.1.0
+> **Phiên bản:** 1.2.0 — bổ sung GAP-02 trên /api/v1
 > **Trạng thái:** Baseline backend bàn giao QA theo DEC-INT-020. Điều kiện cấu hình của từng phương thức Auth ghi bên dưới.
 > **Cập nhật:** 20/11/2026
 
 ## 1. Mục đích
+
+**Cập nhật 28/11/2026 / DEC-INT-022:** thêm operation thứ 31 `resolveTransferRecipient` tại POST /transfer-recipients/resolve và error `RECIPIENT_UNAVAILABLE` (catalog 47 codes). Đây là bổ sung additive, giữ contract 30 operation cũ. Schema recipient chỉ tên đầy đủ theo ngoại lệ Security, số tài khoản che/last4 và correlation. Các mô tả v1.1.0 bên dưới giữ baseline bàn giao cũ; kiểm chứng bổ sung theo [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M5/2026-11-28-b368888/run-02.md]].
 
 Thư mục này chứa hợp đồng API **máy đọc** của Digital Banking MVP (`digital-banking-v1.yaml`), dùng cho validation, sinh client TypeScript và kiểm thử hợp đồng tự động.
 
@@ -99,3 +101,12 @@ Một hợp đồng canonical duy nhất ở YAML này; không tạo spec Identi
 | Tài liệu backend | [[digitalbanking-docs/docs-backend/README.md]] |
 | Tài liệu frontend | [[digitalbanking-docs/docs-frontend/README.md]] |
 | README gốc | [[digitalbanking-docs/README.md]] |
+
+## 7. Baseline v2 riêng ngày 14/11/2026
+
+| Contract | Version / base | Nguồn ngữ nghĩa | Trạng thái |
+|---|---|---|---|
+| [[digitalbanking-docs/openapi/digital-banking-v1.yaml]] | 1.0.0 /api/v1 | [[digitalbanking-docs/docs-common/07. API contracts.md]] | Giữ nguyên baseline cũ |
+| [[digitalbanking-docs/openapi/digital-banking-v2.yaml]] | 2.0.0 /api/v2 | [[digitalbanking-docs/docs-common/07a. API contracts v2.md]] | Draft FE/mock, chờ BE/Security runtime |
+
+Theo quyết định người phụ trách FE, v2 dùng SESSION_TOKEN/Path=/api/LOGIN_MFA, giữ v1. Tách version vì đây là thay đổi breaking; không sửa evidence/DDL cũ. Cookie header, DB purpose, coexistence và routing v2 phải được BE/Security/DB kiểm chứng trước tích hợp thật. Generated types v1/v2 tách riêng; api:check kiểm tra cả hai.

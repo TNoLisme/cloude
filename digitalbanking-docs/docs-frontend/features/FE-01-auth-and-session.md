@@ -1,5 +1,7 @@
 # FE-01 — Xác thực và phiên
 
+> M4 v1 ngày 27/11/2026: phiên staff Operations/Admin/Auditor được điều hướng vào khu vực staff chỉ đọc; role ở FE chỉ quyết định menu/route, GET vẫn do BE gate. 403 từ BE loại cache staff, 401 quay lại đăng nhập; logout/đổi phiên xóa cache và hủy request. Browser M4 đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-01 |
@@ -11,13 +13,15 @@
 
 ## 1. Mục tiêu và phạm vi
 
-Cung cấp password login, challenge thiết bị mới, trusted-device passcode/FIDO, khôi phục phiên và logout cho mọi user class. Challenge primitive dùng lại cho FE-03/05/08 theo purpose. Phạm vi register/recovery/PIN được chốt tại GAP-01.
+Cung cấp password login, challenge thiết bị mới, trusted-device passcode/FIDO, khôi phục phiên và logout cho mọi user class. Challenge primitive dùng lại cho FE-03/05/08 theo purpose. Register/password recovery và PIN legacy chưa có phạm vi/contract common được duyệt; đối chiếu passcode common và câu hỏi GAP-01 tại [[digitalbanking-docs/docs-frontend/management/08-common-dev2-gap-final-review.md]].
 
 ## 2. Nguồn và phụ thuộc
 
 API tại [[digitalbanking-docs/docs-common/07. API contracts.md]] và [[digitalbanking-docs/openapi/digital-banking-v1.yaml]].
 
-FR-001–007, FR-026, FR-040, FR-042–043, UC-001–003/015, AC-001–004/019/024/033 trong [[digitalbanking-docs/docs-common/03. SRS.md]]. Contract 07 §3/6/8.1 và [[02-identity-and-auth]].
+BE v1.1.0 `dev2` mô tả password login hợp lệ đi qua MFA 202; mock v1 cũ trả session 200 ngay đã được bỏ handler để fail closed. Preview session fixture vẫn là dữ liệu chỉ xem, không chứng minh login. Ngày 23/11 người phụ trách FE chốt `/api/v1`, `DB_SESSION; Path=/`, `LOGIN_NEW_DEVICE` và yêu cầu nối auth. FE đã có entry auth v1; API/browser QA và review BE/Security còn mở ở GAP-05. [[digitalbanking-docs/docs-frontend/evidence/FE-01-01-V1-API/2026-11-23-c5469eb/run-01.md]].
+
+FR-001–007, FR-026, FR-040, FR-042–043, UC-001–003/015, AC-001–004/019/024/033 trong [[digitalbanking-docs/docs-common/03. SRS.md]]. Contract 07 §3/6/8.1 và [[digitalbanking-docs/docs-backend/modules/identity/README.md]].
 
 Quy tắc dùng chung tại [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md#FE-AUTH-01 — Session lifecycle]], [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md#FE-AUTH-03 — Challenge và step-up dùng chung]], [[digitalbanking-docs/docs-frontend/standards/03-api-and-data.md#API-ERR-01 — Lỗi và thông báo]].
 
@@ -101,3 +105,30 @@ FE-01-01 và FE-01-02 tại [[digitalbanking-docs/docs-frontend/management/03-wo
 ## 12. Vấn đề cần chốt
 
 GAP-04 về enrollment/provider, GAP-05 về session/cookie và tên login challenge purpose, GAP-07 về capability. GAP-01 cho register/recovery/PIN. Tracker sở hữu quyết định và trạng thái các GAP.
+
+## 13. Quyết định baseline FE/mock ngày 14/11/2026
+
+Người phụ trách FE chọn SESSION_TOKEN/Path=/api/LOGIN_MFA theo Security. Đã chốt giữ v1 và tạo v2 riêng; triển khai mới theo v2 Draft FE/mock, session client/UI tiếp tục ở task riêng theo [[digitalbanking-docs/docs-frontend/decisions/ADR-002-session-security-contract-alignment.md]]. Không tự coi login/session tích hợp đã được nghiệm thu hoặc đóng GAP-05 từ lựa chọn này.
+
+## 14. Shared client/session ngày 17/11/2026
+
+Task con FE-FND-02-CLIENT-SESSION đã triển khai module nền tảng độc lập cho login 200/202, getSession và logout 204 theo v2 FE/mock; runtime metadata guards, CSRF, expiry/network distinction, stale-response cancellation, cleanup callback và signal đa tab. Chưa nối vào các màn/route APP-BOOTSTRAP/AUTH-LOGIN; verifyOtp/passcode/FIDO và capability mapping không thuộc thay đổi này. UI hiện tại vẫn là preview legacy đã duyệt, nên design/layout không đổi. FE-01-01 còn cần wiring và review UI; FET-01/13 mới có subset unit/MSW, chưa phải API/browser pass. [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-CLIENT-SESSION/2026-11-17-6bceb5d/result.md]].
+
+## 15. FE-01-01 — nối preview v2 ngày 17/11/2026
+
+Phần mới sau giai đoạn mục14: preview `authPreview=v2` trong dev/mock đã nối form AntD/RHF/Zod username/password, login200/202, verifyOtp/resend, bootstrap và logout vào memory controller. Base tường minh `/api/v2`; v1/legacy viewer giữ riêng. Device metadata tùy chọn chưa tự tạo/persist. OTP 6–8 chữ số theo YAML; 401 sai OTP giữ flow, 404/409/410/423 dừng challenge; resend lấy lại metadata và xóa input, không tự đặt max-resend/cooldown. Mọi API ngoài handler vẫn fail closed theo MSW hiện hành.
+
+Người phụ trách FE chốt trong chat 17/11: “Chốt màn phiên chung cho mọi role; chưa nối nghiệp vụ (đề xuất)” và “Cho phép cờ fixture dev/test, xóa khi logout (đề xuất)”. Màn sau login dùng metadata + logout cho mọi role, chưa mapping quyền/route nghiệp vụ (GAP-07 vẫn mở). Cờ `digitalbanking.fixture.v2.signedIn=1` chỉ tái dựng fixture tổng hợp, không chứa user/password/OTP/CSRF/token. Hai channel fixture/session chỉ truyền tín hiệu; không chứng minh runtime đa tab/cookie của BE. Logout lỗi vẫn clear UI/flag, giữ thông báo chưa xác nhận thu hồi máy chủ; cùng trang có thể kiểm tra lại session fixture.
+
+Host nối callback để hủy/xóa QueryClient, transfer/operator intent và metadata legacy khi context thay đổi; không dựng DTO/token legacy từ user v2. Thử nghiệm component host dùng thật controller/MSW kiểm tra login/MFA, khôi phục fixture khi remount và logout. Evidence giữ riêng nền tảng119 tests trước đó; thay đổi hiện tại chưa commit. FET-01/02/13 mới đạt subset unit/component/MSW; chưa browser, API thật, CSRF/cookie security, permission hoặc passcode/FIDO. FE-01-01/FE-01-01-MOCK Đang làm, chờ browser và review UI. [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-17-6bceb5d/result.md]].
+
+Cập nhật18/11/2026: browser17/11 đã hiển thị login và màn phiên chung sau reload; lỗi first-load đã thêm gate chờ ServiceWorker.controller trước mount. Bản sửa chưa retest browser do IAB18/11 không attach được. Các giới hạn browser nêu trên tiếp tục mở; kết quả cuối ở [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-17-6bceb5d/result.md]].
+
+## 16. Phản hồi bố cục login ngày18/11
+
+User gửi ảnh và yêu cầu hai nửa hình/form, logo/tên dự án hiện tại, không CAPTCHA/hotline. Đã đổi preview v2 sang AuthSplitLayout, Brand DB/Digital Banking; mobile ưu tiên form, artwork tái dùng ảnh được cung cấp. Không thêm/xóa operation, payload, state/session policy; OTP LOGIN_MFA giữ nguyên. Browser subset mới: required validation, login200, reload giữ fixture, logout và reload anonymous; chưa đủ FET-01/02/13 toàn bộ hoặc nghiệm thu API thật. Bố cục có mốc review riêng FE-01-01-LOGIN-UI, parent/mock lifecycle còn mở. [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-18-6bceb5d/layout-result.md]].
+
+
+### Cập nhật ngày 18/11/2026 — CUSTOMER sau đăng nhập
+
+Người phụ trách FE chốt trong chat: “tôi muốn sau khi đăng nhập thành công thì vào phần dashboard của customer, và trên màn hình chính của customer thì bỏ phần hiển thị trạng thái hoạt động của tài khoản ( đang hoạt động )”. Quyết định này thay thế phần giữ màn phiên chung sau login **đối với CUSTOMER**: trong preview auth v2, người dùng có userType và role CUSTOMER đến tổng quan `/customer?authPreview=v2`, dùng cùng controller phiên; không seed phiên customer riêng. Màn tổng quan không hiển thị status tài khoản; chi tiết vẫn đọc status theo contract. Vai trò khác giữ màn phiên chung; chưa chốt mapping GAP-07. Preview riêng vẫn tồn tại. Bản mock đang chờ review, không chứng minh runtime v2 hay quyền/ownership BE. Chi tiết: [[digitalbanking-docs/docs-frontend/evidence/FE-02-01/2026-11-18-b9ba604/run-03.md]].

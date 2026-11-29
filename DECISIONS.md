@@ -890,3 +890,38 @@ Kết quả của hai quyết định ở mục này được ghi tại DEC-INT-
 - **Nguồn và phạm vi ảnh hưởng** · `digitalbanking-docs/docs-common/12. Cloud Deployment & Runbook.md` (`DEPLOY-12`) §1.4, §2, §3, §5–§7; `08` §3–§7, §9; `BE-DEP-01`; `BE-DEP-02`; `BE-COM-OPS-08` §1–§5. Quyết định này **không** thay đổi ngưỡng nghiệp vụ, chính sách bảo mật hay ngưỡng step-up/fraud đã chốt.
 - **Giới hạn** · Chưa có hạ tầng thực, chưa có URL/domain, chưa có Nginx config và CI/CD trong repo (`DEPLOY-12` `RSK-07`, `RSK-08`). Không tuyên bố W7 PASS cho tới khi có evidence theo §6.2 của `DEPLOY-12`. Frontend chưa có source (`RSK-01`) nên bước build/deploy FE chưa thực hiện được.
 - **Theo dõi** · Cloud Owner chốt nhà cung cấp/domain/instance và phê duyệt hoặc bác bỏ đề xuất này; Technical Lead, Backend, Frontend review các mục `RSK-01`–`RSK-15` trước khi chốt Release Candidate ở W6.
+## DEC-INT-023 — GAP-09 FE đối chiếu theo BE hiện hữu
+
+- 28/11/2026, người dùng ủy quyền: “vẫn ưu tiên phía be hãy thực hiện fe phù hợp với be và nếu như be chưa chốt cho fe thì bạn có thể giúp tôi chốt cho fe để hoàn thành gap 9”. Quyết định FE, không ghi BE/BA/Security trực tiếp ký.
+- Chọn GET reference/history hiện có và đối chiếu manual khi mất reference; không thêm BE lookup-by-key, không persist key/payload/PII/reference/session secret. Một flag localStorage không dữ liệu giữ qua reload/logout; Web Locks và storage fail closed cho admission future mutation.
+- Chỉ reference tin cậy của live attempt + terminal server mới tự gỡ flag; sau reload lịch sử không tự chứng minh tương quan. User chủ động xác nhận đã xác định kết quả cũ mới kết thúc manual; không auto resend, không coi empty history/404/timeout/TTL là FAILED.
+- Chi tiết management/17-gap09-fe-recovery-decision.md, evidence M5/run-03. Guard/read UI độc lập trước GAP-08; chưa mở POST hoặc tuyên bố FET-07/M5 E2E đạt.
+
+## DEC-INT-022 — GAP-02 xác minh người nhận trước chuyển tiền
+
+- Ngày/nguồn: người phụ trách FE chốt trong chat 28/11/2026, yêu cầu thực hiện riêng GAP-02 và ghi thay đổi BE/Security. Chọn tên đầy đủ thay cho tên masked; quota PostgreSQL chia sẻ 10/user/phút, 30/IP/phút, configurable; lỗi 429 Retry-After, 503 quota fail closed và 422 RECIPIENT_UNAVAILABLE chung.
+- Bổ sung additive POST /api/v1/transfer-recipients/resolve, OpenAPI 1.2.0, input accountNumber 6–20 chữ số; response recipientName đầy đủ, accountNumberMasked, accountNumberLast4, correlationId. Session CUSTOMER/TRANSFER_CREATE, CSRF; no-store; không side effect tài chính.
+- Ngoại lệ Security chỉ cho tên người nhận tại endpoint này; không đổi public account/profile/log masking. Module Customer cấp tên qua port riêng, Account giữ blind index. Lookup không thay validation/binding/idempotency của POST transfer.
+- Chi tiết hợp đồng và kiểm chứng: docs-frontend/management/15-gap02-be-handoff.md, 16-gap02-security-handoff.md và evidence FE-REL-V1-M5/2026-11-28-b368888/run-02.md. Không ghi BE/Security trực tiếp ký duyệt; review và API/browser evidence theo trạng thái thực tế. GAP-08/09 giữ mở.
+
+## DEC-INT-024 — GAP-08 / M5 theo BE v1, retry có giới hạn
+
+- Ngày 28/11/2026, nguồn chat người phụ trách FE: “tôi đồng ý với đề xuất đó của bạn hãy thực hiện theo”. Triển khai GAP-08 và nối M5 theo common/BE; ghi nhận chốt đề xuất 3 retry POST thủ công trong 15 phút monotonic từ send đầu. OTP continuation cùng intent không tính retry lỗi; không auto retry, không key mới thay unknown.
+- Giữ replay 201/422 exact body/status, correlation header hiện tại/body gốc, TTL terminal và binding đã có. Runtime BE chưa phát 202; FE chỉ parser phòng vệ PENDING, không công bố async hỗ trợ.
+- Transport/controller/form/review/OTP/result nối GAP-02 và guard GAP-09; key/body/OTP chỉ memory. Không thay auth/routing hoặc quyết định server; thu hồi cờ chỉ theo binding terminal hoặc pre-T1 được xác định.
+- Chi tiết management/18-gap08-m5-handoff.md, BE GAP-08-M5-runtime-handoff.md, Security GAP-08-M5-security-review.md và evidence run-04. Đây là chỉ đạo FE, không giả chữ ký trực tiếp BE/Security. Browser/review/merge gate theo kết quả thực tế, chưa merge main.
+
+## DEC-INT-025 — GAP-12 / Audit Export cho M6
+
+- Ngày 29/11/2026, người phụ trách FE chốt qua chat “Chốt GAP-12 theo đề xuất, triển khai Audit Export cho M6”. Dùng `GET /api/v1/audit/export` trả file trực tiếp theo `07. API contracts` §8.6.3, OpenAPI `exportAudit` và runtime BE. CSV mặc định, hỗ trợ JSONL, `maxRows` mặc định và tối đa 10.000. Dùng bộ lọc đã áp dụng, bỏ phân trang. Vượt hạn mức trả 413 và hướng dẫn thu hẹp bộ lọc.
+- Hiển thị thao tác cho Auditor. BE kiểm tra `AUDITOR` và `AUDIT_EXPORT`, ghi `AUDIT_EXPORTED` gồm SHA-256 trước khi trả file. FE kiểm status, MIME, attachment/tên file, chỉ giữ bytes trong bộ nhớ đến lúc giao trình duyệt. Dừng chờ khi rời màn/đổi phiên, tôn trọng Retry-After, thử lại bằng thao tác người dùng.
+- Quyết định trên áp dụng cho lát tích hợp M6 của FE. Phương án job và thay đổi giới hạn thuộc `OI-API-11`, Audit/BE xác nhận nếu mở phạm vi. Kết quả và review tại `docs-frontend/evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md`.
+
+## DEC-INT-021 — Projection privilege trong AuthResponse v1.1.0
+
+- **Ngày/nguồn chỉ đạo:** 24/11/2026, người phụ trách FE trong chat yêu cầu sửa response backend sau khi được trình bày sai lệch INT-10 và đề xuất giữ đúng OpenAPI v1.1.0. Đây là chỉ đạo triển khai trên nhánh FE–BE; chưa ghi nhận review/phê duyệt riêng của owner BE hoặc Security.
+- **Hợp đồng áp dụng:** `07. API contracts.md` §7.2.1 và `digital-banking-v1.yaml` 1.1.0 định nghĩa `UserSummary.privileges` là `PrivilegeCode[]`, hiện chỉ có `CHECKER`. Permission như `ACCOUNT_READ_SELF`/`LIMIT_READ_SELF` là authority nội bộ, không phải giá trị của field này.
+- **Phạm vi sửa:** `POST /api/v1/auth/otp/verify` và các đường tạo `AuthResponse` sau xác thực dùng projection chung; `GET /api/v1/auth/session` dùng cùng projection. Không đổi role/permission loading, session authority, authorization gate, DB, endpoint, FE parser hoặc OpenAPI. Kiểm lại response cả lúc cấp phiên lẫn khôi phục phiên và kiểm RBAC server vẫn hiệu lực.
+- **Điều kiện đóng INT-10:** BE tests và QA HTTP/browser với FE v1 đạt, có FE/BE SHA/evidence; owner review theo quy trình trước mốc merge. GAP-05/07 và duyệt UI cuối vẫn theo tracker riêng.
+- **Cập nhật 25/11/2026:** Đã hoàn tất kiểm chứng kỹ thuật cho projection `AuthResponse.user.privileges` (BE `AuthHttpSupportTest`, `IdentitySecurityIntegrationTest`, `FidoLoginHttpIntegrationTest`, 25/27 `DeviceMfaLoginHttpIntegrationTest` với 2 fail 409 unrelated ở `OtpDispatchService`/`OtpChallengeService`, QA HTTP `qa-api-smoke.py`/`verify_privileges.py`, 6 gates FE 206/206 và Playwright browser E2E trên `http://localhost:5173`) và người phụ trách FE đã chốt UI M2 trong chat ngày 25/11/2026. Review/phê duyệt riêng của owner BE/Security cho `DEC-INT-021`/`GAP-05` và xác nhận mốc merge `main` vẫn giữ mở theo quy trình.
+- **Cập nhật 26/11/2026:** Người dùng thông báo trong chat: “be và se đã chốt hãy giúp tôi push lên nhánh merge”. Ghi nhận BE/Security đã chốt theo thông báo này để push nhánh tích hợp; chat chưa nêu nội dung chi tiết hoặc liên kết review của từng owner, nên không suy ra quyết định kỹ thuật mới cho `GAP-05` hay kết luận hai test `409` được miễn gate. Chưa có chỉ đạo merge `main`.

@@ -5,6 +5,7 @@
 | Dự án / mã | Digital Banking MVP / FE-DOCS |
 | Phiên bản / ngày | 1.2 / 09/11/2026 |
 | Trạng thái tài liệu | Hoàn thành |
+| Bổ sung 13/11/2026 | Lộ trình/vòng đời task FE-DOC-03 được người phụ trách FE duyệt ngày 14/11/2026; UI/mock được duyệt riêng, không thay nghiệm thu tích hợp |
 | Phê duyệt v1.2 | Người phụ trách Frontend chốt trong chat ngày 09/11/2026 |
 | Baseline đã chốt | Nội dung trước phần bổ sung design được người phụ trách FE xác nhận ngày 09/11/2026 |
 | Owner / reviewer | Frontend / FE Lead, Backend, QA, BA |
@@ -27,6 +28,17 @@ Bộ tài liệu mô tả phạm vi FE, thiết kế triển khai, công việc 
 | Phạm vi và truy vết | [[digitalbanking-docs/docs-frontend/management/01-scope-and-feature-map.md]] |
 | Đợt triển khai và phụ thuộc | [[digitalbanking-docs/docs-frontend/management/02-delivery-plan.md]] |
 | Tiến độ hiện tại và vấn đề mở | [[digitalbanking-docs/docs-frontend/management/03-work-tracker.md]] |
+| Lộ trình mock trước, duyệt UI và tích hợp BE từng phần | [[digitalbanking-docs/docs-frontend/management/04-mock-first-roadmap.md]] |
+| Đối chiếu quyết định replay/TTL/ownership, phiếu chốt FE–BE và lộ trình theo contract | [[digitalbanking-docs/docs-frontend/management/05-fe-be-contract-handoff.md]] |
+| Rà soát GAP-01..12 trên main/dev2 ngày 21/11/2026 và câu hỏi cần owner chốt | [[digitalbanking-docs/docs-frontend/management/07-main-dev2-gap-review.md]] |
+| Bản trình chốt GAP hiện hành theo common/backend dev2 ngày 22/11/2026 | [[digitalbanking-docs/docs-frontend/management/08-common-dev2-gap-final-review.md]] |
+| Kế hoạch ghép FE với BE v1 theo bàn giao dev2 | [[digitalbanking-docs/docs-frontend/management/09-v1-fe-be-merge-plan.md]] |
+| Nhật ký tích hợp và sổ vấn đề FE–BE v1 | [[digitalbanking-docs/docs-frontend/management/10-fe-be-integration-log.md]], [[digitalbanking-docs/docs-frontend/management/11-fe-be-integration-issues.md]] |
+| GAP-09: FE đối chiếu theo API BE hiện có | [[digitalbanking-docs/docs-frontend/management/17-gap09-fe-recovery-decision.md]] |
+| GAP-08 / M5: submit, OTP, replay và giới hạn kiểm chứng | [[digitalbanking-docs/docs-frontend/management/18-gap08-m5-handoff.md]] |
+| Các phần M5 còn mở và bắt đầu M6 | [[digitalbanking-docs/docs-frontend/management/19-m5-open-items-m6-handoff.md]] |
+| Quy trình kiểm tra mỗi lần chạy task | [[digitalbanking-docs/docs-frontend/guides/03-task-execution-lifecycle.md]] |
+| Phiếu chạy task | [[digitalbanking-docs/docs-frontend/templates/task-run-template.md]] |
 | Kiến trúc, route, state | [[digitalbanking-docs/docs-frontend/standards/01-architecture.md]] |
 | Design UI từng màn hình và shared component | [[digitalbanking-docs/docs-frontend/design/README.md]] |
 | UI, form, responsive | [[digitalbanking-docs/docs-frontend/standards/02-ui-and-design-system.md]] |
@@ -103,3 +115,13 @@ Ngày 09/11/2026, người phụ trách Frontend xác nhận chốt bộ tài li
 ## 8. Phần bổ sung design v1.2
 
 Người phụ trách Frontend đã chốt phần design v1.2 và yêu cầu commit/push main ngày 09/11/2026. File có source ghi rõ commit và mức đọc code/CSS, file chưa có UI giữ phần mô tả trống. Phê duyệt baseline v1.1 ở mục 7 áp dụng cho nội dung đã chốt trước phần bổ sung này.
+
+## 9. Contract session v2 theo Security
+
+Ngày 14/11/2026 người phụ trách FE chọn giữ /api/v1 và tạo /api/v2 riêng dùng SESSION_TOKEN/Path=/api/LOGIN_MFA. [[digitalbanking-docs/docs-common/07a. API contracts v2.md]] và [[digitalbanking-docs/openapi/digital-banking-v2.yaml]] là bản Draft FE/mock, chưa có xác nhận runtime. V1/preview cũ vẫn giữ nguyên; client/UI migration v2 theo task tiếp theo, không đổi baseline v1 đã duyệt.
+
+Contract/types/mock v2 được người phụ trách FE duyệt ngày 14/11/2026 trong phạm vi FE/mock. Trạng thái Draft BE/Security/runtime giữ nguyên; xem [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-AUTH-CONTRACT/2026-11-14-cfde9ad/run-02.md]].
+
+## 10. Tiến độ preview auth v2 ngày18/11/2026
+
+FE-01-01 đã nối UI login/OTP/bootstrap/logout và màn phiên chung mọi role theo hai chốt của người phụ trách FE17/11; chỉ bật dev/mock. Source/component/MSW có kết quả; browser mới xác minh subset trước sửa startup, chưa đủ FET. Task còn Đang làm, chưa duyệt UI/mock, chưa tích hợp runtime v2. [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-17-6bceb5d/result.md]].
