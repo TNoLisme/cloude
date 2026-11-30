@@ -1,0 +1,33 @@
+# Bằng chứng audit
+
+Khi giao cả nhóm, dùng `group-<số>` cho thư mục ngoài và ghi kết quả từng task trong một phiếu chung. Tạo thư mục và file khi có kết quả thật.
+
+```text
+evidence/
+  group-<số>/ hoặc <TASK-ID>/
+    <RUN-ID>/
+      run.md
+      browser/
+        <ca>-<moc>.png
+      api/
+        <ca>-requests.md
+      backend/
+        <ca>-report.md
+```
+
+- Mỗi lượt dùng một [phiếu chạy](../templates/task-run.md), kể cả lượt bị chặn. Mỗi ảnh ghi rõ ca, mốc UI và actor QA trong phiếu. Link report dạng đường dẫn tương đối.
+- Lưu phần cần cho người review, đã bỏ secret/OTP, cookie, CSRF token, raw key, PII thật và dữ liệu dư. Với export, file chỉ đính kèm khi hợp lệ để chia sẻ. Hash và kết quả đối chiếu vẫn cần cho ca tải.
+- Đặt báo cáo tổng hợp thực tế cùng lượt chạy của `E2E-REL-03`, liên kết phiếu của các nhóm. Giữ nguyên phiếu lượt trước khi chạy lại.
+
+## Các nhóm đã chạy
+
+- [Nhóm 00 · Môi trường, phạm vi và hồi quy](group-00/2026-11-29-2202-c1092cc/run.md)
+- [Nhóm 01 · Đăng nhập, xác thực và phiên](group-01/2026-11-29-2227-c1092cc/run.md)
+- [Nhóm 02 · Khách hàng, tài khoản, lịch sử và hạn mức](group-02/2026-11-29-2249-c1092cc/run.md)
+- [Nhóm 03 · Chuyển tiền nội bộ, chống trùng và khôi phục](group-03/2026-11-29-2310-c1092cc/run.md)
+- [Nhóm 04 · Tra cứu vận hành theo quyền](group-04/2026-11-29-2326-c1092cc/run.md)
+- [Nhóm 05 · Hạn mức, vai trò và maker–checker](group-05/2026-11-29-2338-c1092cc/run.md)
+- [Nhóm 06 · Phát hiện và xử lý cờ gian lận](group-06/2026-11-30-1022-c1092cc/run.md)
+- [Nhóm 07 · Audit dữ liệu, xuất tệp và lưu giữ](group-07/2026-11-30-1036-c1092cc/run.md)
+- [Nhóm 08 · OTP và thông báo kết quả](group-08/2026-11-30-1055-c1092cc/run.md)
+- [Phiếu lập kế hoạch và kiểm tra tài liệu](plan-2026-11-29-c1092cc.md)

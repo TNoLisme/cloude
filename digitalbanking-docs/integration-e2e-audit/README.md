@@ -1,0 +1,47 @@
+# Audit tích hợp FE–BE và kiểm thử E2E
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Phạm vi | Digital Banking MVP, Single-Bank, Core Simulated |
+| Ngày lập kế hoạch | 29/11/2026 |
+| Baseline tham chiếu | `codex/fe-be-v1-integration@c1092cc`, API `/api/v1`, OpenAPI `info.version: 1.2.0` |
+| Trạng thái | Nhóm 00–08 đã chạy và có báo cáo |
+
+Đợt audit trả lời hai câu hỏi cho từng luồng: **hệ thống có đủ nghiệp vụ và chức năng theo BRD/SRS không** và **người dùng có hoàn tất luồng qua FE → API thật → BE và thấy đúng kết quả không**. Với nghiệp vụ tiền, phân quyền, audit và các job nội bộ, kết luận còn dựa trên bằng chứng tại tầng có thẩm quyền.
+
+## Bắt đầu
+
+1. Giao một nhóm nghiệp vụ trong bảng bên dưới. [Danh sách task](TASKS.md) là checklist cho agent trong nhóm.
+2. Agent đọc [hướng dẫn chạy](RUNBOOK.md), đối chiếu [ma trận yêu cầu](TRACEABILITY.md) và chạy các ca đủ điều kiện của cả nhóm.
+3. Agent nộp một báo cáo chung kèm ảnh, bằng chứng API/BE và trạng thái từng task tại [thư mục bằng chứng](evidence/README.md).
+
+Có thể giao nhóm theo mẫu sau.
+
+> Chạy nhóm 01 Đăng nhập và phiên theo thư mục `digitalbanking-docs/integration-e2e-audit`. Ghim bản FE/BE, dùng browser với BE QA thật và lưu một báo cáo chung kèm ảnh và các ca Fail/Blocked.
+
+[Kết quả nhóm 00](evidence/group-00/2026-11-29-2202-c1092cc/run.md) · [Kết quả nhóm 01](evidence/group-01/2026-11-29-2227-c1092cc/run.md) · [Kết quả nhóm 02](evidence/group-02/2026-11-29-2249-c1092cc/run.md) · [Kết quả nhóm 03](evidence/group-03/2026-11-29-2310-c1092cc/run.md) · [Kết quả nhóm 04](evidence/group-04/2026-11-29-2326-c1092cc/run.md) · [Kết quả nhóm 05](evidence/group-05/2026-11-29-2338-c1092cc/run.md) · [Kết quả nhóm 06](evidence/group-06/2026-11-30-1022-c1092cc/run.md)
+
+## Nhóm nghiệp vụ
+
+[Kết quả nhóm 07 · Audit dữ liệu](evidence/group-07/2026-11-30-1036-c1092cc/run.md) · [Kết quả nhóm 08 · OTP và thông báo](evidence/group-08/2026-11-30-1055-c1092cc/run.md)
+
+| Nhóm | Luồng chính |
+|---|---|
+| [Đăng nhập và phiên](groups/01-auth-session.md) | Password, OTP, khóa tạm, hết hạn phiên, logout, thiết bị tin cậy |
+| [Khách hàng, tài khoản và lịch sử](groups/02-customer-accounts-history.md) | Hồ sơ, tài khoản/số dư, lịch sử/tra chi tiết, hạn mức còn lại |
+| [Chuyển tiền và khôi phục](groups/03-transfers-recovery.md) | Xác minh người nhận, chuyển nội bộ, step-up, chống trùng, lỗi và đối soát |
+| [Tra cứu vận hành](groups/04-staff-reads.md) | Tra cứu khách hàng/tài khoản theo định danh, giao dịch và yêu cầu phê duyệt theo quyền |
+| [Hạn mức, vai trò và phê duyệt](groups/05-maker-checker.md) | Maker tạo đề xuất, checker duyệt/từ chối, áp dụng và kiểm tra hậu điều kiện |
+| [Cờ gian lận](groups/06-fraud.md) | Phát sinh cờ, theo dõi và quyết định xử lý |
+| [Nhật ký kiểm toán và dữ liệu](groups/07-audit-data.md) | Tra cứu theo correlation, tải CSV/JSONL, kiểm toàn vẹn và lưu giữ |
+| [Thông báo](groups/08-notifications.md) | OTP qua mailbox QA, thông báo kết quả và xử lý lỗi giao kênh |
+
+[Nhóm môi trường, phạm vi và hồi quy](groups/00-readiness-release.md) chuẩn bị QA, rà chức năng chờ quyết định, chạy các kiểm tra xuyên suốt và tổng hợp kết quả.
+
+## Căn cứ và phạm vi
+
+- **BRD và SRS xác định danh mục phải audit.** Lấy đầy đủ `BR/BP/FR/UC/AC/NFR` liên quan trước khi nhìn vào danh sách màn hoặc endpoint hiện có. Dùng thiết kế đã chốt để xác định luồng, quyền, trạng thái và bất biến cần kiểm tra. Chức năng đã có trong yêu cầu nhưng thiếu ở FE/BE phải xuất hiện trong kết quả audit.
+- [BRD](<../docs-common/02. BRD.md>) §5–6 mô tả quy trình và quy tắc nghiệp vụ. [SRS](<../docs-common/03. SRS.md>) §2, §4–5, §10 là nguồn FR, vai trò, use case và tiêu chí nghiệm thu. Dùng [Test plan chung](<../docs-common/09. Test plan.md>) cho bất biến, dữ liệu và D1–D5.
+- [API contracts](<../docs-common/07. API contracts.md>) giải thích ngữ nghĩa, [OpenAPI v1](../openapi/digital-banking-v1.yaml) khai báo operation/schema, [Security](<../docs-common/design/04. security.md>) và [Modules contract](<../docs-common/design/05. Modules contract.md>) quy định quyền, dữ liệu và ranh giới giao tiếp nội bộ.
+- [README FE](../docs-frontend/README.md), [tracker](../docs-frontend/management/03-work-tracker.md), [kiểm chứng còn mở](../docs-frontend/management/20-integration-pending-verification.md), [chỉ mục BE](../docs-backend/README.md) và [DECISIONS](../../DECISIONS.md) giúp đối chiếu hiện trạng, quyết định và bằng chứng cũ. Khi nguồn mâu thuẫn, ghi cả hai và người cần chốt. Chỉ điều chỉnh kỳ vọng BRD/SRS khi có quyết định có thẩm quyền cho đúng phạm vi.
+- Kiểm các yêu cầu MVP theo mức ưu tiên hiện hành. Đưa phần mở theo `GAP-*` vào báo cáo với nguồn và người cần chốt. Các tính năng ngoài MVP hoặc đã hoãn có căn cứ cũng được ghi riêng, ví dụ chuyển liên ngân hàng và reversal theo BRD §4.14. Trạng thái của audit và quyết định phát hành theo các mốc riêng.

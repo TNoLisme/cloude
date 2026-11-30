@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "name": "trusted methods exposed at login",
+      "passcodeAction": 0,
+      "fidoAction": 0
+    },
+    {
+      "name": "browser-only clock fast-forward 301s",
+      "submitDisabled": true
+    },
+    {
+      "name": "trusted entry coverage and browser expiry display",
+      "result": "completed"
+    }
+  ],
+  "responses": [
+    {
+      "case": "AUTH-03-B",
+      "step": "unprovisioned passcode device",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/passcode",
+      "status": 403,
+      "code": "AUTH_DEVICE_NOT_TRUSTED",
+      "correlation": "8408fa0e-3bf3-4cdc-a5df-22c8716a27a8, 8408fa0e-3bf3-4cdc-a5df-22c8716a27a8"
+    },
+    {
+      "case": "AUTH-03-B",
+      "step": "FIDO opt-in disabled in QA",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/fido/verify",
+      "status": 503,
+      "code": "SERVICE_UNAVAILABLE",
+      "retryAfter": "2",
+      "correlation": "f96790e8-f459-494a-8c34-5ffa9673b780, f96790e8-f459-494a-8c34-5ffa9673b780"
+    },
+    {
+      "case": "AUTH-03-B",
+      "step": "protected session before fallback",
+      "method": "GET",
+      "endpoint": "/api/v1/auth/session",
+      "status": 401,
+      "code": "AUTH_SESSION_EXPIRED",
+      "correlation": "82bcffd5-2c91-413d-81da-0a92ae728f96"
+    },
+    {
+      "case": "AUTH-03-B",
+      "step": "password challenge",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "status": 202,
+      "code": "AUTH_CHALLENGE_REQUIRED",
+      "correlation": "a29b29c0-82b1-4c54-97e6-b4c5a35e7182"
+    }
+  ]
+}

@@ -267,3 +267,23 @@ Trạng thái mới nhất cho các dòng FE-REL-V1-M5, FE-03-01/02 và GAP-08/0
 ### M5 / run-05 — QA login403
 
 28/11/2026: khắc phục allowlist local QA thiếuhttp://127.0.0.1:5176; HTTP Origin qua Vite đạt login202/OTP200/session200/accounts200/logout204, negative origin vẫn403. Không đổi mật khẩu/code/contract; `.env` ignored. Phiếu evidence FE-REL-V1-M5/2026-11-28-b368888/run-05.md. M5 vẫn Đang làm, không đóng stress BE/browser/review từ sửa cấu hình này.
+
+## Audit E2E nhóm 02 ngày 29/11/2026
+
+FE-02-01, FE-04-01 và lát đọc customer FE-05-01 / FE-REL-V1-M3 có kết quả Chrome với BE QA và MSW tắt. Checklist đạt 7 Pass, 1 Fail, 0 Blocked. Ca Fail là hạn mức mặc định cho customer chưa có cấu hình, liên quan OI-API-05. Chi tiết lỗi 404 ngoài contract, dấu vết C3 và header correlation nằm trong phiếu chung. Các mốc review và merge vẫn theo tracker. [Báo cáo audit nhóm 02](../../integration-e2e-audit/evidence/group-02/2026-11-29-2249-c1092cc/run.md)
+
+## Audit E2E nhóm 03 ngày 29/11/2026
+
+FE-03-01/02, FE-REL-V1-M5 và GAP-02/08/09 có bằng chứng Chrome với BE QA và MSW tắt. Checklist 13 Pass, 2 Fail, 0 Blocked. Hai ca Fail cùng thiếu timestamp và tài khoản che trên màn kết quả gửi tiền. OTP, gửi lặp, mất phản hồi/retry cùng intent và reload/đổi phiên đã kiểm. Hai vector INT06-03 đạt trong lượt này. Mốc nghiệm thu M5 và review vẫn theo bàn giao 29/11. [Báo cáo audit nhóm 03](../../integration-e2e-audit/evidence/group-03/2026-11-29-2310-c1092cc/run.md)
+
+## Audit E2E nhóm 04 ngày 29/11/2026
+
+FE-REL-V1-M4, FE-06-01, FE-04-01 (STAFF-TX), FE-05-02 và GAP-03/07 có kết quả Chrome với BE QA và MSW tắt. Checklist 2 Pass, 3 Fail. Hai phát hiện mức Cao là thiếu luồng tra cứu giao dịch staff theo FR-023/049 và thiếu C3 bền cho GET approval trả 403. Chi tiết tài khoản và metadata checker/thời điểm approval còn thiếu trên FE. Quyền profile Auditor chờ BA/Security đồng bộ SRS và handoff. [Báo cáo audit nhóm 04](../../integration-e2e-audit/evidence/group-04/2026-11-29-2326-c1092cc/run.md)
+
+## Audit E2E nhóm 05 ngày 29/11/2026
+
+FE-05-01/02, FE-08-01 và lát maker–checker M6 có báo cáo Chrome với BE QA và MSW tắt. Checklist 2 Pass, 4 Fail do thiếu form đề xuất và thao tác checker thật cho cả hạn mức lẫn role/privilege. API QA xác minh cutover, approve/reject, C2, cả bốn thao tác role/privilege và thu hồi phiên. Trần hạn mức chưa chốt OI-API-05 là điều kiện mở ghi. Sai thứ tự khóa JSON khi replay, mã từ chối tự duyệt và ADM-OI-11 được đánh giá riêng theo ảnh hưởng MVP. [Báo cáo audit nhóm 05](../../integration-e2e-audit/evidence/group-05/2026-11-29-2338-c1092cc/run.md)
+
+## Audit E2E nhóm 06 ngày 30/11/2026
+
+FE-06-02 và GAP-11 có báo cáo Chrome/API QA, MSW tắt. Checklist 3 Pass, 3 Fail. Lỗi Cao gồm thiếu thao tác review Operations trên FE theo FR-048 và thiếu audit C3 bền cho bốn request fraud trả 403. Hai rule Must đạt theo cấu hình QA; mặc định large-value BRD/SRS 50 triệu khác design/runtime 10 triệu, BA/BE cần đồng bộ trước nghiệm thu. FR-047 Should và các tiện ích đọc có mức ưu tiên riêng. [Báo cáo audit nhóm 06](../../integration-e2e-audit/evidence/group-06/2026-11-30-1022-c1092cc/run.md)

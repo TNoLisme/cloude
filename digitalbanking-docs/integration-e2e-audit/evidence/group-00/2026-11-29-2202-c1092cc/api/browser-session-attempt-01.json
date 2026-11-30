@@ -1,0 +1,67 @@
+{
+  "browser": "152.0.7977.82",
+  "checks": [
+    {
+      "step": "keyboard Tab from username",
+      "actor": "qa-sender",
+      "focus": "password"
+    },
+    {
+      "step": "login",
+      "actor": "qa-sender",
+      "destination": "/customer",
+      "cookie": {
+        "name": "DB_SESSION",
+        "path": "/",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Strict"
+      }
+    }
+  ],
+  "calls": [
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlation": "229e691c-deda-4660-b94c-d90c053ce497",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlation": "42a1daa9-aa43-4deb-8c41-285f0182b586",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlation": "b177b045-4b2c-4f35-a52f-cb180563ef4f",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "cc8cdfc9-4439-45f3-bba1-415cbc8ad01e",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 403,
+      "correlation": "025c8280-a38d-47a5-b22d-3cb01244c6cf",
+      "fromServiceWorker": false
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible.",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ],
+  "failure": "Expected values to be strictly equal:"
+}

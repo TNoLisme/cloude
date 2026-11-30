@@ -1,0 +1,37 @@
+{
+  "tests": 3,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "selectedFeatureTests": 3,
+  "exitCode": 0,
+  "gradleResult": "BUILD SUCCESSFUL in 40s",
+  "command": "#!/bin/bash\nset -e\nbash ./gradlew -I /tmp/cloude-audit-03-c1092cc.FE3Cab/no-architecture.init.gradle --offline --no-daemon --max-workers=1 test -x jacocoTestReport \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.oppositePairsAndIndependentTransfersSettleTogether' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.staleFenceAndExpiredLeaseAreRejectedAndRecoveryJoinsCaller' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.commitsMoneyLedgerBothScopesAuditAndOutboxThenReplaysExactBody'\n",
+  "suites": [
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.388,
+      "cases": [
+        {
+          "name": "oppositePairsAndIndependentTransfersSettleTogether()",
+          "seconds": 1.958,
+          "result": "Pass"
+        },
+        {
+          "name": "commitsMoneyLedgerBothScopesAuditAndOutboxThenReplaysExactBody()",
+          "seconds": 0.848,
+          "result": "Pass"
+        },
+        {
+          "name": "staleFenceAndExpiredLeaseAreRejectedAndRecoveryJoinsCaller()",
+          "seconds": 0.576,
+          "result": "Pass"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3603 @@
+{
+  "initial": {
+    "migrations": 26,
+    "rules": [
+      {
+        "code": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "type": "HIGH_FREQUENCY",
+        "thresholdAmount": null,
+        "thresholdCount": 5,
+        "windowSeconds": 600,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "MEDIUM"
+      },
+      {
+        "code": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "type": "LARGE_VALUE",
+        "thresholdAmount": "10000000.00",
+        "thresholdCount": null,
+        "windowSeconds": null,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "HIGH"
+      }
+    ],
+    "flags": [],
+    "audit": [],
+    "money": {
+      "accounts": [
+        {
+          "id": "1",
+          "available": "50000000.00",
+          "ledger": "50000000.00"
+        },
+        {
+          "id": "2",
+          "available": "0.00",
+          "ledger": "0.00"
+        }
+      ],
+      "transfers": [],
+      "ledgerDigest": null,
+      "usageDigest": null
+    }
+  },
+  "beforeReviews": {
+    "migrations": 26,
+    "rules": [
+      {
+        "code": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "type": "HIGH_FREQUENCY",
+        "thresholdAmount": null,
+        "thresholdCount": 5,
+        "windowSeconds": 600,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "MEDIUM"
+      },
+      {
+        "code": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "type": "LARGE_VALUE",
+        "thresholdAmount": "10000000.00",
+        "thresholdCount": null,
+        "windowSeconds": null,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "HIGH"
+      }
+    ],
+    "flags": [
+      {
+        "id": "1",
+        "ref": "TXN663775761MMIO46QNXWW",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "HIGH",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "matched": {
+          "amount": 10000000,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "2",
+        "ref": "TXN66517774Y939J4UOZUNV",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "HIGH",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "matched": {
+          "amount": 10000000.01,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "3",
+        "ref": "TXN856385296ARMHD1IGXX0",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "MEDIUM",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 6,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      },
+      {
+        "id": "4",
+        "ref": "TXN3508230421XBBG3CW0N1",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "MEDIUM",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 7,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      }
+    ],
+    "audit": [
+      {
+        "id": "2",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN934167324TNT7PNVWDV8",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "6",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "7",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN663775761MMIO46QNXWW",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "11",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "2",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "12",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN66517774Y939J4UOZUNV",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "14",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN87476224FXCS8PXQ3XU3",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "16",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN99447142SB9PVMWBA4R5",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "18",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN39200384DZ9ZGTI2SADR",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "20",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN4597175259AE6FF34MKQ",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "22",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN46319113ICPF8YZZGZ75",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "24",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "3",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "25",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN856385296ARMHD1IGXX0",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "27",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "4",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "28",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN3508230421XBBG3CW0N1",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      }
+    ],
+    "money": {
+      "accounts": [
+        {
+          "id": "1",
+          "available": "20014000.00",
+          "ledger": "20014000.00"
+        },
+        {
+          "id": "2",
+          "available": "29986000.00",
+          "ledger": "29986000.00"
+        }
+      ],
+      "transfers": [
+        {
+          "ref": "TXN934167324TNT7PNVWDV8",
+          "amount": "9999999.99",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN663775761MMIO46QNXWW",
+          "amount": "10000000.00",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN66517774Y939J4UOZUNV",
+          "amount": "10000000.01",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN87476224FXCS8PXQ3XU3",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN99447142SB9PVMWBA4R5",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN39200384DZ9ZGTI2SADR",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN4597175259AE6FF34MKQ",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN46319113ICPF8YZZGZ75",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN856385296ARMHD1IGXX0",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN3508230421XBBG3CW0N1",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        }
+      ],
+      "ledgerDigest": "424b3e35b63894c4abbd9b17bad23a45",
+      "usageDigest": "cfa614b1998c4007a203f6d9af28a6a0"
+    }
+  },
+  "beforeMutation": {
+    "migrations": 26,
+    "rules": [
+      {
+        "code": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "type": "HIGH_FREQUENCY",
+        "thresholdAmount": null,
+        "thresholdCount": 5,
+        "windowSeconds": 600,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "MEDIUM"
+      },
+      {
+        "code": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "type": "LARGE_VALUE",
+        "thresholdAmount": "10000000.00",
+        "thresholdCount": null,
+        "windowSeconds": null,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "HIGH"
+      }
+    ],
+    "flags": [
+      {
+        "id": "1",
+        "ref": "TXN663775761MMIO46QNXWW",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "HIGH",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "matched": {
+          "amount": 10000000,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "2",
+        "ref": "TXN66517774Y939J4UOZUNV",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "HIGH",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "matched": {
+          "amount": 10000000.01,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "3",
+        "ref": "TXN856385296ARMHD1IGXX0",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "MEDIUM",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 6,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      },
+      {
+        "id": "4",
+        "ref": "TXN3508230421XBBG3CW0N1",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "MEDIUM",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 7,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      }
+    ],
+    "audit": [
+      {
+        "id": "2",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN934167324TNT7PNVWDV8",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "6",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "7",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN663775761MMIO46QNXWW",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "11",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "2",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "12",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN66517774Y939J4UOZUNV",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "14",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN87476224FXCS8PXQ3XU3",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "16",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN99447142SB9PVMWBA4R5",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "18",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN39200384DZ9ZGTI2SADR",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "20",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN4597175259AE6FF34MKQ",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "22",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN46319113ICPF8YZZGZ75",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "24",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "3",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "25",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN856385296ARMHD1IGXX0",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "27",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "4",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "28",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN3508230421XBBG3CW0N1",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      }
+    ],
+    "money": {
+      "accounts": [
+        {
+          "id": "1",
+          "available": "20014000.00",
+          "ledger": "20014000.00"
+        },
+        {
+          "id": "2",
+          "available": "29986000.00",
+          "ledger": "29986000.00"
+        }
+      ],
+      "transfers": [
+        {
+          "ref": "TXN934167324TNT7PNVWDV8",
+          "amount": "9999999.99",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN663775761MMIO46QNXWW",
+          "amount": "10000000.00",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN66517774Y939J4UOZUNV",
+          "amount": "10000000.01",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN87476224FXCS8PXQ3XU3",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN99447142SB9PVMWBA4R5",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN39200384DZ9ZGTI2SADR",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN4597175259AE6FF34MKQ",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN46319113ICPF8YZZGZ75",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN856385296ARMHD1IGXX0",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN3508230421XBBG3CW0N1",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        }
+      ],
+      "ledgerDigest": "424b3e35b63894c4abbd9b17bad23a45",
+      "usageDigest": "cfa614b1998c4007a203f6d9af28a6a0"
+    }
+  },
+  "afterDenied": {
+    "migrations": 26,
+    "rules": [
+      {
+        "code": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "type": "HIGH_FREQUENCY",
+        "thresholdAmount": null,
+        "thresholdCount": 5,
+        "windowSeconds": 600,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "MEDIUM"
+      },
+      {
+        "code": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "type": "LARGE_VALUE",
+        "thresholdAmount": "10000000.00",
+        "thresholdCount": null,
+        "windowSeconds": null,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "HIGH"
+      }
+    ],
+    "flags": [
+      {
+        "id": "1",
+        "ref": "TXN663775761MMIO46QNXWW",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "HIGH",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "matched": {
+          "amount": 10000000,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "2",
+        "ref": "TXN66517774Y939J4UOZUNV",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "HIGH",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "matched": {
+          "amount": 10000000.01,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "3",
+        "ref": "TXN856385296ARMHD1IGXX0",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "MEDIUM",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 6,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      },
+      {
+        "id": "4",
+        "ref": "TXN3508230421XBBG3CW0N1",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "MEDIUM",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 7,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      }
+    ],
+    "audit": [
+      {
+        "id": "2",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN934167324TNT7PNVWDV8",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "6",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "7",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN663775761MMIO46QNXWW",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "11",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "2",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "12",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN66517774Y939J4UOZUNV",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "14",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN87476224FXCS8PXQ3XU3",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "16",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN99447142SB9PVMWBA4R5",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "18",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN39200384DZ9ZGTI2SADR",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "20",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN4597175259AE6FF34MKQ",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "22",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN46319113ICPF8YZZGZ75",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "24",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "3",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "25",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN856385296ARMHD1IGXX0",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "27",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "4",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "28",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN3508230421XBBG3CW0N1",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      }
+    ],
+    "money": {
+      "accounts": [
+        {
+          "id": "1",
+          "available": "20014000.00",
+          "ledger": "20014000.00"
+        },
+        {
+          "id": "2",
+          "available": "29986000.00",
+          "ledger": "29986000.00"
+        }
+      ],
+      "transfers": [
+        {
+          "ref": "TXN934167324TNT7PNVWDV8",
+          "amount": "9999999.99",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN663775761MMIO46QNXWW",
+          "amount": "10000000.00",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN66517774Y939J4UOZUNV",
+          "amount": "10000000.01",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN87476224FXCS8PXQ3XU3",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN99447142SB9PVMWBA4R5",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN39200384DZ9ZGTI2SADR",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN4597175259AE6FF34MKQ",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN46319113ICPF8YZZGZ75",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN856385296ARMHD1IGXX0",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN3508230421XBBG3CW0N1",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        }
+      ],
+      "ledgerDigest": "424b3e35b63894c4abbd9b17bad23a45",
+      "usageDigest": "cfa614b1998c4007a203f6d9af28a6a0"
+    }
+  },
+  "ALLOW-after": {
+    "migrations": 26,
+    "rules": [
+      {
+        "code": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "type": "HIGH_FREQUENCY",
+        "thresholdAmount": null,
+        "thresholdCount": 5,
+        "windowSeconds": 600,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "MEDIUM"
+      },
+      {
+        "code": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "type": "LARGE_VALUE",
+        "thresholdAmount": "10000000.00",
+        "thresholdCount": null,
+        "windowSeconds": null,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "HIGH"
+      }
+    ],
+    "flags": [
+      {
+        "id": "1",
+        "ref": "TXN663775761MMIO46QNXWW",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "ALLOWED",
+        "severity": "HIGH",
+        "decision": "ALLOW",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.112345+00:00",
+        "notesStored": true,
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "matched": {
+          "amount": 10000000,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "2",
+        "ref": "TXN66517774Y939J4UOZUNV",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "HIGH",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "matched": {
+          "amount": 10000000.01,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "3",
+        "ref": "TXN856385296ARMHD1IGXX0",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "MEDIUM",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 6,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      },
+      {
+        "id": "4",
+        "ref": "TXN3508230421XBBG3CW0N1",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "MEDIUM",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 7,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      }
+    ],
+    "audit": [
+      {
+        "id": "2",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN934167324TNT7PNVWDV8",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "6",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "7",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN663775761MMIO46QNXWW",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "11",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "2",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "12",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN66517774Y939J4UOZUNV",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "14",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN87476224FXCS8PXQ3XU3",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "16",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN99447142SB9PVMWBA4R5",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "18",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN39200384DZ9ZGTI2SADR",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "20",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN4597175259AE6FF34MKQ",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "22",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN46319113ICPF8YZZGZ75",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "24",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "3",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "25",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN856385296ARMHD1IGXX0",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "27",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "4",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "28",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN3508230421XBBG3CW0N1",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "29",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "03292e7b-7690-45de-8ed4-d37ee53b59c7",
+        "decision": "ALLOW",
+        "status": "ALLOWED",
+        "notesPresent": false
+      }
+    ],
+    "money": {
+      "accounts": [
+        {
+          "id": "1",
+          "available": "20014000.00",
+          "ledger": "20014000.00"
+        },
+        {
+          "id": "2",
+          "available": "29986000.00",
+          "ledger": "29986000.00"
+        }
+      ],
+      "transfers": [
+        {
+          "ref": "TXN934167324TNT7PNVWDV8",
+          "amount": "9999999.99",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN663775761MMIO46QNXWW",
+          "amount": "10000000.00",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN66517774Y939J4UOZUNV",
+          "amount": "10000000.01",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN87476224FXCS8PXQ3XU3",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN99447142SB9PVMWBA4R5",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN39200384DZ9ZGTI2SADR",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN4597175259AE6FF34MKQ",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN46319113ICPF8YZZGZ75",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN856385296ARMHD1IGXX0",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN3508230421XBBG3CW0N1",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        }
+      ],
+      "ledgerDigest": "424b3e35b63894c4abbd9b17bad23a45",
+      "usageDigest": "cfa614b1998c4007a203f6d9af28a6a0"
+    }
+  },
+  "BLOCK-after": {
+    "migrations": 26,
+    "rules": [
+      {
+        "code": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "type": "HIGH_FREQUENCY",
+        "thresholdAmount": null,
+        "thresholdCount": 5,
+        "windowSeconds": 600,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "MEDIUM"
+      },
+      {
+        "code": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "type": "LARGE_VALUE",
+        "thresholdAmount": "10000000.00",
+        "thresholdCount": null,
+        "windowSeconds": null,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "HIGH"
+      }
+    ],
+    "flags": [
+      {
+        "id": "1",
+        "ref": "TXN663775761MMIO46QNXWW",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "ALLOWED",
+        "severity": "HIGH",
+        "decision": "ALLOW",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.112345+00:00",
+        "notesStored": true,
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "matched": {
+          "amount": 10000000,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "2",
+        "ref": "TXN66517774Y939J4UOZUNV",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "BLOCKED",
+        "severity": "HIGH",
+        "decision": "BLOCK",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.267583+00:00",
+        "notesStored": true,
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "matched": {
+          "amount": 10000000.01,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "3",
+        "ref": "TXN856385296ARMHD1IGXX0",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "MEDIUM",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 6,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      },
+      {
+        "id": "4",
+        "ref": "TXN3508230421XBBG3CW0N1",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "MEDIUM",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 7,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      }
+    ],
+    "audit": [
+      {
+        "id": "2",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN934167324TNT7PNVWDV8",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "6",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "7",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN663775761MMIO46QNXWW",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "11",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "2",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "12",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN66517774Y939J4UOZUNV",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "14",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN87476224FXCS8PXQ3XU3",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "16",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN99447142SB9PVMWBA4R5",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "18",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN39200384DZ9ZGTI2SADR",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "20",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN4597175259AE6FF34MKQ",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "22",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN46319113ICPF8YZZGZ75",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "24",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "3",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "25",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN856385296ARMHD1IGXX0",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "27",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "4",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "28",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN3508230421XBBG3CW0N1",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "29",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "03292e7b-7690-45de-8ed4-d37ee53b59c7",
+        "decision": "ALLOW",
+        "status": "ALLOWED",
+        "notesPresent": false
+      },
+      {
+        "id": "30",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "2",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "036818de-379e-4a96-b397-4231aa42028e",
+        "decision": "BLOCK",
+        "status": "BLOCKED",
+        "notesPresent": false
+      }
+    ],
+    "money": {
+      "accounts": [
+        {
+          "id": "1",
+          "available": "20014000.00",
+          "ledger": "20014000.00"
+        },
+        {
+          "id": "2",
+          "available": "29986000.00",
+          "ledger": "29986000.00"
+        }
+      ],
+      "transfers": [
+        {
+          "ref": "TXN934167324TNT7PNVWDV8",
+          "amount": "9999999.99",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN663775761MMIO46QNXWW",
+          "amount": "10000000.00",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN66517774Y939J4UOZUNV",
+          "amount": "10000000.01",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN87476224FXCS8PXQ3XU3",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN99447142SB9PVMWBA4R5",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN39200384DZ9ZGTI2SADR",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN4597175259AE6FF34MKQ",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN46319113ICPF8YZZGZ75",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN856385296ARMHD1IGXX0",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN3508230421XBBG3CW0N1",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        }
+      ],
+      "ledgerDigest": "424b3e35b63894c4abbd9b17bad23a45",
+      "usageDigest": "cfa614b1998c4007a203f6d9af28a6a0"
+    }
+  },
+  "ESCALATE-after": {
+    "migrations": 26,
+    "rules": [
+      {
+        "code": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "type": "HIGH_FREQUENCY",
+        "thresholdAmount": null,
+        "thresholdCount": 5,
+        "windowSeconds": 600,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "MEDIUM"
+      },
+      {
+        "code": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "type": "LARGE_VALUE",
+        "thresholdAmount": "10000000.00",
+        "thresholdCount": null,
+        "windowSeconds": null,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "HIGH"
+      }
+    ],
+    "flags": [
+      {
+        "id": "1",
+        "ref": "TXN663775761MMIO46QNXWW",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "ALLOWED",
+        "severity": "HIGH",
+        "decision": "ALLOW",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.112345+00:00",
+        "notesStored": true,
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "matched": {
+          "amount": 10000000,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "2",
+        "ref": "TXN66517774Y939J4UOZUNV",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "BLOCKED",
+        "severity": "HIGH",
+        "decision": "BLOCK",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.267583+00:00",
+        "notesStored": true,
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "matched": {
+          "amount": 10000000.01,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "3",
+        "ref": "TXN856385296ARMHD1IGXX0",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "UNDER_REVIEW",
+        "severity": "MEDIUM",
+        "decision": "ESCALATE",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.406466+00:00",
+        "notesStored": true,
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 6,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      },
+      {
+        "id": "4",
+        "ref": "TXN3508230421XBBG3CW0N1",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "OPEN",
+        "severity": "MEDIUM",
+        "decision": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "notesStored": false,
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 7,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      }
+    ],
+    "audit": [
+      {
+        "id": "2",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN934167324TNT7PNVWDV8",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "6",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "7",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN663775761MMIO46QNXWW",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "11",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "2",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "12",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN66517774Y939J4UOZUNV",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "14",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN87476224FXCS8PXQ3XU3",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "16",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN99447142SB9PVMWBA4R5",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "18",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN39200384DZ9ZGTI2SADR",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "20",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN4597175259AE6FF34MKQ",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "22",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN46319113ICPF8YZZGZ75",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "24",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "3",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "25",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN856385296ARMHD1IGXX0",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "27",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "4",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "28",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN3508230421XBBG3CW0N1",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "29",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "03292e7b-7690-45de-8ed4-d37ee53b59c7",
+        "decision": "ALLOW",
+        "status": "ALLOWED",
+        "notesPresent": false
+      },
+      {
+        "id": "30",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "2",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "036818de-379e-4a96-b397-4231aa42028e",
+        "decision": "BLOCK",
+        "status": "BLOCKED",
+        "notesPresent": false
+      },
+      {
+        "id": "31",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "3",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "a2182a72-1d2f-4e7a-b1ee-5d7d06a30e53",
+        "decision": "ESCALATE",
+        "status": "UNDER_REVIEW",
+        "notesPresent": false
+      }
+    ],
+    "money": {
+      "accounts": [
+        {
+          "id": "1",
+          "available": "20014000.00",
+          "ledger": "20014000.00"
+        },
+        {
+          "id": "2",
+          "available": "29986000.00",
+          "ledger": "29986000.00"
+        }
+      ],
+      "transfers": [
+        {
+          "ref": "TXN934167324TNT7PNVWDV8",
+          "amount": "9999999.99",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN663775761MMIO46QNXWW",
+          "amount": "10000000.00",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN66517774Y939J4UOZUNV",
+          "amount": "10000000.01",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN87476224FXCS8PXQ3XU3",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN99447142SB9PVMWBA4R5",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN39200384DZ9ZGTI2SADR",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN4597175259AE6FF34MKQ",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN46319113ICPF8YZZGZ75",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN856385296ARMHD1IGXX0",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN3508230421XBBG3CW0N1",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        }
+      ],
+      "ledgerDigest": "424b3e35b63894c4abbd9b17bad23a45",
+      "usageDigest": "cfa614b1998c4007a203f6d9af28a6a0"
+    }
+  },
+  "CLOSE-after": {
+    "migrations": 26,
+    "rules": [
+      {
+        "code": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "type": "HIGH_FREQUENCY",
+        "thresholdAmount": null,
+        "thresholdCount": 5,
+        "windowSeconds": 600,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "MEDIUM"
+      },
+      {
+        "code": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "type": "LARGE_VALUE",
+        "thresholdAmount": "10000000.00",
+        "thresholdCount": null,
+        "windowSeconds": null,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "HIGH"
+      }
+    ],
+    "flags": [
+      {
+        "id": "1",
+        "ref": "TXN663775761MMIO46QNXWW",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "ALLOWED",
+        "severity": "HIGH",
+        "decision": "ALLOW",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.112345+00:00",
+        "notesStored": true,
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "matched": {
+          "amount": 10000000,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "2",
+        "ref": "TXN66517774Y939J4UOZUNV",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "BLOCKED",
+        "severity": "HIGH",
+        "decision": "BLOCK",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.267583+00:00",
+        "notesStored": true,
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "matched": {
+          "amount": 10000000.01,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "3",
+        "ref": "TXN856385296ARMHD1IGXX0",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "UNDER_REVIEW",
+        "severity": "MEDIUM",
+        "decision": "ESCALATE",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.406466+00:00",
+        "notesStored": true,
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 6,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      },
+      {
+        "id": "4",
+        "ref": "TXN3508230421XBBG3CW0N1",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "CLOSED",
+        "severity": "MEDIUM",
+        "decision": "CLOSE",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.553029+00:00",
+        "notesStored": true,
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 7,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      }
+    ],
+    "audit": [
+      {
+        "id": "2",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN934167324TNT7PNVWDV8",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "6",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "7",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN663775761MMIO46QNXWW",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "11",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "2",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "12",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN66517774Y939J4UOZUNV",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "14",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN87476224FXCS8PXQ3XU3",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "16",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN99447142SB9PVMWBA4R5",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "18",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN39200384DZ9ZGTI2SADR",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "20",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN4597175259AE6FF34MKQ",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "22",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN46319113ICPF8YZZGZ75",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "24",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "3",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "25",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN856385296ARMHD1IGXX0",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "27",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "4",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "28",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN3508230421XBBG3CW0N1",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "29",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "03292e7b-7690-45de-8ed4-d37ee53b59c7",
+        "decision": "ALLOW",
+        "status": "ALLOWED",
+        "notesPresent": false
+      },
+      {
+        "id": "30",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "2",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "036818de-379e-4a96-b397-4231aa42028e",
+        "decision": "BLOCK",
+        "status": "BLOCKED",
+        "notesPresent": false
+      },
+      {
+        "id": "31",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "3",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "a2182a72-1d2f-4e7a-b1ee-5d7d06a30e53",
+        "decision": "ESCALATE",
+        "status": "UNDER_REVIEW",
+        "notesPresent": false
+      },
+      {
+        "id": "32",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "4",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "09cf131a-9c1a-4f29-b87f-5686deba6a9f",
+        "decision": "CLOSE",
+        "status": "CLOSED",
+        "notesPresent": false
+      }
+    ],
+    "money": {
+      "accounts": [
+        {
+          "id": "1",
+          "available": "20014000.00",
+          "ledger": "20014000.00"
+        },
+        {
+          "id": "2",
+          "available": "29986000.00",
+          "ledger": "29986000.00"
+        }
+      ],
+      "transfers": [
+        {
+          "ref": "TXN934167324TNT7PNVWDV8",
+          "amount": "9999999.99",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN663775761MMIO46QNXWW",
+          "amount": "10000000.00",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN66517774Y939J4UOZUNV",
+          "amount": "10000000.01",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN87476224FXCS8PXQ3XU3",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN99447142SB9PVMWBA4R5",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN39200384DZ9ZGTI2SADR",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN4597175259AE6FF34MKQ",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN46319113ICPF8YZZGZ75",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN856385296ARMHD1IGXX0",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN3508230421XBBG3CW0N1",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        }
+      ],
+      "ledgerDigest": "424b3e35b63894c4abbd9b17bad23a45",
+      "usageDigest": "cfa614b1998c4007a203f6d9af28a6a0"
+    }
+  },
+  "beforeRepeat": {
+    "migrations": 26,
+    "rules": [
+      {
+        "code": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "type": "HIGH_FREQUENCY",
+        "thresholdAmount": null,
+        "thresholdCount": 5,
+        "windowSeconds": 600,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "MEDIUM"
+      },
+      {
+        "code": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "type": "LARGE_VALUE",
+        "thresholdAmount": "10000000.00",
+        "thresholdCount": null,
+        "windowSeconds": null,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "HIGH"
+      }
+    ],
+    "flags": [
+      {
+        "id": "1",
+        "ref": "TXN663775761MMIO46QNXWW",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "ALLOWED",
+        "severity": "HIGH",
+        "decision": "ALLOW",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.112345+00:00",
+        "notesStored": true,
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "matched": {
+          "amount": 10000000,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "2",
+        "ref": "TXN66517774Y939J4UOZUNV",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "BLOCKED",
+        "severity": "HIGH",
+        "decision": "BLOCK",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.267583+00:00",
+        "notesStored": true,
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "matched": {
+          "amount": 10000000.01,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "3",
+        "ref": "TXN856385296ARMHD1IGXX0",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "UNDER_REVIEW",
+        "severity": "MEDIUM",
+        "decision": "ESCALATE",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.406466+00:00",
+        "notesStored": true,
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 6,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      },
+      {
+        "id": "4",
+        "ref": "TXN3508230421XBBG3CW0N1",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "CLOSED",
+        "severity": "MEDIUM",
+        "decision": "CLOSE",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.553029+00:00",
+        "notesStored": true,
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 7,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      }
+    ],
+    "audit": [
+      {
+        "id": "2",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN934167324TNT7PNVWDV8",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "6",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "7",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN663775761MMIO46QNXWW",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "11",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "2",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "12",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN66517774Y939J4UOZUNV",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "14",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN87476224FXCS8PXQ3XU3",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "16",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN99447142SB9PVMWBA4R5",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "18",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN39200384DZ9ZGTI2SADR",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "20",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN4597175259AE6FF34MKQ",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "22",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN46319113ICPF8YZZGZ75",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "24",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "3",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "25",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN856385296ARMHD1IGXX0",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "27",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "4",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "28",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN3508230421XBBG3CW0N1",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "29",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "03292e7b-7690-45de-8ed4-d37ee53b59c7",
+        "decision": "ALLOW",
+        "status": "ALLOWED",
+        "notesPresent": false
+      },
+      {
+        "id": "30",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "2",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "036818de-379e-4a96-b397-4231aa42028e",
+        "decision": "BLOCK",
+        "status": "BLOCKED",
+        "notesPresent": false
+      },
+      {
+        "id": "31",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "3",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "a2182a72-1d2f-4e7a-b1ee-5d7d06a30e53",
+        "decision": "ESCALATE",
+        "status": "UNDER_REVIEW",
+        "notesPresent": false
+      },
+      {
+        "id": "32",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "4",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "09cf131a-9c1a-4f29-b87f-5686deba6a9f",
+        "decision": "CLOSE",
+        "status": "CLOSED",
+        "notesPresent": false
+      }
+    ],
+    "money": {
+      "accounts": [
+        {
+          "id": "1",
+          "available": "20014000.00",
+          "ledger": "20014000.00"
+        },
+        {
+          "id": "2",
+          "available": "29986000.00",
+          "ledger": "29986000.00"
+        }
+      ],
+      "transfers": [
+        {
+          "ref": "TXN934167324TNT7PNVWDV8",
+          "amount": "9999999.99",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN663775761MMIO46QNXWW",
+          "amount": "10000000.00",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN66517774Y939J4UOZUNV",
+          "amount": "10000000.01",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN87476224FXCS8PXQ3XU3",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN99447142SB9PVMWBA4R5",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN39200384DZ9ZGTI2SADR",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN4597175259AE6FF34MKQ",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN46319113ICPF8YZZGZ75",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN856385296ARMHD1IGXX0",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN3508230421XBBG3CW0N1",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        }
+      ],
+      "ledgerDigest": "424b3e35b63894c4abbd9b17bad23a45",
+      "usageDigest": "cfa614b1998c4007a203f6d9af28a6a0"
+    }
+  },
+  "final": {
+    "migrations": 26,
+    "rules": [
+      {
+        "code": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "type": "HIGH_FREQUENCY",
+        "thresholdAmount": null,
+        "thresholdCount": 5,
+        "windowSeconds": 600,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "MEDIUM"
+      },
+      {
+        "code": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "type": "LARGE_VALUE",
+        "thresholdAmount": "10000000.00",
+        "thresholdCount": null,
+        "windowSeconds": null,
+        "autoBlock": false,
+        "enabled": true,
+        "severity": "HIGH"
+      }
+    ],
+    "flags": [
+      {
+        "id": "1",
+        "ref": "TXN663775761MMIO46QNXWW",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "ALLOWED",
+        "severity": "HIGH",
+        "decision": "ALLOW",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.112345+00:00",
+        "notesStored": true,
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "matched": {
+          "amount": 10000000,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "2",
+        "ref": "TXN66517774Y939J4UOZUNV",
+        "rule": "LARGE_VALUE_TRANSFER",
+        "version": 1,
+        "status": "BLOCKED",
+        "severity": "HIGH",
+        "decision": "BLOCK",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.267583+00:00",
+        "notesStored": true,
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "matched": {
+          "amount": 10000000.01,
+          "thresholdAmount": 10000000,
+          "count": null,
+          "thresholdCount": null,
+          "windowSeconds": null
+        }
+      },
+      {
+        "id": "3",
+        "ref": "TXN856385296ARMHD1IGXX0",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "UNDER_REVIEW",
+        "severity": "MEDIUM",
+        "decision": "ESCALATE",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.406466+00:00",
+        "notesStored": true,
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 6,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      },
+      {
+        "id": "4",
+        "ref": "TXN3508230421XBBG3CW0N1",
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "version": 1,
+        "status": "CLOSED",
+        "severity": "MEDIUM",
+        "decision": "CLOSE",
+        "reviewedBy": "9000000000000021",
+        "reviewedAt": "2026-11-30T03:27:29.553029+00:00",
+        "notesStored": true,
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "matched": {
+          "amount": null,
+          "thresholdAmount": null,
+          "count": 7,
+          "thresholdCount": 5,
+          "windowSeconds": 600
+        }
+      }
+    ],
+    "audit": [
+      {
+        "id": "2",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN934167324TNT7PNVWDV8",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "6",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "7",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN663775761MMIO46QNXWW",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "11",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "2",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "12",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN66517774Y939J4UOZUNV",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "14",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN87476224FXCS8PXQ3XU3",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "16",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN99447142SB9PVMWBA4R5",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "18",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN39200384DZ9ZGTI2SADR",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "20",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN4597175259AE6FF34MKQ",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "22",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN46319113ICPF8YZZGZ75",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "24",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "3",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "25",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN856385296ARMHD1IGXX0",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "27",
+        "action": "FRAUD_FLAG_CREATED",
+        "entityId": "4",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "OPEN",
+        "notesPresent": false
+      },
+      {
+        "id": "28",
+        "action": "TRANSFER_COMPLETED",
+        "entityId": "TXN3508230421XBBG3CW0N1",
+        "entityType": "TRANSFER",
+        "outcome": "SUCCESS",
+        "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+        "decision": null,
+        "status": "COMPLETED",
+        "notesPresent": false
+      },
+      {
+        "id": "29",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "1",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "03292e7b-7690-45de-8ed4-d37ee53b59c7",
+        "decision": "ALLOW",
+        "status": "ALLOWED",
+        "notesPresent": false
+      },
+      {
+        "id": "30",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "2",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "036818de-379e-4a96-b397-4231aa42028e",
+        "decision": "BLOCK",
+        "status": "BLOCKED",
+        "notesPresent": false
+      },
+      {
+        "id": "31",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "3",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "a2182a72-1d2f-4e7a-b1ee-5d7d06a30e53",
+        "decision": "ESCALATE",
+        "status": "UNDER_REVIEW",
+        "notesPresent": false
+      },
+      {
+        "id": "32",
+        "action": "FRAUD_FLAG_REVIEWED",
+        "entityId": "4",
+        "entityType": "FRAUD_FLAG",
+        "outcome": "SUCCESS",
+        "correlationId": "09cf131a-9c1a-4f29-b87f-5686deba6a9f",
+        "decision": "CLOSE",
+        "status": "CLOSED",
+        "notesPresent": false
+      }
+    ],
+    "money": {
+      "accounts": [
+        {
+          "id": "1",
+          "available": "20014000.00",
+          "ledger": "20014000.00"
+        },
+        {
+          "id": "2",
+          "available": "29986000.00",
+          "ledger": "29986000.00"
+        }
+      ],
+      "transfers": [
+        {
+          "ref": "TXN934167324TNT7PNVWDV8",
+          "amount": "9999999.99",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN663775761MMIO46QNXWW",
+          "amount": "10000000.00",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN66517774Y939J4UOZUNV",
+          "amount": "10000000.01",
+          "status": "COMPLETED",
+          "customerId": "1",
+          "correlationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN87476224FXCS8PXQ3XU3",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN99447142SB9PVMWBA4R5",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN39200384DZ9ZGTI2SADR",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN4597175259AE6FF34MKQ",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN46319113ICPF8YZZGZ75",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "789d8399-e868-44f0-8248-a81c383fede8",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN856385296ARMHD1IGXX0",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "21175226-072f-4822-8152-224ef3bd4daa",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        },
+        {
+          "ref": "TXN3508230421XBBG3CW0N1",
+          "amount": "2000.00",
+          "status": "COMPLETED",
+          "customerId": "2",
+          "correlationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+          "ledgerCount": 2,
+          "ledgerNet": "0.00"
+        }
+      ],
+      "ledgerDigest": "424b3e35b63894c4abbd9b17bad23a45",
+      "usageDigest": "cfa614b1998c4007a203f6d9af28a6a0"
+    }
+  }
+}

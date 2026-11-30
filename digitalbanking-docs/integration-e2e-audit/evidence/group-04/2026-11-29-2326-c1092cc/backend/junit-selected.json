@@ -1,0 +1,57 @@
+{
+  "tests": 5,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "selectedFeatureTests": 5,
+  "exitCode": 0,
+  "gradleResult": "BUILD SUCCESSFUL in 37s",
+  "command": "#!/bin/bash\nset -e\nbash ./gradlew -I /tmp/cloude-audit-03-c1092cc.FE3Cab/no-architecture.init.gradle --offline --no-daemon --max-workers=1 test -x jacocoTestReport \\\n  --tests '*SessionCustomerAccountReadPostgreSqlIntegrationTest.t01ThroughT03StaffRoleMatrixAndValidationUseProviderState' \\\n  --tests '*ApprovalRequestQueryPostgreSqlIntegrationTest.actorScopeIsAppliedToRowsCountsAndDetailReads' \\\n  --tests '*ApprovalRequestQueryPostgreSqlIntegrationTest.detailReturnsApprovedSummaryAndMaskedTypedPayload' \\\n  --tests '*ApprovalRequestQueryPostgreSqlIntegrationTest.detailIncludesDecisionFactsForDecidedApproval' \\\n  --tests '*ApprovalRequestQueryPostgreSqlIntegrationTest.listAndDetailRunInsideAnActiveReadOnlyTransaction'\n",
+  "suites": [
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.out.ApprovalRequestQueryPostgreSqlIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.826,
+      "cases": [
+        {
+          "name": "detailReturnsApprovedSummaryAndMaskedTypedPayload()",
+          "seconds": 0.669,
+          "result": "Pass"
+        },
+        {
+          "name": "actorScopeIsAppliedToRowsCountsAndDetailReads()",
+          "seconds": 0.115,
+          "result": "Pass"
+        },
+        {
+          "name": "listAndDetailRunInsideAnActiveReadOnlyTransaction()",
+          "seconds": 0.023,
+          "result": "Pass"
+        },
+        {
+          "name": "detailIncludesDecisionFactsForDecidedApproval()",
+          "seconds": 0.016,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.953,
+      "cases": [
+        {
+          "name": "t01ThroughT03StaffRoleMatrixAndValidationUseProviderState()",
+          "seconds": 0.953,
+          "result": "Pass"
+        }
+      ]
+    }
+  ]
+}

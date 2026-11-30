@@ -1,0 +1,23 @@
+[
+  {
+    "path": "/customer/history",
+    "status": 200,
+    "type": "text/html",
+    "correlation": null,
+    "built_shell": true
+  },
+  {
+    "path": "/staff/audit",
+    "status": 200,
+    "type": "text/html",
+    "correlation": null,
+    "built_shell": true
+  },
+  {
+    "path": "/api/v1/auth/session",
+    "status": 401,
+    "type": "application/problem+json;charset=UTF-8",
+    "correlation": "b1e58098-0cdc-43e4-8bdf-c1220598d8b0",
+    "problem_code": "AUTH_SESSION_EXPIRED"
+  }
+]

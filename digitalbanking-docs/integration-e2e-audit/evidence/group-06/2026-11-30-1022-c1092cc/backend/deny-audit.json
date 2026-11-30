@@ -1,0 +1,122 @@
+[
+  {
+    "source": "HTTP QA",
+    "phase": "01B-02C-chrome-and-api-read",
+    "actor": "qa-receiver",
+    "path": "/api/v1/fraud-flags",
+    "method": "GET",
+    "status": 403,
+    "normalizedCorrelationId": "84b85e52-a16f-4d13-8d4d-1ba5c404fc9f",
+    "be": {
+      "timestamp": "2026-11-30T03:27:28.850Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "status": 403,
+      "route": "UNMATCHED",
+      "method": "GET",
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST"
+    },
+    "durableC3": null,
+    "securityLogs": [
+      {
+        "timestamp": "2026-11-30T03:27:28.848Z",
+        "event": "SECURITY_AUDIT",
+        "status": null,
+        "route": null,
+        "method": null,
+        "error_code": null,
+        "action": "SECURITY_ACCESS_DENIED"
+      }
+    ]
+  },
+  {
+    "source": "HTTP QA",
+    "phase": "02AB-reviews-and-money-invariants",
+    "actor": "qa-admin",
+    "path": "/api/v1/fraud-flags/1/review",
+    "method": "POST",
+    "status": 403,
+    "normalizedCorrelationId": "ebecf5cf-f9c6-4f43-bc91-845c71de9167",
+    "be": {
+      "timestamp": "2026-11-30T03:27:28.960Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "status": 403,
+      "route": "UNMATCHED",
+      "method": "POST",
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST"
+    },
+    "durableC3": null,
+    "securityLogs": [
+      {
+        "timestamp": "2026-11-30T03:27:28.959Z",
+        "event": "SECURITY_AUDIT",
+        "status": null,
+        "route": null,
+        "method": null,
+        "error_code": null,
+        "action": "SECURITY_ACCESS_DENIED"
+      }
+    ]
+  },
+  {
+    "source": "HTTP QA",
+    "phase": "02AB-reviews-and-money-invariants",
+    "actor": "qa-auditor",
+    "path": "/api/v1/fraud-flags/1/review",
+    "method": "POST",
+    "status": 403,
+    "normalizedCorrelationId": "fa621e81-6193-46f1-a268-4fd05e714803",
+    "be": {
+      "timestamp": "2026-11-30T03:27:28.974Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "status": 403,
+      "route": "UNMATCHED",
+      "method": "POST",
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST"
+    },
+    "durableC3": null,
+    "securityLogs": [
+      {
+        "timestamp": "2026-11-30T03:27:28.973Z",
+        "event": "SECURITY_AUDIT",
+        "status": null,
+        "route": null,
+        "method": null,
+        "error_code": null,
+        "action": "SECURITY_ACCESS_DENIED"
+      }
+    ]
+  },
+  {
+    "source": "HTTP QA",
+    "phase": "02AB-reviews-and-money-invariants",
+    "actor": "qa-receiver",
+    "path": "/api/v1/fraud-flags/1/review",
+    "method": "POST",
+    "status": 403,
+    "normalizedCorrelationId": "dab9ac3b-6153-4612-8e48-29328270fc85",
+    "be": {
+      "timestamp": "2026-11-30T03:27:28.989Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "status": 403,
+      "route": "UNMATCHED",
+      "method": "POST",
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST"
+    },
+    "durableC3": null,
+    "securityLogs": [
+      {
+        "timestamp": "2026-11-30T03:27:28.988Z",
+        "event": "SECURITY_AUDIT",
+        "status": null,
+        "route": null,
+        "method": null,
+        "error_code": null,
+        "action": "SECURITY_ACCESS_DENIED"
+      }
+    ]
+  }
+]

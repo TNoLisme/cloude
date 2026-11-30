@@ -1,0 +1,472 @@
+{
+  "04C-before": {
+    "migrations": 26,
+    "counts": {
+      "transfer": 5,
+      "idempotency": 5,
+      "ledger": 10,
+      "reservation": 5,
+      "usageEffect": 5,
+      "outbox": 5
+    },
+    "accounts": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "last4": "0011",
+        "status": "ACTIVE",
+        "available": "39990242.72",
+        "ledger": "39990242.72"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "last4": "0012",
+        "status": "ACTIVE",
+        "available": "3456.78",
+        "ledger": "3456.78"
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "last4": "0013",
+        "status": "ACTIVE",
+        "available": "10011300.50",
+        "ledger": "10011300.50"
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "last4": "0014",
+        "status": "LOCKED",
+        "available": "0.00",
+        "ledger": "0.00"
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "single": "20000000.00",
+        "daily": "50000000.00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "single": "20000000.00",
+        "daily": "50000000.00"
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": "3",
+        "single": "3000.00",
+        "daily": "4000.00"
+      }
+    ],
+    "usage": [
+      {
+        "customerId": "1",
+        "accountId": null,
+        "date": "2026-11-29",
+        "amount": "10009757.28",
+        "count": 5
+      },
+      {
+        "customerId": "1",
+        "accountId": "3",
+        "date": "2026-11-29",
+        "amount": "3500.00",
+        "count": 1
+      }
+    ],
+    "transfers": [
+      {
+        "ref": "TXN76771800I1BAUE97C4W7",
+        "status": "COMPLETED",
+        "amount": "2000.50",
+        "source": "1",
+        "destination": "3",
+        "createdAt": "2026-11-29T16:15:58.868773+00:00",
+        "completedAt": "2026-11-29T16:15:58.943272+00:00",
+        "correlationId": "205042a3-b244-4542-a24a-d6bab5ea251f",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "2000.50",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "2000.50",
+            "accountId": "3"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      },
+      {
+        "ref": "TXN10656799U9BEKNZPGAXQ",
+        "status": "COMPLETED",
+        "amount": "3456.78",
+        "source": "1",
+        "destination": "2",
+        "createdAt": "2026-11-29T16:16:00.827922+00:00",
+        "completedAt": "2026-11-29T16:16:00.847626+00:00",
+        "correlationId": "f6344b99-0e9e-4120-8b49-ac20b03c1522",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "3456.78",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "3456.78",
+            "accountId": "2"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      },
+      {
+        "ref": "TXN99281177V1Q39DEEJYB2",
+        "status": "COMPLETED",
+        "amount": "10000000.00",
+        "source": "1",
+        "destination": "3",
+        "createdAt": "2026-11-29T16:16:08.686731+00:00",
+        "completedAt": "2026-11-29T16:16:08.719918+00:00",
+        "correlationId": "7e023eac-6968-45e0-838d-fba5f8b72938",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "10000000.00",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "10000000.00",
+            "accountId": "3"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      },
+      {
+        "ref": "TXN25037452TFBPNPHQ3XNO",
+        "status": "COMPLETED",
+        "amount": "2100.00",
+        "source": "1",
+        "destination": "3",
+        "createdAt": "2026-11-29T16:16:12.940723+00:00",
+        "completedAt": "2026-11-29T16:16:12.958747+00:00",
+        "correlationId": "a4348062-6596-4940-a6e2-037a72cf4ad5",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "2100.00",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "2100.00",
+            "accountId": "3"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      },
+      {
+        "ref": "TXN72327777KDFFSWUW4NI0",
+        "status": "COMPLETED",
+        "amount": "2200.00",
+        "source": "1",
+        "destination": "3",
+        "createdAt": "2026-11-29T16:16:15.912503+00:00",
+        "completedAt": "2026-11-29T16:16:15.93465+00:00",
+        "correlationId": "dfe60f47-c43a-4d65-b7c6-d8b5fcd6a606",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "2200.00",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "2200.00",
+            "accountId": "3"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      }
+    ]
+  },
+  "04C-after": {
+    "migrations": 26,
+    "counts": {
+      "transfer": 6,
+      "idempotency": 6,
+      "ledger": 12,
+      "reservation": 6,
+      "usageEffect": 6,
+      "outbox": 6
+    },
+    "accounts": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "last4": "0011",
+        "status": "ACTIVE",
+        "available": "39987942.72",
+        "ledger": "39987942.72"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "last4": "0012",
+        "status": "ACTIVE",
+        "available": "3456.78",
+        "ledger": "3456.78"
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "last4": "0013",
+        "status": "ACTIVE",
+        "available": "10013600.50",
+        "ledger": "10013600.50"
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "last4": "0014",
+        "status": "LOCKED",
+        "available": "0.00",
+        "ledger": "0.00"
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "single": "20000000.00",
+        "daily": "50000000.00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "single": "20000000.00",
+        "daily": "50000000.00"
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": "3",
+        "single": "3000.00",
+        "daily": "4000.00"
+      }
+    ],
+    "usage": [
+      {
+        "customerId": "1",
+        "accountId": null,
+        "date": "2026-11-29",
+        "amount": "10012057.28",
+        "count": 6
+      },
+      {
+        "customerId": "1",
+        "accountId": "3",
+        "date": "2026-11-29",
+        "amount": "3500.00",
+        "count": 1
+      }
+    ],
+    "transfers": [
+      {
+        "ref": "TXN76771800I1BAUE97C4W7",
+        "status": "COMPLETED",
+        "amount": "2000.50",
+        "source": "1",
+        "destination": "3",
+        "createdAt": "2026-11-29T16:15:58.868773+00:00",
+        "completedAt": "2026-11-29T16:15:58.943272+00:00",
+        "correlationId": "205042a3-b244-4542-a24a-d6bab5ea251f",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "2000.50",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "2000.50",
+            "accountId": "3"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      },
+      {
+        "ref": "TXN10656799U9BEKNZPGAXQ",
+        "status": "COMPLETED",
+        "amount": "3456.78",
+        "source": "1",
+        "destination": "2",
+        "createdAt": "2026-11-29T16:16:00.827922+00:00",
+        "completedAt": "2026-11-29T16:16:00.847626+00:00",
+        "correlationId": "f6344b99-0e9e-4120-8b49-ac20b03c1522",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "3456.78",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "3456.78",
+            "accountId": "2"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      },
+      {
+        "ref": "TXN99281177V1Q39DEEJYB2",
+        "status": "COMPLETED",
+        "amount": "10000000.00",
+        "source": "1",
+        "destination": "3",
+        "createdAt": "2026-11-29T16:16:08.686731+00:00",
+        "completedAt": "2026-11-29T16:16:08.719918+00:00",
+        "correlationId": "7e023eac-6968-45e0-838d-fba5f8b72938",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "10000000.00",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "10000000.00",
+            "accountId": "3"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      },
+      {
+        "ref": "TXN25037452TFBPNPHQ3XNO",
+        "status": "COMPLETED",
+        "amount": "2100.00",
+        "source": "1",
+        "destination": "3",
+        "createdAt": "2026-11-29T16:16:12.940723+00:00",
+        "completedAt": "2026-11-29T16:16:12.958747+00:00",
+        "correlationId": "a4348062-6596-4940-a6e2-037a72cf4ad5",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "2100.00",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "2100.00",
+            "accountId": "3"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      },
+      {
+        "ref": "TXN72327777KDFFSWUW4NI0",
+        "status": "COMPLETED",
+        "amount": "2200.00",
+        "source": "1",
+        "destination": "3",
+        "createdAt": "2026-11-29T16:16:15.912503+00:00",
+        "completedAt": "2026-11-29T16:16:15.93465+00:00",
+        "correlationId": "dfe60f47-c43a-4d65-b7c6-d8b5fcd6a606",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "2200.00",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "2200.00",
+            "accountId": "3"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      },
+      {
+        "ref": "TXN700086870EAQOPDMFMO6",
+        "status": "COMPLETED",
+        "amount": "2300.00",
+        "source": "1",
+        "destination": "3",
+        "createdAt": "2026-11-29T16:17:53.000706+00:00",
+        "completedAt": "2026-11-29T16:17:53.016349+00:00",
+        "correlationId": "764414bb-794e-4f66-8223-fad777671d52",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "2300.00",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "2300.00",
+            "accountId": "3"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED",
+          "SECURITY_ACCESS_DENIED"
+        ],
+        "outbox": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "health": "UP",
+  "infoVersion": "v0",
+  "paths": {
+    "/api/v1/customers/me": {
+      "get": "me"
+    },
+    "/api/v1/accounts": {
+      "get": "list_4"
+    },
+    "/api/v1/accounts/{accountId}": {
+      "get": "detail_2"
+    },
+    "/api/v1/transactions": {
+      "get": "list"
+    },
+    "/api/v1/transactions/{reference}": {
+      "get": "get_1"
+    },
+    "/api/v1/transfers/{reference}": {
+      "get": "get"
+    },
+    "/api/v1/limits": {
+      "get": "getLimits"
+    }
+  }
+}

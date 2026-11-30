@@ -1,0 +1,2648 @@
+{
+  "chrome.json": {
+    "requests": 96,
+    "matched": 96,
+    "rows": [
+      {
+        "phase": "01A-recipient-review",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 401,
+        "correlationId": "6f947605-5e0e-4cf6-af3c-f9aecba9b81d",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:52.581Z",
+          "route": "UNMATCHED",
+          "method": "GET",
+          "status": 401,
+          "error_code": "AUTH_SESSION_EXPIRED",
+          "version": null
+        }
+      },
+      {
+        "phase": "01A-recipient-review",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "status": 202,
+        "correlationId": "8fd9dc9b-7436-4ff9-ac18-a2684b353b81",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:53.615Z",
+          "route": "/api/v1/auth/login",
+          "method": "POST",
+          "status": 202,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01A-recipient-review",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "correlationId": "3e8dee89-7b99-4659-b5c6-9949dd2b7909",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:54.247Z",
+          "route": "/api/v1/auth/otp/verify",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01A-recipient-review",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "c3d27645-7229-40e0-b248-ed7efe6a4d56",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:54.333Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01A-recipient-review",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "8b868860-78e5-475c-b53e-862dbd28704b",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:54.699Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01A-recipient-review",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "04c3ed1e-103d-4b2f-a998-30bd78d1b404",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:54.799Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01A-recipient-review",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "950865af-48a1-4650-a862-5880dde8f49f",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:55.328Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01A-recipient-review",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "f4f3141b-562b-45eb-8e8d-31ebb94e2a3b",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:55.358Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01B-recipient-edits-stale-and-unavailable",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 422,
+        "correlationId": "1fb958b0-9492-4a70-bdac-4477acd95e93",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:55.988Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 422,
+          "error_code": "RECIPIENT_UNAVAILABLE",
+          "version": null
+        }
+      },
+      {
+        "phase": "01B-recipient-edits-stale-and-unavailable",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 422,
+        "correlationId": "1ee14dc0-8629-4005-95ad-804dfd17d6a6",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:56.147Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 422,
+          "error_code": "RECIPIENT_UNAVAILABLE",
+          "version": null
+        }
+      },
+      {
+        "phase": "01B-recipient-edits-stale-and-unavailable",
+        "actor": "qa-sender",
+        "source": "BE response held before delivery",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "3eeac5fe-dcfd-404f-8b03-fcbaa3df1288",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:56.375Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01B-recipient-edits-stale-and-unavailable",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 422,
+        "correlationId": "d53f7555-1e0d-4dd9-8ab5-71b74e138d71",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:56.537Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 422,
+          "error_code": "RECIPIENT_UNAVAILABLE",
+          "version": null
+        }
+      },
+      {
+        "phase": "02A-own-transfer",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "01417941-f260-4727-970a-e956d9da5c5f",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:57.249Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02A-own-transfer",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "fef9250f-64de-463c-86ce-cc281c4daad3",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:57.354Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02A-own-transfer",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "6886245d-f076-4465-89a5-c3a163e13ca6",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:57.782Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02A-own-transfer",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 201,
+        "correlationId": "205042a3-b244-4542-a24a-d6bab5ea251f",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:59.073Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 201,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02A-own-transfer",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "80b36f73-48f3-451a-8fdc-287276943c41",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:59.102Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02A-own-transfer",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "099e1b3b-2f6f-43a0-95fa-3f5ae99adff3",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:59.105Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02A-own-transfer",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "fbaf163e-be2b-4aac-b4c3-7ab87944d34c",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:59.451Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02A-own-transfer",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/transactions/TXN76771800I1BAUE97C4W7",
+        "status": 200,
+        "correlationId": "a490cc47-bb0b-4f47-ad33-9274ae9f96b4",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:59.513Z",
+          "route": "/api/v1/transactions/{reference}",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02A-own-transfer",
+        "actor": "qa-sender",
+        "source": "HTTP QA trực tiếp",
+        "method": "GET",
+        "path": "/api/v1/transactions/TXN76771800I1BAUE97C4W7",
+        "status": 200,
+        "correlationId": "2587f9b6-6797-43e1-9926-1763f62ad50c",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:59.556Z",
+          "route": "/api/v1/transactions/{reference}",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-other-transfer-and-description",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "d72d3156-4531-4ea8-af64-650a5cad9990",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:15:59.943Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-other-transfer-and-description",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "226e6f82-527e-4a69-9efc-7aea29cde1e4",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:00.028Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-other-transfer-and-description",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "fea8ef39-b0e1-4582-9522-78430c0a2fae",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:00.460Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-other-transfer-and-description",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "31f60f9d-3b91-4aef-be9f-03ec87f9eac5",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:00.527Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-other-transfer-and-description",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 201,
+        "correlationId": "f6344b99-0e9e-4120-8b49-ac20b03c1522",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:00.872Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 201,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-other-transfer-and-description",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "41cbf6df-1722-41be-90d6-16e0f706821d",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:00.896Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-other-transfer-and-description",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "18f9fea0-35df-4ff7-a190-e12863d6a8fa",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:00.897Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-other-transfer-and-description",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "7c6bf360-aef2-4c29-aaa4-92e444b73de4",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:01.201Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-other-transfer-and-description",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/transactions/TXN10656799U9BEKNZPGAXQ",
+        "status": 200,
+        "correlationId": "f7d977a6-576a-4a2f-a389-ce81e908b11c",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:01.244Z",
+          "route": "/api/v1/transactions/{reference}",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-other-transfer-and-description",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "acada5a1-729b-4943-90db-6906d7f59add",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:01.571Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-other-transfer-and-description",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "c96692dd-5ded-4e0f-bc4c-512f98af9e79",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:01.659Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-other-transfer-and-description",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "ea84f31a-5675-4d5c-a79f-f7acdc056fd1",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:02.082Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "aedc0502-abeb-44ef-b30a-136fafeb39eb",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:02.415Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "f88255d3-739b-4cc3-8447-3db08301def1",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:02.508Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "c3993c57-1de9-43cc-8e5f-ef274c15bafe",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:02.932Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "deeac636-28a8-4396-b348-4f1f87d0d61b",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:03.740Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "3e51daa7-96cb-40dc-bd70-759dab41fffe",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:03.819Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "75b15d50-2284-4889-9366-7f808b3ceb83",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:04.260Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 422,
+        "correlationId": "204bea96-8050-4675-acee-499fc2d23c09",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:05.312Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 422,
+          "error_code": "LIMIT_EXCEEDED",
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "47b7cc99-512e-4699-8a99-3ce3031dd492",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:05.334Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "7ee8a5d7-cfd1-4d72-8250-1372fe142b26",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:05.339Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "HTTP QA trực tiếp",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 400,
+        "correlationId": "c7363ed4-a372-4df5-9686-9b7aa86c3333",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:05.433Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 400,
+          "error_code": "INTERNAL_ERROR",
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "HTTP QA trực tiếp",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 400,
+        "correlationId": "9c5bee70-1a0e-4aaf-b5e0-456a086016de",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:05.460Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 400,
+          "error_code": "INTERNAL_ERROR",
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "HTTP QA trực tiếp",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 400,
+        "correlationId": "e1894eb0-7e30-43ed-addf-ae42175d9d9d",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:05.486Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 400,
+          "error_code": "INTERNAL_ERROR",
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "HTTP QA trực tiếp",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 409,
+        "correlationId": "661267a0-1a8e-46b7-998f-a43038063417",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:05.526Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 409,
+          "error_code": "ACCOUNT_INACTIVE",
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "HTTP QA trực tiếp",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 409,
+        "correlationId": "e31d4f5a-8714-44e8-9f07-4c8eb967af4d",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:05.563Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 409,
+          "error_code": "ACCOUNT_INACTIVE",
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "HTTP QA trực tiếp",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 403,
+        "correlationId": "b723c9a1-289a-408e-9263-4634b2d83549",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:05.596Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 403,
+          "error_code": "AUTH_FORBIDDEN",
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "HTTP QA trực tiếp",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 422,
+        "correlationId": "51226ef5-1dce-4652-9a3c-369a49494cea",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:05.617Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 422,
+          "error_code": "INSUFFICIENT_BALANCE",
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "HTTP QA trực tiếp",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 422,
+        "correlationId": "7ef7219c-547b-4d88-9572-78d3e121b4c0",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:05.644Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 422,
+          "error_code": "LIMIT_EXCEEDED",
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "HTTP QA trực tiếp",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 422,
+        "correlationId": "6f6ad5fb-e70f-441c-aa49-f2960c4f6ea9",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:05.670Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 422,
+          "error_code": "LIMIT_EXCEEDED",
+          "version": null
+        }
+      },
+      {
+        "phase": "02C-frontend-and-api-rejection",
+        "actor": "qa-sender",
+        "source": "HTTP QA trực tiếp",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 400,
+        "correlationId": "7a1244cc-d5e8-4ba7-ab45-2d07d14c2fb5",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:05.685Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 400,
+          "error_code": "INTERNAL_ERROR",
+          "version": null
+        }
+      },
+      {
+        "phase": "03AB-step-up-then-complete",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "fcd10599-1cbf-4e5f-afb1-7925edf5d139",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:06.070Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "03AB-step-up-then-complete",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "091a9bf7-4e14-4c9e-b303-a335481660e9",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:06.159Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "03AB-step-up-then-complete",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "555b801a-fc08-4ff5-9c07-dabcab47c86e",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:06.584Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "03AB-step-up-then-complete",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 428,
+        "correlationId": "38e3b637-a8ba-4744-960f-1403a740512f",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:07.801Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 428,
+          "error_code": "STEP_UP_REQUIRED",
+          "version": null
+        }
+      },
+      {
+        "phase": "03AB-step-up-then-complete",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/auth/step-up/verify",
+        "status": 401,
+        "correlationId": "2e530003-34c8-49c1-a9ed-6016ce391503",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:08.261Z",
+          "route": "/api/v1/auth/step-up/verify",
+          "method": "POST",
+          "status": 401,
+          "error_code": "AUTH_OTP_INVALID",
+          "version": null
+        }
+      },
+      {
+        "phase": "03AB-step-up-then-complete",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "correlationId": "b033ef2b-7442-4f17-a016-2989f5ccda35",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:08.662Z",
+          "route": "/api/v1/auth/step-up/verify",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "03AB-step-up-then-complete",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 201,
+        "correlationId": "7e023eac-6968-45e0-838d-fba5f8b72938",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:08.774Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 201,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "03AB-step-up-then-complete",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "6b0b612e-9d66-4005-a856-185f5e1c2f2e",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:08.796Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "03AB-step-up-then-complete",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "a6d6f71c-0148-4c73-a49b-050599241455",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:08.800Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "03AB-step-up-then-complete",
+        "actor": "qa-sender",
+        "source": "HTTP QA trực tiếp",
+        "method": "POST",
+        "path": "/api/v1/auth/step-up/verify",
+        "status": 409,
+        "correlationId": "e12b27fb-4a05-4097-a356-ee2e35154f49",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:08.923Z",
+          "route": "/api/v1/auth/step-up/verify",
+          "method": "POST",
+          "status": 409,
+          "error_code": "INVALID_STATE_TRANSITION",
+          "version": null
+        }
+      },
+      {
+        "phase": "03C-otp-cancel",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "5fa64635-38c3-442f-9249-c69e28841e67",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:09.204Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "03C-otp-cancel",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "f04228f8-3da0-4b70-be8f-01ac06a2f6e4",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:09.293Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "03C-otp-cancel",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "358241ee-e1c4-4de1-9362-3eff20050b79",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:09.726Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "03C-otp-cancel",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 428,
+        "correlationId": "39ea6350-2011-4ded-b576-058a052f488c",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:10.915Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 428,
+          "error_code": "STEP_UP_REQUIRED",
+          "version": null
+        }
+      },
+      {
+        "phase": "03C-otp-cancel",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "42325bd8-e43d-40c4-bc07-a7eae0234f35",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:10.972Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "03C-otp-cancel",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "99781bc1-0fdb-4c50-8bea-a7487a63fb72",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:10.974Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04A-double-submit-and-replay",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "4e297205-ef90-4ce7-a0d3-acd5405e3d50",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:11.436Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04A-double-submit-and-replay",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "3328537d-bce7-4237-98be-fd388084c06f",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:11.524Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04A-double-submit-and-replay",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "95c92af5-aa41-419c-8822-af5d6beb1ac4",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:11.943Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04A-double-submit-and-replay",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 201,
+        "correlationId": "a4348062-6596-4940-a6e2-037a72cf4ad5",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:12.987Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 201,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04A-double-submit-and-replay",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "71faa7b7-b9a9-4026-8b55-b61df78686b3",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:13.861Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04A-double-submit-and-replay",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "4d0d7db2-b28b-405e-9d51-39ffd78e4f64",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:13.862Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04A-double-submit-and-replay",
+        "actor": "qa-sender",
+        "source": "HTTP QA trực tiếp",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 201,
+        "correlationId": "1e425587-6b11-4de9-86b2-c49b53d34286",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:13.912Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 201,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04A-double-submit-and-replay",
+        "actor": "qa-sender",
+        "source": "HTTP QA trực tiếp",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 409,
+        "correlationId": "75c84d37-5461-4403-82d0-bbdb9214d2d6",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:13.928Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 409,
+          "error_code": "IDEMPOTENCY_CONFLICT",
+          "version": null
+        }
+      },
+      {
+        "phase": "04B-response-lost-manual-retry",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "dbbfcf80-c89a-4f18-8a64-cab190b9a69d",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:14.351Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04B-response-lost-manual-retry",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "3b3b1afb-8576-4763-88d5-20af5cb0b8fa",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:14.430Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04B-response-lost-manual-retry",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "166280bb-c310-47f6-9c67-2b15f3786355",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:14.860Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04B-response-lost-manual-retry",
+        "actor": "qa-sender",
+        "source": "BE response intercepted before delivery",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 201,
+        "correlationId": "dfe60f47-c43a-4d65-b7c6-d8b5fcd6a606",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:15.964Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 201,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04B-response-lost-manual-retry",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 201,
+        "correlationId": "777d34d7-1551-4c00-a7b7-14640db82735",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:16.241Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 201,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04B-response-lost-manual-retry",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "ae72605b-2c09-4435-89c8-2110cf1beba5",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:16.259Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04B-response-lost-manual-retry",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "e5ccd326-74d8-492e-a459-ce44d72f68ff",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:16.265Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "b9a4c4ac-0339-4506-a6f1-a3419d7c3b4f",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:16.721Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "05673508-16c7-4d4d-9324-71191510a2c0",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:16.812Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-receiver-view",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/auth/logout",
+        "status": 204,
+        "correlationId": "0a7cdc4b-30b9-4ee9-add3-0b1d76ad41f9",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:17.047Z",
+          "route": "/api/v1/auth/logout",
+          "method": "POST",
+          "status": 204,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-receiver-view",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "status": 202,
+        "correlationId": "4c81c3a8-385f-49a9-a698-6078a061e2ff",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:17.652Z",
+          "route": "/api/v1/auth/login",
+          "method": "POST",
+          "status": 202,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-receiver-view",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "correlationId": "8ca68287-f9e9-478f-b439-27da10e06e57",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:17.994Z",
+          "route": "/api/v1/auth/otp/verify",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-receiver-view",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "84479fc6-e88e-4d90-bf21-ae67a3f4bd82",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:18.249Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-receiver-view",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/transactions/TXN10656799U9BEKNZPGAXQ",
+        "status": 200,
+        "correlationId": "adde611a-8c58-462d-9e5a-7a2bd91751f0",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:18.293Z",
+          "route": "/api/v1/transactions/{reference}",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-receiver-view",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "f0f490fc-b6d7-4f8c-87f7-f28fe32bda4e",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:18.608Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "02B-receiver-view",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "d78bd9cb-bea4-4da1-b702-65c5e1aff893",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:18.651Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "7320d594-0230-42e0-af11-509766da3cfb",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:18.958Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "5a97e226-f6a4-4e8a-9de1-38ece1e03674",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:19.045Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "c09a023d-7c1e-4c31-8204-6b0b3ec39c0c",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:19.493Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "db978733-5ad1-4640-9482-8eddbb1037b1",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:16:19.559Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      }
+    ]
+  },
+  "chrome-rerun.json": {
+    "requests": 35,
+    "matched": 35,
+    "rows": [
+      {
+        "phase": "login-rerun",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 401,
+        "correlationId": "4fa60ca7-c0ef-45a4-ac66-15916709f221",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:50.300Z",
+          "route": "UNMATCHED",
+          "method": "GET",
+          "status": 401,
+          "error_code": "AUTH_SESSION_EXPIRED",
+          "version": null
+        }
+      },
+      {
+        "phase": "login-rerun",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "status": 202,
+        "correlationId": "2ce1c5a5-3d14-4d8d-9a81-d1e7d6f7c6f3",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:50.842Z",
+          "route": "/api/v1/auth/login",
+          "method": "POST",
+          "status": 202,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "login-rerun",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "correlationId": "24a14d47-1955-4167-86c8-66d0f1be00d8",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:51.140Z",
+          "route": "/api/v1/auth/otp/verify",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "9e47a1c1-3b60-44b9-85be-d09ff5735a70",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:51.174Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "0a35a22c-b70d-4e60-adcb-234cd2fb19b8",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:51.499Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "47b1392a-f8ff-43b9-bebd-27b9c573f7b2",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:51.597Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "3e59a82f-1909-4bd4-8df9-69cd8757613d",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:52.054Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "BE response intercepted before delivery",
+        "method": "POST",
+        "path": "/api/v1/transfers",
+        "status": 201,
+        "correlationId": "764414bb-794e-4f66-8223-fad777671d52",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:53.041Z",
+          "route": "/api/v1/transfers",
+          "method": "POST",
+          "status": 201,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "8bb669b6-925d-456b-a7a0-1939650c99c5",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:53.480Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "a30f2418-c3da-41e3-9d75-ec5b156ec5c4",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:53.810Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/transfers/TXN20261129QANOTFOUND03",
+        "status": 404,
+        "correlationId": "048fd8cb-43a8-45e5-9cfc-9275bfae2cb3",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:53.995Z",
+          "route": "/api/v1/transfers/{reference}",
+          "method": "GET",
+          "status": 404,
+          "error_code": "TRANSFER_NOT_FOUND",
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/transfers/TXN700086870EAQOPDMFMO6",
+        "status": 200,
+        "correlationId": "a778e928-a3f1-4cb0-b6a1-4fb612808489",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:54.149Z",
+          "route": "/api/v1/transfers/{reference}",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "735e260c-0234-4326-b174-369b210ee1ad",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:54.699Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "e124d87e-0874-4d04-98e3-a17cad850de6",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:54.773Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/transactions",
+        "status": 200,
+        "correlationId": "e8d12e5f-cd84-4561-9e04-7c92238369ef",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:54.790Z",
+          "route": "/api/v1/transactions",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "1360812f-6ced-4015-a9e0-319e1771504f",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:55.185Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-sender",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/auth/logout",
+        "status": 204,
+        "correlationId": "2ef22e41-977f-4b39-8fb9-f19053c7117a",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:55.282Z",
+          "route": "/api/v1/auth/logout",
+          "method": "POST",
+          "status": 204,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "status": 202,
+        "correlationId": "060fd261-d757-487c-aae6-f9996f6d47e0",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:55.773Z",
+          "route": "/api/v1/auth/login",
+          "method": "POST",
+          "status": 202,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "correlationId": "05b06eff-a5f4-435b-8445-310b792dff20",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:56.070Z",
+          "route": "/api/v1/auth/otp/verify",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "c1fcb425-b0c6-4363-b697-95163777badd",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:56.294Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "04C-reload-new-tab-and-other-session",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/transfers/TXN700086870EAQOPDMFMO6",
+        "status": 403,
+        "correlationId": "7a6c3ef2-54b2-48c2-aeee-8f3028eab940",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:56.403Z",
+          "route": "/api/v1/transfers/{reference}",
+          "method": "GET",
+          "status": 403,
+          "error_code": "AUTH_FORBIDDEN",
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "273d671e-a090-41fe-8967-27e8c4ab2c7c",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:56.812Z",
+          "route": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "0d4e3c29-88c3-4aec-8a6f-26feb5f97a0e",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:56.902Z",
+          "route": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "afb2e6c4-5a18-49de-8f36-573935664b0c",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:57.325Z",
+          "route": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "feb57704-53c7-4bce-9477-1e76c9b51f49",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:57.387Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 422,
+        "correlationId": "86f53f3c-63b8-4bd2-8793-49ee3d9b4a73",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:57.537Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 422,
+          "error_code": "RECIPIENT_UNAVAILABLE",
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "1a379c65-0c5f-43d8-8757-0f9f4a891bfd",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:57.671Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 422,
+        "correlationId": "3509ceea-3564-41c1-b193-d86fe59f59ad",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:57.785Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 422,
+          "error_code": "RECIPIENT_UNAVAILABLE",
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "c1ceac48-dc86-47eb-a870-6c2e6f09a596",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:57.947Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 422,
+        "correlationId": "de4500d9-aefa-4922-9abd-a08be745fbf5",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:58.051Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 422,
+          "error_code": "RECIPIENT_UNAVAILABLE",
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "2af581fe-d3d3-470b-ac9e-9e87d9954831",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:58.184Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 422,
+        "correlationId": "687e33b8-3f06-4d2e-b8f4-f82889b75a72",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:58.283Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 422,
+          "error_code": "RECIPIENT_UNAVAILABLE",
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "6fef8c83-b903-4ff9-815f-6661b23684c5",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:58.419Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 422,
+        "correlationId": "9100f2ec-a992-4ca2-8762-17d3056379e3",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:58.516Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 422,
+          "error_code": "RECIPIENT_UNAVAILABLE",
+          "version": null
+        }
+      },
+      {
+        "phase": "01C-qa-user-quota",
+        "actor": "qa-receiver",
+        "source": "Chrome UI",
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 429,
+        "correlationId": "58ca6ac8-8f65-4939-838a-5df6dca28c9a",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:17:58.680Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 429,
+          "error_code": "RATE_LIMITED",
+          "version": null
+        }
+      }
+    ]
+  },
+  "recipient-two-nodes.json": {
+    "requests": 15,
+    "matched": 15,
+    "rows": [
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 401,
+        "correlationId": "e9f15d1a-89c5-4822-aede-0748e6eb0306",
+        "be": {
+          "node": "peer",
+          "timestamp": "2026-11-29T16:20:09.139Z",
+          "route": "UNMATCHED",
+          "method": "POST",
+          "status": 401,
+          "error_code": "AUTH_SESSION_EXPIRED",
+          "version": null
+        }
+      },
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 403,
+        "correlationId": "f2c28bc5-592f-4359-a05d-adfc07d62fd4",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:20:09.151Z",
+          "route": "UNMATCHED",
+          "method": "POST",
+          "status": 403,
+          "error_code": "AUTH_FORBIDDEN",
+          "version": null
+        }
+      },
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 403,
+        "correlationId": "0afdfc8a-c671-44b7-b548-9f3f615e6f2c",
+        "be": {
+          "node": "peer",
+          "timestamp": "2026-11-29T16:20:09.269Z",
+          "route": "UNMATCHED",
+          "method": "POST",
+          "status": 403,
+          "error_code": "AUTH_FORBIDDEN",
+          "version": null
+        }
+      },
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "5badfaf1-821a-433b-ad2b-77e24cd36b77",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:20:09.287Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "c08f9f56-004d-420a-8226-16deddf00b8d",
+        "be": {
+          "node": "peer",
+          "timestamp": "2026-11-29T16:20:09.348Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "1289e2a1-ebf2-4e0d-b3c9-a411ce8bab3e",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:20:09.364Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "442e592a-bfaf-4d64-8d53-04924050b299",
+        "be": {
+          "node": "peer",
+          "timestamp": "2026-11-29T16:20:09.388Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "5e871102-52b6-4285-a300-c80bb6069210",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:20:09.405Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "d093403f-50b3-4ba9-88fc-fe0a8824dc21",
+        "be": {
+          "node": "peer",
+          "timestamp": "2026-11-29T16:20:09.433Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "8d3ffad8-7e51-4242-ad13-2180fcdb3e01",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:20:09.450Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "d365478b-4a02-43bc-b29a-5adb9bf8c7a5",
+        "be": {
+          "node": "peer",
+          "timestamp": "2026-11-29T16:20:09.475Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "92aff638-f7fb-4852-a0ff-2f6f4456fe85",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:20:09.492Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 200,
+        "correlationId": "b74dbf5d-4af5-4dcb-9b40-cc38e59a7053",
+        "be": {
+          "node": "peer",
+          "timestamp": "2026-11-29T16:20:09.516Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "error_code": null,
+          "version": null
+        }
+      },
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 429,
+        "correlationId": "00c03dad-8bd6-4d16-aa84-d8b11a6d0fbf",
+        "be": {
+          "node": "primary",
+          "timestamp": "2026-11-29T16:20:09.537Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 429,
+          "error_code": "RATE_LIMITED",
+          "version": null
+        }
+      },
+      {
+        "phase": null,
+        "actor": null,
+        "source": null,
+        "method": "POST",
+        "path": "/api/v1/transfer-recipients/resolve",
+        "status": 429,
+        "correlationId": "17f07bbc-3f59-48e3-ad53-25c159f03a79",
+        "be": {
+          "node": "peer",
+          "timestamp": "2026-11-29T16:20:09.577Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 429,
+          "error_code": "RATE_LIMITED",
+          "version": null
+        }
+      }
+    ]
+  }
+}

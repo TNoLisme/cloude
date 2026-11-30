@@ -1,0 +1,17 @@
+{
+  "version": "v0",
+  "GET": {
+    "/admin/customers/{customerId}": "detail",
+    "/admin/customers/{customerId}/accounts": "list_2",
+    "/accounts/{accountId}": "detail_2",
+    "/transactions": "list",
+    "/transactions/{reference}": "get_1",
+    "/transfers/{reference}": "get",
+    "/admin/approvals": "list_3",
+    "/admin/approvals/{approvalId}": "detail_1"
+  },
+  "customerPaths": [
+    "/api/v1/admin/customers/{customerId}",
+    "/api/v1/admin/customers/{customerId}/accounts"
+  ]
+}

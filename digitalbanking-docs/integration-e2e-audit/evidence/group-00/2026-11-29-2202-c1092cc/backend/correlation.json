@@ -1,0 +1,174 @@
+{
+  "browser_correlation_ids": 24,
+  "matched_backend_access_logs": 24,
+  "matches": [
+    {
+      "timestamp": "2026-11-29T15:17:16.728Z",
+      "correlation_id": "ee076f34-d19a-4d79-bb23-f19d86f4faff",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "timestamp": "2026-11-29T15:17:17.258Z",
+      "correlation_id": "1d567004-9723-497f-bdba-38f058f24727",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "timestamp": "2026-11-29T15:17:17.665Z",
+      "correlation_id": "54771f3f-eab0-4dae-99f1-156fd043a12f",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:17.701Z",
+      "correlation_id": "6cec1004-26a9-4c08-b655-5a32851d6ad7",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:18.255Z",
+      "correlation_id": "381f05f3-4293-4030-ab5c-9ab98352150f",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:18.315Z",
+      "correlation_id": "03cdb162-6093-4c9a-9e4d-4b8ee31c11f1",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:18.320Z",
+      "correlation_id": "45cc4e0c-c473-471e-b782-9ec4a0c1cd2a",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:18.633Z",
+      "correlation_id": "b42f15e8-3d63-429c-ba18-e55df9d3d99b",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:18.682Z",
+      "correlation_id": "4c1717e2-4a38-4cda-9ed0-a8b68eb7e693",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:18.686Z",
+      "correlation_id": "329a5403-d4e5-45d8-a131-62382eef1e4f",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:18.985Z",
+      "correlation_id": "588b999f-5f3a-43f2-ad70-6b0801fb560d",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:19.068Z",
+      "correlation_id": "652e03ac-64df-4325-9032-5b22a344cc84",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:19.551Z",
+      "correlation_id": "eae39488-ceb4-4d59-b7fd-90727784e049",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:19.623Z",
+      "correlation_id": "1b440d18-5185-4118-9dff-3074735c5b6f",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:19.927Z",
+      "correlation_id": "250d3538-a4ab-4236-bae6-a26c73618ce1",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "timestamp": "2026-11-29T15:17:19.947Z",
+      "correlation_id": "88bcc899-338d-4383-af32-e0a380223118",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:19.952Z",
+      "correlation_id": "ab72b09a-8abc-4d96-8e8a-5dfeec62a9be",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:20.026Z",
+      "correlation_id": "3484d877-80f2-4060-97dd-6ab257a08d34",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "POST",
+      "status": 204
+    },
+    {
+      "timestamp": "2026-11-29T15:17:20.314Z",
+      "correlation_id": "cbf5e407-16c9-4a02-9369-da0cac538f54",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "timestamp": "2026-11-29T15:17:20.827Z",
+      "correlation_id": "d7294f47-820c-47f0-8a51-0b5e1e12813f",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "timestamp": "2026-11-29T15:17:21.097Z",
+      "correlation_id": "1beee170-f2a2-4042-a703-d1e8b993610c",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:21.143Z",
+      "correlation_id": "ffe19e31-b51e-49da-ba38-e472f1220d6d",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:21.428Z",
+      "correlation_id": "09ca1767-3c92-4fc7-a6ca-657be9810aa9",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-11-29T15:17:21.574Z",
+      "correlation_id": "6cf38d10-35ca-4b9f-a7be-68a676b1ce88",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "POST",
+      "status": 204
+    }
+  ]
+}

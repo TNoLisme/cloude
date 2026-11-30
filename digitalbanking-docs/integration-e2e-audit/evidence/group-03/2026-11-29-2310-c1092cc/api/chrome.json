@@ -1,0 +1,3395 @@
+{
+  "browser": "152.0.7977.82",
+  "checks": [
+    {
+      "phase": "01A-recipient-review",
+      "actor": "qa-sender",
+      "name": "resolve 200 and no-store",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          true
+        ],
+        "expected": [
+          200,
+          true
+        ]
+      }
+    },
+    {
+      "phase": "01A-recipient-review",
+      "actor": "qa-sender",
+      "name": "approved display fields",
+      "pass": true,
+      "observed": {
+        "actual": [
+          "accountNumberLast4",
+          "accountNumberMasked",
+          "correlationId",
+          "recipientName"
+        ],
+        "expected": [
+          "accountNumberLast4",
+          "accountNumberMasked",
+          "correlationId",
+          "recipientName"
+        ]
+      }
+    },
+    {
+      "phase": "01A-recipient-review",
+      "actor": "qa-sender",
+      "name": "review shows approved recipient name and masked account",
+      "pass": true
+    },
+    {
+      "phase": "01A-recipient-review",
+      "actor": "qa-sender",
+      "name": "resolve and review have no financial effects",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "counts": {
+            "transfer": 0,
+            "idempotency": 0,
+            "ledger": 0,
+            "reservation": 0,
+            "usageEffect": 0,
+            "outbox": 0
+          },
+          "accounts": [
+            {
+              "id": "1",
+              "customerId": "1",
+              "last4": "0011",
+              "status": "ACTIVE",
+              "available": "50000000.00",
+              "ledger": "50000000.00"
+            },
+            {
+              "id": "2",
+              "customerId": "2",
+              "last4": "0012",
+              "status": "ACTIVE",
+              "available": "0.00",
+              "ledger": "0.00"
+            },
+            {
+              "id": "3",
+              "customerId": "1",
+              "last4": "0013",
+              "status": "ACTIVE",
+              "available": "5000.00",
+              "ledger": "5000.00"
+            },
+            {
+              "id": "4",
+              "customerId": "1",
+              "last4": "0014",
+              "status": "LOCKED",
+              "available": "0.00",
+              "ledger": "0.00"
+            }
+          ],
+          "usage": [
+            {
+              "customerId": "1",
+              "accountId": "3",
+              "date": "2026-11-29",
+              "amount": "3500.00",
+              "count": 1
+            }
+          ]
+        },
+        "expected": {
+          "counts": {
+            "transfer": 0,
+            "idempotency": 0,
+            "ledger": 0,
+            "reservation": 0,
+            "usageEffect": 0,
+            "outbox": 0
+          },
+          "accounts": [
+            {
+              "id": "1",
+              "customerId": "1",
+              "last4": "0011",
+              "status": "ACTIVE",
+              "available": "50000000.00",
+              "ledger": "50000000.00"
+            },
+            {
+              "id": "2",
+              "customerId": "2",
+              "last4": "0012",
+              "status": "ACTIVE",
+              "available": "0.00",
+              "ledger": "0.00"
+            },
+            {
+              "id": "3",
+              "customerId": "1",
+              "last4": "0013",
+              "status": "ACTIVE",
+              "available": "5000.00",
+              "ledger": "5000.00"
+            },
+            {
+              "id": "4",
+              "customerId": "1",
+              "last4": "0014",
+              "status": "LOCKED",
+              "available": "0.00",
+              "ledger": "0.00"
+            }
+          ],
+          "usage": [
+            {
+              "customerId": "1",
+              "accountId": "3",
+              "date": "2026-11-29",
+              "amount": "3500.00",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "phase": "01B-recipient-edits-stale-and-unavailable",
+      "actor": "qa-sender",
+      "name": "recipient edit clears name and disables review",
+      "pass": true,
+      "observed": {
+        "actual": [
+          0,
+          true
+        ],
+        "expected": [
+          0,
+          true
+        ]
+      }
+    },
+    {
+      "phase": "01B-recipient-edits-stale-and-unavailable",
+      "actor": "qa-sender",
+      "name": "missing and locked share public error",
+      "pass": true,
+      "observed": {
+        "actual": [
+          422,
+          "RECIPIENT_UNAVAILABLE",
+          422,
+          "RECIPIENT_UNAVAILABLE",
+          true
+        ],
+        "expected": [
+          422,
+          "RECIPIENT_UNAVAILABLE",
+          422,
+          "RECIPIENT_UNAVAILABLE",
+          true
+        ]
+      }
+    },
+    {
+      "phase": "01B-recipient-edits-stale-and-unavailable",
+      "actor": "qa-sender",
+      "name": "late response from BE 200 is ignored after newer 422",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          422,
+          0,
+          true
+        ],
+        "expected": [
+          200,
+          422,
+          0,
+          true
+        ],
+        "deliveryAfterEdit": true
+      }
+    },
+    {
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "name": "own terminal",
+      "pass": true,
+      "observed": {
+        "actual": [
+          201,
+          "COMPLETED"
+        ],
+        "expected": [
+          201,
+          "COMPLETED"
+        ]
+      }
+    },
+    {
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "name": "own transfer receipt core fields",
+      "pass": true
+    },
+    {
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "name": "own transfer receipt time and masked accounts in result UI",
+      "pass": false,
+      "observed": {
+        "apiHasTime": true,
+        "apiHasMaskedAccounts": true
+      }
+    },
+    {
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "name": "own transfer balances and counts",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "debit": 200050,
+          "credit": 200050,
+          "transfer": 1,
+          "idempotency": 1,
+          "ledgerCount": 2,
+          "usageEffect": 1
+        },
+        "expected": {
+          "debit": 200050,
+          "credit": 200050,
+          "transfer": 1,
+          "idempotency": 1,
+          "ledgerCount": 2,
+          "usageEffect": 1
+        }
+      }
+    },
+    {
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "name": "own transfer balanced ledger and durable audit",
+      "pass": true,
+      "observed": {
+        "ref": "TXN76771800I1BAUE97C4W7",
+        "status": "COMPLETED",
+        "amount": "2000.50",
+        "source": "1",
+        "destination": "3",
+        "createdAt": "2026-11-29T16:15:58.868773+00:00",
+        "completedAt": "2026-11-29T16:15:58.943272+00:00",
+        "correlationId": "205042a3-b244-4542-a24a-d6bab5ea251f",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "2000.50",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "2000.50",
+            "accountId": "3"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      }
+    },
+    {
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "name": "own history direction and amount",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "INTERNAL",
+          "2000.50"
+        ],
+        "expected": [
+          200,
+          "INTERNAL",
+          "2000.50"
+        ]
+      }
+    },
+    {
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "name": "other terminal and description",
+      "pass": true,
+      "observed": {
+        "actual": [
+          201,
+          "COMPLETED",
+          "<b>QA nhóm 03</b> & hiển thị nguyên văn"
+        ],
+        "expected": [
+          201,
+          "COMPLETED",
+          "<b>QA nhóm 03</b> & hiển thị nguyên văn"
+        ]
+      }
+    },
+    {
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "name": "different owner transfer receipt core fields",
+      "pass": true
+    },
+    {
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "name": "different owner transfer receipt time and masked accounts in result UI",
+      "pass": false,
+      "observed": {
+        "apiHasTime": true,
+        "apiHasMaskedAccounts": true
+      }
+    },
+    {
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "name": "different owner transfer balances and counts",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "debit": 345678,
+          "credit": 345678,
+          "transfer": 1,
+          "idempotency": 1,
+          "ledgerCount": 2,
+          "usageEffect": 1
+        },
+        "expected": {
+          "debit": 345678,
+          "credit": 345678,
+          "transfer": 1,
+          "idempotency": 1,
+          "ledgerCount": 2,
+          "usageEffect": 1
+        }
+      }
+    },
+    {
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "name": "different owner transfer balanced ledger and durable audit",
+      "pass": true,
+      "observed": {
+        "ref": "TXN10656799U9BEKNZPGAXQ",
+        "status": "COMPLETED",
+        "amount": "3456.78",
+        "source": "1",
+        "destination": "2",
+        "createdAt": "2026-11-29T16:16:00.827922+00:00",
+        "completedAt": "2026-11-29T16:16:00.847626+00:00",
+        "correlationId": "f6344b99-0e9e-4120-8b49-ac20b03c1522",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "3456.78",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "3456.78",
+            "accountId": "2"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      }
+    },
+    {
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "name": "description in sender detail is escaped literal",
+      "pass": true
+    },
+    {
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "name": "description input caps pasted text",
+      "pass": true,
+      "observed": {
+        "actual": 255,
+        "expected": 255
+      }
+    },
+    {
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "name": "invalid Money disables review",
+      "pass": true
+    },
+    {
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "name": "own destination UI does not offer source or locked account",
+      "pass": true
+    },
+    {
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "name": "live browser per-transfer rejection without reference",
+      "pass": true,
+      "observed": {
+        "actual": [
+          422,
+          "LIMIT_EXCEEDED",
+          false
+        ],
+        "expected": [
+          422,
+          "LIMIT_EXCEEDED",
+          false
+        ]
+      }
+    },
+    {
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "name": "zero rejects before T1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          400,
+          "VALIDATION_ERROR",
+          false,
+          false
+        ],
+        "expected": [
+          400,
+          "VALIDATION_ERROR",
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "name": "scale rejects before T1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          400,
+          "VALIDATION_ERROR",
+          false,
+          false
+        ],
+        "expected": [
+          400,
+          "VALIDATION_ERROR",
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "name": "same rejects before T1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          400,
+          "VALIDATION_ERROR",
+          false,
+          false
+        ],
+        "expected": [
+          400,
+          "VALIDATION_ERROR",
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "name": "destination locked rejects before T1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          409,
+          "ACCOUNT_INACTIVE",
+          false,
+          false
+        ],
+        "expected": [
+          409,
+          "ACCOUNT_INACTIVE",
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "name": "source locked rejects before T1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          409,
+          "ACCOUNT_INACTIVE",
+          false,
+          false
+        ],
+        "expected": [
+          409,
+          "ACCOUNT_INACTIVE",
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "name": "source foreign rejects before T1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN",
+          false,
+          false
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN",
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "name": "insufficient rejects before T1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          422,
+          "INSUFFICIENT_BALANCE",
+          false,
+          false
+        ],
+        "expected": [
+          422,
+          "INSUFFICIENT_BALANCE",
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "name": "per transaction rejects before T1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          422,
+          "LIMIT_EXCEEDED",
+          false,
+          false
+        ],
+        "expected": [
+          422,
+          "LIMIT_EXCEEDED",
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "name": "daily rejects before T1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          422,
+          "LIMIT_EXCEEDED",
+          false,
+          false
+        ],
+        "expected": [
+          422,
+          "LIMIT_EXCEEDED",
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "name": "description too long rejects before T1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          400,
+          "VALIDATION_ERROR",
+          false,
+          false
+        ],
+        "expected": [
+          400,
+          "VALIDATION_ERROR",
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "name": "validation and preflight have no financial effects",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "counts": {
+            "transfer": 2,
+            "idempotency": 2,
+            "ledger": 4,
+            "reservation": 2,
+            "usageEffect": 2,
+            "outbox": 2
+          },
+          "accounts": [
+            {
+              "id": "1",
+              "customerId": "1",
+              "last4": "0011",
+              "status": "ACTIVE",
+              "available": "49994542.72",
+              "ledger": "49994542.72"
+            },
+            {
+              "id": "2",
+              "customerId": "2",
+              "last4": "0012",
+              "status": "ACTIVE",
+              "available": "3456.78",
+              "ledger": "3456.78"
+            },
+            {
+              "id": "3",
+              "customerId": "1",
+              "last4": "0013",
+              "status": "ACTIVE",
+              "available": "7000.50",
+              "ledger": "7000.50"
+            },
+            {
+              "id": "4",
+              "customerId": "1",
+              "last4": "0014",
+              "status": "LOCKED",
+              "available": "0.00",
+              "ledger": "0.00"
+            }
+          ],
+          "usage": [
+            {
+              "customerId": "1",
+              "accountId": null,
+              "date": "2026-11-29",
+              "amount": "5457.28",
+              "count": 2
+            },
+            {
+              "customerId": "1",
+              "accountId": "3",
+              "date": "2026-11-29",
+              "amount": "3500.00",
+              "count": 1
+            }
+          ]
+        },
+        "expected": {
+          "counts": {
+            "transfer": 2,
+            "idempotency": 2,
+            "ledger": 4,
+            "reservation": 2,
+            "usageEffect": 2,
+            "outbox": 2
+          },
+          "accounts": [
+            {
+              "id": "1",
+              "customerId": "1",
+              "last4": "0011",
+              "status": "ACTIVE",
+              "available": "49994542.72",
+              "ledger": "49994542.72"
+            },
+            {
+              "id": "2",
+              "customerId": "2",
+              "last4": "0012",
+              "status": "ACTIVE",
+              "available": "3456.78",
+              "ledger": "3456.78"
+            },
+            {
+              "id": "3",
+              "customerId": "1",
+              "last4": "0013",
+              "status": "ACTIVE",
+              "available": "7000.50",
+              "ledger": "7000.50"
+            },
+            {
+              "id": "4",
+              "customerId": "1",
+              "last4": "0014",
+              "status": "LOCKED",
+              "available": "0.00",
+              "ledger": "0.00"
+            }
+          ],
+          "usage": [
+            {
+              "customerId": "1",
+              "accountId": null,
+              "date": "2026-11-29",
+              "amount": "5457.28",
+              "count": 2
+            },
+            {
+              "customerId": "1",
+              "accountId": "3",
+              "date": "2026-11-29",
+              "amount": "3500.00",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "name": "step-up 428",
+      "pass": true,
+      "observed": {
+        "actual": [
+          428,
+          "STEP_UP_REQUIRED",
+          "TRANSFER_STEP_UP"
+        ],
+        "expected": [
+          428,
+          "STEP_UP_REQUIRED",
+          "TRANSFER_STEP_UP"
+        ]
+      }
+    },
+    {
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "name": "428 creates no transfer, key, ledger, reservation or usage",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "counts": {
+            "transfer": 2,
+            "idempotency": 2,
+            "ledger": 4,
+            "reservation": 2,
+            "usageEffect": 2,
+            "outbox": 2
+          },
+          "accounts": [
+            {
+              "id": "1",
+              "customerId": "1",
+              "last4": "0011",
+              "status": "ACTIVE",
+              "available": "49994542.72",
+              "ledger": "49994542.72"
+            },
+            {
+              "id": "2",
+              "customerId": "2",
+              "last4": "0012",
+              "status": "ACTIVE",
+              "available": "3456.78",
+              "ledger": "3456.78"
+            },
+            {
+              "id": "3",
+              "customerId": "1",
+              "last4": "0013",
+              "status": "ACTIVE",
+              "available": "7000.50",
+              "ledger": "7000.50"
+            },
+            {
+              "id": "4",
+              "customerId": "1",
+              "last4": "0014",
+              "status": "LOCKED",
+              "available": "0.00",
+              "ledger": "0.00"
+            }
+          ],
+          "usage": [
+            {
+              "customerId": "1",
+              "accountId": null,
+              "date": "2026-11-29",
+              "amount": "5457.28",
+              "count": 2
+            },
+            {
+              "customerId": "1",
+              "accountId": "3",
+              "date": "2026-11-29",
+              "amount": "3500.00",
+              "count": 1
+            }
+          ]
+        },
+        "expected": {
+          "counts": {
+            "transfer": 2,
+            "idempotency": 2,
+            "ledger": 4,
+            "reservation": 2,
+            "usageEffect": 2,
+            "outbox": 2
+          },
+          "accounts": [
+            {
+              "id": "1",
+              "customerId": "1",
+              "last4": "0011",
+              "status": "ACTIVE",
+              "available": "49994542.72",
+              "ledger": "49994542.72"
+            },
+            {
+              "id": "2",
+              "customerId": "2",
+              "last4": "0012",
+              "status": "ACTIVE",
+              "available": "3456.78",
+              "ledger": "3456.78"
+            },
+            {
+              "id": "3",
+              "customerId": "1",
+              "last4": "0013",
+              "status": "ACTIVE",
+              "available": "7000.50",
+              "ledger": "7000.50"
+            },
+            {
+              "id": "4",
+              "customerId": "1",
+              "last4": "0014",
+              "status": "LOCKED",
+              "available": "0.00",
+              "ledger": "0.00"
+            }
+          ],
+          "usage": [
+            {
+              "customerId": "1",
+              "accountId": null,
+              "date": "2026-11-29",
+              "amount": "5457.28",
+              "count": 2
+            },
+            {
+              "customerId": "1",
+              "accountId": "3",
+              "date": "2026-11-29",
+              "amount": "3500.00",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "name": "wrong step-up OTP denied",
+      "pass": true,
+      "observed": {
+        "actual": 401,
+        "expected": 401
+      }
+    },
+    {
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "name": "wrong OTP has no financial effect",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "counts": {
+            "transfer": 2,
+            "idempotency": 2,
+            "ledger": 4,
+            "reservation": 2,
+            "usageEffect": 2,
+            "outbox": 2
+          },
+          "accounts": [
+            {
+              "id": "1",
+              "customerId": "1",
+              "last4": "0011",
+              "status": "ACTIVE",
+              "available": "49994542.72",
+              "ledger": "49994542.72"
+            },
+            {
+              "id": "2",
+              "customerId": "2",
+              "last4": "0012",
+              "status": "ACTIVE",
+              "available": "3456.78",
+              "ledger": "3456.78"
+            },
+            {
+              "id": "3",
+              "customerId": "1",
+              "last4": "0013",
+              "status": "ACTIVE",
+              "available": "7000.50",
+              "ledger": "7000.50"
+            },
+            {
+              "id": "4",
+              "customerId": "1",
+              "last4": "0014",
+              "status": "LOCKED",
+              "available": "0.00",
+              "ledger": "0.00"
+            }
+          ],
+          "usage": [
+            {
+              "customerId": "1",
+              "accountId": null,
+              "date": "2026-11-29",
+              "amount": "5457.28",
+              "count": 2
+            },
+            {
+              "customerId": "1",
+              "accountId": "3",
+              "date": "2026-11-29",
+              "amount": "3500.00",
+              "count": 1
+            }
+          ]
+        },
+        "expected": {
+          "counts": {
+            "transfer": 2,
+            "idempotency": 2,
+            "ledger": 4,
+            "reservation": 2,
+            "usageEffect": 2,
+            "outbox": 2
+          },
+          "accounts": [
+            {
+              "id": "1",
+              "customerId": "1",
+              "last4": "0011",
+              "status": "ACTIVE",
+              "available": "49994542.72",
+              "ledger": "49994542.72"
+            },
+            {
+              "id": "2",
+              "customerId": "2",
+              "last4": "0012",
+              "status": "ACTIVE",
+              "available": "3456.78",
+              "ledger": "3456.78"
+            },
+            {
+              "id": "3",
+              "customerId": "1",
+              "last4": "0013",
+              "status": "ACTIVE",
+              "available": "7000.50",
+              "ledger": "7000.50"
+            },
+            {
+              "id": "4",
+              "customerId": "1",
+              "last4": "0014",
+              "status": "LOCKED",
+              "available": "0.00",
+              "ledger": "0.00"
+            }
+          ],
+          "usage": [
+            {
+              "customerId": "1",
+              "accountId": null,
+              "date": "2026-11-29",
+              "amount": "5457.28",
+              "count": 2
+            },
+            {
+              "customerId": "1",
+              "accountId": "3",
+              "date": "2026-11-29",
+              "amount": "3500.00",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "name": "correct OTP HTTP",
+      "pass": true,
+      "observed": {
+        "actual": 200,
+        "expected": 200
+      }
+    },
+    {
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "name": "same-intent continuation terminal",
+      "pass": true,
+      "observed": {
+        "actual": [
+          201,
+          "COMPLETED"
+        ],
+        "expected": [
+          201,
+          "COMPLETED"
+        ]
+      }
+    },
+    {
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "name": "key and body unchanged across challenge",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "sameKey": true,
+          "sameBody": true
+        },
+        "expected": {
+          "sameKey": true,
+          "sameBody": true
+        }
+      }
+    },
+    {
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "name": "verified transfer balances and counts",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "debit": 1000000000,
+          "credit": 1000000000,
+          "transfer": 1,
+          "idempotency": 1,
+          "ledgerCount": 2,
+          "usageEffect": 1
+        },
+        "expected": {
+          "debit": 1000000000,
+          "credit": 1000000000,
+          "transfer": 1,
+          "idempotency": 1,
+          "ledgerCount": 2,
+          "usageEffect": 1
+        }
+      }
+    },
+    {
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "name": "verified transfer balanced ledger and durable audit",
+      "pass": true,
+      "observed": {
+        "ref": "TXN99281177V1Q39DEEJYB2",
+        "status": "COMPLETED",
+        "amount": "10000000.00",
+        "source": "1",
+        "destination": "3",
+        "createdAt": "2026-11-29T16:16:08.686731+00:00",
+        "completedAt": "2026-11-29T16:16:08.719918+00:00",
+        "correlationId": "7e023eac-6968-45e0-838d-fba5f8b72938",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "10000000.00",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "10000000.00",
+            "accountId": "3"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      }
+    },
+    {
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "name": "consumed OTP cannot verify again",
+      "pass": true,
+      "observed": {
+        "status": 409,
+        "code": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "phase": "03C-otp-cancel",
+      "actor": "qa-sender",
+      "name": "cancel fixture requires OTP",
+      "pass": true,
+      "observed": {
+        "actual": 428,
+        "expected": 428
+      }
+    },
+    {
+      "phase": "03C-otp-cancel",
+      "actor": "qa-sender",
+      "name": "cancel does not create financial records",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "counts": {
+            "transfer": 3,
+            "idempotency": 3,
+            "ledger": 6,
+            "reservation": 3,
+            "usageEffect": 3,
+            "outbox": 3
+          },
+          "accounts": [
+            {
+              "id": "1",
+              "customerId": "1",
+              "last4": "0011",
+              "status": "ACTIVE",
+              "available": "39994542.72",
+              "ledger": "39994542.72"
+            },
+            {
+              "id": "2",
+              "customerId": "2",
+              "last4": "0012",
+              "status": "ACTIVE",
+              "available": "3456.78",
+              "ledger": "3456.78"
+            },
+            {
+              "id": "3",
+              "customerId": "1",
+              "last4": "0013",
+              "status": "ACTIVE",
+              "available": "10007000.50",
+              "ledger": "10007000.50"
+            },
+            {
+              "id": "4",
+              "customerId": "1",
+              "last4": "0014",
+              "status": "LOCKED",
+              "available": "0.00",
+              "ledger": "0.00"
+            }
+          ],
+          "usage": [
+            {
+              "customerId": "1",
+              "accountId": null,
+              "date": "2026-11-29",
+              "amount": "10005457.28",
+              "count": 3
+            },
+            {
+              "customerId": "1",
+              "accountId": "3",
+              "date": "2026-11-29",
+              "amount": "3500.00",
+              "count": 1
+            }
+          ]
+        },
+        "expected": {
+          "counts": {
+            "transfer": 3,
+            "idempotency": 3,
+            "ledger": 6,
+            "reservation": 3,
+            "usageEffect": 3,
+            "outbox": 3
+          },
+          "accounts": [
+            {
+              "id": "1",
+              "customerId": "1",
+              "last4": "0011",
+              "status": "ACTIVE",
+              "available": "39994542.72",
+              "ledger": "39994542.72"
+            },
+            {
+              "id": "2",
+              "customerId": "2",
+              "last4": "0012",
+              "status": "ACTIVE",
+              "available": "3456.78",
+              "ledger": "3456.78"
+            },
+            {
+              "id": "3",
+              "customerId": "1",
+              "last4": "0013",
+              "status": "ACTIVE",
+              "available": "10007000.50",
+              "ledger": "10007000.50"
+            },
+            {
+              "id": "4",
+              "customerId": "1",
+              "last4": "0014",
+              "status": "LOCKED",
+              "available": "0.00",
+              "ledger": "0.00"
+            }
+          ],
+          "usage": [
+            {
+              "customerId": "1",
+              "accountId": null,
+              "date": "2026-11-29",
+              "amount": "10005457.28",
+              "count": 3
+            },
+            {
+              "customerId": "1",
+              "accountId": "3",
+              "date": "2026-11-29",
+              "amount": "3500.00",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "phase": "04A-double-submit-and-replay",
+      "actor": "qa-sender",
+      "name": "one create despite two synchronous click events",
+      "pass": true,
+      "observed": {
+        "actual": [
+          201,
+          1
+        ],
+        "expected": [
+          201,
+          1
+        ]
+      }
+    },
+    {
+      "phase": "04A-double-submit-and-replay",
+      "actor": "qa-sender",
+      "name": "terminal 201 replay and exact original body",
+      "pass": true,
+      "observed": {
+        "actual": [
+          201,
+          "true",
+          true
+        ],
+        "expected": [
+          201,
+          "true",
+          true
+        ]
+      }
+    },
+    {
+      "phase": "04A-double-submit-and-replay",
+      "actor": "qa-sender",
+      "name": "replay uses new transport correlation and original body correlation",
+      "pass": true,
+      "observed": {
+        "actual": [
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "phase": "04A-double-submit-and-replay",
+      "actor": "qa-sender",
+      "name": "same key changed amount is conflict",
+      "pass": true,
+      "observed": {
+        "actual": [
+          409,
+          "IDEMPOTENCY_CONFLICT"
+        ],
+        "expected": [
+          409,
+          "IDEMPOTENCY_CONFLICT"
+        ]
+      }
+    },
+    {
+      "phase": "04A-double-submit-and-replay",
+      "actor": "qa-sender",
+      "name": "double click and replay balances and counts",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "debit": 210000,
+          "credit": 210000,
+          "transfer": 1,
+          "idempotency": 1,
+          "ledgerCount": 2,
+          "usageEffect": 1
+        },
+        "expected": {
+          "debit": 210000,
+          "credit": 210000,
+          "transfer": 1,
+          "idempotency": 1,
+          "ledgerCount": 2,
+          "usageEffect": 1
+        }
+      }
+    },
+    {
+      "phase": "04A-double-submit-and-replay",
+      "actor": "qa-sender",
+      "name": "double click and replay balanced ledger and durable audit",
+      "pass": true,
+      "observed": {
+        "ref": "TXN25037452TFBPNPHQ3XNO",
+        "status": "COMPLETED",
+        "amount": "2100.00",
+        "source": "1",
+        "destination": "3",
+        "createdAt": "2026-11-29T16:16:12.940723+00:00",
+        "completedAt": "2026-11-29T16:16:12.958747+00:00",
+        "correlationId": "a4348062-6596-4940-a6e2-037a72cf4ad5",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "2100.00",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "2100.00",
+            "accountId": "3"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      }
+    },
+    {
+      "phase": "04B-response-lost-manual-retry",
+      "actor": "qa-sender",
+      "name": "real server response dropped after commit",
+      "pass": true,
+      "observed": {
+        "actual": 201,
+        "expected": 201
+      }
+    },
+    {
+      "phase": "04B-response-lost-manual-retry",
+      "actor": "qa-sender",
+      "name": "manual retry returns terminal replay",
+      "pass": true,
+      "observed": {
+        "actual": [
+          201,
+          "true",
+          true
+        ],
+        "expected": [
+          201,
+          "true",
+          true
+        ]
+      }
+    },
+    {
+      "phase": "04B-response-lost-manual-retry",
+      "actor": "qa-sender",
+      "name": "manual retry same key and body",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "sameKey": true,
+          "sameBody": true
+        },
+        "expected": {
+          "sameKey": true,
+          "sameBody": true
+        }
+      }
+    },
+    {
+      "phase": "04B-response-lost-manual-retry",
+      "actor": "qa-sender",
+      "name": "one effect with response loss balances and counts",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "debit": 220000,
+          "credit": 220000,
+          "transfer": 1,
+          "idempotency": 1,
+          "ledgerCount": 2,
+          "usageEffect": 1
+        },
+        "expected": {
+          "debit": 220000,
+          "credit": 220000,
+          "transfer": 1,
+          "idempotency": 1,
+          "ledgerCount": 2,
+          "usageEffect": 1
+        }
+      }
+    },
+    {
+      "phase": "04B-response-lost-manual-retry",
+      "actor": "qa-sender",
+      "name": "one effect with response loss balanced ledger and durable audit",
+      "pass": true,
+      "observed": {
+        "ref": "TXN72327777KDFFSWUW4NI0",
+        "status": "COMPLETED",
+        "amount": "2200.00",
+        "source": "1",
+        "destination": "3",
+        "createdAt": "2026-11-29T16:16:15.912503+00:00",
+        "completedAt": "2026-11-29T16:16:15.93465+00:00",
+        "correlationId": "dfe60f47-c43a-4d65-b7c6-d8b5fcd6a606",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "2200.00",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "2200.00",
+            "accountId": "3"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED"
+        ],
+        "outbox": 1
+      }
+    },
+    {
+      "phase": "04B-response-lost-manual-retry",
+      "actor": "qa-sender",
+      "name": "retry adds no effects",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "counts": {
+            "transfer": 5,
+            "idempotency": 5,
+            "ledger": 10,
+            "reservation": 5,
+            "usageEffect": 5,
+            "outbox": 5
+          },
+          "accounts": [
+            {
+              "id": "1",
+              "customerId": "1",
+              "last4": "0011",
+              "status": "ACTIVE",
+              "available": "39990242.72",
+              "ledger": "39990242.72"
+            },
+            {
+              "id": "2",
+              "customerId": "2",
+              "last4": "0012",
+              "status": "ACTIVE",
+              "available": "3456.78",
+              "ledger": "3456.78"
+            },
+            {
+              "id": "3",
+              "customerId": "1",
+              "last4": "0013",
+              "status": "ACTIVE",
+              "available": "10011300.50",
+              "ledger": "10011300.50"
+            },
+            {
+              "id": "4",
+              "customerId": "1",
+              "last4": "0014",
+              "status": "LOCKED",
+              "available": "0.00",
+              "ledger": "0.00"
+            }
+          ],
+          "usage": [
+            {
+              "customerId": "1",
+              "accountId": null,
+              "date": "2026-11-29",
+              "amount": "10009757.28",
+              "count": 5
+            },
+            {
+              "customerId": "1",
+              "accountId": "3",
+              "date": "2026-11-29",
+              "amount": "3500.00",
+              "count": 1
+            }
+          ]
+        },
+        "expected": {
+          "counts": {
+            "transfer": 5,
+            "idempotency": 5,
+            "ledger": 10,
+            "reservation": 5,
+            "usageEffect": 5,
+            "outbox": 5
+          },
+          "accounts": [
+            {
+              "id": "1",
+              "customerId": "1",
+              "last4": "0011",
+              "status": "ACTIVE",
+              "available": "39990242.72",
+              "ledger": "39990242.72"
+            },
+            {
+              "id": "2",
+              "customerId": "2",
+              "last4": "0012",
+              "status": "ACTIVE",
+              "available": "3456.78",
+              "ledger": "3456.78"
+            },
+            {
+              "id": "3",
+              "customerId": "1",
+              "last4": "0013",
+              "status": "ACTIVE",
+              "available": "10011300.50",
+              "ledger": "10011300.50"
+            },
+            {
+              "id": "4",
+              "customerId": "1",
+              "last4": "0014",
+              "status": "LOCKED",
+              "available": "0.00",
+              "ledger": "0.00"
+            }
+          ],
+          "usage": [
+            {
+              "customerId": "1",
+              "accountId": null,
+              "date": "2026-11-29",
+              "amount": "10009757.28",
+              "count": 5
+            },
+            {
+              "customerId": "1",
+              "accountId": "3",
+              "date": "2026-11-29",
+              "amount": "3500.00",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "phase": "02B-receiver-view",
+      "actor": "qa-receiver",
+      "name": "receiver detail credit, amount and masked sender",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "CREDIT",
+          "3456.78",
+          "**** **** 0011"
+        ],
+        "expected": [
+          200,
+          "CREDIT",
+          "3456.78",
+          "**** **** 0011"
+        ]
+      }
+    },
+    {
+      "phase": "02B-receiver-view",
+      "actor": "qa-receiver",
+      "name": "receiver new available balance",
+      "pass": true,
+      "observed": {
+        "actual": "3456.78",
+        "expected": "3456.78"
+      }
+    },
+    {
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "name": "no MSW registered or serving",
+      "pass": true,
+      "observed": {
+        "controller": false,
+        "registrations": 0
+      }
+    }
+  ],
+  "browserCalls": [
+    {
+      "source": "Chrome UI",
+      "phase": "01A-recipient-review",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 401,
+      "correlationId": "6f947605-5e0e-4cf6-af3c-f9aecba9b81d",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01A-recipient-review",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/login",
+      "query": {},
+      "method": "POST",
+      "status": 202,
+      "correlationId": "8fd9dc9b-7436-4ff9-ac18-a2684b353b81",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01A-recipient-review",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/otp/verify",
+      "query": {},
+      "method": "POST",
+      "status": 200,
+      "correlationId": "3e8dee89-7b99-4659-b5c6-9949dd2b7909",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01A-recipient-review",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "c3d27645-7229-40e0-b248-ed7efe6a4d56",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01A-recipient-review",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "8b868860-78e5-475c-b53e-862dbd28704b",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01A-recipient-review",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "04c3ed1e-103d-4b2f-a998-30bd78d1b404",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01A-recipient-review",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "950865af-48a1-4650-a862-5880dde8f49f",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01A-recipient-review",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 200,
+      "correlationId": "f4f3141b-562b-45eb-8e8d-31ebb94e2a3b",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "correlationId": "f4f3141b-562b-45eb-8e8d-31ebb94e2a3b",
+        "accountNumberMasked": "**** **** 0012",
+        "accountNumberLast4": "0012",
+        "namePresent": true
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01B-recipient-edits-stale-and-unavailable",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 422,
+      "correlationId": "1fb958b0-9492-4a70-bdac-4477acd95e93, 1fb958b0-9492-4a70-bdac-4477acd95e93",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "RECIPIENT_UNAVAILABLE",
+        "status": 422,
+        "correlationId": "1fb958b0-9492-4a70-bdac-4477acd95e93"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01B-recipient-edits-stale-and-unavailable",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 422,
+      "correlationId": "1ee14dc0-8629-4005-95ad-804dfd17d6a6, 1ee14dc0-8629-4005-95ad-804dfd17d6a6",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "RECIPIENT_UNAVAILABLE",
+        "status": 422,
+        "correlationId": "1ee14dc0-8629-4005-95ad-804dfd17d6a6"
+      }
+    },
+    {
+      "source": "BE response held before delivery",
+      "actor": "qa-sender",
+      "phase": "01B-recipient-edits-stale-and-unavailable",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "method": "POST",
+      "status": 200,
+      "correlationId": "3eeac5fe-dcfd-404f-8b03-fcbaa3df1288"
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01B-recipient-edits-stale-and-unavailable",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 422,
+      "correlationId": "d53f7555-1e0d-4dd9-8ab5-71b74e138d71, d53f7555-1e0d-4dd9-8ab5-71b74e138d71",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "RECIPIENT_UNAVAILABLE",
+        "status": 422,
+        "correlationId": "d53f7555-1e0d-4dd9-8ab5-71b74e138d71"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "01417941-f260-4727-970a-e956d9da5c5f",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "fef9250f-64de-463c-86ce-cc281c4daad3",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "6886245d-f076-4465-89a5-c3a163e13ca6",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "query": {},
+      "method": "POST",
+      "status": 201,
+      "correlationId": "205042a3-b244-4542-a24a-d6bab5ea251f",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "status": "COMPLETED",
+        "reference": "TXN76771800I1BAUE97C4W7",
+        "amount": "2000.50",
+        "currency": "VND",
+        "correlationId": "205042a3-b244-4542-a24a-d6bab5ea251f",
+        "createdAt": "2026-11-29T16:15:58.868773Z",
+        "completedAt": "2026-11-29T16:15:58.943272Z",
+        "failedAt": null,
+        "failureCode": null,
+        "sourceAccount": {
+          "accountId": "1",
+          "mask": "**** **** 0011"
+        },
+        "destinationAccount": {
+          "accountId": "3",
+          "mask": "**** **** 0013"
+        }
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "80b36f73-48f3-451a-8fdc-287276943c41",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "099e1b3b-2f6f-43a0-95fa-3f5ae99adff3",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "fbaf163e-be2b-4aac-b4c3-7ab87944d34c",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "path": "/api/v1/transactions/TXN76771800I1BAUE97C4W7",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "a490cc47-bb0b-4f47-ad33-9274ae9f96b4",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "HTTP QA trực tiếp",
+      "phase": "02A-own-transfer",
+      "actor": "qa-sender",
+      "path": "/api/v1/transactions/TXN76771800I1BAUE97C4W7",
+      "method": "GET",
+      "status": 200,
+      "correlationId": "2587f9b6-6797-43e1-9926-1763f62ad50c",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "result": {
+        "status": "COMPLETED",
+        "reference": "TXN76771800I1BAUE97C4W7",
+        "amount": "2000.50",
+        "currency": "VND",
+        "correlationId": "205042a3-b244-4542-a24a-d6bab5ea251f",
+        "createdAt": "2026-11-29T16:15:58.868773Z",
+        "completedAt": "2026-11-29T16:15:58.943272Z",
+        "failedAt": null,
+        "failureCode": null,
+        "direction": "INTERNAL",
+        "sourceAccount": {
+          "accountId": "1",
+          "mask": "**** **** 0011"
+        },
+        "destinationAccount": {
+          "accountId": "3",
+          "mask": "**** **** 0013"
+        },
+        "counterpartyMask": "**** **** 0013"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "d72d3156-4531-4ea8-af64-650a5cad9990",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "226e6f82-527e-4a69-9efc-7aea29cde1e4",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "fea8ef39-b0e1-4582-9522-78430c0a2fae",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 200,
+      "correlationId": "31f60f9d-3b91-4aef-be9f-03ec87f9eac5",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "correlationId": "31f60f9d-3b91-4aef-be9f-03ec87f9eac5",
+        "accountNumberMasked": "**** **** 0012",
+        "accountNumberLast4": "0012",
+        "namePresent": true
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "query": {},
+      "method": "POST",
+      "status": 201,
+      "correlationId": "f6344b99-0e9e-4120-8b49-ac20b03c1522",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "status": "COMPLETED",
+        "reference": "TXN10656799U9BEKNZPGAXQ",
+        "amount": "3456.78",
+        "currency": "VND",
+        "correlationId": "f6344b99-0e9e-4120-8b49-ac20b03c1522",
+        "createdAt": "2026-11-29T16:16:00.827922Z",
+        "completedAt": "2026-11-29T16:16:00.847626Z",
+        "failedAt": null,
+        "failureCode": null,
+        "sourceAccount": {
+          "accountId": "1",
+          "mask": "**** **** 0011"
+        },
+        "destinationAccount": {
+          "accountId": "2",
+          "mask": "**** **** 0012"
+        }
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "41cbf6df-1722-41be-90d6-16e0f706821d",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "18f9fea0-35df-4ff7-a190-e12863d6a8fa",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "7c6bf360-aef2-4c29-aaa4-92e444b73de4",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "path": "/api/v1/transactions/TXN10656799U9BEKNZPGAXQ",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "f7d977a6-576a-4a2f-a389-ce81e908b11c",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "acada5a1-729b-4943-90db-6906d7f59add",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "c96692dd-5ded-4e0f-bc4c-512f98af9e79",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-other-transfer-and-description",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "ea84f31a-5675-4d5c-a79f-f7acdc056fd1",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "aedc0502-abeb-44ef-b30a-136fafeb39eb",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "f88255d3-739b-4cc3-8447-3db08301def1",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "c3993c57-1de9-43cc-8e5f-ef274c15bafe",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "deeac636-28a8-4396-b348-4f1f87d0d61b",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "3e51daa7-96cb-40dc-bd70-759dab41fffe",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "3"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "75b15d50-2284-4889-9366-7f808b3ceb83",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "query": {},
+      "method": "POST",
+      "status": 422,
+      "correlationId": "204bea96-8050-4675-acee-499fc2d23c09, 204bea96-8050-4675-acee-499fc2d23c09",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "LIMIT_EXCEEDED",
+        "status": 422,
+        "correlationId": "204bea96-8050-4675-acee-499fc2d23c09"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "47b7cc99-512e-4699-8a99-3ce3031dd492",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "3"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "7ee8a5d7-cfd1-4d72-8250-1372fe142b26",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "HTTP QA trực tiếp",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 400,
+      "correlationId": "c7363ed4-a372-4df5-9686-9b7aa86c3333, c7363ed4-a372-4df5-9686-9b7aa86c3333",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "result": {
+        "code": "VALIDATION_ERROR",
+        "status": 400,
+        "correlationId": "c7363ed4-a372-4df5-9686-9b7aa86c3333"
+      }
+    },
+    {
+      "source": "HTTP QA trực tiếp",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 400,
+      "correlationId": "9c5bee70-1a0e-4aaf-b5e0-456a086016de, 9c5bee70-1a0e-4aaf-b5e0-456a086016de",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "result": {
+        "code": "VALIDATION_ERROR",
+        "status": 400,
+        "correlationId": "9c5bee70-1a0e-4aaf-b5e0-456a086016de"
+      }
+    },
+    {
+      "source": "HTTP QA trực tiếp",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 400,
+      "correlationId": "e1894eb0-7e30-43ed-addf-ae42175d9d9d, e1894eb0-7e30-43ed-addf-ae42175d9d9d",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "result": {
+        "code": "VALIDATION_ERROR",
+        "status": 400,
+        "correlationId": "e1894eb0-7e30-43ed-addf-ae42175d9d9d"
+      }
+    },
+    {
+      "source": "HTTP QA trực tiếp",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 409,
+      "correlationId": "661267a0-1a8e-46b7-998f-a43038063417, 661267a0-1a8e-46b7-998f-a43038063417",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "result": {
+        "code": "ACCOUNT_INACTIVE",
+        "status": 409,
+        "correlationId": "661267a0-1a8e-46b7-998f-a43038063417"
+      }
+    },
+    {
+      "source": "HTTP QA trực tiếp",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 409,
+      "correlationId": "e31d4f5a-8714-44e8-9f07-4c8eb967af4d, e31d4f5a-8714-44e8-9f07-4c8eb967af4d",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "result": {
+        "code": "ACCOUNT_INACTIVE",
+        "status": 409,
+        "correlationId": "e31d4f5a-8714-44e8-9f07-4c8eb967af4d"
+      }
+    },
+    {
+      "source": "HTTP QA trực tiếp",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 403,
+      "correlationId": "b723c9a1-289a-408e-9263-4634b2d83549, b723c9a1-289a-408e-9263-4634b2d83549",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "b723c9a1-289a-408e-9263-4634b2d83549"
+      }
+    },
+    {
+      "source": "HTTP QA trực tiếp",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 422,
+      "correlationId": "51226ef5-1dce-4652-9a3c-369a49494cea, 51226ef5-1dce-4652-9a3c-369a49494cea",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "result": {
+        "code": "INSUFFICIENT_BALANCE",
+        "status": 422,
+        "correlationId": "51226ef5-1dce-4652-9a3c-369a49494cea"
+      }
+    },
+    {
+      "source": "HTTP QA trực tiếp",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 422,
+      "correlationId": "7ef7219c-547b-4d88-9572-78d3e121b4c0, 7ef7219c-547b-4d88-9572-78d3e121b4c0",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "result": {
+        "code": "LIMIT_EXCEEDED",
+        "status": 422,
+        "correlationId": "7ef7219c-547b-4d88-9572-78d3e121b4c0"
+      }
+    },
+    {
+      "source": "HTTP QA trực tiếp",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 422,
+      "correlationId": "6f6ad5fb-e70f-441c-aa49-f2960c4f6ea9, 6f6ad5fb-e70f-441c-aa49-f2960c4f6ea9",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "result": {
+        "code": "LIMIT_EXCEEDED",
+        "status": 422,
+        "correlationId": "6f6ad5fb-e70f-441c-aa49-f2960c4f6ea9"
+      }
+    },
+    {
+      "source": "HTTP QA trực tiếp",
+      "phase": "02C-frontend-and-api-rejection",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 400,
+      "correlationId": "7a1244cc-d5e8-4ba7-ab45-2d07d14c2fb5, 7a1244cc-d5e8-4ba7-ab45-2d07d14c2fb5",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "result": {
+        "code": "VALIDATION_ERROR",
+        "status": 400,
+        "correlationId": "7a1244cc-d5e8-4ba7-ab45-2d07d14c2fb5"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "fcd10599-1cbf-4e5f-afb1-7925edf5d139",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "091a9bf7-4e14-4c9e-b303-a335481660e9",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "555b801a-fc08-4ff5-9c07-dabcab47c86e",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "query": {},
+      "method": "POST",
+      "status": 428,
+      "correlationId": "38e3b637-a8ba-4744-960f-1403a740512f, 38e3b637-a8ba-4744-960f-1403a740512f",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "STEP_UP_REQUIRED",
+        "status": 428,
+        "correlationId": "38e3b637-a8ba-4744-960f-1403a740512f",
+        "challenge": {
+          "purpose": "TRANSFER_STEP_UP",
+          "methods": [
+            "OTP"
+          ],
+          "expiresAt": "2026-11-29T16:21:07.776005Z"
+        }
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/step-up/verify",
+      "query": {},
+      "method": "POST",
+      "status": 401,
+      "correlationId": "2e530003-34c8-49c1-a9ed-6016ce391503, 2e530003-34c8-49c1-a9ed-6016ce391503",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "AUTH_OTP_INVALID",
+        "status": 401,
+        "correlationId": "2e530003-34c8-49c1-a9ed-6016ce391503"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/step-up/verify",
+      "query": {},
+      "method": "POST",
+      "status": 200,
+      "correlationId": "b033ef2b-7442-4f17-a016-2989f5ccda35",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "status": "VERIFIED",
+        "correlationId": "b033ef2b-7442-4f17-a016-2989f5ccda35"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "query": {},
+      "method": "POST",
+      "status": 201,
+      "correlationId": "7e023eac-6968-45e0-838d-fba5f8b72938",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "status": "COMPLETED",
+        "reference": "TXN99281177V1Q39DEEJYB2",
+        "amount": "10000000.00",
+        "currency": "VND",
+        "correlationId": "7e023eac-6968-45e0-838d-fba5f8b72938",
+        "createdAt": "2026-11-29T16:16:08.686731Z",
+        "completedAt": "2026-11-29T16:16:08.719918Z",
+        "failedAt": null,
+        "failureCode": null,
+        "sourceAccount": {
+          "accountId": "1",
+          "mask": "**** **** 0011"
+        },
+        "destinationAccount": {
+          "accountId": "3",
+          "mask": "**** **** 0013"
+        }
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "6b0b612e-9d66-4005-a856-185f5e1c2f2e",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "a6d6f71c-0148-4c73-a49b-050599241455",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "HTTP QA trực tiếp",
+      "phase": "03AB-step-up-then-complete",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 409,
+      "correlationId": "e12b27fb-4a05-4097-a356-ee2e35154f49, e12b27fb-4a05-4097-a356-ee2e35154f49",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "result": {
+        "code": "INVALID_STATE_TRANSITION",
+        "status": 409,
+        "correlationId": "e12b27fb-4a05-4097-a356-ee2e35154f49"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03C-otp-cancel",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "5fa64635-38c3-442f-9249-c69e28841e67",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03C-otp-cancel",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "f04228f8-3da0-4b70-be8f-01ac06a2f6e4",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03C-otp-cancel",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "358241ee-e1c4-4de1-9362-3eff20050b79",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03C-otp-cancel",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "query": {},
+      "method": "POST",
+      "status": 428,
+      "correlationId": "39ea6350-2011-4ded-b576-058a052f488c, 39ea6350-2011-4ded-b576-058a052f488c",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "STEP_UP_REQUIRED",
+        "status": 428,
+        "correlationId": "39ea6350-2011-4ded-b576-058a052f488c",
+        "challenge": {
+          "purpose": "TRANSFER_STEP_UP",
+          "methods": [
+            "OTP"
+          ],
+          "expiresAt": "2026-11-29T16:21:10.901739Z"
+        }
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03C-otp-cancel",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "42325bd8-e43d-40c4-bc07-a7eae0234f35",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "03C-otp-cancel",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "99781bc1-0fdb-4c50-8bea-a7487a63fb72",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04A-double-submit-and-replay",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "4e297205-ef90-4ce7-a0d3-acd5405e3d50",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04A-double-submit-and-replay",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "3328537d-bce7-4237-98be-fd388084c06f",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04A-double-submit-and-replay",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "95c92af5-aa41-419c-8822-af5d6beb1ac4",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04A-double-submit-and-replay",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "query": {},
+      "method": "POST",
+      "status": 201,
+      "correlationId": "a4348062-6596-4940-a6e2-037a72cf4ad5",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "status": "COMPLETED",
+        "reference": "TXN25037452TFBPNPHQ3XNO",
+        "amount": "2100.00",
+        "currency": "VND",
+        "correlationId": "a4348062-6596-4940-a6e2-037a72cf4ad5",
+        "createdAt": "2026-11-29T16:16:12.940723Z",
+        "completedAt": "2026-11-29T16:16:12.958747Z",
+        "failedAt": null,
+        "failureCode": null,
+        "sourceAccount": {
+          "accountId": "1",
+          "mask": "**** **** 0011"
+        },
+        "destinationAccount": {
+          "accountId": "3",
+          "mask": "**** **** 0013"
+        }
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04A-double-submit-and-replay",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "71faa7b7-b9a9-4026-8b55-b61df78686b3",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04A-double-submit-and-replay",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "4d0d7db2-b28b-405e-9d51-39ffd78e4f64",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "HTTP QA trực tiếp",
+      "phase": "04A-double-submit-and-replay",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 201,
+      "correlationId": "1e425587-6b11-4de9-86b2-c49b53d34286",
+      "retryAfter": null,
+      "replayed": "true",
+      "cacheControl": "no-store",
+      "result": {
+        "status": "COMPLETED",
+        "reference": "TXN25037452TFBPNPHQ3XNO",
+        "amount": "2100.00",
+        "currency": "VND",
+        "correlationId": "a4348062-6596-4940-a6e2-037a72cf4ad5",
+        "createdAt": "2026-11-29T16:16:12.940723Z",
+        "completedAt": "2026-11-29T16:16:12.958747Z",
+        "failedAt": null,
+        "failureCode": null,
+        "sourceAccount": {
+          "accountId": "1",
+          "mask": "**** **** 0011"
+        },
+        "destinationAccount": {
+          "accountId": "3",
+          "mask": "**** **** 0013"
+        }
+      }
+    },
+    {
+      "source": "HTTP QA trực tiếp",
+      "phase": "04A-double-submit-and-replay",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 409,
+      "correlationId": "75c84d37-5461-4403-82d0-bbdb9214d2d6, 75c84d37-5461-4403-82d0-bbdb9214d2d6",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "result": {
+        "code": "IDEMPOTENCY_CONFLICT",
+        "status": 409,
+        "correlationId": "75c84d37-5461-4403-82d0-bbdb9214d2d6"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04B-response-lost-manual-retry",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "dbbfcf80-c89a-4f18-8a64-cab190b9a69d",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04B-response-lost-manual-retry",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "3b3b1afb-8576-4763-88d5-20af5cb0b8fa",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04B-response-lost-manual-retry",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "166280bb-c310-47f6-9c67-2b15f3786355",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "BE response intercepted before delivery",
+      "phase": "04B-response-lost-manual-retry",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 201,
+      "correlationId": "dfe60f47-c43a-4d65-b7c6-d8b5fcd6a606",
+      "result": {
+        "status": "COMPLETED",
+        "reference": "TXN72327777KDFFSWUW4NI0",
+        "amount": "2200.00",
+        "currency": "VND",
+        "correlationId": "dfe60f47-c43a-4d65-b7c6-d8b5fcd6a606",
+        "createdAt": "2026-11-29T16:16:15.912503Z",
+        "completedAt": "2026-11-29T16:16:15.934650Z",
+        "failedAt": null,
+        "failureCode": null,
+        "sourceAccount": {
+          "accountId": "1",
+          "mask": "**** **** 0011"
+        },
+        "destinationAccount": {
+          "accountId": "3",
+          "mask": "**** **** 0013"
+        }
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04B-response-lost-manual-retry",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "query": {},
+      "method": "POST",
+      "status": 201,
+      "correlationId": "777d34d7-1551-4c00-a7b7-14640db82735",
+      "retryAfter": null,
+      "replayed": "true",
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "status": "COMPLETED",
+        "reference": "TXN72327777KDFFSWUW4NI0",
+        "amount": "2200.00",
+        "currency": "VND",
+        "correlationId": "dfe60f47-c43a-4d65-b7c6-d8b5fcd6a606",
+        "createdAt": "2026-11-29T16:16:15.912503Z",
+        "completedAt": "2026-11-29T16:16:15.934650Z",
+        "failedAt": null,
+        "failureCode": null,
+        "sourceAccount": {
+          "accountId": "1",
+          "mask": "**** **** 0011"
+        },
+        "destinationAccount": {
+          "accountId": "3",
+          "mask": "**** **** 0013"
+        }
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04B-response-lost-manual-retry",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "ae72605b-2c09-4435-89c8-2110cf1beba5",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04B-response-lost-manual-retry",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "e5ccd326-74d8-492e-a459-ce44d72f68ff",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "b9a4c4ac-0339-4506-a6f1-a3419d7c3b4f",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "05673508-16c7-4d4d-9324-71191510a2c0",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-receiver-view",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/logout",
+      "query": {},
+      "method": "POST",
+      "status": 204,
+      "correlationId": "0a7cdc4b-30b9-4ee9-add3-0b1d76ad41f9",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-receiver-view",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/login",
+      "query": {},
+      "method": "POST",
+      "status": 202,
+      "correlationId": "4c81c3a8-385f-49a9-a698-6078a061e2ff",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-receiver-view",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/otp/verify",
+      "query": {},
+      "method": "POST",
+      "status": 200,
+      "correlationId": "8ca68287-f9e9-478f-b439-27da10e06e57",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-receiver-view",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "84479fc6-e88e-4d90-bf21-ae67a3f4bd82",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-receiver-view",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transactions/TXN10656799U9BEKNZPGAXQ",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "adde611a-8c58-462d-9e5a-7a2bd91751f0",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "status": "COMPLETED",
+        "reference": "TXN10656799U9BEKNZPGAXQ",
+        "amount": "3456.78",
+        "currency": "VND",
+        "correlationId": "f6344b99-0e9e-4120-8b49-ac20b03c1522",
+        "createdAt": "2026-11-29T16:16:00.827922Z",
+        "completedAt": "2026-11-29T16:16:00.847626Z",
+        "failedAt": null,
+        "failureCode": null,
+        "direction": "CREDIT",
+        "sourceAccount": {
+          "accountId": "1",
+          "mask": "**** **** 0011"
+        },
+        "destinationAccount": {
+          "accountId": "2",
+          "mask": "**** **** 0012"
+        },
+        "counterpartyMask": "**** **** 0011"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-receiver-view",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "f0f490fc-b6d7-4f8c-87f7-f28fe32bda4e",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "02B-receiver-view",
+      "actor": "qa-receiver",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "d78bd9cb-bea4-4da1-b702-65c5e1aff893",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "items": [
+          {
+            "accountId": "2",
+            "amount": "3456.78",
+            "status": "ACTIVE",
+            "mask": "**** **** 0012"
+          }
+        ]
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "7320d594-0230-42e0-af11-509766da3cfb",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "5a97e226-f6a4-4e8a-9de1-38ece1e03674",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "2"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "c09a023d-7c1e-4c31-8204-6b0b3ec39c0c",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 200,
+      "correlationId": "db978733-5ad1-4640-9482-8eddbb1037b1",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "correlationId": "db978733-5ad1-4640-9482-8eddbb1037b1",
+        "accountNumberMasked": "**** **** 0011",
+        "accountNumberLast4": "0011",
+        "namePresent": true
+      }
+    }
+  ],
+  "failures": [
+    {
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "error": "Error"
+    },
+    {
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "error": "TimeoutError"
+    }
+  ],
+  "pageErrors": [],
+  "terminalRefs": {
+    "own": "TXN76771800I1BAUE97C4W7",
+    "other": "TXN10656799U9BEKNZPGAXQ",
+    "otp": "TXN99281177V1Q39DEEJYB2",
+    "double": "TXN25037452TFBPNPHQ3XNO",
+    "retry": "TXN72327777KDFFSWUW4NI0"
+  }
+}

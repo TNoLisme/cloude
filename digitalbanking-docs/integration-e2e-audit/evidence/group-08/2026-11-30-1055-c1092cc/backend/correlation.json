@@ -1,0 +1,641 @@
+{
+  "postgresVersion": "16.15",
+  "matches": {
+    "Chrome": {
+      "matched": 31,
+      "total": 31
+    },
+    "HTTP QA": {
+      "matched": 3,
+      "total": 3
+    }
+  },
+  "checks": [
+    {
+      "phase": "A-browser-login-OTP",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "43d7246f-7373-4211-a385-676610bbf70a",
+      "rawResponseCorrelation": "43d7246f-7373-4211-a385-676610bbf70a",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:39.275Z",
+          "route": "UNMATCHED",
+          "status": 401,
+          "error_code": "AUTH_SESSION_EXPIRED",
+          "request_id": "455628ce-03ce-483e-86ff-df4089a1e42b"
+        }
+      ]
+    },
+    {
+      "phase": "A-browser-login-OTP",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlationId": "08aeb8a8-9a03-4886-82ca-b1f23c658155",
+      "rawResponseCorrelation": "08aeb8a8-9a03-4886-82ca-b1f23c658155",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:39.854Z",
+          "route": "/api/v1/auth/login",
+          "status": 202,
+          "request_id": "33f33d6a-d023-4407-b0cd-00f4446fbcce"
+        }
+      ]
+    },
+    {
+      "phase": "A-browser-login-OTP",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 401,
+      "correlationId": "e8bd5eea-ce8f-4d7a-97b7-2276a5e98648",
+      "rawResponseCorrelation": "e8bd5eea-ce8f-4d7a-97b7-2276a5e98648, e8bd5eea-ce8f-4d7a-97b7-2276a5e98648",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:40.335Z",
+          "route": "/api/v1/auth/otp/verify",
+          "status": 401,
+          "error_code": "AUTH_OTP_INVALID",
+          "request_id": "a26fb3ce-174d-4a43-a6b0-9e1cd7b92a03"
+        }
+      ]
+    },
+    {
+      "phase": "A-browser-login-OTP",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlationId": "e3f8ca25-ad60-4a92-80ac-8d8b8ec31425",
+      "rawResponseCorrelation": "e3f8ca25-ad60-4a92-80ac-8d8b8ec31425",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:40.694Z",
+          "route": "/api/v1/auth/otp/verify",
+          "status": 200,
+          "request_id": "b3f59973-ab0b-4ea9-8001-4b67b52cd6b6"
+        }
+      ]
+    },
+    {
+      "phase": "A-browser-login-OTP",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlationId": "85a3503a-b77c-4fbf-9796-2a862791aca4",
+      "rawResponseCorrelation": "85a3503a-b77c-4fbf-9796-2a862791aca4",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:40.735Z",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "request_id": "6497ad29-446b-4bf5-a890-3763d18c2f56"
+        }
+      ]
+    },
+    {
+      "phase": "A-browser-login-OTP",
+      "actor": "qa-sender",
+      "source": "HTTP QA",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 409,
+      "correlationId": "98be56f1-73dc-4800-bb25-9b426d9a3137",
+      "rawResponseCorrelation": "98be56f1-73dc-4800-bb25-9b426d9a3137, 98be56f1-73dc-4800-bb25-9b426d9a3137",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:41.198Z",
+          "route": "/api/v1/auth/otp/verify",
+          "status": 409,
+          "error_code": "INVALID_STATE_TRANSITION",
+          "request_id": "5ce89f1e-83bd-4a4c-bf41-80d7d5005e46"
+        }
+      ]
+    },
+    {
+      "phase": "B-transfer-delivery",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "8528c865-6284-4a2c-a6c0-7a0709e3c447",
+      "rawResponseCorrelation": "8528c865-6284-4a2c-a6c0-7a0709e3c447",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:41.553Z",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "request_id": "3175691f-1475-477f-95d2-8060695ae680"
+        }
+      ]
+    },
+    {
+      "phase": "B-transfer-delivery",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlationId": "f352cd71-178b-4c97-83fc-8160d808d89c",
+      "rawResponseCorrelation": "f352cd71-178b-4c97-83fc-8160d808d89c",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:41.650Z",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "request_id": "ce6d8c9a-351b-40ed-b6ef-dc5cded4d81a"
+        }
+      ]
+    },
+    {
+      "phase": "B-transfer-delivery",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "e962c84a-f14a-4367-ae5a-829fc1d20fdf",
+      "rawResponseCorrelation": "e962c84a-f14a-4367-ae5a-829fc1d20fdf",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:42.126Z",
+          "route": "/api/v1/limits",
+          "status": 200,
+          "request_id": "714d9990-f902-4ff9-8dd2-1a6d18b72dc1"
+        }
+      ]
+    },
+    {
+      "phase": "B-transfer-delivery",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 200,
+      "correlationId": "fd549d92-6243-4fc6-bcc9-5ae357ac9bca",
+      "rawResponseCorrelation": "fd549d92-6243-4fc6-bcc9-5ae357ac9bca",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:42.240Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "status": 200,
+          "request_id": "6b420d4c-d458-46f3-9818-975f614e55d1"
+        }
+      ]
+    },
+    {
+      "phase": "B-transfer-delivery",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/transfers",
+      "status": 201,
+      "correlationId": "087796de-9a79-4636-acfb-d999769a0e47",
+      "rawResponseCorrelation": "087796de-9a79-4636-acfb-d999769a0e47",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:42.610Z",
+          "route": "/api/v1/transfers",
+          "status": 201,
+          "request_id": "bae9813c-b4cc-472d-8b89-c74de973996e"
+        }
+      ]
+    },
+    {
+      "phase": "B-transfer-delivery",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "d4399ee2-6a09-4b58-bbe8-22420d815d60",
+      "rawResponseCorrelation": "d4399ee2-6a09-4b58-bbe8-22420d815d60",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:42.640Z",
+          "route": "/api/v1/limits",
+          "status": 200,
+          "request_id": "2edd4357-7029-4c51-b6b8-de926c39970c"
+        }
+      ]
+    },
+    {
+      "phase": "B-transfer-delivery",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlationId": "43e7fbaa-cb32-496a-b647-82c288e8912a",
+      "rawResponseCorrelation": "43e7fbaa-cb32-496a-b647-82c288e8912a",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:42.661Z",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "request_id": "18aeb293-0118-469e-b4d8-fafd2ee1a41b"
+        }
+      ]
+    },
+    {
+      "phase": "C-live-SMS-outage-and-T3-retry",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "d7ebdcbb-b7b3-4e6e-836b-38802fa65e3f",
+      "rawResponseCorrelation": "d7ebdcbb-b7b3-4e6e-836b-38802fa65e3f",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:46.144Z",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "request_id": "520a134e-8d54-4e83-a62a-1aa5bd7e2099"
+        }
+      ]
+    },
+    {
+      "phase": "C-live-SMS-outage-and-T3-retry",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlationId": "9128a7c9-506b-4a87-985d-fca22a26bace",
+      "rawResponseCorrelation": "9128a7c9-506b-4a87-985d-fca22a26bace",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:46.239Z",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "request_id": "dd6f22c9-c609-4ee9-86f5-44beeae5f148"
+        }
+      ]
+    },
+    {
+      "phase": "C-live-SMS-outage-and-T3-retry",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "f24dc251-535b-4e02-a180-d2f2f4b6d6cc",
+      "rawResponseCorrelation": "f24dc251-535b-4e02-a180-d2f2f4b6d6cc",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:46.746Z",
+          "route": "/api/v1/limits",
+          "status": 200,
+          "request_id": "7531f2d0-a540-4e81-9288-0008a312d7ae"
+        }
+      ]
+    },
+    {
+      "phase": "C-live-SMS-outage-and-T3-retry",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 200,
+      "correlationId": "02de8943-5335-451a-83f2-f2b28ed083c4",
+      "rawResponseCorrelation": "02de8943-5335-451a-83f2-f2b28ed083c4",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:46.838Z",
+          "route": "/api/v1/transfer-recipients/resolve",
+          "status": 200,
+          "request_id": "e6c35212-6128-420b-8fb4-d6469be086eb"
+        }
+      ]
+    },
+    {
+      "phase": "C-live-SMS-outage-and-T3-retry",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/transfers",
+      "status": 201,
+      "correlationId": "57473cf7-a159-4de7-9d71-d22ca1353577",
+      "rawResponseCorrelation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:47.041Z",
+          "route": "/api/v1/transfers",
+          "status": 201,
+          "request_id": "3c216d9b-fc84-4c01-9c96-2d7d46594c9b"
+        }
+      ]
+    },
+    {
+      "phase": "C-live-SMS-outage-and-T3-retry",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "e8aa02fc-68c6-4272-bbec-8ba589f16080",
+      "rawResponseCorrelation": "e8aa02fc-68c6-4272-bbec-8ba589f16080",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:47.061Z",
+          "route": "/api/v1/limits",
+          "status": 200,
+          "request_id": "e52827c5-ae08-48d0-b26d-6fa4038c9530"
+        }
+      ]
+    },
+    {
+      "phase": "C-live-SMS-outage-and-T3-retry",
+      "actor": "qa-sender",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlationId": "07af4d69-9ef4-4216-b1d5-7a385bc029fd",
+      "rawResponseCorrelation": "07af4d69-9ef4-4216-b1d5-7a385bc029fd",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:47.067Z",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "request_id": "c5612076-e2bf-4c87-a260-532b88a8dbcf"
+        }
+      ]
+    },
+    {
+      "phase": "C-live-SMS-outage-and-T3-retry",
+      "actor": "qa-receiver",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "6faed105-2d32-44c6-87c0-7ddb00f5e543",
+      "rawResponseCorrelation": "6faed105-2d32-44c6-87c0-7ddb00f5e543",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:48.259Z",
+          "route": "UNMATCHED",
+          "status": 401,
+          "error_code": "AUTH_SESSION_EXPIRED",
+          "request_id": "48f58601-db60-48b5-8a39-bfe1dfba01f5"
+        }
+      ]
+    },
+    {
+      "phase": "C-live-SMS-outage-and-T3-retry",
+      "actor": "qa-receiver",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 503,
+      "correlationId": "d33ef3bb-f482-41b6-9627-5605a0ae7c4c",
+      "rawResponseCorrelation": "d33ef3bb-f482-41b6-9627-5605a0ae7c4c, d33ef3bb-f482-41b6-9627-5605a0ae7c4c",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:53.854Z",
+          "route": "/api/v1/auth/login",
+          "status": 503,
+          "error_code": "OTP_DISPATCH_FAILED",
+          "request_id": "5caca375-a5ea-4df1-8e21-ad7595ecb2df"
+        }
+      ]
+    },
+    {
+      "phase": "A-resend-cooldown-verify",
+      "actor": "qa-receiver",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "686eae2d-49f0-4090-9cb4-089deafd7c1c",
+      "rawResponseCorrelation": "686eae2d-49f0-4090-9cb4-089deafd7c1c",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:59.095Z",
+          "route": "UNMATCHED",
+          "status": 401,
+          "error_code": "AUTH_SESSION_EXPIRED",
+          "request_id": "37621514-807a-4095-b508-7189bb53cc95"
+        }
+      ]
+    },
+    {
+      "phase": "A-resend-cooldown-verify",
+      "actor": "qa-receiver",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlationId": "581dc235-f8b1-4854-9d3b-880f851f94b5",
+      "rawResponseCorrelation": "581dc235-f8b1-4854-9d3b-880f851f94b5",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T03:59:59.684Z",
+          "route": "/api/v1/auth/login",
+          "status": 202,
+          "request_id": "8d350c64-eda3-47bf-b471-d3ea4616216c"
+        }
+      ]
+    },
+    {
+      "phase": "A-resend-cooldown-verify",
+      "actor": "qa-receiver",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/auth/challenges/{challengeId}/resend",
+      "status": 429,
+      "correlationId": "13de92c8-7af2-4004-a30a-355a8b2c0b08",
+      "rawResponseCorrelation": "13de92c8-7af2-4004-a30a-355a8b2c0b08, 13de92c8-7af2-4004-a30a-355a8b2c0b08",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T04:00:00.148Z",
+          "route": "/api/v1/auth/challenges/{challengeId}/resend",
+          "status": 429,
+          "error_code": "RATE_LIMITED",
+          "request_id": "c4388edd-9d02-42bf-8b44-db90be77e062"
+        }
+      ]
+    },
+    {
+      "phase": "A-resend-cooldown-verify",
+      "actor": "qa-receiver",
+      "source": "HTTP QA",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlationId": "eeebdf0d-eb02-40ba-9c75-f11e3d42e638",
+      "rawResponseCorrelation": "eeebdf0d-eb02-40ba-9c75-f11e3d42e638",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T04:00:00.834Z",
+          "route": "/api/v1/auth/otp/verify",
+          "status": 200,
+          "request_id": "a3b4fd23-b93f-4845-90e2-b17584378529"
+        }
+      ]
+    },
+    {
+      "phase": "A-OTP-attempt-limit",
+      "actor": "qa-receiver",
+      "source": "Chrome",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "2e03ee0e-8d10-4623-aaaf-fb136217ca08",
+      "rawResponseCorrelation": "2e03ee0e-8d10-4623-aaaf-fb136217ca08",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T04:00:01.395Z",
+          "route": "UNMATCHED",
+          "status": 401,
+          "error_code": "AUTH_SESSION_EXPIRED",
+          "request_id": "19c9a42b-b795-438b-8f42-98b112c3bdd6"
+        }
+      ]
+    },
+    {
+      "phase": "A-OTP-attempt-limit",
+      "actor": "qa-receiver",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlationId": "7b3627c3-2547-49bf-8a91-a3411467371b",
+      "rawResponseCorrelation": "7b3627c3-2547-49bf-8a91-a3411467371b",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T04:00:01.991Z",
+          "route": "/api/v1/auth/login",
+          "status": 202,
+          "request_id": "4cf3e8fc-8b7c-4d0d-8472-68d54d2b3df9"
+        }
+      ]
+    },
+    {
+      "phase": "A-OTP-attempt-limit",
+      "actor": "qa-receiver",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 401,
+      "correlationId": "fab17416-8024-4809-a26e-07265d53ac2d",
+      "rawResponseCorrelation": "fab17416-8024-4809-a26e-07265d53ac2d, fab17416-8024-4809-a26e-07265d53ac2d",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T04:00:02.296Z",
+          "route": "/api/v1/auth/otp/verify",
+          "status": 401,
+          "error_code": "AUTH_OTP_INVALID",
+          "request_id": "afce6ec0-3a93-4ea3-acdc-3b40e20952f1"
+        }
+      ]
+    },
+    {
+      "phase": "A-OTP-attempt-limit",
+      "actor": "qa-receiver",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 401,
+      "correlationId": "5a2c07f3-922e-40d1-9538-233584214b52",
+      "rawResponseCorrelation": "5a2c07f3-922e-40d1-9538-233584214b52, 5a2c07f3-922e-40d1-9538-233584214b52",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T04:00:02.822Z",
+          "route": "/api/v1/auth/otp/verify",
+          "status": 401,
+          "error_code": "AUTH_OTP_INVALID",
+          "request_id": "0415e81f-6fc5-463d-a0ab-9d48d3963317"
+        }
+      ]
+    },
+    {
+      "phase": "A-OTP-attempt-limit",
+      "actor": "qa-receiver",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 401,
+      "correlationId": "30cc69b2-f9ae-4d83-9b4f-67160820d8e6",
+      "rawResponseCorrelation": "30cc69b2-f9ae-4d83-9b4f-67160820d8e6, 30cc69b2-f9ae-4d83-9b4f-67160820d8e6",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T04:00:03.376Z",
+          "route": "/api/v1/auth/otp/verify",
+          "status": 401,
+          "error_code": "AUTH_OTP_INVALID",
+          "request_id": "48d9f060-5576-45d6-954a-d07f105b3162"
+        }
+      ]
+    },
+    {
+      "phase": "A-OTP-attempt-limit",
+      "actor": "qa-receiver",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 401,
+      "correlationId": "3ccf1986-9478-4a15-8ce4-93990bc4d72f",
+      "rawResponseCorrelation": "3ccf1986-9478-4a15-8ce4-93990bc4d72f, 3ccf1986-9478-4a15-8ce4-93990bc4d72f",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T04:00:04.434Z",
+          "route": "/api/v1/auth/otp/verify",
+          "status": 401,
+          "error_code": "AUTH_OTP_INVALID",
+          "request_id": "3cafe87a-f38d-4460-b177-e516eada652b"
+        }
+      ]
+    },
+    {
+      "phase": "A-OTP-attempt-limit",
+      "actor": "qa-receiver",
+      "source": "Chrome",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 423,
+      "correlationId": "36b717ff-916f-4a76-bcb3-8151c853440b",
+      "rawResponseCorrelation": "36b717ff-916f-4a76-bcb3-8151c853440b, 36b717ff-916f-4a76-bcb3-8151c853440b",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T04:00:04.969Z",
+          "route": "/api/v1/auth/otp/verify",
+          "status": 423,
+          "error_code": "AUTH_CHALLENGE_LOCKED",
+          "request_id": "3690c350-fb14-4970-be16-60768d253077"
+        }
+      ]
+    },
+    {
+      "phase": "A-OTP-attempt-limit",
+      "actor": "qa-receiver",
+      "source": "HTTP QA",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 423,
+      "correlationId": "f6f92323-d1f7-4aa8-b36b-97c55ae8ba12",
+      "rawResponseCorrelation": "f6f92323-d1f7-4aa8-b36b-97c55ae8ba12, f6f92323-d1f7-4aa8-b36b-97c55ae8ba12",
+      "matches": [
+        {
+          "timestamp": "2026-11-30T04:00:05.456Z",
+          "route": "/api/v1/auth/otp/verify",
+          "status": 423,
+          "error_code": "AUTH_CHALLENGE_LOCKED",
+          "request_id": "c404e86d-a550-4db8-baaf-a93c4494175b"
+        }
+      ]
+    }
+  ]
+}
