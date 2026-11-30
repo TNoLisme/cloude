@@ -1,0 +1,2632 @@
+{
+  "matched": 164,
+  "requests": 164,
+  "chrome": 51,
+  "directApi": 113,
+  "rows": [
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "50df64f2-3a07-41bb-b3c4-d5c349e5640f",
+      "be": {
+        "timestamp": "2026-11-29T16:44:32.778Z",
+        "method": "GET",
+        "route": "UNMATCHED",
+        "status": 401,
+        "error_code": "AUTH_SESSION_EXPIRED"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlationId": "9772fb1d-d246-411d-b86b-d2ca6ab51f96",
+      "be": {
+        "timestamp": "2026-11-29T16:44:33.985Z",
+        "method": "POST",
+        "route": "/api/v1/auth/login",
+        "status": 202,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlationId": "bb2329ba-83e7-448f-b0e1-bc45f8640dc9",
+      "be": {
+        "timestamp": "2026-11-29T16:44:34.663Z",
+        "method": "POST",
+        "route": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "8b2e8f46-6b38-4370-bd19-d7ad6fa510a8",
+      "be": {
+        "timestamp": "2026-11-29T16:44:35.024Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "status": 200,
+      "correlationId": "4f5b64f6-aee6-44d8-b0cb-4be5341af752",
+      "be": {
+        "timestamp": "2026-11-29T16:44:35.095Z",
+        "method": "GET",
+        "route": "/api/v1/admin/approvals",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "50560f68-4a7a-4807-ada9-3e3a1268a4de",
+      "be": {
+        "timestamp": "2026-11-29T16:44:35.580Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "status": 200,
+      "correlationId": "d69a6edb-583b-46c2-a6d8-93fa9bc146b5",
+      "be": {
+        "timestamp": "2026-11-29T16:44:35.654Z",
+        "method": "GET",
+        "route": "/api/v1/admin/approvals",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "c2bd9906-dc94-4edf-a04e-ad617dd44f3d",
+      "be": {
+        "timestamp": "2026-11-29T16:44:36.475Z",
+        "method": "GET",
+        "route": "UNMATCHED",
+        "status": 401,
+        "error_code": "AUTH_SESSION_EXPIRED"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlationId": "1b2b99e2-92cc-4d82-8c91-1a4ee091c9db",
+      "be": {
+        "timestamp": "2026-11-29T16:44:37.505Z",
+        "method": "POST",
+        "route": "/api/v1/auth/login",
+        "status": 202,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlationId": "f3421416-e4d8-40ac-9f16-0335f3b00954",
+      "be": {
+        "timestamp": "2026-11-29T16:44:38.071Z",
+        "method": "POST",
+        "route": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "f48391a6-edeb-446b-900d-e815e7322d45",
+      "be": {
+        "timestamp": "2026-11-29T16:44:38.447Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlationId": "aec60b8d-17bb-4998-817d-9290a2de26eb",
+      "be": {
+        "timestamp": "2026-11-29T16:44:38.515Z",
+        "method": "GET",
+        "route": "/api/v1/accounts",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "cc43721f-d7f5-4e65-8854-74e09361ace1",
+      "be": {
+        "timestamp": "2026-11-29T16:44:38.556Z",
+        "method": "GET",
+        "route": "/api/v1/limits",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlationId": "2e9c5560-e402-49c2-9591-f0720a73c21b",
+      "be": {
+        "timestamp": "2026-11-29T16:44:39.525Z",
+        "method": "POST",
+        "route": "/api/v1/auth/login",
+        "status": 202,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlationId": "00bb30b3-861d-4129-a8b6-745e5bdc7206",
+      "be": {
+        "timestamp": "2026-11-29T16:44:39.918Z",
+        "method": "POST",
+        "route": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlationId": "21f3ebf0-fced-4218-a0f5-aacb9e07e5dc",
+      "be": {
+        "timestamp": "2026-11-29T16:44:40.791Z",
+        "method": "POST",
+        "route": "/api/v1/auth/login",
+        "status": 202,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlationId": "03d73dd8-8b40-4a05-a229-976eaf960691",
+      "be": {
+        "timestamp": "2026-11-29T16:44:41.164Z",
+        "method": "POST",
+        "route": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlationId": "c8b1e73e-42af-4e9f-add5-e30bba023bdb",
+      "be": {
+        "timestamp": "2026-11-29T16:44:42.063Z",
+        "method": "POST",
+        "route": "/api/v1/auth/login",
+        "status": 202,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "UI-entries-and-runtime-auth",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlationId": "e988ecb0-0ae3-4260-9c14-becb100caeb3",
+      "be": {
+        "timestamp": "2026-11-29T16:44:42.476Z",
+        "method": "POST",
+        "route": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-sender",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "be5bdb2f-c041-4f8a-a5c9-dca7b9f77bc6",
+      "be": {
+        "timestamp": "2026-11-29T16:44:42.578Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-sender",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "ccdf9d3d-db02-4de2-8253-5cf8bd542093",
+      "be": {
+        "timestamp": "2026-11-29T16:44:42.593Z",
+        "method": "GET",
+        "route": "/api/v1/limits",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 428,
+      "correlationId": "b529ef9d-9141-4c27-b1c0-5bf62bb7d879",
+      "be": {
+        "timestamp": "2026-11-29T16:44:43.123Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "4dee6bb5-6d12-4ca8-94bc-d922bbd65628",
+      "be": {
+        "timestamp": "2026-11-29T16:44:43.669Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 409,
+      "correlationId": "993ad981-52ab-4260-8e68-6af276cd13fc",
+      "be": {
+        "timestamp": "2026-11-29T16:44:43.793Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 409,
+        "error_code": "STEP_UP_CHALLENGE_MISMATCH"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 201,
+      "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+      "be": {
+        "timestamp": "2026-11-29T16:44:43.986Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 201,
+      "correlationId": "0b414bdf-13cc-4721-9d5b-a9b96408fd13",
+      "be": {
+        "timestamp": "2026-11-29T16:44:44.091Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 409,
+      "correlationId": "1e694f7a-1ae1-45e6-9280-afcce14b429c",
+      "be": {
+        "timestamp": "2026-11-29T16:44:44.125Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 409,
+        "error_code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-sender",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "48e38330-0132-4ff3-a6c2-d997f814dc90",
+      "be": {
+        "timestamp": "2026-11-29T16:44:44.368Z",
+        "method": "GET",
+        "route": "/api/v1/limits",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "POST",
+      "path": "/api/v1/admin/limits/1/approve",
+      "status": 403,
+      "correlationId": "5b0b5cff-f626-47cd-941c-648b5a5aa6c1",
+      "be": {
+        "timestamp": "2026-11-29T16:44:44.391Z",
+        "method": "POST",
+        "route": "UNMATCHED",
+        "status": 403,
+        "error_code": "AUTH_FORBIDDEN"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/1",
+      "status": 200,
+      "correlationId": "e514aa3f-d2ce-4bef-90c3-5b1408457a24",
+      "be": {
+        "timestamp": "2026-11-29T16:44:44.455Z",
+        "method": "GET",
+        "route": "/api/v1/admin/approvals/{approvalId}",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "227a6df1-d7b8-4e8e-8534-120ac003a1d2",
+      "be": {
+        "timestamp": "2026-11-29T16:44:45.122Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/1",
+      "status": 200,
+      "correlationId": "e9199a80-fe42-463f-83db-8507ffaa2d71",
+      "be": {
+        "timestamp": "2026-11-29T16:44:45.197Z",
+        "method": "GET",
+        "route": "/api/v1/admin/approvals/{approvalId}",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "c8fde9e0-b3fd-4613-935e-447d27ce24eb",
+      "be": {
+        "timestamp": "2026-11-29T16:44:46.005Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "7ec7735b-982a-4b7e-9e19-d3b9ac542d1a",
+      "be": {
+        "timestamp": "2026-11-29T16:44:46.067Z",
+        "method": "GET",
+        "route": "/api/v1/limits",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlationId": "e5fc19b8-f4ca-4a3a-9bf9-45668982b000",
+      "be": {
+        "timestamp": "2026-11-29T16:44:46.076Z",
+        "method": "GET",
+        "route": "/api/v1/accounts",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "POST",
+      "path": "/api/v1/admin/limits/1/approve",
+      "status": 428,
+      "correlationId": "4ae3eae4-18cd-4eb7-b59b-8ece9e46fc3b",
+      "be": {
+        "timestamp": "2026-11-29T16:44:46.730Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits/{approvalId}/approve",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "39946aee-c7bf-4851-bb98-30777a4a3c8d",
+      "be": {
+        "timestamp": "2026-11-29T16:44:47.193Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "POST",
+      "path": "/api/v1/admin/limits/1/approve",
+      "status": 409,
+      "correlationId": "c74006b8-ebc6-4798-964a-139752ab35ed",
+      "be": {
+        "timestamp": "2026-11-29T16:44:47.303Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits/{approvalId}/approve",
+        "status": 409,
+        "error_code": "STEP_UP_CHALLENGE_MISMATCH"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "POST",
+      "path": "/api/v1/admin/limits/1/approve",
+      "status": 200,
+      "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+      "be": {
+        "timestamp": "2026-11-29T16:44:47.421Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits/{approvalId}/approve",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "POST",
+      "path": "/api/v1/admin/limits/1/approve",
+      "status": 200,
+      "correlationId": "5f14fde4-ab42-40f7-a4d8-a127b6abff22",
+      "be": {
+        "timestamp": "2026-11-29T16:44:47.511Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits/{approvalId}/approve",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "POST",
+      "path": "/api/v1/admin/limits/1/approve",
+      "status": 409,
+      "correlationId": "249889a4-9b9b-4c42-a2cb-8f5e67e8a090",
+      "be": {
+        "timestamp": "2026-11-29T16:44:47.529Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits/{approvalId}/approve",
+        "status": 409,
+        "error_code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "POST",
+      "path": "/api/v1/admin/limits/1/approve",
+      "status": 409,
+      "correlationId": "754dff5f-6362-4803-83e3-405a1790b6ae",
+      "be": {
+        "timestamp": "2026-11-29T16:44:47.552Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits/{approvalId}/approve",
+        "status": 409,
+        "error_code": "APPROVAL_ALREADY_DECIDED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-sender",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "85da191c-806a-466d-a0fd-b6b8d8ca67d3",
+      "be": {
+        "timestamp": "2026-11-29T16:44:47.708Z",
+        "method": "GET",
+        "route": "/api/v1/limits",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "965be824-c942-45b8-853d-ab8194d2427b",
+      "be": {
+        "timestamp": "2026-11-29T16:44:47.939Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "1d960a8c-86aa-4992-a14a-2ff6fedd860d",
+      "be": {
+        "timestamp": "2026-11-29T16:44:47.988Z",
+        "method": "GET",
+        "route": "/api/v1/limits",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlationId": "cb6ddddf-a673-49ae-b24f-e6564f800cdc",
+      "be": {
+        "timestamp": "2026-11-29T16:44:47.993Z",
+        "method": "GET",
+        "route": "/api/v1/accounts",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "aaf2ddef-08cb-4fda-8b9a-1f4eb16a6e20",
+      "be": {
+        "timestamp": "2026-11-29T16:44:48.340Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/1",
+      "status": 200,
+      "correlationId": "d275c424-59c3-410a-bf79-d354b81dcfae",
+      "be": {
+        "timestamp": "2026-11-29T16:44:48.382Z",
+        "method": "GET",
+        "route": "/api/v1/admin/approvals/{approvalId}",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-sender",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "3463f13c-1b53-463b-a87b-51ba038a17e8",
+      "be": {
+        "timestamp": "2026-11-29T16:45:06.469Z",
+        "method": "GET",
+        "route": "/api/v1/limits",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "57d31e66-25f9-4c6d-a8fc-e052d08e5b9e",
+      "be": {
+        "timestamp": "2026-11-29T16:45:06.721Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlationId": "26b6c6de-49b8-45be-9f4d-55b2fc21141a",
+      "be": {
+        "timestamp": "2026-11-29T16:45:06.777Z",
+        "method": "GET",
+        "route": "/api/v1/accounts",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "ebd83395-f909-4d48-a36f-5e102d6a027e",
+      "be": {
+        "timestamp": "2026-11-29T16:45:06.782Z",
+        "method": "GET",
+        "route": "/api/v1/limits",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01A-01B-limit-pending-and-cutover",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/1",
+      "status": 200,
+      "correlationId": "12809f37-075b-4237-94fb-6bc8d7c4c2e1",
+      "be": {
+        "timestamp": "2026-11-29T16:45:06.898Z",
+        "method": "GET",
+        "route": "/api/v1/admin/approvals/{approvalId}",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-sender",
+      "phase": "01B-limit-account-reject",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "28e709fd-8b30-44f4-9825-feb43fcbe7f2",
+      "be": {
+        "timestamp": "2026-11-29T16:45:06.918Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-sender",
+      "phase": "01B-limit-account-reject",
+      "method": "GET",
+      "path": "/api/v1/limits?accountId=1",
+      "status": 200,
+      "correlationId": "d8c09b90-437d-4f10-99dd-618a38a04de0",
+      "be": {
+        "timestamp": "2026-11-29T16:45:06.933Z",
+        "method": "GET",
+        "route": "/api/v1/limits",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "01B-limit-account-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 428,
+      "correlationId": "eabae714-0abc-443e-99fd-af6c45b0a630",
+      "be": {
+        "timestamp": "2026-11-29T16:45:07.503Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "01B-limit-account-reject",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "d7ad114a-7b9f-4b97-a2ec-32131575cdd8",
+      "be": {
+        "timestamp": "2026-11-29T16:45:07.984Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "01B-limit-account-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 201,
+      "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+      "be": {
+        "timestamp": "2026-11-29T16:45:08.018Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01B-limit-account-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/limits/2/approve",
+      "status": 428,
+      "correlationId": "cd9de7c0-8a6f-43b2-b3f3-be98d24ffb4b",
+      "be": {
+        "timestamp": "2026-11-29T16:45:08.514Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits/{approvalId}/approve",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01B-limit-account-reject",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "fa427937-a971-4fa5-a751-bfb919008ad0",
+      "be": {
+        "timestamp": "2026-11-29T16:45:09.099Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01B-limit-account-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/limits/2/approve",
+      "status": 200,
+      "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+      "be": {
+        "timestamp": "2026-11-29T16:45:09.147Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits/{approvalId}/approve",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-sender",
+      "phase": "01B-limit-account-reject",
+      "method": "GET",
+      "path": "/api/v1/limits?accountId=1",
+      "status": 200,
+      "correlationId": "d5b5a62a-5412-43f8-9697-669834ebef8d",
+      "be": {
+        "timestamp": "2026-11-29T16:45:09.258Z",
+        "method": "GET",
+        "route": "/api/v1/limits",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "01B-limit-account-reject",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "9a76ee09-7b24-458e-ac7d-a55fb1b27112",
+      "be": {
+        "timestamp": "2026-11-29T16:45:09.589Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "01B-limit-account-reject",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/2",
+      "status": 200,
+      "correlationId": "4561f2a2-a7e2-4f96-93de-224a2283e25e",
+      "be": {
+        "timestamp": "2026-11-29T16:45:09.648Z",
+        "method": "GET",
+        "route": "/api/v1/admin/approvals/{approvalId}",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "01C-limit-negative-policy-separation",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 428,
+      "correlationId": "e09cd57b-3f4e-4d1b-ba06-309e0ee5984b",
+      "be": {
+        "timestamp": "2026-11-29T16:45:10.367Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "01C-limit-negative-policy-separation",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "7096aedd-bd60-46f5-bc24-449320e59f50",
+      "be": {
+        "timestamp": "2026-11-29T16:45:10.872Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "01C-limit-negative-policy-separation",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 422,
+      "correlationId": "f010fe96-0186-49b3-89d8-5afa131f5bb6",
+      "be": {
+        "timestamp": "2026-11-29T16:45:10.894Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 422,
+        "error_code": "LIMIT_OUT_OF_POLICY"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-sender",
+      "phase": "01C-limit-negative-policy-separation",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "17e74a48-6e4f-4d47-a627-d4eaf66e2885",
+      "be": {
+        "timestamp": "2026-11-29T16:45:10.912Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-sender",
+      "phase": "01C-limit-negative-policy-separation",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 403,
+      "correlationId": "30ee4769-a39d-4dbf-98b0-f4c07f1444a1",
+      "be": {
+        "timestamp": "2026-11-29T16:45:10.926Z",
+        "method": "POST",
+        "route": "UNMATCHED",
+        "status": 403,
+        "error_code": "AUTH_FORBIDDEN"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01C-limit-negative-policy-separation",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 428,
+      "correlationId": "bc383d3e-edc9-4a8f-888f-fa1a96eca130",
+      "be": {
+        "timestamp": "2026-11-29T16:45:11.541Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01C-limit-negative-policy-separation",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "19b1f95f-9eec-4bad-9cb3-8d038ccbe3c5",
+      "be": {
+        "timestamp": "2026-11-29T16:45:12.049Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01C-limit-negative-policy-separation",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 201,
+      "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+      "be": {
+        "timestamp": "2026-11-29T16:45:12.069Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "01C-limit-negative-policy-separation",
+      "method": "POST",
+      "path": "/api/v1/admin/limits/4/approve",
+      "status": 409,
+      "correlationId": "0822b11d-d543-4aa4-9a4f-7196097ddbb2",
+      "be": {
+        "timestamp": "2026-11-29T16:45:12.159Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits/{approvalId}/approve",
+        "status": 409,
+        "error_code": "ROLE_CONFLICT"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "9d63a952-3791-4514-ae1b-e78dac28e998",
+      "be": {
+        "timestamp": "2026-11-29T16:45:12.860Z",
+        "method": "GET",
+        "route": "UNMATCHED",
+        "status": 401,
+        "error_code": "AUTH_SESSION_EXPIRED"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlationId": "0a6f03ec-75ec-44aa-a790-b517df3562a3",
+      "be": {
+        "timestamp": "2026-11-29T16:45:13.920Z",
+        "method": "POST",
+        "route": "/api/v1/auth/login",
+        "status": 202,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlationId": "ddb8283a-9659-4a74-bb64-26bda363db7d",
+      "be": {
+        "timestamp": "2026-11-29T16:45:14.373Z",
+        "method": "POST",
+        "route": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "ac630fc6-73a9-4ac9-93b8-a81c5b45a8fb",
+      "be": {
+        "timestamp": "2026-11-29T16:45:14.411Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/audit",
+      "status": 200,
+      "correlationId": "e90a6066-12d8-4b48-a5f7-086ac3660d6e",
+      "be": {
+        "timestamp": "2026-11-29T16:45:14.460Z",
+        "method": "GET",
+        "route": "/api/v1/audit",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 428,
+      "correlationId": "eadea6c0-0ed4-4420-a8f1-793c7998476f",
+      "be": {
+        "timestamp": "2026-11-29T16:45:15.054Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "05843d7c-6927-48c1-9b98-b5a0f7430752",
+      "be": {
+        "timestamp": "2026-11-29T16:45:15.547Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 409,
+      "correlationId": "61849109-5e05-4d80-ae41-fb1e173a190b",
+      "be": {
+        "timestamp": "2026-11-29T16:45:15.656Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 409,
+        "error_code": "STEP_UP_CHALLENGE_MISMATCH"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 201,
+      "correlationId": "9ab3815f-53c8-42ba-a906-b7134ae63874",
+      "be": {
+        "timestamp": "2026-11-29T16:45:15.757Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 201,
+      "correlationId": "31e91d3f-df34-4902-a2d0-1ab422ddef7e",
+      "be": {
+        "timestamp": "2026-11-29T16:45:15.853Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 409,
+      "correlationId": "b7abfdc8-52cf-4b7a-8178-4d8bcbe42023",
+      "be": {
+        "timestamp": "2026-11-29T16:45:15.873Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 409,
+        "error_code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "e60b1288-12bd-4a47-b851-d1a4d799935a",
+      "be": {
+        "timestamp": "2026-11-29T16:45:16.048Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "29b3e5c3-2718-4663-8821-d886114659c0",
+      "be": {
+        "timestamp": "2026-11-29T16:45:16.364Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/5",
+      "status": 200,
+      "correlationId": "aeae89e1-1192-4b0d-8ba5-fcf452f17cc6",
+      "be": {
+        "timestamp": "2026-11-29T16:45:16.431Z",
+        "method": "GET",
+        "route": "/api/v1/admin/approvals/{approvalId}",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/5/approve",
+      "status": 428,
+      "correlationId": "909bc751-2454-49e0-a60f-6d7f166ce113",
+      "be": {
+        "timestamp": "2026-11-29T16:45:17.147Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "8dc20ff9-aca3-48e9-bb5e-fb1dd69c3e2f",
+      "be": {
+        "timestamp": "2026-11-29T16:45:17.604Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/5/approve",
+      "status": 409,
+      "correlationId": "474f8d52-e739-4319-b268-030b665ce371",
+      "be": {
+        "timestamp": "2026-11-29T16:45:17.698Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 409,
+        "error_code": "STEP_UP_CHALLENGE_MISMATCH"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/5/approve",
+      "status": 200,
+      "correlationId": "5cf0a18c-f91c-4e43-ad45-de63babfaf25",
+      "be": {
+        "timestamp": "2026-11-29T16:45:17.897Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/5/approve",
+      "status": 200,
+      "correlationId": "e8962619-41af-425a-a77b-37f056c69ed7",
+      "be": {
+        "timestamp": "2026-11-29T16:45:17.986Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/5/approve",
+      "status": 409,
+      "correlationId": "48b1590a-05e0-4c73-bf17-8ba8bf3815a6",
+      "be": {
+        "timestamp": "2026-11-29T16:45:18.001Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 409,
+        "error_code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/5/approve",
+      "status": 409,
+      "correlationId": "d02ceaf8-c57c-4553-b1f1-574a7b68fb89",
+      "be": {
+        "timestamp": "2026-11-29T16:45:18.017Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 409,
+        "error_code": "APPROVAL_ALREADY_DECIDED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "dcdae81c-dcce-4bad-a5df-4da5c6a8ba3e",
+      "be": {
+        "timestamp": "2026-11-29T16:45:18.173Z",
+        "method": "GET",
+        "route": "UNMATCHED",
+        "status": 401,
+        "error_code": "AUTH_SESSION_EXPIRED"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "6451bd99-4090-407f-b6d4-4d938b27d42c",
+      "be": {
+        "timestamp": "2026-11-29T16:45:18.449Z",
+        "method": "GET",
+        "route": "UNMATCHED",
+        "status": 401,
+        "error_code": "AUTH_SESSION_EXPIRED"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlationId": "51884c06-961a-4ae9-b7a8-c7e8cd8ee633",
+      "be": {
+        "timestamp": "2026-11-29T16:45:19.463Z",
+        "method": "POST",
+        "route": "/api/v1/auth/login",
+        "status": 202,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlationId": "ea7f8e4d-71f2-4b88-91e1-22e33602a45f",
+      "be": {
+        "timestamp": "2026-11-29T16:45:19.927Z",
+        "method": "POST",
+        "route": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "32270b8d-ba51-47bf-84c2-7abf65e489aa",
+      "be": {
+        "timestamp": "2026-11-29T16:45:19.962Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/audit",
+      "status": 200,
+      "correlationId": "33e5b426-2d18-4eec-b68c-ba50123feba3",
+      "be": {
+        "timestamp": "2026-11-29T16:45:19.974Z",
+        "method": "GET",
+        "route": "/api/v1/audit",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1",
+      "status": 200,
+      "correlationId": "1bb324e4-4dc5-4d9b-8975-9d77aec3de9b",
+      "be": {
+        "timestamp": "2026-11-29T16:45:19.987Z",
+        "method": "GET",
+        "route": "/api/v1/admin/customers/{customerId}",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "79dfc03b-a07a-43c6-a159-c4da7ec6f3f0",
+      "be": {
+        "timestamp": "2026-11-29T16:45:20.251Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1",
+      "status": 200,
+      "correlationId": "352d7f67-9a52-45af-9b30-1552191ebffb",
+      "be": {
+        "timestamp": "2026-11-29T16:45:20.301Z",
+        "method": "GET",
+        "route": "/api/v1/admin/customers/{customerId}",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1/accounts",
+      "status": 200,
+      "correlationId": "d7901fd5-f151-4ae2-b744-53be579c841c",
+      "be": {
+        "timestamp": "2026-11-29T16:45:20.306Z",
+        "method": "GET",
+        "route": "/api/v1/admin/customers/{customerId}/accounts",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "5f46c61a-60a5-49a5-a9c4-0a761f0fee4c",
+      "be": {
+        "timestamp": "2026-11-29T16:45:20.637Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/5",
+      "status": 200,
+      "correlationId": "82b7df53-f3a9-4cbb-a94c-51be3e1cf658",
+      "be": {
+        "timestamp": "2026-11-29T16:45:20.677Z",
+        "method": "GET",
+        "route": "/api/v1/admin/approvals/{approvalId}",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 428,
+      "correlationId": "3a3b42ed-6087-47a5-9a3a-3106ea2a88bc",
+      "be": {
+        "timestamp": "2026-11-29T16:45:21.259Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "99c4ed37-f1a4-4a6b-85bd-40ea68921df9",
+      "be": {
+        "timestamp": "2026-11-29T16:45:21.711Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 201,
+      "correlationId": "3a5dba16-e35a-4197-8402-f95d452d1a34",
+      "be": {
+        "timestamp": "2026-11-29T16:45:21.731Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 428,
+      "correlationId": "5fff1fd7-354b-4ded-89fc-d8fb74139ac7",
+      "be": {
+        "timestamp": "2026-11-29T16:45:22.209Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "172ee1cf-014c-43ac-a42f-7c9d98bff6e5",
+      "be": {
+        "timestamp": "2026-11-29T16:45:22.695Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 201,
+      "correlationId": "285dc709-fec5-4cdf-82dc-f08544665975",
+      "be": {
+        "timestamp": "2026-11-29T16:45:22.729Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/6/approve",
+      "status": 428,
+      "correlationId": "642aa2a3-d7b8-4d50-be2a-7ed8ce19276f",
+      "be": {
+        "timestamp": "2026-11-29T16:45:23.212Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "4b3d4154-17ec-4e0a-b5f3-21f269f7f022",
+      "be": {
+        "timestamp": "2026-11-29T16:45:23.690Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/6/approve",
+      "status": 200,
+      "correlationId": "e4f04dac-d3fe-4195-a7d6-49032278ee09",
+      "be": {
+        "timestamp": "2026-11-29T16:45:23.742Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "bc8be79b-967e-490e-ba41-10be366a6058",
+      "be": {
+        "timestamp": "2026-11-29T16:45:23.825Z",
+        "method": "GET",
+        "route": "UNMATCHED",
+        "status": 401,
+        "error_code": "AUTH_SESSION_EXPIRED"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "95d4e20e-e6b1-46b0-9338-0aa5c90e8403",
+      "be": {
+        "timestamp": "2026-11-29T16:45:24.064Z",
+        "method": "GET",
+        "route": "UNMATCHED",
+        "status": 401,
+        "error_code": "AUTH_SESSION_EXPIRED"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlationId": "0fea37f7-a4a2-4e7a-a901-2f0c5100cafc",
+      "be": {
+        "timestamp": "2026-11-29T16:45:25.058Z",
+        "method": "POST",
+        "route": "/api/v1/auth/login",
+        "status": 202,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlationId": "5443a2f3-6d53-4a93-ae87-8f2efa7fbe8b",
+      "be": {
+        "timestamp": "2026-11-29T16:45:25.604Z",
+        "method": "POST",
+        "route": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "7876e6d9-c425-4386-8737-44b1a01ac15c",
+      "be": {
+        "timestamp": "2026-11-29T16:45:25.656Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/audit",
+      "status": 200,
+      "correlationId": "337dc332-bf8c-465d-8575-15e596818b14",
+      "be": {
+        "timestamp": "2026-11-29T16:45:25.663Z",
+        "method": "GET",
+        "route": "/api/v1/audit",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1",
+      "status": 403,
+      "correlationId": "170b473b-1e91-486c-a088-0c992a79513c",
+      "be": {
+        "timestamp": "2026-11-29T16:45:25.685Z",
+        "method": "GET",
+        "route": "UNMATCHED",
+        "status": 403,
+        "error_code": "AUTH_FORBIDDEN"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "25e3c46f-3f39-4a19-8f13-b4210983de86",
+      "be": {
+        "timestamp": "2026-11-29T16:45:26.028Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "02A-02B-role-assign-and-revoke",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1/accounts",
+      "status": 200,
+      "correlationId": "df01bb32-78ea-4cf9-8678-3b6102009e1e",
+      "be": {
+        "timestamp": "2026-11-29T16:45:26.103Z",
+        "method": "GET",
+        "route": "/api/v1/admin/customers/{customerId}/accounts",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/2",
+      "status": 404,
+      "correlationId": "08ade919-d565-4131-af3f-b729887af9e4",
+      "be": {
+        "timestamp": "2026-11-29T16:45:26.219Z",
+        "method": "GET",
+        "route": "/api/v1/admin/approvals/{approvalId}",
+        "status": 404,
+        "error_code": "APPROVAL_NOT_FOUND"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 428,
+      "correlationId": "ea36cce1-5035-49c5-ae3a-d3d8f7ce4d27",
+      "be": {
+        "timestamp": "2026-11-29T16:45:26.760Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "a009f5c4-9f09-4d51-8b24-b4bc782c167d",
+      "be": {
+        "timestamp": "2026-11-29T16:45:27.280Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 201,
+      "correlationId": "2ce37bf3-c1a5-449a-9901-4abf4b9788b6",
+      "be": {
+        "timestamp": "2026-11-29T16:45:27.308Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/8/approve",
+      "status": 428,
+      "correlationId": "1183f629-e48d-4a5b-b796-d723812bdff2",
+      "be": {
+        "timestamp": "2026-11-29T16:45:27.974Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "e0b7f918-c0f8-4205-8231-01d62d2a1190",
+      "be": {
+        "timestamp": "2026-11-29T16:45:28.532Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/8/approve",
+      "status": 200,
+      "correlationId": "c3cff78e-2c7f-4996-bd19-92258ec97bcf",
+      "be": {
+        "timestamp": "2026-11-29T16:45:28.661Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "a17d7753-b60a-4a58-879d-c25c32faf9f7",
+      "be": {
+        "timestamp": "2026-11-29T16:45:28.761Z",
+        "method": "GET",
+        "route": "UNMATCHED",
+        "status": 401,
+        "error_code": "AUTH_SESSION_EXPIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlationId": "62d2114f-0c75-4f11-8dc9-0103ed95ac8f",
+      "be": {
+        "timestamp": "2026-11-29T16:45:29.641Z",
+        "method": "POST",
+        "route": "/api/v1/auth/login",
+        "status": 202,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlationId": "66e16ed6-3370-4276-887c-dad4af2f16cc",
+      "be": {
+        "timestamp": "2026-11-29T16:45:30.030Z",
+        "method": "POST",
+        "route": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/2",
+      "status": 200,
+      "correlationId": "a7251655-9ee5-4682-88bf-f1452336c23d",
+      "be": {
+        "timestamp": "2026-11-29T16:45:30.047Z",
+        "method": "GET",
+        "route": "/api/v1/admin/approvals/{approvalId}",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 428,
+      "correlationId": "b9b2a207-e5da-42da-9c1a-cacbb753072f",
+      "be": {
+        "timestamp": "2026-11-29T16:45:30.523Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "e99f5063-8bb7-49e0-9be7-1314591d395b",
+      "be": {
+        "timestamp": "2026-11-29T16:45:30.961Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 201,
+      "correlationId": "f48a84e4-fcd5-4d52-b76b-91b85b8f2a2d",
+      "be": {
+        "timestamp": "2026-11-29T16:45:30.986Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/9/approve",
+      "status": 428,
+      "correlationId": "927b4b59-1338-47b8-97ad-5e6b4902afb5",
+      "be": {
+        "timestamp": "2026-11-29T16:45:31.455Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "9e14d02a-0c72-47d0-821f-6f88c245fd11",
+      "be": {
+        "timestamp": "2026-11-29T16:45:31.915Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/9/approve",
+      "status": 200,
+      "correlationId": "8f6c8e43-3127-480e-a7dc-eaa2dbdc980f",
+      "be": {
+        "timestamp": "2026-11-29T16:45:31.956Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "421d3408-bf85-4e3d-bf4a-72414f519285",
+      "be": {
+        "timestamp": "2026-11-29T16:45:32.035Z",
+        "method": "GET",
+        "route": "UNMATCHED",
+        "status": 401,
+        "error_code": "AUTH_SESSION_EXPIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlationId": "05472847-4051-4992-8764-cf6f50c02253",
+      "be": {
+        "timestamp": "2026-11-29T16:45:32.795Z",
+        "method": "POST",
+        "route": "/api/v1/auth/login",
+        "status": 202,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlationId": "7a26bd93-c08e-44a1-9144-47e7cef90212",
+      "be": {
+        "timestamp": "2026-11-29T16:45:33.167Z",
+        "method": "POST",
+        "route": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/2",
+      "status": 404,
+      "correlationId": "38e66051-fd46-4cb8-8ddd-08c194a5b0ae",
+      "be": {
+        "timestamp": "2026-11-29T16:45:33.176Z",
+        "method": "GET",
+        "route": "/api/v1/admin/approvals/{approvalId}",
+        "status": 404,
+        "error_code": "APPROVAL_NOT_FOUND"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 428,
+      "correlationId": "24fc5979-96d1-469d-9f6c-e25790a6526d",
+      "be": {
+        "timestamp": "2026-11-29T16:45:33.671Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "9f364456-bb63-4dd5-a935-813074ce1862",
+      "be": {
+        "timestamp": "2026-11-29T16:45:34.159Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 201,
+      "correlationId": "0b5099c3-d471-448c-ac58-0a9cdba4b8f8",
+      "be": {
+        "timestamp": "2026-11-29T16:45:34.179Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/10/approve",
+      "status": 428,
+      "correlationId": "7a4b2542-6e5e-41b6-b39d-efe9e0907412",
+      "be": {
+        "timestamp": "2026-11-29T16:45:34.664Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "6194a611-cc8a-4ad3-9d31-a36274f52623",
+      "be": {
+        "timestamp": "2026-11-29T16:45:35.172Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/10/approve",
+      "status": 200,
+      "correlationId": "e9231c16-4cfe-45ea-8b05-b096188471c0",
+      "be": {
+        "timestamp": "2026-11-29T16:45:35.205Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "2693689a-7ccb-4f5a-a453-675435436f80",
+      "be": {
+        "timestamp": "2026-11-29T16:45:35.296Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "845acf53-1259-4f88-8acd-27cd93c69d12",
+      "be": {
+        "timestamp": "2026-11-29T16:45:35.577Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "02B-checker-privilege-grant-revoke-reject",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/10",
+      "status": 200,
+      "correlationId": "3233d749-3e18-4912-81dd-e3ce60c730f7",
+      "be": {
+        "timestamp": "2026-11-29T16:45:35.628Z",
+        "method": "GET",
+        "route": "/api/v1/admin/approvals/{approvalId}",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-sender",
+      "phase": "02C-role-negative-stale-self",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "891bc2df-6b3c-416a-8775-a219a53dbc58",
+      "be": {
+        "timestamp": "2026-11-29T16:45:35.829Z",
+        "method": "GET",
+        "route": "/api/v1/auth/session",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-sender",
+      "phase": "02C-role-negative-stale-self",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 403,
+      "correlationId": "2a727f3d-3f3e-4a2d-bec0-edaaaef0c016",
+      "be": {
+        "timestamp": "2026-11-29T16:45:35.839Z",
+        "method": "POST",
+        "route": "UNMATCHED",
+        "status": 403,
+        "error_code": "AUTH_FORBIDDEN"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "02C-role-negative-stale-self",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 409,
+      "correlationId": "6c09e46c-1a69-459f-a325-b711ab168e4c",
+      "be": {
+        "timestamp": "2026-11-29T16:45:35.855Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 409,
+        "error_code": "ROLE_CONFLICT"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02C-role-negative-stale-self",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/7/approve",
+      "status": 428,
+      "correlationId": "219e56a4-427e-4769-a040-7dd7c7294781",
+      "be": {
+        "timestamp": "2026-11-29T16:45:36.366Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02C-role-negative-stale-self",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "7ee32879-a4f0-4fc5-b387-0c8c81ab258c",
+      "be": {
+        "timestamp": "2026-11-29T16:45:36.810Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02C-role-negative-stale-self",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/7/approve",
+      "status": 409,
+      "correlationId": "bdedc6e9-afa2-43da-b66b-4b8afbbcf70d",
+      "be": {
+        "timestamp": "2026-11-29T16:45:36.837Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 409,
+        "error_code": "ROLE_CONFLICT"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02C-role-negative-stale-self",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 428,
+      "correlationId": "0a29799b-799d-4ae2-a7b6-2e488c384756",
+      "be": {
+        "timestamp": "2026-11-29T16:45:37.358Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02C-role-negative-stale-self",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "2cd62ddd-3849-4838-bc54-53e3bf714035",
+      "be": {
+        "timestamp": "2026-11-29T16:45:37.816Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02C-role-negative-stale-self",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 201,
+      "correlationId": "8d685771-9632-4b92-90c3-a93f928413cd",
+      "be": {
+        "timestamp": "2026-11-29T16:45:37.834Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "02C-role-negative-stale-self",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/11/approve",
+      "status": 409,
+      "correlationId": "8f733797-3244-4984-972c-c9bf92c19482",
+      "be": {
+        "timestamp": "2026-11-29T16:45:37.927Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 409,
+        "error_code": "ROLE_CONFLICT"
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "command": "TESTCONTAINERS_RYUK_DISABLED=true bash ./gradlew -I <scratch>/no-architecture.init.gradle --offline --no-daemon --max-workers=1 test -x jacocoTestReport --tests '*TransferT2PostgreSqlIntegrationTest.loginResendUsesCurrentContactAndOnlyAcknowledgedCodeCanCreateSession' --tests '*TransferT2PostgreSqlIntegrationTest.stepUpFailsClosedThenDeliversOutboxUsingContactAtSendTime' --tests '*TransferT2PostgreSqlIntegrationTest.commitsBusinessRejectionAfterT1' --tests '*NotificationTransactionalOutboxIT.gatewayFailureSchedulesRetry' --tests '*NotificationTransactionalOutboxIT.retryReachesFailedAtMaxAttempts' --tests '*NotificationTransactionalOutboxIT.noOtpPlaintextInPayloadOrDb' --tests '*OtpDeliveryPostgreSqlIntegrationTest.expiryWhileProviderIsInFlightPreventsSentAcknowledgementAndVerification' --tests '*OtpDeliveryPostgreSqlIntegrationTest.acceptedCodeVerifiesOnlyOnceUnderConcurrentVerificationAndCannotReplay'",
+  "exitCode": 0,
+  "gradleResult": "BUILD SUCCESSFUL in 1m 3s",
+  "suites": [
+    {
+      "class": "com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "acceptedCodeVerifiesOnlyOnceUnderConcurrentVerificationAndCannotReplay()",
+          "status": "Pass"
+        },
+        {
+          "name": "expiryWhileProviderIsInFlightPreventsSentAcknowledgementAndVerification()",
+          "status": "Pass"
+        }
+      ]
+    },
+    {
+      "class": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "[1] failure=ACCOUNT_INACTIVE",
+          "status": "Pass"
+        },
+        {
+          "name": "[2] failure=ACCOUNT_NOT_FOUND",
+          "status": "Pass"
+        },
+        {
+          "name": "[3] failure=INSUFFICIENT_BALANCE",
+          "status": "Pass"
+        },
+        {
+          "name": "[4] failure=LIMIT_EXCEEDED",
+          "status": "Pass"
+        },
+        {
+          "name": "loginResendUsesCurrentContactAndOnlyAcknowledgedCodeCanCreateSession()",
+          "status": "Pass"
+        },
+        {
+          "name": "stepUpFailsClosedThenDeliversOutboxUsingContactAtSendTime()",
+          "status": "Pass"
+        }
+      ]
+    },
+    {
+      "class": "com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "6. Gateway failure schedules retry with safe failure code",
+          "status": "Pass"
+        },
+        {
+          "name": "11. No OTP plaintext or raw credentials in payload, log or DB",
+          "status": "Pass"
+        },
+        {
+          "name": "7. Retry reaches FAILED at configured max attempts",
+          "status": "Pass"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

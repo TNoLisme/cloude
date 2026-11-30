@@ -1,0 +1,112 @@
+{
+  "tests": 13,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "suite": "com.simulatedbank.banking.limit.LimitBusinessDateIT",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "transactionCrossingMidnightRetainsDateAndNextTransactionUsesNewDay()",
+          "seconds": 0.605,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.limit.LimitCustomerHttpIT",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "readsCommittedUsageWithoutChangingIt()",
+          "seconds": 0.263,
+          "result": "Pass"
+        },
+        {
+          "name": "selectedAccountUsesEachScopeRemaining()",
+          "seconds": 0.056,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.limit.LimitCustomerServiceTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "businessDateChangesAtConfiguredMidnight()",
+          "seconds": 0.241,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.application.TransferQueryServiceTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "customerNonParticipantIsDeniedWithC3()",
+          "seconds": 0.017,
+          "result": "Pass"
+        },
+        {
+          "name": "actorWithoutReadPermissionIsDeniedWithC3()",
+          "seconds": 0.001,
+          "result": "Pass"
+        },
+        {
+          "name": "staffOutsideScopeIsDeniedBeforeFraudRead()",
+          "seconds": 0.003,
+          "result": "Pass"
+        },
+        {
+          "name": "staffWithTransactionReadButNoFraudPermissionGetsNoFlags()",
+          "seconds": 0.001,
+          "result": "Pass"
+        },
+        {
+          "name": "staffWithFraudReadReceivesFlags()",
+          "seconds": 0.001,
+          "result": "Pass"
+        },
+        {
+          "name": "staffWithFraudReviewReceivesFlags()",
+          "seconds": 0.0,
+          "result": "Pass"
+        },
+        {
+          "name": "customerOwningSourceReceivesMaskedReceiptWithoutFraudFlags()",
+          "seconds": 0.0,
+          "result": "Pass"
+        },
+        {
+          "name": "customerOwningDestinationIsAParticipant()",
+          "seconds": 0.001,
+          "result": "Pass"
+        },
+        {
+          "name": "absentReferenceIsNotFoundWithoutSecurityAudit()",
+          "seconds": 0.001,
+          "result": "Pass"
+        }
+      ]
+    }
+  ],
+  "command": "bash ./gradlew --offline --no-daemon --max-workers=1 test -x jacocoTestReport --tests '*TransferQueryServiceTest' --tests '*LimitCustomerHttpIT.readsCommittedUsageWithoutChangingIt' --tests '*LimitCustomerHttpIT.selectedAccountUsesEachScopeRemaining' --tests '*LimitBusinessDateIT.transactionCrossingMidnightRetainsDateAndNextTransactionUsesNewDay' --tests '*LimitCustomerServiceTest.businessDateChangesAtConfiguredMidnight'",
+  "duration": "40s",
+  "exitCode": 0
+}

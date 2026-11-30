@@ -1,0 +1,445 @@
+{
+  "command": "bash ./gradlew -I <init skipping architecture verification> --offline --no-daemon --max-workers=1 test -x jacocoTestReport --tests '*AuditWriterIT.runtimeRoleCannotUpdateDeleteOrTruncateAudit' --tests '*AuditWriterIT.appendOnlyTriggersProtectRowsEvenForTableOwner' --tests '*AuditWriterIT.bothAuditWritersPreserveOneVerifiableChain' --tests '*AuditQueryJdbcStoreIT.verifiesPersistedChainAndDetectsColumnTampering' --tests '*AuditQueryJdbcStoreIT.detectsMissingMiddleRowWhenRowIsDeleted' --tests '*AuditChainVerifierTest' --tests '*AuditEventValidatorTest' --tests '*CryptoOperationsTest' --tests '*PiiMaskingUtilsTest' --tests '*IdentityTransportSecurityIntegrationTest.tsec01*' --tests '*IdentityTransportSecurityIntegrationTest.tsec10*' --tests '*IdentityTransportSecurityIntegrationTest.tsec12*'",
+  "exitCode": 0,
+  "secondsReportedByGradle": 82,
+  "suites": [
+    {
+      "class": "com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "verifiesPersistedChainAndDetectsColumnTampering()",
+          "status": "Pass"
+        },
+        {
+          "name": "detectsMissingMiddleRowWhenRowIsDeleted()",
+          "status": "Pass"
+        }
+      ]
+    },
+    {
+      "class": "com.simulatedbank.banking.audit.application.AuditEventValidatorTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "the canonical payload of a fixed event matches the independently computed vector",
+          "status": "Pass"
+        },
+        {
+          "name": "unknown entity type is rejected",
+          "status": "Pass"
+        },
+        {
+          "name": "amount requires VND and a non-negative two-decimal value",
+          "status": "Pass"
+        },
+        {
+          "name": "a valid approval event is accepted and carries the canonical payload",
+          "status": "Pass"
+        },
+        {
+          "name": "free text longer than 512 characters is rejected",
+          "status": "Pass"
+        },
+        {
+          "name": "USER actor without actorUserId is rejected",
+          "status": "Pass"
+        },
+        {
+          "name": "account numbers, e-mail, phone and OTP values are rejected by the scanner",
+          "status": "Pass"
+        },
+        {
+          "name": "SYSTEM actor carrying actorUserId is rejected",
+          "status": "Pass"
+        },
+        {
+          "name": "bearer/JWT/password-style values are rejected",
+          "status": "Pass"
+        },
+        {
+          "name": "a state key outside the per-entity allowlist is rejected",
+          "status": "Pass"
+        },
+        {
+          "name": "a canonical payload larger than 32 KiB is rejected",
+          "status": "Pass"
+        },
+        {
+          "name": "client_info_masked only accepts the documented masked keys",
+          "status": "Pass"
+        },
+        {
+          "name": "float/dec float state values and numeric IDs are rejected",
+          "status": "Pass"
+        },
+        {
+          "name": "null event is rejected with AUDIT_WRITE_FAILED",
+          "status": "Pass"
+        }
+      ]
+    },
+    {
+      "class": "com.simulatedbank.banking.audit.application.AuditWriterIT",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "bothAuditWritersPreserveOneVerifiableChain()",
+          "status": "Pass"
+        },
+        {
+          "name": "runtimeRoleCannotUpdateDeleteOrTruncateAudit()",
+          "status": "Pass"
+        },
+        {
+          "name": "appendOnlyTriggersProtectRowsEvenForTableOwner()",
+          "status": "Pass"
+        }
+      ]
+    },
+    {
+      "class": "com.simulatedbank.banking.audit.domain.AuditEventValidatorTest",
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "acceptsTransferCreationWithoutBeforeState()",
+          "status": "Pass"
+        },
+        {
+          "name": "acceptsNullAmountOnlyWhenCurrencyIsAlsoNull()",
+          "status": "Pass"
+        },
+        {
+          "name": "acceptsAccountStatusChangedCatalogAction()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsEmailInSnapshotValue()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsPhoneLikeValueInSnapshot()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsNegativeAmount()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsNestedSnapshotOverByteLimit()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsNullActorTypeWithValidationError()",
+          "status": "Pass"
+        },
+        {
+          "name": "allowsKnownCatalogAction()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsTransferOnlyFieldInAccountSnapshot()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsTransferCompletionWithoutRequiredBeforeStatus()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsMissingCatalogRequiredReasonCode()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsActorTypeOutsideCatalog()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsEntityFieldOutsideAllowlist()",
+          "status": "Pass"
+        },
+        {
+          "name": "acceptsAccountSpecificAllowlistedFields()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsUnmaskedIpInClientInfo()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsUserActorWithoutUserId()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsAmountWithMoreThanTwoFractionDigits()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsSystemActorWithUserId()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsLongNumericSensitiveValueInSnapshot()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsFullAccountNumberInLast4()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsTransferEventMissingRequiredStateFields()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsCyclicSnapshotBeforeRecursiveCopyOverflows()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsNonVndCurrency()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsTransferCompletionWithoutAmountEvenWhenCurrencyIsNull()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsWrongTypeForAllowlistedStatusField()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsUnknownCatalogAction()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsTransferCompletionWithoutRequiredAmount()",
+          "status": "Pass"
+        },
+        {
+          "name": "returnsCatalogMetadataForTransferCompletion()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsCurrencyWhenAmountIsNull()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsNullOrBlankRequiredStatus()",
+          "status": "Pass"
+        },
+        {
+          "name": "acceptsSourceBackedActionsWithCriticalityAndActorRules()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsNullOutcomeWithValidationError()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsDeepListBeforeRecursiveCopy()",
+          "status": "Pass"
+        },
+        {
+          "name": "eventCopiesMutableStateMapsOnConstruction()",
+          "status": "Pass"
+        },
+        {
+          "name": "catalogDeclaresSourceRequiredFieldsForNonTransferActions()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsOutcomeOutsideCatalog()",
+          "status": "Pass"
+        },
+        {
+          "name": "acceptsSystemActorWithoutUserId()",
+          "status": "Pass"
+        },
+        {
+          "name": "acceptsNonNegativeVndAmountWithAtMostTwoFractionDigits()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsCorrelationIdWithNewline()",
+          "status": "Pass"
+        }
+      ]
+    },
+    {
+      "class": "com.simulatedbank.banking.audit.verification.AuditChainVerifierTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "rejectsPayloadFieldTypeMismatchAgainstColumns()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsMalformedOrUnsupportedVersion()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsMissingFieldInPayload()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsExtraFieldInPayload()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsMalformedPayloadJson()",
+          "status": "Pass"
+        },
+        {
+          "name": "doesNotClaimFullVerificationFromAnIncompletePayload()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsNullVsValueMismatchBetweenPayloadAndColumns()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsWrongRecordHash()",
+          "status": "Pass"
+        },
+        {
+          "name": "rejectsWrongPreviousHashWithoutRepairingIt()",
+          "status": "Pass"
+        },
+        {
+          "name": "comparesPersistedColumnsAndVersionBeforePassingRecord()",
+          "status": "Pass"
+        }
+      ]
+    },
+    {
+      "class": "com.simulatedbank.banking.common.crypto.CryptoOperationsTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "realOperationalEndpointsDoNotExposeKeysAndBeansWorkTogether()",
+          "status": "Pass"
+        }
+      ]
+    },
+    {
+      "class": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "sourceFormatsPreserveOnlyPermittedParts()",
+          "status": "Pass"
+        },
+        {
+          "name": "missingValuesStayAbsent()",
+          "status": "Pass"
+        },
+        {
+          "name": "[1] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000703075253a40@6470aff2, input=",
+          "status": "Pass"
+        },
+        {
+          "name": "[2] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000703075253ea8@422a02d2, input=12345",
+          "status": "Pass"
+        },
+        {
+          "name": "[3] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x00007030752540e8@2f1793b6, input=abcd",
+          "status": "Pass"
+        },
+        {
+          "name": "[4] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000703075254328@3965cd48, input=123",
+          "status": "Pass"
+        },
+        {
+          "name": "[5] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000703075254568@4cd49aa6, input=synthetic-phone",
+          "status": "Pass"
+        },
+        {
+          "name": "[6] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x00007030752547a8@2bc400ed, input=0123\n",
+          "status": "Pass"
+        },
+        {
+          "name": "[7] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x00007030752549e8@75104e94, input=invalid-email",
+          "status": "Pass"
+        },
+        {
+          "name": "[8] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000703075254c28@26f1123a, input=a@b@example.com",
+          "status": "Pass"
+        },
+        {
+          "name": "[9] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000703075254e68@3f894fa, input=a@example.com\nsecret",
+          "status": "Pass"
+        },
+        {
+          "name": "[10] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x00007030752550a8@4d0f8fe1, input=256.0.1.2",
+          "status": "Pass"
+        },
+        {
+          "name": "[11] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x00007030752552e8@26d00232, input=203.0.113.42\n",
+          "status": "Pass"
+        },
+        {
+          "name": "[12] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000703075255528@7d319bd8, input=203.0.113",
+          "status": "Pass"
+        },
+        {
+          "name": "[13] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000703075255768@7a9294c8, input=example.com",
+          "status": "Pass"
+        },
+        {
+          "name": "staffFullNameMaskingStaysNullSafeAndFailsClosedOnBlank()",
+          "status": "Pass"
+        },
+        {
+          "name": "staffFullNameMaskingKeepsOnlyFirstCharacterPerToken()",
+          "status": "Pass"
+        }
+      ]
+    },
+    {
+      "class": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "tsec10_customerTokenDeniedAcrossAdministrativeSurface()",
+          "status": "Pass"
+        },
+        {
+          "name": "tsec01_sessionCookieAttributesMatchDesignContract()",
+          "status": "Pass"
+        },
+        {
+          "name": "tsec12_otpNeverAppearsInResponsesOrChallengePayload()",
+          "status": "Pass"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "tests": 90,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "tests": 15,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "command": "#!/bin/bash\nset -e\nbash ./gradlew -I /tmp/cloude-audit-06-c1092cc.ChEcrD/no-architecture.init.gradle --offline --no-daemon --max-workers=1 test -x jacocoTestReport \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.fraudLargeValueUsesInclusiveDecimalThreshold' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.fraudFrequencyCountsCommittedStatusesAndExactWindowBounds' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.fraudExplicitBlockReleasesReservationAndReplays422' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.fraudSqlErrorAfterFirstFlagRecoversEvenIfMetricsFail' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.fraudAuditFailureRollsBackFlagsChainAndAllT2Writes' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.fraudRaceSerializesT1AndT2AndKeepsAuditGroupsContiguous' \\\n  --tests '*FraudFlagIT.concurrentReviewOneTerminalWinner' \\\n  --tests '*FraudFlagIT.reviewWhileRowLockedMapsPostgresLockConflict'\n",
+  "duration": "1m 18s",
+  "exitCode": 0,
+  "suites": [
+    {
+      "suite": "com.simulatedbank.banking.fraud.application.FraudFlagIT",
+      "tests": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "cases": [
+        {
+          "name": "3. Concurrent review on same flag: one terminal winner, second gets conflict",
+          "seconds": 3.015,
+          "result": "Pass"
+        },
+        {
+          "name": "A held row lock triggers the current NOWAIT conflict mapping",
+          "seconds": 0.065,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "tests": 13,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "cases": [
+        {
+          "name": "fraudRaceSerializesT1AndT2AndKeepsAuditGroupsContiguous()",
+          "seconds": 3.569,
+          "result": "Pass"
+        },
+        {
+          "name": "[1] metricsFail=false",
+          "seconds": 0.813,
+          "result": "Pass"
+        },
+        {
+          "name": "[2] metricsFail=true",
+          "seconds": 0.751,
+          "result": "Pass"
+        },
+        {
+          "name": "[1] phase=C2",
+          "seconds": 0.814,
+          "result": "Pass"
+        },
+        {
+          "name": "[2] phase=C1",
+          "seconds": 0.783,
+          "result": "Pass"
+        },
+        {
+          "name": "[3] phase=BLOCK",
+          "seconds": 0.826,
+          "result": "Pass"
+        },
+        {
+          "name": "[1] amount=9999999.99",
+          "seconds": 0.593,
+          "result": "Pass"
+        },
+        {
+          "name": "[2] amount=10000000.00",
+          "seconds": 0.582,
+          "result": "Pass"
+        },
+        {
+          "name": "[3] amount=10000000.01",
+          "seconds": 0.613,
+          "result": "Pass"
+        },
+        {
+          "name": "fraudExplicitBlockReleasesReservationAndReplays422()",
+          "seconds": 0.998,
+          "result": "Pass"
+        },
+        {
+          "name": "[1] observed=4",
+          "seconds": 1.152,
+          "result": "Pass"
+        },
+        {
+          "name": "[2] observed=5",
+          "seconds": 1.155,
+          "result": "Pass"
+        },
+        {
+          "name": "[3] observed=6",
+          "seconds": 1.164,
+          "result": "Pass"
+        }
+      ]
+    }
+  ]
+}

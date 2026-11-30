@@ -1,0 +1,123 @@
+{
+  "tests": 13,
+  "failures": 2,
+  "errors": 0,
+  "skipped": 0,
+  "selectedFeatureTests": 13,
+  "exitCode": 1,
+  "gradleResult": "BUILD FAILED in 1m 22s",
+  "command": "#!/bin/bash\nset -e\nbash ./gradlew -I /tmp/cloude-audit-05-c1092cc.35DqUn/no-architecture.init.gradle --offline --no-daemon --max-workers=1 test -x jacocoTestReport \\\n  --tests '*AdminAc028AcceptancePostgreSqlIntegrationTest' \\\n  --tests '*AdminMakerCheckerPostgreSqlIntegrationTest.replayAndMakerSeparation' \\\n  --tests '*LimitApprovalHttpPostgreSqlIntegrationTest.scheduledApprovalKeepsPreviousLimitEffectiveAndReplaysTheCutover' \\\n  --tests '*LimitApprovalHttpPostgreSqlIntegrationTest.staleExpectedVersionIsRejected' \\\n  --tests '*LimitApprovalHttpPostgreSqlIntegrationTest.policyViolationCreatesNoState' \\\n  --tests '*LimitApprovalHttpPostgreSqlIntegrationTest.auditFailureRollsBackAndRetryAppliesOnce' \\\n  --tests '*ApprovalDecisionHttpPostgreSqlIntegrationTest.challengeBoundToAnotherApprovalIsRejected' \\\n  --tests '*ApprovalDecisionHttpPostgreSqlIntegrationTest.concurrentCheckerDecisionsHaveOneWinner' \\\n  --tests '*ApprovalDecisionHttpPostgreSqlIntegrationTest.sessionRevocationFailureRollsBackTheRoleChange'\n",
+  "suites": [
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminAc028AcceptancePostgreSqlIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 11.708,
+      "cases": [
+        {
+          "name": "AC-028: Checker approval applies the limit change",
+          "seconds": 4.315,
+          "result": "Pass"
+        },
+        {
+          "name": "AC-028: Checker rejection applies neither the role nor the limit change",
+          "seconds": 4.344,
+          "result": "Pass"
+        },
+        {
+          "name": "AC-028: the Maker cannot decide their own request, even when holding CHECKER",
+          "seconds": 0.997,
+          "result": "Pass"
+        },
+        {
+          "name": "AC-028: Checker approval applies the role/privilege change",
+          "seconds": 2.048,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.ApprovalDecisionHttpPostgreSqlIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 8.362,
+      "cases": [
+        {
+          "name": "INT-01: a session revocation failure rolls the role change back",
+          "seconds": 2.301,
+          "result": "Pass"
+        },
+        {
+          "name": "API-02: concurrent checkers produce exactly one APPLIED winner and one conflict",
+          "seconds": 3.077,
+          "result": "Pass"
+        },
+        {
+          "name": "API-02: a challenge bound to another approval is rejected without state change",
+          "seconds": 2.982,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 11.326,
+      "cases": [
+        {
+          "name": "INT-01: a durable audit C2 failure rolls back the limit change and retries once",
+          "seconds": 2.37,
+          "result": "Pass"
+        },
+        {
+          "name": "INT-01: a configured policy bound rejects the proposal with 422 and no state",
+          "seconds": 1.005,
+          "result": "Pass"
+        },
+        {
+          "name": "INT-01: a stale expected version is 409 ROLE_CONFLICT and never applies",
+          "seconds": 3.987,
+          "result": "Pass"
+        },
+        {
+          "name": "scheduledApprovalKeepsPreviousLimitEffectiveAndReplaysTheCutover(JdbcTemplate, TransferLimits)",
+          "seconds": 3.961,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest",
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.063,
+      "cases": [
+        {
+          "name": "[1] type=roles",
+          "seconds": 0.047,
+          "result": "Fail",
+          "exception": "org.opentest4j.AssertionFailedError",
+          "sqlStates": [],
+          "failureSummary": "Fixture expected maximum Flyway migration 25 and observed 26 before executing the behavioral vector."
+        },
+        {
+          "name": "[2] type=limits",
+          "seconds": 0.015,
+          "result": "Fail",
+          "exception": "org.opentest4j.AssertionFailedError",
+          "sqlStates": [],
+          "failureSummary": "Fixture expected maximum Flyway migration 25 and observed 26 before executing the behavioral vector."
+        }
+      ]
+    }
+  ]
+}

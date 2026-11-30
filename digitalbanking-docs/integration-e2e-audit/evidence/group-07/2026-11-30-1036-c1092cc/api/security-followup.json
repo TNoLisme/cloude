@@ -1,0 +1,240 @@
+{
+  "actions": [
+    {
+      "phase": "startup",
+      "source": "HTTP",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "requestCorrelation": "378facd2-2749-4302-a252-28abeba619cb",
+      "status": 202,
+      "correlationId": "378facd2-2749-4302-a252-28abeba619cb",
+      "headers": {
+        "x-correlation-id": "378facd2-2749-4302-a252-28abeba619cb",
+        "content-type": "application/json"
+      },
+      "result": {
+        "code": "AUTH_CHALLENGE_REQUIRED",
+        "correlationId": "378facd2-2749-4302-a252-28abeba619cb"
+      }
+    },
+    {
+      "phase": "startup",
+      "source": "HTTP",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "requestCorrelation": "1af9f426-48f7-4eac-9248-74dd85a3504b",
+      "status": 200,
+      "correlationId": "1af9f426-48f7-4eac-9248-74dd85a3504b",
+      "headers": {
+        "x-correlation-id": "1af9f426-48f7-4eac-9248-74dd85a3504b",
+        "content-type": "application/json"
+      },
+      "result": {
+        "role": [
+          "CUSTOMER"
+        ]
+      }
+    },
+    {
+      "phase": "startup",
+      "source": "HTTP",
+      "actor": "qa-sender",
+      "label": "Own account QA fixture",
+      "method": "GET",
+      "path": "/api/v1/accounts/1",
+      "requestCorrelation": "63aa3e88-ace0-45f8-b805-e420e7859dd1",
+      "status": 200,
+      "correlationId": "63aa3e88-ace0-45f8-b805-e420e7859dd1",
+      "headers": {
+        "x-correlation-id": "63aa3e88-ace0-45f8-b805-e420e7859dd1",
+        "content-type": "application/json"
+      }
+    },
+    {
+      "phase": "startup",
+      "source": "HTTP",
+      "actor": "qa-sender",
+      "label": "Other QA account ownership denied",
+      "method": "GET",
+      "path": "/api/v1/accounts/2",
+      "requestCorrelation": "82666d4e-bb81-4683-b9f1-0e25f134ba85",
+      "status": 403,
+      "correlationId": "82666d4e-bb81-4683-b9f1-0e25f134ba85",
+      "headers": {
+        "x-correlation-id": "82666d4e-bb81-4683-b9f1-0e25f134ba85, 82666d4e-bb81-4683-b9f1-0e25f134ba85",
+        "content-type": "application/problem+json"
+      },
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "82666d4e-bb81-4683-b9f1-0e25f134ba85",
+        "retryable": false
+      }
+    },
+    {
+      "phase": "01B-SEC-CHK-01-lockout",
+      "source": "HTTP",
+      "actor": "qa-checker",
+      "label": "wrong password 1",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "requestCorrelation": "d125ac93-2ed4-4be1-a83a-28727bcbe886",
+      "status": 401,
+      "correlationId": "d125ac93-2ed4-4be1-a83a-28727bcbe886",
+      "headers": {
+        "x-correlation-id": "d125ac93-2ed4-4be1-a83a-28727bcbe886, d125ac93-2ed4-4be1-a83a-28727bcbe886",
+        "content-type": "application/problem+json"
+      },
+      "result": {
+        "code": "AUTH_INVALID_CREDENTIALS",
+        "status": 401,
+        "correlationId": "d125ac93-2ed4-4be1-a83a-28727bcbe886",
+        "retryable": false
+      }
+    },
+    {
+      "phase": "01B-SEC-CHK-01-lockout",
+      "source": "HTTP",
+      "actor": "qa-checker",
+      "label": "wrong password 2",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "requestCorrelation": "1880c17d-1c66-4934-ae0e-d418778d90dd",
+      "status": 401,
+      "correlationId": "1880c17d-1c66-4934-ae0e-d418778d90dd",
+      "headers": {
+        "x-correlation-id": "1880c17d-1c66-4934-ae0e-d418778d90dd, 1880c17d-1c66-4934-ae0e-d418778d90dd",
+        "content-type": "application/problem+json"
+      },
+      "result": {
+        "code": "AUTH_INVALID_CREDENTIALS",
+        "status": 401,
+        "correlationId": "1880c17d-1c66-4934-ae0e-d418778d90dd",
+        "retryable": false
+      }
+    },
+    {
+      "phase": "01B-SEC-CHK-01-lockout",
+      "source": "HTTP",
+      "actor": "qa-checker",
+      "label": "wrong password 3",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "requestCorrelation": "8385ac95-af26-453a-b9ad-f83c513d597a",
+      "status": 401,
+      "correlationId": "8385ac95-af26-453a-b9ad-f83c513d597a",
+      "headers": {
+        "x-correlation-id": "8385ac95-af26-453a-b9ad-f83c513d597a, 8385ac95-af26-453a-b9ad-f83c513d597a",
+        "content-type": "application/problem+json"
+      },
+      "result": {
+        "code": "AUTH_INVALID_CREDENTIALS",
+        "status": 401,
+        "correlationId": "8385ac95-af26-453a-b9ad-f83c513d597a",
+        "retryable": false
+      }
+    },
+    {
+      "phase": "01B-SEC-CHK-01-lockout",
+      "source": "HTTP",
+      "actor": "qa-checker",
+      "label": "wrong password 4",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "requestCorrelation": "400a43e9-e23a-479b-a484-febad0ff03e3",
+      "status": 401,
+      "correlationId": "400a43e9-e23a-479b-a484-febad0ff03e3",
+      "headers": {
+        "x-correlation-id": "400a43e9-e23a-479b-a484-febad0ff03e3, 400a43e9-e23a-479b-a484-febad0ff03e3",
+        "content-type": "application/problem+json"
+      },
+      "result": {
+        "code": "AUTH_INVALID_CREDENTIALS",
+        "status": 401,
+        "correlationId": "400a43e9-e23a-479b-a484-febad0ff03e3",
+        "retryable": false
+      }
+    },
+    {
+      "phase": "01B-SEC-CHK-01-lockout",
+      "source": "HTTP",
+      "actor": "qa-checker",
+      "label": "wrong password 5",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "requestCorrelation": "76e437ca-3337-4b71-9add-cc8954a5a95a",
+      "status": 423,
+      "correlationId": "76e437ca-3337-4b71-9add-cc8954a5a95a",
+      "headers": {
+        "x-correlation-id": "76e437ca-3337-4b71-9add-cc8954a5a95a, 76e437ca-3337-4b71-9add-cc8954a5a95a",
+        "content-type": "application/problem+json"
+      },
+      "result": {
+        "code": "AUTH_ACCOUNT_LOCKED",
+        "status": 423,
+        "correlationId": "76e437ca-3337-4b71-9add-cc8954a5a95a",
+        "retryable": false
+      }
+    },
+    {
+      "phase": "01B-SEC-CHK-01-lockout",
+      "source": "HTTP",
+      "actor": "qa-checker",
+      "label": "correct password during lockout",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "requestCorrelation": "43e298b8-2e6c-415a-8a0b-9cbc75beabf1",
+      "status": 423,
+      "correlationId": "43e298b8-2e6c-415a-8a0b-9cbc75beabf1",
+      "headers": {
+        "x-correlation-id": "43e298b8-2e6c-415a-8a0b-9cbc75beabf1, 43e298b8-2e6c-415a-8a0b-9cbc75beabf1",
+        "content-type": "application/problem+json"
+      },
+      "result": {
+        "code": "AUTH_ACCOUNT_LOCKED",
+        "status": 423,
+        "correlationId": "43e298b8-2e6c-415a-8a0b-9cbc75beabf1",
+        "retryable": false
+      }
+    }
+  ],
+  "transfers": [],
+  "checks": {
+    "localCookieAttributes": [
+      "Path=/",
+      "Max-Age=28800",
+      "Expires=Mon, 30 Nov 2026 11:43:48 GMT",
+      "HttpOnly",
+      "SameSite=Strict"
+    ],
+    "maskedOwnAccount": {
+      "status": 200,
+      "hasExpectedMask": true,
+      "exactFullAccount": false
+    },
+    "ownership": {
+      "status": 403,
+      "code": "AUTH_FORBIDDEN",
+      "correlationId": "82666d4e-bb81-4683-b9f1-0e25f134ba85"
+    },
+    "mailboxTransferResults": [
+      {
+        "type": "TRANSFER_RESULT",
+        "contentHasExpectedMask": true,
+        "numberInBody": false,
+        "reference": "TXN60402727BA6OR8K6LQYW"
+      },
+      {
+        "type": "TRANSFER_RESULT",
+        "contentHasExpectedMask": true,
+        "numberInBody": false,
+        "reference": "TXN07900081BWZ2L2RNQAHN"
+      }
+    ]
+  },
+  "downloads": [],
+  "errors": [],
+  "browserErrors": []
+}

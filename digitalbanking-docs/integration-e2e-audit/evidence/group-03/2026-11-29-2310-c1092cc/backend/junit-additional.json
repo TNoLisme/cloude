@@ -1,0 +1,67 @@
+{
+  "tests": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "selectedFeatureTests": 7,
+  "exitCode": 0,
+  "gradleResult": "BUILD SUCCESSFUL in 48s",
+  "command": "#!/bin/bash\nset -e\nbash ./gradlew -I /tmp/cloude-audit-03-c1092cc.FE3Cab/no-architecture.init.gradle --offline --no-daemon --max-workers=1 test -x jacocoTestReport \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.commitsBusinessRejectionAfterT1' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.readsExactDurableResponseAfterCommitAcknowledgementFails' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.connectionLostBeforeCommitLeavesNoOutcomeEvidenceAndDoesNotRetry' \\\n  --tests '*TransferT0T1PostgreSqlIntegrationTest.reissueExpiresOldBindingAndUsesANewUuid'\n",
+  "suites": [
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.09,
+      "cases": [
+        {
+          "name": "reissueExpiresOldBindingAndUsesANewUuid()",
+          "seconds": 2.09,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 5.096,
+      "cases": [
+        {
+          "name": "readsExactDurableResponseAfterCommitAcknowledgementFails()",
+          "seconds": 1.239,
+          "result": "Pass"
+        },
+        {
+          "name": "[1] failure=ACCOUNT_INACTIVE",
+          "seconds": 0.81,
+          "result": "Pass"
+        },
+        {
+          "name": "[2] failure=ACCOUNT_NOT_FOUND",
+          "seconds": 0.692,
+          "result": "Pass"
+        },
+        {
+          "name": "[3] failure=INSUFFICIENT_BALANCE",
+          "seconds": 0.731,
+          "result": "Pass"
+        },
+        {
+          "name": "[4] failure=LIMIT_EXCEEDED",
+          "seconds": 0.94,
+          "result": "Pass"
+        },
+        {
+          "name": "connectionLostBeforeCommitLeavesNoOutcomeEvidenceAndDoesNotRetry()",
+          "seconds": 0.635,
+          "result": "Pass"
+        }
+      ]
+    }
+  ]
+}

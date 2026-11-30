@@ -1,0 +1,4980 @@
+{
+  "browser": "152.0.7977.82",
+  "actions": [
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 401,
+      "correlationId": "b56eb890-dcae-45e6-b67f-a079466ee181",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "query": {},
+      "status": 202,
+      "correlationId": "0bbf912d-d3d5-4774-a513-b973635e43ac",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "AUTH_CHALLENGE_REQUIRED",
+        "correlationId": "0bbf912d-d3d5-4774-a513-b973635e43ac"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "query": {},
+      "status": 200,
+      "correlationId": "82514c3f-be6f-4592-b6f0-c57df6180e26",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "query": {
+        "page": "0",
+        "size": "20"
+      },
+      "status": 200,
+      "correlationId": "5a57a8a4-45f0-4757-80c6-28452c5e81b9",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1",
+      "query": {},
+      "status": 200,
+      "correlationId": "7bf200c6-b521-4304-bff5-9e6dd4d2377d",
+      "fromServiceWorker": false,
+      "result": {
+        "customerId": "1",
+        "status": "ACTIVE",
+        "createdAt": "2026-11-29T16:27:19.980195Z",
+        "safeDisplayName": "N*** F*** A***",
+        "phoneMasked": "********011",
+        "emailMasked": "q***@example.test",
+        "keys": [
+          "customerId",
+          "userId",
+          "fullName",
+          "phoneMasked",
+          "emailMasked",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ],
+        "fullFieldsPresent": false
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "49e4fbd4-23f2-4d9b-96af-157ab2d3d5d4",
+      "fromServiceWorker": false,
+      "result": {
+        "items": [
+          {
+            "accountId": "1",
+            "accountNumberMasked": "**** **** 0011",
+            "accountNumberLast4": "0011",
+            "status": "ACTIVE",
+            "availableBalance": "49997549.74",
+            "ledgerBalance": "49997549.74",
+            "asOf": "2026-11-29T16:32:24.599196455Z"
+          },
+          {
+            "accountId": "3",
+            "accountNumberMasked": "**** **** 0013",
+            "accountNumberLast4": "0013",
+            "status": "ACTIVE",
+            "availableBalance": "100.01",
+            "ledgerBalance": "100.01",
+            "asOf": "2026-11-29T16:32:24.599196455Z"
+          }
+        ],
+        "asOf": "2026-11-29T16:32:24.599196455Z"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1",
+      "status": 200,
+      "correlationId": "0b411193-e097-4202-a291-43b808b6f596",
+      "result": {
+        "customerId": "1",
+        "status": "ACTIVE",
+        "createdAt": "2026-11-29T16:27:19.980195Z",
+        "safeDisplayName": "N*** F*** A***",
+        "phoneMasked": "********011",
+        "emailMasked": "q***@example.test",
+        "keys": [
+          "customerId",
+          "userId",
+          "fullName",
+          "phoneMasked",
+          "emailMasked",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ],
+        "fullFieldsPresent": false
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/9000000000000999",
+      "status": 404,
+      "correlationId": "22887600-39e4-474f-bef4-02238553b485, 22887600-39e4-474f-bef4-02238553b485",
+      "result": {
+        "code": "CUSTOMER_NOT_FOUND",
+        "status": 404,
+        "correlationId": "22887600-39e4-474f-bef4-02238553b485"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1/accounts?status=ACTIVE",
+      "status": 200,
+      "correlationId": "b51579ba-8ccf-4e9e-98f9-53336dc94669",
+      "result": {
+        "items": [
+          {
+            "accountId": "1",
+            "accountNumberMasked": "**** **** 0011",
+            "accountNumberLast4": "0011",
+            "status": "ACTIVE",
+            "availableBalance": "49997549.74",
+            "ledgerBalance": "49997549.74",
+            "asOf": "2026-11-29T16:32:24.723859905Z"
+          },
+          {
+            "accountId": "3",
+            "accountNumberMasked": "**** **** 0013",
+            "accountNumberLast4": "0013",
+            "status": "ACTIVE",
+            "availableBalance": "100.01",
+            "ledgerBalance": "100.01",
+            "asOf": "2026-11-29T16:32:24.723859905Z"
+          }
+        ],
+        "asOf": "2026-11-29T16:32:24.723859905Z"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/accounts/1",
+      "status": 200,
+      "correlationId": "ca37c5b7-f0ab-47c8-826c-4e9c115c7e17",
+      "result": {
+        "accountId": "1",
+        "accountNumberMasked": "**** **** 0011",
+        "accountNumberLast4": "0011",
+        "status": "ACTIVE",
+        "availableBalance": "49997549.74",
+        "ledgerBalance": "49997549.74",
+        "asOf": "2026-11-29T16:32:24.741462302Z",
+        "owner": {
+          "customerId": "1",
+          "status": "ACTIVE"
+        },
+        "ownerKeys": [
+          "customerId",
+          "status"
+        ]
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/accounts/9000000000000999",
+      "status": 404,
+      "correlationId": "e64e7c5c-ade8-4bdd-88d4-c620a3cf05f3, e64e7c5c-ade8-4bdd-88d4-c620a3cf05f3",
+      "result": {
+        "code": "ACCOUNT_NOT_FOUND",
+        "status": 404,
+        "correlationId": "e64e7c5c-ade8-4bdd-88d4-c620a3cf05f3"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/9000000000000999/accounts",
+      "status": 404,
+      "correlationId": "4d4524f0-a59c-4d46-8871-6abbf8787586, 4d4524f0-a59c-4d46-8871-6abbf8787586",
+      "result": {
+        "code": "CUSTOMER_NOT_FOUND",
+        "status": 404,
+        "correlationId": "4d4524f0-a59c-4d46-8871-6abbf8787586"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/transactions?customerId=1&accountId=1",
+      "status": 200,
+      "correlationId": "238ceab6-7221-4e0f-9fb2-98c0175cd627",
+      "result": {
+        "items": [
+          {
+            "reference": "TXN50912543LHU0KO098EQE",
+            "status": "COMPLETED",
+            "currency": "VND",
+            "amount": "100.01",
+            "createdAt": "2026-11-29T16:29:09.733784Z",
+            "completedAt": "2026-11-29T16:29:09.758247Z",
+            "direction": "DEBIT",
+            "counterparty": {
+              "displayName": "Tài khoản •0013",
+              "accountNumberMasked": "**** **** 0013"
+            }
+          },
+          {
+            "reference": "TXN1267739380E9ZFXQHJWE",
+            "status": "COMPLETED",
+            "currency": "VND",
+            "amount": "2350.25",
+            "createdAt": "2026-11-29T16:28:36.969708Z",
+            "completedAt": "2026-11-29T16:28:37.040027Z",
+            "direction": "DEBIT",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            }
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 2,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        },
+        "asOf": "2026-11-29T16:32:24.785613809Z"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN1267739380E9ZFXQHJWE",
+      "status": 200,
+      "correlationId": "36014bbe-bb20-4a4e-ada2-c66655a9faca",
+      "result": {
+        "reference": "TXN1267739380E9ZFXQHJWE",
+        "status": "COMPLETED",
+        "currency": "VND",
+        "amount": "2350.25",
+        "createdAt": "2026-11-29T16:28:36.969708Z",
+        "completedAt": "2026-11-29T16:28:37.040027Z",
+        "direction": "DEBIT",
+        "counterparty": {
+          "displayName": "Tài khoản •0012",
+          "accountNumberMasked": "**** **** 0012"
+        },
+        "sourceAccount": {
+          "accountId": "1",
+          "accountNumberMasked": "**** **** 0011",
+          "accountNumberLast4": "0011"
+        },
+        "destinationAccount": {
+          "accountId": "2",
+          "accountNumberMasked": "**** **** 0012",
+          "accountNumberLast4": "0012"
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/transfers/TXN1267739380E9ZFXQHJWE",
+      "status": 200,
+      "correlationId": "c5707608-7622-49c2-ba4d-9b32e9b34ed2",
+      "result": {
+        "reference": "TXN1267739380E9ZFXQHJWE",
+        "status": "COMPLETED",
+        "currency": "VND",
+        "amount": "2350.25",
+        "createdAt": "2026-11-29T16:28:36.969708Z",
+        "completedAt": "2026-11-29T16:28:37.040027Z",
+        "sourceAccount": {
+          "accountId": "1",
+          "accountNumberMasked": "**** **** 0011",
+          "accountNumberLast4": "0011"
+        },
+        "destinationAccount": {
+          "accountId": "2",
+          "accountNumberMasked": "**** **** 0012",
+          "accountNumberLast4": "0012"
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN20261129OPSNOTFOUND04",
+      "status": 404,
+      "correlationId": "0c719657-129d-4cf5-9831-ff170f78df25, 0c719657-129d-4cf5-9831-ff170f78df25",
+      "result": {
+        "code": "TRANSFER_NOT_FOUND",
+        "status": 404,
+        "correlationId": "0c719657-129d-4cf5-9831-ff170f78df25"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "14bd2a7d-6b18-4c28-8b87-1b1e0982a3de",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/9000000000000999/accounts",
+      "query": {},
+      "status": 404,
+      "correlationId": "b986c9d7-7044-42fc-9588-eab7a644b134, b986c9d7-7044-42fc-9588-eab7a644b134",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "CUSTOMER_NOT_FOUND",
+        "status": 404,
+        "correlationId": "b986c9d7-7044-42fc-9588-eab7a644b134"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/9000000000000999",
+      "query": {},
+      "status": 404,
+      "correlationId": "73393ffb-1498-4416-b82f-6fd665b3f505, 73393ffb-1498-4416-b82f-6fd665b3f505",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "CUSTOMER_NOT_FOUND",
+        "status": 404,
+        "correlationId": "73393ffb-1498-4416-b82f-6fd665b3f505"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "f5b4fba4-c10a-4380-8442-eb9e640ba64f",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "query": {
+        "page": "0",
+        "size": "20"
+      },
+      "status": 200,
+      "correlationId": "367eb010-4f5b-4aac-b56f-aaac6b746fb5",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "status": 200,
+      "correlationId": "6339c9ef-2408-40dc-a148-88ca3c9ca7e0",
+      "result": {
+        "items": [
+          {
+            "approvalId": "1",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "1",
+            "status": "PENDING",
+            "createdAt": "2026-11-29T16:27:35.295354Z",
+            "decidedAt": null,
+            "appliedAt": null,
+            "correlationId": "qa04-approval-1",
+            "maker": {
+              "userId": "9000000000000021",
+              "displayName": "qa-maker"
+            },
+            "checker": null,
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "5",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "1",
+            "status": "APPLIED",
+            "createdAt": "2026-11-29T16:23:35.295354Z",
+            "decidedAt": "2026-11-29T16:28:35.295354Z",
+            "appliedAt": "2026-11-29T16:28:35.295354Z",
+            "correlationId": "qa04-approval-5",
+            "maker": {
+              "userId": "9000000000000021",
+              "displayName": "qa-maker"
+            },
+            "checker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "resultPresent": false,
+            "resultIsNull": false
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 2,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?requestType=LIMIT_CHANGE&makerId=9000000000000022",
+      "status": 200,
+      "correlationId": "964d2e79-5c55-4132-af92-a8e25df3fb68",
+      "result": {
+        "items": [],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 0,
+          "totalPages": 0,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?requestType=ROLE_CHANGE",
+      "status": 200,
+      "correlationId": "b888b2e6-413f-4e34-b05e-e368ffddda1f",
+      "result": {
+        "items": [],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 0,
+          "totalPages": 0,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/2",
+      "status": 404,
+      "correlationId": "7fc10df7-8d72-4ffc-9f5b-09b9fb56685c, 7fc10df7-8d72-4ffc-9f5b-09b9fb56685c",
+      "result": {
+        "code": "APPROVAL_NOT_FOUND",
+        "status": 404,
+        "correlationId": "7fc10df7-8d72-4ffc-9f5b-09b9fb56685c"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/3",
+      "status": 404,
+      "correlationId": "e907e966-3491-426d-98c9-e81422e78987, e907e966-3491-426d-98c9-e81422e78987",
+      "result": {
+        "code": "APPROVAL_NOT_FOUND",
+        "status": 404,
+        "correlationId": "e907e966-3491-426d-98c9-e81422e78987"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/9000000000000999",
+      "status": 404,
+      "correlationId": "3b79e68a-7b48-4c3f-abcd-41add37606b3, 3b79e68a-7b48-4c3f-abcd-41add37606b3",
+      "result": {
+        "code": "APPROVAL_NOT_FOUND",
+        "status": 404,
+        "correlationId": "3b79e68a-7b48-4c3f-abcd-41add37606b3"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "query": {
+        "page": "0",
+        "size": "20",
+        "requestType": "ROLE_CHANGE"
+      },
+      "status": 200,
+      "correlationId": "5238dea9-df8a-4eb1-9034-95e6387d28f7",
+      "fromServiceWorker": false,
+      "result": {
+        "items": [],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 0,
+          "totalPages": 0,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "query": {
+        "page": "0",
+        "size": "20",
+        "requestType": "LIMIT_CHANGE"
+      },
+      "status": 200,
+      "correlationId": "786de625-fc2c-484e-ad38-55e3e4ac1e46",
+      "fromServiceWorker": false,
+      "result": {
+        "items": [
+          {
+            "approvalId": "1",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "1",
+            "status": "PENDING",
+            "createdAt": "2026-11-29T16:27:35.295354Z",
+            "decidedAt": null,
+            "appliedAt": null,
+            "correlationId": "qa04-approval-1",
+            "maker": {
+              "userId": "9000000000000021",
+              "displayName": "qa-maker"
+            },
+            "checker": null,
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "5",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "1",
+            "status": "APPLIED",
+            "createdAt": "2026-11-29T16:23:35.295354Z",
+            "decidedAt": "2026-11-29T16:28:35.295354Z",
+            "appliedAt": "2026-11-29T16:28:35.295354Z",
+            "correlationId": "qa04-approval-5",
+            "maker": {
+              "userId": "9000000000000021",
+              "displayName": "qa-maker"
+            },
+            "checker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "resultPresent": false,
+            "resultIsNull": false
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 2,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/5",
+      "query": {},
+      "status": 200,
+      "correlationId": "d0d66bbe-d609-4190-975a-330ae594ee55",
+      "fromServiceWorker": false,
+      "result": {
+        "approvalId": "5",
+        "requestType": "LIMIT_CHANGE",
+        "targetType": "CUSTOMER",
+        "targetId": "1",
+        "status": "APPLIED",
+        "createdAt": "2026-11-29T16:23:35.295354Z",
+        "decidedAt": "2026-11-29T16:28:35.295354Z",
+        "appliedAt": "2026-11-29T16:28:35.295354Z",
+        "correlationId": "qa04-approval-5",
+        "maker": {
+          "userId": "9000000000000021",
+          "displayName": "qa-maker"
+        },
+        "checker": {
+          "userId": "9000000000000023",
+          "displayName": "qa-checker"
+        },
+        "resultPresent": false,
+        "resultIsNull": false,
+        "payload": {
+          "customerId": "1",
+          "accountId": null,
+          "perTransactionLimit": "5100000.00",
+          "dailyLimit": "20100000.00",
+          "currency": "VND",
+          "effectiveFrom": null
+        },
+        "payloadKeys": [
+          "customerId",
+          "accountId",
+          "perTransactionLimit",
+          "dailyLimit",
+          "currency",
+          "effectiveFrom",
+          "reason"
+        ],
+        "internalExpectedVersionPresent": false
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "662cea0b-384c-4f96-95cb-430833cbe59c",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPS-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/2",
+      "query": {},
+      "status": 404,
+      "correlationId": "07c762d5-f2d6-4bf1-8071-0220564fb577, 07c762d5-f2d6-4bf1-8071-0220564fb577",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "APPROVAL_NOT_FOUND",
+        "status": 404,
+        "correlationId": "07c762d5-f2d6-4bf1-8071-0220564fb577"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "ADMIN-maker",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "query": {},
+      "status": 204,
+      "correlationId": "5f59d99e-346b-46a2-b0f5-db9b29ef98f9",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "query": {},
+      "status": 202,
+      "correlationId": "d773cf10-3494-4449-8a08-3634bfb80d1f",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "AUTH_CHALLENGE_REQUIRED",
+        "correlationId": "d773cf10-3494-4449-8a08-3634bfb80d1f"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "query": {},
+      "status": 200,
+      "correlationId": "8e270c17-7905-48af-8b4c-11de06c6dfb5",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "f4f71359-7015-412b-83c3-47c20f28e817",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1",
+      "query": {},
+      "status": 200,
+      "correlationId": "ae66ded2-0976-425d-86f8-17d6fff4cfa5",
+      "fromServiceWorker": false,
+      "result": {
+        "customerId": "1",
+        "status": "ACTIVE",
+        "createdAt": "2026-11-29T16:27:19.980195Z",
+        "safeDisplayName": "N*** F*** A***",
+        "phoneMasked": "********011",
+        "emailMasked": "q***@example.test",
+        "keys": [
+          "customerId",
+          "userId",
+          "fullName",
+          "phoneMasked",
+          "emailMasked",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ],
+        "fullFieldsPresent": false
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "8d22844a-a33f-49bd-a894-0697a8c87c17",
+      "fromServiceWorker": false,
+      "result": {
+        "items": [
+          {
+            "accountId": "1",
+            "accountNumberMasked": "**** **** 0011",
+            "accountNumberLast4": "0011",
+            "status": "ACTIVE",
+            "availableBalance": "49997549.74",
+            "ledgerBalance": "49997549.74",
+            "asOf": "2026-11-29T16:32:28.455044063Z"
+          },
+          {
+            "accountId": "3",
+            "accountNumberMasked": "**** **** 0013",
+            "accountNumberLast4": "0013",
+            "status": "ACTIVE",
+            "availableBalance": "100.01",
+            "ledgerBalance": "100.01",
+            "asOf": "2026-11-29T16:32:28.455044063Z"
+          }
+        ],
+        "asOf": "2026-11-29T16:32:28.455044063Z"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1",
+      "status": 200,
+      "correlationId": "dbdccd1d-4098-4da4-9a90-7f36ce00e920",
+      "result": {
+        "customerId": "1",
+        "status": "ACTIVE",
+        "createdAt": "2026-11-29T16:27:19.980195Z",
+        "safeDisplayName": "N*** F*** A***",
+        "phoneMasked": "********011",
+        "emailMasked": "q***@example.test",
+        "keys": [
+          "customerId",
+          "userId",
+          "fullName",
+          "phoneMasked",
+          "emailMasked",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ],
+        "fullFieldsPresent": false
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/9000000000000999",
+      "status": 404,
+      "correlationId": "87297c5d-064d-4cd8-b90f-557d9b63f4b0, 87297c5d-064d-4cd8-b90f-557d9b63f4b0",
+      "result": {
+        "code": "CUSTOMER_NOT_FOUND",
+        "status": 404,
+        "correlationId": "87297c5d-064d-4cd8-b90f-557d9b63f4b0"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1/accounts?status=ACTIVE",
+      "status": 200,
+      "correlationId": "1da40ce2-4a60-4633-a261-953ef4b083a6",
+      "result": {
+        "items": [
+          {
+            "accountId": "1",
+            "accountNumberMasked": "**** **** 0011",
+            "accountNumberLast4": "0011",
+            "status": "ACTIVE",
+            "availableBalance": "49997549.74",
+            "ledgerBalance": "49997549.74",
+            "asOf": "2026-11-29T16:32:28.612711071Z"
+          },
+          {
+            "accountId": "3",
+            "accountNumberMasked": "**** **** 0013",
+            "accountNumberLast4": "0013",
+            "status": "ACTIVE",
+            "availableBalance": "100.01",
+            "ledgerBalance": "100.01",
+            "asOf": "2026-11-29T16:32:28.612711071Z"
+          }
+        ],
+        "asOf": "2026-11-29T16:32:28.612711071Z"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/accounts/1",
+      "status": 200,
+      "correlationId": "afb0a0a4-a294-4794-8529-cf6a5a7fb196",
+      "result": {
+        "accountId": "1",
+        "accountNumberMasked": "**** **** 0011",
+        "accountNumberLast4": "0011",
+        "status": "ACTIVE",
+        "availableBalance": "49997549.74",
+        "ledgerBalance": "49997549.74",
+        "asOf": "2026-11-29T16:32:28.624747660Z",
+        "owner": {
+          "customerId": "1",
+          "status": "ACTIVE"
+        },
+        "ownerKeys": [
+          "customerId",
+          "status"
+        ]
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/accounts/9000000000000999",
+      "status": 404,
+      "correlationId": "aa02fea3-6493-422a-9fb1-908e5581606f, aa02fea3-6493-422a-9fb1-908e5581606f",
+      "result": {
+        "code": "ACCOUNT_NOT_FOUND",
+        "status": 404,
+        "correlationId": "aa02fea3-6493-422a-9fb1-908e5581606f"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/9000000000000999/accounts",
+      "status": 404,
+      "correlationId": "095fdb27-80d2-498f-b5e1-d9b55c1b283f, 095fdb27-80d2-498f-b5e1-d9b55c1b283f",
+      "result": {
+        "code": "CUSTOMER_NOT_FOUND",
+        "status": 404,
+        "correlationId": "095fdb27-80d2-498f-b5e1-d9b55c1b283f"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/transactions?customerId=1&accountId=1",
+      "status": 200,
+      "correlationId": "19e817e8-0fbd-4f2e-8acb-c645aa804005",
+      "result": {
+        "items": [
+          {
+            "reference": "TXN50912543LHU0KO098EQE",
+            "status": "COMPLETED",
+            "currency": "VND",
+            "amount": "100.01",
+            "createdAt": "2026-11-29T16:29:09.733784Z",
+            "completedAt": "2026-11-29T16:29:09.758247Z",
+            "direction": "DEBIT",
+            "counterparty": {
+              "displayName": "Tài khoản •0013",
+              "accountNumberMasked": "**** **** 0013"
+            }
+          },
+          {
+            "reference": "TXN1267739380E9ZFXQHJWE",
+            "status": "COMPLETED",
+            "currency": "VND",
+            "amount": "2350.25",
+            "createdAt": "2026-11-29T16:28:36.969708Z",
+            "completedAt": "2026-11-29T16:28:37.040027Z",
+            "direction": "DEBIT",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            }
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 2,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        },
+        "asOf": "2026-11-29T16:32:28.657222624Z"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN1267739380E9ZFXQHJWE",
+      "status": 200,
+      "correlationId": "f1ff2fd4-03f7-485d-addf-f7ac603deef0",
+      "result": {
+        "reference": "TXN1267739380E9ZFXQHJWE",
+        "status": "COMPLETED",
+        "currency": "VND",
+        "amount": "2350.25",
+        "createdAt": "2026-11-29T16:28:36.969708Z",
+        "completedAt": "2026-11-29T16:28:37.040027Z",
+        "direction": "DEBIT",
+        "counterparty": {
+          "displayName": "Tài khoản •0012",
+          "accountNumberMasked": "**** **** 0012"
+        },
+        "sourceAccount": {
+          "accountId": "1",
+          "accountNumberMasked": "**** **** 0011",
+          "accountNumberLast4": "0011"
+        },
+        "destinationAccount": {
+          "accountId": "2",
+          "accountNumberMasked": "**** **** 0012",
+          "accountNumberLast4": "0012"
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/transfers/TXN1267739380E9ZFXQHJWE",
+      "status": 200,
+      "correlationId": "0d11347e-2434-4e6c-bc78-2cf05bc3813b",
+      "result": {
+        "reference": "TXN1267739380E9ZFXQHJWE",
+        "status": "COMPLETED",
+        "currency": "VND",
+        "amount": "2350.25",
+        "createdAt": "2026-11-29T16:28:36.969708Z",
+        "completedAt": "2026-11-29T16:28:37.040027Z",
+        "sourceAccount": {
+          "accountId": "1",
+          "accountNumberMasked": "**** **** 0011",
+          "accountNumberLast4": "0011"
+        },
+        "destinationAccount": {
+          "accountId": "2",
+          "accountNumberMasked": "**** **** 0012",
+          "accountNumberLast4": "0012"
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN20261129OPSNOTFOUND04",
+      "status": 404,
+      "correlationId": "0b1238e5-7c2e-4133-83d6-a43e688d46d9, 0b1238e5-7c2e-4133-83d6-a43e688d46d9",
+      "result": {
+        "code": "TRANSFER_NOT_FOUND",
+        "status": 404,
+        "correlationId": "0b1238e5-7c2e-4133-83d6-a43e688d46d9"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "status": 200,
+      "correlationId": "f21c523c-6483-4db7-95db-ffdc7c2ab7ea",
+      "result": {
+        "items": [
+          {
+            "approvalId": "2",
+            "requestType": "ROLE_CHANGE",
+            "targetType": "APP_USER",
+            "targetId": "9000000000000012",
+            "status": "APPLIED",
+            "createdAt": "2026-11-29T16:26:35.295354Z",
+            "decidedAt": "2026-11-29T16:28:35.295354Z",
+            "appliedAt": "2026-11-29T16:28:35.295354Z",
+            "correlationId": "qa04-approval-2",
+            "maker": {
+              "userId": "9000000000000022",
+              "displayName": "qa-admin"
+            },
+            "checker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "3",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "2",
+            "status": "PENDING",
+            "createdAt": "2026-11-29T16:25:35.295354Z",
+            "decidedAt": null,
+            "appliedAt": null,
+            "correlationId": "qa04-approval-3",
+            "maker": {
+              "userId": "9000000000000022",
+              "displayName": "qa-admin"
+            },
+            "checker": null,
+            "resultPresent": false,
+            "resultIsNull": false
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 2,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?makerId=9000000000000021",
+      "status": 200,
+      "correlationId": "01829913-0491-4ffe-b86b-251d9b152398",
+      "result": {
+        "items": [],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 0,
+          "totalPages": 0,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/1",
+      "status": 404,
+      "correlationId": "8f297757-56ad-49b7-bacc-a60247cf50fe, 8f297757-56ad-49b7-bacc-a60247cf50fe",
+      "result": {
+        "code": "APPROVAL_NOT_FOUND",
+        "status": 404,
+        "correlationId": "8f297757-56ad-49b7-bacc-a60247cf50fe"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/4",
+      "status": 404,
+      "correlationId": "56daf0b9-a588-4d31-85ef-9f2319551f5f, 56daf0b9-a588-4d31-85ef-9f2319551f5f",
+      "result": {
+        "code": "APPROVAL_NOT_FOUND",
+        "status": 404,
+        "correlationId": "56daf0b9-a588-4d31-85ef-9f2319551f5f"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "9d9c6a8b-a090-4b5e-a21c-1e7124838bd7",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "query": {
+        "page": "0",
+        "size": "20"
+      },
+      "status": 200,
+      "correlationId": "62c7b2fa-2201-4893-9a56-7324726fedf9",
+      "fromServiceWorker": false,
+      "result": {
+        "items": [
+          {
+            "approvalId": "2",
+            "requestType": "ROLE_CHANGE",
+            "targetType": "APP_USER",
+            "targetId": "9000000000000012",
+            "status": "APPLIED",
+            "createdAt": "2026-11-29T16:26:35.295354Z",
+            "decidedAt": "2026-11-29T16:28:35.295354Z",
+            "appliedAt": "2026-11-29T16:28:35.295354Z",
+            "correlationId": "qa04-approval-2",
+            "maker": {
+              "userId": "9000000000000022",
+              "displayName": "qa-admin"
+            },
+            "checker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "3",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "2",
+            "status": "PENDING",
+            "createdAt": "2026-11-29T16:25:35.295354Z",
+            "decidedAt": null,
+            "appliedAt": null,
+            "correlationId": "qa04-approval-3",
+            "maker": {
+              "userId": "9000000000000022",
+              "displayName": "qa-admin"
+            },
+            "checker": null,
+            "resultPresent": false,
+            "resultIsNull": false
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 2,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "query": {
+        "page": "0",
+        "size": "20",
+        "requestType": "ROLE_CHANGE"
+      },
+      "status": 200,
+      "correlationId": "8516b371-ccdd-494e-87f0-9a25dbbf31e6",
+      "fromServiceWorker": false,
+      "result": {
+        "items": [
+          {
+            "approvalId": "2",
+            "requestType": "ROLE_CHANGE",
+            "targetType": "APP_USER",
+            "targetId": "9000000000000012",
+            "status": "APPLIED",
+            "createdAt": "2026-11-29T16:26:35.295354Z",
+            "decidedAt": "2026-11-29T16:28:35.295354Z",
+            "appliedAt": "2026-11-29T16:28:35.295354Z",
+            "correlationId": "qa04-approval-2",
+            "maker": {
+              "userId": "9000000000000022",
+              "displayName": "qa-admin"
+            },
+            "checker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "resultPresent": false,
+            "resultIsNull": false
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 1,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "phase": "ADMIN-maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/2",
+      "query": {},
+      "status": 200,
+      "correlationId": "96ac6f99-043c-47cf-b187-840c61c587db",
+      "fromServiceWorker": false,
+      "result": {
+        "approvalId": "2",
+        "requestType": "ROLE_CHANGE",
+        "targetType": "APP_USER",
+        "targetId": "9000000000000012",
+        "status": "APPLIED",
+        "createdAt": "2026-11-29T16:26:35.295354Z",
+        "decidedAt": "2026-11-29T16:28:35.295354Z",
+        "appliedAt": "2026-11-29T16:28:35.295354Z",
+        "correlationId": "qa04-approval-2",
+        "maker": {
+          "userId": "9000000000000022",
+          "displayName": "qa-admin"
+        },
+        "checker": {
+          "userId": "9000000000000023",
+          "displayName": "qa-checker"
+        },
+        "resultPresent": false,
+        "resultIsNull": false,
+        "payload": {
+          "operation": "ASSIGN_ROLE",
+          "targetUserId": "9000000000000012",
+          "roleCode": "CUSTOMER",
+          "privilegeCode": null
+        },
+        "payloadKeys": [
+          "operation",
+          "targetUserId",
+          "roleCode",
+          "privilegeCode",
+          "reason"
+        ],
+        "internalExpectedVersionPresent": false
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "phase": "ADMIN-checker",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "query": {},
+      "status": 204,
+      "correlationId": "a98df088-1138-4f24-9991-333212077b68",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "ADMIN-checker",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "query": {},
+      "status": 202,
+      "correlationId": "794efda6-e56c-4b7d-a8cb-aeae384267ee",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "AUTH_CHALLENGE_REQUIRED",
+        "correlationId": "794efda6-e56c-4b7d-a8cb-aeae384267ee"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "ADMIN-checker",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "query": {},
+      "status": 200,
+      "correlationId": "58161132-7d7f-4a52-bea9-ec22c8a29de7",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "ADMIN-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "status": 200,
+      "correlationId": "6946c11a-d47c-4637-9d6c-154525cb3a3e",
+      "result": {
+        "items": [
+          {
+            "approvalId": "1",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "1",
+            "status": "PENDING",
+            "createdAt": "2026-11-29T16:27:35.295354Z",
+            "decidedAt": null,
+            "appliedAt": null,
+            "correlationId": "qa04-approval-1",
+            "maker": {
+              "userId": "9000000000000021",
+              "displayName": "qa-maker"
+            },
+            "checker": null,
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "2",
+            "requestType": "ROLE_CHANGE",
+            "targetType": "APP_USER",
+            "targetId": "9000000000000012",
+            "status": "APPLIED",
+            "createdAt": "2026-11-29T16:26:35.295354Z",
+            "decidedAt": "2026-11-29T16:28:35.295354Z",
+            "appliedAt": "2026-11-29T16:28:35.295354Z",
+            "correlationId": "qa04-approval-2",
+            "maker": {
+              "userId": "9000000000000022",
+              "displayName": "qa-admin"
+            },
+            "checker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "3",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "2",
+            "status": "PENDING",
+            "createdAt": "2026-11-29T16:25:35.295354Z",
+            "decidedAt": null,
+            "appliedAt": null,
+            "correlationId": "qa04-approval-3",
+            "maker": {
+              "userId": "9000000000000022",
+              "displayName": "qa-admin"
+            },
+            "checker": null,
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "4",
+            "requestType": "ROLE_CHANGE",
+            "targetType": "APP_USER",
+            "targetId": "9000000000000012",
+            "status": "PENDING",
+            "createdAt": "2026-11-29T16:24:35.295354Z",
+            "decidedAt": null,
+            "appliedAt": null,
+            "correlationId": "qa04-approval-4",
+            "maker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "checker": null,
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "5",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "1",
+            "status": "APPLIED",
+            "createdAt": "2026-11-29T16:23:35.295354Z",
+            "decidedAt": "2026-11-29T16:28:35.295354Z",
+            "appliedAt": "2026-11-29T16:28:35.295354Z",
+            "correlationId": "qa04-approval-5",
+            "maker": {
+              "userId": "9000000000000021",
+              "displayName": "qa-maker"
+            },
+            "checker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "resultPresent": false,
+            "resultIsNull": false
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 5,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "ADMIN-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "query": {
+        "page": "0",
+        "size": "20"
+      },
+      "status": 200,
+      "correlationId": "425855b7-494c-40e2-b9e7-c9bb5a51bb43",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "ADMIN-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?requestType=ROLE_CHANGE",
+      "status": 200,
+      "correlationId": "120630ed-a6ed-4b9b-9910-2dc246d90f6a",
+      "result": {
+        "items": [
+          {
+            "approvalId": "2",
+            "requestType": "ROLE_CHANGE",
+            "targetType": "APP_USER",
+            "targetId": "9000000000000012",
+            "status": "APPLIED",
+            "createdAt": "2026-11-29T16:26:35.295354Z",
+            "decidedAt": "2026-11-29T16:28:35.295354Z",
+            "appliedAt": "2026-11-29T16:28:35.295354Z",
+            "correlationId": "qa04-approval-2",
+            "maker": {
+              "userId": "9000000000000022",
+              "displayName": "qa-admin"
+            },
+            "checker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "4",
+            "requestType": "ROLE_CHANGE",
+            "targetType": "APP_USER",
+            "targetId": "9000000000000012",
+            "status": "PENDING",
+            "createdAt": "2026-11-29T16:24:35.295354Z",
+            "decidedAt": null,
+            "appliedAt": null,
+            "correlationId": "qa04-approval-4",
+            "maker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "checker": null,
+            "resultPresent": false,
+            "resultIsNull": false
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 2,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "ADMIN-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?requestType=LIMIT_CHANGE",
+      "status": 200,
+      "correlationId": "d6388767-19cd-48ce-9ef4-b6ece16927c7",
+      "result": {
+        "items": [
+          {
+            "approvalId": "1",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "1",
+            "status": "PENDING",
+            "createdAt": "2026-11-29T16:27:35.295354Z",
+            "decidedAt": null,
+            "appliedAt": null,
+            "correlationId": "qa04-approval-1",
+            "maker": {
+              "userId": "9000000000000021",
+              "displayName": "qa-maker"
+            },
+            "checker": null,
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "3",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "2",
+            "status": "PENDING",
+            "createdAt": "2026-11-29T16:25:35.295354Z",
+            "decidedAt": null,
+            "appliedAt": null,
+            "correlationId": "qa04-approval-3",
+            "maker": {
+              "userId": "9000000000000022",
+              "displayName": "qa-admin"
+            },
+            "checker": null,
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "5",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "1",
+            "status": "APPLIED",
+            "createdAt": "2026-11-29T16:23:35.295354Z",
+            "decidedAt": "2026-11-29T16:28:35.295354Z",
+            "appliedAt": "2026-11-29T16:28:35.295354Z",
+            "correlationId": "qa04-approval-5",
+            "maker": {
+              "userId": "9000000000000021",
+              "displayName": "qa-maker"
+            },
+            "checker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "resultPresent": false,
+            "resultIsNull": false
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 3,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "ADMIN-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?checkerId=9000000000000023&status=APPLIED",
+      "status": 200,
+      "correlationId": "c25df4be-d84e-4d32-9acb-81ab7aaa7769",
+      "result": {
+        "items": [
+          {
+            "approvalId": "2",
+            "requestType": "ROLE_CHANGE",
+            "targetType": "APP_USER",
+            "targetId": "9000000000000012",
+            "status": "APPLIED",
+            "createdAt": "2026-11-29T16:26:35.295354Z",
+            "decidedAt": "2026-11-29T16:28:35.295354Z",
+            "appliedAt": "2026-11-29T16:28:35.295354Z",
+            "correlationId": "qa04-approval-2",
+            "maker": {
+              "userId": "9000000000000022",
+              "displayName": "qa-admin"
+            },
+            "checker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "5",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "1",
+            "status": "APPLIED",
+            "createdAt": "2026-11-29T16:23:35.295354Z",
+            "decidedAt": "2026-11-29T16:28:35.295354Z",
+            "appliedAt": "2026-11-29T16:28:35.295354Z",
+            "correlationId": "qa04-approval-5",
+            "maker": {
+              "userId": "9000000000000021",
+              "displayName": "qa-maker"
+            },
+            "checker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "resultPresent": false,
+            "resultIsNull": false
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 2,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "ADMIN-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?makerId=9000000000000021",
+      "status": 200,
+      "correlationId": "51e9b755-3a22-44a5-9a5e-4f2fb54db607",
+      "result": {
+        "items": [
+          {
+            "approvalId": "1",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "1",
+            "status": "PENDING",
+            "createdAt": "2026-11-29T16:27:35.295354Z",
+            "decidedAt": null,
+            "appliedAt": null,
+            "correlationId": "qa04-approval-1",
+            "maker": {
+              "userId": "9000000000000021",
+              "displayName": "qa-maker"
+            },
+            "checker": null,
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "5",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "1",
+            "status": "APPLIED",
+            "createdAt": "2026-11-29T16:23:35.295354Z",
+            "decidedAt": "2026-11-29T16:28:35.295354Z",
+            "appliedAt": "2026-11-29T16:28:35.295354Z",
+            "correlationId": "qa04-approval-5",
+            "maker": {
+              "userId": "9000000000000021",
+              "displayName": "qa-maker"
+            },
+            "checker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "resultPresent": false,
+            "resultIsNull": false
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 2,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "ADMIN-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/1",
+      "status": 200,
+      "correlationId": "5479d608-c570-4010-916c-c4fcdeb0750a",
+      "result": {
+        "approvalId": "1",
+        "requestType": "LIMIT_CHANGE",
+        "targetType": "CUSTOMER",
+        "targetId": "1",
+        "status": "PENDING",
+        "createdAt": "2026-11-29T16:27:35.295354Z",
+        "decidedAt": null,
+        "appliedAt": null,
+        "correlationId": "qa04-approval-1",
+        "maker": {
+          "userId": "9000000000000021",
+          "displayName": "qa-maker"
+        },
+        "checker": null,
+        "resultPresent": false,
+        "resultIsNull": false,
+        "payload": {
+          "customerId": "1",
+          "accountId": null,
+          "perTransactionLimit": "5100000.00",
+          "dailyLimit": "20100000.00",
+          "currency": "VND",
+          "effectiveFrom": null
+        },
+        "payloadKeys": [
+          "customerId",
+          "accountId",
+          "perTransactionLimit",
+          "dailyLimit",
+          "currency",
+          "effectiveFrom",
+          "reason"
+        ],
+        "internalExpectedVersionPresent": false
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "ADMIN-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/2",
+      "status": 200,
+      "correlationId": "a166516d-2dca-4ae2-a843-e3553cd9daa6",
+      "result": {
+        "approvalId": "2",
+        "requestType": "ROLE_CHANGE",
+        "targetType": "APP_USER",
+        "targetId": "9000000000000012",
+        "status": "APPLIED",
+        "createdAt": "2026-11-29T16:26:35.295354Z",
+        "decidedAt": "2026-11-29T16:28:35.295354Z",
+        "appliedAt": "2026-11-29T16:28:35.295354Z",
+        "correlationId": "qa04-approval-2",
+        "maker": {
+          "userId": "9000000000000022",
+          "displayName": "qa-admin"
+        },
+        "checker": {
+          "userId": "9000000000000023",
+          "displayName": "qa-checker"
+        },
+        "resultPresent": false,
+        "resultIsNull": false,
+        "payload": {
+          "operation": "ASSIGN_ROLE",
+          "targetUserId": "9000000000000012",
+          "roleCode": "CUSTOMER",
+          "privilegeCode": null
+        },
+        "payloadKeys": [
+          "operation",
+          "targetUserId",
+          "roleCode",
+          "privilegeCode",
+          "reason"
+        ],
+        "internalExpectedVersionPresent": false
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "ADMIN-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/3",
+      "status": 200,
+      "correlationId": "356eee89-c91e-4a7d-8784-b95da5761355",
+      "result": {
+        "approvalId": "3",
+        "requestType": "LIMIT_CHANGE",
+        "targetType": "CUSTOMER",
+        "targetId": "2",
+        "status": "PENDING",
+        "createdAt": "2026-11-29T16:25:35.295354Z",
+        "decidedAt": null,
+        "appliedAt": null,
+        "correlationId": "qa04-approval-3",
+        "maker": {
+          "userId": "9000000000000022",
+          "displayName": "qa-admin"
+        },
+        "checker": null,
+        "resultPresent": false,
+        "resultIsNull": false,
+        "payload": {
+          "customerId": "2",
+          "accountId": null,
+          "perTransactionLimit": "5100000.00",
+          "dailyLimit": "20100000.00",
+          "currency": "VND",
+          "effectiveFrom": null
+        },
+        "payloadKeys": [
+          "customerId",
+          "accountId",
+          "perTransactionLimit",
+          "dailyLimit",
+          "currency",
+          "effectiveFrom",
+          "reason"
+        ],
+        "internalExpectedVersionPresent": false
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "ADMIN-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/4",
+      "status": 200,
+      "correlationId": "4d245846-da5e-4155-b897-31ee3d596b9f",
+      "result": {
+        "approvalId": "4",
+        "requestType": "ROLE_CHANGE",
+        "targetType": "APP_USER",
+        "targetId": "9000000000000012",
+        "status": "PENDING",
+        "createdAt": "2026-11-29T16:24:35.295354Z",
+        "decidedAt": null,
+        "appliedAt": null,
+        "correlationId": "qa04-approval-4",
+        "maker": {
+          "userId": "9000000000000023",
+          "displayName": "qa-checker"
+        },
+        "checker": null,
+        "resultPresent": false,
+        "resultIsNull": false,
+        "payload": {
+          "operation": "ASSIGN_ROLE",
+          "targetUserId": "9000000000000012",
+          "roleCode": "CUSTOMER",
+          "privilegeCode": null
+        },
+        "payloadKeys": [
+          "operation",
+          "targetUserId",
+          "roleCode",
+          "privilegeCode",
+          "reason"
+        ],
+        "internalExpectedVersionPresent": false
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "ADMIN-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/5",
+      "status": 200,
+      "correlationId": "d2d36615-9380-4dd1-bc91-8ec7541d05d7",
+      "result": {
+        "approvalId": "5",
+        "requestType": "LIMIT_CHANGE",
+        "targetType": "CUSTOMER",
+        "targetId": "1",
+        "status": "APPLIED",
+        "createdAt": "2026-11-29T16:23:35.295354Z",
+        "decidedAt": "2026-11-29T16:28:35.295354Z",
+        "appliedAt": "2026-11-29T16:28:35.295354Z",
+        "correlationId": "qa04-approval-5",
+        "maker": {
+          "userId": "9000000000000021",
+          "displayName": "qa-maker"
+        },
+        "checker": {
+          "userId": "9000000000000023",
+          "displayName": "qa-checker"
+        },
+        "resultPresent": false,
+        "resultIsNull": false,
+        "payload": {
+          "customerId": "1",
+          "accountId": null,
+          "perTransactionLimit": "5100000.00",
+          "dailyLimit": "20100000.00",
+          "currency": "VND",
+          "effectiveFrom": null
+        },
+        "payloadKeys": [
+          "customerId",
+          "accountId",
+          "perTransactionLimit",
+          "dailyLimit",
+          "currency",
+          "effectiveFrom",
+          "reason"
+        ],
+        "internalExpectedVersionPresent": false
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "ADMIN-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/2",
+      "query": {},
+      "status": 200,
+      "correlationId": "c627c5bc-0a3d-4764-b19c-2fea0eb77252",
+      "fromServiceWorker": false,
+      "result": {
+        "approvalId": "2",
+        "requestType": "ROLE_CHANGE",
+        "targetType": "APP_USER",
+        "targetId": "9000000000000012",
+        "status": "APPLIED",
+        "createdAt": "2026-11-29T16:26:35.295354Z",
+        "decidedAt": "2026-11-29T16:28:35.295354Z",
+        "appliedAt": "2026-11-29T16:28:35.295354Z",
+        "correlationId": "qa04-approval-2",
+        "maker": {
+          "userId": "9000000000000022",
+          "displayName": "qa-admin"
+        },
+        "checker": {
+          "userId": "9000000000000023",
+          "displayName": "qa-checker"
+        },
+        "resultPresent": false,
+        "resultIsNull": false,
+        "payload": {
+          "operation": "ASSIGN_ROLE",
+          "targetUserId": "9000000000000012",
+          "roleCode": "CUSTOMER",
+          "privilegeCode": null
+        },
+        "payloadKeys": [
+          "operation",
+          "targetUserId",
+          "roleCode",
+          "privilegeCode",
+          "reason"
+        ],
+        "internalExpectedVersionPresent": false
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "AUDITOR-after-staff",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "query": {},
+      "status": 204,
+      "correlationId": "018c525e-439b-4b93-b32c-70f3251ef275",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "b5eef798-dd7b-486e-b618-10769d52e23f",
+      "result": {
+        "code": "AUTH_SESSION_EXPIRED",
+        "status": 401,
+        "correlationId": "b5eef798-dd7b-486e-b618-10769d52e23f"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-checker",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 401,
+      "correlationId": "149a1ffb-7634-41f6-8a79-58289231b15a",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "query": {},
+      "status": 202,
+      "correlationId": "4f6043cc-b5bf-49d2-a119-29218d335ed5",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "AUTH_CHALLENGE_REQUIRED",
+        "correlationId": "4f6043cc-b5bf-49d2-a119-29218d335ed5"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "query": {},
+      "status": 200,
+      "correlationId": "5e5d54a8-50c8-4675-aa7d-74ab4f7eb67f",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/audit",
+      "query": {
+        "page": "0",
+        "size": "20"
+      },
+      "status": 200,
+      "correlationId": "b915417d-c0eb-48d9-a626-91e190d39fbf",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1",
+      "status": 403,
+      "correlationId": "6d909fb0-fd0b-4dc0-8d0e-cdcbf137ffa8",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "6d909fb0-fd0b-4dc0-8d0e-cdcbf137ffa8"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1/accounts?status=ACTIVE",
+      "status": 200,
+      "correlationId": "c3b57b49-9ac0-40b5-8f04-335e066cae0b",
+      "result": {
+        "items": [
+          {
+            "accountId": "1",
+            "accountNumberMasked": "**** **** 0011",
+            "accountNumberLast4": "0011",
+            "status": "ACTIVE",
+            "availableBalance": "49997549.74",
+            "ledgerBalance": "49997549.74",
+            "asOf": "2026-11-29T16:32:31.902741573Z"
+          },
+          {
+            "accountId": "3",
+            "accountNumberMasked": "**** **** 0013",
+            "accountNumberLast4": "0013",
+            "status": "ACTIVE",
+            "availableBalance": "100.01",
+            "ledgerBalance": "100.01",
+            "asOf": "2026-11-29T16:32:31.902741573Z"
+          }
+        ],
+        "asOf": "2026-11-29T16:32:31.902741573Z"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/accounts/1",
+      "status": 200,
+      "correlationId": "66acb942-999b-4dae-9c70-1f38ffbfd017",
+      "result": {
+        "accountId": "1",
+        "accountNumberMasked": "**** **** 0011",
+        "accountNumberLast4": "0011",
+        "status": "ACTIVE",
+        "availableBalance": "49997549.74",
+        "ledgerBalance": "49997549.74",
+        "asOf": "2026-11-29T16:32:31.916056022Z",
+        "owner": {
+          "customerId": "1",
+          "status": "ACTIVE"
+        },
+        "ownerKeys": [
+          "customerId",
+          "status"
+        ]
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/accounts/9000000000000999",
+      "status": 404,
+      "correlationId": "93d4be85-7043-4a75-969f-9b1b67e60ea1, 93d4be85-7043-4a75-969f-9b1b67e60ea1",
+      "result": {
+        "code": "ACCOUNT_NOT_FOUND",
+        "status": 404,
+        "correlationId": "93d4be85-7043-4a75-969f-9b1b67e60ea1"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/9000000000000999/accounts",
+      "status": 404,
+      "correlationId": "c0d1a6ea-279c-4fc4-a9ee-d85bf455f57b, c0d1a6ea-279c-4fc4-a9ee-d85bf455f57b",
+      "result": {
+        "code": "CUSTOMER_NOT_FOUND",
+        "status": 404,
+        "correlationId": "c0d1a6ea-279c-4fc4-a9ee-d85bf455f57b"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/transactions?customerId=1&accountId=1",
+      "status": 200,
+      "correlationId": "35617746-3bec-4a7d-b8b5-03db8747fe2c",
+      "result": {
+        "items": [
+          {
+            "reference": "TXN50912543LHU0KO098EQE",
+            "status": "COMPLETED",
+            "currency": "VND",
+            "amount": "100.01",
+            "createdAt": "2026-11-29T16:29:09.733784Z",
+            "completedAt": "2026-11-29T16:29:09.758247Z",
+            "direction": "DEBIT",
+            "counterparty": {
+              "displayName": "Tài khoản •0013",
+              "accountNumberMasked": "**** **** 0013"
+            }
+          },
+          {
+            "reference": "TXN1267739380E9ZFXQHJWE",
+            "status": "COMPLETED",
+            "currency": "VND",
+            "amount": "2350.25",
+            "createdAt": "2026-11-29T16:28:36.969708Z",
+            "completedAt": "2026-11-29T16:28:37.040027Z",
+            "direction": "DEBIT",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            }
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 2,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        },
+        "asOf": "2026-11-29T16:32:31.948539032Z"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN1267739380E9ZFXQHJWE",
+      "status": 200,
+      "correlationId": "26aa30e9-cc53-454e-aeb9-b8c011d53583",
+      "result": {
+        "reference": "TXN1267739380E9ZFXQHJWE",
+        "status": "COMPLETED",
+        "currency": "VND",
+        "amount": "2350.25",
+        "createdAt": "2026-11-29T16:28:36.969708Z",
+        "completedAt": "2026-11-29T16:28:37.040027Z",
+        "direction": "DEBIT",
+        "counterparty": {
+          "displayName": "Tài khoản •0012",
+          "accountNumberMasked": "**** **** 0012"
+        },
+        "sourceAccount": {
+          "accountId": "1",
+          "accountNumberMasked": "**** **** 0011",
+          "accountNumberLast4": "0011"
+        },
+        "destinationAccount": {
+          "accountId": "2",
+          "accountNumberMasked": "**** **** 0012",
+          "accountNumberLast4": "0012"
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/transfers/TXN1267739380E9ZFXQHJWE",
+      "status": 200,
+      "correlationId": "6785517b-5f3c-470a-8fbe-99fbb3a3e745",
+      "result": {
+        "reference": "TXN1267739380E9ZFXQHJWE",
+        "status": "COMPLETED",
+        "currency": "VND",
+        "amount": "2350.25",
+        "createdAt": "2026-11-29T16:28:36.969708Z",
+        "completedAt": "2026-11-29T16:28:37.040027Z",
+        "sourceAccount": {
+          "accountId": "1",
+          "accountNumberMasked": "**** **** 0011",
+          "accountNumberLast4": "0011"
+        },
+        "destinationAccount": {
+          "accountId": "2",
+          "accountNumberMasked": "**** **** 0012",
+          "accountNumberLast4": "0012"
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN20261129OPSNOTFOUND04",
+      "status": 404,
+      "correlationId": "0d893afe-e205-4af7-8f39-fb12e22f2a5f, 0d893afe-e205-4af7-8f39-fb12e22f2a5f",
+      "result": {
+        "code": "TRANSFER_NOT_FOUND",
+        "status": 404,
+        "correlationId": "0d893afe-e205-4af7-8f39-fb12e22f2a5f"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "97728465-8618-4e6f-8e2d-08265d222eba",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "72308142-6c4f-4899-9389-536a9f2484c9",
+      "fromServiceWorker": false,
+      "result": {
+        "items": [
+          {
+            "accountId": "1",
+            "accountNumberMasked": "**** **** 0011",
+            "accountNumberLast4": "0011",
+            "status": "ACTIVE",
+            "availableBalance": "49997549.74",
+            "ledgerBalance": "49997549.74",
+            "asOf": "2026-11-29T16:32:32.316834409Z"
+          },
+          {
+            "accountId": "3",
+            "accountNumberMasked": "**** **** 0013",
+            "accountNumberLast4": "0013",
+            "status": "ACTIVE",
+            "availableBalance": "100.01",
+            "ledgerBalance": "100.01",
+            "asOf": "2026-11-29T16:32:32.316834409Z"
+          }
+        ],
+        "asOf": "2026-11-29T16:32:32.316834409Z"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "da9f5bb1-fd53-4d8b-85f3-a863eef2f930",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "status": 403,
+      "correlationId": "5f7dcc3c-099c-4ff4-aa0a-d4b58215c241",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "5f7dcc3c-099c-4ff4-aa0a-d4b58215c241"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-auditor",
+      "phase": "AUDITOR-after-staff",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/2",
+      "status": 403,
+      "correlationId": "efaccffb-372e-44c9-975a-b8d577a388a2",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "efaccffb-372e-44c9-975a-b8d577a388a2"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "query": {},
+      "status": 204,
+      "correlationId": "e5806bb2-2ab6-4cee-8d56-737d92979d31",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "query": {},
+      "status": 202,
+      "correlationId": "c564b4d3-4cca-4020-b438-f041db4819cf",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "AUTH_CHALLENGE_REQUIRED",
+        "correlationId": "c564b4d3-4cca-4020-b438-f041db4819cf"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "query": {},
+      "status": 200,
+      "correlationId": "f3124aca-cd53-4954-94c1-2b8b32dcc4cb",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "de233946-40c9-422b-9281-179604f31a11",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "4a93c589-2d23-4568-8227-aa288c12cae9",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "0bcc40c3-42fb-4938-8616-5b9736281dcf",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1",
+      "status": 403,
+      "correlationId": "98fa5df4-b0e2-4777-acaa-3a3d380557f0",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "98fa5df4-b0e2-4777-acaa-3a3d380557f0"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "GET",
+      "path": "/api/v1/admin/customers/1/accounts",
+      "status": 403,
+      "correlationId": "12e19078-7ca7-4eb7-889c-11cf153bd1be",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "12e19078-7ca7-4eb7-889c-11cf153bd1be"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "GET",
+      "path": "/api/v1/accounts/1",
+      "status": 403,
+      "correlationId": "f2cce479-2a17-462a-a6fb-d958e96faf9b, f2cce479-2a17-462a-a6fb-d958e96faf9b",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "f2cce479-2a17-462a-a6fb-d958e96faf9b"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "GET",
+      "path": "/api/v1/transactions?customerId=1",
+      "status": 403,
+      "correlationId": "79008bf9-3eba-4a3d-bafc-d9e7ca3feba6, 79008bf9-3eba-4a3d-bafc-d9e7ca3feba6",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "79008bf9-3eba-4a3d-bafc-d9e7ca3feba6"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "GET",
+      "path": "/api/v1/transactions?accountId=1",
+      "status": 403,
+      "correlationId": "fbc4f1da-cbd7-45ec-8e48-39e96d17a5a4, fbc4f1da-cbd7-45ec-8e48-39e96d17a5a4",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "fbc4f1da-cbd7-45ec-8e48-39e96d17a5a4"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN50912543LHU0KO098EQE",
+      "status": 403,
+      "correlationId": "111eee2b-9cb1-4807-a115-f9afa73afcc5, 111eee2b-9cb1-4807-a115-f9afa73afcc5",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "111eee2b-9cb1-4807-a115-f9afa73afcc5"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "GET",
+      "path": "/api/v1/transfers/TXN50912543LHU0KO098EQE",
+      "status": 403,
+      "correlationId": "7c4f4820-1ae2-49f4-aebf-3220e9710638, 7c4f4820-1ae2-49f4-aebf-3220e9710638",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "7c4f4820-1ae2-49f4-aebf-3220e9710638"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "status": 403,
+      "correlationId": "69540061-1e75-449f-9e9f-d32bf2cdfa9b",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "69540061-1e75-449f-9e9f-d32bf2cdfa9b"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/2",
+      "status": 403,
+      "correlationId": "0661b92f-faf9-4566-92d0-b1aff4e41534",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "0661b92f-faf9-4566-92d0-b1aff4e41534"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-receiver",
+      "phase": "CUSTOMER-after-Auditor",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN1267739380E9ZFXQHJWE",
+      "status": 200,
+      "correlationId": "e00cb682-8699-4101-bef7-df5583399f72",
+      "result": {
+        "reference": "TXN1267739380E9ZFXQHJWE",
+        "status": "COMPLETED",
+        "currency": "VND",
+        "amount": "2350.25",
+        "createdAt": "2026-11-29T16:28:36.969708Z",
+        "completedAt": "2026-11-29T16:28:37.040027Z",
+        "direction": "CREDIT",
+        "counterparty": {
+          "displayName": "Tài khoản •0011",
+          "accountNumberMasked": "**** **** 0011"
+        },
+        "sourceAccount": {
+          "accountId": "1",
+          "accountNumberMasked": "**** **** 0011",
+          "accountNumberLast4": "0011"
+        },
+        "destinationAccount": {
+          "accountId": "2",
+          "accountNumberMasked": "**** **** 0012",
+          "accountNumberLast4": "0012"
+        }
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-receiver",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "query": {},
+      "status": 204,
+      "correlationId": "c59606c5-9d84-479e-bded-d0378f05323b",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "query": {},
+      "status": 202,
+      "correlationId": "a46f20ef-6a9e-4df5-87e0-8613b4b5eb07",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "AUTH_CHALLENGE_REQUIRED",
+        "correlationId": "a46f20ef-6a9e-4df5-87e0-8613b4b5eb07"
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "query": {},
+      "status": 200,
+      "correlationId": "3a1c0813-8ca8-4193-9147-ecb571081083",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "status": 200,
+      "correlationId": "1d37ac5a-910b-4f0d-91f5-ae8c68ed7579",
+      "result": {
+        "items": [
+          {
+            "approvalId": "1",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "1",
+            "status": "PENDING",
+            "createdAt": "2026-11-29T16:27:35.295354Z",
+            "decidedAt": null,
+            "appliedAt": null,
+            "correlationId": "qa04-approval-1",
+            "maker": {
+              "userId": "9000000000000021",
+              "displayName": "qa-maker"
+            },
+            "checker": null,
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "3",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "2",
+            "status": "PENDING",
+            "createdAt": "2026-11-29T16:25:35.295354Z",
+            "decidedAt": null,
+            "appliedAt": null,
+            "correlationId": "qa04-approval-3",
+            "maker": {
+              "userId": "9000000000000022",
+              "displayName": "qa-admin"
+            },
+            "checker": null,
+            "resultPresent": false,
+            "resultIsNull": false
+          },
+          {
+            "approvalId": "5",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "1",
+            "status": "APPLIED",
+            "createdAt": "2026-11-29T16:23:35.295354Z",
+            "decidedAt": "2026-11-29T16:28:35.295354Z",
+            "appliedAt": "2026-11-29T16:28:35.295354Z",
+            "correlationId": "qa04-approval-5",
+            "maker": {
+              "userId": "9000000000000021",
+              "displayName": "qa-maker"
+            },
+            "checker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "resultPresent": false,
+            "resultIsNull": false
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 3,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?requestType=ROLE_CHANGE",
+      "status": 200,
+      "correlationId": "6ac93bb3-5c56-4267-b8bd-407aea6ac1bb",
+      "result": {
+        "items": [],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 0,
+          "totalPages": 0,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals",
+      "query": {
+        "page": "0",
+        "size": "20"
+      },
+      "status": 200,
+      "correlationId": "b5ae24ca-155c-40ae-90a8-99ebf6254471",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?makerId=9000000000000022",
+      "status": 200,
+      "correlationId": "e1667bde-4e80-4988-9542-6af066923184",
+      "result": {
+        "items": [
+          {
+            "approvalId": "3",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "2",
+            "status": "PENDING",
+            "createdAt": "2026-11-29T16:25:35.295354Z",
+            "decidedAt": null,
+            "appliedAt": null,
+            "correlationId": "qa04-approval-3",
+            "maker": {
+              "userId": "9000000000000022",
+              "displayName": "qa-admin"
+            },
+            "checker": null,
+            "resultPresent": false,
+            "resultIsNull": false
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 1,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?checkerId=9000000000000023",
+      "status": 200,
+      "correlationId": "55dfd895-d40e-47b9-8096-a96a762364aa",
+      "result": {
+        "items": [
+          {
+            "approvalId": "5",
+            "requestType": "LIMIT_CHANGE",
+            "targetType": "CUSTOMER",
+            "targetId": "1",
+            "status": "APPLIED",
+            "createdAt": "2026-11-29T16:23:35.295354Z",
+            "decidedAt": "2026-11-29T16:28:35.295354Z",
+            "appliedAt": "2026-11-29T16:28:35.295354Z",
+            "correlationId": "qa04-approval-5",
+            "maker": {
+              "userId": "9000000000000021",
+              "displayName": "qa-maker"
+            },
+            "checker": {
+              "userId": "9000000000000023",
+              "displayName": "qa-checker"
+            },
+            "resultPresent": false,
+            "resultIsNull": false
+          }
+        ],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 1,
+          "totalPages": 1,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?requestType=ROLE_CHANGE&makerId=9000000000000022",
+      "status": 200,
+      "correlationId": "9f7e7698-bb0c-40ef-8b5a-b35c9f1e6d3f",
+      "result": {
+        "items": [],
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 0,
+          "totalPages": 0,
+          "first": true,
+          "last": true
+        }
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/2",
+      "status": 404,
+      "correlationId": "a2d03507-3039-4d19-8d53-3994ff4cf26d, a2d03507-3039-4d19-8d53-3994ff4cf26d",
+      "result": {
+        "code": "APPROVAL_NOT_FOUND",
+        "status": 404,
+        "correlationId": "a2d03507-3039-4d19-8d53-3994ff4cf26d"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/4",
+      "status": 404,
+      "correlationId": "ba917890-8f93-4557-990e-6e7a9c0731d6, ba917890-8f93-4557-990e-6e7a9c0731d6",
+      "result": {
+        "code": "APPROVAL_NOT_FOUND",
+        "status": 404,
+        "correlationId": "ba917890-8f93-4557-990e-6e7a9c0731d6"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/3",
+      "status": 200,
+      "correlationId": "029d7767-f0f0-4c7d-a56b-2f942f48fb76",
+      "result": {
+        "approvalId": "3",
+        "requestType": "LIMIT_CHANGE",
+        "targetType": "CUSTOMER",
+        "targetId": "2",
+        "status": "PENDING",
+        "createdAt": "2026-11-29T16:25:35.295354Z",
+        "decidedAt": null,
+        "appliedAt": null,
+        "correlationId": "qa04-approval-3",
+        "maker": {
+          "userId": "9000000000000022",
+          "displayName": "qa-admin"
+        },
+        "checker": null,
+        "resultPresent": false,
+        "resultIsNull": false,
+        "payload": {
+          "customerId": "2",
+          "accountId": null,
+          "perTransactionLimit": "5100000.00",
+          "dailyLimit": "20100000.00",
+          "currency": "VND",
+          "effectiveFrom": null
+        },
+        "payloadKeys": [
+          "customerId",
+          "accountId",
+          "perTransactionLimit",
+          "dailyLimit",
+          "currency",
+          "effectiveFrom",
+          "reason"
+        ],
+        "internalExpectedVersionPresent": false
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/3",
+      "query": {},
+      "status": 200,
+      "correlationId": "2a748fab-4153-4bbb-8b07-c0317b4c7930",
+      "fromServiceWorker": false,
+      "result": {
+        "approvalId": "3",
+        "requestType": "LIMIT_CHANGE",
+        "targetType": "CUSTOMER",
+        "targetId": "2",
+        "status": "PENDING",
+        "createdAt": "2026-11-29T16:25:35.295354Z",
+        "decidedAt": null,
+        "appliedAt": null,
+        "correlationId": "qa04-approval-3",
+        "maker": {
+          "userId": "9000000000000022",
+          "displayName": "qa-admin"
+        },
+        "checker": null,
+        "resultPresent": false,
+        "resultIsNull": false,
+        "payload": {
+          "customerId": "2",
+          "accountId": null,
+          "perTransactionLimit": "5100000.00",
+          "dailyLimit": "20100000.00",
+          "currency": "VND",
+          "effectiveFrom": null
+        },
+        "payloadKeys": [
+          "customerId",
+          "accountId",
+          "perTransactionLimit",
+          "dailyLimit",
+          "currency",
+          "effectiveFrom",
+          "reason"
+        ],
+        "internalExpectedVersionPresent": false
+      }
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "baf6a956-108f-4a22-ae92-8e50bfe9cb0a",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-maker",
+      "phase": "OPERATIONS-limit-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/2",
+      "query": {},
+      "status": 404,
+      "correlationId": "2551c0c6-95a2-447a-842d-9bd1baee0b14, 2551c0c6-95a2-447a-842d-9bd1baee0b14",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "APPROVAL_NOT_FOUND",
+        "status": 404,
+        "correlationId": "2551c0c6-95a2-447a-842d-9bd1baee0b14"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "Ops is maker without CHECKER",
+      "pass": true,
+      "observed": {
+        "actual": [
+          [
+            "OPERATIONS"
+          ],
+          []
+        ],
+        "expected": [
+          [
+            "OPERATIONS"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "Ops displays only masked profile/account fields",
+      "pass": true
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "staff account row has a detail entry",
+      "pass": false
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "staff profile permission",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          null
+        ],
+        "expected": [
+          200,
+          null
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "PII masked in profile",
+      "pass": true,
+      "observed": {
+        "customerId": "1",
+        "status": "ACTIVE",
+        "createdAt": "2026-11-29T16:27:19.980195Z",
+        "safeDisplayName": "N*** F*** A***",
+        "phoneMasked": "********011",
+        "emailMasked": "q***@example.test",
+        "keys": [
+          "customerId",
+          "userId",
+          "fullName",
+          "phoneMasked",
+          "emailMasked",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ],
+        "fullFieldsPresent": false
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "missing staff customer profile",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "CUSTOMER_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "CUSTOMER_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "staff account list same fixture scope",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [
+            "1",
+            "3"
+          ]
+        ],
+        "expected": [
+          200,
+          [
+            "1",
+            "3"
+          ]
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "staff account detail scope and masked balance",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "1",
+          "**** **** 0011",
+          "49997549.74",
+          "ACTIVE"
+        ],
+        "expected": [
+          200,
+          "1",
+          "**** **** 0011",
+          "49997549.74",
+          "ACTIVE"
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "missing account returns 404",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "ACCOUNT_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "ACCOUNT_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "missing owner accounts returns 404",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "CUSTOMER_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "CUSTOMER_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "staff transaction list includes both seeded references",
+      "pass": true
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "staff detail by reference /transactions/",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "COMPLETED",
+          "TXN1267739380E9ZFXQHJWE",
+          "2350.25",
+          "**** **** 0011",
+          "**** **** 0012"
+        ],
+        "expected": [
+          200,
+          "COMPLETED",
+          "TXN1267739380E9ZFXQHJWE",
+          "2350.25",
+          "**** **** 0011",
+          "**** **** 0012"
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "staff detail by reference /transfers/",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "COMPLETED",
+          "TXN1267739380E9ZFXQHJWE",
+          "2350.25",
+          "**** **** 0011",
+          "**** **** 0012"
+        ],
+        "expected": [
+          200,
+          "COMPLETED",
+          "TXN1267739380E9ZFXQHJWE",
+          "2350.25",
+          "**** **** 0011",
+          "**** **** 0012"
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "missing transaction returns 404",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "TRANSFER_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "TRANSFER_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "Ops staff transactions UI supports scoped lookup",
+      "pass": false,
+      "observed": {
+        "finalPath": "/staff/approvals",
+        "requestedTransactionEndpoint": false
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "approval list scope ",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [
+            "1",
+            "5"
+          ],
+          2
+        ],
+        "expected": [
+          200,
+          [
+            "1",
+            "5"
+          ],
+          2
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "approval list scope ?requestType=LIMIT_CHANGE&makerId=9000000000000022",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [],
+          0
+        ],
+        "expected": [
+          200,
+          [],
+          0
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "approval list scope ?requestType=ROLE_CHANGE",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [],
+          0
+        ],
+        "expected": [
+          200,
+          [],
+          0
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "approval missing/outside scope #2",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "approval missing/outside scope #3",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "approval missing/outside scope #9000000000000999",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "Ops ROLE_CHANGE type filter yields empty scope",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          []
+        ],
+        "expected": [
+          200,
+          []
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "Ops LIMIT_CHANGE filter shows only own requests",
+      "pass": true,
+      "observed": {
+        "actual": [
+          "1",
+          "5"
+        ],
+        "expected": [
+          "1",
+          "5"
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "approval detail renders type and maker 5",
+      "pass": true,
+      "observed": {
+        "actual": [
+          true,
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "approval detail stays metadata-only 5",
+      "pass": true
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "decided approval detail shows checker and decision/application time 5",
+      "pass": false,
+      "observed": {
+        "apiHasChecker": true,
+        "apiHasDecisionTime": true,
+        "apiHasAppliedTime": true,
+        "checkerShown": false,
+        "timeShown": false
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "limit payload typed, scoped and decimal string",
+      "pass": true,
+      "observed": {
+        "actual": [
+          "LIMIT_CHANGE",
+          "APPLIED",
+          "9000000000000021",
+          "9000000000000023",
+          "5100000.00",
+          "20100000.00"
+        ],
+        "expected": [
+          "LIMIT_CHANGE",
+          "APPLIED",
+          "9000000000000021",
+          "9000000000000023",
+          "5100000.00",
+          "20100000.00"
+        ]
+      }
+    },
+    {
+      "phase": "OPS-maker",
+      "actor": "qa-maker",
+      "name": "Ops cannot see other maker metadata in hidden detail",
+      "pass": true
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-maker",
+      "name": "logout returns 204",
+      "pass": true,
+      "observed": {
+        "actual": 204,
+        "expected": 204
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-maker",
+      "name": "staff main absent after logout",
+      "pass": true,
+      "observed": {
+        "actual": 0,
+        "expected": 0
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "Admin maker lacks CHECKER",
+      "pass": true,
+      "observed": {
+        "actual": [
+          [
+            "ADMIN"
+          ],
+          []
+        ],
+        "expected": [
+          [
+            "ADMIN"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "Admin browser profile + accounts",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          200
+        ],
+        "expected": [
+          200,
+          200
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "staff profile permission",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          null
+        ],
+        "expected": [
+          200,
+          null
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "PII masked in profile",
+      "pass": true,
+      "observed": {
+        "customerId": "1",
+        "status": "ACTIVE",
+        "createdAt": "2026-11-29T16:27:19.980195Z",
+        "safeDisplayName": "N*** F*** A***",
+        "phoneMasked": "********011",
+        "emailMasked": "q***@example.test",
+        "keys": [
+          "customerId",
+          "userId",
+          "fullName",
+          "phoneMasked",
+          "emailMasked",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ],
+        "fullFieldsPresent": false
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "missing staff customer profile",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "CUSTOMER_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "CUSTOMER_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "staff account list same fixture scope",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [
+            "1",
+            "3"
+          ]
+        ],
+        "expected": [
+          200,
+          [
+            "1",
+            "3"
+          ]
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "staff account detail scope and masked balance",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "1",
+          "**** **** 0011",
+          "49997549.74",
+          "ACTIVE"
+        ],
+        "expected": [
+          200,
+          "1",
+          "**** **** 0011",
+          "49997549.74",
+          "ACTIVE"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "missing account returns 404",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "ACCOUNT_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "ACCOUNT_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "missing owner accounts returns 404",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "CUSTOMER_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "CUSTOMER_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "staff transaction list includes both seeded references",
+      "pass": true
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "staff detail by reference /transactions/",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "COMPLETED",
+          "TXN1267739380E9ZFXQHJWE",
+          "2350.25",
+          "**** **** 0011",
+          "**** **** 0012"
+        ],
+        "expected": [
+          200,
+          "COMPLETED",
+          "TXN1267739380E9ZFXQHJWE",
+          "2350.25",
+          "**** **** 0011",
+          "**** **** 0012"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "staff detail by reference /transfers/",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "COMPLETED",
+          "TXN1267739380E9ZFXQHJWE",
+          "2350.25",
+          "**** **** 0011",
+          "**** **** 0012"
+        ],
+        "expected": [
+          200,
+          "COMPLETED",
+          "TXN1267739380E9ZFXQHJWE",
+          "2350.25",
+          "**** **** 0011",
+          "**** **** 0012"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "missing transaction returns 404",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "TRANSFER_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "TRANSFER_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "approval list scope ",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [
+            "2",
+            "3"
+          ],
+          2
+        ],
+        "expected": [
+          200,
+          [
+            "2",
+            "3"
+          ],
+          2
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "approval list scope ?makerId=9000000000000021",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [],
+          0
+        ],
+        "expected": [
+          200,
+          [],
+          0
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "approval missing/outside scope #1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "approval missing/outside scope #4",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "Admin role filter shows own ROLE_CHANGE",
+      "pass": true,
+      "observed": {
+        "actual": [
+          "2"
+        ],
+        "expected": [
+          "2"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "approval detail renders type and maker 2",
+      "pass": true,
+      "observed": {
+        "actual": [
+          true,
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "approval detail stays metadata-only 2",
+      "pass": true
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "decided approval detail shows checker and decision/application time 2",
+      "pass": false,
+      "observed": {
+        "apiHasChecker": true,
+        "apiHasDecisionTime": true,
+        "apiHasAppliedTime": true,
+        "checkerShown": false,
+        "timeShown": false
+      }
+    },
+    {
+      "phase": "ADMIN-maker",
+      "actor": "qa-admin",
+      "name": "role payload masked of internal expectedVersion and scope",
+      "pass": true,
+      "observed": {
+        "actual": [
+          "ROLE_CHANGE",
+          "APPLIED",
+          "9000000000000022",
+          "9000000000000023",
+          "ASSIGN_ROLE",
+          "9000000000000012",
+          false
+        ],
+        "expected": [
+          "ROLE_CHANGE",
+          "APPLIED",
+          "9000000000000022",
+          "9000000000000023",
+          "ASSIGN_ROLE",
+          "9000000000000012",
+          false
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-admin",
+      "name": "logout returns 204",
+      "pass": true,
+      "observed": {
+        "actual": 204,
+        "expected": 204
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-admin",
+      "name": "staff main absent after logout",
+      "pass": true,
+      "observed": {
+        "actual": 0,
+        "expected": 0
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-checker",
+      "name": "Admin checker has both scope permissions by role/privilege",
+      "pass": true,
+      "observed": {
+        "actual": [
+          [
+            "ADMIN"
+          ],
+          [
+            "CHECKER"
+          ]
+        ],
+        "expected": [
+          [
+            "ADMIN"
+          ],
+          [
+            "CHECKER"
+          ]
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-checker",
+      "name": "approval list scope ",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          5
+        ],
+        "expected": [
+          200,
+          [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          5
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-checker",
+      "name": "approval list scope ?requestType=ROLE_CHANGE",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [
+            "2",
+            "4"
+          ],
+          2
+        ],
+        "expected": [
+          200,
+          [
+            "2",
+            "4"
+          ],
+          2
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-checker",
+      "name": "approval list scope ?requestType=LIMIT_CHANGE",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [
+            "1",
+            "3",
+            "5"
+          ],
+          3
+        ],
+        "expected": [
+          200,
+          [
+            "1",
+            "3",
+            "5"
+          ],
+          3
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-checker",
+      "name": "approval list scope ?checkerId=9000000000000023&status=APPLIED",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [
+            "2",
+            "5"
+          ],
+          2
+        ],
+        "expected": [
+          200,
+          [
+            "2",
+            "5"
+          ],
+          2
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-checker",
+      "name": "approval list scope ?makerId=9000000000000021",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [
+            "1",
+            "5"
+          ],
+          2
+        ],
+        "expected": [
+          200,
+          [
+            "1",
+            "5"
+          ],
+          2
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-checker",
+      "name": "checker detail #1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "1"
+        ],
+        "expected": [
+          200,
+          "1"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-checker",
+      "name": "checker detail #2",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "2"
+        ],
+        "expected": [
+          200,
+          "2"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-checker",
+      "name": "checker detail #3",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "3"
+        ],
+        "expected": [
+          200,
+          "3"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-checker",
+      "name": "checker detail #4",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "4"
+        ],
+        "expected": [
+          200,
+          "4"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-checker",
+      "name": "checker detail #5",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "5"
+        ],
+        "expected": [
+          200,
+          "5"
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-checker",
+      "name": "approval detail renders type and maker 2",
+      "pass": true,
+      "observed": {
+        "actual": [
+          true,
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-checker",
+      "name": "approval detail stays metadata-only 2",
+      "pass": true
+    },
+    {
+      "phase": "ADMIN-checker",
+      "actor": "qa-checker",
+      "name": "decided approval detail shows checker and decision/application time 2",
+      "pass": false,
+      "observed": {
+        "apiHasChecker": true,
+        "apiHasDecisionTime": true,
+        "apiHasAppliedTime": true,
+        "checkerShown": false,
+        "timeShown": false
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-checker",
+      "name": "logout returns 204",
+      "pass": true,
+      "observed": {
+        "actual": 204,
+        "expected": 204
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-checker",
+      "name": "staff main absent after logout",
+      "pass": true,
+      "observed": {
+        "actual": 0,
+        "expected": 0
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-checker",
+      "name": "previous staff session revoked",
+      "pass": true,
+      "observed": {
+        "actual": 401,
+        "expected": 401
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-checker",
+      "name": "unauthenticated staff direct URL redirects to login",
+      "pass": true,
+      "observed": {
+        "actual": "/login",
+        "expected": "/login"
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "Auditor role after OTP",
+      "pass": true,
+      "observed": {
+        "actual": [
+          "AUDITOR"
+        ],
+        "expected": [
+          "AUDITOR"
+        ]
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "Auditor menu has no approval link",
+      "pass": true,
+      "observed": {
+        "actual": 0,
+        "expected": 0
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "staff profile permission",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "staff account list same fixture scope",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [
+            "1",
+            "3"
+          ]
+        ],
+        "expected": [
+          200,
+          [
+            "1",
+            "3"
+          ]
+        ]
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "staff account detail scope and masked balance",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "1",
+          "**** **** 0011",
+          "49997549.74",
+          "ACTIVE"
+        ],
+        "expected": [
+          200,
+          "1",
+          "**** **** 0011",
+          "49997549.74",
+          "ACTIVE"
+        ]
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "missing account returns 404",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "ACCOUNT_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "ACCOUNT_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "missing owner accounts returns 404",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "CUSTOMER_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "CUSTOMER_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "staff transaction list includes both seeded references",
+      "pass": true
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "staff detail by reference /transactions/",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "COMPLETED",
+          "TXN1267739380E9ZFXQHJWE",
+          "2350.25",
+          "**** **** 0011",
+          "**** **** 0012"
+        ],
+        "expected": [
+          200,
+          "COMPLETED",
+          "TXN1267739380E9ZFXQHJWE",
+          "2350.25",
+          "**** **** 0011",
+          "**** **** 0012"
+        ]
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "staff detail by reference /transfers/",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "COMPLETED",
+          "TXN1267739380E9ZFXQHJWE",
+          "2350.25",
+          "**** **** 0011",
+          "**** **** 0012"
+        ],
+        "expected": [
+          200,
+          "COMPLETED",
+          "TXN1267739380E9ZFXQHJWE",
+          "2350.25",
+          "**** **** 0011",
+          "**** **** 0012"
+        ]
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "missing transaction returns 404",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "TRANSFER_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "TRANSFER_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "Auditor direct customer URL fetches account list",
+      "pass": true,
+      "observed": {
+        "actual": 200,
+        "expected": 200
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "Auditor route has no profile panel or previous maker profile GET",
+      "pass": true
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "Auditor reopens prior checker URL without stale detail or approval GET",
+      "pass": true
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "Auditor approval GET denied /admin/approvals",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "phase": "AUDITOR-after-staff",
+      "actor": "qa-auditor",
+      "name": "Auditor approval GET denied /admin/approvals/2",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "phase": "CUSTOMER-after-Auditor",
+      "actor": "qa-auditor",
+      "name": "logout returns 204",
+      "pass": true,
+      "observed": {
+        "actual": 204,
+        "expected": 204
+      }
+    },
+    {
+      "phase": "CUSTOMER-after-Auditor",
+      "actor": "qa-auditor",
+      "name": "staff main absent after logout",
+      "pass": true,
+      "observed": {
+        "actual": 0,
+        "expected": 0
+      }
+    },
+    {
+      "phase": "CUSTOMER-after-Auditor",
+      "actor": "qa-receiver",
+      "name": "Customer workspace has no staff nav",
+      "pass": true,
+      "observed": {
+        "actual": 0,
+        "expected": 0
+      }
+    },
+    {
+      "phase": "CUSTOMER-after-Auditor",
+      "actor": "qa-receiver",
+      "name": "Customer on previous staff URL has no old account or staff data request",
+      "pass": true
+    },
+    {
+      "phase": "CUSTOMER-after-Auditor",
+      "actor": "qa-receiver",
+      "name": "Customer forbidden direct API /admin/customers/1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "phase": "CUSTOMER-after-Auditor",
+      "actor": "qa-receiver",
+      "name": "Customer forbidden direct API /admin/customers/1/accounts",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "phase": "CUSTOMER-after-Auditor",
+      "actor": "qa-receiver",
+      "name": "Customer forbidden direct API /accounts/1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "phase": "CUSTOMER-after-Auditor",
+      "actor": "qa-receiver",
+      "name": "Customer forbidden direct API /transactions?customerId=1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "phase": "CUSTOMER-after-Auditor",
+      "actor": "qa-receiver",
+      "name": "Customer forbidden direct API /transactions?accountId=1",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "phase": "CUSTOMER-after-Auditor",
+      "actor": "qa-receiver",
+      "name": "Customer forbidden direct API /transactions/TXN50912543LHU0KO098EQE",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "phase": "CUSTOMER-after-Auditor",
+      "actor": "qa-receiver",
+      "name": "Customer forbidden direct API /transfers/TXN50912543LHU0KO098EQE",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "phase": "CUSTOMER-after-Auditor",
+      "actor": "qa-receiver",
+      "name": "Customer forbidden direct API /admin/approvals",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "phase": "CUSTOMER-after-Auditor",
+      "actor": "qa-receiver",
+      "name": "Customer forbidden direct API /admin/approvals/2",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "phase": "CUSTOMER-after-Auditor",
+      "actor": "qa-receiver",
+      "name": "participant Customer still sees own inbound transaction",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "CREDIT",
+          "TXN1267739380E9ZFXQHJWE"
+        ],
+        "expected": [
+          200,
+          "CREDIT",
+          "TXN1267739380E9ZFXQHJWE"
+        ]
+      }
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-receiver",
+      "name": "logout returns 204",
+      "pass": true,
+      "observed": {
+        "actual": 204,
+        "expected": 204
+      }
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-receiver",
+      "name": "staff main absent after logout",
+      "pass": true,
+      "observed": {
+        "actual": 0,
+        "expected": 0
+      }
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-maker",
+      "name": "fixture Ops checker role and CHECKER",
+      "pass": true,
+      "observed": {
+        "actual": [
+          [
+            "OPERATIONS"
+          ],
+          [
+            "CHECKER"
+          ]
+        ],
+        "expected": [
+          [
+            "OPERATIONS"
+          ],
+          [
+            "CHECKER"
+          ]
+        ]
+      }
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-maker",
+      "name": "approval list scope ",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [
+            "1",
+            "3",
+            "5"
+          ],
+          3
+        ],
+        "expected": [
+          200,
+          [
+            "1",
+            "3",
+            "5"
+          ],
+          3
+        ]
+      }
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-maker",
+      "name": "approval list scope ?requestType=ROLE_CHANGE",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [],
+          0
+        ],
+        "expected": [
+          200,
+          [],
+          0
+        ]
+      }
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-maker",
+      "name": "approval list scope ?makerId=9000000000000022",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [
+            "3"
+          ],
+          1
+        ],
+        "expected": [
+          200,
+          [
+            "3"
+          ],
+          1
+        ]
+      }
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-maker",
+      "name": "approval list scope ?checkerId=9000000000000023",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [
+            "5"
+          ],
+          1
+        ],
+        "expected": [
+          200,
+          [
+            "5"
+          ],
+          1
+        ]
+      }
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-maker",
+      "name": "approval list scope ?requestType=ROLE_CHANGE&makerId=9000000000000022",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          [],
+          0
+        ],
+        "expected": [
+          200,
+          [],
+          0
+        ]
+      }
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-maker",
+      "name": "approval missing/outside scope #2",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-maker",
+      "name": "approval missing/outside scope #4",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-maker",
+      "name": "limit checker reads other maker limit",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "LIMIT_CHANGE",
+          "9000000000000022"
+        ],
+        "expected": [
+          200,
+          "LIMIT_CHANGE",
+          "9000000000000022"
+        ]
+      }
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-maker",
+      "name": "approval detail renders type and maker 3",
+      "pass": true,
+      "observed": {
+        "actual": [
+          true,
+          true,
+          true
+        ],
+        "expected": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-maker",
+      "name": "approval detail stays metadata-only 3",
+      "pass": true
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-maker",
+      "name": "limit-only checker role detail 404",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "APPROVAL_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-maker",
+      "name": "read operations leave application data unchanged",
+      "pass": true
+    },
+    {
+      "phase": "OPERATIONS-limit-checker",
+      "actor": "qa-maker",
+      "name": "no MSW registered or servicing",
+      "pass": true,
+      "observed": {
+        "controller": false,
+        "registrations": 0
+      }
+    }
+  ],
+  "failures": [],
+  "pageErrors": []
+}

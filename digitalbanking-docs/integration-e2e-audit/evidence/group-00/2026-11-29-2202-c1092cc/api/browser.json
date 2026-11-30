@@ -1,0 +1,268 @@
+{
+  "browser": "152.0.7977.82",
+  "checks": [
+    {
+      "step": "keyboard Tab from username",
+      "actor": "qa-sender",
+      "focus": "password"
+    },
+    {
+      "step": "login",
+      "actor": "qa-sender",
+      "destination": "/customer",
+      "cookie": {
+        "name": "DB_SESSION",
+        "path": "/",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Strict"
+      }
+    },
+    {
+      "step": "customer viewport",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "step": "customer viewport",
+      "width": 768,
+      "viewport": 768,
+      "document": 768
+    },
+    {
+      "step": "customer viewport",
+      "width": 360,
+      "viewport": 360,
+      "document": 360
+    },
+    {
+      "step": "Chrome visual viewport zoom",
+      "requestedScale": 2,
+      "observedScale": 2
+    },
+    {
+      "step": "transfer write",
+      "status": "COMPLETED",
+      "amount": "3000.00",
+      "reference": "TXN16374738KCHE2Y637QNN"
+    },
+    {
+      "step": "keyboard Tab from username",
+      "actor": "qa-auditor",
+      "focus": "password"
+    },
+    {
+      "step": "login",
+      "actor": "qa-auditor",
+      "destination": "/staff",
+      "cookie": {
+        "name": "DB_SESSION",
+        "path": "/",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Strict"
+      }
+    },
+    {
+      "step": "auditor health",
+      "status": 200,
+      "body": {
+        "status": "UP",
+        "checkedAt": "2026-11-29T15:17:21.516810443Z",
+        "version": "c1092cc",
+        "components": {
+          "application": {
+            "status": "UP"
+          },
+          "database": {
+            "status": "UP"
+          }
+        }
+      }
+    },
+    {
+      "step": "logout and protected route",
+      "customerCookieAfterLogout": false
+    }
+  ],
+  "calls": [
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlation": "ee076f34-d19a-4d79-bb23-f19d86f4faff",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlation": "1d567004-9723-497f-bdba-38f058f24727",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlation": "54771f3f-eab0-4dae-99f1-156fd043a12f",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "6cec1004-26a9-4c08-b655-5a32851d6ad7",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "381f05f3-4293-4030-ab5c-9ab98352150f",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "03cdb162-6093-4c9a-9e4d-4b8ee31c11f1",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "status": 200,
+      "correlation": "45cc4e0c-c473-471e-b782-9ec4a0c1cd2a",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "b42f15e8-3d63-429c-ba18-e55df9d3d99b",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "status": 200,
+      "correlation": "4c1717e2-4a38-4cda-9ed0-a8b68eb7e693",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "329a5403-d4e5-45d8-a131-62382eef1e4f",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "588b999f-5f3a-43f2-ad70-6b0801fb560d",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "652e03ac-64df-4325-9032-5b22a344cc84",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlation": "eae39488-ceb4-4d59-b7fd-90727784e049",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 200,
+      "correlation": "1b440d18-5185-4118-9dff-3074735c5b6f",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/transfers",
+      "status": 201,
+      "correlation": "250d3538-a4ab-4236-bae6-a26c73618ce1",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlation": "88bcc899-338d-4383-af32-e0a380223118",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "ab72b09a-8abc-4d96-8e8a-5dfeec62a9be",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 204,
+      "correlation": "3484d877-80f2-4060-97dd-6ab257a08d34",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlation": "cbf5e407-16c9-4a02-9369-da0cac538f54",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlation": "d7294f47-820c-47f0-8a51-0b5e1e12813f",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlation": "1beee170-f2a2-4042-a703-d1e8b993610c",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/audit",
+      "status": 200,
+      "correlation": "ffe19e31-b51e-49da-ba38-e472f1220d6d",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "09ca1767-3c92-4fc7-a6ca-657be9810aa9",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 204,
+      "correlation": "6cf38d10-35ca-4b9f-a7be-68a676b1ce88",
+      "fromServiceWorker": false
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible.",
+    "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible.",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+  ]
+}

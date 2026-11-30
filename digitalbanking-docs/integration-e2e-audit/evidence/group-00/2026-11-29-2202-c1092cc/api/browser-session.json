@@ -1,0 +1,79 @@
+{
+  "browser": "152.0.7977.82",
+  "checks": [
+    {
+      "step": "keyboard Tab from username",
+      "actor": "qa-sender",
+      "focus": "password"
+    },
+    {
+      "step": "login",
+      "actor": "qa-sender",
+      "destination": "/customer",
+      "cookie": {
+        "name": "DB_SESSION",
+        "path": "/",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Strict"
+      }
+    },
+    {
+      "step": "logout after second tab bootstraps",
+      "secondTabSessionStatus": 200,
+      "secondTabSessionCorrelation": "9d8dda5e-1694-4c25-8e53-f5a365ea137d",
+      "logoutStatus": 403,
+      "logoutProblem": "AUTH_FORBIDDEN",
+      "logoutCorrelation": "1c61db4e-761b-48bc-8a0b-42229a44f282",
+      "csrfSameAcrossTwoTabs": false,
+      "oldTabSessionStillActive": true,
+      "recheckSessionStatus": 200,
+      "recheckSessionCorrelation": "16e33c10-5e47-4af3-924e-dd45b3760a95"
+    }
+  ],
+  "calls": [
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlation": "6c39a7cd-bf01-459b-82f6-e0019e0a221f",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlation": "36d22f65-1f91-4c6b-97ca-45f23d22086b",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlation": "18944307-543d-45eb-890a-7eb5bd9c5f14",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "3acff1a9-9a3d-4298-bde4-74851fed67d1",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 403,
+      "correlation": "1c61db4e-761b-48bc-8a0b-42229a44f282",
+      "fromServiceWorker": false
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible.",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ],
+  "failure": "FET-13: expected logout 204 and recheck 401, received 403 and 200"
+}

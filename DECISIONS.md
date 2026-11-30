@@ -925,3 +925,8 @@ Kết quả của hai quyết định ở mục này được ghi tại DEC-INT-
 - **Điều kiện đóng INT-10:** BE tests và QA HTTP/browser với FE v1 đạt, có FE/BE SHA/evidence; owner review theo quy trình trước mốc merge. GAP-05/07 và duyệt UI cuối vẫn theo tracker riêng.
 - **Cập nhật 25/11/2026:** Đã hoàn tất kiểm chứng kỹ thuật cho projection `AuthResponse.user.privileges` (BE `AuthHttpSupportTest`, `IdentitySecurityIntegrationTest`, `FidoLoginHttpIntegrationTest`, 25/27 `DeviceMfaLoginHttpIntegrationTest` với 2 fail 409 unrelated ở `OtpDispatchService`/`OtpChallengeService`, QA HTTP `qa-api-smoke.py`/`verify_privileges.py`, 6 gates FE 206/206 và Playwright browser E2E trên `http://localhost:5173`) và người phụ trách FE đã chốt UI M2 trong chat ngày 25/11/2026. Review/phê duyệt riêng của owner BE/Security cho `DEC-INT-021`/`GAP-05` và xác nhận mốc merge `main` vẫn giữ mở theo quy trình.
 - **Cập nhật 26/11/2026:** Người dùng thông báo trong chat: “be và se đã chốt hãy giúp tôi push lên nhánh merge”. Ghi nhận BE/Security đã chốt theo thông báo này để push nhánh tích hợp; chat chưa nêu nội dung chi tiết hoặc liên kết review của từng owner, nên không suy ra quyết định kỹ thuật mới cho `GAP-05` hay kết luận hai test `409` được miễn gate. Chưa có chỉ đạo merge `main`.
+
+## Audit nhóm 02 · Chuẩn nghiệm thu hạn mức mặc định
+
+- Ngày 29/11/2026, trong phần trả lời câu hỏi E2E-CUST-03B trên chat, người dùng chốt “Dùng mức 5 triệu/giao dịch và 20 triệu/ngày theo BRD”.
+- Áp dụng mức ở BRD §6.7 làm kỳ vọng audit cho khách hàng chưa có cấu hình. API Contracts §8.5.1 hiện mô tả trả rỗng/null. OI-API-05 và cách triển khai/đồng bộ hợp đồng còn chờ BA/BE xác nhận. [Kết quả audit nhóm 02](digitalbanking-docs/integration-e2e-audit/evidence/group-02/2026-11-29-2249-c1092cc/run.md)

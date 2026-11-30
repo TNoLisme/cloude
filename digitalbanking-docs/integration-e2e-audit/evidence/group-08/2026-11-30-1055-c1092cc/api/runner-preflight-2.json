@@ -1,0 +1,22 @@
+{
+  "browser": "152.0.7977.82",
+  "errors": [
+    {
+      "phase": "B-transfer-delivery",
+      "message": "page.waitForResponse: Timeout 9000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "phase": "C-live-SMS-outage-and-T3-retry",
+      "message": "page.waitForResponse: Timeout 9000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "phase": "A-resend-cooldown-verify",
+      "message": "fetch failed"
+    },
+    {
+      "phase": "A-OTP-attempt-limit",
+      "message": "fetch failed"
+    }
+  ],
+  "completedInteractions": 14
+}

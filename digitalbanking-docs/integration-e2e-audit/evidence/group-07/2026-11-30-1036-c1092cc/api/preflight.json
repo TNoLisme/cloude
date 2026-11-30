@@ -1,0 +1,97 @@
+{
+  "classification": "Fixture/setup, superseded by main run. No product conclusion from 404 with userId supplied as accountId or Chrome 403 with missing local origin.",
+  "failures": [
+    {
+      "phase": "01B-transfer-fixtures",
+      "path": "/api/v1/transfers",
+      "status": 404,
+      "correlationId": "2b39be2c-9e0d-4255-84b6-9f7daf11dfec, 2b39be2c-9e0d-4255-84b6-9f7daf11dfec",
+      "result": {
+        "code": "ACCOUNT_NOT_FOUND",
+        "status": 404,
+        "correlationId": "2b39be2c-9e0d-4255-84b6-9f7daf11dfec",
+        "retryable": false
+      }
+    },
+    {
+      "phase": "01A-Chrome-list-detail",
+      "path": "/api/v1/auth/login",
+      "status": 403,
+      "correlationId": "92645951-8571-47f6-8590-74d4c81a53f4"
+    },
+    {
+      "phase": "02C-admin-and-01C-permissions",
+      "path": "/api/v1/auth/login",
+      "status": 403,
+      "correlationId": "aa9506ac-2cf4-48ff-8a2e-58e359460670"
+    }
+  ],
+  "lockout": [
+    {
+      "label": "synthetic wrong password 1",
+      "status": 401,
+      "correlationId": "52484426-6217-4e2f-b2d6-83dc395dd6ff, 52484426-6217-4e2f-b2d6-83dc395dd6ff",
+      "result": {
+        "code": "AUTH_INVALID_CREDENTIALS",
+        "status": 401,
+        "correlationId": "52484426-6217-4e2f-b2d6-83dc395dd6ff",
+        "retryable": false
+      }
+    },
+    {
+      "label": "synthetic wrong password 2",
+      "status": 401,
+      "correlationId": "2a7114af-95a7-44e6-adde-19a26ecc69d7, 2a7114af-95a7-44e6-adde-19a26ecc69d7",
+      "result": {
+        "code": "AUTH_INVALID_CREDENTIALS",
+        "status": 401,
+        "correlationId": "2a7114af-95a7-44e6-adde-19a26ecc69d7",
+        "retryable": false
+      }
+    },
+    {
+      "label": "synthetic wrong password 3",
+      "status": 401,
+      "correlationId": "89f8e9a6-acfa-4e51-bf46-2ea15fd0c319, 89f8e9a6-acfa-4e51-bf46-2ea15fd0c319",
+      "result": {
+        "code": "AUTH_INVALID_CREDENTIALS",
+        "status": 401,
+        "correlationId": "89f8e9a6-acfa-4e51-bf46-2ea15fd0c319",
+        "retryable": false
+      }
+    },
+    {
+      "label": "synthetic wrong password 4",
+      "status": 401,
+      "correlationId": "7c6f3757-b593-4526-a86b-c56760dabe78, 7c6f3757-b593-4526-a86b-c56760dabe78",
+      "result": {
+        "code": "AUTH_INVALID_CREDENTIALS",
+        "status": 401,
+        "correlationId": "7c6f3757-b593-4526-a86b-c56760dabe78",
+        "retryable": false
+      }
+    },
+    {
+      "label": "synthetic wrong password 5",
+      "status": 423,
+      "correlationId": "f9b93c77-09c6-429e-8fac-41a269fc32bb, f9b93c77-09c6-429e-8fac-41a269fc32bb",
+      "result": {
+        "code": "AUTH_ACCOUNT_LOCKED",
+        "status": 423,
+        "correlationId": "f9b93c77-09c6-429e-8fac-41a269fc32bb",
+        "retryable": false
+      }
+    },
+    {
+      "label": "correct password during lockout",
+      "status": 423,
+      "correlationId": "8e385933-0516-4333-be3b-c3a48a17b838, 8e385933-0516-4333-be3b-c3a48a17b838",
+      "result": {
+        "code": "AUTH_ACCOUNT_LOCKED",
+        "status": 423,
+        "correlationId": "8e385933-0516-4333-be3b-c3a48a17b838",
+        "retryable": false
+      }
+    }
+  ]
+}

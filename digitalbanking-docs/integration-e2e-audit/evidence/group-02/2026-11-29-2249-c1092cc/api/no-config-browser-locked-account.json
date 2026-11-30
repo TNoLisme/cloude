@@ -1,0 +1,200 @@
+{
+  "browser": "152.0.7977.82",
+  "viewport": "1440x900",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "serviceWorkers": {
+    "controller": false,
+    "registrations": 0
+  },
+  "calls": [
+    {
+      "actor": "qa-history-only",
+      "phase": "03B-no-config-runtime",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 401,
+      "correlationId": "c727a3a9-ea91-416e-9a77-e8c9b5cee8f0",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-history-only",
+      "phase": "03B-no-config-runtime",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "query": {},
+      "status": 202,
+      "correlationId": "42dc962f-43c7-41bf-9bfd-b5e3779af92c",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-history-only",
+      "phase": "03B-no-config-runtime",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "query": {},
+      "status": 200,
+      "correlationId": "0ff48d7a-9ea9-4a4f-bf09-26288cb8d1ef",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-history-only",
+      "phase": "03B-no-config-runtime",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "d8c95a4a-802b-4d80-9aba-7c7e01add447",
+      "fromServiceWorker": false,
+      "result": {
+        "asOf": "2026-11-29T16:01:13.307539616Z",
+        "items": [
+          {
+            "accountId": "3",
+            "accountNumberMasked": "**** **** 0013",
+            "accountNumberLast4": "0013",
+            "currency": "VND",
+            "status": "LOCKED",
+            "availableBalance": "0.00",
+            "ledgerBalance": "0.00",
+            "asOf": "2026-11-29T16:01:13.307539616Z"
+          }
+        ]
+      }
+    },
+    {
+      "actor": "qa-history-only",
+      "phase": "03B-no-config-runtime",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "query": {},
+      "status": 200,
+      "correlationId": "4f029e4a-d022-496d-a91d-54a8aa50c287",
+      "fromServiceWorker": false,
+      "result": {
+        "customerId": "3",
+        "currency": "VND",
+        "usageDate": "2026-11-29",
+        "effectivePerTransactionLimit": null,
+        "effectiveRemainingDaily": null,
+        "asOf": "2026-11-29T16:01:13.420428993Z",
+        "items": []
+      }
+    },
+    {
+      "actor": "qa-history-only",
+      "phase": "03B-no-config-runtime",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "14ac53fc-192f-4bd9-b8cd-54a1ade3f7c8",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-history-only",
+      "phase": "03B-no-config-runtime",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "3"
+      },
+      "status": 200,
+      "correlationId": "6928385d-7e3d-4a56-b260-752af6608737",
+      "fromServiceWorker": false,
+      "result": {
+        "customerId": "3",
+        "currency": "VND",
+        "usageDate": "2026-11-29",
+        "effectivePerTransactionLimit": null,
+        "effectiveRemainingDaily": null,
+        "asOf": "2026-11-29T16:01:13.909378423Z",
+        "items": []
+      }
+    },
+    {
+      "actor": "qa-history-only",
+      "phase": "03B-no-config-runtime",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "9000000000000999"
+      },
+      "status": 404,
+      "correlationId": "4150e98a-deda-4ed5-b860-35d6f9696ac3, 4150e98a-deda-4ed5-b860-35d6f9696ac3",
+      "fromServiceWorker": false,
+      "trigger": "direct API check from Chrome",
+      "result": {
+        "code": "ACCOUNT_NOT_FOUND",
+        "correlationId": "4150e98a-deda-4ed5-b860-35d6f9696ac3"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "actor": "qa-history-only",
+      "phase": "03B-no-config-runtime",
+      "name": "known API contract: no config returns null effective values and empty items",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          null,
+          null,
+          []
+        ],
+        "expected": [
+          200,
+          null,
+          null,
+          []
+        ]
+      }
+    },
+    {
+      "actor": "qa-history-only",
+      "phase": "03B-no-config-runtime",
+      "name": "no config UI shows No data and does not substitute zero",
+      "pass": true
+    },
+    {
+      "actor": "qa-history-only",
+      "phase": "03B-no-config-runtime",
+      "name": "own account with no config still returns HTTP 200 null/empty",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          null,
+          null,
+          []
+        ],
+        "expected": [
+          200,
+          null,
+          null,
+          []
+        ]
+      }
+    },
+    {
+      "actor": "qa-history-only",
+      "phase": "03B-no-config-runtime",
+      "name": "runtime status for well-formed non-existent account against declared statuses",
+      "pass": false,
+      "observed": {
+        "actual": 404,
+        "code": "ACCOUNT_NOT_FOUND",
+        "declared": [
+          400,
+          401,
+          403,
+          500,
+          503
+        ]
+      }
+    }
+  ],
+  "failures": [],
+  "pageErrors": []
+}

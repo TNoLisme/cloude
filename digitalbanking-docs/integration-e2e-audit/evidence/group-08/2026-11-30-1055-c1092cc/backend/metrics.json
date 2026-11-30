@@ -1,0 +1,10 @@
+{
+  "role": "ADMIN fixture",
+  "status": 200,
+  "correlationId": "b3570cba-76d7-4a5a-967a-ce554edde29f",
+  "series": [
+    "banking_notification_outbox_claimed_total 3.0",
+    "banking_notification_outbox_delivery_total{outcome=\"failed\"} 1.0",
+    "banking_notification_outbox_delivery_total{outcome=\"sent\"} 2.0"
+  ]
+}

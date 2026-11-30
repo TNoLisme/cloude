@@ -1,0 +1,2636 @@
+{
+  "browser": "152.0.7977.82",
+  "viewport": "1440x900",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "serviceWorkers": {
+    "controller": false,
+    "registrations": 0
+  },
+  "calls": [
+    {
+      "actor": "qa-sender",
+      "phase": "01A-dashboard-profile-detail",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 401,
+      "correlationId": "e835d6e4-aeb5-46f6-8cb2-f66e33dccae9",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01A-dashboard-profile-detail",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "query": {},
+      "status": 202,
+      "correlationId": "7bb38b27-0e83-4a0c-b9e6-97a333f77e49",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01A-dashboard-profile-detail",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "query": {},
+      "status": 200,
+      "correlationId": "0fcb7367-64a6-41ba-8ffb-0fa5e8534f71",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01A-dashboard-profile-detail",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "6677650c-f523-4e25-81a4-66da014e2241",
+      "fromServiceWorker": false,
+      "result": {
+        "asOf": "2026-11-29T15:58:33.989091417Z",
+        "items": [
+          {
+            "accountId": "1",
+            "accountNumberMasked": "**** **** 0011",
+            "accountNumberLast4": "0011",
+            "currency": "VND",
+            "status": "ACTIVE",
+            "availableBalance": "49987654.33",
+            "ledgerBalance": "49987654.33",
+            "asOf": "2026-11-29T15:58:33.989091417Z"
+          }
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01A-dashboard-profile-detail",
+      "method": "GET",
+      "path": "/api/v1/customers/me",
+      "query": {},
+      "status": 200,
+      "correlationId": "03bf04fb-5198-4d76-ac92-1fe2313273b0",
+      "fromServiceWorker": false,
+      "result": {
+        "customerId": "1",
+        "status": "ACTIVE",
+        "fullName": "qa-sender",
+        "phoneMasked": "********011",
+        "emailMasked": "q***@example.test",
+        "createdAt": "2026-11-29T15:54:14.815106Z"
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01A-dashboard-profile-detail",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "a9ab5f0a-ee3c-4533-8d67-3cbff5931817",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01A-dashboard-profile-detail",
+      "method": "GET",
+      "path": "/api/v1/accounts/1",
+      "query": {},
+      "status": 200,
+      "correlationId": "31aab937-a48e-4df5-90a7-d04fdad28046",
+      "fromServiceWorker": false,
+      "result": {
+        "accountId": "1",
+        "accountNumberMasked": "**** **** 0011",
+        "accountNumberLast4": "0011",
+        "currency": "VND",
+        "status": "ACTIVE",
+        "availableBalance": "49987654.33",
+        "ledgerBalance": "49987654.33",
+        "asOf": "2026-11-29T15:58:34.378330427Z",
+        "owner": {
+          "customerId": "1",
+          "status": "ACTIVE"
+        },
+        "createdAt": "2026-11-29T15:54:14.815106Z"
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01B-account-deep-link",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "fa990bca-523a-4886-9672-2fdec494ea42",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01B-account-deep-link",
+      "method": "GET",
+      "path": "/api/v1/accounts/1",
+      "query": {},
+      "status": 200,
+      "correlationId": "646e1fbc-8c49-439b-be53-5bb9818361b0",
+      "fromServiceWorker": false,
+      "result": {
+        "accountId": "1",
+        "accountNumberMasked": "**** **** 0011",
+        "accountNumberLast4": "0011",
+        "currency": "VND",
+        "status": "ACTIVE",
+        "availableBalance": "49987654.33",
+        "ledgerBalance": "49987654.33",
+        "asOf": "2026-11-29T15:58:34.750402868Z",
+        "owner": {
+          "customerId": "1",
+          "status": "ACTIVE"
+        },
+        "createdAt": "2026-11-29T15:54:14.815106Z"
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01B-account-deep-link",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "6f0837bf-9c93-4792-9603-ebc4e39e8465",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01B-account-deep-link",
+      "method": "GET",
+      "path": "/api/v1/accounts/1",
+      "query": {},
+      "status": 200,
+      "correlationId": "bb50af43-4b3b-47be-924e-e6f3a457589e",
+      "fromServiceWorker": false,
+      "result": {
+        "accountId": "1",
+        "accountNumberMasked": "**** **** 0011",
+        "accountNumberLast4": "0011",
+        "currency": "VND",
+        "status": "ACTIVE",
+        "availableBalance": "49987654.33",
+        "ledgerBalance": "49987654.33",
+        "asOf": "2026-11-29T15:58:35.045910122Z",
+        "owner": {
+          "customerId": "1",
+          "status": "ACTIVE"
+        },
+        "createdAt": "2026-11-29T15:54:14.815106Z"
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01B-account-deep-link",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "f2664333-98a9-491e-858b-daf5d6885c3e",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01B-account-deep-link",
+      "method": "GET",
+      "path": "/api/v1/accounts/2",
+      "query": {},
+      "status": 403,
+      "correlationId": "01cb3d8b-7e89-49af-9b94-3e5e92cbb24c, 01cb3d8b-7e89-49af-9b94-3e5e92cbb24c",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "correlationId": "01cb3d8b-7e89-49af-9b94-3e5e92cbb24c"
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01B-account-deep-link",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "fdbcded5-2bd1-4cba-8236-2b8b175478e3",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01B-account-deep-link",
+      "method": "GET",
+      "path": "/api/v1/accounts/9000000000000999",
+      "query": {},
+      "status": 404,
+      "correlationId": "86746ac4-8491-4f59-9c48-069a3917a1c2, 86746ac4-8491-4f59-9c48-069a3917a1c2",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "ACCOUNT_NOT_FOUND",
+        "correlationId": "86746ac4-8491-4f59-9c48-069a3917a1c2"
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "query": {
+        "page": "0",
+        "size": "20"
+      },
+      "status": 200,
+      "correlationId": "23e4f076-0738-4836-b652-3e1a287c70e2",
+      "fromServiceWorker": false,
+      "result": {
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 30,
+          "totalPages": 2,
+          "first": true,
+          "last": false
+        },
+        "asOf": "2026-11-29T15:58:35.995192341Z",
+        "items": [
+          {
+            "reference": "TXN66310424QEBGMBENXN85",
+            "direction": "DEBIT",
+            "amount": "12345.67",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-29T15:56:10.550659Z",
+            "completedAt": "2026-11-29T15:56:10.665466Z"
+          },
+          {
+            "reference": "TXN20261128QA02TFOREIGN",
+            "direction": "DEBIT",
+            "amount": "5001.10",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0013",
+              "accountNumberMasked": "**** **** 0013"
+            },
+            "createdAt": "2026-11-28T20:00:00Z",
+            "completedAt": "2026-11-28T20:00:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02THIGH",
+            "direction": "DEBIT",
+            "amount": "2500.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-28T17:00:00Z",
+            "completedAt": "2026-11-28T17:00:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TWAIT",
+            "direction": "DEBIT",
+            "amount": "2500.25",
+            "currency": "VND",
+            "status": "PENDING",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T18:03:00Z",
+            "completedAt": null
+          },
+          {
+            "reference": "TXN20261128QA02TFAIL",
+            "direction": "DEBIT",
+            "amount": "2500.25",
+            "currency": "VND",
+            "status": "FAILED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T18:02:00Z",
+            "completedAt": null
+          },
+          {
+            "reference": "TXN20261128QA02TMAX",
+            "direction": "DEBIT",
+            "amount": "2521.26",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T18:01:00Z",
+            "completedAt": "2026-11-27T18:01:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TMIN",
+            "direction": "DEBIT",
+            "amount": "2499.99",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T18:00:00Z",
+            "completedAt": "2026-11-27T18:00:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH021",
+            "direction": "DEBIT",
+            "amount": "2521.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:21:00Z",
+            "completedAt": "2026-11-27T17:21:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH020",
+            "direction": "DEBIT",
+            "amount": "2520.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:20:00Z",
+            "completedAt": "2026-11-27T17:20:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH019",
+            "direction": "DEBIT",
+            "amount": "2519.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:19:00Z",
+            "completedAt": "2026-11-27T17:19:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH018",
+            "direction": "DEBIT",
+            "amount": "2518.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:18:00Z",
+            "completedAt": "2026-11-27T17:18:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH017",
+            "direction": "DEBIT",
+            "amount": "2517.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:17:00Z",
+            "completedAt": "2026-11-27T17:17:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH016",
+            "direction": "DEBIT",
+            "amount": "2516.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:16:00Z",
+            "completedAt": "2026-11-27T17:16:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH015",
+            "direction": "DEBIT",
+            "amount": "2515.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:15:00Z",
+            "completedAt": "2026-11-27T17:15:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH014",
+            "direction": "DEBIT",
+            "amount": "2514.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:14:00Z",
+            "completedAt": "2026-11-27T17:14:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH013",
+            "direction": "DEBIT",
+            "amount": "2513.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:13:00Z",
+            "completedAt": "2026-11-27T17:13:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH012",
+            "direction": "DEBIT",
+            "amount": "2512.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:12:00Z",
+            "completedAt": "2026-11-27T17:12:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH011",
+            "direction": "DEBIT",
+            "amount": "2511.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:11:00Z",
+            "completedAt": "2026-11-27T17:11:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH010",
+            "direction": "DEBIT",
+            "amount": "2510.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:10:00Z",
+            "completedAt": "2026-11-27T17:10:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH009",
+            "direction": "DEBIT",
+            "amount": "2509.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:09:00Z",
+            "completedAt": "2026-11-27T17:09:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "39e25040-14ab-4338-899d-53474f8db9af",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "query": {
+        "page": "0",
+        "size": "20",
+        "status": "COMPLETED"
+      },
+      "status": 200,
+      "correlationId": "ae4776a7-df51-4442-bd2b-502c79135cd3",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "query": {
+        "page": "0",
+        "size": "20",
+        "accountId": "1",
+        "status": "COMPLETED",
+        "direction": "DEBIT",
+        "from": "2026-11-27T17:00:00.000Z",
+        "to": "2026-11-28T17:00:00.000Z",
+        "minAmount": "2500.25",
+        "maxAmount": "2521.25"
+      },
+      "status": 200,
+      "correlationId": "905ab8d6-1163-4def-88d7-88c3fb7812c2",
+      "fromServiceWorker": false,
+      "result": {
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 22,
+          "totalPages": 2,
+          "first": true,
+          "last": false
+        },
+        "asOf": "2026-11-29T15:58:36.719240645Z",
+        "items": [
+          {
+            "reference": "TXN20261128QA02TH021",
+            "direction": "DEBIT",
+            "amount": "2521.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:21:00Z",
+            "completedAt": "2026-11-27T17:21:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH020",
+            "direction": "DEBIT",
+            "amount": "2520.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:20:00Z",
+            "completedAt": "2026-11-27T17:20:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH019",
+            "direction": "DEBIT",
+            "amount": "2519.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:19:00Z",
+            "completedAt": "2026-11-27T17:19:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH018",
+            "direction": "DEBIT",
+            "amount": "2518.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:18:00Z",
+            "completedAt": "2026-11-27T17:18:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH017",
+            "direction": "DEBIT",
+            "amount": "2517.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:17:00Z",
+            "completedAt": "2026-11-27T17:17:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH016",
+            "direction": "DEBIT",
+            "amount": "2516.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:16:00Z",
+            "completedAt": "2026-11-27T17:16:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH015",
+            "direction": "DEBIT",
+            "amount": "2515.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:15:00Z",
+            "completedAt": "2026-11-27T17:15:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH014",
+            "direction": "DEBIT",
+            "amount": "2514.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:14:00Z",
+            "completedAt": "2026-11-27T17:14:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH013",
+            "direction": "DEBIT",
+            "amount": "2513.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:13:00Z",
+            "completedAt": "2026-11-27T17:13:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH012",
+            "direction": "DEBIT",
+            "amount": "2512.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:12:00Z",
+            "completedAt": "2026-11-27T17:12:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH011",
+            "direction": "DEBIT",
+            "amount": "2511.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:11:00Z",
+            "completedAt": "2026-11-27T17:11:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH010",
+            "direction": "DEBIT",
+            "amount": "2510.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:10:00Z",
+            "completedAt": "2026-11-27T17:10:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH009",
+            "direction": "DEBIT",
+            "amount": "2509.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:09:00Z",
+            "completedAt": "2026-11-27T17:09:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH008",
+            "direction": "DEBIT",
+            "amount": "2508.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:08:00Z",
+            "completedAt": "2026-11-27T17:08:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH007",
+            "direction": "DEBIT",
+            "amount": "2507.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:07:00Z",
+            "completedAt": "2026-11-27T17:07:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH006",
+            "direction": "DEBIT",
+            "amount": "2506.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:06:00Z",
+            "completedAt": "2026-11-27T17:06:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH005",
+            "direction": "DEBIT",
+            "amount": "2505.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:05:00Z",
+            "completedAt": "2026-11-27T17:05:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH004",
+            "direction": "DEBIT",
+            "amount": "2504.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:04:00Z",
+            "completedAt": "2026-11-27T17:04:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH003",
+            "direction": "DEBIT",
+            "amount": "2503.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:03:00Z",
+            "completedAt": "2026-11-27T17:03:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH002",
+            "direction": "DEBIT",
+            "amount": "2502.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:02:00Z",
+            "completedAt": "2026-11-27T17:02:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "query": {
+        "page": "1",
+        "size": "20",
+        "accountId": "1",
+        "status": "COMPLETED",
+        "direction": "DEBIT",
+        "from": "2026-11-27T17:00:00.000Z",
+        "to": "2026-11-28T17:00:00.000Z",
+        "minAmount": "2500.25",
+        "maxAmount": "2521.25"
+      },
+      "status": 200,
+      "correlationId": "f209a05b-5a66-4e53-99bd-679e0fe116d8",
+      "fromServiceWorker": false,
+      "result": {
+        "page": {
+          "number": 1,
+          "size": 20,
+          "totalElements": 22,
+          "totalPages": 2,
+          "first": false,
+          "last": true
+        },
+        "asOf": "2026-11-29T15:58:36.904046653Z",
+        "items": [
+          {
+            "reference": "TXN20261128QA02TH001",
+            "direction": "DEBIT",
+            "amount": "2501.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:01:00Z",
+            "completedAt": "2026-11-27T17:01:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH000",
+            "direction": "DEBIT",
+            "amount": "2500.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0012",
+              "accountNumberMasked": "**** **** 0012"
+            },
+            "createdAt": "2026-11-27T17:00:00Z",
+            "completedAt": "2026-11-27T17:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN20261128QA02TH000",
+      "query": {},
+      "status": 200,
+      "correlationId": "8976e8ad-f6b0-435a-be62-0e64513c232e",
+      "fromServiceWorker": false,
+      "result": {
+        "reference": "TXN20261128QA02TH000",
+        "direction": "DEBIT",
+        "amount": "2500.25",
+        "currency": "VND",
+        "status": "COMPLETED",
+        "counterparty": {
+          "displayName": "Tài khoản •0012",
+          "accountNumberMasked": "**** **** 0012"
+        },
+        "createdAt": "2026-11-27T17:00:00Z",
+        "completedAt": "2026-11-27T17:00:00Z",
+        "failedAt": null,
+        "hasFraudFlags": false,
+        "hasAccountNumber": false
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "a28c7667-36a8-4515-aef1-1ed8535e2f52",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN20261128QA02TH000",
+      "query": {},
+      "status": 200,
+      "correlationId": "da3faacd-7c55-4dff-99bd-57cc01c067a6",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "query": {
+        "page": "1",
+        "size": "20",
+        "accountId": "1",
+        "status": "COMPLETED",
+        "direction": "DEBIT",
+        "from": "2026-11-27T17:00:00.000Z",
+        "to": "2026-11-28T17:00:00.000Z",
+        "minAmount": "2500.25",
+        "maxAmount": "2521.25"
+      },
+      "status": 200,
+      "correlationId": "ff500423-b3e3-4a54-9ea4-719aad31e56e",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "8115868e-91c9-47ea-92d1-1ae2410770a9",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "89afa9aa-b57d-4f62-90be-1f477cbc0b06",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "query": {
+        "page": "1",
+        "size": "20",
+        "accountId": "1",
+        "status": "COMPLETED",
+        "direction": "DEBIT",
+        "from": "2026-11-27T17:00:00.000Z",
+        "to": "2026-11-28T17:00:00.000Z",
+        "minAmount": "2500.25",
+        "maxAmount": "2521.25"
+      },
+      "status": 200,
+      "correlationId": "e532723a-c983-4bf4-83c0-254860c59114",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "d4d457df-f341-4720-bcbd-9f55ec94a3e2",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02B-history-empty-and-missing",
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "query": {
+        "page": "0",
+        "size": "20"
+      },
+      "status": 200,
+      "correlationId": "0e36e15a-0356-411f-86f5-6ce7b029d596",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02B-history-empty-and-missing",
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "query": {
+        "page": "0",
+        "size": "20",
+        "accountId": "1",
+        "direction": "DEBIT",
+        "from": "2026-11-19T17:00:00.000Z",
+        "to": "2026-11-20T17:00:00.000Z",
+        "minAmount": "2500.25",
+        "maxAmount": "2521.25"
+      },
+      "status": 200,
+      "correlationId": "2951cdaa-e6ca-4d41-9d3a-90e5eefe52f1",
+      "fromServiceWorker": false,
+      "result": {
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 0,
+          "totalPages": 0,
+          "first": true,
+          "last": true
+        },
+        "asOf": "2026-11-29T15:58:37.964757084Z",
+        "items": []
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02B-history-empty-and-missing",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "fc1e6712-ab7a-4c9d-8f21-ccc474aba0d4",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02B-history-empty-and-missing",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN20261128QANOTFOUND00",
+      "query": {},
+      "status": 404,
+      "correlationId": "66ab7a00-c263-4965-991d-2dc4f1923a61, 66ab7a00-c263-4965-991d-2dc4f1923a61",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "TRANSFER_NOT_FOUND",
+        "correlationId": "66ab7a00-c263-4965-991d-2dc4f1923a61"
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02C-history-readonly-and-lookup",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "dc396357-3424-4006-afec-c248593a27df",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02C-history-readonly-and-lookup",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN66310424QEBGMBENXN85",
+      "query": {},
+      "status": 200,
+      "correlationId": "429ab82b-72cc-4e04-b9f2-6a3295ebc7ce",
+      "fromServiceWorker": false,
+      "result": {
+        "reference": "TXN66310424QEBGMBENXN85",
+        "direction": "DEBIT",
+        "amount": "12345.67",
+        "currency": "VND",
+        "status": "COMPLETED",
+        "counterparty": {
+          "displayName": "Tài khoản •0012",
+          "accountNumberMasked": "**** **** 0012"
+        },
+        "createdAt": "2026-11-29T15:56:10.550659Z",
+        "completedAt": "2026-11-29T15:56:10.665466Z",
+        "failedAt": null,
+        "hasFraudFlags": false,
+        "hasAccountNumber": false
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02C-history-readonly-and-lookup",
+      "method": "GET",
+      "path": "/api/v1/transfers/TXN66310424QEBGMBENXN85",
+      "query": {},
+      "status": 200,
+      "correlationId": "b23cdce6-08f1-4a1c-adc8-d01d3d4b559c",
+      "fromServiceWorker": false,
+      "result": {
+        "reference": "TXN66310424QEBGMBENXN85",
+        "amount": "12345.67",
+        "currency": "VND",
+        "status": "COMPLETED",
+        "createdAt": "2026-11-29T15:56:10.550659Z",
+        "completedAt": "2026-11-29T15:56:10.665466Z",
+        "failedAt": null,
+        "sourceAccount": {
+          "accountId": "1",
+          "accountNumberMasked": "**** **** 0011",
+          "accountNumberLast4": "0011"
+        },
+        "destinationAccount": {
+          "accountId": "2",
+          "accountNumberMasked": "**** **** 0012",
+          "accountNumberLast4": "0012"
+        },
+        "hasFraudFlags": false
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02C-history-readonly-and-lookup",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN66310424QEBGMBENXN85",
+      "query": {},
+      "status": 200,
+      "correlationId": "b630091b-3984-4a3e-a29c-501a4977c799",
+      "fromServiceWorker": false,
+      "trigger": "direct API check from Chrome",
+      "result": {
+        "reference": "TXN66310424QEBGMBENXN85",
+        "direction": "DEBIT",
+        "amount": "12345.67",
+        "currency": "VND",
+        "status": "COMPLETED",
+        "counterparty": {
+          "displayName": "Tài khoản •0012",
+          "accountNumberMasked": "**** **** 0012"
+        },
+        "createdAt": "2026-11-29T15:56:10.550659Z",
+        "completedAt": "2026-11-29T15:56:10.665466Z",
+        "failedAt": null,
+        "hasFraudFlags": false,
+        "hasAccountNumber": false
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "03A-03B-limits-A",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "5c126db2-8df1-495e-a96b-9da55597912b",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "03A-03B-limits-A",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "query": {},
+      "status": 200,
+      "correlationId": "1877cf2f-019c-4a50-8ee2-ce8cd04a7b62",
+      "fromServiceWorker": false,
+      "result": {
+        "customerId": "1",
+        "currency": "VND",
+        "usageDate": "2026-11-29",
+        "effectivePerTransactionLimit": "20000000.00",
+        "effectiveRemainingDaily": "49987654.33",
+        "asOf": "2026-11-29T15:58:39.091757106Z",
+        "items": [
+          {
+            "limitId": "1",
+            "scope": "CUSTOMER",
+            "accountId": null,
+            "perTransactionLimit": "20000000.00",
+            "dailyLimit": "50000000.00",
+            "usedToday": "12345.67",
+            "remainingDaily": "49987654.33",
+            "effectiveFrom": "2026-11-29T15:54:15.855379Z",
+            "effectiveTo": null,
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "03A-03B-limits-A",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "status": 200,
+      "correlationId": "f1615f08-c53f-4f76-be52-b0548de21b2e",
+      "fromServiceWorker": false,
+      "result": {
+        "customerId": "1",
+        "currency": "VND",
+        "usageDate": "2026-11-29",
+        "effectivePerTransactionLimit": "15000000.00",
+        "effectiveRemainingDaily": "24987654.33",
+        "asOf": "2026-11-29T15:58:39.600132179Z",
+        "items": [
+          {
+            "limitId": "1",
+            "scope": "CUSTOMER",
+            "accountId": null,
+            "perTransactionLimit": "20000000.00",
+            "dailyLimit": "50000000.00",
+            "usedToday": "12345.67",
+            "remainingDaily": "49987654.33",
+            "effectiveFrom": "2026-11-29T15:54:15.855379Z",
+            "effectiveTo": null,
+            "version": 1
+          },
+          {
+            "limitId": "3",
+            "scope": "ACCOUNT",
+            "accountId": "1",
+            "perTransactionLimit": "15000000.00",
+            "dailyLimit": "25000000.00",
+            "usedToday": "12345.67",
+            "remainingDaily": "24987654.33",
+            "effectiveFrom": "2026-11-29T15:56:09.222377Z",
+            "effectiveTo": null,
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "03A-03B-limits-A",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "2"
+      },
+      "status": 403,
+      "correlationId": "1c761c06-edfe-4b5d-8584-ee641c79e9c5, 1c761c06-edfe-4b5d-8584-ee641c79e9c5",
+      "fromServiceWorker": false,
+      "trigger": "direct API check from Chrome",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "correlationId": "1c761c06-edfe-4b5d-8584-ee641c79e9c5"
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "03A-03B-limits-A",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "abd17367-82a1-4377-ae37-c7ad638d0246",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "03A-03B-limits-A",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "query": {},
+      "status": 200,
+      "correlationId": "78011739-c2da-4f9a-bb03-2a67ac3152e0",
+      "fromServiceWorker": false,
+      "result": {
+        "customerId": "1",
+        "currency": "VND",
+        "usageDate": "2026-11-29",
+        "effectivePerTransactionLimit": "20000000.00",
+        "effectiveRemainingDaily": "49987654.33",
+        "asOf": "2026-11-29T15:58:40.045891386Z",
+        "items": [
+          {
+            "limitId": "1",
+            "scope": "CUSTOMER",
+            "accountId": null,
+            "perTransactionLimit": "20000000.00",
+            "dailyLimit": "50000000.00",
+            "usedToday": "12345.67",
+            "remainingDaily": "49987654.33",
+            "effectiveFrom": "2026-11-29T15:54:15.855379Z",
+            "effectiveTo": null,
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "03A-03B-limits-A",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "7659fe66-70ff-48ed-8c69-8e6df40bacd0",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01C-same-browser-actor-swap",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "6ba0a835-a094-401f-8221-920807f8f60b",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01C-same-browser-actor-swap",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "71c71403-bbd6-4ca7-9101-57d033fb3a03",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01C-same-browser-actor-swap",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "query": {},
+      "status": 204,
+      "correlationId": "ffd69366-b874-4587-8340-a90201ab5654",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01C-same-browser-actor-swap",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 401,
+      "correlationId": "63c2f2cb-3c98-47ab-a58c-2394e8c4c5f2",
+      "fromServiceWorker": false,
+      "trigger": "direct API check from Chrome",
+      "result": {
+        "code": "AUTH_SESSION_EXPIRED",
+        "correlationId": "63c2f2cb-3c98-47ab-a58c-2394e8c4c5f2"
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "01C-same-browser-actor-swap",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "query": {},
+      "status": 202,
+      "correlationId": "1b84a6fa-c8c8-444e-8a26-429e3bd76acc",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "01C-same-browser-actor-swap",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "query": {},
+      "status": 200,
+      "correlationId": "9f604cc9-433d-4c7b-b298-4b733e8b7211",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "01C-same-browser-actor-swap",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "d43b48b3-6910-4681-a3ca-c9046bef45df",
+      "fromServiceWorker": false,
+      "result": {
+        "asOf": "2026-11-29T15:58:41.135258646Z",
+        "items": [
+          {
+            "accountId": "2",
+            "accountNumberMasked": "**** **** 0012",
+            "accountNumberLast4": "0012",
+            "currency": "VND",
+            "status": "ACTIVE",
+            "availableBalance": "12345.67",
+            "ledgerBalance": "12345.67",
+            "asOf": "2026-11-29T15:58:41.135258646Z"
+          }
+        ]
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "01C-same-browser-actor-swap",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "1bfda082-33c5-47a3-afa4-29b94f671046",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "01C-same-browser-actor-swap",
+      "method": "GET",
+      "path": "/api/v1/accounts/1",
+      "query": {},
+      "status": 403,
+      "correlationId": "7bca1622-9303-40f2-b3be-22b60642b887, 7bca1622-9303-40f2-b3be-22b60642b887",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "correlationId": "7bca1622-9303-40f2-b3be-22b60642b887"
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "02B-receiver-and-foreign-history",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "6d44a651-dd76-4e24-add5-2087b048f77e",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "02B-receiver-and-foreign-history",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN66310424QEBGMBENXN85",
+      "query": {},
+      "status": 200,
+      "correlationId": "9348217f-e733-4715-b047-34682b496339",
+      "fromServiceWorker": false,
+      "result": {
+        "reference": "TXN66310424QEBGMBENXN85",
+        "direction": "CREDIT",
+        "amount": "12345.67",
+        "currency": "VND",
+        "status": "COMPLETED",
+        "counterparty": {
+          "displayName": "Tài khoản •0011",
+          "accountNumberMasked": "**** **** 0011"
+        },
+        "createdAt": "2026-11-29T15:56:10.550659Z",
+        "completedAt": "2026-11-29T15:56:10.665466Z",
+        "failedAt": null,
+        "hasFraudFlags": false,
+        "hasAccountNumber": false
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "02B-receiver-and-foreign-history",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "b5f6f227-1892-4fa2-81d1-a424c5a78d5c",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "02B-receiver-and-foreign-history",
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "query": {
+        "page": "0",
+        "size": "20"
+      },
+      "status": 200,
+      "correlationId": "ca1679e5-e58c-4488-9684-9d3f6c93e722",
+      "fromServiceWorker": false,
+      "result": {
+        "page": {
+          "number": 0,
+          "size": 20,
+          "totalElements": 29,
+          "totalPages": 2,
+          "first": true,
+          "last": false
+        },
+        "asOf": "2026-11-29T15:58:42.077035977Z",
+        "items": [
+          {
+            "reference": "TXN66310424QEBGMBENXN85",
+            "direction": "CREDIT",
+            "amount": "12345.67",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-29T15:56:10.550659Z",
+            "completedAt": "2026-11-29T15:56:10.665466Z"
+          },
+          {
+            "reference": "TXN20261128QA02THIGH",
+            "direction": "CREDIT",
+            "amount": "2500.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-28T17:00:00Z",
+            "completedAt": "2026-11-28T17:00:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TWAIT",
+            "direction": "CREDIT",
+            "amount": "2500.25",
+            "currency": "VND",
+            "status": "PENDING",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T18:03:00Z",
+            "completedAt": null
+          },
+          {
+            "reference": "TXN20261128QA02TFAIL",
+            "direction": "CREDIT",
+            "amount": "2500.25",
+            "currency": "VND",
+            "status": "FAILED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T18:02:00Z",
+            "completedAt": null
+          },
+          {
+            "reference": "TXN20261128QA02TMAX",
+            "direction": "CREDIT",
+            "amount": "2521.26",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T18:01:00Z",
+            "completedAt": "2026-11-27T18:01:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TMIN",
+            "direction": "CREDIT",
+            "amount": "2499.99",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T18:00:00Z",
+            "completedAt": "2026-11-27T18:00:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH021",
+            "direction": "CREDIT",
+            "amount": "2521.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T17:21:00Z",
+            "completedAt": "2026-11-27T17:21:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH020",
+            "direction": "CREDIT",
+            "amount": "2520.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T17:20:00Z",
+            "completedAt": "2026-11-27T17:20:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH019",
+            "direction": "CREDIT",
+            "amount": "2519.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T17:19:00Z",
+            "completedAt": "2026-11-27T17:19:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH018",
+            "direction": "CREDIT",
+            "amount": "2518.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T17:18:00Z",
+            "completedAt": "2026-11-27T17:18:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH017",
+            "direction": "CREDIT",
+            "amount": "2517.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T17:17:00Z",
+            "completedAt": "2026-11-27T17:17:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH016",
+            "direction": "CREDIT",
+            "amount": "2516.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T17:16:00Z",
+            "completedAt": "2026-11-27T17:16:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH015",
+            "direction": "CREDIT",
+            "amount": "2515.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T17:15:00Z",
+            "completedAt": "2026-11-27T17:15:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH014",
+            "direction": "CREDIT",
+            "amount": "2514.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T17:14:00Z",
+            "completedAt": "2026-11-27T17:14:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH013",
+            "direction": "CREDIT",
+            "amount": "2513.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T17:13:00Z",
+            "completedAt": "2026-11-27T17:13:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH012",
+            "direction": "CREDIT",
+            "amount": "2512.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T17:12:00Z",
+            "completedAt": "2026-11-27T17:12:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH011",
+            "direction": "CREDIT",
+            "amount": "2511.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T17:11:00Z",
+            "completedAt": "2026-11-27T17:11:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH010",
+            "direction": "CREDIT",
+            "amount": "2510.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T17:10:00Z",
+            "completedAt": "2026-11-27T17:10:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH009",
+            "direction": "CREDIT",
+            "amount": "2509.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T17:09:00Z",
+            "completedAt": "2026-11-27T17:09:00Z"
+          },
+          {
+            "reference": "TXN20261128QA02TH008",
+            "direction": "CREDIT",
+            "amount": "2508.25",
+            "currency": "VND",
+            "status": "COMPLETED",
+            "counterparty": {
+              "displayName": "Tài khoản •0011",
+              "accountNumberMasked": "**** **** 0011"
+            },
+            "createdAt": "2026-11-27T17:08:00Z",
+            "completedAt": "2026-11-27T17:08:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "02B-receiver-and-foreign-history",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "status": 200,
+      "correlationId": "01401c36-07fe-42d9-b52e-1b6a493b5caf",
+      "fromServiceWorker": false
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "02B-receiver-and-foreign-history",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN20261128QA02TFOREIGN",
+      "query": {},
+      "status": 403,
+      "correlationId": "8b4a78ca-6722-47c8-bff8-3d99c9d1a5f8, 8b4a78ca-6722-47c8-bff8-3d99c9d1a5f8",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "correlationId": "8b4a78ca-6722-47c8-bff8-3d99c9d1a5f8"
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "02B-receiver-and-foreign-history",
+      "method": "GET",
+      "path": "/api/v1/transfers/TXN20261128QA02TFOREIGN",
+      "query": {},
+      "status": 403,
+      "correlationId": "0f816316-9b06-4d1c-af6b-aacab3235b16, 0f816316-9b06-4d1c-af6b-aacab3235b16",
+      "fromServiceWorker": false,
+      "trigger": "direct API check from Chrome",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "correlationId": "0f816316-9b06-4d1c-af6b-aacab3235b16"
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "02B-receiver-and-foreign-history",
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "query": {
+        "accountId": "1"
+      },
+      "status": 403,
+      "correlationId": "27f974e5-f4ef-48c4-8913-ec0a3875b4dc, 27f974e5-f4ef-48c4-8913-ec0a3875b4dc",
+      "fromServiceWorker": false,
+      "trigger": "direct API check from Chrome",
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "correlationId": "27f974e5-f4ef-48c4-8913-ec0a3875b4dc"
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "03A-limits-B-actor",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "query": {},
+      "status": 200,
+      "correlationId": "9f900f68-df01-41a4-9550-8869f9f055eb",
+      "fromServiceWorker": false,
+      "result": {
+        "customerId": "2",
+        "currency": "VND",
+        "usageDate": "2026-11-29",
+        "effectivePerTransactionLimit": "20000000.00",
+        "effectiveRemainingDaily": "50000000.00",
+        "asOf": "2026-11-29T15:58:42.664215626Z",
+        "items": [
+          {
+            "limitId": "2",
+            "scope": "CUSTOMER",
+            "accountId": null,
+            "perTransactionLimit": "20000000.00",
+            "dailyLimit": "50000000.00",
+            "usedToday": "0.00",
+            "remainingDaily": "50000000.00",
+            "effectiveFrom": "2026-11-29T15:54:15.859115Z",
+            "effectiveTo": null,
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "03A-limits-B-actor",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "status": 200,
+      "correlationId": "54249650-efa3-4cc9-acb9-c294d2d90e29",
+      "fromServiceWorker": false
+    }
+  ],
+  "checks": [
+    {
+      "actor": "qa-sender",
+      "phase": "01A-dashboard-profile-detail",
+      "name": "dashboard A lists only seeded account",
+      "pass": true,
+      "observed": {
+        "actual": [
+          "1"
+        ],
+        "expected": [
+          "1"
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01A-dashboard-profile-detail",
+      "name": "dashboard A shows masked account, available Money and asOf",
+      "pass": true,
+      "observed": {
+        "mask": "**** **** 0011",
+        "moneyDisplayed": "49.987.654,33",
+        "asOfDisplayed": "22:58 29/11/26"
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01A-dashboard-profile-detail",
+      "name": "profile name, masked phone and email, ACTIVE in DOM",
+      "pass": true
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01A-dashboard-profile-detail",
+      "name": "detail owner matches authenticated profile",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "customerId": "1",
+          "status": "ACTIVE"
+        },
+        "expected": {
+          "customerId": "1",
+          "status": "ACTIVE"
+        }
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01A-dashboard-profile-detail",
+      "name": "detail available/ledger matches account list",
+      "pass": true,
+      "observed": {
+        "actual": [
+          "49987654.33",
+          "49987654.33"
+        ],
+        "expected": [
+          "49987654.33",
+          "49987654.33"
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01A-dashboard-profile-detail",
+      "name": "detail mask, owner ID, ACTIVE, asOf and Money DOM",
+      "pass": true
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01B-account-deep-link",
+      "name": "deep-link/reload HTTP and available",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "49987654.33"
+        ],
+        "expected": [
+          200,
+          "49987654.33"
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01B-account-deep-link",
+      "name": "deep-link/reload HTTP and available",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "49987654.33"
+        ],
+        "expected": [
+          200,
+          "49987654.33"
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01B-account-deep-link",
+      "name": "Bạn không có quyền xem dữ liệu này.",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01B-account-deep-link",
+      "name": "Không tìm thấy dữ liệu được yêu cầu.",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "ACCOUNT_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "ACCOUNT_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "name": "unfiltered returns terminal and pending rows",
+      "pass": true
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "name": "filter HTTP, count, 0-based page, refs sorted by createdAt DESC",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          22,
+          0,
+          [
+            "TXN20261128QA02TH021",
+            "TXN20261128QA02TH020",
+            "TXN20261128QA02TH019",
+            "TXN20261128QA02TH018",
+            "TXN20261128QA02TH017",
+            "TXN20261128QA02TH016",
+            "TXN20261128QA02TH015",
+            "TXN20261128QA02TH014",
+            "TXN20261128QA02TH013",
+            "TXN20261128QA02TH012",
+            "TXN20261128QA02TH011",
+            "TXN20261128QA02TH010",
+            "TXN20261128QA02TH009",
+            "TXN20261128QA02TH008",
+            "TXN20261128QA02TH007",
+            "TXN20261128QA02TH006",
+            "TXN20261128QA02TH005",
+            "TXN20261128QA02TH004",
+            "TXN20261128QA02TH003",
+            "TXN20261128QA02TH002"
+          ]
+        ],
+        "expected": [
+          200,
+          22,
+          0,
+          [
+            "TXN20261128QA02TH021",
+            "TXN20261128QA02TH020",
+            "TXN20261128QA02TH019",
+            "TXN20261128QA02TH018",
+            "TXN20261128QA02TH017",
+            "TXN20261128QA02TH016",
+            "TXN20261128QA02TH015",
+            "TXN20261128QA02TH014",
+            "TXN20261128QA02TH013",
+            "TXN20261128QA02TH012",
+            "TXN20261128QA02TH011",
+            "TXN20261128QA02TH010",
+            "TXN20261128QA02TH009",
+            "TXN20261128QA02TH008",
+            "TXN20261128QA02TH007",
+            "TXN20261128QA02TH006",
+            "TXN20261128QA02TH005",
+            "TXN20261128QA02TH004",
+            "TXN20261128QA02TH003",
+            "TXN20261128QA02TH002"
+          ]
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "name": "local dates converted to UTC inclusive/exclusive and Money serialized",
+      "pass": true,
+      "observed": {
+        "actual": [
+          "2026-11-27T17:00:00.000Z",
+          "2026-11-28T17:00:00.000Z",
+          "2500.25",
+          "2521.25"
+        ],
+        "expected": [
+          "2026-11-27T17:00:00.000Z",
+          "2026-11-28T17:00:00.000Z",
+          "2500.25",
+          "2521.25"
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "name": "first row shows masked party, time, amount, direction and state",
+      "pass": true
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "name": "page 2 includes inclusive lower boundary and excludes lower neighbor",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          1,
+          [
+            "TXN20261128QA02TH001",
+            "TXN20261128QA02TH000"
+          ]
+        ],
+        "expected": [
+          200,
+          1,
+          [
+            "TXN20261128QA02TH001",
+            "TXN20261128QA02TH000"
+          ]
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "name": "transaction detail matches selected reference, amount, status, direction and mask",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "TXN20261128QA02TH000",
+          "2500.25",
+          "COMPLETED",
+          "DEBIT",
+          {
+            "displayName": "Tài khoản •0012",
+            "accountNumberMasked": "**** **** 0012"
+          }
+        ],
+        "expected": [
+          200,
+          "TXN20261128QA02TH000",
+          "2500.25",
+          "COMPLETED",
+          "DEBIT",
+          {
+            "displayName": "Tài khoản •0012",
+            "accountNumberMasked": "**** **** 0012"
+          }
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "name": "details visible with local midnight, money and reference",
+      "pass": true,
+      "observed": {
+        "createdAt": "2026-11-27T17:00:00Z",
+        "displayed": "00:00 28/11/26"
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "name": "reload retains detail reference",
+      "pass": true,
+      "observed": {
+        "actual": true,
+        "expected": true
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02A-history-filter-page-detail",
+      "name": "Back retains filter and page 2",
+      "pass": true,
+      "observed": {
+        "actual": [
+          [
+            "page",
+            "1"
+          ],
+          [
+            "status",
+            "COMPLETED"
+          ]
+        ],
+        "expected": [
+          [
+            "page",
+            "1"
+          ],
+          [
+            "status",
+            "COMPLETED"
+          ]
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02B-history-empty-and-missing",
+      "name": "empty interval is 200 with 0 items and reset page",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          0,
+          0
+        ],
+        "expected": [
+          200,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02B-history-empty-and-missing",
+      "name": "missing transaction",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "TRANSFER_NOT_FOUND"
+        ],
+        "expected": [
+          404,
+          "TRANSFER_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02C-history-readonly-and-lookup",
+      "name": "detail exposes no edit/delete action",
+      "pass": true,
+      "observed": {
+        "buttons": [
+          "Về lịch sử"
+        ],
+        "links": []
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02C-history-readonly-and-lookup",
+      "name": "reference lookup returns original amount, status, reference, times and masked accounts",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "12345.67",
+          "COMPLETED",
+          "TXN66310424QEBGMBENXN85",
+          "2026-11-29T15:56:10.550659Z",
+          "2026-11-29T15:56:10.665466Z",
+          "**** **** 0011",
+          "**** **** 0012",
+          false
+        ],
+        "expected": [
+          200,
+          "12345.67",
+          "COMPLETED",
+          "TXN66310424QEBGMBENXN85",
+          "2026-11-29T15:56:10.550659Z",
+          "2026-11-29T15:56:10.665466Z",
+          "**** **** 0011",
+          "**** **** 0012",
+          false
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "02C-history-readonly-and-lookup",
+      "name": "transaction projection is unchanged after history and lookup",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "reference": "TXN66310424QEBGMBENXN85",
+          "direction": "DEBIT",
+          "amount": "12345.67",
+          "currency": "VND",
+          "status": "COMPLETED",
+          "counterparty": {
+            "displayName": "Tài khoản •0012",
+            "accountNumberMasked": "**** **** 0012"
+          },
+          "createdAt": "2026-11-29T15:56:10.550659Z",
+          "completedAt": "2026-11-29T15:56:10.665466Z",
+          "failedAt": null
+        },
+        "expected": {
+          "reference": "TXN66310424QEBGMBENXN85",
+          "direction": "DEBIT",
+          "amount": "12345.67",
+          "currency": "VND",
+          "status": "COMPLETED",
+          "counterparty": {
+            "displayName": "Tài khoản •0012",
+            "accountNumberMasked": "**** **** 0012"
+          },
+          "createdAt": "2026-11-29T15:56:10.550659Z",
+          "completedAt": "2026-11-29T15:56:10.665466Z",
+          "failedAt": null
+        }
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "03A-03B-limits-A",
+      "name": "A customer-only config and real same-day usage",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "1",
+          "20000000.00",
+          "49987654.33",
+          [
+            [
+              "CUSTOMER",
+              "50000000.00",
+              "12345.67",
+              "49987654.33"
+            ]
+          ]
+        ],
+        "expected": [
+          200,
+          "1",
+          "20000000.00",
+          "49987654.33",
+          [
+            [
+              "CUSTOMER",
+              "50000000.00",
+              "12345.67",
+              "49987654.33"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "03A-03B-limits-A",
+      "name": "UI renders current, daily, used, remaining, business day and snapshot",
+      "pass": true
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "03A-03B-limits-A",
+      "name": "account override is stricter, with customer and account usage",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "15000000.00",
+          "24987654.33",
+          [
+            [
+              "ACCOUNT",
+              "12345.67",
+              "24987654.33"
+            ],
+            [
+              "CUSTOMER",
+              "12345.67",
+              "49987654.33"
+            ]
+          ]
+        ],
+        "expected": [
+          200,
+          "15000000.00",
+          "24987654.33",
+          [
+            [
+              "ACCOUNT",
+              "12345.67",
+              "24987654.33"
+            ],
+            [
+              "CUSTOMER",
+              "12345.67",
+              "49987654.33"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "03A-03B-limits-A",
+      "name": "scoped limit displayed in account panel",
+      "pass": true
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "03A-03B-limits-A",
+      "name": "BE denies foreign limits account",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "03A-03B-limits-A",
+      "name": "reload defaults to A customer scope, retaining BE usage",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "1",
+          "49987654.33"
+        ],
+        "expected": [
+          200,
+          "1",
+          "49987654.33"
+        ]
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "03A-03B-limits-A",
+      "name": "usageDate is the business date of asOf",
+      "pass": true,
+      "observed": {
+        "actual": "2026-11-29",
+        "expected": "2026-11-29"
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01C-same-browser-actor-swap",
+      "name": "logout HTTP 204",
+      "pass": true,
+      "observed": {
+        "actual": 204,
+        "expected": 204
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01C-same-browser-actor-swap",
+      "name": "old browser session unavailable after logout",
+      "pass": true,
+      "observed": {
+        "actual": 401,
+        "expected": 401
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "01C-same-browser-actor-swap",
+      "name": "DB_SESSION cookie gone after logout",
+      "pass": true,
+      "observed": {
+        "actual": false,
+        "expected": false
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "01C-same-browser-actor-swap",
+      "name": "dashboard B list is scoped to own account",
+      "pass": true,
+      "observed": {
+        "actual": [
+          [
+            "2",
+            "12345.67"
+          ]
+        ],
+        "expected": [
+          [
+            "2",
+            "12345.67"
+          ]
+        ]
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "01C-same-browser-actor-swap",
+      "name": "dashboard B does not render A account, balance or label",
+      "pass": true
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "01C-same-browser-actor-swap",
+      "name": "B reopens A deep-link and BE denies",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "01C-same-browser-actor-swap",
+      "name": "A account never rendered on B forbidden screen",
+      "pass": true
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "02B-receiver-and-foreign-history",
+      "name": "receiver credit view mirrors sender debit for shared transfer",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "CREDIT",
+          "12345.67",
+          "**** **** 0011",
+          "DEBIT",
+          "**** **** 0012"
+        ],
+        "expected": [
+          200,
+          "CREDIT",
+          "12345.67",
+          "**** **** 0011",
+          "DEBIT",
+          "**** **** 0012"
+        ]
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "02B-receiver-and-foreign-history",
+      "name": "receiver UI shows Credit and masked sender",
+      "pass": true
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "02B-receiver-and-foreign-history",
+      "name": "B list excludes transfer between A and third account",
+      "pass": true
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "02B-receiver-and-foreign-history",
+      "name": "foreign transaction exists for A but B is forbidden",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "02B-receiver-and-foreign-history",
+      "name": "foreign transfer GET forbidden",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "AUTH_FORBIDDEN"
+        ],
+        "expected": [
+          403,
+          "AUTH_FORBIDDEN"
+        ]
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "02B-receiver-and-foreign-history",
+      "name": "foreign account filter forbidden",
+      "pass": true,
+      "observed": {
+        "actual": 403,
+        "expected": 403
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "03A-limits-B-actor",
+      "name": "B limits use its own customer, zero outgoing usage and original configured limits",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "2",
+          "50000000.00",
+          [
+            "0.00"
+          ]
+        ],
+        "expected": [
+          200,
+          "2",
+          "50000000.00",
+          [
+            "0.00"
+          ]
+        ]
+      }
+    }
+  ],
+  "failures": [],
+  "pageErrors": []
+}

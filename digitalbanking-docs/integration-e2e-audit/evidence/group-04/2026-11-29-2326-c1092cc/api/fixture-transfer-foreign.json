@@ -1,0 +1,23 @@
+{
+  "status": 201,
+  "httpCorrelationId": "6ab8bdae-ef34-4220-af9f-b0765413b583",
+  "receipt": {
+    "reference": "TXN50912543LHU0KO098EQE",
+    "status": "COMPLETED",
+    "amount": "100.01",
+    "currency": "VND",
+    "sourceAccount": {
+      "accountId": "1",
+      "accountNumberLast4": "0011",
+      "accountNumberMasked": "**** **** 0011"
+    },
+    "destinationAccount": {
+      "accountId": "3",
+      "accountNumberLast4": "0013",
+      "accountNumberMasked": "**** **** 0013"
+    },
+    "createdAt": "2026-11-29T16:29:09.733784Z",
+    "completedAt": "2026-11-29T16:29:09.758247Z",
+    "correlationId": "6ab8bdae-ef34-4220-af9f-b0765413b583"
+  }
+}

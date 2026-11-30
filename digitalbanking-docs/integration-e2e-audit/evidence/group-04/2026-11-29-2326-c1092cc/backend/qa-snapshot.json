@@ -1,0 +1,234 @@
+{
+  "before": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetType": "CUSTOMER",
+        "targetId": "1",
+        "status": "PENDING",
+        "maker": "9000000000000021",
+        "checker": null,
+        "createdAt": "2026-11-29T16:27:35.295354+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "2",
+        "type": "ROLE_CHANGE",
+        "targetType": "APP_USER",
+        "targetId": "9000000000000012",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:26:35.295354+00:00",
+        "decidedAt": "2026-11-29T16:28:35.295354+00:00",
+        "appliedAt": "2026-11-29T16:28:35.295354+00:00"
+      },
+      {
+        "id": "3",
+        "type": "LIMIT_CHANGE",
+        "targetType": "CUSTOMER",
+        "targetId": "2",
+        "status": "PENDING",
+        "maker": "9000000000000022",
+        "checker": null,
+        "createdAt": "2026-11-29T16:25:35.295354+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "ROLE_CHANGE",
+        "targetType": "APP_USER",
+        "targetId": "9000000000000012",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:24:35.295354+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "5",
+        "type": "LIMIT_CHANGE",
+        "targetType": "CUSTOMER",
+        "targetId": "1",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:23:35.295354+00:00",
+        "decidedAt": "2026-11-29T16:28:35.295354+00:00",
+        "appliedAt": "2026-11-29T16:28:35.295354+00:00"
+      }
+    ],
+    "accounts": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "maskTail": "0011",
+        "available": "49997549.74",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "maskTail": "0012",
+        "available": "2350.25",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "maskTail": "0013",
+        "available": "100.01",
+        "status": "ACTIVE"
+      }
+    ],
+    "transactions": [
+      {
+        "reference": "TXN1267739380E9ZFXQHJWE",
+        "status": "COMPLETED",
+        "amount": "2350.25",
+        "sourceId": "1",
+        "destinationId": "2"
+      },
+      {
+        "reference": "TXN50912543LHU0KO098EQE",
+        "status": "COMPLETED",
+        "amount": "100.01",
+        "sourceId": "1",
+        "destinationId": "3"
+      }
+    ],
+    "digest": {
+      "approval": "eb51f6012dff84c23a6eea9ded07183c",
+      "transfer": "a76e9a76985404cd3e38bcd09440f446",
+      "account": "b4e0500dc97f9a6e46729acd9ab160ef",
+      "ledger": "801e52d638ed01ff849e175f182c78b5"
+    }
+  },
+  "checkerVariant": {
+    "addedChecker": "qa-maker",
+    "role": "OPERATIONS",
+    "permissions": [
+      "ACCOUNT_READ",
+      "AUDIT_READ",
+      "CUSTOMER_READ",
+      "FRAUD_REVIEW",
+      "LIMIT_MAKER",
+      "TRANSACTION_READ"
+    ]
+  },
+  "after": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetType": "CUSTOMER",
+        "targetId": "1",
+        "status": "PENDING",
+        "maker": "9000000000000021",
+        "checker": null,
+        "createdAt": "2026-11-29T16:27:35.295354+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "2",
+        "type": "ROLE_CHANGE",
+        "targetType": "APP_USER",
+        "targetId": "9000000000000012",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:26:35.295354+00:00",
+        "decidedAt": "2026-11-29T16:28:35.295354+00:00",
+        "appliedAt": "2026-11-29T16:28:35.295354+00:00"
+      },
+      {
+        "id": "3",
+        "type": "LIMIT_CHANGE",
+        "targetType": "CUSTOMER",
+        "targetId": "2",
+        "status": "PENDING",
+        "maker": "9000000000000022",
+        "checker": null,
+        "createdAt": "2026-11-29T16:25:35.295354+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "ROLE_CHANGE",
+        "targetType": "APP_USER",
+        "targetId": "9000000000000012",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:24:35.295354+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "5",
+        "type": "LIMIT_CHANGE",
+        "targetType": "CUSTOMER",
+        "targetId": "1",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:23:35.295354+00:00",
+        "decidedAt": "2026-11-29T16:28:35.295354+00:00",
+        "appliedAt": "2026-11-29T16:28:35.295354+00:00"
+      }
+    ],
+    "accounts": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "maskTail": "0011",
+        "available": "49997549.74",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "maskTail": "0012",
+        "available": "2350.25",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "maskTail": "0013",
+        "available": "100.01",
+        "status": "ACTIVE"
+      }
+    ],
+    "transactions": [
+      {
+        "reference": "TXN1267739380E9ZFXQHJWE",
+        "status": "COMPLETED",
+        "amount": "2350.25",
+        "sourceId": "1",
+        "destinationId": "2"
+      },
+      {
+        "reference": "TXN50912543LHU0KO098EQE",
+        "status": "COMPLETED",
+        "amount": "100.01",
+        "sourceId": "1",
+        "destinationId": "3"
+      }
+    ],
+    "digest": {
+      "approval": "eb51f6012dff84c23a6eea9ded07183c",
+      "transfer": "a76e9a76985404cd3e38bcd09440f446",
+      "account": "b4e0500dc97f9a6e46729acd9ab160ef",
+      "ledger": "801e52d638ed01ff849e175f182c78b5"
+    }
+  }
+}

@@ -1,0 +1,1134 @@
+{
+  "browser.json": {
+    "browserRequests": 62,
+    "matchedStatusAndMethod": 62,
+    "rows": [
+      {
+        "actor": "qa-sender",
+        "phase": "01A-dashboard-profile-detail",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 401,
+        "correlationId": "e835d6e4-aeb5-46f6-8cb2-f66e33dccae9",
+        "normalizedCorrelationId": "e835d6e4-aeb5-46f6-8cb2-f66e33dccae9",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:33.102Z",
+          "method": "GET",
+          "route": "UNMATCHED",
+          "status": 401,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01A-dashboard-profile-detail",
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "status": 202,
+        "correlationId": "7bb38b27-0e83-4a0c-b9e6-97a333f77e49",
+        "normalizedCorrelationId": "7bb38b27-0e83-4a0c-b9e6-97a333f77e49",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:33.698Z",
+          "method": "POST",
+          "route": "/api/v1/auth/login",
+          "status": 202,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01A-dashboard-profile-detail",
+        "method": "POST",
+        "path": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "correlationId": "0fcb7367-64a6-41ba-8ffb-0fa5e8534f71",
+        "normalizedCorrelationId": "0fcb7367-64a6-41ba-8ffb-0fa5e8534f71",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:33.956Z",
+          "method": "POST",
+          "route": "/api/v1/auth/otp/verify",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01A-dashboard-profile-detail",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "6677650c-f523-4e25-81a4-66da014e2241",
+        "normalizedCorrelationId": "6677650c-f523-4e25-81a4-66da014e2241",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:33.994Z",
+          "method": "GET",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01A-dashboard-profile-detail",
+        "method": "GET",
+        "path": "/api/v1/customers/me",
+        "status": 200,
+        "correlationId": "03bf04fb-5198-4d76-ac92-1fe2313273b0",
+        "normalizedCorrelationId": "03bf04fb-5198-4d76-ac92-1fe2313273b0",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:34.188Z",
+          "method": "GET",
+          "route": "/api/v1/customers/me",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01A-dashboard-profile-detail",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "a9ab5f0a-ee3c-4533-8d67-3cbff5931817",
+        "normalizedCorrelationId": "a9ab5f0a-ee3c-4533-8d67-3cbff5931817",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:34.318Z",
+          "method": "GET",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01A-dashboard-profile-detail",
+        "method": "GET",
+        "path": "/api/v1/accounts/1",
+        "status": 200,
+        "correlationId": "31aab937-a48e-4df5-90a7-d04fdad28046",
+        "normalizedCorrelationId": "31aab937-a48e-4df5-90a7-d04fdad28046",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:34.379Z",
+          "method": "GET",
+          "route": "/api/v1/accounts/{accountId}",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01B-account-deep-link",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "fa990bca-523a-4886-9672-2fdec494ea42",
+        "normalizedCorrelationId": "fa990bca-523a-4886-9672-2fdec494ea42",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:34.714Z",
+          "method": "GET",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01B-account-deep-link",
+        "method": "GET",
+        "path": "/api/v1/accounts/1",
+        "status": 200,
+        "correlationId": "646e1fbc-8c49-439b-be53-5bb9818361b0",
+        "normalizedCorrelationId": "646e1fbc-8c49-439b-be53-5bb9818361b0",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:34.751Z",
+          "method": "GET",
+          "route": "/api/v1/accounts/{accountId}",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01B-account-deep-link",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "6f0837bf-9c93-4792-9603-ebc4e39e8465",
+        "normalizedCorrelationId": "6f0837bf-9c93-4792-9603-ebc4e39e8465",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:35.010Z",
+          "method": "GET",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01B-account-deep-link",
+        "method": "GET",
+        "path": "/api/v1/accounts/1",
+        "status": 200,
+        "correlationId": "bb50af43-4b3b-47be-924e-e6f3a457589e",
+        "normalizedCorrelationId": "bb50af43-4b3b-47be-924e-e6f3a457589e",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:35.047Z",
+          "method": "GET",
+          "route": "/api/v1/accounts/{accountId}",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01B-account-deep-link",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "f2664333-98a9-491e-858b-daf5d6885c3e",
+        "normalizedCorrelationId": "f2664333-98a9-491e-858b-daf5d6885c3e",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:35.398Z",
+          "method": "GET",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01B-account-deep-link",
+        "method": "GET",
+        "path": "/api/v1/accounts/2",
+        "status": 403,
+        "correlationId": "01cb3d8b-7e89-49af-9b94-3e5e92cbb24c, 01cb3d8b-7e89-49af-9b94-3e5e92cbb24c",
+        "normalizedCorrelationId": "01cb3d8b-7e89-49af-9b94-3e5e92cbb24c",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:35.449Z",
+          "method": "GET",
+          "route": "/api/v1/accounts/{accountId}",
+          "status": 403,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01B-account-deep-link",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "fdbcded5-2bd1-4cba-8236-2b8b175478e3",
+        "normalizedCorrelationId": "fdbcded5-2bd1-4cba-8236-2b8b175478e3",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:35.804Z",
+          "method": "GET",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01B-account-deep-link",
+        "method": "GET",
+        "path": "/api/v1/accounts/9000000000000999",
+        "status": 404,
+        "correlationId": "86746ac4-8491-4f59-9c48-069a3917a1c2, 86746ac4-8491-4f59-9c48-069a3917a1c2",
+        "normalizedCorrelationId": "86746ac4-8491-4f59-9c48-069a3917a1c2",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:35.843Z",
+          "method": "GET",
+          "route": "/api/v1/accounts/{accountId}",
+          "status": 404,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02A-history-filter-page-detail",
+        "method": "GET",
+        "path": "/api/v1/transactions",
+        "status": 200,
+        "correlationId": "23e4f076-0738-4836-b652-3e1a287c70e2",
+        "normalizedCorrelationId": "23e4f076-0738-4836-b652-3e1a287c70e2",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:35.999Z",
+          "method": "GET",
+          "route": "/api/v1/transactions",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02A-history-filter-page-detail",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "39e25040-14ab-4338-899d-53474f8db9af",
+        "normalizedCorrelationId": "39e25040-14ab-4338-899d-53474f8db9af",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:36.003Z",
+          "method": "GET",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02A-history-filter-page-detail",
+        "method": "GET",
+        "path": "/api/v1/transactions",
+        "status": 200,
+        "correlationId": "ae4776a7-df51-4442-bd2b-502c79135cd3",
+        "normalizedCorrelationId": "ae4776a7-df51-4442-bd2b-502c79135cd3",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:36.506Z",
+          "method": "GET",
+          "route": "/api/v1/transactions",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02A-history-filter-page-detail",
+        "method": "GET",
+        "path": "/api/v1/transactions",
+        "status": 200,
+        "correlationId": "905ab8d6-1163-4def-88d7-88c3fb7812c2",
+        "normalizedCorrelationId": "905ab8d6-1163-4def-88d7-88c3fb7812c2",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:36.725Z",
+          "method": "GET",
+          "route": "/api/v1/transactions",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02A-history-filter-page-detail",
+        "method": "GET",
+        "path": "/api/v1/transactions",
+        "status": 200,
+        "correlationId": "f209a05b-5a66-4e53-99bd-679e0fe116d8",
+        "normalizedCorrelationId": "f209a05b-5a66-4e53-99bd-679e0fe116d8",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:36.907Z",
+          "method": "GET",
+          "route": "/api/v1/transactions",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02A-history-filter-page-detail",
+        "method": "GET",
+        "path": "/api/v1/transactions/TXN20261128QA02TH000",
+        "status": 200,
+        "correlationId": "8976e8ad-f6b0-435a-be62-0e64513c232e",
+        "normalizedCorrelationId": "8976e8ad-f6b0-435a-be62-0e64513c232e",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:37.052Z",
+          "method": "GET",
+          "route": "/api/v1/transactions/{reference}",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02A-history-filter-page-detail",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "a28c7667-36a8-4515-aef1-1ed8535e2f52",
+        "normalizedCorrelationId": "a28c7667-36a8-4515-aef1-1ed8535e2f52",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:37.325Z",
+          "method": "GET",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02A-history-filter-page-detail",
+        "method": "GET",
+        "path": "/api/v1/transactions/TXN20261128QA02TH000",
+        "status": 200,
+        "correlationId": "da3faacd-7c55-4dff-99bd-57cc01c067a6",
+        "normalizedCorrelationId": "da3faacd-7c55-4dff-99bd-57cc01c067a6",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:37.365Z",
+          "method": "GET",
+          "route": "/api/v1/transactions/{reference}",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02A-history-filter-page-detail",
+        "method": "GET",
+        "path": "/api/v1/transactions",
+        "status": 200,
+        "correlationId": "ff500423-b3e3-4a54-9ea4-719aad31e56e",
+        "normalizedCorrelationId": "ff500423-b3e3-4a54-9ea4-719aad31e56e",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:37.448Z",
+          "method": "GET",
+          "route": "/api/v1/transactions",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02A-history-filter-page-detail",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "8115868e-91c9-47ea-92d1-1ae2410770a9",
+        "normalizedCorrelationId": "8115868e-91c9-47ea-92d1-1ae2410770a9",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:37.451Z",
+          "method": "GET",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02A-history-filter-page-detail",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "89afa9aa-b57d-4f62-90be-1f477cbc0b06",
+        "normalizedCorrelationId": "89afa9aa-b57d-4f62-90be-1f477cbc0b06",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:37.659Z",
+          "method": "GET",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02A-history-filter-page-detail",
+        "method": "GET",
+        "path": "/api/v1/transactions",
+        "status": 200,
+        "correlationId": "e532723a-c983-4bf4-83c0-254860c59114",
+        "normalizedCorrelationId": "e532723a-c983-4bf4-83c0-254860c59114",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:37.711Z",
+          "method": "GET",
+          "route": "/api/v1/transactions",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02A-history-filter-page-detail",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "d4d457df-f341-4720-bcbd-9f55ec94a3e2",
+        "normalizedCorrelationId": "d4d457df-f341-4720-bcbd-9f55ec94a3e2",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:37.713Z",
+          "method": "GET",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02B-history-empty-and-missing",
+        "method": "GET",
+        "path": "/api/v1/transactions",
+        "status": 200,
+        "correlationId": "0e36e15a-0356-411f-86f5-6ce7b029d596",
+        "normalizedCorrelationId": "0e36e15a-0356-411f-86f5-6ce7b029d596",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:37.902Z",
+          "method": "GET",
+          "route": "/api/v1/transactions",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02B-history-empty-and-missing",
+        "method": "GET",
+        "path": "/api/v1/transactions",
+        "status": 200,
+        "correlationId": "2951cdaa-e6ca-4d41-9d3a-90e5eefe52f1",
+        "normalizedCorrelationId": "2951cdaa-e6ca-4d41-9d3a-90e5eefe52f1",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:37.968Z",
+          "method": "GET",
+          "route": "/api/v1/transactions",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02B-history-empty-and-missing",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "fc1e6712-ab7a-4c9d-8f21-ccc474aba0d4",
+        "normalizedCorrelationId": "fc1e6712-ab7a-4c9d-8f21-ccc474aba0d4",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:38.247Z",
+          "method": "GET",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02B-history-empty-and-missing",
+        "method": "GET",
+        "path": "/api/v1/transactions/TXN20261128QANOTFOUND00",
+        "status": 404,
+        "correlationId": "66ab7a00-c263-4965-991d-2dc4f1923a61, 66ab7a00-c263-4965-991d-2dc4f1923a61",
+        "normalizedCorrelationId": "66ab7a00-c263-4965-991d-2dc4f1923a61",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:38.313Z",
+          "method": "GET",
+          "route": "/api/v1/transactions/{reference}",
+          "status": 404,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02C-history-readonly-and-lookup",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "dc396357-3424-4006-afec-c248593a27df",
+        "normalizedCorrelationId": "dc396357-3424-4006-afec-c248593a27df",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:38.646Z",
+          "method": "GET",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02C-history-readonly-and-lookup",
+        "method": "GET",
+        "path": "/api/v1/transactions/TXN66310424QEBGMBENXN85",
+        "status": 200,
+        "correlationId": "429ab82b-72cc-4e04-b9f2-6a3295ebc7ce",
+        "normalizedCorrelationId": "429ab82b-72cc-4e04-b9f2-6a3295ebc7ce",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:38.685Z",
+          "method": "GET",
+          "route": "/api/v1/transactions/{reference}",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02C-history-readonly-and-lookup",
+        "method": "GET",
+        "path": "/api/v1/transfers/TXN66310424QEBGMBENXN85",
+        "status": 200,
+        "correlationId": "b23cdce6-08f1-4a1c-adc8-d01d3d4b559c",
+        "normalizedCorrelationId": "b23cdce6-08f1-4a1c-adc8-d01d3d4b559c",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:38.913Z",
+          "method": "GET",
+          "route": "/api/v1/transfers/{reference}",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "02C-history-readonly-and-lookup",
+        "method": "GET",
+        "path": "/api/v1/transactions/TXN66310424QEBGMBENXN85",
+        "status": 200,
+        "correlationId": "b630091b-3984-4a3e-a29c-501a4977c799",
+        "normalizedCorrelationId": "b630091b-3984-4a3e-a29c-501a4977c799",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:39.001Z",
+          "method": "GET",
+          "route": "/api/v1/transactions/{reference}",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "03A-03B-limits-A",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "5c126db2-8df1-495e-a96b-9da55597912b",
+        "normalizedCorrelationId": "5c126db2-8df1-495e-a96b-9da55597912b",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:39.088Z",
+          "method": "GET",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "03A-03B-limits-A",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "1877cf2f-019c-4a50-8ee2-ce8cd04a7b62",
+        "normalizedCorrelationId": "1877cf2f-019c-4a50-8ee2-ce8cd04a7b62",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:39.117Z",
+          "method": "GET",
+          "route": "/api/v1/limits",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "03A-03B-limits-A",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "f1615f08-c53f-4f76-be52-b0548de21b2e",
+        "normalizedCorrelationId": "f1615f08-c53f-4f76-be52-b0548de21b2e",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:39.603Z",
+          "method": "GET",
+          "route": "/api/v1/limits",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "03A-03B-limits-A",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 403,
+        "correlationId": "1c761c06-edfe-4b5d-8584-ee641c79e9c5, 1c761c06-edfe-4b5d-8584-ee641c79e9c5",
+        "normalizedCorrelationId": "1c761c06-edfe-4b5d-8584-ee641c79e9c5",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:39.814Z",
+          "method": "GET",
+          "route": "/api/v1/limits",
+          "status": 403,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "03A-03B-limits-A",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "abd17367-82a1-4377-ae37-c7ad638d0246",
+        "normalizedCorrelationId": "abd17367-82a1-4377-ae37-c7ad638d0246",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:40.001Z",
+          "method": "GET",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "03A-03B-limits-A",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "78011739-c2da-4f9a-bb03-2a67ac3152e0",
+        "normalizedCorrelationId": "78011739-c2da-4f9a-bb03-2a67ac3152e0",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:40.048Z",
+          "method": "GET",
+          "route": "/api/v1/limits",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "03A-03B-limits-A",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "7659fe66-70ff-48ed-8c69-8e6df40bacd0",
+        "normalizedCorrelationId": "7659fe66-70ff-48ed-8c69-8e6df40bacd0",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:40.060Z",
+          "method": "GET",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01C-same-browser-actor-swap",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "6ba0a835-a094-401f-8221-920807f8f60b",
+        "normalizedCorrelationId": "6ba0a835-a094-401f-8221-920807f8f60b",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:40.268Z",
+          "method": "GET",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01C-same-browser-actor-swap",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "71c71403-bbd6-4ca7-9101-57d033fb3a03",
+        "normalizedCorrelationId": "71c71403-bbd6-4ca7-9101-57d033fb3a03",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:40.304Z",
+          "method": "GET",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01C-same-browser-actor-swap",
+        "method": "POST",
+        "path": "/api/v1/auth/logout",
+        "status": 204,
+        "correlationId": "ffd69366-b874-4587-8340-a90201ab5654",
+        "normalizedCorrelationId": "ffd69366-b874-4587-8340-a90201ab5654",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:40.382Z",
+          "method": "POST",
+          "route": "/api/v1/auth/logout",
+          "status": 204,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-sender",
+        "phase": "01C-same-browser-actor-swap",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 401,
+        "correlationId": "63c2f2cb-3c98-47ab-a58c-2394e8c4c5f2",
+        "normalizedCorrelationId": "63c2f2cb-3c98-47ab-a58c-2394e8c4c5f2",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:40.433Z",
+          "method": "GET",
+          "route": "UNMATCHED",
+          "status": 401,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "01C-same-browser-actor-swap",
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "status": 202,
+        "correlationId": "1b84a6fa-c8c8-444e-8a26-429e3bd76acc",
+        "normalizedCorrelationId": "1b84a6fa-c8c8-444e-8a26-429e3bd76acc",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:40.861Z",
+          "method": "POST",
+          "route": "/api/v1/auth/login",
+          "status": 202,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "01C-same-browser-actor-swap",
+        "method": "POST",
+        "path": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "correlationId": "9f604cc9-433d-4c7b-b298-4b733e8b7211",
+        "normalizedCorrelationId": "9f604cc9-433d-4c7b-b298-4b733e8b7211",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:41.105Z",
+          "method": "POST",
+          "route": "/api/v1/auth/otp/verify",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "01C-same-browser-actor-swap",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "d43b48b3-6910-4681-a3ca-c9046bef45df",
+        "normalizedCorrelationId": "d43b48b3-6910-4681-a3ca-c9046bef45df",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:41.137Z",
+          "method": "GET",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "01C-same-browser-actor-swap",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "1bfda082-33c5-47a3-afa4-29b94f671046",
+        "normalizedCorrelationId": "1bfda082-33c5-47a3-afa4-29b94f671046",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:41.424Z",
+          "method": "GET",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "01C-same-browser-actor-swap",
+        "method": "GET",
+        "path": "/api/v1/accounts/1",
+        "status": 403,
+        "correlationId": "7bca1622-9303-40f2-b3be-22b60642b887, 7bca1622-9303-40f2-b3be-22b60642b887",
+        "normalizedCorrelationId": "7bca1622-9303-40f2-b3be-22b60642b887",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:41.474Z",
+          "method": "GET",
+          "route": "/api/v1/accounts/{accountId}",
+          "status": 403,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "02B-receiver-and-foreign-history",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "6d44a651-dd76-4e24-add5-2087b048f77e",
+        "normalizedCorrelationId": "6d44a651-dd76-4e24-add5-2087b048f77e",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:41.766Z",
+          "method": "GET",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "02B-receiver-and-foreign-history",
+        "method": "GET",
+        "path": "/api/v1/transactions/TXN66310424QEBGMBENXN85",
+        "status": 200,
+        "correlationId": "9348217f-e733-4715-b047-34682b496339",
+        "normalizedCorrelationId": "9348217f-e733-4715-b047-34682b496339",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:41.829Z",
+          "method": "GET",
+          "route": "/api/v1/transactions/{reference}",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "02B-receiver-and-foreign-history",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "b5f6f227-1892-4fa2-81d1-a424c5a78d5c",
+        "normalizedCorrelationId": "b5f6f227-1892-4fa2-81d1-a424c5a78d5c",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:42.078Z",
+          "method": "GET",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "02B-receiver-and-foreign-history",
+        "method": "GET",
+        "path": "/api/v1/transactions",
+        "status": 200,
+        "correlationId": "ca1679e5-e58c-4488-9684-9d3f6c93e722",
+        "normalizedCorrelationId": "ca1679e5-e58c-4488-9684-9d3f6c93e722",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:42.083Z",
+          "method": "GET",
+          "route": "/api/v1/transactions",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "02B-receiver-and-foreign-history",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 200,
+        "correlationId": "01401c36-07fe-42d9-b52e-1b6a493b5caf",
+        "normalizedCorrelationId": "01401c36-07fe-42d9-b52e-1b6a493b5caf",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:42.388Z",
+          "method": "GET",
+          "route": "/api/v1/auth/session",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "02B-receiver-and-foreign-history",
+        "method": "GET",
+        "path": "/api/v1/transactions/TXN20261128QA02TFOREIGN",
+        "status": 403,
+        "correlationId": "8b4a78ca-6722-47c8-bff8-3d99c9d1a5f8, 8b4a78ca-6722-47c8-bff8-3d99c9d1a5f8",
+        "normalizedCorrelationId": "8b4a78ca-6722-47c8-bff8-3d99c9d1a5f8",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:42.452Z",
+          "method": "GET",
+          "route": "/api/v1/transactions/{reference}",
+          "status": 403,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "02B-receiver-and-foreign-history",
+        "method": "GET",
+        "path": "/api/v1/transfers/TXN20261128QA02TFOREIGN",
+        "status": 403,
+        "correlationId": "0f816316-9b06-4d1c-af6b-aacab3235b16, 0f816316-9b06-4d1c-af6b-aacab3235b16",
+        "normalizedCorrelationId": "0f816316-9b06-4d1c-af6b-aacab3235b16",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:42.564Z",
+          "method": "GET",
+          "route": "/api/v1/transfers/{reference}",
+          "status": 403,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "02B-receiver-and-foreign-history",
+        "method": "GET",
+        "path": "/api/v1/transactions",
+        "status": 403,
+        "correlationId": "27f974e5-f4ef-48c4-8913-ec0a3875b4dc, 27f974e5-f4ef-48c4-8913-ec0a3875b4dc",
+        "normalizedCorrelationId": "27f974e5-f4ef-48c4-8913-ec0a3875b4dc",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:42.594Z",
+          "method": "GET",
+          "route": "/api/v1/transactions",
+          "status": 403,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "03A-limits-B-actor",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "9f900f68-df01-41a4-9550-8869f9f055eb",
+        "normalizedCorrelationId": "9f900f68-df01-41a4-9550-8869f9f055eb",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:42.668Z",
+          "method": "GET",
+          "route": "/api/v1/limits",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-receiver",
+        "phase": "03A-limits-B-actor",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "54249650-efa3-4cc9-acb9-c294d2d90e29",
+        "normalizedCorrelationId": "54249650-efa3-4cc9-acb9-c294d2d90e29",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T15:58:42.670Z",
+          "method": "GET",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "version": null
+        }
+      }
+    ]
+  },
+  "no-config-browser.json": {
+    "browserRequests": 8,
+    "matchedStatusAndMethod": 8,
+    "rows": [
+      {
+        "actor": "qa-history-only",
+        "phase": "03B-no-config-runtime",
+        "method": "GET",
+        "path": "/api/v1/auth/session",
+        "status": 401,
+        "correlationId": "e430f572-373a-4a26-b7db-a99c62378896",
+        "normalizedCorrelationId": "e430f572-373a-4a26-b7db-a99c62378896",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T16:02:34.776Z",
+          "method": "GET",
+          "route": "UNMATCHED",
+          "status": 401,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-history-only",
+        "phase": "03B-no-config-runtime",
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "status": 202,
+        "correlationId": "29d8cd21-c285-4aa8-a682-89ecb07a8155",
+        "normalizedCorrelationId": "29d8cd21-c285-4aa8-a682-89ecb07a8155",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T16:02:35.385Z",
+          "method": "POST",
+          "route": "/api/v1/auth/login",
+          "status": 202,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-history-only",
+        "phase": "03B-no-config-runtime",
+        "method": "POST",
+        "path": "/api/v1/auth/otp/verify",
+        "status": 200,
+        "correlationId": "f45e0643-bf06-410e-b93d-da124f60b1c9",
+        "normalizedCorrelationId": "f45e0643-bf06-410e-b93d-da124f60b1c9",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T16:02:35.716Z",
+          "method": "POST",
+          "route": "/api/v1/auth/otp/verify",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-history-only",
+        "phase": "03B-no-config-runtime",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "d9d2f138-8e8c-4582-858e-71727ac9eb7f",
+        "normalizedCorrelationId": "d9d2f138-8e8c-4582-858e-71727ac9eb7f",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T16:02:35.753Z",
+          "method": "GET",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-history-only",
+        "phase": "03B-no-config-runtime",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "69edc8bf-9e3e-4bd0-9f50-fadea23488d5",
+        "normalizedCorrelationId": "69edc8bf-9e3e-4bd0-9f50-fadea23488d5",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T16:02:35.873Z",
+          "method": "GET",
+          "route": "/api/v1/limits",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-history-only",
+        "phase": "03B-no-config-runtime",
+        "method": "GET",
+        "path": "/api/v1/accounts",
+        "status": 200,
+        "correlationId": "bfab5090-df9d-46eb-a0ad-cee59f72f4d8",
+        "normalizedCorrelationId": "bfab5090-df9d-46eb-a0ad-cee59f72f4d8",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T16:02:35.877Z",
+          "method": "GET",
+          "route": "/api/v1/accounts",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-history-only",
+        "phase": "03B-no-config-runtime",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 200,
+        "correlationId": "6c0e35b3-66ab-4d15-a112-7241a374311d",
+        "normalizedCorrelationId": "6c0e35b3-66ab-4d15-a112-7241a374311d",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T16:02:36.389Z",
+          "method": "GET",
+          "route": "/api/v1/limits",
+          "status": 200,
+          "version": null
+        }
+      },
+      {
+        "actor": "qa-history-only",
+        "phase": "03B-no-config-runtime",
+        "method": "GET",
+        "path": "/api/v1/limits",
+        "status": 404,
+        "correlationId": "702258a5-37c0-4e9b-8318-39bf44a814e1, 702258a5-37c0-4e9b-8318-39bf44a814e1",
+        "normalizedCorrelationId": "702258a5-37c0-4e9b-8318-39bf44a814e1",
+        "beAccessLog": {
+          "timestamp": "2026-11-29T16:02:36.416Z",
+          "method": "GET",
+          "route": "/api/v1/limits",
+          "status": 404,
+          "version": null
+        }
+      }
+    ]
+  }
+}
