@@ -73,13 +73,20 @@ GHCR là fallback nếu cần provider portability hoặc AWS ECR access gây bl
 
 ## 4. Required checks
 
+### Existing checks
+
+- Frontend `pnpm check` from `digitalbanking-frontend/`.
 - Backend `./gradlew clean check`.
-- Frontend scripts thực tế: lint/typecheck/test/build.
 - OpenAPI validation.
+
+### Cloud pipeline still required
+
 - Docker build.
 - Secret scan.
 - Dependency/image scan.
-- Migration clean install.
+- Push immutable image to ECR.
+- Deploy via OIDC/SSM.
+- Migration clean install through current `V26`.
 - Artifact smoke.
 
 ## 5. Deployment authentication

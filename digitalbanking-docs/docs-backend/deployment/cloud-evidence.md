@@ -77,8 +77,9 @@ Artifact lớn có thể ở CI/object storage. Manifest ghi URL, retention và 
 - OpenAPI version.
 - Artifact digest.
 - Redacted config version.
-- Migration version.
-- Commands/tool versions.
+- Migration version; expected current version is `V26` for this source revision.
+- Frontend `pnpm check` output and workflow/run ID.
+- Backend/cloud CI status; mark missing AWS deployment workflow as `Not implemented`.
 - Expected/actual/timestamp.
 - Health/smoke output.
 - Backup checksum.

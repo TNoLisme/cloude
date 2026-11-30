@@ -135,7 +135,9 @@ Estimated duration is intentionally not fixed before provider/account access is 
 - Frontend asset và SPA deep-link hoạt động.
 - `/api/v1` proxy tới Backend.
 - Artifact có FE SHA, BE SHA và image/JAR digest.
-- Flyway chạy sạch trên PostgreSQL 16.
+- Flyway chạy sạch tới migration hiện tại `V26` trên PostgreSQL 16.
+- Frontend source/toolchain đã có; `pnpm check` pass trên commit release.
+- Backend/cloud CI còn thiếu phải ghi `Not implemented` hoặc hoàn thiện trước release.
 - PostgreSQL không public Internet.
 - Secret không xuất hiện trong Git, image, log hoặc evidence.
 - Login, account, transfer, step-up, history, fraud và audit chạy đúng phạm vi release.

@@ -13,7 +13,7 @@
 | Contract | OpenAPI validation pass | Stop release |
 | Backend | Relevant tests pass | Stop release |
 | Frontend | lint/typecheck/build pass | Stop release |
-| Migration | Clean install + upgrade pass | Stop release |
+| Migration | Clean install + upgrade reaches current `V26` | Stop release |
 | Security | No unresolved Critical/High in scope | Stop release |
 | Artifact | SHA/digest immutable | Rebuild |
 | Backup | Pre-release backup + checksum | Stop release |
