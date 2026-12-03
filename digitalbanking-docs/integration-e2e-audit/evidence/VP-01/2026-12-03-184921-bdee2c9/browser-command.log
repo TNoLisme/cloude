@@ -1,0 +1,3 @@
+PASS: real browser login202→OTP200→accounts200→reload; MSW controller/registrations absent; safe evidence saved.
+
+exit=0

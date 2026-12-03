@@ -1,0 +1,86 @@
+[
+  {
+    "name": "/docker-plugin_daemon-1",
+    "id": "81648ab41e6dfd8da41f3c65e412db1d4684557291bfa9af97a9089c91c20762",
+    "created": "2026-06-25T08:37:41.385741968Z",
+    "startedAt": "2026-11-30T21:56:19.39921209Z",
+    "running": true
+  },
+  {
+    "name": "/docker-nginx-1",
+    "id": "f719d33a6b51859fce6026a1978096697b155c33264aeeba24a6df92ecad367e",
+    "created": "2026-06-25T08:37:41.37975401Z",
+    "startedAt": "2026-11-30T21:56:09.237402252Z",
+    "running": true
+  },
+  {
+    "name": "/docker-worker-1",
+    "id": "ee305cbf3aea878621cce36353d053062f91a66995c49d43cca767915a97d1b5",
+    "created": "2026-06-25T08:37:41.294517343Z",
+    "startedAt": "2026-11-30T21:56:09.191547252Z",
+    "running": true
+  },
+  {
+    "name": "/docker-api-1",
+    "id": "4fcfaaacfe548eab7cdb418b4086e843132f4befe27823e4e495cb552df7472b",
+    "created": "2026-06-25T08:37:41.293705301Z",
+    "startedAt": "2026-11-30T21:56:09.170568044Z",
+    "running": true
+  },
+  {
+    "name": "/docker-worker_beat-1",
+    "id": "0e86b6d9bff8dd8b89ad57824b0c4c5b45d872ddfdb7a31618858368af0b89c6",
+    "created": "2026-06-25T08:37:41.290433385Z",
+    "startedAt": "2026-11-30T21:56:09.12132296Z",
+    "running": true
+  },
+  {
+    "name": "/docker-api_websocket-1",
+    "id": "bc1def5ec2dffd90e64a642eeeb68309b7de8d49b82f1ecd84a18fa6690a69eb",
+    "created": "2026-06-25T08:37:41.288865301Z",
+    "startedAt": "2026-11-30T21:56:09.115612752Z",
+    "running": true
+  },
+  {
+    "name": "/docker-sandbox-1",
+    "id": "e6a831bccbe61e0b4543affe82097d4b19eb0f7b8f4135787d979a2eb9f6bf71",
+    "created": "2026-06-25T08:37:33.267005798Z",
+    "startedAt": "2026-11-30T21:56:09.226710669Z",
+    "running": true
+  },
+  {
+    "name": "/docker-web-1",
+    "id": "1782e3a9242ef71de23193a395e346d56c5044bd12230866f320df38f10cbbaf",
+    "created": "2026-06-25T08:37:33.243466298Z",
+    "startedAt": "2026-11-30T21:56:09.10883271Z",
+    "running": true
+  },
+  {
+    "name": "/docker-ssrf_proxy-1",
+    "id": "1650d5589f7fac789ff393880b9c1b06b4a3fdd89d818fb0f9bde16bf471f5d3",
+    "created": "2026-06-25T08:37:33.058503006Z",
+    "startedAt": "2026-11-30T21:56:09.182257502Z",
+    "running": true
+  },
+  {
+    "name": "/docker-weaviate-1",
+    "id": "dd5056b45718c69613968ad608b48b8b492f831775eb128b12e5e36b931f6970",
+    "created": "2026-06-25T08:37:32.828798172Z",
+    "startedAt": "2026-11-30T21:56:09.214003919Z",
+    "running": true
+  },
+  {
+    "name": "/docker-redis-1",
+    "id": "a45e8f058aa845dd6d9a64eda7be03b40aef0526045fd15830b13e580c711bb6",
+    "created": "2026-06-25T08:37:32.827135589Z",
+    "startedAt": "2026-11-30T21:56:09.211796835Z",
+    "running": true
+  },
+  {
+    "name": "/docker-db_postgres-1",
+    "id": "c22d21b0178e083786c3d90bee867e51f8967b446390905418939f56ba98ec82",
+    "created": "2026-06-25T08:37:32.826862006Z",
+    "startedAt": "2026-11-30T21:56:09.218241794Z",
+    "running": true
+  }
+]

@@ -8,6 +8,8 @@ Chuẩn bị maker, checker khác người đủ permission/privilege theo loạ
 
 **Cấu hình hạn mức có kiểm soát.** Operation `createLimitChange`, `approveLimitChange`, `getApproval`, `getLimits`, `verifyStepUp`.
 
+**Lượt kiểm sau DEC-AUDIT-002 (03/12/2026):** dùng trần MVP inclusive **50.000.000,00 VND/lệnh, 100.000.000,00 VND/ngày** và CUSTOMER default đã provision **5M/20M**. Đây là kỳ vọng mới để chạy lại, không sửa kết quả evidence 29/11. Ghi cấu hình thực tế; proposal/APPROVE thiếu hoặc sai trần phải 503, vượt một trần 0,01 VND phải 422 `LIMIT_OUT_OF_POLICY`, đúng trần được phép xét các điều kiện khác. Có ca policy bị hạ giữa proposal/APPROVE, approve phải kiểm lại; REJECT vẫn dùng được. Sau approve/cutover kiểm transfer và usage ở cả CUSTOMER/ACCOUNT, không tự cấp trần hoặc reset counter. Mốc OTP vẫn `>=10M`/`>20M`, độc lập với limit; số dư và policy khác vẫn có thể từ chối transfer dù nằm trong trần.
+
 | Ca | Các bước và kết quả kỳ vọng | Bằng chứng |
 |---|---|---|
 | A | Maker chọn target/scope được phép, nhập giá trị và lý do, xác thực theo policy rồi gửi. Tạo yêu cầu chờ duyệt và audit, hạn mức khách hàng chưa đổi. | Ảnh form/review và chi tiết chờ duyệt, báo cáo approval/limit trước duyệt |

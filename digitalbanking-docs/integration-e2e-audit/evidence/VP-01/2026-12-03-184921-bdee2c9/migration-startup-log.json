@@ -1,0 +1,332 @@
+[
+  {
+    "timestamp": "2026-12-03T11:53:14.712Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.FlywayExecutor",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.738Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.740Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbValidate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.747Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.781Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.783Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.787Z",
+    "level": "WARN",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.813Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.891Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.898Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.903Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.914Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.932Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.946Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.960Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.979Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:14.997Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.007Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.019Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.045Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.057Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.074Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.089Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.095Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.098Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.103Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.117Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.127Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.132Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.135Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.143Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.147Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  },
+  {
+    "timestamp": "2026-12-03T11:53:15.155Z",
+    "level": "INFO",
+    "service": "digital-banking-backend",
+    "environment": "local",
+    "logger": "org.flywaydb.core.internal.command.DbMigrate",
+    "correlation_id": null,
+    "request_id": null,
+    "event": "APPLICATION_LOG"
+  }
+]

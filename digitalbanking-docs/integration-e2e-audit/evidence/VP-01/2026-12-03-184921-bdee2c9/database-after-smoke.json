@@ -1,0 +1,12 @@
+{
+  "postgresVersion": "PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "serverTimezone": "UTC",
+  "applicationConnections": [
+    "banking_app"
+  ],
+  "transfers": 0,
+  "ledgerEntries": 0,
+  "balanceSum": "50000000.00",
+  "appliedMigrations": 26,
+  "seededActors": 6
+}

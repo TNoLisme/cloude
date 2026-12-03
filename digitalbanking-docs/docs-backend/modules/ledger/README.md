@@ -8,6 +8,8 @@
 
 Ledger sở hữu bút toán kép append-only và cung cấp evidence cho đối soát. Transfer điều phối money path; Account sở hữu số dư. Baseline DEC-LED-002 giao projection lịch sử PENDING/FAILED/COMPLETED cho Transfer với facts từ Account.
 
+**VP-02 ngày03/12/2026:** application bootstrap sở hữu đăng ký `LedgerPostingConfiguration` cùng lát Transfer; consumer chỉ import `ledger.api`. `TransferCompositionPostgreSqlIntegrationTest` kiểm startup thực bằng `banking_app`, một provider qua Spring proxy, MANDATORY ngoài transaction bị từ chối và cờ tắt không bật provider. [Phiếu kiểm chứng](../../../integration-e2e-audit/evidence/VP-02/2026-12-03-195549-vp02-repair-bdee2c9/run.md); không thay hợp đồng/bất biến posting hoặc migration.
+
 - [Thiết kế chi tiết](design.md): phạm vi, hiện trạng, workflow, API, database, security và rủi ro.
 - [Kế hoạch và checklist](tasks/README.md): công việc, phụ thuộc, tiêu chí nghiệm thu và evidence.
 - [BE-LED-03 — Posting](tasks/BE-LED-03.md): contract, domain/persistence, transaction, rollback và vector kiểm thử cho provider Ledger. [Evidence provider](tasks/evidence/BE-LED-03.md) (LED-POST-01–14, candidate).

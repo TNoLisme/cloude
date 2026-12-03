@@ -1,0 +1,2 @@
+PASS: 6 actors; 2 customers; 4 accounts including same-owner/other-owner/LOCKED; maker != checker; Flyway V1–V26; no transfers.
+exit=0; fixture snapshot unchanged

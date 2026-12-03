@@ -41,7 +41,7 @@ CREATED ──dispatch (IMP-06)──▶ SENT ──verify đúng──▶ VERIF
 - **Consume KHÔNG phải state**: consume = set `consumed_at = now()` khi `status='VERIFIED'`
   (OD-ID-06 — `design/04` SQL `status='CONSUMED'` vi phạm CHECK constraint, không copy).
 - Transition cấm → `409 INVALID_STATE_TRANSITION` (re-verify VERIFIED, consume CANCELLED…).
-- `CANCELLED` chưa có luồng định nghĩa (OD-ID-06, invalidate policy MOD-OI-07 mở — IMP-06).
+- Cập nhật DEC-VP02-001 ngày03/12/2026: dispatcher OTP đã có luồng invalidate có verifier fence thành CANCELLED. Verify generation này từ chối503 OTP_DISPATCH_FAILED; consume CANCELLED vẫn409, terminal state không hồi sinh. Không có luồng hủy thủ công mới.
 
 ### 2.2. Binding (`07` §6.2, §6.5; 04 §4.2.5)
 
@@ -119,7 +119,7 @@ Lệnh (thư mục `digitalbanking-backend`):
 | U02/U03 | TRANSFER_STEP_UP thiếu binding → 400; LOGIN_NEW_DEVICE có binding → 400; không INSERT |
 | U04/U05 | duplicate (key,hash) → reissue trả challenge hiện có; không còn active → rethrow |
 | U06 | DB chết khi issue → 503 fail-closed |
-| U07–U11 | verify: 404 anti-enum, sai purpose 409, LOCKED→423, EXPIRED→410, VERIFIED/CANCELLED→409 |
+| U07–U11 | verify: 404 anti-enum, sai purpose409, LOCKED→423, EXPIRED→410, VERIFIED→409; OTP CANCELLED do dispatch→503 theo DEC-VP02-001 |
 | U12 | quá TTL → expire transition + 410 |
 | U13/U14 | sai OTP: bump + C3 `AUTH_STEP_UP_FAILED` → 401; đạt ngưỡng: LOCKED + C3 `AUTH_CHALLENGE_LOCKED` → 423 |
 | U15/U16 | đúng OTP: VERIFIED + C2 cùng TX; thua race → re-read map fail-closed |

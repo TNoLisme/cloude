@@ -3,7 +3,7 @@
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-MOD-FRAUD-00`
 > **Phiên bản:** 1.0
-> **Ngày cập nhật:** 19/11/2026
+> **Ngày cập nhật:** 03/12/2026
 > **Trạng thái:** Bộ đánh giá Fraud đã ghép T2 theo BE-INT-07. REST tra cứu/thẩm định thuộc luồng tích hợp riêng.
 > **Owner:** Thịnh
 > **Phối hợp / Reviewer:** Vũ (`transfer`, `limit`), Đạt (`admin`, `identity`), Phương (`common`), Thắng (`FE`)
@@ -32,10 +32,11 @@ Fraud cung cấp `fraud.api.FraudEvaluation` cho Transfer. `JdbcFraudEvaluation`
   1. `banking.fraud_rule_config`: PK tổ hợp `(rule_code, version)` (`04` §4.7.1, migration `V15`, bổ sung cấu hình và rule seed ở `V21`).
   2. `banking.fraud_flag`: PK `flag_id`, FK tổ hợp `(rule_code, rule_version)`, `matched_value JSONB`, `notes VARCHAR(500)`, `UNIQUE (transfer_id, rule_code, rule_version)` (`04` §4.7.2, migration `V15`).
 - **Quy tắc chuẩn trong MVP (`DEC-TRF-009`):**
-  - `LARGE_VALUE`: `amount >= threshold_amount`.
+  - `LARGE_VALUE`: `amount >= threshold_amount`, mặc định sản phẩm `50.000.000,00 VND`, severity HIGH và flag-only theo DEC-AUDIT-001 (03/12/2026), BRD §6.7 và SRS §2.13.5. Step-up giữ ngưỡng riêng 10 triệu/lệnh hoặc tổng dự kiến ngày >20 triệu.
   - `HIGH_FREQUENCY`: số lượng lệnh chuyển tiền của cùng khách hàng trong cửa sổ trượt `600 giây` (10 phút) `> 5` (tức từ lệnh thứ 6 trở đi).
   - `UNUSUAL_PATTERN`: tắt mặc định trong phạm vi MVP.
 - **Kiểm chứng** · [BE-INT-07 trên PostgreSQL 16](../../workofteam/integration%20modules/BE-INT-07-verification.md).
+- **Việc còn mở sau DEC-AUDIT-001:** runtime/seed V21 ở `audit-E2E@bdee2c9` và evidence 29–30/11 dùng 10 triệu. Cần phiên bản rule/migration tiến có kiểm soát để áp dụng mặc định 50 triệu; không sửa V21 đã phát hành hoặc ngưỡng lưu trên cờ lịch sử. Kiểm lại evaluator tại `49.999.999,99`/`50.000.000,00`/`50.000.000,01`; E2E tại ngưỡng phải có số dư, hạn mức được duyệt và Step-up hợp lệ. Với trần sản phẩm 50 triệu/lệnh, điểm `+0,01` bị Limit từ chối nên không dùng để kỳ vọng cờ E2E. Chưa coi báo cáo cũ là nghiệm thu mặc định mới.
 - **Thứ tự ghi kiểm toán `C2` (`DEC-TRF-007`):** Các cờ gian lận hợp lệ được giữ lại sau savepoint sẽ được ghi nhận kiểm toán `FRAUD_FLAG_CREATED` (`C2`) tuần tự theo `flag_id ASC` ở pha kiểm toán cuối của `T2` trước sự kiện `C1` (`TRANSFER_COMPLETED`/`FAILED`).
 
 ---

@@ -287,3 +287,8 @@ FE-05-01/02, FE-08-01 và lát maker–checker M6 có báo cáo Chrome với BE 
 ## Audit E2E nhóm 06 ngày 30/11/2026
 
 FE-06-02 và GAP-11 có báo cáo Chrome/API QA, MSW tắt. Checklist 3 Pass, 3 Fail. Lỗi Cao gồm thiếu thao tác review Operations trên FE theo FR-048 và thiếu audit C3 bền cho bốn request fraud trả 403. Hai rule Must đạt theo cấu hình QA; mặc định large-value BRD/SRS 50 triệu khác design/runtime 10 triệu, BA/BE cần đồng bộ trước nghiệm thu. FR-047 Should và các tiện ích đọc có mức ưu tiên riêng. [Báo cáo audit nhóm 06](../../integration-e2e-audit/evidence/group-06/2026-11-30-1022-c1092cc/run.md)
+
+
+## VP-01 — QA baseline ngày 03/12/2026
+
+Đã chuẩn bị project riêng `banking-qa-vp01` trên `audit-E2E@bdee2c9`: Node22.14.0/pnpm10.34.9, Java21, PostgreSQL16/V26; FE API mode5181, MSW tắt. `pnpm check` exit0, 43 file/252 test; HTTP smoke 6 actor đạt; Chromium login→OTP→accounts→reload đạt và 6 correlation/request ID khớp log BE. Chỉ kiểm chuẩn bị QA, không đóng FE-01/02, các GAP/review đang mở hay D1–D5. Policy Fraud/Limit mới vẫn cần triển khai riêng. [Phiếu VP-01](../../integration-e2e-audit/evidence/VP-01/2026-12-03-184921-bdee2c9/run.md), [hướng dẫn tái lập](<../../integration-e2e-audit/vu phuong/qa/README.md>).

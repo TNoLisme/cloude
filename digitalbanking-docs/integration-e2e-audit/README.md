@@ -11,6 +11,8 @@
 
 ## Bắt đầu
 
+[Kế hoạch kiểm tra và xử lý trong một tuần, lập ngày 03/12/2026](<vu phuong/WEEK-PLAN.md>) dùng lại các nhóm và bằng chứng dưới đây. Hai quyết định chính sách mới được ghi tại `DECISIONS.md` (DEC-AUDIT-001/002); kết quả runtime cũ được giữ nguyên theo revision.
+
 1. Giao một nhóm nghiệp vụ trong bảng bên dưới. [Danh sách task](TASKS.md) là checklist cho agent trong nhóm.
 2. Agent đọc [hướng dẫn chạy](RUNBOOK.md), đối chiếu [ma trận yêu cầu](TRACEABILITY.md) và chạy các ca đủ điều kiện của cả nhóm.
 3. Agent nộp một báo cáo chung kèm ảnh, bằng chứng API/BE và trạng thái từng task tại [thư mục bằng chứng](evidence/README.md).
@@ -20,6 +22,8 @@ Có thể giao nhóm theo mẫu sau.
 > Chạy nhóm 01 Đăng nhập và phiên theo thư mục `digitalbanking-docs/integration-e2e-audit`. Ghim bản FE/BE, dùng browser với BE QA thật và lưu một báo cáo chung kèm ảnh và các ca Fail/Blocked.
 
 [Kết quả nhóm 00](evidence/group-00/2026-11-29-2202-c1092cc/run.md) · [Kết quả nhóm 01](evidence/group-01/2026-11-29-2227-c1092cc/run.md) · [Kết quả nhóm 02](evidence/group-02/2026-11-29-2249-c1092cc/run.md) · [Kết quả nhóm 03](evidence/group-03/2026-11-29-2310-c1092cc/run.md) · [Kết quả nhóm 04](evidence/group-04/2026-11-29-2326-c1092cc/run.md) · [Kết quả nhóm 05](evidence/group-05/2026-11-29-2338-c1092cc/run.md) · [Kết quả nhóm 06](evidence/group-06/2026-11-30-1022-c1092cc/run.md)
+
+[Bộ task triển khai VP-01–VP-25](<vu phuong/README.md>) nằm trong folder người điều hành đã chuyển; các ca E2E và evidence dưới đây tiếp tục giữ ID hiện có.
 
 ## Nhóm nghiệp vụ
 
@@ -45,3 +49,9 @@ Có thể giao nhóm theo mẫu sau.
 - [API contracts](<../docs-common/07. API contracts.md>) giải thích ngữ nghĩa, [OpenAPI v1](../openapi/digital-banking-v1.yaml) khai báo operation/schema, [Security](<../docs-common/design/04. security.md>) và [Modules contract](<../docs-common/design/05. Modules contract.md>) quy định quyền, dữ liệu và ranh giới giao tiếp nội bộ.
 - [README FE](../docs-frontend/README.md), [tracker](../docs-frontend/management/03-work-tracker.md), [kiểm chứng còn mở](../docs-frontend/management/20-integration-pending-verification.md), [chỉ mục BE](../docs-backend/README.md) và [DECISIONS](../../DECISIONS.md) giúp đối chiếu hiện trạng, quyết định và bằng chứng cũ. Khi nguồn mâu thuẫn, ghi cả hai và người cần chốt. Chỉ điều chỉnh kỳ vọng BRD/SRS khi có quyết định có thẩm quyền cho đúng phạm vi.
 - Kiểm các yêu cầu MVP theo mức ưu tiên hiện hành. Đưa phần mở theo `GAP-*` vào báo cáo với nguồn và người cần chốt. Các tính năng ngoài MVP hoặc đã hoãn có căn cứ cũng được ghi riêng, ví dụ chuyển liên ngân hàng và reversal theo BRD §4.14. Trạng thái của audit và quyết định phát hành theo các mốc riêng.
+
+## Kết quả triển khai VP-02 ngày03/12/2026
+
+Gate BE đã phục hồi **2.439/2.439 Pass**,0 Fail/Error/Skip; FE check252/252 Pass.
+[Kết quả trong folder được giao](<vu phuong/VP-02-RESULT.md>) giữ cả các lượt Fail trước đó và giới hạn điều tra Admin.
+Đây là kết quả task VP-02, không thay trạng thái nghiệm thu các nhóm E2E/VP còn lại.

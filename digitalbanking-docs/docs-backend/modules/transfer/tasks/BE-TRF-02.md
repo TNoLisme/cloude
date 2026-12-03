@@ -9,6 +9,8 @@
 
 ## 1. Mục tiêu và phạm vi
 
+VP-02 (03/12/2026) bổ sung readiness hữu hạn cho **test fixture** `TransferCandidateFlyway`: retry tối đa3 lần khi mở kết nối, khoảng chờ tối đa1s; không retry SQL migration hoặc transaction nghiệp vụ. Lỗi SQLState08001/EOF trước migration được giữ trong [evidence VP-02](../../../../integration-e2e-audit/evidence/VP-02/2026-12-03-195549-vp02-repair-bdee2c9/run.md), cùng fault injection trước/sau và kiểm lại candidate. Không đổi trạng thái nghiệm thu provider/production của BE-TRF-02 chỉ từ sửa harness này.
+
 Chuẩn bị schema bền vững cho transfer và idempotency, migration Flyway forward-only và domain biểu diễn trạng thái/giá trị để các task tiếp theo có thể xây dựng T1/T2. Task bao gồm thiết kế, triển khai và kiểm chứng khi các dependency sẵn sàng; hiện trạng và giới hạn evidence được ghi bên dưới.
 
 Transfer là write-owner của `transfer` và `idempotency_record`; không tạo hoặc sửa bảng do Customer, Account, Identity, Limit hay module khác sở hữu. Không triển khai API, tiền/ledger, step-up hay recovery worker trong task này. Chuẩn bị test consumer bằng mock/fake theo hợp đồng nếu provider chưa có; mock không thay được PostgreSQL thật và migration/provider thật để nghiệm thu FK, transaction hoặc integration.

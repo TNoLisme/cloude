@@ -137,6 +137,8 @@ Common supplies HTTP signals only. Transfer owns transfer success/failure/latenc
 
 ### Common integration quality gate
 
+Canonical full-chain fixtures use `CanonicalMigrationAssertions` to compare every applied version with the current `db/migration` resources and validate checksums. Historical upgrade targets remain explicit. VP-02 includes PostgreSQL regressions rejecting an incomplete V25 database, a modified checksum and an unknown future history row; see the [fixture verification record](../digitalbanking-docs/integration-e2e-audit/evidence/VP-02/2026-12-03-190647-bdee2c9/run.md) for before/after JUnit and exact commands.
+
 Run `./gradlew clean check --offline --console=plain` with Java 21 and Docker available (omit `--offline` when dependencies are not cached). The task runs common regression, PostgreSQL integration and ArchUnit; it does not certify business flows that have no implementation.
 
 `PostgreSqlErrorPipelineIntegrationTest` exercises real PostgreSQL 16 NOWAIT/lock timeout (`55P03`), statement timeout (`57014`), deadlock (`40P01`), serialization failure (`40001`), unique/check violations (`23505`/`23514`) and a real closed JDBC connection (`08003`). Independent transactions produce failures before the production error handler formats them. Test-only probe state verifies rollback and that the generic HTTP layer does not retry. The tests also check existing health/early security responses against required OpenAPI fields. `quality_gate.probe`, its JDBC transaction coordinator, HTTP route and session resolver exist only under `src/test`; they are not transfer, audit or identity implementations.

@@ -1,0 +1,17 @@
+[
+  "banking-qa-vp01-backend-1",
+  "banking-qa-vp01-postgres-1",
+  "banking-qa-vp01-sms-1",
+  "docker-plugin_daemon-1",
+  "docker-nginx-1",
+  "docker-worker-1",
+  "docker-api-1",
+  "docker-worker_beat-1",
+  "docker-api_websocket-1",
+  "docker-sandbox-1",
+  "docker-web-1",
+  "docker-ssrf_proxy-1",
+  "docker-weaviate-1",
+  "docker-redis-1",
+  "docker-db_postgres-1"
+]

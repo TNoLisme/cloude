@@ -46,9 +46,11 @@ public interface FraudEvaluationPort {
 
 | Quy tắc (`rule_type`) | Điều kiện kích hoạt chuẩn | Hành vi trong MVP |
 |---|---|---|
-| `LARGE_VALUE` | Giá trị giao dịch `amount >= threshold_amount` theo cấu hình quy tắc đang hiệu lực (`03. SRS.md` §2.13.5). | Gắn cờ `fraud_flag (status = 'OPEN')` và tiếp tục xử lý giao dịch (hoặc chặn `422 FRAUD_BLOCKED` nếu cấu hình chính sách chặn). |
+| `LARGE_VALUE` | Giá trị giao dịch `amount >= threshold_amount`; mặc định sản phẩm `50.000.000,00 VND` theo DEC-AUDIT-001 ngày 03/12/2026 và SRS §2.13.5. | Mặc định severity HIGH, gắn cờ `fraud_flag (status = 'OPEN')` và tiếp tục; chỉ chặn `422 FRAUD_BLOCKED` nếu có policy auto-block riêng được bật tường minh. |
 | `HIGH_FREQUENCY` | Số lượng lệnh chuyển tiền (`transfer` intent đã commit `T1`) của cùng khách hàng trong cửa sổ trượt `window_seconds = 600` giây (10 phút) **lớn hơn `threshold_count = 5`** (tức từ lệnh thứ `6` trở đi trong 10 phút — `DEC-TRF-009`, `04` §4.7.1). Các yêu cầu phát lại (`isReplay = true`) bị loại trừ. | Gắn cờ `fraud_flag (status = 'OPEN')` và tiếp tục xử lý giao dịch. |
 | `UNUSUAL_PATTERN` | Quy tắc mở rộng (`Should` trong `FR-047`). | Giữ ở trạng thái tắt mặc định (`disabled`) trong phạm vi MVP. |
+
+DEC-AUDIT-001 sửa mặc định tài liệu; seed/runtime V21 hiện có và báo cáo kiểm chứng cũ dùng ngưỡng 10 triệu. Bổ sung rule version/migration tiến và retest trước nghiệm thu 50 triệu, giữ nguyên V21 và lịch sử cờ. Step-up vẫn độc lập ở 10 triệu/lệnh hoặc tổng dự kiến ngày >20 triệu. Kiểm evaluator ba biên quanh 50 triệu; E2E tại 50 triệu cần hạn mức được duyệt và đủ số dư, còn trên trần 50 triệu phải bị Limit từ chối.
 
 ---
 

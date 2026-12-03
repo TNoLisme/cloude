@@ -30,7 +30,7 @@ Nguồn thực hiện gồm [Fraud design §§4–6, 8, 10–11](../../../docs-c
 
 | Tình huống | Kết quả cần chứng minh |
 |---|---|
-| `LARGE_VALUE_TRANSFER` | So sánh BigDecimal `amount >= threshold_amount` (mặc định 10.000.000 VND). Match mặc định tạo cờ HIGH và ALLOW. |
+| `LARGE_VALUE_TRANSFER` | So sánh BigDecimal `amount >= threshold_amount` (mặc định sản phẩm 50.000.000 VND theo DEC-AUDIT-001 ngày 03/12/2026). Match mặc định tạo cờ HIGH và ALLOW. V21/runtime và kết quả kiểm chứng ngày 19–30/11 vẫn dùng 10.000.000 VND; cần rule version/migration tiến và bộ biên mới trước nghiệm thu mặc định 50 triệu. |
 | `HIGH_FREQUENCY_TRANSFER` | Mặc định `count > 5` trong `(terminalAt − 600s, terminalAt]`. Đếm mỗi intent T1 đã commit của customer đúng một lần qua index V13, gồm PENDING/COMPLETED/FAILED và intent hiện tại nếu trong cửa sổ. Một khách hàng khác, replay hay 428 không thêm lượt. Lưu count, ngưỡng, độ dài và mốc cửa sổ cùng version. Flag MEDIUM và ALLOW. |
 | `UNUSUAL_PATTERN_TRANSFER` | Tắt mặc định. Cấu hình phiên bản bật rule có thể chọn tổ hợp `amount >= threshold_amount` và `count > threshold_count` trong cửa sổ đã cấu hình. Chỉ policy rõ ràng cho rule này mới cho phép auto-block. |
 | ALLOW, có hoặc không cờ | Tiếp tục kiểm soát tiền. Settlement thành công trả 201 với debit/credit, ledger, Limit effect, outbox, C2 cho cờ còn hiệu lực và C1 COMPLETED. Khi rollback money savepoint an toàn dẫn đến FAILED, cờ Fraud được ghi trước money savepoint vẫn còn và đi cùng C2/C1 FAILED. |

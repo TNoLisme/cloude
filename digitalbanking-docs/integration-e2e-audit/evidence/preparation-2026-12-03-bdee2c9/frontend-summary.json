@@ -1,0 +1,27 @@
+{
+  "recordedAt": "2026-12-03T18:21:31.713772+07:00",
+  "revision": "bdee2c9d2a06868bf8ed817a38d4382f283d3a70",
+  "workingTree": "Policy documentation and generated v1 TypeScript comments changed; application behavior unchanged.",
+  "command": "corepack pnpm check",
+  "exitCode": 0,
+  "node": "22.19.0",
+  "pnpm": "10.34.9",
+  "gates": {
+    "lint": "pass",
+    "typecheck": "pass",
+    "api:check:v1": "pass",
+    "api:check:v2": "pass",
+    "format:check": "pass",
+    "test": {
+      "files": 43,
+      "tests": 252,
+      "failures": 0
+    },
+    "build": "pass"
+  },
+  "warnings": [
+    "Rollup removes misplaced PURE annotations in zod dependency.",
+    "Main minified JS chunk exceeds 500 kB."
+  ],
+  "limitations": "Unit/component/contract/build checks only. No new browser E2E, D5, HTTPS or acceptance of new runtime policies."
+}

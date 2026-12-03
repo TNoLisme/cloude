@@ -1,0 +1,80 @@
+ Image cloude-vp01-backend:bdee2c9 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 612B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 590B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jdk-alpine
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#4 DONE 1.4s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jdk-alpine
+#3 DONE 1.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 89B done
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13
+#6 DONE 0.0s
+
+#7 [runtime 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 97.49kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 4/7] COPY gradle gradle
+#9 CACHED
+
+#10 [runtime 3/4] RUN apk add --no-cache wget     && addgroup -S banking     && adduser -S banking -G banking
+#10 CACHED
+
+#11 [build 3/7] COPY gradlew settings.gradle.kts build.gradle.kts ./
+#11 CACHED
+
+#12 [runtime 2/4] WORKDIR /app
+#12 CACHED
+
+#13 [build 5/7] RUN sed -i 's/\r$//' gradlew && chmod +x gradlew && ./gradlew dependencies --no-daemon
+#13 CACHED
+
+#14 [build 6/7] COPY src src
+#14 CACHED
+
+#15 [build 2/7] WORKDIR /app
+#15 CACHED
+
+#16 [build 7/7] RUN ./gradlew bootJar --no-daemon -x test
+#16 CACHED
+
+#17 [runtime 4/4] COPY --from=build /app/build/libs/*.jar app.jar
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers done
+#18 writing image sha256:fe91b490ea17ac22e8126c1d6b5a94a836431c8dfdc71cae3840f879523f9d64 done
+#18 naming to docker.io/library/cloude-vp01-backend:bdee2c9 done
+#18 DONE 0.0s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.0s
+ Image cloude-vp01-backend:bdee2c9 Built 
+ Container banking-qa-vp01-postgres-1 Running 
+ Container banking-qa-vp01-sms-1 Running 
+ Container banking-qa-vp01-backend-1 Running 
+ Container banking-qa-vp01-postgres-1 Waiting 
+ Container banking-qa-vp01-postgres-1 Healthy 
+ Container banking-qa-vp01-sms-1 Waiting 
+ Container banking-qa-vp01-backend-1 Waiting 
+ Container banking-qa-vp01-postgres-1 Waiting 
+ Container banking-qa-vp01-sms-1 Healthy 
+ Container banking-qa-vp01-postgres-1 Healthy 
+ Container banking-qa-vp01-backend-1 Healthy 
+PASS: LocalQaSeed committed 6 synthetic actors.

@@ -1,0 +1,316 @@
+{
+  "actors": [
+    {
+      "user_id": "9000000000000022",
+      "username": "qa-admin",
+      "user_type": "STAFF",
+      "customer_id": null,
+      "roles": [
+        "ADMIN"
+      ],
+      "privileges": null
+    },
+    {
+      "user_id": "9000000000000024",
+      "username": "qa-auditor",
+      "user_type": "STAFF",
+      "customer_id": null,
+      "roles": [
+        "AUDITOR"
+      ],
+      "privileges": null
+    },
+    {
+      "user_id": "9000000000000023",
+      "username": "qa-checker",
+      "user_type": "STAFF",
+      "customer_id": null,
+      "roles": [
+        "ADMIN"
+      ],
+      "privileges": [
+        "CHECKER"
+      ]
+    },
+    {
+      "user_id": "9000000000000021",
+      "username": "qa-maker",
+      "user_type": "STAFF",
+      "customer_id": null,
+      "roles": [
+        "OPERATIONS"
+      ],
+      "privileges": null
+    },
+    {
+      "user_id": "9000000000000012",
+      "username": "qa-receiver",
+      "user_type": "CUSTOMER",
+      "customer_id": "2",
+      "roles": [
+        "CUSTOMER"
+      ],
+      "privileges": null
+    },
+    {
+      "user_id": "9000000000000011",
+      "username": "qa-sender",
+      "user_type": "CUSTOMER",
+      "customer_id": "1",
+      "roles": [
+        "CUSTOMER"
+      ],
+      "privileges": null
+    }
+  ],
+  "accounts": [
+    {
+      "account_id": "1",
+      "customer_id": "1",
+      "username": "qa-sender",
+      "account_no_last4": "0011",
+      "status": "ACTIVE",
+      "available_balance": "50000000.00",
+      "ledger_balance": "50000000.00"
+    },
+    {
+      "account_id": "2",
+      "customer_id": "2",
+      "username": "qa-receiver",
+      "account_no_last4": "0012",
+      "status": "ACTIVE",
+      "available_balance": "0.00",
+      "ledger_balance": "0.00"
+    },
+    {
+      "account_id": "3",
+      "customer_id": "1",
+      "username": "qa-sender",
+      "account_no_last4": "0013",
+      "status": "ACTIVE",
+      "available_balance": "0.00",
+      "ledger_balance": "0.00"
+    },
+    {
+      "account_id": "4",
+      "customer_id": "2",
+      "username": "qa-receiver",
+      "account_no_last4": "0014",
+      "status": "LOCKED",
+      "available_balance": "0.00",
+      "ledger_balance": "0.00"
+    }
+  ],
+  "limitConfigs": [
+    {
+      "limit_id": "1",
+      "customer_id": "1",
+      "account_id": null,
+      "per_transaction_limit": "20000000.00",
+      "daily_limit": "50000000.00",
+      "status": "ACTIVE",
+      "version": 1,
+      "created_by": "9000000000000021",
+      "approved_by": "9000000000000023"
+    },
+    {
+      "limit_id": "2",
+      "customer_id": "2",
+      "account_id": null,
+      "per_transaction_limit": "20000000.00",
+      "daily_limit": "50000000.00",
+      "status": "ACTIVE",
+      "version": 1,
+      "created_by": "9000000000000021",
+      "approved_by": "9000000000000023"
+    }
+  ],
+  "migrations": [
+    {
+      "installed_rank": 1,
+      "version": "1",
+      "script": "V1__init_schema.sql",
+      "checksum": 1465288512,
+      "success": true
+    },
+    {
+      "installed_rank": 2,
+      "version": "2",
+      "script": "V2__create_identity_and_rbac_tables.sql",
+      "checksum": 1639561524,
+      "success": true
+    },
+    {
+      "installed_rank": 3,
+      "version": "3",
+      "script": "V3__add_fido_verification_material.sql",
+      "checksum": 63619036,
+      "success": true
+    },
+    {
+      "installed_rank": 4,
+      "version": "4",
+      "script": "V4__add_role_assignment_version.sql",
+      "checksum": -314588115,
+      "success": true
+    },
+    {
+      "installed_rank": 5,
+      "version": "5",
+      "script": "V5__create_customer_table.sql",
+      "checksum": 1505999969,
+      "success": true
+    },
+    {
+      "installed_rank": 6,
+      "version": "6",
+      "script": "V6__create_approval_request_table.sql",
+      "checksum": 1370210493,
+      "success": true
+    },
+    {
+      "installed_rank": 7,
+      "version": "7",
+      "script": "V7__create_admin_idempotency_record_table.sql",
+      "checksum": -1007301802,
+      "success": true
+    },
+    {
+      "installed_rank": 8,
+      "version": "8",
+      "script": "V8__create_account_table.sql",
+      "checksum": -1059153646,
+      "success": true
+    },
+    {
+      "installed_rank": 9,
+      "version": "9",
+      "script": "V9__create_limit_config_table.sql",
+      "checksum": 2073522749,
+      "success": true
+    },
+    {
+      "installed_rank": 10,
+      "version": "10",
+      "script": "V10__create_audit_log_table.sql",
+      "checksum": 374154619,
+      "success": true
+    },
+    {
+      "installed_rank": 11,
+      "version": "11",
+      "script": "V11__create_admin_approval_attempt_table.sql",
+      "checksum": 223628325,
+      "success": true
+    },
+    {
+      "installed_rank": 12,
+      "version": "12",
+      "script": "V12__create_limit_usage_and_runtime_grants.sql",
+      "checksum": -790878212,
+      "success": true
+    },
+    {
+      "installed_rank": 13,
+      "version": "13",
+      "script": "V13__create_transfer_and_idempotency.sql",
+      "checksum": 2064834229,
+      "success": true
+    },
+    {
+      "installed_rank": 14,
+      "version": "14",
+      "script": "V14__create_ledger_entry.sql",
+      "checksum": 1105121985,
+      "success": true
+    },
+    {
+      "installed_rank": 15,
+      "version": "15",
+      "script": "V15__create_fraud_tables.sql",
+      "checksum": -1662121811,
+      "success": true
+    },
+    {
+      "installed_rank": 16,
+      "version": "16",
+      "script": "V16__create_notification_table.sql",
+      "checksum": -888114969,
+      "success": true
+    },
+    {
+      "installed_rank": 17,
+      "version": "17",
+      "script": "V17__bridge_audit_canonical_payload.sql",
+      "checksum": 740277450,
+      "success": true
+    },
+    {
+      "installed_rank": 18,
+      "version": "18",
+      "script": "V18__restrict_approval_update_privileges.sql",
+      "checksum": -1516211156,
+      "success": true
+    },
+    {
+      "installed_rank": 19,
+      "version": "19",
+      "script": "V19__reject_non_finite_limit_amounts.sql",
+      "checksum": 167046733,
+      "success": true
+    },
+    {
+      "installed_rank": 20,
+      "version": "20",
+      "script": "V20__create_limit_transfer_evidence.sql",
+      "checksum": 1968807172,
+      "success": true
+    },
+    {
+      "installed_rank": 21,
+      "version": "21",
+      "script": "V21__integrate_transfer_fraud.sql",
+      "checksum": -618477499,
+      "success": true
+    },
+    {
+      "installed_rank": 22,
+      "version": "22",
+      "script": "V22__fence_otp_resend.sql",
+      "checksum": 229479661,
+      "success": true
+    },
+    {
+      "installed_rank": 23,
+      "version": "23",
+      "script": "V23__identity_role_read_lock.sql",
+      "checksum": -1921281418,
+      "success": true
+    },
+    {
+      "installed_rank": 24,
+      "version": "24",
+      "script": "V24__transfer_recovery_evidence.sql",
+      "checksum": 1391032890,
+      "success": true
+    },
+    {
+      "installed_rank": 25,
+      "version": "25",
+      "script": "V25__api_read_projections.sql",
+      "checksum": -1655288523,
+      "success": true
+    },
+    {
+      "installed_rank": 26,
+      "version": "26",
+      "script": "V26__recipient_lookup_quota.sql",
+      "checksum": -1605844917,
+      "success": true
+    }
+  ],
+  "database": "digital_banking",
+  "timezone": "UTC",
+  "runtimeRole": "banking_app",
+  "transferCount": 0
+}

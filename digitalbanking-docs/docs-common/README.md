@@ -32,7 +32,7 @@
 | 06 | [[digitalbanking-docs/docs-common/06. System architecture.md]] | Sơ đồ C4, luồng runtime `T0–T3`, topology triển khai, ADR | Nguồn kiến trúc | Hoàn thành — v1.0 |
 | 07 | [[digitalbanking-docs/docs-common/07. API contracts.md]] | Ngữ nghĩa REST API, danh mục mã lỗi RFC 9457, idempotency, step-up | Nguồn hợp đồng API | Hoàn thành — v1.0 |
 | 08 | [[digitalbanking-docs/docs-common/08. Deployment infrastructure.md]] | Hạ tầng Docker/Nginx/PostgreSQL, CI/CD, backup/DR, runbook vận hành | Nguồn hạ tầng & vận hành | Hoàn thành — v1.0 |
-| 09 | [[digitalbanking-docs/docs-common/09. Test plan.md]] | Chiến lược kiểm thử, kịch bản `D1–D5`, ma trận truy vết `AC/NFR` | Nguồn chiến lược kiểm thử | Hoàn thành — v1.0 |
+| 09 | [[digitalbanking-docs/docs-common/09. Test plan.md]] | Chiến lược kiểm thử, kịch bản `D1–D5`, ma trận truy vết `AC/NFR` | Nguồn chiến lược kiểm thử | Hoàn thành tài liệu — v1.1 (03/12/2026) |
 | 10 | [[digitalbanking-docs/docs-common/10 Master timelines.md]] | Lộ trình 8 tuần, milestone, WBS, RACI và cổng chất lượng | Nguồn kế hoạch tổng thể | Hoàn thành — v1.0 |
 | 11 | [[digitalbanking-docs/docs-common/11. Resource & Staffing Plan.md]] | Cơ cấu nhân sự, phân công owner 11 module Backend, Frontend và hạ tầng | Nguồn phân công nhân sự | Hoàn thành — v1.0 |
 | — | [[digitalbanking-docs/docs-common/Requirement Common.md]] | Đề bài tóm tắt các yêu cầu trọng yếu ban đầu | Tham khảo gốc | Tham khảo |
@@ -43,7 +43,7 @@
 |---|---|---|---|---|
 | 01 | [[digitalbanking-docs/docs-common/design/01. audit-traceability.md]] | `DESIGN-AUD-01` | Nhật ký kiểm toán bất biến, chuỗi băm SHA-256, correlation ID, retention 5 năm | Hoàn thành — v1.0 |
 | 02 | [[digitalbanking-docs/docs-common/design/02. consistency-concurrency.md]] | `DESIGN-CON-02` | Ranh giới giao dịch `T0–T3`, idempotency, thứ tự khóa toàn cục, phục hồi lỗi | Hoàn thành — v1.0 |
-| 03 | [[digitalbanking-docs/docs-common/design/03. fraud-detection-rules.md]] | `DESIGN-FRD-03` | Quy tắc phát hiện gian lận (`LARGE_VALUE`, `HIGH_FREQUENCY`), cô lập savepoint, thẩm định cờ | Hoàn thành — v1.0 |
+| 03 | [[digitalbanking-docs/docs-common/design/03. fraud-detection-rules.md]] | `DESIGN-FRD-03` | Quy tắc phát hiện gian lận (`LARGE_VALUE`, `HIGH_FREQUENCY`), cô lập savepoint, thẩm định cờ | Hoàn thành tài liệu — v1.1 (03/12/2026) |
 | 04 | [[digitalbanking-docs/docs-common/design/04. security.md]] | `DESIGN-SEC-04` | Threat model STRIDE, Opaque Session + CSRF, Argon2id, FIDO2, RBAC/Maker-Checker, AES-GCM | Hoàn thành — v1.0 |
 | 05 | [[digitalbanking-docs/docs-common/design/05. Modules contract.md]] | `DESIGN-MOD-05` | Hợp đồng giao tiếp nội bộ (`<provider>.api`), transaction propagation và kiểm thử 11 module | Hoàn thành — v1.0 |
 

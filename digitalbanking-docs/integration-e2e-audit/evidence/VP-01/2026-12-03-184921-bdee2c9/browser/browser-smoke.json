@@ -1,0 +1,93 @@
+{
+  "startedAt": "2026-12-03T11:55:04.372Z",
+  "browser": "159.0.8154.6",
+  "origin": "http://127.0.0.1:5181",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false,
+      "requestCorrelationId": "74c4ec8d-29e7-4566-903c-d6aaf0e24d92",
+      "correlationId": "74c4ec8d-29e7-4566-903c-d6aaf0e24d92",
+      "requestId": "3d32cda4-c6e6-4c02-afc3-c902bcdd0395"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "fromServiceWorker": false,
+      "requestCorrelationId": "0cd8330f-9a70-4b96-a63e-2fa34fb2c3cd",
+      "correlationId": "0cd8330f-9a70-4b96-a63e-2fa34fb2c3cd",
+      "requestId": "eb830b5e-ef68-4f40-af30-3571516ce7c9"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "fromServiceWorker": false,
+      "requestCorrelationId": "5cce9a16-f07e-4df2-8ab6-5742583f1210",
+      "correlationId": "5cce9a16-f07e-4df2-8ab6-5742583f1210",
+      "requestId": "0ad9dee2-b553-42ee-96f1-db11bb329a1f"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false,
+      "requestCorrelationId": "bd8f6ef0-3e34-4fb1-bebc-822c01b22f06",
+      "correlationId": "bd8f6ef0-3e34-4fb1-bebc-822c01b22f06",
+      "requestId": "2bad0b6a-1733-4f4d-955d-cd92dd471643"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "fromServiceWorker": false,
+      "requestCorrelationId": "e40c213e-413b-45ce-be10-30c240fc73ac",
+      "correlationId": "e40c213e-413b-45ce-be10-30c240fc73ac",
+      "requestId": "869b2a3d-e9f3-48b0-b13f-faf4c9e67adc"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false,
+      "requestCorrelationId": "11f4d6b5-90a0-44fe-a937-f88ccbcfa28e",
+      "correlationId": "11f4d6b5-90a0-44fe-a937-f88ccbcfa28e",
+      "requestId": "e3c874c0-d2a0-4510-a299-d535f93ad566"
+    }
+  ],
+  "pageErrors": [],
+  "accounts": [
+    {
+      "accountId": "1",
+      "accountNumberMasked": "**** **** 0011",
+      "availableBalance": "50000000.00"
+    },
+    {
+      "accountId": "3",
+      "accountNumberMasked": "**** **** 0013",
+      "availableBalance": "0.00"
+    }
+  ],
+  "serviceWorkers": {
+    "controller": null,
+    "registrations": []
+  },
+  "cookie": [
+    {
+      "name": "DB_SESSION",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict",
+      "path": "/"
+    }
+  ],
+  "result": "PASS",
+  "finishedAt": "2026-12-03T11:55:06.813Z"
+}
