@@ -2,7 +2,6 @@ package com.simulatedbank.transfercandidate.web;
 
 import com.simulatedbank.banking.account.api.AccountQuery;
 import com.simulatedbank.banking.fraud.api.FraudFlagSummaryQuery;
-import com.simulatedbank.banking.ledger.config.LedgerPostingConfiguration;
 import com.simulatedbank.banking.transfer.adapter.out.persistence.JdbcTransferRead;
 import com.simulatedbank.banking.transfer.adapter.out.persistence.JdbcTransactionHistory;
 import com.simulatedbank.banking.transfer.application.AccountOwnershipPort;
@@ -21,7 +20,7 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 @Configuration(proxyBeanMethods = false)
 @ConditionalOnProperty(name = "app.transfer.enabled", havingValue = "true", matchIfMissing = true)
 @Import({TransferHttpConfiguration.class, TransferCreateIntegrationConfiguration.class,
-        TransferSettlementIntegrationConfiguration.class, LedgerPostingConfiguration.class, TransactionHistoryController.class})
+        TransferSettlementIntegrationConfiguration.class, TransactionHistoryController.class})
 public class TransferRuntimeConfiguration {
     @Bean
     TransactionHistory transactionHistory(NamedParameterJdbcTemplate jdbc) {

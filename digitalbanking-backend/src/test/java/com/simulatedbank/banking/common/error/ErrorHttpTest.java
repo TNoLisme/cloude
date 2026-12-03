@@ -46,7 +46,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-@WebMvcTest(controllers = ErrorHttpTest.TestController.class)
+@WebMvcTest(controllers = ErrorHttpTest.TestController.class, properties = "app.transfer.enabled=false")
 @Import({GlobalExceptionHandler.class, ProblemWriter.class, ErrorHttpTest.HarnessConfig.class,
         ErrorHttpTest.TestController.class})
 @ExtendWith(OutputCaptureExtension.class)

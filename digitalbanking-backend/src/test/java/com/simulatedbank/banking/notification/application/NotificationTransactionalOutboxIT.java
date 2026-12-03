@@ -100,7 +100,7 @@ class NotificationTransactionalOutboxIT {
     @DisplayName("Worker delivery does not inherit request context from caller thread")
     void workerDoesNotInheritCallerRequestContext() {
         TransferNotice notice = createNotice(1001L, 9911L, "TXN-CONTEXT-1");
-        transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
+        enqueueDue(notice);
 
         RequestContext caller = new RequestContext("corr-caller", java.util.UUID.randomUUID().toString(), null, null);
         try (RequestContextHolder.Scope ignored = RequestContextHolder.bind(caller)) {
@@ -116,13 +116,30 @@ class NotificationTransactionalOutboxIT {
     @DisplayName("Worker records fixed-cardinality delivery metrics")
     void workerRecordsMetricsWithoutIdentifiersAsTags() {
         TransferNotice notice = createNotice(1001L, 9922L, "TXN-METRICS-1");
-        transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
-        worker.processBatch(1);
+        enqueueDue(notice);
+        // Eligibility uses the DB clock; the initial schedule comes from the JVM clock.
+        // Commit each fixture change because the application pool has auto-commit disabled.
+        transactions.executeWithoutResult(status -> assertThat(jdbc.update(
+                "UPDATE banking.notification SET next_retry_at = clock_timestamp() + interval '1 hour' WHERE transfer_id = ?",
+                9922L)).isEqualTo(1));
+        assertThat(worker.processBatch(1)).isZero();
+        assertThat(registry.getMeters()).isEmpty();
+        assertThat(fakeGateway.getDeliveryCount("TXN-METRICS-1")).isZero();
+
+        transactions.executeWithoutResult(status -> assertThat(jdbc.update(
+                "UPDATE banking.notification SET next_retry_at = clock_timestamp() - interval '1 second' WHERE transfer_id = ?",
+                9922L)).isEqualTo(1));
+        assertThat(worker.processBatch(1)).isEqualTo(1);
         assertThat(registry.get("banking.notification.outbox.claimed").counter().count()).isEqualTo(1.0);
         assertThat(registry.get("banking.notification.outbox.delivery")
                 .tag("outcome", "sent").counter().count()).isEqualTo(1.0);
+        assertThat(registry.get("banking.notification.outbox.claimed").counter().getId().getTags()).isEmpty();
+        assertThat(registry.get("banking.notification.outbox.delivery").counter().getId().getTags())
+                .containsExactly(io.micrometer.core.instrument.Tag.of("outcome", "sent"));
     }
 
+    @Test
+    @DisplayName("1. T2 rollback leaves zero notification rows")
     void t2RollbackLeavesZeroNotificationRows() {
         TransferNotice notice = createNotice(1001L, 9001L, "TXN-ROLLBACK-1");
 
@@ -144,7 +161,7 @@ class NotificationTransactionalOutboxIT {
     @DisplayName("2. Two PostgreSQL connections cannot claim same active row (FOR UPDATE SKIP LOCKED)")
     void twoConnectionsCannotClaimSameActiveRow() throws Exception {
         TransferNotice notice = createNotice(1001L, 9002L, "TXN-CONCURRENT-CLAIM");
-        transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
+        enqueueDue(notice);
 
         CountDownLatch connection1ClaimedLatch = new CountDownLatch(1);
         CountDownLatch connection2DoneLatch = new CountDownLatch(1);
@@ -189,7 +206,7 @@ class NotificationTransactionalOutboxIT {
     @DisplayName("3. Lease expiry allows reclaim by another worker")
     void leaseExpiryAllowsReclaim() {
         TransferNotice notice = createNotice(1001L, 9003L, "TXN-LEASE-EXPIRE");
-        transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
+        enqueueDue(notice);
 
         // Worker 1 claims with expired lease in the past
         transactions.executeWithoutResult(status -> {
@@ -211,7 +228,7 @@ class NotificationTransactionalOutboxIT {
     @DisplayName("4. Stale worker completion rejected")
     void staleWorkerCompletionRejected() {
         TransferNotice notice = createNotice(1001L, 9004L, "TXN-STALE-COMPLETION");
-        transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
+        enqueueDue(notice);
 
         // Worker 1 claims with token-1
         List<NotificationItem> claimed1 = transactions.execute(status ->
@@ -246,7 +263,7 @@ class NotificationTransactionalOutboxIT {
     @DisplayName("5. Gateway success marks SENT with sent_at and clears lease")
     void gatewaySuccessMarksSent() {
         TransferNotice notice = createNotice(1001L, 9005L, "TXN-SUCCESS");
-        transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
+        enqueueDue(notice);
 
         fakeGateway.setBehavior(FakeSimulatedNotificationGateway.Behavior.SUCCESS);
         int processed = worker.processBatch(10);
@@ -263,7 +280,7 @@ class NotificationTransactionalOutboxIT {
     @DisplayName("6. Gateway failure schedules retry with safe failure code")
     void gatewayFailureSchedulesRetry() {
         TransferNotice notice = createNotice(1001L, 9006L, "TXN-FAIL-RETRY");
-        transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
+        enqueueDue(notice);
 
         fakeGateway.setBehavior(FakeSimulatedNotificationGateway.Behavior.TIMEOUT);
         worker.processBatch(10);
@@ -279,7 +296,7 @@ class NotificationTransactionalOutboxIT {
     @DisplayName("7. Retry reaches FAILED at configured max attempts")
     void retryReachesFailedAtMaxAttempts() {
         TransferNotice notice = createNotice(1001L, 9007L, "TXN-EXHAUST-RETRY");
-        transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
+        enqueueDue(notice);
 
         fakeGateway.setBehavior(FakeSimulatedNotificationGateway.Behavior.FAIL_TEMPORARY);
 
@@ -309,7 +326,7 @@ class NotificationTransactionalOutboxIT {
     @DisplayName("8. Success then crash before SENT can duplicate; proves at-least-once duplicate window")
     void successThenCrashBeforeSentCanDuplicate() {
         TransferNotice notice = createNotice(1001L, 9008L, "TXN-CRASH-DUP");
-        transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
+        enqueueDue(notice);
 
         // Gateway sends to destination, but simulation crashes before DB markSent executes
         fakeGateway.setBehavior(FakeSimulatedNotificationGateway.Behavior.SUCCESS_THEN_CRASH);
@@ -344,7 +361,7 @@ class NotificationTransactionalOutboxIT {
     void batchBoundRespected() {
         for (int i = 1; i <= 5; i++) {
             TransferNotice notice = createNotice(1001L, (long) (9010 + i), "TXN-BATCH-" + i);
-            transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
+            enqueueDue(notice);
         }
 
         List<NotificationItem> claimed = transactions.execute(status ->
@@ -363,6 +380,7 @@ class NotificationTransactionalOutboxIT {
             jdbc.update("INSERT INTO audit_test.business_probe (id) VALUES (?)", probeId);
             TransferNotice notice = createNotice(1001L, 9009L, "TXN-ISOLATION-1");
             outboxPort.enqueueTransferNotificationsInT2(List.of(notice));
+            makeDueInTransaction(notice);
         });
 
         // Verify T2 business state committed
@@ -371,7 +389,7 @@ class NotificationTransactionalOutboxIT {
 
         // T3: Notification fails completely
         fakeGateway.setBehavior(FakeSimulatedNotificationGateway.Behavior.TIMEOUT);
-        worker.processBatch(10);
+        assertThat(worker.processBatch(10)).isEqualTo(1);
 
         // Notification failed in T3, but business state remains intact!
         Integer probeCountAfter = jdbc.queryForObject("SELECT count(*) FROM audit_test.business_probe WHERE id = ?", Integer.class, probeId);
@@ -382,7 +400,7 @@ class NotificationTransactionalOutboxIT {
     @DisplayName("11. No OTP plaintext or raw credentials in payload, log or DB")
     void noOtpPlaintextInPayloadOrDb() {
         TransferNotice notice = createNotice(1001L, 9099L, "TXN-PII-CHECK");
-        transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
+        enqueueDue(notice);
 
         String payloadJson = jdbc.queryForObject("SELECT payload_masked::text FROM banking.notification WHERE transfer_id = 9099", String.class);
         assertThat(payloadJson).doesNotContain("otp", "password", "pin", "token", "secret");
@@ -393,7 +411,7 @@ class NotificationTransactionalOutboxIT {
     @DisplayName("12. Worker rejects invocation from an active caller transaction")
     void workerRejectsActiveCallerTransaction() {
         TransferNotice notice = createNotice(1001L, 9088L, "TXN-REJECT-TX");
-        transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
+        enqueueDue(notice);
 
         // Invoking worker from inside an active transaction is rejected immediately
         RuntimeException failure = catchThrowableOfType(
@@ -423,7 +441,7 @@ class NotificationTransactionalOutboxIT {
     @DisplayName("13. Repeated worker crash and lease expiry exceeding maxAttempts marks row FAILED and stops re-delivery")
     void repeatedCrashReclaimExceedingMaxAttemptsReachesTerminalFailed() {
         TransferNotice notice = createNotice(1001L, 9077L, "TXN-CRASH-EXHAUST");
-        transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
+        enqueueDue(notice);
 
         // Cycle 1: Worker 1 claims (retry_count becomes 1), then crashes (simulated by not delivering)
         transactions.execute(status -> repository.claimBatch(1, Duration.ofSeconds(30), "crash-token-1"));
@@ -474,11 +492,12 @@ class NotificationTransactionalOutboxIT {
     @DisplayName("14. deliverItem rejects invocation when caller transaction is active and holding database lock")
     void deliverItemRejectsActiveCallerTransactionHoldingLock() {
         TransferNotice notice = createNotice(1001L, 9089L, "TXN-DIRECT-DELIVER-GUARD");
-        transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
+        enqueueDue(notice);
 
         // Claim row outside transaction first
         String token = "test-token-direct";
-        List<NotificationItem> claimed = repository.claimBatch(1, Duration.ofSeconds(30), token);
+        List<NotificationItem> claimed = transactions.execute(status ->
+                repository.claimBatch(1, Duration.ofSeconds(30), token));
         assertThat(claimed).hasSize(1);
         NotificationItem item = claimed.get(0);
 
@@ -502,6 +521,19 @@ class NotificationTransactionalOutboxIT {
 
         // Gateway was NEVER called while outer transaction held locks
         assertThat(fakeGateway.getDeliveryCount("TXN-DIRECT-DELIVER-GUARD")).isZero();
+    }
+
+    /** Tests that deliver immediately need a committed due row according to the DB clock. */
+    private void enqueueDue(TransferNotice notice) {
+        transactions.executeWithoutResult(status -> {
+            outboxPort.enqueueTransferNotificationsInT2(List.of(notice));
+            makeDueInTransaction(notice);
+        });
+    }
+
+    private void makeDueInTransaction(TransferNotice notice) {
+        assertThat(jdbc.update("UPDATE banking.notification SET next_retry_at = clock_timestamp() - interval '1 second' "
+                + "WHERE transfer_id = ? AND status = 'PENDING'", notice.transferId())).isEqualTo(1);
     }
 
     private TransferNotice createNotice(Long customerId, Long transferId, String reference) {

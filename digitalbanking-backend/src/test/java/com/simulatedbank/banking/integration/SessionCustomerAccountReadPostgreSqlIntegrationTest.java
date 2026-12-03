@@ -16,6 +16,7 @@ import com.simulatedbank.banking.customer.application.StaffCustomerDetailService
 import com.simulatedbank.banking.customer.domain.CustomerStatus;
 import com.simulatedbank.banking.identity.application.PasswordHasher;
 import com.simulatedbank.banking.notification.api.OtpGateway;
+import com.simulatedbank.banking.testsupport.CanonicalMigrationAssertions;
 import com.simulatedbank.banking.testsupport.PostgreSqlIntegrationTestSupport;
 import io.micrometer.core.instrument.MeterRegistry;
 import java.net.URI;
@@ -102,12 +103,7 @@ class SessionCustomerAccountReadPostgreSqlIntegrationTest {
     @Test
     void s01AndC01MfaBindsCustomerAndAllSelfReadsUseThatOwner() throws Exception {
         PostgreSqlIntegrationTestSupport.assertContainerDataSource(dataSource, postgres);
-        flyway.validate();
-        assertThat(Arrays.stream(flyway.info().applied()).filter(migration -> migration.getVersion() != null))
-                .extracting(migration -> migration.getVersion().getVersion())
-                .containsExactlyElementsOf(java.util.stream.IntStream.rangeClosed(1, 25)
-                        .mapToObj(Integer::toString).toList());
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("25");
+        CanonicalMigrationAssertions.assertCurrent(flyway);
         assertThat(context.getBeansOfType(SessionAuthenticator.class)).containsOnlyKeys("identitySessionAuthenticator");
 
         user("unmapped-fixture", "CUSTOMER", false, "CUSTOMER");

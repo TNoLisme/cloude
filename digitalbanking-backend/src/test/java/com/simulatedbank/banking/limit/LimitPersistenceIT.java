@@ -3,6 +3,7 @@ package com.simulatedbank.banking.limit;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.simulatedbank.banking.testsupport.CanonicalMigrationAssertions;
 import java.sql.DriverManager;
 import java.time.LocalDate;
 import java.util.stream.Stream;
@@ -79,7 +80,8 @@ class LimitPersistenceIT {
         upgradeJdbc.execute("COMMENT ON SCHEMA banking IS 'preexisting baseline'");
         var latest = Flyway.configure().dataSource(url, postgres.getUsername(), postgres.getPassword())
                 .schemas("banking").defaultSchema("banking").load();
-        assertThat(latest.migrate().migrationsExecuted).isEqualTo(20);
+        assertThat(latest.migrate().migrationsExecuted).isEqualTo(CanonicalMigrationAssertions.versions().size() - 1);
+        CanonicalMigrationAssertions.assertCurrent(latest);
         assertThat(latest.validateWithResult().validationSuccessful).isTrue();
         assertThat(upgradeJdbc.queryForObject("SELECT obj_description('banking'::regnamespace, 'pg_namespace')", String.class))
                 .isEqualTo("preexisting baseline");

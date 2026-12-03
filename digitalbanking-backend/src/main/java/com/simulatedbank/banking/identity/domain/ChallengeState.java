@@ -22,8 +22,9 @@ import java.util.Set;
  *   <li>LOCKED, EXPIRED, CANCELLED: terminal — không transition nào khác</li>
  * </ul>
  *
- * <p>CANCELLED được giữ trong enum theo CHECK constraint nhưng CHƯA có luồng định nghĩa
- * (OD-ID-06: invalidate policy MOD-OI-07 còn mở, thuộc BE-ID-IMP-06); không code path nào set.</p>
+ * <p>OTP dispatch invalidation sets CANCELLED through a verifier-fenced repository update.
+ * OTP verification reports OTP_DISPATCH_FAILED for that terminal rejection; it never revives
+ * or consumes it. Generic consume still rejects a cancelled challenge as an invalid transition.</p>
  */
 public enum ChallengeState {
     CREATED,

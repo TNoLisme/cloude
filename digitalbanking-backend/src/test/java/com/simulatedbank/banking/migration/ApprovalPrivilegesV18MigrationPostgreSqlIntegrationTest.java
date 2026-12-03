@@ -2,6 +2,8 @@ package com.simulatedbank.banking.migration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+
+import com.simulatedbank.banking.testsupport.CanonicalMigrationAssertions;
 import java.sql.DriverManager;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,9 +28,9 @@ class ApprovalPrivilegesV18MigrationPostgreSqlIntegrationTest {
         assertThat(columnUpdate("maker_id")).isTrue();
 
         Flyway latest = migration(null);
-        assertThat(latest.migrate().migrationsExecuted).isEqualTo(8);
+        assertThat(latest.migrate().migrationsExecuted).isEqualTo(CanonicalMigrationAssertions.versions().size() - 17);
         latest.validate();
-        assertThat(latest.info().current().getVersion().getVersion()).isEqualTo("25");
+        CanonicalMigrationAssertions.assertCurrent(latest);
         assertThat(historyThroughV17()).isEqualTo(history);
         for (String column : List.of("approval_id", "maker_id", "request_type", "target_type", "target_id",
                 "created_at", "correlation_id")) {

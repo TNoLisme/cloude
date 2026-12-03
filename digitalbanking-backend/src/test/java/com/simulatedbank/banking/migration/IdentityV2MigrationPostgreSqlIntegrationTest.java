@@ -111,7 +111,8 @@ class IdentityV2MigrationPostgreSqlIntegrationTest {
                         + "JOIN banking.permission p ON p.permission_id = rp.permission_id "
                         + "ORDER BY r.role_code, p.permission_code");
 
-        assertThat(mapping).hasSize(22);
+        // DEC-INT-020 / V25 adds read-only fraud visibility to AUDITOR after the V2 seed.
+        assertThat(mapping).hasSize(23);
         assertThat(permissionsOf(mapping, "CUSTOMER")).containsExactly(
                 "ACCOUNT_READ_SELF", "LIMIT_READ_SELF", "TRANSACTION_READ_SELF", "TRANSFER_CREATE");
         assertThat(permissionsOf(mapping, "OPERATIONS")).containsExactly(
@@ -121,7 +122,7 @@ class IdentityV2MigrationPostgreSqlIntegrationTest {
                 "ACCOUNT_READ", "AUDIT_READ", "CUSTOMER_READ", "FRAUD_READ", "LIMIT_MANAGE",
                 "RETENTION_MANAGE", "ROLE_MANAGE", "TRANSACTION_READ");
         assertThat(permissionsOf(mapping, "AUDITOR")).containsExactly(
-                "ACCOUNT_READ", "AUDIT_EXPORT", "AUDIT_READ", "TRANSACTION_READ");
+                "ACCOUNT_READ", "AUDIT_EXPORT", "AUDIT_READ", "FRAUD_READ", "TRANSACTION_READ");
 
         // CHECKER là privilege gắn user, không seed thành role/permission (04 §4.2.8).
         Integer checkerRows = jdbc.queryForObject(

@@ -5,13 +5,17 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.simulatedbank.banking.common.crypto.HmacService;
+import com.simulatedbank.banking.testsupport.CanonicalMigrationAssertions;
+import com.simulatedbank.banking.testsupport.PostgreSqlIntegrationTestSupport;
 import com.sun.net.httpserver.HttpServer;
 import java.net.InetSocketAddress;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.net.http.HttpTimeoutException;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -19,7 +23,10 @@ import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.Executors;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.LongAccumulator;
 import javax.sql.DataSource;
+import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -49,6 +56,11 @@ class AdminMakerCheckerPostgreSqlIntegrationTest {
     private static final String APPROVE = "{\"decision\":\"APPROVE\"}";
     private static final LinkedBlockingQueue<String> CODES = new LinkedBlockingQueue<>();
     private static final HttpServer SMS = smsBoundary();
+    private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
+    private static final AtomicInteger REQUESTS = new AtomicInteger();
+    private static final AtomicInteger TIMEOUTS = new AtomicInteger();
+    private static final LongAccumulator MAX_LATENCY_MS = new LongAccumulator(Long::max, 0);
+    private static final LongAccumulator MAX_CLOCK_GAP_MS = new LongAccumulator(Long::max, 0);
 
     @Container
     static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:16-alpine")
@@ -76,6 +88,7 @@ class AdminMakerCheckerPostgreSqlIntegrationTest {
 
     @LocalServerPort int port;
     @Autowired DataSource source;
+    @Autowired Flyway flyway;
     private JdbcTemplate db;
     private long target;
     private long customer;
@@ -89,8 +102,8 @@ class AdminMakerCheckerPostgreSqlIntegrationTest {
         db = new JdbcTemplate(new DriverManagerDataSource(POSTGRES.getJdbcUrl(),
                 POSTGRES.getUsername(), POSTGRES.getPassword()));
         assertThat(new JdbcTemplate(source).queryForObject("SELECT current_user", String.class)).isEqualTo("banking_app");
-        assertThat(db.queryForObject("SELECT max(version::int) FROM banking.flyway_schema_history WHERE success",
-                Integer.class)).isEqualTo(25);
+        PostgreSqlIntegrationTestSupport.assertContainerDataSource(source, POSTGRES);
+        CanonicalMigrationAssertions.assertCurrent(flyway);
         for (long user : List.of(MAKER, CHECKER, OTHER_CHECKER)) {
             db.update("INSERT INTO banking.app_user(user_id,username,password_hash,user_type) OVERRIDING SYSTEM VALUE "
                     + "VALUES (?,?,'synthetic','STAFF') ON CONFLICT DO NOTHING", user, "int09-staff-" + user);
@@ -337,13 +350,26 @@ class AdminMakerCheckerPostgreSqlIntegrationTest {
     }
 
     private HttpResponse<String> call(String path, String token, String body, String key, String proof) throws Exception {
+        String correlation = "int09-" + UUID.randomUUID();
         var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path))
                 .timeout(Duration.ofSeconds(20)).header("Content-Type", "application/json")
-                .header("Authorization", "Bearer " + token).header("X-Correlation-ID", "int09-" + UUID.randomUUID());
+                .header("Authorization", "Bearer " + token).header("X-Correlation-ID", correlation);
         if (key != null) request.header("Idempotency-Key", key);
         if (proof != null) request.header("X-Step-Up-Challenge", proof);
-        try (var client = HttpClient.newHttpClient()) {
-            return client.send(request.POST(HttpRequest.BodyPublishers.ofString(body)).build(), HttpResponse.BodyHandlers.ofString());
+        long started = System.nanoTime();
+        Instant wallStarted = Instant.now();
+        try {
+            return HTTP.send(request.POST(HttpRequest.BodyPublishers.ofString(body)).build(), HttpResponse.BodyHandlers.ofString());
+        } catch (HttpTimeoutException failure) {
+            TIMEOUTS.incrementAndGet();
+            System.err.printf("INT09_HTTP_TIMEOUT correlation=%s route=%s elapsed_ms=%d%n",
+                    correlation, path, TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - started));
+            throw failure;
+        } finally {
+            long elapsed = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - started);
+            REQUESTS.incrementAndGet();
+            MAX_LATENCY_MS.accumulate(elapsed);
+            MAX_CLOCK_GAP_MS.accumulate(Math.abs(Duration.between(wallStarted, Instant.now()).toMillis() - elapsed));
         }
     }
 
@@ -437,6 +463,10 @@ class AdminMakerCheckerPostgreSqlIntegrationTest {
 
     @AfterAll
     static void stopSms() {
+        // Transport reuse avoids a selector/executor/connection pool per API call. No cookies are shared.
+        HTTP.close();
+        System.out.printf("INT09_HTTP_SUMMARY requests=%d timeouts=%d max_latency_ms=%d max_clock_gap_ms=%d%n",
+                REQUESTS.get(), TIMEOUTS.get(), MAX_LATENCY_MS.get(), MAX_CLOCK_GAP_MS.get());
         POSTGRES.getLogs().lines().filter(line -> line.contains("ERROR:")).distinct().forEach(System.out::println);
         SMS.stop(0);
     }
