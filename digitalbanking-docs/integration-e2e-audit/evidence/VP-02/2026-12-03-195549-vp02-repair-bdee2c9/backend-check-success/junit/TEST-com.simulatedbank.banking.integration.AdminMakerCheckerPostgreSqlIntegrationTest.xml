@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" tests="30" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:11:32.562Z" hostname="MacBook-Pro-3.local" time="36.424">
+  <properties />
+  <testcase name="[1] type=roles" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="2.46" />
+  <testcase name="[2] type=limits" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.925" />
+  <testcase name="[1] type=roles" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="2.085" />
+  <testcase name="[2] type=limits" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="2.184" />
+  <testcase name="[1] type=roles, mutation=key" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="0.58" />
+  <testcase name="[2] type=roles, mutation=payload" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="0.605" />
+  <testcase name="[3] type=limits, mutation=key" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="0.571" />
+  <testcase name="[4] type=limits, mutation=payload" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="0.582" />
+  <testcase name="[1] type=roles, failure=provider" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.133" />
+  <testcase name="[2] type=limits, failure=provider" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.117" />
+  <testcase name="[3] type=roles, failure=audit" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.118" />
+  <testcase name="[4] type=limits, failure=audit" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.148" />
+  <testcase name="[1] type=roles" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.251" />
+  <testcase name="[2] type=limits" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.069" />
+  <testcase name="[1] type=roles, mutation=note" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.123" />
+  <testcase name="[2] type=roles, mutation=decision" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="0.989" />
+  <testcase name="[3] type=roles, mutation=approval" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.708" />
+  <testcase name="[4] type=roles, mutation=actor" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.488" />
+  <testcase name="[5] type=roles, mutation=payload" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.079" />
+  <testcase name="[6] type=limits, mutation=note" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.037" />
+  <testcase name="[7] type=limits, mutation=decision" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.03" />
+  <testcase name="[8] type=limits, mutation=approval" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.578" />
+  <testcase name="[9] type=limits, mutation=actor" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="0.995" />
+  <testcase name="[10] type=limits, mutation=payload" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.015" />
+  <testcase name="[1] type=roles, phase=REQUESTED" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="0.646" />
+  <testcase name="[2] type=limits, phase=REQUESTED" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="0.622" />
+  <testcase name="[3] type=roles, phase=REJECTED" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.093" />
+  <testcase name="[4] type=limits, phase=REJECTED" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.145" />
+  <testcase name="[1] type=roles" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.418" />
+  <testcase name="[2] type=limits" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.601" />
+  </testsuite>

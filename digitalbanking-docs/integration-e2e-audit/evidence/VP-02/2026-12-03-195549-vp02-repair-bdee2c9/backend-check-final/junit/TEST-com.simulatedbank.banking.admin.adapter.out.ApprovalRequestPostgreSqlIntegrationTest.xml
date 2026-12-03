@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:41:08.873Z" hostname="MacBook-Pro-3.local" time="0.479">
+  <properties />
+  <testcase name="storedTargetColumnsMustMatchTypedPayload()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.019" />
+  <testcase name="databaseEnforcesCanonicalChecksAndForeignKeys()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="mutationRequiresCallerTransaction()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.007" />
+  <testcase name="rejectPersistsDecisionWithoutAppliedTimestamp()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.016" />
+  <testcase name="approveCommitsAppliedAndDuplicateDecisionIsRejected()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.015" />
+  <testcase name="rolePayloadRoundTripsThroughJsonb()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.012" />
+  <testcase name="limitPayloadRoundTripsAndMapsAccountTarget()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="jpaMetamodelMatchesCanonicalIdentifierEnumMappingsAndHasNoVersion()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="lockContentionHonorsLockTimeoutWithoutSilentlyBypassingRowLock()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.133" />
+  <testcase name="concurrentCheckersSerializeOnRowLockAndOnlyOneApplies()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.24" />
+  </testsuite>

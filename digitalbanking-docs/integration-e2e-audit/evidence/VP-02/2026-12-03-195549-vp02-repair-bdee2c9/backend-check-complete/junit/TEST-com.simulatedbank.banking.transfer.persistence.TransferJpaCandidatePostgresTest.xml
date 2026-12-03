@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-03T14:26:34.645Z" hostname="MacBook-Pro-3.local" time="0.006">
+  <properties />
+  <testcase name="initializationError" classname="com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest" time="0.006">
+    <failure message="org.flywaydb.core.internal.exception.FlywaySqlException: Unable to obtain connection from database: The connection attempt failed.&#10;-------------------------------------------------------------------------&#10;SQL State  : 08001&#10;Error Code : 0&#10;Message    : The connection attempt failed.&#10;" type="org.flywaydb.core.internal.exception.FlywaySqlException">org.flywaydb.core.internal.exception.FlywaySqlException: Unable to obtain connection from database: The connection attempt failed.
+-------------------------------------------------------------------------
+SQL State  : 08001
+Error Code : 0
+Message    : The connection attempt failed.
+
+	at app//org.flywaydb.core.internal.jdbc.JdbcUtils.openConnection(JdbcUtils.java:71)
+	at app//org.flywaydb.core.internal.jdbc.JdbcConnectionFactory.&lt;init&gt;(JdbcConnectionFactory.java:76)
+	at app//org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:136)
+	at app//org.flywaydb.core.Flyway.migrate(Flyway.java:188)
+	at app//com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest.initialize(TransferJpaCandidatePostgresTest.java:78)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: org.postgresql.util.PSQLException: The connection attempt failed.
+	at app//org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:385)
+	at app//org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:57)
+	at app//org.postgresql.jdbc.PgConnection.&lt;init&gt;(PgConnection.java:279)
+	at app//org.postgresql.Driver.makeConnection(Driver.java:448)
+	at app//org.postgresql.Driver.connect(Driver.java:298)
+	at platform/java.sql@21.0.1/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at platform/java.sql@21.0.1/java.sql.DriverManager.getConnection(DriverManager.java:191)
+	at app//org.springframework.jdbc.datasource.DriverManagerDataSource.getConnectionFromDriverManager(DriverManagerDataSource.java:155)
+	at app//org.springframework.jdbc.datasource.DriverManagerDataSource.getConnectionFromDriver(DriverManagerDataSource.java:146)
+	at app//org.springframework.jdbc.datasource.AbstractDriverBasedDataSource.getConnectionFromDriver(AbstractDriverBasedDataSource.java:205)
+	at app//org.springframework.jdbc.datasource.AbstractDriverBasedDataSource.getConnection(AbstractDriverBasedDataSource.java:169)
+	at app//org.flywaydb.core.internal.jdbc.JdbcUtils.openConnection(JdbcUtils.java:59)
+	... 6 more
+Caused by: java.io.EOFException
+	at org.postgresql.core.PGStream.receiveChar(PGStream.java:479)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.enableSSL(ConnectionFactoryImpl.java:627)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:207)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:289)
+	... 17 more
+</failure>
+  </testcase>
+  </testsuite>

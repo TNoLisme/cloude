@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-03T12:57:16.364Z" hostname="MacBook-Pro-3.local" time="2.215">
+  <properties />
+  <testcase name="gatewayFailureCannotIssueSessionOrAuthorizeCapturedUndeliveredProof()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="2.215">
+    <failure message="org.opentest4j.AssertionFailedError: &#10;expected: 503&#10; but was: 409" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: 
+expected: 503
+ but was: 409
+	at app//com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest.assertProblem(DeviceMfaLoginHttpIntegrationTest.java:777)
+	at app//com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest.gatewayFailureCannotIssueSessionOrAuthorizeCapturedUndeliveredProof(DeviceMfaLoginHttpIntegrationTest.java:448)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  </testsuite>

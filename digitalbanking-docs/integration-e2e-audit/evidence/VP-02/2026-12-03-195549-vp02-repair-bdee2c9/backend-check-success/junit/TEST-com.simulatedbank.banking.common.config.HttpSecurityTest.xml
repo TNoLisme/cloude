@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.HttpSecurityTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:05:19.556Z" hostname="MacBook-Pro-3.local" time="0.222">
+  <properties />
+  <testcase name="anonymousExpiredAndDeniedUseProblemAndTraceWithNoRedirect()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.025" />
+  <testcase name="stepUpAndOtpUserQuotasDoNotBecomePerSessionQuotas()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.029" />
+  <testcase name="expiredAmbientCookieDoesNotPreventPublicLoginButActiveCookieStillNeedsCsrf()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.006" />
+  <testcase name="loginIpGlobalAndAuditExportQuotasAreActuallyEnforced()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.088" />
+  <testcase name="corsAllowsOnlyConfiguredOriginMethodsHeadersAndExposesContractHeaders()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.012" />
+  <testcase name="headersAlsoCoverPreSecurityErrorsAndHstsRequiresActualSecureTransport()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.019" />
+  <testcase name="transferQuotaIsSharedAcrossSessionsAndUsersOfOneCustomerWithRealRetryAfter()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.022" />
+  <testcase name="permissionAndCheckerGatesApplyBeforeOwnersBusinessChecks()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.004" />
+  <testcase name="bodyBoundaryUsesBytesAndDoesNotLeakRejectedBody()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.004" />
+  <testcase name="cookieMutationsRequireMatchingSessionCsrfWhileAuthenticatedBearerDoesNot()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.01" />
+  </testsuite>

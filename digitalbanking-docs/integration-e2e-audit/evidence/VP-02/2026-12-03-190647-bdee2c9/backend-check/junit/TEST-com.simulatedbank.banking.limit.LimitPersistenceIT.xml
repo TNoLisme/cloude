@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.LimitPersistenceIT" tests="41" skipped="0" failures="0" errors="0" timestamp="2026-12-03T12:25:47.939Z" hostname="MacBook-Pro-3.local" time="2.376">
+  <properties />
+  <testcase name="applicationRoleCanPersistAndReadButCannotHardDeleteHistory()" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.057" />
+  <testcase name="upgradeFromV1PreservesExistingSchemaAndInstallsLimitMigrations()" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.526" />
+  <testcase name="upgradeRejectsExistingNanWithoutChangingHistoryOrGuessingAMonetaryValue()" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.403" />
+  <testcase name="[1] assignment=used_amount=-0.01" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.029" />
+  <testcase name="[2] assignment=transfer_count=-1" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.035" />
+  <testcase name="[3] assignment=currency='USD'" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.031" />
+  <testcase name="[4] assignment=used_amount='NaN'" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.03" />
+  <testcase name="[5] assignment=used_amount=100000000000000000.00" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.03" />
+  <testcase name="[6] assignment=customer_id=NULL" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.031" />
+  <testcase name="[7] assignment=usage_date=NULL" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.03" />
+  <testcase name="[8] assignment=currency=NULL" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.036" />
+  <testcase name="usageUniquenessDistinguishesNullScopeAccountAndDate()" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.057" />
+  <testcase name="[1] assignment=per_transaction_limit=0" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.032" />
+  <testcase name="[2] assignment=per_transaction_limit=-1" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.033" />
+  <testcase name="[3] assignment=daily_limit=0" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.031" />
+  <testcase name="[4] assignment=daily_limit=-1" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.035" />
+  <testcase name="[5] assignment=per_transaction_limit=1001" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.034" />
+  <testcase name="[6] assignment=currency='USD'" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.037" />
+  <testcase name="[7] assignment=version=0" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.032" />
+  <testcase name="[8] assignment=version=-1" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.035" />
+  <testcase name="[9] assignment=status='INACTIVE'" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.032" />
+  <testcase name="[10] assignment=status='GLOBAL'" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.035" />
+  <testcase name="[11] assignment=effective_to=effective_from" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.034" />
+  <testcase name="[12] assignment=effective_to=effective_from-interval '1 second'" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.031" />
+  <testcase name="[13] assignment=approved_by=created_by" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.03" />
+  <testcase name="[14] assignment=status='ACTIVE'" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.03" />
+  <testcase name="[15] assignment=status='SUPERSEDED'" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.03" />
+  <testcase name="[16] assignment=status='ACTIVE',approved_by=2" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.03" />
+  <testcase name="[17] assignment=status='ACTIVE',approved_at=now()" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.03" />
+  <testcase name="[18] assignment=status='REJECTED',approved_by=2" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.033" />
+  <testcase name="[19] assignment=status='REJECTED',approved_at=now()" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.03" />
+  <testcase name="[20] assignment=per_transaction_limit='NaN'" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.03" />
+  <testcase name="[21] assignment=daily_limit='NaN'" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.032" />
+  <testcase name="[22] assignment=daily_limit=100000000000000000.00" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.034" />
+  <testcase name="[23] assignment=customer_id=NULL" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.035" />
+  <testcase name="[24] assignment=effective_from=NULL" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.044" />
+  <testcase name="[25] assignment=created_by=NULL" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.033" />
+  <testcase name="[26] assignment=status=NULL" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.041" />
+  <testcase name="[27] assignment=currency=NULL" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.034" />
+  <testcase name="activeUniquenessIsPerCustomerOrPerAccountAndHistoryIsRetained()" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.099" />
+  <testcase name="integratedMigrationCreatesLimitTablesWithDefaultsAndRealReferences()" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.077" />
+  </testsuite>

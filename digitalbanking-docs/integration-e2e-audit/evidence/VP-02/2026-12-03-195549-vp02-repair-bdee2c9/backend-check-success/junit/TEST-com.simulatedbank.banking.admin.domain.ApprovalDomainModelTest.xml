@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:05:05.177Z" hostname="MacBook-Pro-3.local" time="0.005">
+  <properties />
+  <testcase name="onlyLimitAndRoleChangesAreOpenInTheMvp()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  <testcase name="reasonAndDecisionNoteAreOptionalButBoundedAndControlCharacterFree()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.001" />
+  <testcase name="roleOperationsRequireTheMatchingConditionalField()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.001" />
+  <testcase name="terminalApprovalRejectsApproveRejectAndCancel()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  <testcase name="unsupportedNonTerminalTransitionUsesInvalidStateCode()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  <testcase name="limitMoneyAcceptsTheNumericBoundaryAndRejectsOverflow()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.001" />
+  <testcase name="enumValuesAreExactAndUnknownValuesFail()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  <testcase name="everyTerminalStatusRejectsEveryFurtherTransition()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.001" />
+  <testcase name="limitCurrencyDefaultsToVndAndRejectsAnythingElse()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  <testcase name="roleTargetAndLimitScopeAreDerivedFromTheTypedPayload()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  <testcase name="makerCannotTargetSelfAndCheckerCannotBeTheRoleTarget()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.001" />
+  <testcase name="pendingAllowsOnlyTheApprovedMvpTransitions()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  </testsuite>

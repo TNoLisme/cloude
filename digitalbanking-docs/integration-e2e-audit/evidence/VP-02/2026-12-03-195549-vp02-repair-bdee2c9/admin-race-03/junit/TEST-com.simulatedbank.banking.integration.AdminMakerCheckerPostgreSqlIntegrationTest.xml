@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:10:00.070Z" hostname="MacBook-Pro-3.local" time="8.134">
+  <properties />
+  <testcase name="[1] type=roles" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="4.646" />
+  <testcase name="[2] type=limits" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="3.486" />
+  </testsuite>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.LoginUsernameRateLimitHttpIntegrationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:44:38.307Z" hostname="MacBook-Pro-3.local" time="5.163">
+  <properties />
+  <testcase name="authOutcomeAndRejectionMetricsAreRecordedOnTheSharedRegistry()" classname="com.simulatedbank.banking.identity.LoginUsernameRateLimitHttpIntegrationTest" time="0.969" />
+  <testcase name="unknownUsernameGetsTheSameQuotaRejectionShape()" classname="com.simulatedbank.banking.identity.LoginUsernameRateLimitHttpIntegrationTest" time="0.542" />
+  <testcase name="distinctUsernamesHaveIndependentBuckets()" classname="com.simulatedbank.banking.identity.LoginUsernameRateLimitHttpIntegrationTest" time="1.292" />
+  <testcase name="structuredLogsNeverContainCredentialsOtpOrSessionTokensDuringQuotaFlow(CapturedOutput)" classname="com.simulatedbank.banking.identity.LoginUsernameRateLimitHttpIntegrationTest" time="0.87" />
+  <testcase name="exceedingUsernameQuotaReturns429WithRealRetryAfterWithoutAccountEnumeration()" classname="com.simulatedbank.banking.identity.LoginUsernameRateLimitHttpIntegrationTest" time="0.749" />
+  <testcase name="casingAndFormattingCannotBypassTheUsernameQuota()" classname="com.simulatedbank.banking.identity.LoginUsernameRateLimitHttpIntegrationTest" time="0.739" />
+  </testsuite>

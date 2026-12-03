@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.fraud.adapter.out.persistence.FraudMapperTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-03T14:17:14.462Z" hostname="MacBook-Pro-3.local" time="0.009">
+  <properties />
+  <testcase name="MapStruct maps between FraudFlagEntity and FraudFlagItem bidirectionally" classname="com.simulatedbank.banking.fraud.adapter.out.persistence.FraudMapperTest" time="0.004" />
+  <testcase name="MapStruct maps between FraudRuleConfigEntity and FraudRuleConfig bidirectionally" classname="com.simulatedbank.banking.fraud.adapter.out.persistence.FraudMapperTest" time="0.004" />
+  </testsuite>

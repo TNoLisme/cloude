@@ -1,0 +1,10 @@
+--- digitalbanking-backend/src/test/java/com/simulatedbank/banking/notification/application/NotificationTransactionalOutboxIT.java
++++ digitalbanking-backend/src/test/java/com/simulatedbank/banking/notification/application/NotificationTransactionalOutboxIT.java
+@@ -117,6 +117,7 @@
+     void workerRecordsMetricsWithoutIdentifiersAsTags() {
+         TransferNotice notice = createNotice(1001L, 9922L, "TXN-METRICS-1");
+         transactions.executeWithoutResult(status -> outboxPort.enqueueTransferNotificationsInT2(List.of(notice)));
++        jdbc.update("UPDATE banking.notification SET next_retry_at = clock_timestamp() + interval '1 hour' WHERE transfer_id = ?", 9922L);
+         worker.processBatch(1);
+         assertThat(registry.get("banking.notification.outbox.claimed").counter().count()).isEqualTo(1.0);
+         assertThat(registry.get("banking.notification.outbox.delivery")

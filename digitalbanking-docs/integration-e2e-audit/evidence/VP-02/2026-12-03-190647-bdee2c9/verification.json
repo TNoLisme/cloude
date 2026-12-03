@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-12-03T19:48:33.679243+07:00",
+  "status": "PASS for evidence/source checks; BE gate remains FAIL",
+  "phases": {
+    "suites-before": {
+      "exitCode": 1,
+      "tests": 60,
+      "passed": 29,
+      "failures": 31,
+      "errors": 0,
+      "skipped": 0
+    },
+    "migrations-before": {
+      "exitCode": 1,
+      "tests": 121,
+      "passed": 111,
+      "failures": 10,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suites-after": {
+      "exitCode": 0,
+      "tests": 63,
+      "passed": 63,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backend-check": {
+      "exitCode": 1,
+      "tests": 2434,
+      "passed": 2414,
+      "failures": 20,
+      "errors": 0,
+      "skipped": 0
+    },
+    "final-fixture-gate": {
+      "exitCode": 1,
+      "tests": 190,
+      "passed": 189,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "final-confirmation": {
+      "exitCode": 1,
+      "tests": 98,
+      "passed": 96,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "migrationFilesUnchanged": 26,
+  "testFilesMatchingFinalInputs": 16,
+  "runnerSyntax": "PASS",
+  "markdownFilesChecked": 9,
+  "localLinksChecked": 98,
+  "brokenLinks": [],
+  "secretValueLeaks": [],
+  "gitDiffCheckExitCode": 0,
+  "remainingGate": "VP02-F01 architecture, VP02-F02 OTP status; intermittent VP02-F03 retained"
+}

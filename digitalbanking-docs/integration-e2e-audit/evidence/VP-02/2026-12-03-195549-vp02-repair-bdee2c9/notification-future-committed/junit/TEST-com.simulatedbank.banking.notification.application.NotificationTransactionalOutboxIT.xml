@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-03T13:34:53.835Z" hostname="MacBook-Pro-3.local" time="1.283">
+  <properties />
+  <testcase name="Worker records fixed-cardinality delivery metrics" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="1.283">
+    <failure message="io.micrometer.core.instrument.search.MeterNotFoundException: Unable to find a meter that matches all the requirements at once. Here's what was found:&#10;   FAIL: No meter with name 'banking.notification.outbox.claimed' was found.&#10;   FAIL: No meters with type counter were found." type="io.micrometer.core.instrument.search.MeterNotFoundException">io.micrometer.core.instrument.search.MeterNotFoundException: Unable to find a meter that matches all the requirements at once. Here's what was found:
+   FAIL: No meter with name 'banking.notification.outbox.claimed' was found.
+   FAIL: No meters with type counter were found.
+	at app//io.micrometer.core.instrument.search.MeterNotFoundException$FromRequiredSearch.build(MeterNotFoundException.java:245)
+	at app//io.micrometer.core.instrument.search.MeterNotFoundException$FromRequiredSearch.access$100(MeterNotFoundException.java:49)
+	at app//io.micrometer.core.instrument.search.MeterNotFoundException.forSearch(MeterNotFoundException.java:46)
+	at app//io.micrometer.core.instrument.search.RequiredSearch.lambda$getOne$1(RequiredSearch.java:199)
+	at java.base@21.0.1/java.util.Optional.orElseThrow(Optional.java:403)
+	at app//io.micrometer.core.instrument.search.RequiredSearch.getOne(RequiredSearch.java:199)
+	at app//io.micrometer.core.instrument.search.RequiredSearch.counter(RequiredSearch.java:129)
+	at app//com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT.workerRecordsMetricsWithoutIdentifiersAsTags(NotificationTransactionalOutboxIT.java:124)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  </testsuite>

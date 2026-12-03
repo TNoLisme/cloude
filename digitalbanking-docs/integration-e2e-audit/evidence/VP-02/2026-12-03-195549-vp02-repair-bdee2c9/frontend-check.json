@@ -1,0 +1,14 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "check"
+  ],
+  "cwd": "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend",
+  "startedAt": "2026-12-03T20:16:25.370124+07:00",
+  "finishedAt": "2026-12-03T20:17:19.803180+07:00",
+  "exitCode": 0,
+  "durationSeconds": 54.43,
+  "node": "v22.14.0",
+  "pnpm": "10.34.9"
+}

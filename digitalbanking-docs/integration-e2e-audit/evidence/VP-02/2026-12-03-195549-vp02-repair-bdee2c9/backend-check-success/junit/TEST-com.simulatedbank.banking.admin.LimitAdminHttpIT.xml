@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.LimitAdminHttpIT" tests="28" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:04:03.533Z" hostname="MacBook-Pro-3.local" time="2.078">
+  <properties />
+  <testcase name="approveProducesDetailAndActualLimitEnforcementUsesNewConfiguration()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.198" />
+  <testcase name="makerCreatesRealApprovalPendingConfigAndAuditFixtureWithoutChangingAllowance()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.068" />
+  <testcase name="futureEffectiveFromIsPreservedByCanonicalProposal()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.049" />
+  <testcase name="invalidProviderChallengePurposeIsNotPresentedAsSensitiveApprovalChallenge()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.034" />
+  <testcase name="makerBindingRejectsChangedPayloadWrongActorExpiryAndReplay()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.088" />
+  <testcase name="missingStepUpReturnsChallengeAndCreatesNoApprovalOrConfiguration()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.038" />
+  <testcase name="[1] invalid={&quot;customerId&quot;:11,&quot;perTransactionLimit&quot;:&quot;1.00&quot;,&quot;dailyLimit&quot;:&quot;2.00&quot;}" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.038" />
+  <testcase name="[2] invalid={&quot;customerId&quot;:&quot;11&quot;,&quot;perTransactionLimit&quot;:1,&quot;dailyLimit&quot;:&quot;2.00&quot;}" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.042" />
+  <testcase name="[3] invalid={&quot;customerId&quot;:&quot;11&quot;,&quot;perTransactionLimit&quot;:&quot;1.001&quot;,&quot;dailyLimit&quot;:&quot;2.00&quot;}" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.152" />
+  <testcase name="[4] invalid={&quot;customerId&quot;:&quot;9223372036854775808&quot;,&quot;perTransactionLimit&quot;:&quot;1.00&quot;,&quot;dailyLimit&quot;:&quot;2.00&quot;}" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.039" />
+  <testcase name="[5] invalid={&quot;customerId&quot;:&quot;11&quot;,&quot;perTransactionLimit&quot;:&quot;3.00&quot;,&quot;dailyLimit&quot;:&quot;2.00&quot;}" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.03" />
+  <testcase name="[6] invalid={&quot;customerId&quot;:&quot;11&quot;,&quot;perTransactionLimit&quot;:&quot;1.00&quot;,&quot;dailyLimit&quot;:&quot;2.00&quot;,&quot;makerId&quot;:&quot;99&quot;}" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.045" />
+  <testcase name="[7] invalid={&quot;customerId&quot;:&quot;11&quot;,&quot;perTransactionLimit&quot;:&quot;1.00&quot;,&quot;dailyLimit&quot;:&quot;2.00&quot;,&quot;reason&quot;:&quot;bad\u0001note&quot;}" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.043" />
+  <testcase name="checkerBindingRejectsChangedDecisionAndUnknownApprovalIs404()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.107" />
+  <testcase name="databaseConstraintsAndApplicationPrivilegesProtectApprovalHistory()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.054" />
+  <testcase name="auditUnavailableDoesNotTurnSelfDenialIntoApproval()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.081" />
+  <testcase name="[1] decision=true" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.091" />
+  <testcase name="[2] decision=false" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.062" />
+  <testcase name="rejectKeepsCurrentConfigurationAndUsageAndCannotBeAppliedAgain()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.121" />
+  <testcase name="staleConfigurationRejectsApplicationAndRollsBackChallengeConsumption()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.102" />
+  <testcase name="numericInstantAndNumericDecisionDoNotCoerceIntoAcceptedWireValues()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.055" />
+  <testcase name="selfDecisionReturns409AndCallsStandaloneAuditFixture()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.059" />
+  <testcase name="newAccountScopeDoesNotResetCustomerUsage()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.12" />
+  <testcase name="missingCustomerAccountAndOwnershipAreDistinctAndDoNotCreateData()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.085" />
+  <testcase name="authenticationRolesCheckerPrivilegeAndCookieCsrfAreEnforced()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.062" />
+  <testcase name="twoCheckersCompeteAndOnlyOneDecisionConsumesItsChallenge()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.084" />
+  <testcase name="wrongPurposeAndUnknownChallengeAreRejectedWithoutBusinessChanges()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.047" />
+  <testcase name="policyAndOversizedNotesAreRejectedBeforeMutation()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.05" />
+  </testsuite>

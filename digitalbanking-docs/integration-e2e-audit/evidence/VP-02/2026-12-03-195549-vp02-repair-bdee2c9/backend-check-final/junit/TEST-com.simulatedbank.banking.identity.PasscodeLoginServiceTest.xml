@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.PasscodeLoginServiceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:45:52.734Z" hostname="MacBook-Pro-3.local" time="0.003">
+  <properties />
+  <testcase name="unavailableAuditCannotTurnDenialIntoSuccessOrLeakItsException()" classname="com.simulatedbank.banking.identity.PasscodeLoginServiceTest" time="0.002" />
+  <testcase name="unprovenDeviceDenialRecordsAnonymousFailureWithoutLeakingUsername()" classname="com.simulatedbank.banking.identity.PasscodeLoginServiceTest" time="0.001" />
+  </testsuite>

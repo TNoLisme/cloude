@@ -1,0 +1,2176 @@
+{
+  "sourceSuiteTests": "30",
+  "sourceSuiteFailures": "1",
+  "requests": [
+    {
+      "timestamp": "2026-12-03T12:30:32.647Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 972,
+      "correlation_id": "int09-ee4b1431-6e1a-44de-b509-24b1816eceb5",
+      "request_id": "764afe20-99e2-491f-8850-bc40cad8e42f",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:33.475Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 819,
+      "correlation_id": "int09-eadee574-5de1-4f95-9a6d-891857cd5524",
+      "request_id": "9683dfbb-7bec-4b47-96b6-9acce2ba8a77",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:33.522Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 44,
+      "correlation_id": "int09-37da3885-b370-4588-b188-0b8877054fc7",
+      "request_id": "66e6689e-fdde-4585-a3d2-ad233e27b54c",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:34.356Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 831,
+      "correlation_id": "int09-adf1683d-e0b7-45cf-92dd-b6e51fb60e2b",
+      "request_id": "f48da8c7-0944-4e4f-9b0c-da76fad09ec7",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:35.160Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 801,
+      "correlation_id": "int09-1fbda6e3-a263-43e5-a4bc-e82a6f23136c",
+      "request_id": "dffe68d9-9532-41b0-b37d-14584526cd64",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:35.184Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 20,
+      "correlation_id": "int09-84e76a26-8170-4588-a711-2e7e4e9cf43b",
+      "request_id": "3d233abe-beec-4395-a54b-da926fa4f4b4",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:35.997Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 810,
+      "correlation_id": "int09-587ee4b2-61c0-4ff5-b12f-829cfac62765",
+      "request_id": "23ac61ec-9d7f-4f8c-b39e-1f3e5c7e06ab",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:36.813Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 813,
+      "correlation_id": "int09-6c033da5-9f18-4adc-91df-0f8a2c09f526",
+      "request_id": "8e171e39-9888-49b9-a914-478aa715e2fd",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:37.645Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 829,
+      "correlation_id": "int09-7d8a7269-de8e-4608-b8b5-fb744395182d",
+      "request_id": "1704af99-d93b-46da-868f-60f4d76d2afd",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:38.458Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 809,
+      "correlation_id": "int09-96f61e19-a1c7-4de0-bfd2-1c39911108bd",
+      "request_id": "ac3fc08d-d56c-4148-a536-3c3272772622",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:38.592Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 130,
+      "correlation_id": "int09-c0347d9a-38d9-49dd-8103-ede77869a356",
+      "request_id": "f47ee1fb-d9ac-486d-93b9-17278eada44d",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:38.629Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 34,
+      "correlation_id": "int09-56ff7322-1629-4f9d-abc8-768516a1a870",
+      "request_id": "1a746fc9-f094-4a9a-bbfe-7200d7d4cc27",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:39.716Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 803,
+      "correlation_id": "int09-bf67a4d2-8b31-4266-9d24-e36a6a3473a5",
+      "request_id": "1f003905-4491-46dc-97cb-892309f56391",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:40.524Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 805,
+      "correlation_id": "int09-6234f693-dfbf-41a8-891d-c98d5bcacfc1",
+      "request_id": "86043279-fe0b-4db0-b4ab-297d8a0de57a",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:40.561Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 34,
+      "correlation_id": "int09-32911f25-55aa-40f8-baea-a7e96f3fef8e",
+      "request_id": "76cb2aa3-5830-4b28-a215-cf0c7d8b4cdb",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:41.364Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 801,
+      "correlation_id": "int09-fca4c34c-c0cc-4df5-a934-449825d81fe3",
+      "request_id": "aa5b164d-ac1c-4436-b810-db90bf26f27b",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:42.218Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 851,
+      "correlation_id": "int09-967f451c-62f2-4bb0-96a7-bf800c304ab5",
+      "request_id": "64e24d64-5be5-4337-ae6c-4ee10b8bfe8c",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:42.254Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 33,
+      "correlation_id": "int09-a8abb1ce-fd6f-4f1d-b863-6d347fc539b8",
+      "request_id": "006cd5f4-e67e-4431-8006-a25632b5d002",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:43.063Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 806,
+      "correlation_id": "int09-a1256c03-da72-4e31-86db-32c3b378a61a",
+      "request_id": "86724646-cc02-48cb-ba18-20996c3c8f70",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:43.870Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 805,
+      "correlation_id": "int09-0986d9ed-fa12-496c-97f6-a7d4b80f40bb",
+      "request_id": "e4d9e464-5acd-4f08-a845-28f222f6117a",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:44.699Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 820,
+      "correlation_id": "int09-307a9dc7-6250-46f9-b62b-d508a7be0381",
+      "request_id": "5664f974-e698-4726-ba67-024c4d6b05ea",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:45.501Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 798,
+      "correlation_id": "int09-1af5f64f-ab7f-4974-92b1-faf257e301cc",
+      "request_id": "138fddac-f4ef-4d9b-879a-360a9c944da4",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:45.532Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 28,
+      "correlation_id": "int09-120528c5-11d9-4e42-92b0-0913ce61c750",
+      "request_id": "6eca2712-7e52-40de-9d4c-73bac48a5690",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:45.553Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 19,
+      "correlation_id": "int09-4de0db69-3027-4f6b-91ba-04ad9f5afdc0",
+      "request_id": "c3873aee-cbd8-46d2-b5a1-d1a47d4a70bc",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:46.715Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 805,
+      "correlation_id": "int09-fbb04261-3857-4b38-9d03-ab2e9aa2b6f1",
+      "request_id": "af0c3342-36c3-4151-a43f-836d80510051",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:47.522Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 805,
+      "correlation_id": "int09-f0141363-19dc-4c14-a8f6-30d74081a9fb",
+      "request_id": "6a6f103c-6f9d-4d9c-b018-8fd2e011321b",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:47.550Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 26,
+      "correlation_id": "int09-dca564db-cc49-4a8c-befa-8d3301f71e7a",
+      "request_id": "845a9646-b8fe-4b75-aa2c-dc06e8989b28",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:48.357Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 804,
+      "correlation_id": "int09-9f51fca5-b06b-47c4-a066-0645ce4d4610",
+      "request_id": "ee236d82-1f5b-4d0f-b923-003eb506da7a",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:49.170Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 810,
+      "correlation_id": "int09-573fb102-9161-4a8d-8b25-37cce60ed5a6",
+      "request_id": "e1fa83cd-dc03-4da8-be73-0e5dcd113061",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:49.211Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 39,
+      "correlation_id": "int09-11b38800-1e44-4d26-80ff-6727a8b9948e",
+      "request_id": "1319555b-3cda-45ff-9105-900e7426a802",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:50.054Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 815,
+      "correlation_id": "int09-8529d09d-86ce-4581-8cdb-8ff8ff2e0627",
+      "request_id": "ad76599d-04df-4b74-8f56-1361e266c96a",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:50.853Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 796,
+      "correlation_id": "int09-7124da2f-00dd-4650-ad42-155a7a95a558",
+      "request_id": "7fc422d2-040c-4dcc-b0bf-6fdb47c93273",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:50.872Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 17,
+      "correlation_id": "int09-cb0edcca-b1e9-4131-bcce-5ecdf5ef251e",
+      "request_id": "476693e9-7c27-4293-b721-89bdd07edfa7",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:51.674Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 799,
+      "correlation_id": "int09-1b8f50a1-2478-4978-8dd3-2e8374bcee63",
+      "request_id": "77d531a0-08af-48de-9106-55bed1058334",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:52.527Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 851,
+      "correlation_id": "int09-09cb01a4-2dd0-4ba8-bb39-516d983160a5",
+      "request_id": "19b6ca30-f191-4d15-b063-ebb9d5455d67",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:52.565Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 35,
+      "correlation_id": "int09-c31a8150-93e1-4d05-bd74-7c3213f09e95",
+      "request_id": "3b479d84-a880-435d-a08b-d88b4c3a6c12",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:53.792Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 806,
+      "correlation_id": "int09-4b41a5ab-a1ce-474f-9776-af5483b6f17b",
+      "request_id": "10aac15b-d112-40b8-919a-5b48826734af",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:54.590Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 796,
+      "correlation_id": "int09-6a3aa2d1-1622-4064-9823-8a9d131e7593",
+      "request_id": "0ba4828f-0a83-4df6-ad56-8432befa8f2c",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:54.617Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 25,
+      "correlation_id": "int09-39316494-2082-40ad-9ab5-946a08149660",
+      "request_id": "c57cd31e-f2ec-4b0f-afca-662d4ceae8b5",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:55.429Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 810,
+      "correlation_id": "int09-f0a7a8d5-c266-4275-8655-f6f4b185d1fc",
+      "request_id": "84d76f63-24ca-4ab2-bdc2-6d5570faf92f",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:56.233Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 801,
+      "correlation_id": "int09-685aa74b-d587-4aa4-b962-4ab5092c20c1",
+      "request_id": "e7365f09-0573-4fcb-8223-23f6c2f8f5ba",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:56.261Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 25,
+      "correlation_id": "int09-be0734e7-ae80-4d42-a842-c0cd4369543d",
+      "request_id": "a0bfd4bc-1060-4e02-b116-3c00e4ad6b09",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:57.087Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 807,
+      "correlation_id": "int09-76bee0d2-0c75-4121-9513-5df705e1f4a4",
+      "request_id": "d4d8585f-b3d0-47f4-95bf-0343f01fbddc",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:57.905Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 815,
+      "correlation_id": "int09-97c308cc-c8cc-4ceb-8c5f-31bb2930ef47",
+      "request_id": "ea42b116-a24c-402e-bd9a-e2c1a6b96ae8",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:57.934Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 26,
+      "correlation_id": "int09-34ed747a-c926-4f08-a301-9b9cec0634cf",
+      "request_id": "da5f3fb0-e300-4a2e-852f-d215b421d707",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:58.744Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 808,
+      "correlation_id": "int09-1d286e1f-5ed1-4f2c-9682-f6f08cfa4a2a",
+      "request_id": "4407cbc1-5534-4feb-aae1-49b03d413e4c",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:59.547Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 800,
+      "correlation_id": "int09-c2da3546-3778-4c67-8b87-9a6442830ab8",
+      "request_id": "c5c2be1f-c759-4fab-82e0-62f91a22a117",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:30:59.572Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 23,
+      "correlation_id": "int09-70a2c5e7-9b77-4181-8aa4-7035f03ce854",
+      "request_id": "b227e3c1-2861-42fd-b481-032aa61c99db",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:00.683Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 802,
+      "correlation_id": "int09-8699d54e-7e74-482a-bff7-4ddaf8c1ae0d",
+      "request_id": "90d21020-6552-4e6f-b28d-cad710fc7fc6",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:01.488Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 803,
+      "correlation_id": "int09-15c5e9e3-af0e-407c-a8cb-7a81660277d0",
+      "request_id": "c3d9b579-9693-45e6-a7a6-456f520cd41c",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:01.502Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 12,
+      "correlation_id": "int09-b2b259d0-5bf6-431b-bdac-f37b35912699",
+      "request_id": "43742cf6-5c74-4993-a7e0-ae0538f9e5a0",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:01.540Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 18,
+      "correlation_id": "int09-3630999c-6b25-48de-b065-0fe30b686908",
+      "request_id": "ad995fed-abc2-4d4b-ba2b-3d5a3afca7ff",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:02.586Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 871,
+      "correlation_id": "int09-767536d9-5bd0-4ef9-bb6b-62cfcf6452b6",
+      "request_id": "f0d6c65b-88ae-4dc4-ba3d-bc764ffde8cf",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:03.394Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 806,
+      "correlation_id": "int09-c4428973-3780-4567-8be5-d6be9b32ab90",
+      "request_id": "c3989a3b-024c-45a2-83fe-be335c0ed6c2",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:03.414Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 17,
+      "correlation_id": "int09-43e2b81d-215b-480c-9d4d-56f7f04e1c2d",
+      "request_id": "408d7efa-d44c-4cd9-919a-699f3b751649",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:03.453Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 18,
+      "correlation_id": "int09-57cec076-b8a7-4ad1-bfc8-a9fdb5e69e34",
+      "request_id": "3c659de7-94b1-4a74-b99e-e22f5c117dc1",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:04.432Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 798,
+      "correlation_id": "int09-651ebffe-ce70-49f2-b96b-a741d3d2cccf",
+      "request_id": "16225b30-d0ee-4e58-884f-ca1e56d25918",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:05.252Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 818,
+      "correlation_id": "int09-5aeeef5e-d62e-49f6-a7e6-bff1da264b19",
+      "request_id": "b0758dd5-fbca-48da-a6c7-5c3b3ee927ad",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:05.266Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 12,
+      "correlation_id": "int09-686c0e23-8dc5-4f30-9c8f-c354b363577b",
+      "request_id": "a486638b-f70c-4eb0-b074-954690fd5527",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:05.304Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 17,
+      "correlation_id": "int09-7a1a3ec1-e64e-4f48-91d4-8111b6f73c62",
+      "request_id": "4db95366-7eba-4cd3-9244-4bf46d4a4c1e",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:06.283Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 817,
+      "correlation_id": "int09-23f9636e-53c3-43d0-8cfc-fc8ab6cbf813",
+      "request_id": "bda5e1b6-a2cd-459b-80ca-063cfc808db5",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:07.083Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 797,
+      "correlation_id": "int09-b6fdf5e2-d087-45dc-8ab8-417d919cd2c3",
+      "request_id": "2f044ec4-ef80-4316-8c8a-078adb05bc09",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:07.096Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 11,
+      "correlation_id": "int09-a0508648-d697-489c-931a-4a66088a2ac3",
+      "request_id": "b4ceae1d-00f3-4638-acdd-ce67d286f7bd",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:07.133Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 18,
+      "correlation_id": "int09-94acf96c-41b9-4f71-8161-272dad113d87",
+      "request_id": "d39c5fd4-bc3f-45f6-8516-8eb2735418dd",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:08.121Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 804,
+      "correlation_id": "int09-635f2081-89fd-434c-9487-b604bf822c68",
+      "request_id": "f751ebea-e5d0-4b1c-8c51-22baf7c54f24",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:09.007Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 883,
+      "correlation_id": "int09-8e574cbc-3a75-44e6-a475-47444b5d1607",
+      "request_id": "6df0d2a4-4cf0-4a99-bcb6-a3168ccec730",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:09.032Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 23,
+      "correlation_id": "int09-79081e26-cb90-4687-96d1-deeb69ece113",
+      "request_id": "657ffd44-cb60-4c24-91f6-c236e1afccdc",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:09.841Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 806,
+      "correlation_id": "int09-f0005601-ae17-4f7e-9403-8fa15f30c921",
+      "request_id": "163a22ca-2c1a-4d9d-8582-b61030eae2ec",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:10.644Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 801,
+      "correlation_id": "int09-ef7e420f-3822-41de-9729-3f4b640f01e0",
+      "request_id": "ecc1c0ec-3196-42e1-9635-e86ebe836199",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:10.715Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 500,
+      "latency_ms": 35,
+      "correlation_id": "int09-d42b815e-6bc6-4159-833c-e8184bfab73a",
+      "request_id": "a4728d30-3840-4ab9-9ec1-3e71cd7a9ff5",
+      "outcome": "SERVER_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:10.825Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 31,
+      "correlation_id": "int09-83e7788d-8532-488c-801a-520e7b0a3dc4",
+      "request_id": "ae9d0ffc-546f-4d10-8571-90889b9aa1a3",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:11.894Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 867,
+      "correlation_id": "int09-72792c3f-2cf6-458c-ad8d-cefb6744c005",
+      "request_id": "c4bd3ae9-1377-4406-94a3-fc51a8b7dbf5",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:12.694Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 797,
+      "correlation_id": "int09-4fecf2b7-7493-486b-b79a-a2f4b7d29f9c",
+      "request_id": "7afa477e-6ba2-4c24-bbaa-a63de9647ee9",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:12.720Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 23,
+      "correlation_id": "int09-640148e1-e205-4122-bccd-c8f282d5f218",
+      "request_id": "fcba1b6c-edea-4c92-9482-956c8a01ba4b",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:13.534Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 811,
+      "correlation_id": "int09-15e5edf6-9b2c-4a52-ab63-8dd83986148d",
+      "request_id": "0a73b13e-0197-41c4-8890-29c0e002bf8a",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:14.375Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 839,
+      "correlation_id": "int09-961a3c67-f528-4086-8047-f390ab3148d7",
+      "request_id": "3b3b6001-030f-470d-96f6-0670add8acf8",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:14.423Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 500,
+      "latency_ms": 16,
+      "correlation_id": "int09-6e13f897-d4f4-4482-af3c-a13ae21692e0",
+      "request_id": "d1749cf5-a226-4a9e-b235-c1359e0bbf74",
+      "outcome": "SERVER_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:14.520Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 24,
+      "correlation_id": "int09-745e3864-293f-42b9-81b3-06fe7271d7d8",
+      "request_id": "0d1b0917-1c68-4256-8ace-7d38f6d1ca9b",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:15.520Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 803,
+      "correlation_id": "int09-43e6c895-3231-47d4-a160-fcaaa4b8eed9",
+      "request_id": "910aca59-b100-489b-8e90-fb2766cee281",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:16.318Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 796,
+      "correlation_id": "int09-487a386f-f9f3-44bc-a6a3-619e4711d3a4",
+      "request_id": "97af0fc6-679e-4ef8-9cb0-ac9a7dbdcbac",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:16.342Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 22,
+      "correlation_id": "int09-07519d9c-6e73-4396-849a-91ffff03c46f",
+      "request_id": "5d414da9-2875-453f-b591-543125e2a694",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:17.152Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 807,
+      "correlation_id": "int09-6876b7bf-ede8-4793-8c2b-1cae1fd33121",
+      "request_id": "954083b6-ca72-4dce-a67a-a87fc25d6ef6",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:17.952Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 798,
+      "correlation_id": "int09-3bd8880e-0da9-4607-a760-1087668a5069",
+      "request_id": "dc5e410a-e332-47af-9592-f8b371c6e7e1",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:18.018Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 500,
+      "latency_ms": 32,
+      "correlation_id": "int09-0a929a80-b133-4831-96e1-38b82821e093",
+      "request_id": "ed13fc11-b44b-4914-93f4-c7c6ab6420e4",
+      "outcome": "SERVER_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:18.118Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 27,
+      "correlation_id": "int09-4168c48a-ef91-4286-9fce-e28cfef76437",
+      "request_id": "bf0f4d73-8cce-4c89-aeb5-ec7052364f1c",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:19.125Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 795,
+      "correlation_id": "int09-9328bec7-d28d-408a-b759-d2ef427f4c66",
+      "request_id": "4447f8bf-de92-4696-ab2b-a191338d815c",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:19.930Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 803,
+      "correlation_id": "int09-636334d5-b053-4770-94a5-f02869b0b61f",
+      "request_id": "1d10d060-869e-44bf-8acf-487fb25ba31a",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:19.958Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 26,
+      "correlation_id": "int09-ddad3eee-50bc-49ce-a180-58ee6ecf825b",
+      "request_id": "f2d0abcd-4fd6-4efa-b7a7-45115888d0de",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:20.771Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 810,
+      "correlation_id": "int09-4786af9d-eb38-4014-9860-4fceb7396116",
+      "request_id": "1f3aeb8e-66f1-429b-8b61-572b7e87d022",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:21.574Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 800,
+      "correlation_id": "int09-afe31e01-2f74-405e-969c-c2c15d2985a6",
+      "request_id": "71336a9c-be3a-406e-9dfd-67780d580ae3",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:21.620Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 500,
+      "latency_ms": 19,
+      "correlation_id": "int09-2130edca-4a83-4fcb-ab04-daa93582739d",
+      "request_id": "6644d41f-e6a3-4b74-9399-57955e28655b",
+      "outcome": "SERVER_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:21.702Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 20,
+      "correlation_id": "int09-5000db25-ff57-42cf-9c60-ed2e5a64a122",
+      "request_id": "2aa3e931-1628-4e65-affd-325cec35ddd1",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:22.809Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 822,
+      "correlation_id": "int09-c2fc50e9-1c28-4e83-8147-cf83a2fa1a4f",
+      "request_id": "46e76fc0-3048-4427-8787-5b6b33aacf00",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:23.606Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 795,
+      "correlation_id": "int09-363211a0-dcd9-46e3-ad35-e611d0ff7bb6",
+      "request_id": "74e0821b-c193-426b-aa88-1a504eef9448",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:23.631Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 22,
+      "correlation_id": "int09-0150a931-b5a4-4d6a-bed3-a1cdb7a7c988",
+      "request_id": "b11b4870-ff47-40b5-9d0b-f39b93238184",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:23.639Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 5,
+      "correlation_id": "int09-4b133cc9-6423-48b0-9369-10000ed545be",
+      "request_id": "613c66eb-469f-430c-a929-a96bcabe2f66",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:23.653Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 10,
+      "correlation_id": "int09-48ec7ba0-bbf8-4bd6-8eaf-61178cd106f0",
+      "request_id": "1025e5cf-24fd-48c2-a8f6-878ec9f9e654",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:23.672Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 17,
+      "correlation_id": "int09-7aa69016-9ff5-4804-88f4-5f7a7f971369",
+      "request_id": "1f8fe68e-db28-4c2a-b960-4d8cb8abb2f2",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:24.502Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 802,
+      "correlation_id": "int09-cddd6341-477e-4006-8641-7e56da30e026",
+      "request_id": "2c012c67-ace9-4dff-88f5-8fb8d8963988",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:25.307Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 802,
+      "correlation_id": "int09-1e090e34-7702-4385-9f3c-502f3b3d1f7b",
+      "request_id": "99ccab25-36f7-4734-bdb6-f0d0e4cb6ba6",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:25.336Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 27,
+      "correlation_id": "int09-046acd4f-2623-409d-98bb-877c337b02cc",
+      "request_id": "5c41e947-bf76-406c-b2a0-04b669c4144f",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:25.349Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 11,
+      "correlation_id": "int09-4117a830-409e-4c8b-a0f6-defb7387aa90",
+      "request_id": "1b8676c9-43bc-43be-a80a-f281109d22b7",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:25.402Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 11,
+      "correlation_id": "int09-eabd42e7-20f6-498f-afb2-45398bebf822",
+      "request_id": "689e5508-903c-47b1-8ab7-fee4fff43e5f",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:26.364Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 799,
+      "correlation_id": "int09-62bbce02-fb28-427b-8024-502178b15733",
+      "request_id": "a07a16a0-337d-4fe5-8d5b-20cbfe0ad67a",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:27.167Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 800,
+      "correlation_id": "int09-53f1057d-4f4f-4760-a8b2-c42d0e7aa14a",
+      "request_id": "384d26d0-7756-4860-ba3a-eec0b3f75d4e",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:27.192Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 22,
+      "correlation_id": "int09-0c1b99e8-4c3d-4ce1-8e8a-02811be2157b",
+      "request_id": "d4c258e6-b9ea-4343-82bb-8dcc4abb815f",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:27.199Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 5,
+      "correlation_id": "int09-13e2ab0b-6841-4c48-b511-c8a41836f334",
+      "request_id": "0916a034-7665-4cfa-b0a8-ce039cd56ba4",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:27.211Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 9,
+      "correlation_id": "int09-a829dc3b-46d4-4664-b417-c8844ff35150",
+      "request_id": "6b9609ca-a07f-47c6-b4ec-9f5f7bd344b5",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:27.225Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 11,
+      "correlation_id": "int09-0817261c-2e7b-4ce8-83ee-66485e04b605",
+      "request_id": "4cf69af4-72ba-4bc9-84cc-2fc8c1e0c644",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:28.060Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 813,
+      "correlation_id": "int09-a7f3070d-cc01-40a4-9709-5e47b33355eb",
+      "request_id": "cf3d5e6b-c892-497d-8028-54e4b4a783ef",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:28.865Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 803,
+      "correlation_id": "int09-7a7a75ff-0bc0-485d-868e-32ea7dc9fcef",
+      "request_id": "fac3fa05-dfff-4f4e-9de9-29f14f093fc2",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:28.894Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 27,
+      "correlation_id": "int09-bf3b6c1c-e69d-4bb1-a586-4c84ff3b1768",
+      "request_id": "c5b6f4d8-f8b4-4edb-bcd5-e3ddc547e9db",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:28.904Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 7,
+      "correlation_id": "int09-43e2076b-99d3-4aa8-9178-194062d46ddc",
+      "request_id": "325f678e-8108-4a90-afc7-ca6ccf59d3fe",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:28.944Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 12,
+      "correlation_id": "int09-f645c90a-f50e-4a7c-bb85-ebf962131087",
+      "request_id": "49e689aa-5d62-4976-9f4c-fddb02baa306",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:29.946Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 803,
+      "correlation_id": "int09-17df3d27-7663-4b37-8d4f-d79c291a83b8",
+      "request_id": "bffa4668-9286-42ad-87df-8940060fa6a9",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:30.739Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 791,
+      "correlation_id": "int09-91333e75-8fb7-4ada-9c1f-9ae2dc906e6e",
+      "request_id": "e341947d-5f55-4ad3-84ce-633322161836",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:30.756Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 15,
+      "correlation_id": "int09-586fd1bb-04c6-4f9c-8ca3-f7f87fa5ea8d",
+      "request_id": "fbc8234b-f252-4e74-9566-ee48fb2bf96a",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:31.562Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 804,
+      "correlation_id": "int09-dc1de9f1-b0f1-487a-85fe-64ce03fb76c4",
+      "request_id": "5afd95c1-cdbb-4d17-8d74-5b75da9c3b68",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:32.409Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 845,
+      "correlation_id": "int09-45e0cfa8-3b12-48c3-b24a-8f248b387889",
+      "request_id": "a41c5ab5-8456-4c00-aba5-9f9984f4ea36",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:32.445Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 33,
+      "correlation_id": "int09-ec517ce4-b111-4767-87b7-b0337e93c08b",
+      "request_id": "e4920117-45b6-4b49-b7d1-002df22bcf5c",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:33.555Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 803,
+      "correlation_id": "int09-c78e3930-482e-4e13-8818-47d9a52dd602",
+      "request_id": "228be817-d78a-4f0f-88f0-0a6b8402b934",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:34.359Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 802,
+      "correlation_id": "int09-fe183334-9ec3-4261-a366-4f7ab947a856",
+      "request_id": "7fa6a764-1f01-49df-bc55-d39d2c2f895d",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:34.383Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 22,
+      "correlation_id": "int09-01a98bbb-0c0a-47a0-85e9-6cd7959bef3d",
+      "request_id": "65902fa2-5a61-43ef-8c63-09903081c66d",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:35.198Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 812,
+      "correlation_id": "int09-af1854c2-27c9-4c08-92db-c0ad047e03bb",
+      "request_id": "f9bc90e0-8b2f-4ce3-80e3-43e202c6553b",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:36.002Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 802,
+      "correlation_id": "int09-776d7f45-b30e-43ea-a653-ca14cc388ef9",
+      "request_id": "63fed9d0-5dff-4ffa-9fb6-7f1f785ae3b3",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:36.021Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 17,
+      "correlation_id": "int09-c2fa0f7b-7a81-401b-91ce-1f91dd851019",
+      "request_id": "3d57ee4e-65ac-4213-9849-1032a135b766",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:37.038Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 808,
+      "correlation_id": "int09-1ac26eef-1827-4530-94aa-ccb62058b227",
+      "request_id": "95805ae7-fc33-4792-9c80-48f6d0443fb5",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:37.844Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 803,
+      "correlation_id": "int09-2a6deb96-6ca3-44c5-ad2f-20deb8aea578",
+      "request_id": "f91e2655-5900-4a47-aa27-ca2bf1f20ba8",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:37.870Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 24,
+      "correlation_id": "int09-fbfd061b-007d-4299-b6b3-011f3bf41fe5",
+      "request_id": "ca10ed3e-11dc-4fc2-ab20-91903684099e",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:38.679Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 806,
+      "correlation_id": "int09-026a7bde-1f4b-4a63-af07-ab83e6e64fa8",
+      "request_id": "76f75634-1fea-4cd9-82e7-242405ed19df",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:39.483Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 801,
+      "correlation_id": "int09-04b9455b-3e3c-4ace-b8ba-8ce0a5937753",
+      "request_id": "8873367b-ec4a-4341-98c8-0bb029065865",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:40.289Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 805,
+      "correlation_id": "int09-45b3a0b2-8561-4c5f-b181-a940255e49cd",
+      "request_id": "e6f21223-28da-449e-9089-b1b234ffabeb",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:41.092Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 800,
+      "correlation_id": "int09-0cc33651-0549-4278-a76e-1f9c41073320",
+      "request_id": "dbb118b4-3a93-46c2-9a1e-165f8aafd2f9",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:41.114Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 20,
+      "correlation_id": "int09-b80424a1-2e1f-45a4-a60f-60f6c85f2073",
+      "request_id": "90ea48d5-e53a-4b25-b5c1-885fe373c3e1",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:41.129Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 13,
+      "correlation_id": "int09-c6588bbf-7d8f-48f8-96c2-17da2324c7ed",
+      "request_id": "ac316804-9b4e-413d-93e1-feaa313d45a2",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:42.204Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 874,
+      "correlation_id": "int09-c0077f6b-59c9-42c9-83c8-e0c7a3dba932",
+      "request_id": "ae2645c8-ca7a-4be5-a725-2e152962e655",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:43.013Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 806,
+      "correlation_id": "int09-149eee8c-5be5-4839-ac9f-737daf255c50",
+      "request_id": "12d76fa7-4d96-4185-8160-68c1b9f1e44f",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:43.039Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 23,
+      "correlation_id": "int09-0fe767dd-34a6-43f3-9621-bf883c9684ab",
+      "request_id": "51e1e2f0-ffeb-4c88-a852-eafab9b5835e",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:43.852Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 811,
+      "correlation_id": "int09-3b6bf8ef-19c4-468a-be25-374bd2492a26",
+      "request_id": "77b244f2-2fb5-491b-84bc-8c425bbd58ca",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:44.657Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 803,
+      "correlation_id": "int09-8834a5db-affe-49a5-ae9d-a9550e8b965f",
+      "request_id": "d37bc8a4-1e6b-415c-a3a1-40ca7d105847",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:44.679Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 404,
+      "latency_ms": 19,
+      "correlation_id": "int09-01b6473c-ae1a-403c-8be8-93f72f952fef",
+      "request_id": "d1c2aa41-90b3-476d-9094-15757c1bad73",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:45.692Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 811,
+      "correlation_id": "int09-084e0c41-c887-49d1-8ef8-a2523eca5929",
+      "request_id": "bb948f5e-5898-46f8-894d-f52a15b3469d",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:46.494Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 799,
+      "correlation_id": "int09-8d76e6c2-f495-432a-b1ce-37f1e03192c6",
+      "request_id": "c50315ae-931e-4a04-83d1-4e48ac903431",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:46.518Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 22,
+      "correlation_id": "int09-7fe2c1e5-bbd3-47af-8bf1-0aea87fcdb0c",
+      "request_id": "82f39b5e-6195-476d-b039-b65c2523e29a",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:47.327Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 808,
+      "correlation_id": "int09-881344a5-ec05-4395-a5cc-8bcac0e8db67",
+      "request_id": "c0e2794c-36c9-4246-9e44-f078a23ae9c3",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:48.138Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 809,
+      "correlation_id": "int09-efd3c7dc-80cb-441d-befd-aa0a831f2df3",
+      "request_id": "33b7a7b6-28e0-4f42-8447-5ee0dffa1202",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:48.165Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 13,
+      "correlation_id": "int09-9470ca38-e208-4823-ab2a-063c636ab04f",
+      "request_id": "128acc34-96c4-44a7-991d-b8e350e03265",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:49.159Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 795,
+      "correlation_id": "int09-4e4bbf6f-99c8-4b81-a6e1-2c03b85ab1e3",
+      "request_id": "325175b6-4b2e-4388-a7eb-b953d26cae79",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:49.958Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 796,
+      "correlation_id": "int09-2774bff7-75ff-4048-8400-381f2a82135f",
+      "request_id": "c235e7e0-1217-4abe-880f-07a3ed95d152",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:49.987Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 27,
+      "correlation_id": "int09-25733de9-5ca6-416d-8d8b-c6326e3e40e2",
+      "request_id": "7982d994-4d73-45b6-af66-2ee051bd0594",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:50.809Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 820,
+      "correlation_id": "int09-fcadcec7-f627-41ae-b85c-63b37fa546ee",
+      "request_id": "d8f46054-ec0f-4827-8870-c5fab0243d51",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:51.605Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 794,
+      "correlation_id": "int09-cb95660c-457a-413b-ba4f-699d4c9c7385",
+      "request_id": "c4aa6f82-33de-4b64-8c58-c79c5405a30e",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:51.621Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 13,
+      "correlation_id": "int09-09f21599-cac5-4aec-96bb-f686ec4ea3b4",
+      "request_id": "b9c1a864-441a-4e0d-b82e-484959e88e26",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:52.680Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 813,
+      "correlation_id": "int09-d7f2754a-20b0-4c2b-8e22-245303c38f20",
+      "request_id": "8b12e765-c1e0-4339-9df5-cf36c0e1e92b",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:53.493Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 810,
+      "correlation_id": "int09-9ddf0373-537c-4fdf-b128-0f629cfabce5",
+      "request_id": "e03c7d69-5293-4d16-8e51-1a097cf4996a",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:53.523Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 28,
+      "correlation_id": "int09-ba3e2c9f-9a1c-4e9e-8cf8-b3cff7ad26bf",
+      "request_id": "ff376f4d-b2bc-4430-aba7-d762dac0a125",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:54.326Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 801,
+      "correlation_id": "int09-7fae5143-5038-42c7-8fa7-780c2d7f41f0",
+      "request_id": "46482cc7-9fc2-419b-b712-322439129bc3",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:55.119Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 791,
+      "correlation_id": "int09-54470d84-93e7-4248-a7fc-eb921fb4fe84",
+      "request_id": "efe26012-5cef-40b6-8110-7abe0ae9b292",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:55.141Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 19,
+      "correlation_id": "int09-c08614ad-011f-4339-a97c-0cb8b4362eb4",
+      "request_id": "95290735-e22a-4ddb-a1ab-affbca558b40",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:56.145Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 802,
+      "correlation_id": "int09-f33e6caa-5a16-45fa-a862-41cc8ac0321d",
+      "request_id": "2877f7d8-ac7e-4d20-9559-72c53eaf9071",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:56.948Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 801,
+      "correlation_id": "int09-e22f0876-5d4d-4e4a-8d59-086a854f14ff",
+      "request_id": "29da4f59-cf62-4134-89c0-40e647f87427",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:56.970Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 20,
+      "correlation_id": "int09-e5f74d16-836e-414f-b32d-5b9008be9f6d",
+      "request_id": "4ad4febc-4f11-442f-8eb3-55caff2033da",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:57.782Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 810,
+      "correlation_id": "int09-8c84a004-8cb2-4c84-aaac-aa48aac71ce2",
+      "request_id": "a34db0e6-0bce-4036-b937-954f8dad52ed",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:58.591Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 806,
+      "correlation_id": "int09-03af45a9-c239-4fd4-a4f8-ae91e6758c05",
+      "request_id": "8afb6228-dc09-478f-92f3-b56f969476b4",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:31:59.401Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 808,
+      "correlation_id": "int09-cde0ee1a-7164-4e91-aac2-a49308fb2205",
+      "request_id": "a0789dc0-86cf-473f-8330-21df5cd56b13",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:00.198Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 795,
+      "correlation_id": "int09-c66b414c-6064-4237-9bed-bbb2e3fc5516",
+      "request_id": "68ef6c4b-bd43-4e2f-bc23-3f0ca45bbb33",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:00.225Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 24,
+      "correlation_id": "int09-6afdc9e9-0755-4f9a-b8ee-c0dfc7f5669f",
+      "request_id": "47907305-a8dc-4a97-9cf3-b00dadd8be38",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:00.241Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 13,
+      "correlation_id": "int09-173cb24a-c84f-4d2c-aa27-b18a6e00db58",
+      "request_id": "29265c66-69c7-4f04-947a-980adf21305b",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:01.244Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 811,
+      "correlation_id": "int09-ab5ed064-6d74-4976-a3ec-680230fbd5e1",
+      "request_id": "43b3dd85-edf1-4d49-a69d-6f0824662f92",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:02.143Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 897,
+      "correlation_id": "int09-5251771b-6e45-42b0-aa8e-4cfa91ccb9d5",
+      "request_id": "c0cf995a-ed74-44da-92b4-4b966b76e369",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:02.163Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 17,
+      "correlation_id": "int09-2d904b04-5948-46b8-ac92-52d304a54bce",
+      "request_id": "34650fab-3625-4f18-8eb6-a21adbda7f36",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:02.963Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 798,
+      "correlation_id": "int09-aad0f7c2-99b8-4e72-a19f-3e293ec5527b",
+      "request_id": "593267c1-f1fe-4902-bf3d-166a91930728",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:03.765Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 799,
+      "correlation_id": "int09-a3788bc4-3631-4ade-9cc3-16d1f9f5f9ec",
+      "request_id": "3ecb7636-fe8d-4a63-9d3f-4c06a85ff3e6",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:03.783Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 404,
+      "latency_ms": 16,
+      "correlation_id": "int09-fc14087f-b2bd-4c43-beb1-f9008d307165",
+      "request_id": "64923a81-ae54-43f0-b33a-b095c77ae999",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:04.794Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 796,
+      "correlation_id": "int09-68de6120-427a-457b-8725-6b0377730b64",
+      "request_id": "29ee49d0-5cc9-4ee2-98ab-6e7f1086667e",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:05.802Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 1006,
+      "correlation_id": "int09-37ebb2dc-63f1-4115-8288-ca1e487cea5e",
+      "request_id": "e7304201-1265-4abc-8bc2-f7b6b9bef113",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:05.904Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 64,
+      "correlation_id": "int09-07f86c2a-0beb-42a4-a9c7-efde553bf175",
+      "request_id": "f24b9ffa-d2db-4868-9472-ec2d5cde5e2e",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:06.895Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 989,
+      "correlation_id": "int09-65140fe1-ddb0-4690-bbe8-239d5d0f02e8",
+      "request_id": "11e154d7-39e9-4c6d-9b45-f0cc92f1f948",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:07.764Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 867,
+      "correlation_id": "int09-2ffe5b51-1ce4-495c-b15e-a57f3f80875e",
+      "request_id": "fb4ba059-e704-430b-b033-68624141ff85",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:07.798Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 16,
+      "correlation_id": "int09-4237e22d-6b8c-47a0-b7aa-017bb2b4dfce",
+      "request_id": "7b081905-2f67-4ca8-b543-65ef59f43daa",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:08.842Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 806,
+      "correlation_id": "int09-aca004e5-8e3f-4b2e-891e-f26ca35f4fa2",
+      "request_id": "ea6d92ae-ce0c-484a-a3a0-41ccea2a25fd",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:09.632Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 787,
+      "correlation_id": "int09-351b487e-6a60-4248-b10d-888463ecd03d",
+      "request_id": "50190bd0-e6d6-49e9-81b2-e452b27f2648",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:09.672Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 500,
+      "latency_ms": 22,
+      "correlation_id": "int09-019dac04-6a4d-47bf-ba5d-64b9a49e64fc",
+      "request_id": "b2ea78a3-81c8-4c2e-a299-ac8a82462b1d",
+      "outcome": "SERVER_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:09.733Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 16,
+      "correlation_id": "int09-fcd2c262-0f3a-42a2-a93e-69d66498358b",
+      "request_id": "4ba868c6-f94a-4091-b35c-b791cb816fd3",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:10.713Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 810,
+      "correlation_id": "int09-91b239b5-98fe-4ef8-ae9d-b835880c6262",
+      "request_id": "7e24932e-2719-4cd8-8a25-a1b4eb2ea752",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:11.519Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 804,
+      "correlation_id": "int09-7461488f-32f1-4ad1-8b7e-dc3e7dc04e5f",
+      "request_id": "61118a07-32a8-4df0-a184-8af7de2d9f6a",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:11.550Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 500,
+      "latency_ms": 16,
+      "correlation_id": "int09-81a487fd-1b28-4610-b4f1-810d6d3a47a6",
+      "request_id": "f13da5a0-9889-4852-a4f7-b69ca84593ab",
+      "outcome": "SERVER_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:11.627Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 17,
+      "correlation_id": "int09-9f9ab63c-35f5-4260-871e-122101520d81",
+      "request_id": "5bc266f4-6d9b-41b2-bd2a-a7cddb1b7d39",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:12.720Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 801,
+      "correlation_id": "int09-2812c318-57a3-4491-ac07-38a490ba1a28",
+      "request_id": "abc8a98d-f361-4831-83db-f746db712a13",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:13.510Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 787,
+      "correlation_id": "int09-839fce74-2935-4cb8-8dba-465984181e12",
+      "request_id": "6abc302e-83a1-4d9f-85bb-2246b69f6edf",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:13.528Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 15,
+      "correlation_id": "int09-b4bc29a0-a839-4dbb-a597-7b44813671db",
+      "request_id": "3e9bbbc3-b204-4cfc-a15c-701fbcb203e1",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:14.356Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 825,
+      "correlation_id": "int09-508c2c77-82a1-4ceb-bfbe-a2ef27ae3936",
+      "request_id": "05137cec-8dd3-4844-8079-8c6f244abfd6",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:15.158Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 800,
+      "correlation_id": "int09-d7069d00-e623-4a94-bcc5-604cb29a4a07",
+      "request_id": "67625d39-ee79-49c9-9597-4ab67a897ef2",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:15.187Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 500,
+      "latency_ms": 13,
+      "correlation_id": "int09-12c826d1-b75f-455f-b166-f5dcde62ae5d",
+      "request_id": "11be47ef-372c-4bf0-82a0-5ecadfb12020",
+      "outcome": "SERVER_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:15.256Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 13,
+      "correlation_id": "int09-77485f46-485a-48cf-b635-dac1ff057e8d",
+      "request_id": "f2594233-743a-4b6d-8a36-6b4ddd2a9d99",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:16.405Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 972,
+      "correlation_id": "int09-c33b79e6-d61b-4ef0-9579-553e0b121fd2",
+      "request_id": "8c138155-1799-4d9c-a12b-a0a59316c8dd",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:17.203Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 796,
+      "correlation_id": "int09-73ce3c8b-0e83-4b65-8207-f71fe41afb85",
+      "request_id": "b602fe65-4ab2-42b9-9875-10da8078b290",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:17.234Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 28,
+      "correlation_id": "int09-2118b32f-366b-4fdd-9e15-69f27ddc9d48",
+      "request_id": "1c53fb15-44a2-4230-a53c-9a164af4817a",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:18.040Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 806,
+      "correlation_id": "int09-8e9e1854-4b63-4e20-924c-68b6b4347364",
+      "request_id": "99100148-e2b8-4cb1-a700-e302355c0972",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:18.845Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 804,
+      "correlation_id": "int09-28d66ad5-c7b8-423d-8901-862d1bd0b917",
+      "request_id": "048368a7-ee40-47b4-92d7-d825fa6bfe20",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:18.883Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 500,
+      "latency_ms": 15,
+      "correlation_id": "int09-fb7fa480-ef09-4697-9bad-3f58cb5397f0",
+      "request_id": "eb6fdd59-91fb-4b70-b6a4-9eb86a05fda0",
+      "outcome": "SERVER_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:18.945Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 14,
+      "correlation_id": "int09-28deefea-c828-4302-acb9-15460257df52",
+      "request_id": "5cf6725d-28fc-4c33-8589-fe1bb4a84a56",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:19.888Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 788,
+      "correlation_id": "int09-a4c8d7b2-bb84-414c-ad9e-8376f7d2d401",
+      "request_id": "f2f338e8-09be-49c0-87b4-6fb6250adbc1",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:20.673Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 784,
+      "correlation_id": "int09-fcf6fedc-8563-4f2b-9a5f-222e302c3e51",
+      "request_id": "a9a22670-1956-490c-82c1-e682a1d96a0e",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:20.688Z",
+      "route": "/api/v1/admin/roles",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 13,
+      "correlation_id": "int09-de376137-edad-4951-86d6-3d8ea2f46fe3",
+      "request_id": "c47185ee-b8db-4e52-8b96-69d49012b0e6",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:21.482Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 793,
+      "correlation_id": "int09-f07fb952-d89a-4bf2-a6af-af6cfb146f22",
+      "request_id": "1ffde867-0f40-46e8-a5db-b18db7197a23",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:22.383Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 901,
+      "correlation_id": "int09-1b487e99-1861-4444-ab64-fe5d7c1029ff",
+      "request_id": "51b1adcb-c6ac-45d6-b0d9-caeac0dc2f1e",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:51.981Z",
+      "route": "/api/v1/admin/roles/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 1398,
+      "correlation_id": "int09-087a7369-4fee-45b0-a172-4b0111bfbfc9",
+      "request_id": "509e334a-eb5c-4605-849d-f43b9612dbda",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:52.946Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 777,
+      "correlation_id": "int09-70effb6c-b453-44c3-8bf8-3551d6e1ef58",
+      "request_id": "bdce5f92-ef84-49c1-8ff8-be29afbc635c",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:53.756Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 809,
+      "correlation_id": "int09-923465ae-371f-4bc0-8f4d-8360e5ec76dd",
+      "request_id": "9ce46826-f897-4eb3-8840-169757aec2e2",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:53.780Z",
+      "route": "/api/v1/admin/limits",
+      "method": "POST",
+      "status": 201,
+      "latency_ms": 21,
+      "correlation_id": "int09-db913bc8-979d-42d5-9701-8569bc537f63",
+      "request_id": "8283bc19-c494-4a26-b5a4-4af72bb0fd6d",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:54.560Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 779,
+      "correlation_id": "int09-effc9ffc-19d6-4b47-89a9-9af768afd62d",
+      "request_id": "a2680102-75a6-47e5-b8d4-56be66b00df7",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:55.325Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 763,
+      "correlation_id": "int09-6d36c2bb-72cb-48af-a5fa-8459e400fa9f",
+      "request_id": "eede4ada-b82b-4a56-8e54-8b8b6fbc06fb",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:56.123Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 428,
+      "latency_ms": 796,
+      "correlation_id": "int09-dbd3646e-fab2-4cba-b092-3986e3890bf5",
+      "request_id": "ac960871-bcd3-499d-be80-fcbc85bf9080",
+      "outcome": "CLIENT_ERROR"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:56.903Z",
+      "route": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 779,
+      "correlation_id": "int09-bbfb1c54-269a-45e1-82a4-788a374f7813",
+      "request_id": "51502472-07b7-4736-bec1-cd12555abf7c",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:56.930Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 200,
+      "latency_ms": 24,
+      "correlation_id": "int09-8c89dba2-fece-4cfc-a74f-e3d400417f1d",
+      "request_id": "0f47ef1c-1381-4cf4-b7ac-d89bf0f1ba57",
+      "outcome": "SUCCESS"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:56.936Z",
+      "route": "/api/v1/admin/limits/{approvalId}/approve",
+      "method": "POST",
+      "status": 409,
+      "latency_ms": 30,
+      "correlation_id": "int09-979d65c9-770e-4b14-ae04-6bd8ffc21362",
+      "request_id": "972f0f72-f65b-4f67-9daf-b1c88427753b",
+      "outcome": "CLIENT_ERROR"
+    }
+  ]
+}

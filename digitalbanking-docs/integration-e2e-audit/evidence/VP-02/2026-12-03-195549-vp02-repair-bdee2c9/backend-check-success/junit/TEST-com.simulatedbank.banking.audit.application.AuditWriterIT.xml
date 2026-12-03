@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.audit.application.AuditWriterIT" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:05:17.130Z" hostname="MacBook-Pro-3.local" time="0.436">
+  <properties />
+  <testcase name="auditValidationFailureRollsBackCallerEvenWhenCallerCatchesIt()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.02" />
+  <testcase name="caughtDatabaseInsertFailureRollsBackBusinessAndKeepsChainUsable()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.044" />
+  <testcase name="bothAuditWritersPreserveOneVerifiableChain()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.036" />
+  <testcase name="storesTimestampAtSameMicrosecondAsHashedPayload()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.015" />
+  <testcase name="concurrentTransactionsProduceOneChainAndIndependentHashes()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.056" />
+  <testcase name="runtimeRoleCannotUpdateDeleteOrTruncateAudit()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.014" />
+  <testcase name="rejectsRepeatableReadSnapshotThatCouldForkTheChain()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.015" />
+  <testcase name="rejectsCallsWithoutAnExistingTransaction()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.011" />
+  <testcase name="appendOnlyTriggersProtectRowsEvenForTableOwner()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.025" />
+  <testcase name="normalizedSnapshotsMatchCanonicalPayloadAndRowColumns()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.014" />
+  <testcase name="callerRollbackRemovesAuditAndBusinessMutation()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.015" />
+  <testcase name="chainLockTimeoutRollsBackCallerAndReleasesResources()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.126" />
+  <testcase name="writesHashChainedRecordsInsideCallerTransaction()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.016" />
+  <testcase name="rejectsSecurityBestEffortActionInAtomicWriter()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.01" />
+  <testcase name="missingOptionalObjectsAreStoredAsSqlNull()" classname="com.simulatedbank.banking.audit.application.AuditWriterIT" time="0.013" />
+  </testsuite>

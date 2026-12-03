@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-03T14:24:36.981Z" hostname="MacBook-Pro-3.local" time="0.814">
+  <properties />
+  <testcase name="freshMigrationAppliesV8OnceAndValidationSucceeds()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.085" />
+  <testcase name="primaryForeignUniqueAndCheckConstraintsMatchApprovedDesign()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.043" />
+  <testcase name="duplicateAccountNumberBlindIndexIsRejected()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.033" />
+  <testcase name="customerDeleteAndKeyUpdateAreRestrictedByAccountForeignKey()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.018" />
+  <testcase name="canonicalIndexesExistWithoutDuplicatesOrPartialPredicates()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.017" />
+  <testcase name="upgradeFromV7PreservesCustomerDataAndAddsAccountTable()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.552" />
+  <testcase name="validAccountUsesApprovedDefaultsAndSupportsClosedLifecycle()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="missingRequiredColumnsAndInvalidDomainValuesAreRejected()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.019" />
+  <testcase name="invalidCustomerReferenceIsRejected()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="columnsTypesLengthsNullabilityDefaultsAndIdentityMatchCanonicalSchema()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.021" />
+  </testsuite>

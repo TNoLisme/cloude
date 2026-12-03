@@ -1,0 +1,26 @@
+[
+  {
+    "phase": "transfer-jpa-repeat-01",
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exitCode": 0
+  },
+  {
+    "phase": "transfer-jpa-repeat-02",
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exitCode": 0
+  },
+  {
+    "phase": "transfer-jpa-repeat-03",
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exitCode": 0
+  }
+]

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.domain.IdempotencyDecisionTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-03T14:26:26.874Z" hostname="MacBook-Pro-3.local" time="0.002">
+  <properties />
+  <testcase name="anyIdentityOrPayloadMismatchConflictsRegardlessOfStoredState()" classname="com.simulatedbank.banking.transfer.domain.IdempotencyDecisionTest" time="0.0" />
+  <testcase name="invalidIdentityOrCorruptStoredRecordFailsClosedAndDoesNotExposeHash()" classname="com.simulatedbank.banking.transfer.domain.IdempotencyDecisionTest" time="0.001" />
+  <testcase name="sameActorCustomerAndPayloadReplayTerminalAndWaitForNonterminal()" classname="com.simulatedbank.banking.transfer.domain.IdempotencyDecisionTest" time="0.0" />
+  <testcase name="absentRecordIsNewOnlyAfterSuccessfulLookup()" classname="com.simulatedbank.banking.transfer.domain.IdempotencyDecisionTest" time="0.001" />
+  </testsuite>

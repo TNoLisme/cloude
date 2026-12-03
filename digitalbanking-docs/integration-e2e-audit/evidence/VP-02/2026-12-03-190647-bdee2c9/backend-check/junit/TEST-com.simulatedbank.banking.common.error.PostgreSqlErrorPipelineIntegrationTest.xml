@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.error.PostgreSqlErrorPipelineIntegrationTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-03T12:18:05.397Z" hostname="MacBook-Pro-3.local" time="1.571">
+  <properties />
+  <testcase name="realStatementTimeoutIsRetryable503AfterRollback()" classname="com.simulatedbank.banking.common.error.PostgreSqlErrorPipelineIntegrationTest" time="0.145" />
+  <testcase name="realUniqueAndCheckViolationsAreInternalUnlessOwnerClassifiesConflict()" classname="com.simulatedbank.banking.common.error.PostgreSqlErrorPipelineIntegrationTest" time="0.069" />
+  <testcase name="realClosedPostgresConnectionUses08003AndMapsTo503()" classname="com.simulatedbank.banking.common.error.PostgreSqlErrorPipelineIntegrationTest" time="0.028" />
+  <testcase name="productionHealthAndPreMvcSecurityResponsesMatchAvailableOpenApiFields()" classname="com.simulatedbank.banking.common.error.PostgreSqlErrorPipelineIntegrationTest" time="0.05" />
+  <testcase name="realNowaitRequiresExplicitOwnerContextAndAuditClassificationWins()" classname="com.simulatedbank.banking.common.error.PostgreSqlErrorPipelineIntegrationTest" time="0.071" />
+  <testcase name="independentSerializableTransactionsProduceReal40001AndMapSafely()" classname="com.simulatedbank.banking.common.error.PostgreSqlErrorPipelineIntegrationTest" time="0.033" />
+  <testcase name="independentTransactionsProduceRealDeadlockAndMapVictimSafely()" classname="com.simulatedbank.banking.common.error.PostgreSqlErrorPipelineIntegrationTest" time="1.04" />
+  <testcase name="realLockTimeoutRollsBackBefore503WithoutHttpRetry()" classname="com.simulatedbank.banking.common.error.PostgreSqlErrorPipelineIntegrationTest" time="0.133" />
+  </testsuite>

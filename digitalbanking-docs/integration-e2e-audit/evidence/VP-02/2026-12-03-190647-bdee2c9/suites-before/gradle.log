@@ -1,0 +1,146 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :compileJava
+Note: /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-backend/src/main/java/com/simulatedbank/banking/audit/application/AuditDetailProjection.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources
+> Task :classes
+> Task :resolveMainClassName
+> Task :bootJar
+
+> Task :compileTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :processTestResources
+> Task :testClasses
+
+> Task :test
+
+AdminMakerCheckerPostgreSqlIntegrationTest > staleVersionAfterAnotherApprovalIsRejected(String) > [1] type=roles FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > staleVersionAfterAnotherApprovalIsRejected(String) > [2] type=limits FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > businessWritesFinishBeforeAuditAppend(String) > [1] type=roles FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > businessWritesFinishBeforeAuditAppend(String) > [2] type=limits FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > makerProofCannotAuthorizeAnotherProposal(String, String) > [1] type=roles, mutation=key FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > makerProofCannotAuthorizeAnotherProposal(String, String) > [2] type=roles, mutation=payload FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > makerProofCannotAuthorizeAnotherProposal(String, String) > [3] type=limits, mutation=key FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > makerProofCannotAuthorizeAnotherProposal(String, String) > [4] type=limits, mutation=payload FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > failureAfterProviderWriteRollsBackAndSameProofCanRetry(String, String) > [1] type=roles, failure=provider FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > failureAfterProviderWriteRollsBackAndSameProofCanRetry(String, String) > [2] type=limits, failure=provider FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > failureAfterProviderWriteRollsBackAndSameProofCanRetry(String, String) > [3] type=roles, failure=audit FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > failureAfterProviderWriteRollsBackAndSameProofCanRetry(String, String) > [4] type=limits, failure=audit FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > replayAndMakerSeparation(String) > [1] type=roles FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > replayAndMakerSeparation(String) > [2] type=limits FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > checkerProofIsBoundToExactDecision(String, String) > [1] type=roles, mutation=note FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > checkerProofIsBoundToExactDecision(String, String) > [2] type=roles, mutation=decision FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > checkerProofIsBoundToExactDecision(String, String) > [3] type=roles, mutation=approval FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > checkerProofIsBoundToExactDecision(String, String) > [4] type=roles, mutation=actor FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > checkerProofIsBoundToExactDecision(String, String) > [5] type=roles, mutation=payload FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > checkerProofIsBoundToExactDecision(String, String) > [6] type=limits, mutation=note FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > checkerProofIsBoundToExactDecision(String, String) > [7] type=limits, mutation=decision FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > checkerProofIsBoundToExactDecision(String, String) > [8] type=limits, mutation=approval FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > checkerProofIsBoundToExactDecision(String, String) > [9] type=limits, mutation=actor FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > checkerProofIsBoundToExactDecision(String, String) > [10] type=limits, mutation=payload FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > proposalAndRejectionAuditFailuresAlsoRollBack(String, String) > [1] type=roles, phase=REQUESTED FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > proposalAndRejectionAuditFailuresAlsoRollBack(String, String) > [2] type=limits, phase=REQUESTED FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > proposalAndRejectionAuditFailuresAlsoRollBack(String, String) > [3] type=roles, phase=REJECTED FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > proposalAndRejectionAuditFailuresAlsoRollBack(String, String) > [4] type=limits, phase=REJECTED FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > twoCheckersApplyOnlyOnce(String) > [1] type=roles FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+AdminMakerCheckerPostgreSqlIntegrationTest > twoCheckersApplyOnlyOnce(String) > [2] type=limits FAILED
+    org.opentest4j.AssertionFailedError at AdminMakerCheckerPostgreSqlIntegrationTest.java:93
+
+SessionCustomerAccountReadPostgreSqlIntegrationTest > s01AndC01MfaBindsCustomerAndAllSelfReadsUseThatOwner() FAILED
+    org.opentest4j.AssertionFailedError at SessionCustomerAccountReadPostgreSqlIntegrationTest.java:108
+
+{"timestamp":"2026-12-03T12:08:12.716Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:08:12.721Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:08:12.972Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:08:12.975Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:08:12.976Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:08:12.981Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:08:12.984Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:08:12.988Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:08:12.989Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:08:12.990Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+
+> Task :test
+
+60 tests completed, 31 failed
+
+> Task :test FAILED
+
+[Incubating] Problems report is available at: file:///Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-backend/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-backend/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 59s
+7 actionable tasks: 7 executed

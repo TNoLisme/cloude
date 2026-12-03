@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:40:53.393Z" hostname="MacBook-Pro-3.local" time="0.49">
+  <properties />
+  <testcase name="API-03: a customer principal is forbidden and the denial is audited" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.043" />
+  <testcase name="API-03: out-of-scope and unknown details are the same 404" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.039" />
+  <testcase name="API-03: malformed filters and pagination are standard 400s" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.095" />
+  <testcase name="API-03: reads never mutate approvals or generate business audit facts" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.059" />
+  <testcase name="API-03: anonymous read is 401 and is not audited as a 403 denial" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.023" />
+  <testcase name="API-03: checker scope is limited to the approval types they may decide" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.065" />
+  <testcase name="API-03: maker sees only own approvals with scoped page metadata and no payload" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.026" />
+  <testcase name="API-03: filters work individually and inside the scope" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.109" />
+  <testcase name="API-03: detail returns the masked payload for an in-scope approval" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.028" />
+  </testsuite>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.application.LimitPolicyTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-03T14:24:35.280Z" hostname="MacBook-Pro-3.local" time="0.001">
+  <properties />
+  <testcase name="absentBoundsImposeNoLimit()" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="acceptsValuesAtOrBelowConfiguredBounds()" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="invalidConfiguredBoundsFailFastInsteadOfWeakeningThePolicy()" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.001" />
+  <testcase name="rejectsDailyAboveTheConfiguredBound()" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="rejectsPerTransactionAboveTheConfiguredBound()" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  </testsuite>

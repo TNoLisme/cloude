@@ -1,0 +1,367 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :compileJava
+Note: /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-backend/src/main/java/com/simulatedbank/banking/audit/application/AuditDetailProjection.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources
+> Task :classes
+> Task :resolveMainClassName
+> Task :bootJar
+
+> Task :compileTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :processTestResources
+> Task :testClasses
+> Task :test
+
+LimitAdminHttpIT > makerCreatesRealApprovalPendingConfigAndAuditFixtureWithoutChangingAllowance() FAILED
+    org.opentest4j.AssertionFailedError at LimitAdminHttpIT.java:119
+
+ContextHttpTest > successValidationMvcAndSecurityFailuresShareTheOuterTrace() FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:180
+        Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException at ConstructorResolver.java:804
+            Caused by: org.springframework.beans.factory.NoSuchBeanDefinitionException at DefaultListableBeanFactory.java:2314
+
+ContextHttpTest > asyncFailureRetainsTraceAndCleansWorkerAndDispatchThread() FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+ContextHttpTest > realMvcAsyncCompletionRetainsTraceAndCleansTheCallingThread() FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+ErrorHttpTest > mvcAuthenticationAuthorizationAndUnexpectedFailuresAreSafe(CapturedOutput) FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:180
+        Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException at ConstructorResolver.java:804
+            Caused by: org.springframework.beans.factory.NoSuchBeanDefinitionException at DefaultListableBeanFactory.java:2314
+
+ErrorHttpTest > frameworkFailuresHaveTheContractFormat(CapturedOutput) FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+ErrorHttpTest > databaseSqlStateMappingDoesNotInferBusinessRules(String, String, int, CapturedOutput) > [1] sqlState=55P03, code=SERVICE_UNAVAILABLE, http=503 FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+ErrorHttpTest > databaseSqlStateMappingDoesNotInferBusinessRules(String, String, int, CapturedOutput) > [2] sqlState=40P01, code=SERVICE_UNAVAILABLE, http=503 FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+ErrorHttpTest > databaseSqlStateMappingDoesNotInferBusinessRules(String, String, int, CapturedOutput) > [3] sqlState=40001, code=SERVICE_UNAVAILABLE, http=503 FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+ErrorHttpTest > databaseSqlStateMappingDoesNotInferBusinessRules(String, String, int, CapturedOutput) > [4] sqlState=57014, code=SERVICE_UNAVAILABLE, http=503 FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+ErrorHttpTest > databaseSqlStateMappingDoesNotInferBusinessRules(String, String, int, CapturedOutput) > [5] sqlState=08006, code=SERVICE_UNAVAILABLE, http=503 FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+ErrorHttpTest > databaseSqlStateMappingDoesNotInferBusinessRules(String, String, int, CapturedOutput) > [6] sqlState=08007, code=SERVICE_UNAVAILABLE, http=503 FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+ErrorHttpTest > databaseSqlStateMappingDoesNotInferBusinessRules(String, String, int, CapturedOutput) > [7] sqlState=23505, code=INTERNAL_ERROR, http=500 FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+ErrorHttpTest > databaseSqlStateMappingDoesNotInferBusinessRules(String, String, int, CapturedOutput) > [8] sqlState=23514, code=INTERNAL_ERROR, http=500 FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+ErrorHttpTest > databaseSqlStateMappingDoesNotInferBusinessRules(String, String, int, CapturedOutput) > [9] sqlState=XX000, code=INTERNAL_ERROR, http=500 FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+ErrorHttpTest > successIsNotWrapped() FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+ErrorHttpTest > filterAndSecurityEntryPointsUseSharedWriter(CapturedOutput) FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+ErrorHttpTest > ownerClassificationWinsOverSqlCause(CapturedOutput) FAILED
+    java.lang.IllegalStateException at DefaultCacheAwareContextLoaderDelegate.java:145
+
+DeviceMfaLoginHttpIntegrationTest > gatewayFailureCannotIssueSessionOrAuthorizeCapturedUndeliveredProof() FAILED
+    org.opentest4j.AssertionFailedError at DeviceMfaLoginHttpIntegrationTest.java:777
+
+TransferBoundaryTest > productionTransferDependsOnlyOnProviderPublicApis() FAILED
+    java.lang.AssertionError at TransferBoundaryTest.java:42
+
+{"timestamp":"2026-12-03T12:28:28.832Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:28.835Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:28.839Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:28.842Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:29.623Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.postgresql.util.PSQLException"}
+{"timestamp":"2026-12-03T12:28:30.499Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:30.499Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:30.499Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:30.500Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:30.792Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:30.793Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:30.793Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:30.793Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:31.131Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.postgresql.util.PSQLException"}
+{"timestamp":"2026-12-03T12:28:31.843Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.HikariPool","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:31.843Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:31.852Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:31.854Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:31.856Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:31.856Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:31.988Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.postgresql.util.PSQLException"}
+{"timestamp":"2026-12-03T12:28:32.633Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:32.633Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:32.633Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:32.635Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:33.224Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:33.224Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:33.224Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:33.225Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:33.333Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:33.340Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:33.342Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:33.345Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:33.345Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:33.348Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:33.353Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:33.354Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:33.356Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:33.356Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:33.356Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:34.141Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:34.142Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:34.142Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:34.143Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:34.312Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.postgresql.util.PSQLException"}
+{"timestamp":"2026-12-03T12:28:34.641Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.postgresql.util.PSQLException"}
+{"timestamp":"2026-12-03T12:28:34.807Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.postgresql.util.PSQLException"}
+{"timestamp":"2026-12-03T12:28:34.996Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:34.996Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:34.996Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:34.997Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:35.646Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:35.646Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:35.646Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:35.647Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:36.235Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:36.235Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:36.235Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:36.235Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:36.237Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:36.238Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:36.673Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:36.674Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:36.674Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:36.675Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.simulatedbank.banking.admin.WORKFLOW","correlation_id":null,"request_id":null,"event":"ADMIN_APPROVAL_WORKFLOW","stage":"RECOVERY_SWEEP","outcome":"ERROR"}
+{"timestamp":"2026-12-03T12:28:36.675Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"com.simulatedbank.banking.admin.RECOVERY","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:36.775Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.postgresql.util.PSQLException"}
+{"timestamp":"2026-12-03T12:28:37.154Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:37.154Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:37.154Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:37.155Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:37.316Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:37.316Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:37.316Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:37.316Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:38.003Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:38.004Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:38.004Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:38.004Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:39.243Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.HikariPool","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:39.243Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:39.246Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:39.247Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:39.781Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:39.781Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:39.781Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:39.782Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:40.322Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:40.323Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:40.323Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:40.324Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:41.564Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.postgresql.util.PSQLException"}
+{"timestamp":"2026-12-03T12:28:41.567Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:41.567Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:41.567Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:41.567Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:42.257Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.HikariPool","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.257Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.262Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.262Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.262Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.264Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.267Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.270Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.270Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.270Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.279Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.281Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.282Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.283Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.283Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.287Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.289Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.290Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.290Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.291Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.695Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.postgresql.util.PSQLException"}
+{"timestamp":"2026-12-03T12:28:42.792Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.793Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.793Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:42.793Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:44.022Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.postgresql.util.PSQLException"}
+{"timestamp":"2026-12-03T12:28:44.574Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:44.574Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:44.574Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:44.575Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:44.692Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.postgresql.util.PSQLException"}
+{"timestamp":"2026-12-03T12:28:44.699Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:44.699Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:44.699Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:44.699Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.simulatedbank.banking.admin.WORKFLOW","correlation_id":null,"request_id":null,"event":"ADMIN_APPROVAL_WORKFLOW","stage":"RECOVERY_SWEEP","outcome":"ERROR"}
+{"timestamp":"2026-12-03T12:28:44.699Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"com.simulatedbank.banking.admin.RECOVERY","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:44.701Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:44.702Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:46.658Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.postgresql.util.PSQLException"}
+{"timestamp":"2026-12-03T12:28:47.030Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.030Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.030Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.031Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:47.583Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.583Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.584Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.587Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:47.698Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.698Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.698Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.698Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:47.703Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.HikariPool","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.703Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.706Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.708Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.711Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.712Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.712Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.716Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.718Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.720Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:47.721Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:48.460Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.postgresql.util.PSQLException"}
+{"timestamp":"2026-12-03T12:28:48.648Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:48.649Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:48.649Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:49.201Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:49.207Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:49.210Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:49.212Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:49.213Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:49.213Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:49.222Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:49.225Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:49.225Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:50.710Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:50.710Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:50.710Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:50.711Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:51.461Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:51.462Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:51.462Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:51.463Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:51.470Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:51.470Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:51.470Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:51.471Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:51.473Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:51.474Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:51.658Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:51.659Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:51.659Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:51.659Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.simulatedbank.banking.admin.WORKFLOW","correlation_id":null,"request_id":null,"event":"ADMIN_APPROVAL_WORKFLOW","stage":"RECOVERY_SWEEP","outcome":"ERROR"}
+{"timestamp":"2026-12-03T12:28:51.659Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"com.simulatedbank.banking.admin.RECOVERY","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:52.247Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.PoolBase","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.postgresql.util.PSQLException"}
+{"timestamp":"2026-12-03T12:28:53.639Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:53.645Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:53.645Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:53.645Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:53.648Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:53.649Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:53.649Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:53.653Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:53.654Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:54.471Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:54.471Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:54.471Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:54.473Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:54.669Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:54.669Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:54.669Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:54.669Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:54.846Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:54.853Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:54.853Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:54.853Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:54.856Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:54.856Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:54.867Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:55.254Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:55.255Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:55.255Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:55.255Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:55.259Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:55.259Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:55.448Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:55.448Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:55.449Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:55.449Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:57.428Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.438Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.439Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.439Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.443Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.444Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.444Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.448Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.449Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.449Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.452Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.453Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.453Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.456Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.457Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.457Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.460Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.461Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.687Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.687Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.687Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:57.688Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:57.714Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:58.459Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:58.459Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:58.460Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:58.460Z","level":"ERROR","service":"digital-banking-backend","environment":"test","logger":"org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG","exception_type":"org.springframework.dao.DataAccessResourceFailureException"}
+{"timestamp":"2026-12-03T12:28:58.467Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:28:58.469Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:29:01.479Z","level":"WARN","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.pool.HikariPool","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:29:01.479Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:29:01.483Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:29:01.486Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:29:01.488Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:29:01.489Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:29:01.489Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+
+> Task :test
+
+2434 tests completed, 20 failed
+
+> Task :test FAILED
+
+[Incubating] Problems report is available at: file:///Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-backend/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-backend/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 14m 30s
+7 actionable tasks: 7 executed

@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.PostgreSqlFreshMigrationIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:50:09.220Z" hostname="MacBook-Pro-3.local" time="0.522">
+  <properties />
+  <testcase name="completeMigrationChainIsOrderedRepeatableAndPreservesUnrelatedSchema()" classname="com.simulatedbank.banking.migration.PostgreSqlFreshMigrationIntegrationTest" time="0.522" />
+  </testsuite>

@@ -1,0 +1,21 @@
+--- digitalbanking-backend/src/test/java/com/simulatedbank/banking/transfer/persistence/TransferJpaCandidatePostgresTest.java
++++ digitalbanking-backend/src/test/java/com/simulatedbank/banking/transfer/persistence/TransferJpaCandidatePostgresTest.java
+@@ -72,7 +72,17 @@
+ 
+     @BeforeAll
+     static void initialize() {
+-        DriverManagerDataSource ds = new DriverManagerDataSource(POSTGRES.getJdbcUrl(), POSTGRES.getUsername(), POSTGRES.getPassword());
++        DriverManagerDataSource ds = new DriverManagerDataSource(POSTGRES.getJdbcUrl(), POSTGRES.getUsername(), POSTGRES.getPassword()) {
++            private boolean first = true;
++            @Override
++            public java.sql.Connection getConnection() throws java.sql.SQLException {
++                if (first) {
++                    first = false;
++                    throw new java.sql.SQLTransientConnectionException("VP02 synthetic initial connection EOF", "08001", new java.io.EOFException());
++                }
++                return super.getConnection();
++            }
++        };
+         ds.setDriverClassName("org.postgresql.Driver");
+         TransferCandidateFlyway.locations(Flyway.configure().dataSource(ds)
+                 .schemas("banking").defaultSchema("banking"), schemaDirectory).load().migrate();

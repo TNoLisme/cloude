@@ -1,0 +1,15 @@
+{
+  "source": "digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/application/OtpChallengeService.java",
+  "originalSha256": "232c0097f9b1cbd858950251d81d03a5a767d0d4d6e3d30f53e3097c2c4ca7b0",
+  "mutantSha256": "d77187383085ce4f2dac778480c3ba870ff72eeddad089c7b76785a2fe27abb0",
+  "restoredSha256": "232c0097f9b1cbd858950251d81d03a5a767d0d4d6e3d30f53e3097c2c4ca7b0",
+  "sourceRestored": true,
+  "experiment": "Remove CANCELLED dispatch mapping from correct-OTP CAS reread; unchanged regression must fail.",
+  "expectedFailure": [
+    {
+      "name": "dispatchCancellationDuringCorrectOtpVerificationStaysUnavailable()",
+      "message": "org.opentest4j.AssertionFailedError: \nexpected: OTP_DISPATCH_FAILED\n but was: INVALID_STATE_TRANSITION",
+      "type": "org.opentest4j.AssertionFailedError"
+    }
+  ]
+}

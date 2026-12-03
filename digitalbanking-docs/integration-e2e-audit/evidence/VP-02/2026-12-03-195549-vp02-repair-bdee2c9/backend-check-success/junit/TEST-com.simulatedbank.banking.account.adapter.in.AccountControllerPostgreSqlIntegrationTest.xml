@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:02:40.995Z" hostname="MacBook-Pro-3.local" time="1.202">
+  <properties />
+  <testcase name="customerWithSelfReadButNoStaffPermissionStillCannotReadForeignAccounts()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.379" />
+  <testcase name="ownerDetailIsReadableForLockedAndClosedAccountsWithoutChangingState()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.068" />
+  <testcase name="missingAuthenticationFailsClosedOnBothEndpoints()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.031" />
+  <testcase name="crossCustomerDetailIsForbiddenAuditedAndLeaksNoAccountData()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.072" />
+  <testcase name="invalidAccountIdIsRejectedWithValidationErrorBeforePersistence()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.102" />
+  <testcase name="staffWithoutSelfReadAuthorityCannotListOwnAccounts()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.025" />
+  <testcase name="ownerDetailReturnsTheExactMaskedDetailContract()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.037" />
+  <testcase name="anonymousWriteVerbsAreRejectedBeforeReachingAnyHandler()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.03" />
+  <testcase name="malformedCredentialIsRejectedWithoutLeakingRequestData()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.007" />
+  <testcase name="ownerWithoutAccountsReceivesAnEmptyListWithSnapshotTime()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.042" />
+  <testcase name="unknownAccountIsNotFoundAndIsNotAuditedAsASecurityDenial()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.028" />
+  <testcase name="ownerListReturnsOnlyOwnAccountsWithExactSummaryContractAndMaskedNumbers()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.04" />
+  <testcase name="writeVerbsCannotModifyAccountDataBecauseAccountExposesReadOnlyRoutes()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.142" />
+  <testcase name="ownerListRejectsAnUnknownStatusFilterBeforePersistence()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.05" />
+  <testcase name="staffWithAccountReadMayReadAnyAccountDetailUnderDocumentedScopeGap()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.025" />
+  <testcase name="authenticatedIdentityWithoutCustomerMappingIsCustomerNotFound()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.024" />
+  <testcase name="staffWithoutAccountReadAuthorityCannotReadAnyDetail()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.023" />
+  <testcase name="ownerListAppliesTheOptionalStatusFilter()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.039" />
+  <testcase name="invalidAndExpiredSessionsFailClosedWithoutDisclosure()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.025" />
+  </testsuite>

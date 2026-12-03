@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.LimitRulesIT" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:49:27.001Z" hostname="MacBook-Pro-3.local" time="0.7">
+  <properties />
+  <testcase name="allSnapshotFieldsAndBothUsageScopesRoundTripWithDatabaseIdentitiesAndDefaults()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.071" />
+  <testcase name="proposalWithDatabaseGeneratedTimestampsRemainsAtomicOnApprovalConflict()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.036" />
+  <testcase name="openEndedActiveConfigHasNoArtificialExpiry()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.035" />
+  <testcase name="callerRollbackUndoesConfigurationAndUsageAndWritesRequireTransaction()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.057" />
+  <testcase name="[1] scopes=0" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.032" />
+  <testcase name="[2] scopes=1" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.031" />
+  <testcase name="[3] scopes=2" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.033" />
+  <testcase name="[4] scopes=3" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.033" />
+  <testcase name="selectsOnlyActiveAndNeverFallsBackToHistoricalOrUnrelatedScopes()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.037" />
+  <testcase name="repositoryRejectsExcessPrecisionRangeAndExistingIdentitiesBeforePersistence()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.026" />
+  <testcase name="fullApplicationDoesNotDiscoverTheCommonOnlyTestHarness()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.02" />
+  <testcase name="nullCurrencyOrStatusNeverTurnIntoDatabaseDefaults()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.024" />
+  <testcase name="[1] nanosFromStart=-1, expectedMatches=0" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.027" />
+  <testcase name="[2] nanosFromStart=0, expectedMatches=1" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.027" />
+  <testcase name="[3] nanosFromStart=1, expectedMatches=1" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.029" />
+  <testcase name="[4] nanosFromStart=3599999999999, expectedMatches=1" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.025" />
+  <testcase name="[5] nanosFromStart=3600000000000, expectedMatches=0" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.09" />
+  <testcase name="[6] nanosFromStart=3600000000001, expectedMatches=0" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.024" />
+  <testcase name="configurationVersionsCoexistAndWritingHistoryNeverResetsUsage()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.036" />
+  </testsuite>

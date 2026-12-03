@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.FlywayMigrationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-03T14:24:53.043Z" hostname="MacBook-Pro-3.local" time="0.006">
+  <properties />
+  <testcase name="identityMigrationDeclaresAllIdentityAndRbacTables()" classname="com.simulatedbank.banking.migration.FlywayMigrationTest" time="0.003" />
+  <testcase name="adminIdempotencyMigrationDeclaresScopedUniqueRecord()" classname="com.simulatedbank.banking.migration.FlywayMigrationTest" time="0.001" />
+  <testcase name="accountMigrationDeclaresCanonicalAccountTable()" classname="com.simulatedbank.banking.migration.FlywayMigrationTest" time="0.001" />
+  <testcase name="approvalMigrationDeclaresCanonicalAdminTable()" classname="com.simulatedbank.banking.migration.FlywayMigrationTest" time="0.0" />
+  <testcase name="foundationMigrationDeclaresBankingSchemaWithoutProbeTable()" classname="com.simulatedbank.banking.migration.FlywayMigrationTest" time="0.0" />
+  </testsuite>

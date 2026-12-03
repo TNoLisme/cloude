@@ -1,0 +1,22 @@
+{
+  "recordedAt": "2026-12-03T22:14:05.338652+07:00",
+  "os": {
+    "system": "Darwin",
+    "release": "24.3.0",
+    "machine": "arm64"
+  },
+  "javaVersion": [
+    "openjdk version \"21.0.1\" 2023-10-17 LTS",
+    "OpenJDK Runtime Environment Temurin-21.0.1+12 (build 21.0.1+12-LTS)",
+    "OpenJDK 64-Bit Server VM Temurin-21.0.1+12 (build 21.0.1+12-LTS, mixed mode)"
+  ],
+  "postgresCachedImage": {
+    "tag": "postgres:16-alpine",
+    "imageId": "sha256:c54a696c68013b2f8f42f479e00a2b6ad24c5ef10ee31cdfb8972cec3dad7eb7",
+    "repoDigests": [
+      "postgres@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+    ]
+  },
+  "dockerVersion": "29.5.3 / 29.5.3",
+  "limitation": "Cached image snapshot during the final gate, not a per-container runtime digest assertion."
+}

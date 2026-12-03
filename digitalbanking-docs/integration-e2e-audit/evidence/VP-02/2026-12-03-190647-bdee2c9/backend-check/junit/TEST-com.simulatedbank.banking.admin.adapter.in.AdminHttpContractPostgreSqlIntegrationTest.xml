@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-03T12:16:53.699Z" hostname="MacBook-Pro-3.local" time="2.509">
+  <properties />
+  <testcase name="TST-04: cross-tenant scope is BLOCKED by the canonical schema; actor scope is the boundary" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest" time="0.032" />
+  <testcase name="TST-04: cookie sessions require CSRF, bearer clients do not, foreign tokens are rejected" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest" time="0.542" />
+  <testcase name="TST-04: forged actor/tenant metadata never widens scope and IDOR attempts mutate nothing" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest" time="0.51" />
+  <testcase name="TST-04: security headers, no-store and the RFC 9457 envelope hold on every Admin status" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest" time="0.269" />
+  <testcase name="TST-04: validation, conflict and terminal statuses are the documented ones; 422 stays inactive" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest" time="1.155" />
+  </testsuite>

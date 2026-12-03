@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" tests="9" skipped="0" failures="1" errors="0" timestamp="2026-12-03T12:09:15.308Z" hostname="MacBook-Pro-3.local" time="0.458">
+  <properties />
+  <testcase name="primaryForeignUniqueCheckConstraintsAndIndexesMatchApprovedDesign()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.37" />
+  <testcase name="invalidIdentityReferenceIsRejected()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="duplicateUserIdIsRejected()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="freshMigrationCreatesExactCustomerColumnsAndDefaults()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.017">
+    <failure message="org.opentest4j.AssertionFailedError: &#10;Expecting actual:&#10;  [&quot;customer_id&quot;,&#10;    &quot;user_id&quot;,&#10;    &quot;full_name_enc&quot;,&#10;    &quot;phone_enc&quot;,&#10;    &quot;email_enc&quot;,&#10;    &quot;status&quot;,&#10;    &quot;created_at&quot;,&#10;    &quot;updated_at&quot;,&#10;    &quot;transfer_sms_allowed&quot;]&#10;to contain exactly (and in same order):&#10;  [&quot;customer_id&quot;,&#10;    &quot;user_id&quot;,&#10;    &quot;full_name_enc&quot;,&#10;    &quot;phone_enc&quot;,&#10;    &quot;email_enc&quot;,&#10;    &quot;status&quot;,&#10;    &quot;created_at&quot;,&#10;    &quot;updated_at&quot;]&#10;but some elements were not expected:&#10;  [&quot;transfer_sms_allowed&quot;]&#10;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: 
+Expecting actual:
+  ["customer_id",
+    "user_id",
+    "full_name_enc",
+    "phone_enc",
+    "email_enc",
+    "status",
+    "created_at",
+    "updated_at",
+    "transfer_sms_allowed"]
+to contain exactly (and in same order):
+  ["customer_id",
+    "user_id",
+    "full_name_enc",
+    "phone_enc",
+    "email_enc",
+    "status",
+    "created_at",
+    "updated_at"]
+but some elements were not expected:
+  ["transfer_sms_allowed"]
+
+	at app//com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest.freshMigrationCreatesExactCustomerColumnsAndDefaults(CustomerV5MigrationPostgreSqlIntegrationTest.java:79)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="customerForeignKeyRestrictsIdentityDeleteAndKeyUpdate()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="missingRequiredFullNameIsRejected()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.008" />
+  <testcase name="invalidCustomerStatusIsRejected()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.007" />
+  <testcase name="duplicatePrimaryKeyIsRejected()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="validCustomerWithNullableContactsUsesApprovedDefaultsAndIdentityRelationship()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.012" />
+  </testsuite>

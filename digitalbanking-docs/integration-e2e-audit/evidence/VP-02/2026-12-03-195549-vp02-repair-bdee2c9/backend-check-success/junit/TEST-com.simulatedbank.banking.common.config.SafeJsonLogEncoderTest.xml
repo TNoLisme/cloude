@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:05:29.625Z" hostname="MacBook-Pro-3.local" time="0.005">
+  <properties />
+  <testcase name="workflowEventKeepsOnlyBoundedKeys()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.001" />
+  <testcase name="nonCatalogActionAndEntityAreDropped()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.0" />
+  <testcase name="writeFailureFactKeepsOnlyBoundedFailureFields()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.001" />
+  <testcase name="adminAuditFactIsSerializedWithAllowlistedFieldsOnly()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.001" />
+  <testcase name="workflowUnboundedOrSecretLookingValuesAreDropped()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.0" />
+  <testcase name="workflowLoggerWithAnotherMessageStaysGeneric()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.001" />
+  <testcase name="nonAuditLoggerNeverEmitsKeyValuesOrRawMessage()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.001" />
+  </testsuite>

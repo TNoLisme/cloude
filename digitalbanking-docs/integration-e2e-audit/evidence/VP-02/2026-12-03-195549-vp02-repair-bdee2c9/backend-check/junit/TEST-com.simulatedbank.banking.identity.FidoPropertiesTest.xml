@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.FidoPropertiesTest" tests="45" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:20:02.978Z" hostname="MacBook-Pro-3.local" time="0.331">
+  <properties />
+  <testcase name="explicitMultipleOriginsAndPortsAreSupported()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.011" />
+  <testcase name="testProfileStillCannotEnableHttpOnNonLocalhostHost()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="enabledWithoutExplicitConfigurationFailsStartup()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="productionCannotEnableLocalhostHttpByCombiningDevelopmentProfile()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[1] rpId=" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[2] rpId=https://bank.example" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[3] rpId=bank.example/path" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[4] rpId=*.bank.example" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.007" />
+  <testcase name="[5] rpId=BANK.EXAMPLE" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[6] rpId=bank.example:443" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[7] rpId=bank..example" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.007" />
+  <testcase name="[8] rpId=-bank.example" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[9] rpId=bank-.example" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[10] rpId=bank.example." classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[11] rpId=127.0.0.1" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[1] profile=local" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.006" />
+  <testcase name="[2] profile=test" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[1] origin=" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[2] origin=*" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[3] origin=https://*.bank.example" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[4] origin=https://bank.example:*" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[5] origin=https://bank.example/" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[6] origin=https://bank.example/path" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[7] origin=https://bank.example?query" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[8] origin=https://bank.example#fragment" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[9] origin=https://user@bank.example" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[10] origin=https://bank.example:" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[11] origin=https://bank.example:0" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[12] origin=https://bank.example:65536" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[13] origin=http://bank.example" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[14] origin=http://localhost.evil" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[15] origin=null" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.045" />
+  <testcase name="[16] origin=https://bank.example.evil" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[17] origin=https://unrelated.example" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.008" />
+  <testcase name="[18] origin=ftp://bank.example" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[19] origin=HTTPS://bank.example" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="disabledByDefaultNeedsNoRpOrOriginsAndCreatesNoVerifier()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="localhostHttpFailsWithoutExplicitDevelopmentProfile()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.007" />
+  <testcase name="[1] profile=production" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.038" />
+  <testcase name="[2] profile=dev" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.006" />
+  <testcase name="[3] profile=default" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.007" />
+  <testcase name="[1] ttl=0s" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.006" />
+  <testcase name="[2] ttl=-1s" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="disabledFeatureDoesNotValidateUnusedConfiguration()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.006" />
+  <testcase name="enabledHttpsConfigurationCreatesExactlyOneRealVerifier()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.007" />
+  </testsuite>

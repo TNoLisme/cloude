@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.AppPropertiesTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:41:25.426Z" hostname="MacBook-Pro-3.local" time="0.418">
+  <properties />
+  <testcase name="configurationToStringRedactsAllKeyMaterial()" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.029" />
+  <testcase name="blankTimezoneFailsWithSafeDiagnostic()" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.01" />
+  <testcase name="explicitPropertiesOverrideYaml()" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.016" />
+  <testcase name="environmentOverridesYamlAndProfileDefaults()" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.016" />
+  <testcase name="[1] property=app.timezone, value=Invalid/SyntheticSensitiveZone" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.016" />
+  <testcase name="[2] property=app.security.lockout.max-failed-attempts, value=0" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.024" />
+  <testcase name="[3] property=app.security.lockout.max-failed-attempts, value=-1" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.012" />
+  <testcase name="[4] property=app.security.lockout.max-failed-attempts, value=invalid" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.008" />
+  <testcase name="[5] property=app.security.lockout.lock-duration-minutes, value=0" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.012" />
+  <testcase name="[6] property=app.security.lockout.lock-duration-minutes, value=-1" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.014" />
+  <testcase name="[7] property=app.security.lockout.lock-duration-minutes, value=invalid" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.006" />
+  <testcase name="[8] property=app.security.rate-limit.transfer-per-customer-per-minute, value=0" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.012" />
+  <testcase name="[9] property=app.security.rate-limit.transfer-per-customer-per-minute, value=-1" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.012" />
+  <testcase name="[10] property=app.security.rate-limit.transfer-per-customer-per-minute, value=invalid" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.009" />
+  <testcase name="[1] profile=local" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.059" />
+  <testcase name="[2] profile=test" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.026" />
+  <testcase name="[3] profile=demo" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.057" />
+  <testcase name="defaultsAreUsableWithoutYamlIncludingNestedGroups()" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.011" />
+  <testcase name="utcClockAndBusinessDateDoNotDependOnHostTimezone()" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.012" />
+  <testcase name="consumerCanInjectFixedClockAndConfiguredZone()" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.012" />
+  </testsuite>

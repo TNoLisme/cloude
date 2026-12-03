@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:02:38.025Z" hostname="MacBook-Pro-3.local" time="73.066">
+  <properties />
+  <testcase name="t17_t1RollbackRestoresPreConsumptionState()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="3.381" />
+  <testcase name="t01_issuePersistsChallengeWithBindingTtlAndAudit()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="2.4" />
+  <testcase name="t15_consumeExpiredReturns410AndExpires()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="3.27" />
+  <testcase name="t09_verifyWithWrongPurposeIsMismatch()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="2.474" />
+  <testcase name="t18_consumeWithoutTransactionFailsFast()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="3.172" />
+  <testcase name="t06_maxAttemptsLocksChallenge()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="6.459" />
+  <testcase name="t23_otpSecretsNeverLeakThroughLogsOrDb()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="3.259" />
+  <testcase name="t16_consumeIsSingleUse()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="3.229" />
+  <testcase name="t03_duplicateStepUpIssueReturnsSameChallenge()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="3.173" />
+  <testcase name="t19_concurrentConsumeOnlyOneWins()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="3.192" />
+  <testcase name="t07_expiredOtpRejectedAndTransitionPersisted()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="2.428" />
+  <testcase name="t10_foreignUserVerifyIsNotFound()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="2.366" />
+  <testcase name="t08_verifyingConsumedChallengeIsRejected()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="3.16" />
+  <testcase name="t04_wrongOtpRejectedAndCounted()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="4.004" />
+  <testcase name="t05_correctOtpOnFinalAttemptVerifies()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="6.856" />
+  <testcase name="t11_consumeUnverifiedReturnsStepUpRequiredWithChallenge()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="2.408" />
+  <testcase name="t22_consumedAfterExpiryIsImpossible()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="3.285" />
+  <testcase name="t21_concurrentVerifyAndConsumeStayConsistent()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="3.275" />
+  <testcase name="t13_consumeForeignUserAndLockedRejected()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="3.164" />
+  <testcase name="t20_concurrentWrongVerifiesCannotBypassMaxAttempts()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="3.335" />
+  <testcase name="t12_consumeWithBindingMismatchRejected()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="3.181" />
+  <testcase name="t02_invalidIssueContextRejected()" classname="com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest" time="1.582" />
+  </testsuite>

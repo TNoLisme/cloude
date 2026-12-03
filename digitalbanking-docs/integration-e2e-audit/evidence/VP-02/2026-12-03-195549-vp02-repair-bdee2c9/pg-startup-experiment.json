@@ -1,0 +1,9 @@
+{
+  "fault": "One SQLState08001/EOF on initial DataSource.getConnection before migration.",
+  "redPhase": "transfer-jpa-connect-before",
+  "greenPhase": "transfer-jpa-connect-after",
+  "originalCandidateSha256": "eaa8a8ad6a67f91593628e769e5abf07987adbafbbc20ddf5293835d972eafdc",
+  "restoredCandidateSha256": "eaa8a8ad6a67f91593628e769e5abf07987adbafbbc20ddf5293835d972eafdc",
+  "faultRemoved": true,
+  "scope": "Test-only TransferCandidateFlyway: 3 connection retries, at most 1 second between retries. No SQL/business retry."
+}

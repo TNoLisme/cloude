@@ -1,0 +1,8 @@
+{
+  "reconstruction": "HEAD source + preserved fixture patch",
+  "sha256": "88539fda7e188317079c2623d80f80b82c812d3daf8f528b330f919e788c3367",
+  "matchesHistoricalTestInputHash": true,
+  "stackTraceLine": 188,
+  "statement": "String secondProof = proof(path, otherToken, APPROVE, key());",
+  "conclusion": "Historical timeout occurred while requesting secondProof, before the checker race barrier. Earlier firstProof wording was inaccurate."
+}

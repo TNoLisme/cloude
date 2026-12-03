@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.context.RequestContextTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-03T12:18:02.257Z" hostname="MacBook-Pro-3.local" time="0.063">
+  <properties />
+  <testcase name="asyncErrorAndNestedErrorRedispatchReuseSnapshotAndCleanThreads()" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.004" />
+  <testcase name="metadataIgnoresUntrustedProxyAndNeverLogsRawIpOrAgent(CapturedOutput)" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.001" />
+  <testcase name="concurrentRequestsAndReusedWorkersNeverShareContext()" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.007" />
+  <testcase name="[1] header=" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.003" />
+  <testcase name="[2] header=x" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.001" />
+  <testcase name="[3] header=flow:retry_1.0-2" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.0" />
+  <testcase name="[4] header=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.001" />
+  <testcase name="explicitHandoffRestoresWorkerMdcEvenOnFailure()" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.006" />
+  <testcase name="exceptionsBeforeMvcAreSafeAndCommittedResponsesAreNotRewritten(CapturedOutput)" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.011" />
+  <testcase name="[1] status=401" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.002" />
+  <testcase name="[2] status=403" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.001" />
+  <testcase name="[3] status=404" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.001" />
+  <testcase name="[1] raw=" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.003" />
+  <testcase name="[2] raw= " classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.002" />
+  <testcase name="[3] raw=bad&#13;&#10;INJECTED" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.002" />
+  <testcase name="[4] raw=bad/email@example.test" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.001" />
+  <testcase name="[5] raw=é" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.001" />
+  <testcase name="[6] raw=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.001" />
+  <testcase name="duplicateHeadersAreRejected()" classname="com.simulatedbank.banking.common.context.RequestContextTest" time="0.001" />
+  </testsuite>

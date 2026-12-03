@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-03T14:21:57.425Z" hostname="MacBook-Pro-3.local" time="0.034">
+  <properties />
+  <testcase name="challengeResponseOmitsAbsentOptionalFields()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.014" />
+  <testcase name="stepUpOtpMethodRequiresSixToEightDigits()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.001" />
+  <testcase name="loginRejectsNumericPasswordAndUnknownFieldsAtTheJsonBoundary()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.002" />
+  <testcase name="[1] length=0" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.002" />
+  <testcase name="[2] length=65" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="otpRequestWipesBufferOnEraseAndNeverPrintsProof()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="stepUpFidoMethodRequiresCompleteBase64UrlAssertion()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.001" />
+  <testcase name="stepUpPasscodeMethodRequiresPasscodeProof()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="stepUpValidationSelectsProofByMethod()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="fidoChallengeResponseCarriesRequiredUserVerificationAndNeverSecrets()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.001" />
+  <testcase name="stepUpChallengeIdMustBeCanonicalUuid()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="[1] method=null" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.001" />
+  <testcase name="[2] method=" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.001" />
+  <testcase name="[3] method=otp" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="[4] method=PASScode" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="[5] method=FIDO2" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.001" />
+  <testcase name="[6] method=unknown" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="[1] length=0" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="[2] length=129" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.001" />
+  <testcase name="passcodeRequestRejectsNumberPasscodeAndWipes()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.002" />
+  <testcase name="otpRequestRejectsCharArrayJsonRepresentation()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.001" />
+  <testcase name="loginRequestAcceptsContractMinimum()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="loginDeviceRefMustBeCanonicalUuidOrAbsent()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  </testsuite>
