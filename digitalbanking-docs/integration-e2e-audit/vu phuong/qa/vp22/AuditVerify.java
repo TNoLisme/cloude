@@ -10,19 +10,40 @@ class AuditVerify {
         var mapper = new ObjectMapper();
         var state = Path.of(args[0]);
         var runtime = mapper.readTree(state.resolve("runtime.json").toFile());
-        int port = runtime.path("ports").path("postgres").asInt();
-        if (port != 15534 || !runtime.path("project").asText().matches("banking-qa-vp03-[0-9a-f]{8}")) {
-            throw new IllegalArgumentException("Expected the disposable D5 stack");
+        String project = runtime.path("project").asText();
+        boolean privateNetwork = args.length == 2;
+        String host = privateNetwork ? args[1] : "127.0.0.1";
+        int port = privateNetwork ? 5432 : runtime.path("ports").path("postgres").asInt();
+        if (privateNetwork ? !project.matches("banking-qa-vp24-[0-9a-f]{8}")
+                || !host.matches("172\\.(1[6-9]|2[0-9]|3[01])\\.\\d{1,3}\\.\\d{1,3}")
+                : port != 15534 || !project.matches("banking-qa-vp03-[0-9a-f]{8}")) {
+            throw new IllegalArgumentException("Expected a disposable audit QA stack");
         }
         var secrets = mapper.readTree(state.resolve("config.json").toFile()).path("secrets");
         var datasource = new DriverManagerDataSource(
-                "jdbc:postgresql://127.0.0.1:" + port + "/digital_banking?options=-c%20default_transaction_read_only%3Don",
+                "jdbc:postgresql://" + host + ":" + port + "/digital_banking?options=-c%20default_transaction_read_only%3Don",
                 "banking_app", secrets.required("DB_APP_PASSWORD").asText());
         var jdbc = new JdbcTemplate(datasource);
         var result = new AuditChainJdbcVerifier(jdbc).verify();
         long count = jdbc.queryForObject("select count(*) from banking.audit_log", Long.class);
-        System.out.println(mapper.writeValueAsString(java.util.Map.of(
-                "status", result.status().name(), "auditRows", count)));
+        var evidence = mapper.createObjectNode().put("status", result.status().name()).put("auditRows", count);
+        if (privateNetwork && result.status() == AuditChainVerifier.Status.PASS) {
+            var sample = jdbc.queryForMap("""
+                    SELECT canonical_payload::text payload, hash_version, prev_hash, record_hash
+                    FROM banking.audit_log ORDER BY audit_id LIMIT 1
+                    """);
+            String payload = (String) sample.get("payload");
+            String previous = (String) sample.get("prev_hash");
+            String hash = (String) sample.get("record_hash");
+            String modified = (hash.charAt(0) == '0' ? "1" : "0") + hash.substring(1);
+            var altered = AuditChainVerifier.verifyRow(payload, ((Number) sample.get("hash_version")).intValue(),
+                    previous, modified, previous, mapper.readTree(payload));
+            if (altered.status() != AuditChainVerifier.Status.MISMATCH || !"RECORD_HASH".equals(altered.reason())) {
+                throw new IllegalStateException("The verifier accepted the changed hash");
+            }
+            evidence.put("tamperedHash", altered.reason());
+        }
+        System.out.println(mapper.writeValueAsString(evidence));
         if (result.status() != AuditChainVerifier.Status.PASS) {
             System.exit(1);
         }
