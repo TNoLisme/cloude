@@ -11,6 +11,8 @@
 
 ---
 
+VP-02 (03/12/2026) sửa readiness của fixture outbox: cố định initial `next_retry_at` theo DB clock trong transaction cho các ca cần chạy ngay, giữ lịch retry/lease do từng ca điều khiển; direct claim cũng commit tường minh. Ca metric kiểm chưa đến hạn không claim/gửi/metric và đến hạn claim đúng một lần với tag allowlist. Đăng ký lại ca rollback T2 đã có nhưng thiếu `@Test`, yêu cầu ca isolation T3 thật sự claim1. Không đổi worker/retry production. [Kết quả gate và các lượt đỏ/xanh](../../../integration-e2e-audit/evidence/VP-02/2026-12-03-195549-vp02-repair-bdee2c9/run.md); nghiệm thu logging/retry E2E của VP-20 vẫn là phạm vi riêng.
+
 ## 1. Phạm vi và Trách nhiệm
 
 Module `com.simulatedbank.banking.notification` quản lý hàng đợi thông báo theo mẫu **Transactional Outbox (`T2` enqueue $\rightarrow$ `T3` async worker delivery)** trên bảng `banking.notification` và cung cấp cổng gửi mã OTP đồng bộ sau khi commit (`OtpGateway`) cho module `identity`. Module đảm bảo mọi thông báo lưu trong cơ sở dữ liệu đều đã được che dấu PII (`payload_masked`), và mọi sự cố của cổng gửi bên ngoài ở pha `T3` không bao giờ làm rollback giao dịch chuyển tiền đã `COMPLETED` (`AC-025`).

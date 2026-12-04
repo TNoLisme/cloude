@@ -554,7 +554,7 @@ class OtpDeliveryPostgreSqlIntegrationTest {
     }
 
     private void assertUndeliveredCannotVerify() {
-        assertUndeliveredCannotVerify("CANCELLED", ErrorCode.INVALID_STATE_TRANSITION);
+        assertUndeliveredCannotVerify("CANCELLED", ErrorCode.OTP_DISPATCH_FAILED);
     }
 
     private void assertUndeliveredCannotVerify(String status, ErrorCode rejection) {

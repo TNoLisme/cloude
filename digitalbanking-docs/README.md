@@ -112,7 +112,7 @@ digitalbanking-docs/
 | 06 | [[digitalbanking-docs/docs-common/06. System architecture.md]] | Kiến trúc hệ thống, C4, luồng runtime, deployment topology, ADR | Hoàn thành — v1.0 |
 | 07 | [[digitalbanking-docs/docs-common/07. API contracts.md]] | Hợp đồng ngữ nghĩa API, mô hình lỗi, idempotency, step-up | Hoàn thành — v1.0 |
 | 08 | [[digitalbanking-docs/docs-common/08. Deployment infrastructure.md]] | Hạ tầng triển khai, CI/CD, môi trường, backup/DR, runbook | Hoàn thành — v1.0 |
-| 09 | [[digitalbanking-docs/docs-common/09. Test plan.md]] | Chiến lược kiểm thử, kịch bản `D1–D5`, dữ liệu và tiêu chí nghiệm thu | Hoàn thành — v1.0 |
+| 09 | [[digitalbanking-docs/docs-common/09. Test plan.md]] | Chiến lược kiểm thử, kịch bản `D1–D5`, dữ liệu và tiêu chí nghiệm thu | Hoàn thành tài liệu — v1.1 (03/12/2026) |
 | 10 | [[digitalbanking-docs/docs-common/10 Master timelines.md]] | Kế hoạch tổng thể 8 tuần, milestone, phân công WBS/RACI | Hoàn thành — v1.0 |
 | 11 | [[digitalbanking-docs/docs-common/11. Resource & Staffing Plan.md]] | Nhân sự, phân công 11 module Backend, Frontend và hạ tầng | Hoàn thành — v1.0 |
 | — | [[digitalbanking-docs/docs-common/Requirement Common.md]] | Đề bài/yêu cầu cốt lõi ban đầu | Tham khảo |
@@ -123,7 +123,7 @@ digitalbanking-docs/
 |---|---|---|---|
 | 01 | [[digitalbanking-docs/docs-common/design/01. audit-traceability.md]] | Audit trail bất biến, chuỗi băm SHA-256, correlation ID, retention | Hoàn thành — v1.0 |
 | 02 | [[digitalbanking-docs/docs-common/design/02. consistency-concurrency.md]] | Ranh giới giao dịch `T0–T3`, idempotency, thứ tự khóa, phục hồi lỗi | Hoàn thành — v1.0 |
-| 03 | [[digitalbanking-docs/docs-common/design/03. fraud-detection-rules.md]] | Quy tắc phát hiện gian lận, ngưỡng cấu hình, thẩm định cờ, fail-open | Hoàn thành — v1.0 |
+| 03 | [[digitalbanking-docs/docs-common/design/03. fraud-detection-rules.md]] | Quy tắc phát hiện gian lận, ngưỡng cấu hình, thẩm định cờ, fail-open | Hoàn thành tài liệu — v1.1 (03/12/2026) |
 | 04 | [[digitalbanking-docs/docs-common/design/04. security.md]] | Threat model STRIDE, authn/authz, mã hóa PII, bảo vệ API | Hoàn thành — v1.0 |
 | 05 | [[digitalbanking-docs/docs-common/design/05. Modules contract.md]] | Hợp đồng giao tiếp nội bộ, port/DTO và kiểm thử giữa 11 module | Hoàn thành — v1.0 |
 

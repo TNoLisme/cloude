@@ -40,7 +40,7 @@ Module `fraud` sở hữu độc quyền 2 bảng (`04. Database design & analys
 ## 4. Bộ Quy tắc Gian lận & Hợp đồng Giao tiếp Nội bộ (`design/03`, `DEC-TRF-007/009`)
 
 ### 4.1. Danh mục Quy tắc Gian lận Chuẩn trong MVP
-- **`LARGE_VALUE` (`RuleType.LARGE_VALUE`):** Kích hoạt khi giá trị giao dịch `amount >= threshold_amount` theo cấu hình quy tắc đang hiệu lực.
+- **`LARGE_VALUE` (`RuleType.LARGE_VALUE`):** Kích hoạt khi `amount >= threshold_amount`; mặc định sản phẩm `50.000.000,00 VND`, severity HIGH, flag-only theo DEC-AUDIT-001 ngày 03/12/2026. Ngưỡng Step-up vẫn riêng ở 10 triệu/lệnh hoặc tổng dự kiến ngày >20 triệu. Seed/runtime V21 và evidence cũ dùng 10 triệu, cần version rule/migration tiến và retest; cập nhật tài liệu chưa thay runtime.
 - **`HIGH_FREQUENCY` (`RuleType.HIGH_FREQUENCY` — `DEC-TRF-009`):** Kích hoạt khi số lượng lệnh chuyển tiền (`transfer` intent đã commit `T1`) của cùng khách hàng trong cửa sổ trượt `window_seconds = 600` giây (10 phút) **lớn hơn `threshold_count = 5`** (tức từ lệnh thứ `6` trở đi trong 10 phút). Mặc định gắn cờ `OPEN` và tiếp tục xử lý giao dịch.
 - **`UNUSUAL_PATTERN` (`RuleType.UNUSUAL_PATTERN`):** Giữ ở trạng thái tắt mặc định (`disabled`) trong phạm vi MVP.
 

@@ -381,8 +381,12 @@ public class OtpChallengeService implements StepUpChallengePort {
         if (state == ChallengeState.EXPIRED) {
             throw otpExpired();
         }
-        if (state == ChallengeState.VERIFIED || state == ChallengeState.CANCELLED) {
-            // Re-verify challenge đã verified/cancelled là transition cấm (single-use, §5 invariant).
+        if (state == ChallengeState.CANCELLED) {
+            // OTP cancellation is dispatch invalidation; retain its 503 on subsequent verification.
+            // This is a rejection only: terminal state, attempts and proof remain untouched.
+            throw new BankingBusinessException(ErrorCode.OTP_DISPATCH_FAILED);
+        }
+        if (state == ChallengeState.VERIFIED) {
             throw invalidTransition("Challenge không còn ở trạng thái có thể verify.");
         }
         if (!snapshot.expiresAt().isAfter(clock.instant())) {
@@ -426,7 +430,10 @@ public class OtpChallengeService implements StepUpChallengePort {
             if (state == ChallengeState.LOCKED) {
                 throw locked();
             }
-            if (state == ChallengeState.VERIFIED || state == ChallengeState.CANCELLED) {
+            if (state == ChallengeState.CANCELLED || state == ChallengeState.CREATED) {
+                throw new BankingBusinessException(ErrorCode.OTP_DISPATCH_FAILED);
+            }
+            if (state == ChallengeState.VERIFIED) {
                 throw invalidTransition("Challenge không còn ở trạng thái có thể verify.");
             }
             throw otpInvalid();
@@ -477,6 +484,9 @@ public class OtpChallengeService implements StepUpChallengePort {
         }
         if (state == ChallengeState.LOCKED) {
             throw locked();
+        }
+        if (state == ChallengeState.CANCELLED || state == ChallengeState.CREATED) {
+            throw new BankingBusinessException(ErrorCode.OTP_DISPATCH_FAILED);
         }
         throw invalidTransition("Challenge không còn ở trạng thái có thể verify.");
     }

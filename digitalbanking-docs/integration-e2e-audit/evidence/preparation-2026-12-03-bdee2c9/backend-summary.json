@@ -1,0 +1,58 @@
+{
+  "recordedAt": "2026-12-03T18:20:57.798251+07:00",
+  "revision": "bdee2c9d2a06868bf8ed817a38d4382f283d3a70",
+  "scope": "Baseline existing backend source; selected suites including PostgreSQL integration and architecture. New policy requirements are documentation only and are not certified by this run.",
+  "exitCode": 1,
+  "command": "JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home ./gradlew --offline --no-daemon --max-workers=1 test --tests '*TransferApiContractTest' --tests '*TransferT2PostgreSqlIntegrationTest' --tests '*TransferLimitPostgreSqlIntegrationTest' --tests '*AdminMakerCheckerPostgreSqlIntegrationTest' --console=plain",
+  "totals": {
+    "tests": 133,
+    "failures": 30,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest"
+    },
+    {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest"
+    },
+    {
+      "tests": 30,
+      "failures": 30,
+      "errors": 0,
+      "skipped": 0,
+      "suite": "com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest",
+      "firstFailure": "org.opentest4j.AssertionFailedError: \nexpected: 25\n but was: 26"
+    },
+    {
+      "tests": 63,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest"
+    },
+    {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite": "com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest"
+    },
+    {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite": "com.simulatedbank.banking.transfer.adapter.inbound.TransferApiContractTest"
+    }
+  ]
+}

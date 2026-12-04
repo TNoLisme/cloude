@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.IdentityRoleLockV23PostgreSqlIntegrationTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-03T12:09:19.611Z" hostname="MacBook-Pro-3.local" time="0.454">
+  <properties />
+  <testcase name="upgradePreservesHistoryAndAllowsOnlyTheCatalogueReadLock()" classname="com.simulatedbank.banking.migration.IdentityRoleLockV23PostgreSqlIntegrationTest" time="0.454">
+    <failure message="org.opentest4j.AssertionFailedError: &#10;expected: 1&#10; but was: 4" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: 
+expected: 1
+ but was: 4
+	at app//com.simulatedbank.banking.migration.IdentityRoleLockV23PostgreSqlIntegrationTest.upgradePreservesHistoryAndAllowsOnlyTheCatalogueReadLock(IdentityRoleLockV23PostgreSqlIntegrationTest.java:28)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  </testsuite>

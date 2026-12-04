@@ -1,5 +1,7 @@
 # BE-ID-IMP-06 — OTP gateway delivery, timeout và expiry recovery
 
+> Cập nhật VP-02 ngày03/12/2026, DEC-VP02-001: dispatcher hiện invalidate generation bằng CANCELLED có verifier fence. Verify OTP của generation này trả503 OTP_DISPATCH_FAILED, bao gồm race sau snapshot SENT; không tăng attempts, cấp proof/session hoặc revive state. Expected409 cũ trong test provider/unit cho cancellation do dispatch được đồng bộ với HTTP contract503. Generic consume CANCELLED vẫn409. Failure/evidence lịch sử bên dưới giữ nguyên; [phiếu sửa và kiểm mới](../../../integration-e2e-audit/evidence/VP-02/2026-12-03-195549-vp02-repair-bdee2c9/run.md).
+
 > **Ngày:** 16/11/2026 · **Owner thực hiện:** Codex (Identity) · **Trạng thái: PARTIAL**
 > **Branch:** `datht-backend-rework` · **Baseline đã fetch:** `origin/dev2@56210cc80ad742ddad9139dc1a08fe9ff524465a` (trùng HEAD).
 > Giữ nguyên IMP-01..05 và các thay đổi chưa commit đã có. Không dùng main/Phuong/common, không reset/rebase/push/merge/PR. Không tạo commit trong task này.

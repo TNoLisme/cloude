@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.audit.verification.AuditChainVerifierTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:05:17.899Z" hostname="MacBook-Pro-3.local" time="0.009">
+  <properties />
+  <testcase name="rejectsPayloadFieldTypeMismatchAgainstColumns()" classname="com.simulatedbank.banking.audit.verification.AuditChainVerifierTest" time="0.002" />
+  <testcase name="rejectsMalformedOrUnsupportedVersion()" classname="com.simulatedbank.banking.audit.verification.AuditChainVerifierTest" time="0.001" />
+  <testcase name="rejectsMissingFieldInPayload()" classname="com.simulatedbank.banking.audit.verification.AuditChainVerifierTest" time="0.0" />
+  <testcase name="rejectsExtraFieldInPayload()" classname="com.simulatedbank.banking.audit.verification.AuditChainVerifierTest" time="0.0" />
+  <testcase name="rejectsMalformedPayloadJson()" classname="com.simulatedbank.banking.audit.verification.AuditChainVerifierTest" time="0.0" />
+  <testcase name="doesNotClaimFullVerificationFromAnIncompletePayload()" classname="com.simulatedbank.banking.audit.verification.AuditChainVerifierTest" time="0.0" />
+  <testcase name="rejectsNullVsValueMismatchBetweenPayloadAndColumns()" classname="com.simulatedbank.banking.audit.verification.AuditChainVerifierTest" time="0.0" />
+  <testcase name="rejectsWrongRecordHash()" classname="com.simulatedbank.banking.audit.verification.AuditChainVerifierTest" time="0.0" />
+  <testcase name="rejectsWrongPreviousHashWithoutRepairingIt()" classname="com.simulatedbank.banking.audit.verification.AuditChainVerifierTest" time="0.001" />
+  <testcase name="comparesPersistedColumnsAndVersionBeforePassingRecord()" classname="com.simulatedbank.banking.audit.verification.AuditChainVerifierTest" time="0.001" />
+  </testsuite>

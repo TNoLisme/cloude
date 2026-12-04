@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.architecture.TransferBoundaryTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-03T12:57:19.099Z" hostname="MacBook-Pro-3.local" time="2.176">
+  <properties />
+  <testcase name="ruleRejectsPrivateProviderTypesButAllowsPublicApi()" classname="com.simulatedbank.banking.transfer.architecture.TransferBoundaryTest" time="0.487" />
+  <testcase name="productionTransferDependsOnlyOnProviderPublicApis()" classname="com.simulatedbank.banking.transfer.architecture.TransferBoundaryTest" time="1.688">
+    <failure message="java.lang.AssertionError: Architecture Violation [Priority: MEDIUM] - Rule 'no classes that reside in any package ['..banking.transfer..', '..transfercandidate..'] should depend on classes that provider internals, because Transfer may use another business module only through its public api package' was violated (1 times):&#10;Class &lt;com.simulatedbank.transfercandidate.web.TransferRuntimeConfiguration&gt; has annotation member of type &lt;com.simulatedbank.banking.ledger.config.LedgerPostingConfiguration&gt; in (TransferRuntimeConfiguration.java:0)" type="java.lang.AssertionError">java.lang.AssertionError: Architecture Violation [Priority: MEDIUM] - Rule 'no classes that reside in any package ['..banking.transfer..', '..transfercandidate..'] should depend on classes that provider internals, because Transfer may use another business module only through its public api package' was violated (1 times):
+Class &lt;com.simulatedbank.transfercandidate.web.TransferRuntimeConfiguration&gt; has annotation member of type &lt;com.simulatedbank.banking.ledger.config.LedgerPostingConfiguration&gt; in (TransferRuntimeConfiguration.java:0)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.assertNoViolation(ArchRule.java:94)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.check(ArchRule.java:86)
+	at com.tngtech.archunit.lang.ArchRule$Factory$SimpleArchRule.check(ArchRule.java:165)
+	at com.simulatedbank.banking.transfer.architecture.TransferBoundaryTest.productionTransferDependsOnlyOnProviderPublicApis(TransferBoundaryTest.java:42)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  </testsuite>

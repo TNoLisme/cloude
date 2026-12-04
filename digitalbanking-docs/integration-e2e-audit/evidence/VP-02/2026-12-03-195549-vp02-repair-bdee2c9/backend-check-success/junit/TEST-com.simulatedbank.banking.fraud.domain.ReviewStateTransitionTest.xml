@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:06:04.420Z" hostname="MacBook-Pro-3.local" time="0.008">
+  <properties />
+  <testcase name="Review notes with raw credentials or sensitive PII are rejected" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.001" />
+  <testcase name="Review notes longer than 500 characters are rejected" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  <testcase name="Reviewing terminal status ALLOWED throws 409 FRAUD_FLAG_ALREADY_CLOSED" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.001" />
+  <testcase name="Reviewing terminal status BLOCKED throws 409 FRAUD_FLAG_ALREADY_CLOSED" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.001" />
+  <testcase name="Reviewing terminal status CLOSED throws 409 FRAUD_FLAG_ALREADY_CLOSED" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  <testcase name="Reviewing OPEN or UNDER_REVIEW flag succeeds" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  <testcase name="Decision ALLOW maps to target FlagStatus ALLOWED" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  <testcase name="Decision BLOCK maps to target FlagStatus BLOCKED" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  <testcase name="Decision ESCALATE maps to target FlagStatus UNDER_REVIEW" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  <testcase name="Decision CLOSE maps to target FlagStatus CLOSED" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  </testsuite>

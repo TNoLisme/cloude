@@ -19,7 +19,9 @@ API mặc định tại `http://localhost:18080/api/v1`. Có thể đổi `BACKE
 
 Gửi `POST /auth/login` với `username`, mật khẩu QA và `deviceFingerprint`. Lấy mã mới nhất cho số tương ứng từ `GET http://127.0.0.1:18081/messages?destination=<phone>` với header `X-QA-SMS-Token`. Gửi `challengeId` và `otp` tới `POST /auth/otp/verify`. Khi ghi bằng cookie, gửi CSRF token mới nhất và dùng `Idempotency-Key` ở Transfer/Approval.
 
-Mailbox giữ tối đa 100 tin trong bộ nhớ tiến trình. Mật khẩu fixture được đặt lần đầu khi seed. Lần khởi động lại dùng lại fixture và dữ liệu giao dịch đã có. QA bật recovery và job gửi kết quả chuyển tiền. OpenAPI v1.1.0 là nguồn sinh types cho backend này.
+Mailbox giữ tối đa 100 tin trong bộ nhớ tiến trình. Mật khẩu fixture được đặt lần đầu khi seed. Lần khởi động lại dùng lại fixture và dữ liệu giao dịch đã có. QA bật recovery và job gửi kết quả chuyển tiền. Baseline `audit-E2E@bdee2c9` dùng OpenAPI **1.2.0** trên `/api/v1` và Flyway **V1–V26**; phần bàn giao ngày 20/11 bên dưới giữ đúng revision lịch sử.
+
+Lượt VP-01 ngày 03/12/2026 có [script tái lập riêng](<../../integration-e2e-audit/vu phuong/qa/README.md>) và [bằng chứng kiểm chứng](<../../integration-e2e-audit/evidence/VP-01/2026-12-03-184921-bdee2c9/run.md>): project `banking-qa-vp01`, BE18180/DB15532/SMS18181/FE5181, allowlist origin chính xác. Seed Limit 20M/50M là fixture hiện có, không phải default sản phẩm 5M/20M hoặc approval/audit đã chạy. Không dùng kết quả HTTP local này để đóng HTTPS/D5/recovery restart.
 
 Chạy smoke HTTP từ thư mục backend sau khi stack đã healthy. Script ghi giao dịch tổng hợp và đổi trạng thái cờ, nên dùng DB QA riêng.
 

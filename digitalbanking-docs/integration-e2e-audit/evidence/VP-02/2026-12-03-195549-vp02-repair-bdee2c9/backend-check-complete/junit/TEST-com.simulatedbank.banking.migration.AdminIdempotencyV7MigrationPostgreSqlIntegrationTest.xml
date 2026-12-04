@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-03T14:24:39.473Z" hostname="MacBook-Pro-3.local" time="0.184">
+  <properties />
+  <testcase name="unsafeStatesAreRejectedByConstraints()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.02" />
+  <testcase name="uniqueScopeIsActorOperationResourceAndKey()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="foreignKeysRestrictReferencedActorDeleteAndApprovalDelete()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.015" />
+  <testcase name="primaryKeyForeignKeysAndCanonicalChecksMatch()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="canonicalIndexesExistInOrderWithoutPartialPredicates()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="canonicalInsertAppliesDefaultsAndRequiresExpiry()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="columnsTypesLengthsNullabilityAndDefaultsMatchCanonicalSchema()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="freshMigrationAppliesV7OnceAndRecordsSuccessfulHistory()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.087" />
+  </testsuite>

@@ -1,0 +1,47 @@
+[
+  {
+    "phase": "notification-due-01",
+    "exitCode": 0,
+    "tests": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "durationSeconds": 42.0
+  },
+  {
+    "phase": "notification-due-02",
+    "exitCode": 0,
+    "tests": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "durationSeconds": 40.23
+  },
+  {
+    "phase": "notification-due-03",
+    "exitCode": 0,
+    "tests": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "durationSeconds": 40.55
+  },
+  {
+    "phase": "notification-due-04",
+    "exitCode": 0,
+    "tests": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "durationSeconds": 40.39
+  },
+  {
+    "phase": "notification-due-05",
+    "exitCode": 0,
+    "tests": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "durationSeconds": 40.3
+  }
+]

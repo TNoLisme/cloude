@@ -1,0 +1,45 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :compileJava
+Note: /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-backend/src/main/java/com/simulatedbank/banking/audit/application/AuditDetailProjection.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources
+> Task :classes
+> Task :resolveMainClassName
+> Task :bootJar
+
+> Task :compileTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :processTestResources
+> Task :testClasses
+
+> Task :test
+
+TransferJpaCandidatePostgresTest > initializationError FAILED
+    org.flywaydb.core.internal.exception.FlywaySqlException at TransferJpaCandidatePostgresTest.java:88
+        Caused by: java.sql.SQLTransientConnectionException at TransferJpaCandidatePostgresTest.java:81
+            Caused by: java.io.EOFException at TransferJpaCandidatePostgresTest.java:81
+
+23 tests completed, 1 failed
+
+> Task :test FAILED
+
+[Incubating] Problems report is available at: file:///Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-backend/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-backend/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 29s
+7 actionable tasks: 7 executed

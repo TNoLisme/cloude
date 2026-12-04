@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-12-03T19:04:33.326336+07:00",
+  "pythonParsed": [
+    "manifest.py",
+    "validate-migration.py",
+    "stack.py"
+  ],
+  "nodeSyntaxChecked": [
+    "smoke.mjs",
+    "browser-smoke.mjs",
+    "fixtures.mjs"
+  ],
+  "markdownFilesChecked": 6,
+  "localLinksChecked": 80,
+  "brokenLocalLinks": [],
+  "secretValueLeaks": [],
+  "gitDiffCheckExitCode": 0,
+  "finalHealthAndFrontendHttpStatus": 200,
+  "selfReview": {
+    "correctness": "actual task assertions and source/image hashes reviewed",
+    "readability": "task-specific scripts and guide",
+    "architecture": "QA operator only; module fallback documented; no application writes added",
+    "security": "project reset guard, private secrets, output allowlist and evidence value scan checked",
+    "performance": "bounded smoke only; D5 remains separate"
+  }
+}

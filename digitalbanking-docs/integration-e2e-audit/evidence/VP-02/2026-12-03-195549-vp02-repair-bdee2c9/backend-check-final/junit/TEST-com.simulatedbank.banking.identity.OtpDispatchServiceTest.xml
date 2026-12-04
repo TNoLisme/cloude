@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.OtpDispatchServiceTest" tests="36" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:45:38.006Z" hostname="MacBook-Pro-3.local" time="0.275">
+  <properties />
+  <testcase name="expiryDuringAcceptedSendCannotBeAcknowledged()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.147" />
+  <testcase name="changedVerifierCannotBeAcknowledgedByAnOldAcceptedSend()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.01" />
+  <testcase name="[1] seconds=-1" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.004" />
+  <testcase name="[2] seconds=0" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[1] exception=java.util.concurrent.CompletionException: java.net.SocketTimeoutException: 123456 provider-password recipient@example.invalid, outcome=RETRYABLE, failure=TIMEOUT" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.004" />
+  <testcase name="[2] exception=java.util.concurrent.CompletionException: java.net.http.HttpTimeoutException: 123456 provider-password recipient@example.invalid, outcome=RETRYABLE, failure=TIMEOUT" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[3] exception=java.util.concurrent.CompletionException: java.util.concurrent.TimeoutException: 123456 provider-password recipient@example.invalid, outcome=RETRYABLE, failure=TIMEOUT" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[4] exception=java.util.concurrent.CompletionException: java.net.ConnectException: 123456 provider-password recipient@example.invalid, outcome=RETRYABLE, failure=UNAVAILABLE" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[5] exception=java.util.concurrent.CompletionException: java.net.UnknownHostException: 123456 provider-password recipient@example.invalid, outcome=RETRYABLE, failure=UNAVAILABLE" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[6] exception=java.util.concurrent.CompletionException: java.net.NoRouteToHostException: 123456 provider-password recipient@example.invalid, outcome=RETRYABLE, failure=UNAVAILABLE" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[7] exception=java.lang.IllegalStateException: 123456 provider-password recipient@example.invalid, outcome=FAILED, failure=AMBIGUOUS" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[8] exception=java.util.concurrent.CompletionException: java.io.IOException: 123456 provider-password recipient@example.invalid, outcome=FAILED, failure=AMBIGUOUS" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="acknowledgementDatabaseFailureIsSanitizedAndNotRetried()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[1] result=null, outcome=FAILED, failure=INVALID_RESPONSE" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[2] result=Result[outcome=null, failure=NONE], outcome=FAILED, failure=INVALID_RESPONSE" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[3] result=Result[outcome=ACCEPTED, failure=null], outcome=FAILED, failure=INVALID_RESPONSE" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[4] result=Result[outcome=ACCEPTED, failure=TIMEOUT], outcome=FAILED, failure=INVALID_RESPONSE" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[5] result=Result[outcome=FAILED, failure=NONE], outcome=FAILED, failure=INVALID_RESPONSE" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[6] result=Result[outcome=RETRYABLE, failure=NONE], outcome=FAILED, failure=INVALID_RESPONSE" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[7] result=Result[outcome=RETRYABLE, failure=REJECTED], outcome=FAILED, failure=INVALID_RESPONSE" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[8] result=Result[outcome=RETRYABLE, failure=TIMEOUT], outcome=RETRYABLE, failure=TIMEOUT" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[9] result=Result[outcome=RETRYABLE, failure=UNAVAILABLE], outcome=RETRYABLE, failure=UNAVAILABLE" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.005" />
+  <testcase name="[10] result=Result[outcome=RETRYABLE, failure=THROTTLED], outcome=RETRYABLE, failure=THROTTLED" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[11] result=Result[outcome=RETRYABLE, failure=AMBIGUOUS], outcome=RETRYABLE, failure=AMBIGUOUS" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[12] result=Result[outcome=FAILED, failure=REJECTED], outcome=FAILED, failure=REJECTED" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.001" />
+  <testcase name="conditionalAcknowledgementLossFailsClosedWithoutResending()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="causeCyclesAreBoundedAndDoNotTriggerRetry()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="noConfiguredProviderFailsClosed()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="deeplyWrappedCausesAreBoundedWithoutRetry()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[1] status=SENT" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[2] status=VERIFIED" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[3] status=LOCKED" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[4] status=EXPIRED" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[5] status=CANCELLED" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="acceptedMarksOnlyTheExpectedVerifierAndBorrowsTheOriginalArray()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="gatewayRunsOutsideTheAmbientPostgreSqlTransactionAndAcknowledgementCommitsIndependently()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.02" />
+  </testsuite>

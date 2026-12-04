@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.AdminHttpAuditPostgreSqlIntegrationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:16:26.568Z" hostname="MacBook-Pro-3.local" time="1.665">
+  <properties />
+  <testcase name="API-01: unauthenticated admin writes are 401 and are not audited as 403 denials" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpAuditPostgreSqlIntegrationTest" time="0.039" />
+  <testcase name="APP-04: forbidden admin write returns 403 with exactly one APPROVAL_REQUEST C3 fact" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpAuditPostgreSqlIntegrationTest" time="0.045" />
+  <testcase name="APP-04: approve without the CHECKER privilege is 403 and keeps the approval id in the C3 fact" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpAuditPostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="API-01: authorized checker on an unknown approval gets 404 without an audit fact or leak" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpAuditPostgreSqlIntegrationTest" time="0.021" />
+  <testcase name="API-01: the 428 maker step-up path creates no approval, idempotency row or C2 audit fact" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpAuditPostgreSqlIntegrationTest" time="0.215" />
+  <testcase name="APP-04: cookie sessions require the CSRF token; denial is a 403 without a C3 fact" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpAuditPostgreSqlIntegrationTest" time="0.213" />
+  <testcase name="API-01/APP-04: verified step-up creates one PENDING approval with 201, Location and one C2 fact" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpAuditPostgreSqlIntegrationTest" time="0.527" />
+  <testcase name="API-01: an unknown role target is 404 USER_NOT_FOUND without state, audit or enumeration" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpAuditPostgreSqlIntegrationTest" time="0.043" />
+  <testcase name="SEC-02: free-text secrets never reach responses, logs, audit facts or metric labels" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpAuditPostgreSqlIntegrationTest" time="0.544" />
+  </testsuite>

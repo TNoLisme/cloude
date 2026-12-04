@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.application.TransferIntentCandidateTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:28:19.108Z" hostname="MacBook-Pro-3.local" time="0.005">
+  <properties />
+  <testcase name="mismatchedChallengeRejectionRollsBackAllWritesBeforeAttachAndAudit()" classname="com.simulatedbank.banking.transfer.application.TransferIntentCandidateTest" time="0.001" />
+  <testcase name="sameKeyFoundUnderGuardIsClassifiedBeforePolicyAndWrites()" classname="com.simulatedbank.banking.transfer.application.TransferIntentCandidateTest" time="0.001" />
+  <testcase name="expiredChallengeRejectionRollsBackAllWrites()" classname="com.simulatedbank.banking.transfer.application.TransferIntentCandidateTest" time="0.0" />
+  <testcase name="commandCannotPreSetTheChallengeForeignKey()" classname="com.simulatedbank.banking.transfer.application.TransferIntentCandidateTest" time="0.0" />
+  <testcase name="uniqueKeyRaceRollsBackBeforeReadingWinnerInNewTransaction()" classname="com.simulatedbank.banking.transfer.application.TransferIntentCandidateTest" time="0.0" />
+  <testcase name="refusesOuterTransactionsAndIgnoresUnneededChallenge()" classname="com.simulatedbank.banking.transfer.application.TransferIntentCandidateTest" time="0.001" />
+  <testcase name="auditFailureRollsBackIntentReservationAndChallenge()" classname="com.simulatedbank.banking.transfer.application.TransferIntentCandidateTest" time="0.001" />
+  <testcase name="reservationFailureRollsBackIntentBeforeChallengeAndAudit()" classname="com.simulatedbank.banking.transfer.application.TransferIntentCandidateTest" time="0.0" />
+  <testcase name="createsReservationConsumesUuidThenAttachesBigintForeignKeyBeforeAudit()" classname="com.simulatedbank.banking.transfer.application.TransferIntentCandidateTest" time="0.0" />
+  <testcase name="missingWinnerAfterConflictFailsClosedAndCannotCreateAgain()" classname="com.simulatedbank.banking.transfer.application.TransferIntentCandidateTest" time="0.0" />
+  <testcase name="nonPositiveConsumedChallengeIdFailsClosedBeforeAttach()" classname="com.simulatedbank.banking.transfer.application.TransferIntentCandidateTest" time="0.0" />
+  <testcase name="challengeConsumptionFailureRollsBackIntentAndReservation()" classname="com.simulatedbank.banking.transfer.application.TransferIntentCandidateTest" time="0.0" />
+  <testcase name="challengeRequiredReturnsWithoutCreatingIntentOrDispatching()" classname="com.simulatedbank.banking.transfer.application.TransferIntentCandidateTest" time="0.001" />
+  </testsuite>

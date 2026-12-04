@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:09:25.103Z" hostname="MacBook-Pro-3.local" time="13.404">
+  <properties />
+  <testcase name="throwingTimeoutDoesNotExposeProviderMessageOrAutomaticallyRetry()" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.452" />
+  <testcase name="timeout fails closed without retry" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.438" />
+  <testcase name="unavailable fails closed without retry" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.401" />
+  <testcase name="throttled fails closed without retry" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.413" />
+  <testcase name="rejected fails closed without retry" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.391" />
+  <testcase name="invalid fails closed without retry" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.368" />
+  <testcase name="null-result fails closed without retry" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.363" />
+  <testcase name="contradictory fails closed without retry" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.367" />
+  <testcase name="missing-failure fails closed without retry" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.391" />
+  <testcase name="missing-outcome fails closed without retry" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.449" />
+  <testcase name="acceptedDeliverySeesCommittedRowOutsideTransactionThenMarksSentAndWipesOtp()" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.563" />
+  <testcase name="throwingC2AuditRollsBackInsertAndNeverCallsGateway()" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.357" />
+  <testcase name="throwingVerificationC2AuditRollsBackStateAndAllowsSafeRetry()" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.783" />
+  <testcase name="connectionRefusedCancelsTheGenerationBeforeAFreshDispatch()" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.588" />
+  <testcase name="acknowledgementAndInvalidationUnavailableKeepCreatedAndFailClosed()" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.588" />
+  <testcase name="concurrentExpiryWorkersRecoverCommittedRowsWithoutRedelivery()" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.96" />
+  <testcase name="acceptedCodeVerifiesOnlyOnceUnderConcurrentVerificationAndCannotReplay()" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.826" />
+  <testcase name="missingProductionGatewayFailsClosedWithoutInventingSuccess()" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.386" />
+  <testcase name="expiryRecoveryExpiresOnlyUnconsumedActiveChallengesWithoutSendingAnything()" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="2.025" />
+  <testcase name="repeatedRequestReturnsSameSentChallengeWithoutAnotherExternalInvocation()" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.707" />
+  <testcase name="concurrentRequestsShareOneCommittedRowAndOneExternalInvocation()" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.624" />
+  <testcase name="expiryWhileProviderIsInFlightPreventsSentAcknowledgementAndVerification()" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.507" />
+  <testcase name="ambientCallerRollbackDoesNotUndoOwnChallengeAndGatewayRunsOutsideCallerTransaction()" classname="com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest" time="0.446" />
+  </testsuite>

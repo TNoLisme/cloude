@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:05:56.699Z" hostname="MacBook-Pro-3.local" time="0.13">
+  <properties />
+  <testcase name="corruptBindingOwnershipMismatchStaysForbiddenAndNeverDecryptsForeignPii()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.124" />
+  <testcase name="cryptoFailureFailsClosedWithInternalErrorAndNoPiiDetails()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.0" />
+  <testcase name="nullableContactsStayAbsentInOwnerProjection()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.0" />
+  <testcase name="inactiveCustomerStillReturnsItsOwnProfileWithRealStatus()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.0" />
+  <testcase name="invalidPrincipalIsRejectedBeforeAnyLookup()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.001" />
+  <testcase name="missingCustomerMappingReturnsCustomerNotFoundWithoutTouchingPii()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.001" />
+  <testcase name="retrievalIsStrictlyReadOnly()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.001" />
+  <testcase name="resolvesProfileThroughTheApprovedUserIdBindingExactlyOnce()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.0" />
+  <testcase name="persistenceFailurePropagatesUnchangedInsteadOfBeingReclassifiedAs404()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.001" />
+  <testcase name="ownerSeesFullNameInFullAndContactsAlwaysMasked()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.001" />
+  </testsuite>

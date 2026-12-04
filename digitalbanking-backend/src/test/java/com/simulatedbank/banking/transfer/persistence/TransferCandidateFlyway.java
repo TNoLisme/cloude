@@ -41,7 +41,8 @@ final class TransferCandidateFlyway {
                 }
             }
         }
-        return configuration.locations("filesystem:" + schemaDirectory,
+        // Bound initial connection readiness only; never retry migration SQL or business transactions.
+        return configuration.connectRetries(3).connectRetriesInterval(1).locations("filesystem:" + schemaDirectory,
                 "classpath:db/transfer-fixture", "classpath:db/transfer-candidate");
     }
 }

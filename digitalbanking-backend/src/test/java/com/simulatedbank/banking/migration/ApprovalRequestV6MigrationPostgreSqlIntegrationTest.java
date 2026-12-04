@@ -2,6 +2,8 @@ package com.simulatedbank.banking.migration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+
+import com.simulatedbank.banking.testsupport.CanonicalMigrationAssertions;
 import com.simulatedbank.banking.testsupport.PostgreSqlIntegrationTestSupport;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -35,7 +37,7 @@ class ApprovalRequestV6MigrationPostgreSqlIntegrationTest {
                 (request_type, target_type, target_id, payload, maker_id, correlation_id)
             """;
 
-    private static final int EXPECTED_MIGRATIONS = 25;
+    private static final int EXPECTED_MIGRATIONS = CanonicalMigrationAssertions.versions().size();
 
     @Container
     static final PostgreSQLContainer<?> postgres =
@@ -66,9 +68,8 @@ class ApprovalRequestV6MigrationPostgreSqlIntegrationTest {
             assertThat(queryStrings(connection,
                     "SELECT version FROM banking.flyway_schema_history "
                             + "WHERE version IS NOT NULL AND success ORDER BY installed_rank"))
-                    .containsExactly("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11",
-                            "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25");
-            assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("25");
+                    .containsExactlyElementsOf(CanonicalMigrationAssertions.versions());
+            CanonicalMigrationAssertions.assertCurrent(flyway);
             assertThat(queryInt(connection,
                     "SELECT count(*) FROM banking.flyway_schema_history "
                             + "WHERE version IS NOT NULL AND (NOT success OR checksum IS NULL)"))

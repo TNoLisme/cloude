@@ -1,0 +1,180 @@
+
+> digitalbanking-frontend@0.1.0 check /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> pnpm lint && pnpm typecheck && pnpm api:check && pnpm format:check && pnpm test && pnpm build
+
+
+> digitalbanking-frontend@0.1.0 lint /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> eslint . --max-warnings=0
+
+
+> digitalbanking-frontend@0.1.0 typecheck /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> tsc -b
+
+
+> digitalbanking-frontend@0.1.0 api:check /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> node scripts/check-api.mjs
+
+✨ openapi-typescript 7.6.1
+🚀 ../digitalbanking-docs/openapi/digital-banking-v1.yaml → src/shared/api/generated/openapi.check.d.ts [88.1ms]
+OpenAPI v1 generated types match the contract.
+✨ openapi-typescript 7.6.1
+🚀 ../digitalbanking-docs/openapi/digital-banking-v2.yaml → src/shared/api/generated/v2/openapi.check.d.ts [187.5ms]
+OpenAPI v2 generated types match the contract.
+
+> digitalbanking-frontend@0.1.0 format:check /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> prettier --check src scripts vite.config.ts tsconfig.json package.json index.html eslint.config.js
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> digitalbanking-frontend@0.1.0 test /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> vitest run
+
+
+ RUN  v3.2.4 /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+
+ ✓ src/features/auth/AuthPages.test.tsx (2 tests) 4897ms
+   ✓ recovery never opens password form before server verification; confirmation mismatch never sends reset  3743ms
+   ✓ registration verifies OTP through the new API before displaying profile and sends proof without OTP  1154ms
+ ✓ src/mocks/TransferPreview.test.tsx (2 tests) 5025ms
+   ✓ loads only source accounts and keeps submit disabled while recipient confirmation is unresolved  2431ms
+   ✓ reviews schema-valid input while keeping the transfer action disabled  2592ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx (15 tests) 8859ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for CUSTOMER without inferring business navigation  401ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > shows bootstrap loading before anonymous login and validates required fields in Vietnamese  1259ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > logs in with username, renders an injected test-only authenticated slot and logs out  690ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > keeps username and clears password after invalid credentials  434ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > keeps a network bootstrap error distinct from anonymous and supports explicit retry  357ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > can intentionally return to login from bootstrap failure  332ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > prevents double login while a response is delayed  655ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > handles 202/incorrect OTP/resend and keeps attempts governed by server metadata  2124ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > shows an expired challenge and only offers a restart  607ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > reports logout failure without claiming server revocation  1094ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > is safe under StrictMode bootstrap effect replay  604ms
+ ✓ src/mocks/AuditPreview.test.tsx (2 tests) 1693ms
+   ✓ reads the audit page and detail through the declared GET paths without rendering open state  1440ms
+ ✓ src/mocks/RolePreview.test.tsx (3 tests) 2999ms
+   ✓ shows review and reads only ROLE_CHANGE approvals without sending a mutation  1502ms
+   ✓ switches the approval panel to an empty GET fixture  1493ms
+ ✓ src/mocks/AuthPreview.test.tsx (3 tests) 12922ms
+   ✓ mounts the actual preview host, clears old cache, restores its fixture on remount and clears it on logout  8265ms
+   ✓ runs MFA through the actual preview host and exposes only an explicit synthetic OTP helper  3620ms
+   ✓ keeps a staff fixture in the session summary without opening customer screens  1033ms
+ ✓ src/mocks/FraudPreview.test.tsx (2 tests) 2403ms
+   ✓ reads flags and shows detail from list with all review decisions disabled  2118ms
+ ✓ src/mocks/CustomerPreview.test.tsx (9 tests) 15183ms
+   ✓ shows customer account, detail and masked profile through the v2 mock  2407ms
+   ✓ shows explicit forbidden and missing fixture outcomes  2665ms
+   ✓ opens customer history and a masked transaction detail without transfer actions  8303ms
+   ✓ keeps a contract status filter and shows a safe missing detail  439ms
+   ✓ shows customer limits, nullable empty state and service error from the mock  788ms
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx (5 tests) 16300ms
+   ✓ reviews and submits the integrated M5 form once and shows an authoritative receipt  8311ms
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  1046ms
+   ✓ opens approved M3 history and limits screens through v1 reads  2371ms
+   ✓ reads masked v1 accounts, opens detail without inventing owner name, and reads profile  4492ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx (7 tests) 17292ms
+   ✓ blocks an auditor's direct approval URL without requesting approval data  327ms
+   ✓ does not expose audit export to an Admin with read access  368ms
+   ✓ shows export HTTP 413 without downloading or retrying  2159ms
+   ✓ shows export HTTP 403 without downloading or retrying  4268ms
+   ✓ shows export HTTP 429 without downloading or retrying  4238ms
+   ✓ hands a successful export to the browser once and releases its object URL  5288ms
+   ✓ reads only masked accounts for an auditor's exact-ID customer URL  639ms
+ ✓ src/mocks/StaffCustomerPreview.test.tsx (3 tests) 1387ms
+   ✓ reads masked customer and accounts by ID without sending phone search  957ms
+   ✓ shows a safe empty-account state and a forbidden state  327ms
+ ✓ src/features/transfers/v1/TransferRecoveryView.test.tsx (5 tests) 816ms
+   ✓ respects a valid Retry-After across reference edits without retrying automatically  390ms
+ ✓ src/mocks/v2-auth-persistence.test.ts (3 tests) 52ms
+ ✓ src/features/fraud/v2/fraud-api.test.ts (2 tests) 28ms
+ ✓ src/mocks/legacy-preview.test.ts (2 tests) 6ms
+ ✓ src/shared/auth/mfa.test.ts (9 tests) 66ms
+ ✓ src/features/transfers/TransferPage.test.tsx (1 test) 1724ms
+   ✓ blocks a new transfer after an unknown response and manually reconciles with the original key and payload  1724ms
+ ✓ src/features/transfers/v1/transfer-controller.test.ts (8 tests) 499ms
+ ✓ src/api/client.test.ts (8 tests) 153ms
+ ✓ src/mocks/v2-auth.test.ts (4 tests) 55ms
+ ✓ src/shared/auth/session.test.ts (20 tests) 76ms
+ ✓ src/mocks/v2-customer.test.ts (4 tests) 36ms
+ ✓ src/features/accounts/v2/customer-api.test.ts (2 tests) 54ms
+ ✓ src/features/accounts/v1/customer-read-contract.test.mjs (1 test) 44ms
+ ✓ src/shared/api/client.test.ts (28 tests) 34ms
+stderr | src/mocks/handlers.test.ts > target-contract mock API > fails closed for v1 login until the MFA flow is implemented
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • POST http://localhost/api/v1/auth/login
+
+  • Request body: {"username":"fixture","password":"fixture"}
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | src/mocks/handlers.test.ts > target-contract mock API > fails closed for an unimplemented API instead of reaching backend
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET http://localhost/api/v1/not-in-contract
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ ✓ src/mocks/handlers.test.ts (3 tests) 33ms
+ ✓ src/shared/auth/v1-session.test.ts (2 tests) 28ms
+ ✓ src/features/audit/v1/audit-export.test.ts (6 tests) 30ms
+ ✓ src/features/history/v1/history-read-api.test.ts (2 tests) 25ms
+ ✓ src/features/accounts/v1/customer-read-api.test.ts (4 tests) 36ms
+ ✓ src/stores/session.test.ts (3 tests) 4ms
+ ✓ src/features/accounts/v2/CustomerPanels.test.tsx (4 tests) 344ms
+ ✓ src/mocks/wait-for-control.test.ts (3 tests) 21ms
+ ✓ src/features/limits/v1/limits-read-api.test.ts (2 tests) 40ms
+ ✓ src/features/transfers/v1/RecipientResolvePanel.test.tsx (4 tests) 1146ms
+   ✓ resolves exact input with cookie/CSRF and only permits recipient review; never sends a transfer  649ms
+   ✓ does not reveal a name on generic unavailable and honors Retry-After for quota errors  316ms
+ ✓ src/shared/lib/money.test.ts (29 tests) 26ms
+ ✓ src/shared/lib/id.test.ts (18 tests) 8ms
+ ✓ src/shared/api/v1-transport.test.mjs (2 tests) 75ms
+ ✓ src/features/transfers/v1/transfer-recovery.test.ts (7 tests) 5ms
+ ✓ src/shared/api/contracts.test.mjs (2 tests) 4ms
+ ✓ src/shared/auth/feature-policy.test.ts (6 tests) 2ms
+ ✓ src/features/approvals/v2/approval-api.test.ts (2 tests) 6ms
+ ✓ src/mocks/ApprovalPreview.test.tsx (3 tests) 1523ms
+   ✓ shows only approval metadata and disables decisions  1093ms
+   ✓ shows empty and error states from explicit fixture scenarios  342ms
+
+ Test Files  43 passed (43)
+      Tests  252 passed (252)
+   Start at  18:50:38
+   Duration  29.05s (transform 2.57s, setup 0ms, collect 81.19s, tests 95.96s, environment 11.22s, prepare 4.70s)
+
+
+> digitalbanking-frontend@0.1.0 build /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 3501 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                            0.46 kB │ gzip:   0.29 kB
+dist/assets/index-CjFb_-76.css            20.26 kB │ gzip:   5.02 kB
+dist/assets/OperatorPages-sJ961c0P.js     43.99 kB │ gzip:  14.26 kB
+dist/assets/ReadOnlyPages-t35Q-5Lm.js    227.05 kB │ gzip:  70.96 kB
+dist/assets/index-9g1lcdEp.js          1,126.35 kB │ gzip: 355.35 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.00s

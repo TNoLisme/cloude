@@ -3,6 +3,7 @@ package com.simulatedbank.banking.migration;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.simulatedbank.banking.testsupport.CanonicalMigrationAssertions;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -25,7 +26,8 @@ class IdentityRoleLockV23PostgreSqlIntegrationTest {
         assertThat(migration("22").migrate().migrationsExecuted).isEqualTo(22);
         List<String> history = history();
         var latest = migration(null);
-        assertThat(latest.migrate().migrationsExecuted).isEqualTo(1);
+        assertThat(latest.migrate().migrationsExecuted).isEqualTo(CanonicalMigrationAssertions.versions().size() - 22);
+        CanonicalMigrationAssertions.assertCurrent(latest);
         latest.validate();
         assertThat(history()).isEqualTo(history);
 

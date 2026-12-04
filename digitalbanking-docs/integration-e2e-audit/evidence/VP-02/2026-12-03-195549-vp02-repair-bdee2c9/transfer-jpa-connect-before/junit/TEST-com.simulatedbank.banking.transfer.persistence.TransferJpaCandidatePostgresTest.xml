@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-03T14:55:45.519Z" hostname="MacBook-Pro-3.local" time="0.006">
+  <properties />
+  <testcase name="initializationError" classname="com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest" time="0.006">
+    <failure message="org.flywaydb.core.internal.exception.FlywaySqlException: Unable to obtain connection from database: VP02 synthetic initial connection EOF&#10;--------------------------------------------------------------------------------&#10;SQL State  : 08001&#10;Error Code : 0&#10;Message    : VP02 synthetic initial connection EOF&#10;" type="org.flywaydb.core.internal.exception.FlywaySqlException">org.flywaydb.core.internal.exception.FlywaySqlException: Unable to obtain connection from database: VP02 synthetic initial connection EOF
+--------------------------------------------------------------------------------
+SQL State  : 08001
+Error Code : 0
+Message    : VP02 synthetic initial connection EOF
+
+	at app//org.flywaydb.core.internal.jdbc.JdbcUtils.openConnection(JdbcUtils.java:71)
+	at app//org.flywaydb.core.internal.jdbc.JdbcConnectionFactory.&lt;init&gt;(JdbcConnectionFactory.java:76)
+	at app//org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:136)
+	at app//org.flywaydb.core.Flyway.migrate(Flyway.java:188)
+	at app//com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest.initialize(TransferJpaCandidatePostgresTest.java:88)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.sql.SQLTransientConnectionException: VP02 synthetic initial connection EOF
+	at com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest$1.getConnection(TransferJpaCandidatePostgresTest.java:81)
+	at org.flywaydb.core.internal.jdbc.JdbcUtils.openConnection(JdbcUtils.java:59)
+	... 6 more
+Caused by: java.io.EOFException
+	... 8 more
+</failure>
+  </testcase>
+  </testsuite>

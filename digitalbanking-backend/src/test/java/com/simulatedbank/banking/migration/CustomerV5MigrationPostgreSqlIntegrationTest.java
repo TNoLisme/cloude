@@ -78,7 +78,11 @@ class CustomerV5MigrationPostgreSqlIntegrationTest {
 
         assertThat(columns).extracting(row -> row.get("column_name")).containsExactly(
                 "customer_id", "user_id", "full_name_enc", "phone_enc", "email_enc",
-                "status", "created_at", "updated_at");
+                "status", "created_at", "updated_at", "transfer_sms_allowed");
+        // The full canonical chain includes V22 consent, independent of mandatory OTP delivery.
+        assertThat(dataType(columns, "transfer_sms_allowed")).isEqualTo("boolean");
+        assertThat(column(columns, "transfer_sms_allowed").get("is_nullable")).isEqualTo("NO");
+        assertThat(column(columns, "transfer_sms_allowed").get("column_default")).isEqualTo("false");
         assertThat(dataType(columns, "customer_id")).isEqualTo("bigint");
         assertThat(dataType(columns, "user_id")).isEqualTo("bigint");
         assertThat(dataType(columns, "full_name_enc")).isEqualTo("bytea");

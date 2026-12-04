@@ -1,0 +1,10 @@
+{
+  "project": "banking-qa-vp01",
+  "initialVolumeCreatedAt": "2026-12-03T11:51:51Z",
+  "recreatedVolumeCreatedAt": "2026-12-03T11:53:05Z",
+  "unrelatedContainersUnchanged": true,
+  "unrelatedContainerCount": 12,
+  "unconfirmedResetExitCode": 2,
+  "unconfirmedResetKeptVolume": true,
+  "fixtureRerunUnchanged": true
+}

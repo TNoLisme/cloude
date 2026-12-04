@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.customer.application.CustomerPiiServiceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-03T14:17:10.580Z" hostname="MacBook-Pro-3.local" time="0.006">
+  <properties />
+  <testcase name="corruptedCiphertextFailsClosedWithoutProviderOrPiiDetails()" classname="com.simulatedbank.banking.customer.application.CustomerPiiServiceTest" time="0.001" />
+  <testcase name="nullableContactsStayAbsentAndInvalidInputNeverWrites()" classname="com.simulatedbank.banking.customer.application.CustomerPiiServiceTest" time="0.0" />
+  <testcase name="unauthorizedProfileUpdateIsRejectedBeforeDecryptAndLeavesEveryFieldUnchanged()" classname="com.simulatedbank.banking.customer.application.CustomerPiiServiceTest" time="0.001" />
+  <testcase name="verifiesOwnershipBeforeDecryptingAnyPii()" classname="com.simulatedbank.banking.customer.application.CustomerPiiServiceTest" time="0.001" />
+  <testcase name="replacementUsesFreshIvAndPreservesUnchangedCiphertext()" classname="com.simulatedbank.banking.customer.application.CustomerPiiServiceTest" time="0.001" />
+  <testcase name="encryptionFailureCannotReachPersistence()" classname="com.simulatedbank.banking.customer.application.CustomerPiiServiceTest" time="0.001" />
+  <testcase name="createsCiphertextWithFreshIvAndReturnsOnlyMaskedContacts()" classname="com.simulatedbank.banking.customer.application.CustomerPiiServiceTest" time="0.001" />
+  </testsuite>

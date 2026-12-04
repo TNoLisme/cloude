@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" tests="8" skipped="0" failures="1" errors="0" timestamp="2026-12-03T12:07:58.421Z" hostname="MacBook-Pro-3.local" time="13.942">
+  <properties />
+  <testcase name="t01ThroughT03StaffRoleMatrixAndValidationUseProviderState()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="1.027" />
+  <testcase name="s02InactiveAndMissingMappingsAndStaffHaveDifferentSessionSemantics()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="7.009" />
+  <testcase name="c02AndC03OwnershipAndTrustedPrincipalCannotBeChangedByRequest(CapturedOutput)" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.195" />
+  <testcase name="s02AndT03CustomerDatabaseFailureFailsClosedAndMfaCanRetry()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="2.891" />
+  <testcase name="c03SyntheticMixedSnapshotIsDeniedByRealServicesBeforeMissingTargetLookup()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.048" />
+  <testcase name="s01AndC01MfaBindsCustomerAndAllSelfReadsUseThatOwner()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.089">
+    <failure message="org.opentest4j.AssertionFailedError: &#10;Expecting actual:&#10;  [&quot;1&quot;,&#10;    &quot;2&quot;,&#10;    &quot;3&quot;,&#10;    &quot;4&quot;,&#10;    &quot;5&quot;,&#10;    &quot;6&quot;,&#10;    &quot;7&quot;,&#10;    &quot;8&quot;,&#10;    &quot;9&quot;,&#10;    &quot;10&quot;,&#10;    &quot;11&quot;,&#10;    &quot;12&quot;,&#10;    &quot;13&quot;,&#10;    &quot;14&quot;,&#10;    &quot;15&quot;,&#10;    &quot;16&quot;,&#10;    &quot;17&quot;,&#10;    &quot;18&quot;,&#10;    &quot;19&quot;,&#10;    &quot;20&quot;,&#10;    &quot;21&quot;,&#10;    &quot;22&quot;,&#10;    &quot;23&quot;,&#10;    &quot;24&quot;,&#10;    &quot;25&quot;,&#10;    &quot;26&quot;]&#10;to contain exactly (and in same order):&#10;  [&quot;1&quot;,&#10;    &quot;2&quot;,&#10;    &quot;3&quot;,&#10;    &quot;4&quot;,&#10;    &quot;5&quot;,&#10;    &quot;6&quot;,&#10;    &quot;7&quot;,&#10;    &quot;8&quot;,&#10;    &quot;9&quot;,&#10;    &quot;10&quot;,&#10;    &quot;11&quot;,&#10;    &quot;12&quot;,&#10;    &quot;13&quot;,&#10;    &quot;14&quot;,&#10;    &quot;15&quot;,&#10;    &quot;16&quot;,&#10;    &quot;17&quot;,&#10;    &quot;18&quot;,&#10;    &quot;19&quot;,&#10;    &quot;20&quot;,&#10;    &quot;21&quot;,&#10;    &quot;22&quot;,&#10;    &quot;23&quot;,&#10;    &quot;24&quot;,&#10;    &quot;25&quot;]&#10;but some elements were not expected:&#10;  [&quot;26&quot;]&#10;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: 
+Expecting actual:
+  ["1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26"]
+to contain exactly (and in same order):
+  ["1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25"]
+but some elements were not expected:
+  ["26"]
+
+	at app//com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest.s01AndC01MfaBindsCustomerAndAllSelfReadsUseThatOwner(SessionCustomerAccountReadPostgreSqlIntegrationTest.java:108)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="a01PostgresAuditAppendFailureKeeps403AndEmitsSafeFallback(CapturedOutput)" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.142" />
+  <testcase name="s03InvalidSessionRoleRevocationAndCsrfRotationTakeEffectOnNextRequest()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="2.536" />
+  </testsuite>

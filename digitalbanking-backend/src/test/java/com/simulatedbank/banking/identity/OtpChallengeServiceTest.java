@@ -255,7 +255,7 @@ class OtpChallengeServiceTest {
     // U09/U10/U11: LOCKED → 423; EXPIRED → 410; VERIFIED → 409 invalid transition.
     @ParameterizedTest
     @CsvSource({"LOCKED, AUTH_CHALLENGE_LOCKED", "EXPIRED, AUTH_OTP_EXPIRED",
-            "VERIFIED, INVALID_STATE_TRANSITION", "CANCELLED, INVALID_STATE_TRANSITION"})
+            "VERIFIED, INVALID_STATE_TRANSITION", "CANCELLED, OTP_DISPATCH_FAILED"})
     void u09_verifyTerminalStatesMapToCatalogCodes(String status, String expectedCode) {
         lockedRow(status, 3);
 
@@ -499,6 +499,36 @@ class OtpChallengeServiceTest {
                         assertThat(e.code()).isEqualTo(ErrorCode.OTP_DISPATCH_FAILED));
         verify(challenges, never()).markVerified(anyLong(), anyInt(), any());
         verify(challenges, never()).recordFailedVerifyAttempt(anyLong(), anyInt(), any());
+        assertThat(command.otp()).containsOnly('\0');
+    }
+
+    @Test
+    void dispatchCancellationDuringCorrectOtpVerificationStaysUnavailable() {
+        when(challenges.findByRefAndUser(REF, 101L)).thenReturn(
+                Optional.of(snapshot("SENT", 0, HASH_64, "idem-key-1", NOW.plusSeconds(200))),
+                Optional.of(snapshot("CANCELLED", 0, HASH_64, "idem-key-1", NOW.plusSeconds(200))));
+        when(challenges.markVerified(anyLong(), anyInt(), any())).thenReturn(false);
+        var command = verifyCommand(OTP);
+        assertThatThrownBy(() -> service.verifyChallenge(command))
+                .isInstanceOfSatisfying(BankingBusinessException.class,
+                        failure -> assertThat(failure.code()).isEqualTo(ErrorCode.OTP_DISPATCH_FAILED));
+        verify(audit, never()).recordInTransaction(any(), anyString());
+        verify(challenges, never()).consume(any());
+        assertThat(command.otp()).containsOnly('\0');
+    }
+
+    @Test
+    void dispatchCancellationDuringWrongOtpVerificationDoesNotBecomeCredentialFailure() {
+        when(challenges.findByRefAndUser(REF, 101L)).thenReturn(
+                Optional.of(snapshot("SENT", 0, HASH_64, "idem-key-1", NOW.plusSeconds(200))),
+                Optional.of(snapshot("CANCELLED", 0, HASH_64, "idem-key-1", NOW.plusSeconds(200))));
+        when(challenges.recordFailedVerifyAttempt(anyLong(), anyInt(), any())).thenReturn(Optional.empty());
+        var command = verifyCommand("654321");
+        assertThatThrownBy(() -> service.verifyChallenge(command))
+                .isInstanceOfSatisfying(BankingBusinessException.class,
+                        failure -> assertThat(failure.code()).isEqualTo(ErrorCode.OTP_DISPATCH_FAILED));
+        verify(challenges, never()).markVerified(anyLong(), anyInt(), any());
+        verify(challenges, never()).consume(any());
         assertThat(command.otp()).containsOnly('\0');
     }
 

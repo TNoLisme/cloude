@@ -1,0 +1,8 @@
+// Emit the resolved project classpath without modifying the application's build.
+allprojects {
+    afterEvaluate {
+        tasks.register('vp01RuntimeClasspath') {
+            doLast { println sourceSets.main.runtimeClasspath.asPath }
+        }
+    }
+}

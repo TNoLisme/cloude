@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.PostgreSqlFreshMigrationIntegrationTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-03T12:09:31.453Z" hostname="MacBook-Pro-3.local" time="0.687">
+  <properties />
+  <testcase name="completeMigrationChainIsOrderedRepeatableAndPreservesUnrelatedSchema()" classname="com.simulatedbank.banking.migration.PostgreSqlFreshMigrationIntegrationTest" time="0.687">
+    <failure message="org.opentest4j.AssertionFailedError: &#10;expected: 25&#10; but was: 26" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: 
+expected: 25
+ but was: 26
+	at app//com.simulatedbank.banking.migration.PostgreSqlFreshMigrationIntegrationTest.completeMigrationChainIsOrderedRepeatableAndPreservesUnrelatedSchema(PostgreSqlFreshMigrationIntegrationTest.java:43)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  </testsuite>

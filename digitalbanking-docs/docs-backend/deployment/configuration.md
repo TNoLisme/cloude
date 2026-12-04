@@ -331,6 +331,11 @@ app:
     t2-statement-timeout-ms: 5000                  # statement_timeout và ngân sách T2
     fraud-eval-timeout-ms: 1000                    # Ngân sách Fraud kiểm tại mốc đọc/đánh giá/ghi; SQL theo deadline T2
 
+  limit:
+    policy:
+      max-per-transaction: 50000000.00             # Trần đề xuất/duyệt inclusive, DEC-AUDIT-002; không phải default khách hàng
+      max-daily: 100000000.00                      # Trần ngày inclusive; vẫn cần cấu hình CUSTOMER/ACCOUNT có hiệu lực
+
   fraud:
     velocity-count: 5                              # DEC-TRF-009 / 04 §4.7.1: > 5 lệnh chuyển tiền
     velocity-window-seconds: 600                   # trong cửa sổ trượt 600 giây (10 phút)
@@ -359,7 +364,16 @@ BE-INT-06 áp dụng lock timeout và statement timeout cục bộ trong claim v
 - `management.endpoint.health.show-details=never` và chỉ public `/actuator/health`; không public `/actuator/metrics` và `/actuator/prometheus` ra Internet (`06` §12.3, `08` §3.3).
 - BE-INT-05 lưu `ttl_t1_config_version=transfer-ttl-hours-<giá trị>` cùng TTL giây. T1 tính expiry từ `created_at`. Reservation lưu policy version gồm hai ngưỡng step-up để truy vết cấu hình đã dùng.
 - Ngưỡng tiền kích hoạt Step-up cho giao dịch chuyển tiền được quy định duy nhất tại `app.security.step-up.single-amount-vnd` (`>= 10.000.000 VND`) và `app.security.step-up.daily-amount-vnd` (`> 20.000.000 VND`) theo `DEC-TRF-001/002/008`. Thuộc tính `app.transfer.pin-otp-threshold-vnd` chỉ giữ để tương thích cấu hình cũ và không dùng làm điều kiện kích hoạt OTP.
+- Ngưỡng `LARGE_VALUE` của Fraud được quản lý bằng rule version trong `banking.fraud_rule_config`, mặc định sản phẩm `50.000.000,00 VND` với so sánh `>=`, severity HIGH và `auto_block=false` theo DEC-AUDIT-001 ngày 03/12/2026. Đây không phải ngưỡng OTP hoặc hạn mức chuyển tiền. Seed/runtime V21 ở `audit-E2E@bdee2c9` vẫn là 10 triệu; cần rule version/migration tiến, bảo toàn lịch sử và evidence mới trước nghiệm thu 50 triệu. Không sửa checksum V21 hoặc dùng thay đổi tài liệu như bằng chứng runtime đã đổi.
 - `AppProperties` cung cấp giá trị mặc định an toàn và kiểm tra tính hợp lệ lúc khởi động (các trường giới hạn/timeout phải là số nguyên dương; `APP_TIMEZONE` phải là `ZoneId` hợp lệ). Inject `Clock` UTC (`clock.instant()`) cho mọi mốc thời gian hệ thống và `ZoneId businessZoneId` (`LocalDate.now(clock.withZone(businessZoneId))`) cho ngày nghiệp vụ; xem hướng dẫn tại [backend README](../../../digitalbanking-backend/README.md#common-configuration-and-time).
+
+#### 5.2.1. Chính sách hạn mức MVP theo DEC-AUDIT-002
+
+- `app.limit.policy.max-per-transaction=50000000.00` và `app.limit.policy.max-daily=100000000.00` là trần giá trị có thể đề xuất/duyệt, bao gồm giá trị bằng trần. Kiểm `0 < perTransactionLimit <= dailyLimit` và kiểm lại cả hai trần ở proposal và APPROVE. Vượt trần trả `422 LIMIT_OUT_OF_POLICY`; thiếu, không đầy đủ hoặc không hợp lệ cấu hình phải chặn hai thao tác bằng `503 SERVICE_UNAVAILABLE`. REJECT và read/enforcement của cấu hình hợp lệ tiếp tục theo hợp đồng.
+- CUSTOMER mặc định **5.000.000,00 VND/lệnh, 20.000.000,00 VND/ngày** phải được provision thành row có ID/version/khoảng hiệu lực thật trước khi mở money path. Backfill chỉ bổ sung customer còn thiếu, do owner Limit kiểm soát và audit; không ghi đè cấu hình đã duyệt hoặc reset usage. Khi CUSTOMER/ACCOUNT cùng áp dụng, thực thi giới hạn chặt hơn. Trần 50M/100M không tự cấp hạn mức hoặc bỏ qua OTP, số dư và kiểm tra khác.
+- **Khoảng cách runtime tại `audit-E2E@bdee2c9`:** đường Admin canonical dùng `LimitConfigMutationService` → `LimitPolicy` với hai key không có hậu tố `-vnd`; bound vắng đang bị bỏ qua. `LimitChangeService` → `LimitChangePolicy` cũ đọc `app.limit.policy.max-per-transaction-vnd`/`max-daily-vnd` và fail closed khi thiếu. Hai bộ key không tự đồng bộ. Trước kích hoạt phải hợp nhất policy hoặc chứng minh mọi caller dùng cùng trần và fail closed; không cấu hình riêng key `-vnd` rồi coi đường Admin đã được bảo vệ.
+- Các giá trị `app.transfer.max-amount-vnd`/`daily-cap-vnd` trong ví dụ cũ không thay cho policy Limit hoặc config CUSTOMER/ACCOUNT. Chưa thấy caller dùng chúng trong money path tại revision audit; kiểm lại mọi cap độc lập của revision triển khai, không coi việc chọn trần mới là đã ghi đè một cap khác.
+- Cập nhật này chỉ chuẩn hóa yêu cầu và ví dụ cấu hình. Runtime gate, seed/provisioning/backfill, phân quyền/audit và các ca biên phải có evidence mới theo [Modules contract §10](../../docs-common/design/05.%20Modules%20contract.md). Seed QA cũ và kiểm thử 29–30/11 giữ giá trị và kết quả lịch sử.
 
 ### 5.3. Cấu hình bảo mật HTTP và giới hạn tần suất (Rate Limiting)
 

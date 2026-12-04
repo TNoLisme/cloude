@@ -385,7 +385,7 @@ export interface paths {
         put?: never;
         /**
          * Maker tạo yêu cầu thay đổi hạn mức
-         * @description Idempotency-Key bắt buộc. Lần gọi đầu chưa có step-up trả 428 SENSITIVE_ACTION (challenge bind idempotency key + canonical proposal hash); verify rồi retry với X-Step-Up-Challenge. Cùng key + cùng payload replay 201 gốc với Idempotent-Replayed: true; payload khác trả 409 IDEMPOTENCY_CONFLICT. Chưa tạo approval/idempotency record trước khi verify hoặc khi payload/validation fail. LIMIT_CHANGE tạo limit_config PENDING_APPROVAL trong cùng transaction; 422 LIMIT_OUT_OF_POLICY khi vượt policy cấu hình.
+         * @description Idempotency-Key bắt buộc. Lần gọi đầu chưa có step-up trả 428 SENSITIVE_ACTION (challenge bind idempotency key + canonical proposal hash); verify rồi retry với X-Step-Up-Challenge. Cùng key + cùng payload replay 201 gốc với Idempotent-Replayed: true; payload khác trả 409 IDEMPOTENCY_CONFLICT. Chưa tạo approval/idempotency record trước khi verify hoặc khi payload/validation fail. LIMIT_CHANGE tạo limit_config PENDING_APPROVAL trong cùng transaction; 422 LIMIT_OUT_OF_POLICY khi vượt policy cấu hình. DEC-AUDIT-002 chốt trần MVP inclusive 50000000.00 VND/lệnh và 100000000.00 VND/ngày; default CUSTOMER vẫn 5000000.00/20000000.00, không tự nâng lên trần. CUSTOMER và ACCOUNT cùng áp dụng theo giới hạn chặt hơn. Kiểm lại policy khi APPROVE; thiếu/không hợp lệ cấu hình trần phải trả 503 cho tạo đề xuất và APPROVE. Đây là yêu cầu đích trong tài liệu; runtime gate cần triển khai/kiểm chứng.
          */
         post: operations["createLimitChange"];
         delete?: never;
@@ -981,10 +981,13 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /** @description Policy MVP DEC-AUDIT-002: 0 < perTransactionLimit <= dailyLimit, perTransactionLimit <= 50000000.00 VND và dailyLimit <= 100000000.00 VND. Hai trần là inclusive và do server kiểm khi proposal/APPROVE; không tự cấp cho customer và không thay ngưỡng OTP hoặc hạn mức CUSTOMER/ACCOUNT hiệu lực. */
         LimitChangeRequest: {
             customerId: components["schemas"]["ID"];
             accountId?: string | null;
+            /** @description Giá trị dương, không quá dailyLimit và trần policy MVP 50000000.00 VND. */
             perTransactionLimit: components["schemas"]["Money"];
+            /** @description Không nhỏ hơn perTransactionLimit và không quá trần policy MVP 100000000.00 VND. */
             dailyLimit: components["schemas"]["Money"];
             currency?: components["schemas"]["Currency"];
             effectiveFrom?: components["schemas"]["Instant"];

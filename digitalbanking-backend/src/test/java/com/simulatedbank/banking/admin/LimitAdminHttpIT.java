@@ -59,6 +59,8 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 @Testcontainers
 @Import({SqlFixture.class, LimitAdminHttpIT.FakeProviders.class, SqlAuditFixture.class})
 class LimitAdminHttpIT {
+    private static final long MAKER_ID = 90001;
+    private static final String MAKER_NAME = "limit-fixture-maker";
     @Container
     static final PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16-alpine")
             .withInitScript("limit/init-roles.sql");
@@ -106,7 +108,19 @@ class LimitAdminHttpIT {
             statement.execute("GRANT SELECT,INSERT,UPDATE ON e4_test.challenge TO banking_app");
             statement.execute("TRUNCATE e4_test.challenge, banking.approval_request, banking.limit_config, banking.limit_usage RESTART IDENTITY CASCADE");
             IntegratedLimitReferences.seed(connection, false);
+            // V21 owns the bootstrap user at ID 1; the test maker must be a separate actor.
+            try (var insert = connection.prepareStatement("INSERT INTO banking.app_user"
+                    + "(user_id,username,password_hash,user_type) OVERRIDING SYSTEM VALUE "
+                    + "VALUES (?,?,'test-only','STAFF') ON CONFLICT (user_id) DO NOTHING")) {
+                insert.setLong(1, MAKER_ID);
+                insert.setString(2, MAKER_NAME);
+                insert.executeUpdate();
+            }
         }
+        assertThat(jdbc.queryForObject("SELECT username FROM banking.app_user WHERE user_id=?",
+                String.class, MAKER_ID)).isEqualTo(MAKER_NAME);
+        assertThat(jdbc.queryForObject("SELECT user_id FROM banking.app_user WHERE username='__fraud_rule_bootstrap__'",
+                Long.class)).isNotEqualTo(MAKER_ID);
     }
 
     @Test
@@ -116,7 +130,8 @@ class LimitAdminHttpIT {
         var body = body(response);
         assertThat(body.path("status").asText()).isEqualTo("PENDING");
         assertThat(body.path("requestType").asText()).isEqualTo("LIMIT_CHANGE");
-        assertThat(body.path("maker").path("displayName").asText()).isEqualTo("limit-fixture-1");
+        assertThat(body.path("maker").path("displayName").asText()).isEqualTo(MAKER_NAME);
+        assertThat(body.path("maker").path("userId").asText()).isEqualTo(Long.toString(MAKER_ID));
         assertThat(body.has("payload")).isFalse();
         assertThat(body.path("correlationId").asText()).isEqualTo(correlation);
         assertThat(jdbc.queryForList("SELECT status FROM banking.approval_request", String.class)).containsExactly("PENDING");
@@ -453,7 +468,7 @@ class LimitAdminHttpIT {
         }
         @Bean @org.springframework.context.annotation.Primary SessionAuthenticator sessionAuthenticator() {
             return token -> {
-                long id = switch (token) { case "maker" -> 1; case "checker", "no-checker" -> 2; case "checker2" -> 3; default -> 4; };
+                long id = switch (token) { case "maker" -> MAKER_ID; case "checker", "no-checker" -> 2; case "checker2" -> 3; default -> 4; };
                 Set<String> permissions = switch (token) {
                     case "maker", "checker", "checker2" -> Set.of("ROLE_OPERATIONS", "LIMIT_MAKER", "CHECKER");
                     case "no-checker" -> Set.of("ROLE_OPERATIONS", "LIMIT_MAKER");

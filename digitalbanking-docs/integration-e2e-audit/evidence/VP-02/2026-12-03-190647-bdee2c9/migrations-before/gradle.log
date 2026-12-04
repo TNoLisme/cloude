@@ -1,0 +1,82 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :compileJava
+Note: /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-backend/src/main/java/com/simulatedbank/banking/audit/application/AuditDetailProjection.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources
+> Task :classes
+> Task :resolveMainClassName
+> Task :bootJar
+
+> Task :compileTestJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :processTestResources
+> Task :testClasses
+
+> Task :test
+
+LimitPersistenceIT > upgradeFromV1PreservesExistingSchemaAndInstallsLimitMigrations() FAILED
+    org.opentest4j.AssertionFailedError at LimitPersistenceIT.java:82
+
+AccountV8MigrationPostgreSqlIntegrationTest > freshMigrationAppliesV8OnceAndValidationSucceeds() FAILED
+    org.opentest4j.AssertionFailedError at AccountV8MigrationPostgreSqlIntegrationTest.java:63
+
+AccountV8MigrationPostgreSqlIntegrationTest > upgradeFromV7PreservesCustomerDataAndAddsAccountTable() FAILED
+    org.opentest4j.AssertionFailedError at AccountV8MigrationPostgreSqlIntegrationTest.java:448
+
+AdminIdempotencyV7MigrationPostgreSqlIntegrationTest > freshMigrationAppliesV7OnceAndRecordsSuccessfulHistory() FAILED
+    org.opentest4j.AssertionFailedError at AdminIdempotencyV7MigrationPostgreSqlIntegrationTest.java:56
+
+ApprovalPrivilegesV18MigrationPostgreSqlIntegrationTest > upgradePreservesV17ChecksumsAndRestrictsApprovalUpdates() FAILED
+    org.opentest4j.AssertionFailedError at ApprovalPrivilegesV18MigrationPostgreSqlIntegrationTest.java:29
+
+ApprovalRequestV6MigrationPostgreSqlIntegrationTest > freshMigrationAppliesV6OnceAndRecordsSuccessfulHistory() FAILED
+    org.opentest4j.AssertionFailedError at ApprovalRequestV6MigrationPostgreSqlIntegrationTest.java:56
+
+CustomerV5MigrationPostgreSqlIntegrationTest > freshMigrationCreatesExactCustomerColumnsAndDefaults() FAILED
+    org.opentest4j.AssertionFailedError at CustomerV5MigrationPostgreSqlIntegrationTest.java:79
+
+IdentityRoleLockV23PostgreSqlIntegrationTest > upgradePreservesHistoryAndAllowsOnlyTheCatalogueReadLock() FAILED
+    org.opentest4j.AssertionFailedError at IdentityRoleLockV23PostgreSqlIntegrationTest.java:28
+
+IdentityV2MigrationPostgreSqlIntegrationTest > rbacSeedMatchesAppendixA2() FAILED
+    java.lang.AssertionError at IdentityV2MigrationPostgreSqlIntegrationTest.java:114
+
+PostgreSqlFreshMigrationIntegrationTest > completeMigrationChainIsOrderedRepeatableAndPreservesUnrelatedSchema() FAILED
+    org.opentest4j.AssertionFailedError at PostgreSqlFreshMigrationIntegrationTest.java:43
+
+{"timestamp":"2026-12-03T12:09:38.441Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:09:38.445Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:09:38.447Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:09:38.453Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:09:38.454Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:09:38.455Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:09:38.462Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:09:38.463Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+{"timestamp":"2026-12-03T12:09:38.464Z","level":"INFO","service":"digital-banking-backend","environment":"test","logger":"com.zaxxer.hikari.HikariDataSource","correlation_id":null,"request_id":null,"event":"APPLICATION_LOG"}
+
+> Task :test
+
+121 tests completed, 10 failed
+
+> Task :test FAILED
+
+[Incubating] Problems report is available at: file:///Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-backend/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-backend/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 1m 14s
+7 actionable tasks: 7 executed
