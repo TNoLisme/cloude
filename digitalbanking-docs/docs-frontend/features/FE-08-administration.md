@@ -88,3 +88,7 @@ GAP-03 tìm target user, GAP-07 matrix và session capability, GAP-08 binding/re
 Preview độc lập `/admin/roles?rolePreview=v2` trình bày bốn operation của `RoleChangeRequest`, chỉ chọn `RoleCode` khi assign/revoke role và chỉ hiện `CHECKER` khi grant/revoke privilege. `targetUserId=4002` là fixture tổng hợp, không phải kết quả tìm user hoặc xác nhận user đủ điều kiện. Lý do tối đa 500 ký tự; bước review không gửi dữ liệu. Danh sách yêu cầu `ROLE_CHANGE` chỉ đọc từ `listApprovals` v2 mock và liên kết tới preview FE-05-02; không render payload/result tự do.
 
 Không có handler POST `createRoleChange`, `approveRoleChange` hay step-up cho task con này. Nút tạo yêu cầu khóa cho đến khi GAP-03/07/08 và version runtime được chốt, rồi kiểm chứng FET-12/13 trên BE thật. Bản xem chưa phải UI cuối và không thay tiêu chí của FE-08-01.
+
+## VP-15 ngày 04/12/2026
+
+QA v1 dùng cờ VITE_QA_ROLE_EXACT_ID trên dev để nhập ID tổng hợp, xem lại payload discriminated và xác thực OTP trước proposal. Chi tiết ROLE_CHANGE hiển thị allowlist và chỉ mở quyết định ở ADMIN CHECKER khác maker/target. Frontend không tự gán quyền; server revoke phiên theo contract. Nguồn chọn target production thuộc VP-23. [Phiếu VP-15](../../integration-e2e-audit/evidence/VP-15/2026-12-04-220832-4a52adf/run.md).

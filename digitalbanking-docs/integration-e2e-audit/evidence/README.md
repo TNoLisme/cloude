@@ -13,6 +13,7 @@
 - [VP-13 · Metadata approval và điểm còn mở cho maker–checker](VP-13/2026-12-04-210822-4dd6c11/run.md)
 - [VP-13 · FET-09 đầy đủ, maker–checker và cutover](VP-13/2026-12-04-212756-4dd6c11/run.md)
 - [VP-14 · Customer/history và tra cứu staff read-only](VP-14/2026-12-04-215431-428562b/run.md)
+- [VP-15 · Role, CHECKER và thu hồi phiên](VP-15/2026-12-04-220832-4a52adf/run.md)
 
 Khi giao cả nhóm, dùng `group-<số>` cho thư mục ngoài và ghi kết quả từng task trong một phiếu chung. Tạo thư mục và file khi có kết quả thật.
 

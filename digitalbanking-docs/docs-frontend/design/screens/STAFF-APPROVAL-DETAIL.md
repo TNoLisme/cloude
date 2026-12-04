@@ -47,3 +47,7 @@ Loading/403/404/lỗi chung không lộ raw Problem hoặc payload; có quay v�
 ## VP-14 ngày 04/12/2026
 
 VP-14 kiểm lại metadata cho LIMIT_CHANGE và ROLE_CHANGE theo scope đọc. Hành động quyết định của LIMIT_CHANGE thuộc VP-13, ROLE_CHANGE thuộc VP-15. [Phiếu VP-14](../../../integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).
+
+## VP-15 ngày 04/12/2026
+
+ROLE_CHANGE v1 thêm allowlist target/operation/role hoặc CHECKER. Checker hợp lệ có thể duyệt/từ chối khi PENDING; modal OTP giữ cùng ý định và tải trạng thái từ server sau khi ghi. [Phiếu VP-15](../../../integration-e2e-audit/evidence/VP-15/2026-12-04-220832-4a52adf/run.md).

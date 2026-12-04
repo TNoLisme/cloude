@@ -25,6 +25,11 @@ import {
   LimitProposal,
 } from "../../approvals/v1/LimitApprovalActions";
 import {
+  canManageRoles,
+  RoleProposal,
+  RoleDecision,
+} from "../../approvals/v1/RoleApprovalActions";
+import {
   fraudApi,
   fraudSeverities,
   fraudStatuses,
@@ -504,6 +509,18 @@ function ApprovalRead({
                 onRefresh={() => void detail.refetch()}
               />
             )}
+          {detail.data &&
+            !detail.isError &&
+            detail.data.requestType === "ROLE_CHANGE" && (
+              <RoleDecision
+                key={detail.data.approvalId}
+                detail={detail.data}
+                user={user}
+                client={client}
+                csrf={csrf}
+                onRefresh={() => void detail.refetch()}
+              />
+            )}
         </Panel>
       ) : (
         <Panel title="Danh sách">
@@ -837,19 +854,25 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
       ["OPERATIONS", "ADMIN", "AUDITOR"].includes(role),
     );
   const mayAudit = mayFraud;
+  const mayProposeRole =
+    canManageRoles(user) &&
+    import.meta.env.DEV &&
+    import.meta.env.VITE_QA_ROLE_EXACT_ID === "true";
   const section = location.pathname.startsWith("/staff/customers")
     ? "customers"
     : /^\/staff\/accounts(?:\/|$)/.test(location.pathname)
       ? "accounts"
       : /^\/staff\/transactions(?:\/|$)/.test(location.pathname)
         ? "transactions"
-        : location.pathname.startsWith("/staff/approvals")
-          ? "approvals"
-          : location.pathname === "/staff/risk"
-            ? "risk"
-            : location.pathname.startsWith("/staff/audit")
-              ? "audit"
-              : "unknown";
+        : location.pathname === "/staff/roles"
+          ? "roles"
+          : location.pathname.startsWith("/staff/approvals")
+            ? "approvals"
+            : location.pathname === "/staff/risk"
+              ? "risk"
+              : location.pathname.startsWith("/staff/audit")
+                ? "audit"
+                : "unknown";
   return (
     <div className={styles.shell}>
       <aside className={styles.sidebar}>
@@ -863,6 +886,9 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
           )}
           {mayAccounts && (
             <NavLink to="/staff/transactions">Tra cứu giao dịch</NavLink>
+          )}
+          {mayProposeRole && (
+            <NavLink to="/staff/roles">Quản trị vai trò</NavLink>
           )}
           {mayFraud && <NavLink to="/staff/risk">Cờ rủi ro</NavLink>}
           {mayAudit && <NavLink to="/staff/audit">Nhật ký kiểm toán</NavLink>}
@@ -901,6 +927,13 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
               client={client}
             />
           )}
+          {section === "roles" && mayProposeRole && (
+            <RoleProposal
+              user={user}
+              client={client}
+              csrf={auth.session.csrfToken}
+            />
+          )}
           {section === "risk" && mayFraud && (
             <FraudRead user={user} client={client} />
           )}
@@ -910,6 +943,7 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
           {((section === "customers" && !mayProfile && !mayAccounts) ||
             ((section === "accounts" || section === "transactions") &&
               !mayAccounts) ||
+            (section === "roles" && !mayProposeRole) ||
             (section === "approvals" && !mayApprovals) ||
             (section === "risk" && !mayFraud) ||
             (section === "audit" && !mayAudit) ||
