@@ -36,3 +36,5 @@ python3 scripts/qa-api-smoke.py
 - Smoke HTTP trên image đóng gói đạt OTP, session/CSRF, scope Customer/Auditor, tạo transfer, đọc phía nhận, replay, history, Fraud review và C2, Audit CSV/JSONL và lỗi 413, logout.
 - Regression chọn lọc theo DEC-INT-007 đạt 269/269 ca thuộc 19 class, gồm migration, kiến trúc, hợp đồng, RBAC, Transfer, Admin maker/checker, Ledger và OTP.
 - Phạm vi bàn giao là QA local. Kiểm chứng browser và release gate D1–D5 theo kế hoạch BE-INT-11/12.
+
+**VP-09 ngày04/12/2026:** đã kiểm recovery trên hai JVM đóng gói và PostgreSQL16 riêng: SIGKILL sauT1/trướcT2commit/saucommit trướcresponse; startup và polling60s thật, lease120s hết tự nhiên, owner/fence, evidence thiếu/lệch/read-error và exact replay. Browser sau restart giữ Unknown/flag, reload không tự POST và GET terminal không tự bind lại. Không thay application contract/config/ledger/status; chờ review. [Phiếu VP-09](../../integration-e2e-audit/evidence/VP-09/2026-12-04-191046-3aa2157/run.md). Full release/HTTPS/DR/D5 giữ gate riêng.

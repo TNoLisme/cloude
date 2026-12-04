@@ -125,3 +125,7 @@ VP-06 bổ sung cho biên nhận v1 thời điểm và số tài khoản nguồn
 ## VP-07 ngày 04/12/2026
 
 FET-05/06/07 và E2E-TRF-03/04/05B có kiểm chứng mới trên `audit-E2E@0a41ee5` cộng test/runner VP-07. Chrome API thật đạt 22/22 assertion: step-up 428 → OTP sai/đúng, double click, bỏ response sau commit rồi replay cùng key/body, reload/tab mới/404/GET terminal/đổi actor giữ cảnh báo đúng. PostgreSQL kiểm biên tiền và proof binding, đồng thời 10 request, replay 201/422, TTL/purge. FE kiểm riêng Retry-After, ba retry lỗi/15 phút monotonic và OTP continuation. Không đổi hành vi runtime; chờ review task, giữ gate nghiệm thu M5/HTTPS và audit AUTH VP-18 riêng. [Phiếu VP-07](../../integration-e2e-audit/evidence/VP-07/2026-12-04-182900-0a41ee5/run.md).
+
+## VP-09 · Restart JVM thật ngày04/12/2026
+
+FET-07/E2E-TRF-04C được kiểm qua Chrome/API thật: proxy nhận201 đã commit rồi kill JVM trước khi trảresponse, khởi động JVM mới và replay exact201 cùng intent. Browser hiển thị Unknown; reload không POST và mất reference trong memory. GET thủ công trảCOMPLETED, cờ GAP-09 vẫn giữ do không còn binding live attempt. Chrome10/10 và snapshot PostgreSQL đạt; không đổi mãFE hoặc chốt UI/M5 tổng. [Phiếu VP-09](../../integration-e2e-audit/evidence/VP-09/2026-12-04-191046-3aa2157/run.md). Chờ review tích hợp.

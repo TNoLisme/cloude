@@ -49,3 +49,7 @@ M5TransferPage hiển thị receipt 201 COMPLETED, 422 FAILED có reference; cor
 ## VP-06 · Biên nhận cùng chủ và khác chủ
 
 Biên nhận ở `/customer/transfers/new` hiển thị mã giao dịch, trạng thái, số tiền, tài khoản nguồn/nhận đã che và thời điểm từ kết quả server. Dùng `completedAt` với COMPLETED hoặc `failedAt` với FAILED khi có projection giao dịch. Nếu timestamp terminal vắng, hiện `createdAt` với nhãn **Thời điểm tạo**. Giờ hiển thị theo Asia/Ho_Chi_Minh và phần tử `time` giữ ISO gốc. Problem 422 terminal hiển thị mã giao dịch và lý do được BE xác nhận. Correlation request và body gốc vẫn có nhãn riêng.
+
+## VP-09 · Restart JVM thật ngày04/12/2026
+
+FET-07/E2E-TRF-04C được kiểm qua Chrome/API thật: proxy nhận201 đã commit rồi kill JVM trước khi trảresponse, khởi động JVM mới và replay exact201 cùng intent. Browser hiển thị Unknown; reload không POST và mất reference trong memory. GET thủ công trảCOMPLETED, cờ GAP-09 vẫn giữ do không còn binding live attempt. Chrome10/10 và snapshot PostgreSQL đạt; không đổi mãFE hoặc chốt UI/M5 tổng. [Phiếu VP-09](../../../integration-e2e-audit/evidence/VP-09/2026-12-04-191046-3aa2157/run.md). Chờ review tích hợp.

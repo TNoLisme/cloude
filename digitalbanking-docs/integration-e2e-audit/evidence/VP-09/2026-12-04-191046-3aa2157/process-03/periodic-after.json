@@ -1,0 +1,122 @@
+{
+  "dbAt": "2026-12-04T12:33:44.890546+00:00",
+  "audit": [
+    {
+      "actor": "USER",
+      "action": "TRANSFER_CREATED",
+      "correlation": "vp09-periodic-732deea8ae"
+    },
+    {
+      "actor": "USER",
+      "action": "TRANSFER_COMPLETED",
+      "correlation": "vp09-periodic-732deea8ae"
+    }
+  ],
+  "trace": [
+    {
+      "at": "2026-12-04T12:32:45.881552+00:00",
+      "id": 2,
+      "pid": 115,
+      "count": 0,
+      "epoch": 0,
+      "owner": null,
+      "state": "IDLE",
+      "client": "192.168.192.5/32",
+      "status": "PENDING",
+      "correlation": "vp09-periodic-732deea8ae"
+    },
+    {
+      "at": "2026-12-04T12:32:45.886225+00:00",
+      "id": 2,
+      "pid": 115,
+      "count": 0,
+      "epoch": 0,
+      "owner": null,
+      "state": "IDLE",
+      "client": "192.168.192.5/32",
+      "status": "PENDING",
+      "correlation": "vp09-periodic-732deea8ae"
+    },
+    {
+      "at": "2026-12-04T12:33:44.795627+00:00",
+      "id": 2,
+      "pid": 116,
+      "count": 1,
+      "epoch": 1,
+      "owner": "22935977-a318-4c9e-9557-3cb054a8fced",
+      "state": "CLAIMED",
+      "client": "192.168.192.4/32",
+      "status": "PENDING",
+      "correlation": "vp09-periodic-732deea8ae"
+    },
+    {
+      "at": "2026-12-04T12:33:44.825776+00:00",
+      "id": 2,
+      "pid": 116,
+      "count": 1,
+      "epoch": 1,
+      "owner": null,
+      "state": "DONE",
+      "client": "192.168.192.4/32",
+      "status": "COMPLETED",
+      "correlation": "vp09-periodic-732deea8ae"
+    }
+  ],
+  "usage": [
+    {
+      "count": 1,
+      "scope": "CUSTOMER",
+      "amount": "2000.00"
+    }
+  ],
+  "ledger": [
+    {
+      "seq": 1,
+      "side": "DEBIT",
+      "amount": "2000.00",
+      "account": 1,
+      "currency": "VND",
+      "balanceAfter": "49996000.00"
+    },
+    {
+      "seq": 2,
+      "side": "CREDIT",
+      "amount": "2000.00",
+      "account": 2,
+      "currency": "VND",
+      "balanceAfter": "4000.00"
+    }
+  ],
+  "outbox": 1,
+  "accounts": [
+    {
+      "account_id": 1,
+      "ledger_balance": "49996000.00",
+      "available_balance": "49996000.00"
+    },
+    {
+      "account_id": 2,
+      "ledger_balance": "4000.00",
+      "available_balance": "4000.00"
+    }
+  ],
+  "movement": 1,
+  "transfer": {
+    "id": 2,
+    "count": 1,
+    "epoch": 1,
+    "owner": null,
+    "state": "DONE",
+    "status": "COMPLETED",
+    "reference": "TXN96666576TJ1TB072J1G2",
+    "leaseUntil": null
+  },
+  "idempotency": {
+    "http": 201,
+    "status": "COMPLETED"
+  },
+  "reservation": {
+    "state": "SETTLED",
+    "amount": "2000.00"
+  }
+}

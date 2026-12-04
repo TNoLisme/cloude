@@ -6,6 +6,7 @@
 - [VP-06 · Validation và biên nhận chuyển tiền](VP-06/2026-12-04-153010-952044a/run.md)
 - [VP-07 · Step-up, idempotency và mất phản hồi](VP-07/2026-12-04-182900-0a41ee5/run.md)
 - [VP-08 · Đồng thời, ledger và rollback](VP-08/2026-12-04-184503-e1251f6/run.md)
+- [VP-09 · Recovery, fencing và restart JVM thật](VP-09/2026-12-04-191046-3aa2157/run.md)
 
 Khi giao cả nhóm, dùng `group-<số>` cho thư mục ngoài và ghi kết quả từng task trong một phiếu chung. Tạo thư mục và file khi có kết quả thật.
 
