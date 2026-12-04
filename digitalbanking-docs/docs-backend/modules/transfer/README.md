@@ -45,3 +45,5 @@ Việc kích hoạt bean production và đóng các task `BE-TRF-02..09` phụ t
 | 1.3 | 16/11/2026 | Vũ (`transfer`) | Ghi nhận JPA mapping/terminal adapter candidate, boundary ArchUnit và evidence `check` đầy đủ (298 test, 95 Transfer). |
 | 1.4 | 17/11/2026 | Vũ (`transfer`) | Thêm chỉ mục đặc tả BE-TRF-07. |
 | 1.5 | 18/11/2026 | Backend Team | Đồng bộ toàn bộ hiện trạng `BE-TRF-01..07` (`TransferController`, `TransferCreateOrchestrator`, `TransferRecoveryCandidate`, `TransferTelemetry`, `TransferNotifications`) và chuẩn hóa tài liệu. |
+
+**VP-08 ngày04/12/2026:** Trên `audit-E2E@e1251f6` cộng test delta, PostgreSQL kiểm đồng thời/atomicity183/183; năm vòng stress độc lập30/30 mỗi vòng, giữ funded10/20 và timeout gốc. Mỗi COMPLETED đối chiếu đúng cặp ledger với Account movement, reservation/usage/audit/outbox; các fault money/ledger/usage/audit/outbox rollback, terminal và ledger không bị sửa, Ledger giữ JOIN/MANDATORY. Probe chỉ trong test, không đổi mã nghiệp vụ. Chờ review tích hợp; không thay gate restart thật VP-09 hoặc release VP-25. [Phiếu VP-08](../../../integration-e2e-audit/evidence/VP-08/2026-12-04-184503-e1251f6/run.md).

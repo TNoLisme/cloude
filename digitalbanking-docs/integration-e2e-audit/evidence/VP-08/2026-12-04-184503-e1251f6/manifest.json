@@ -1,0 +1,101 @@
+{
+  "baseline": "e1251f6a9a5b43f59d737b8ddc038aceb3c80044",
+  "productionChanges": false,
+  "files": {
+    "digitalbanking-backend/src/test/java/com/simulatedbank/banking/integration/TransferT2PostgreSqlIntegrationTest.java": "04a893e4fa7dfb5f1405c7755064175b8b4603af0d7d89da78a051a48e21afe5",
+    "digitalbanking-backend/src/test/java/com/simulatedbank/banking/testsupport/TransferAtomicityProbe.java": "c65fe373cbbcffd6123444e810846befcfa7026a9c24ea7ad6aea86c97b514e4",
+    "digitalbanking-backend/src/main/resources/application.yml": "1a746fd1b1ea8255e4f78f10ee4515eb5450e33a213e8fc46412e9ca23c8d8fd",
+    "digitalbanking-backend/src/main/resources/application-test.yml": "c5187079bb09409cbccde56136f1cab7c332879190bc9dd9b02ebd9c256a12ff",
+    "digitalbanking-backend/build.gradle.kts": "4e44a7fcdcfdfd61d356464f30401fc1afd3b86e3caa51e3f8711914148bd5c6",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp08/run.py": "2e9dfa165d7a36d654479a8011762d1dc0e79ba3a344385690886387881c6b8b"
+  },
+  "jarSha256": "2242f4c59f64ed732c6eef53a86cc82d752b8b20deb9f8bcb2ae857f270cc25a",
+  "postgresImageId": "sha256:c54a696c68013b2f8f42f479e00a2b6ad24c5ef10ee31cdfb8972cec3dad7eb7",
+  "java": "Temurin21.0.1",
+  "gradle": "8.14.3",
+  "docker": "29.5.3",
+  "scope": "VP-08 selected PostgreSQL/architecture suites; not full release gate",
+  "config": {
+    "t2LockTimeoutMs": 2000,
+    "t2StatementTimeoutMs": 5000,
+    "testHikariMax": 24,
+    "testHikariMinimumIdle": 0,
+    "testStepUpSingle": 11000000,
+    "testStepUpDaily": 50000000
+  },
+  "runs": [
+    {
+      "path": "baseline",
+      "passed": 130,
+      "failed": 0,
+      "skipped": 0,
+      "total": 130,
+      "exitCode": 0
+    },
+    {
+      "path": "final",
+      "passed": 181,
+      "failed": 0,
+      "skipped": 0,
+      "total": 181,
+      "exitCode": 0
+    },
+    {
+      "path": "profiling-validation/diagnostic",
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "total": 30,
+      "exitCode": 0
+    },
+    {
+      "path": "profiling-validation/final",
+      "passed": 183,
+      "failed": 0,
+      "skipped": 0,
+      "total": 183,
+      "exitCode": 0
+    },
+    {
+      "path": "stress-01",
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "total": 30,
+      "exitCode": 0
+    },
+    {
+      "path": "stress-02",
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "total": 30,
+      "exitCode": 0
+    },
+    {
+      "path": "stress-03",
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "total": 30,
+      "exitCode": 0
+    },
+    {
+      "path": "stress-04",
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "total": 30,
+      "exitCode": 0
+    },
+    {
+      "path": "stress-05",
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "total": 30,
+      "exitCode": 0
+    }
+  ],
+  "verifiedCodeCommit": "d11277576ae7e34a75119f7a721c0a98291597b4"
+}
