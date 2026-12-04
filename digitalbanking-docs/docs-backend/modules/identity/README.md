@@ -26,3 +26,7 @@ BE-INT-05 thêm lookup challenge VERIFIED theo binding phía server và nối Au
 - [Nguồn tổng quan Identity/Auth](../_overview/01-identity-auth.md)
 
 Nguồn chuẩn: `docs-common/03. SRS.md`, `04. Database design & analysis.md`, `06. System architecture.md`, `07. API contracts.md`, `design/04. security.md`, `design/05. Modules contract.md`. Không coi tài liệu là bằng chứng implementation.
+
+## VP-18 ngày 04/12/2026
+
+Sau thời điểm baseline lịch sử ở đầu README, Identity đã nối Audit bền cho login hoàn tất (C2), sai mật khẩu/lockout/logout (C3) và sự kiện challenge có metadata. Login C2 lỗi làm rollback session, logout C3 ghi ID database và không lặp khi session đã inactive. [Phiếu VP-18](../../../integration-e2e-audit/evidence/VP-18/2026-12-04-223333-f698ddc/run.md).

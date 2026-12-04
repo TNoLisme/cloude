@@ -1,0 +1,84 @@
+[
+  {
+    "timestamp": "2026-12-04T15:42:57.424Z",
+    "level": "INFO",
+    "event": "APPLICATION_LOG",
+    "logger": "com.simulatedbank.banking.identity.AUDIT",
+    "correlation_id": "468bfe1b-10f0-4b70-abd2-ad20801cc56f"
+  },
+  {
+    "timestamp": "2026-12-04T15:42:57.440Z",
+    "level": "ERROR",
+    "event": "APPLICATION_LOG",
+    "logger": "com.simulatedbank.banking.audit.AUDIT",
+    "correlation_id": "468bfe1b-10f0-4b70-abd2-ad20801cc56f"
+  },
+  {
+    "timestamp": "2026-12-04T15:42:57.452Z",
+    "level": "INFO",
+    "event": "APPLICATION_LOG",
+    "logger": "com.simulatedbank.banking.identity.AUDIT",
+    "correlation_id": "468bfe1b-10f0-4b70-abd2-ad20801cc56f"
+  },
+  {
+    "timestamp": "2026-12-04T15:42:57.456Z",
+    "level": "WARN",
+    "event": "APPLICATION_LOG",
+    "logger": "com.simulatedbank.banking.common.error.ProblemWriter",
+    "correlation_id": "468bfe1b-10f0-4b70-abd2-ad20801cc56f"
+  },
+  {
+    "timestamp": "2026-12-04T15:42:57.458Z",
+    "level": "INFO",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "logger": "com.simulatedbank.banking.common.context.HttpRequestLog",
+    "action": "HTTP_REQUEST",
+    "outcome": "SERVER_ERROR",
+    "status": 500,
+    "error_code": "AUDIT_WRITE_FAILED",
+    "correlation_id": "468bfe1b-10f0-4b70-abd2-ad20801cc56f"
+  },
+  {
+    "timestamp": "2026-12-04T15:42:58.057Z",
+    "level": "INFO",
+    "event": "SECURITY_AUDIT",
+    "logger": "com.simulatedbank.banking.common.AUDIT",
+    "action": "SECURITY_ACCESS_DENIED",
+    "outcome": "REJECTED",
+    "correlation_id": "5136cadf-ed0e-4721-823b-e92c7ad3df0c"
+  },
+  {
+    "timestamp": "2026-12-04T15:42:58.061Z",
+    "level": "ERROR",
+    "event": "APPLICATION_LOG",
+    "logger": "com.simulatedbank.banking.audit.AUDIT",
+    "correlation_id": "5136cadf-ed0e-4721-823b-e92c7ad3df0c"
+  },
+  {
+    "timestamp": "2026-12-04T15:42:58.061Z",
+    "level": "WARN",
+    "event": "SECURITY_AUDIT_FALLBACK",
+    "logger": "com.simulatedbank.banking.common.context.SecurityAuditFallbackLog",
+    "action": "SECURITY_ACCESS_DENIED",
+    "outcome": "REJECTED",
+    "correlation_id": "5136cadf-ed0e-4721-823b-e92c7ad3df0c"
+  },
+  {
+    "timestamp": "2026-12-04T15:42:58.062Z",
+    "level": "WARN",
+    "event": "APPLICATION_LOG",
+    "logger": "com.simulatedbank.banking.common.error.ProblemWriter",
+    "correlation_id": "5136cadf-ed0e-4721-823b-e92c7ad3df0c"
+  },
+  {
+    "timestamp": "2026-12-04T15:42:58.062Z",
+    "level": "INFO",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "logger": "com.simulatedbank.banking.common.context.HttpRequestLog",
+    "action": "HTTP_REQUEST",
+    "outcome": "CLIENT_ERROR",
+    "status": 403,
+    "error_code": "AUTH_FORBIDDEN",
+    "correlation_id": "5136cadf-ed0e-4721-823b-e92c7ad3df0c"
+  }
+]

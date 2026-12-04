@@ -131,7 +131,9 @@ public class AuditQueryService {
         AuditEntityView entity = new AuditEntityView(s.entityType(), s.entityId());
 
         Map<String, Object> beforeState = AuditDetailProjection.projectSnapshot(s.entityType(), d.beforeStateJson());
-        Map<String, Object> afterState = AuditDetailProjection.projectSnapshot(s.entityType(), d.afterStateJson());
+        boolean accessDenied = "SECURITY_ACCESS_DENIED".equals(s.action()) && "REJECTED".equals(s.outcome());
+        Map<String, Object> afterState = AuditDetailProjection.projectSnapshot(s.entityType(), d.afterStateJson(),
+                accessDenied);
         AuditDetailProjection.ClientInfo clientInfoProjected = AuditDetailProjection.projectClientInfo(d.clientInfoMaskedJson());
         AuditClientInfoView clientInfo = clientInfoProjected == null ? null
                 : new AuditClientInfoView(clientInfoProjected.ipMasked(), clientInfoProjected.userAgent());

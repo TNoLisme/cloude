@@ -80,9 +80,9 @@ public class JdbcSessionRepository implements SessionRepository {
 
     @Override
     @Transactional
-    public boolean revokeByTokenHash(String sessionTokenHash) {
+    public Optional<Long> revokeByTokenHash(String sessionTokenHash) {
         List<Long> revoked = jdbc.queryForList(REVOKE, Long.class, sessionTokenHash);
-        return !revoked.isEmpty();
+        return revoked.stream().findFirst();
     }
 
     @Override

@@ -16,7 +16,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
-/** Maps read denials to Audit-owned C3 records without coupling Common to Audit. */
+/** Maps authenticated resource denials to Audit-owned C3 records. */
 @Component
 @ConditionalOnProperty(name = "app.audit.enabled", havingValue = "true", matchIfMissing = true)
 public class ReadAccessDeniedAuditListener {

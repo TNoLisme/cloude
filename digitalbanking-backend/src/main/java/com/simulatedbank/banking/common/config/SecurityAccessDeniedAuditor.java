@@ -61,6 +61,9 @@ public class SecurityAccessDeniedAuditor {
     private static final Pattern CUSTOMER_DETAIL = Pattern.compile("/api/v1/admin/customers/([^/]+)");
     private static final Pattern CUSTOMER_ACCOUNTS = Pattern.compile("/api/v1/admin/customers/([^/]+)/accounts");
     private static final Pattern ACCOUNT_DETAIL = Pattern.compile("/api/v1/accounts/([^/]+)");
+    private static final Pattern APPROVAL_DETAIL = Pattern.compile("/api/v1/admin/approvals/([^/]+)");
+    private static final Pattern AUDIT_DETAIL = Pattern.compile("/api/v1/audit/([^/]+)");
+    private static final Pattern FRAUD_REVIEW = Pattern.compile("/api/v1/fraud-flags/([^/]+)/review");
 
     private final MeterRegistry meterRegistry;
     private final ApplicationEventPublisher events;
@@ -100,8 +103,9 @@ public class SecurityAccessDeniedAuditor {
                         ? snapshot : null;
         logDenial(actorUserId, actorRoles, entity[0], entity[1],
                 context != null ? context.correlationId() : null, context != null ? context.requestId() : null);
-        if (request != null && context != null && "GET".equals(request.getMethod())) {
-            var target = readTarget(request.getRequestURI().substring(request.getContextPath().length()));
+        if (request != null && context != null) {
+            var target = durableTarget(request.getMethod(),
+                    request.getRequestURI().substring(request.getContextPath().length()));
             if (target != null) {
                 events.publishEvent(new ReadAccessDenied(actorUserId, actorRoles, target[0], target[1],
                         context.correlationId()));
@@ -111,14 +115,18 @@ public class SecurityAccessDeniedAuditor {
 
     public void recordReadDenial(SessionAuthenticator.Session actor, String entityType, long entityId,
             String correlationId) {
+        recordResourceDenial(actor, entityType, Long.toString(entityId), correlationId);
+    }
+
+    public void recordResourceDenial(SessionAuthenticator.Session actor, String entityType, String entityId,
+            String correlationId) {
         try {
             long userId = Long.parseLong(actor.userId());
             String roles = rolesOf(actor.authorities());
-            String target = Long.toString(entityId);
             String requestId = RequestContextHolder.current()
                     .map(RequestContext::requestId).orElse(null);
-            logDenial(userId, roles, entityType, target, correlationId, requestId);
-            events.publishEvent(new ReadAccessDenied(userId, roles, entityType, target, correlationId));
+            logDenial(userId, roles, entityType, entityId, correlationId, requestId);
+            events.publishEvent(new ReadAccessDenied(userId, roles, entityType, entityId, correlationId));
         } catch (RuntimeException failure) {
             recordFailure();
         }
@@ -149,7 +157,23 @@ public class SecurityAccessDeniedAuditor {
                 .log("SECURITY_AUDIT_WRITE_FAILED");
     }
 
-    private static String[] readTarget(String path) {
+    private static String[] durableTarget(String method, String path) {
+        if ("POST".equals(method)) {
+            var fraudReview = FRAUD_REVIEW.matcher(path);
+            return fraudReview.matches() ? new String[] {"FRAUD_FLAG", safeId(fraudReview.group(1))} : null;
+        }
+        if (!"GET".equals(method)) {
+            return null;
+        }
+        if ("/api/v1/limits".equals(path)) return new String[] {"LIMIT_CONFIG", null};
+        if ("/api/v1/fraud-flags".equals(path)) return new String[] {"FRAUD_FLAG", null};
+        if ("/api/v1/admin/approvals".equals(path)) return new String[] {"APPROVAL_REQUEST", null};
+        if ("/api/v1/audit".equals(path) || "/api/v1/audit/export".equals(path))
+            return new String[] {"AUDIT_LOG", null};
+        var approval = APPROVAL_DETAIL.matcher(path);
+        if (approval.matches()) return new String[] {"APPROVAL_REQUEST", safeId(approval.group(1))};
+        var audit = AUDIT_DETAIL.matcher(path);
+        if (audit.matches()) return new String[] {"AUDIT_LOG", safeId(audit.group(1))};
         if ("/api/v1/customers/me".equals(path)) {
             return new String[] {"CUSTOMER", null};
         }

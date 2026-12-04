@@ -334,7 +334,8 @@ class PasswordLoginServiceTest {
         auditLogger.addAppender(capture);
         try {
             new com.simulatedbank.banking.identity.adapter.out.SecurityLogAuditAdapter(
-                    new io.micrometer.core.instrument.simple.SimpleMeterRegistry())
+                    new io.micrometer.core.instrument.simple.SimpleMeterRegistry(),
+                    SecurityLogAuditAdapterTest.provider(), java.time.Clock.systemUTC())
                     .recordStandalone(AuthAuditPort.AuthAuditEvent
                             .c3User(AuthAuditPort.AuthAction.AUTH_LOGIN_FAILED, 101L,
                                     "WRONG_PASSWORD", null), "corr-1");

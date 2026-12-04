@@ -177,7 +177,8 @@ public class AuditEventValidator {
         }
         String entityId = required(event.entityId(), MAX_ENTITY_ID);
         Map<String, Object> beforeState = validateState(entityType, event.beforeState());
-        Map<String, Object> afterState = validateState(entityType, event.afterState());
+        Map<String, Object> afterState = validateState(entityType, event.afterState(),
+                action == AuditAction.SECURITY_ACCESS_DENIED && event.outcome() == AuditOutcome.REJECTED);
         if (action == AuditAction.FRAUD_FLAG_CREATED
                 && (actorType != AuditActorType.SYSTEM || !"FRAUD_FLAG".equals(entityType)
                 || event.outcome() != AuditOutcome.SUCCESS
@@ -251,6 +252,11 @@ public class AuditEventValidator {
     }
 
     private static Map<String, Object> validateState(String entityType, Map<String, Object> state) {
+        return validateState(entityType, state, false);
+    }
+
+    private static Map<String, Object> validateState(String entityType, Map<String, Object> state,
+            boolean allowDenialReason) {
         if (state == null) {
             return null;
         }
@@ -259,7 +265,8 @@ public class AuditEventValidator {
         for (Map.Entry<String, Object> entry : state.entrySet()) {
             String key = entry.getKey();
             if (key == null || key.isBlank() || !(allowed.contains(key)
-                    || APPROVAL_AND_LIMIT_FIELDS.contains(key))) {
+                    || APPROVAL_AND_LIMIT_FIELDS.contains(key)
+                    || (allowDenialReason && "reasonCode".equals(key)))) {
                 throw rejection();
             }
             Object value = entry.getValue();
