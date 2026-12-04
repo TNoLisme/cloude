@@ -1,0 +1,45 @@
+{
+  "migration": 27,
+  "legalHoldTable": false,
+  "checkpointTable": false,
+  "scopePermission": [
+    {
+      "role": "ADMIN",
+      "permission": "ACCOUNT_READ"
+    },
+    {
+      "role": "ADMIN",
+      "permission": "AUDIT_READ"
+    },
+    {
+      "role": "ADMIN",
+      "permission": "CUSTOMER_READ"
+    },
+    {
+      "role": "AUDITOR",
+      "permission": "ACCOUNT_READ"
+    },
+    {
+      "role": "AUDITOR",
+      "permission": "AUDIT_EXPORT"
+    },
+    {
+      "role": "AUDITOR",
+      "permission": "AUDIT_READ"
+    },
+    {
+      "role": "OPERATIONS",
+      "permission": "ACCOUNT_READ"
+    },
+    {
+      "role": "OPERATIONS",
+      "permission": "AUDIT_READ"
+    },
+    {
+      "role": "OPERATIONS",
+      "permission": "CUSTOMER_READ"
+    }
+  ],
+  "appCanPurgeAudit": false,
+  "retentionPolicyTable": false
+}

@@ -114,9 +114,11 @@ app:
       absolute-timeout-hours: 8
       # 07 §3.2 allows multiple sessions; device/user revocation is Deferred.
     lockout:
-      # Proposed baseline (07 §3.7); configuration only, no enforcement here.
+      # BRL-003 / FR-005
       max-failed-attempts: ${APP_LOCKOUT_MAX_FAILED_ATTEMPTS:5}
       lock-duration-minutes: ${APP_LOCKOUT_DURATION_MINUTES:10}
+      max-locks-in-window: ${APP_LOCKOUT_MAX_LOCKS_IN_WINDOW:3}
+      lock-window-hours: ${APP_LOCKOUT_WINDOW_HOURS:24}
     otp:
       ttl-seconds: 300
       recovery-ttl-seconds: 120

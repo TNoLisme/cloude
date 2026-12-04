@@ -3,7 +3,6 @@ package com.simulatedbank.banking.identity;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -73,7 +72,7 @@ class PasswordLoginServiceTest {
                 new AppProperties.Security.Cookie("DB_SESSION", false, "Strict", "/", 28800L),
                 List.of("http://localhost:5173"),
                 new AppProperties.Security.Session(15, 8),
-                new AppProperties.Security.Lockout(5, 10),
+                new AppProperties.Security.Lockout(5, 10, 3, 24),
                 null,
                 new AppProperties.Security.RateLimit(10000, loginPerUsernamePerMinute, 10000, 10000, 10000,
                         10000, 10000),
@@ -142,7 +141,7 @@ class PasswordLoginServiceTest {
     void t02_wrongPasswordThrowsGenericInvalidCredentials() {
         String stored = hasher.hash(PASSWORD.toCharArray());
         when(users.findByUsername("customer01")).thenReturn(Optional.of(user("ACTIVE", 0, null, stored)));
-        when(users.recordFailedAttempt(101L, 5, 10)).thenReturn(
+        when(users.recordFailedAttempt(any(), eq(appProperties().security().lockout()))).thenReturn(
                 Optional.of(new UserAccountRepository.FailedAttemptOutcome(1, false, null)));
 
         assertThatThrownBy(() -> service.login(wrongCommand(), client))
@@ -185,7 +184,7 @@ class PasswordLoginServiceTest {
             unknown = failure;
         }
         when(users.findByUsername("customer01")).thenReturn(Optional.of(user("ACTIVE", 0, null, stored)));
-        when(users.recordFailedAttempt(101L, 5, 10)).thenReturn(
+        when(users.recordFailedAttempt(any(), eq(appProperties().security().lockout()))).thenReturn(
                 Optional.of(new UserAccountRepository.FailedAttemptOutcome(1, false, null)));
         BankingBusinessException wrongPassword = capture(() -> service.login(wrongCommand(), client));
 
@@ -199,13 +198,13 @@ class PasswordLoginServiceTest {
     void t09_failedAttemptBelowThresholdStaysUnlocked() {
         String stored = hasher.hash(PASSWORD.toCharArray());
         when(users.findByUsername("customer01")).thenReturn(Optional.of(user("ACTIVE", 3, null, stored)));
-        when(users.recordFailedAttempt(101L, 5, 10)).thenReturn(
+        when(users.recordFailedAttempt(any(), eq(appProperties().security().lockout()))).thenReturn(
                 Optional.of(new UserAccountRepository.FailedAttemptOutcome(4, false, null)));
 
         assertThatThrownBy(() -> service.login(wrongCommand(), client))
                 .isInstanceOf(BankingBusinessException.class)
                 .extracting("code").isEqualTo(ErrorCode.AUTH_INVALID_CREDENTIALS);
-        verify(users).recordFailedAttempt(101L, 5, 10);
+        verify(users).recordFailedAttempt(any(), eq(appProperties().security().lockout()));
         verify(users, never()).unlockIfLockExpired(anyLong());
     }
 
@@ -215,7 +214,7 @@ class PasswordLoginServiceTest {
         String stored = hasher.hash(PASSWORD.toCharArray());
         Instant lockedUntil = NOW.plus(Duration.ofMinutes(10));
         when(users.findByUsername("customer01")).thenReturn(Optional.of(user("ACTIVE", 4, null, stored)));
-        when(users.recordFailedAttempt(101L, 5, 10)).thenReturn(
+        when(users.recordFailedAttempt(any(), eq(appProperties().security().lockout()))).thenReturn(
                 Optional.of(new UserAccountRepository.FailedAttemptOutcome(5, true, lockedUntil)));
 
         assertThatThrownBy(() -> service.login(wrongCommand(), client))
@@ -224,7 +223,9 @@ class PasswordLoginServiceTest {
                     assertThat(failure.extensions().get("lockedUntil")).isEqualTo(lockedUntil);
                 });
         verify(audit, times(2)).recordStandalone(any(), eq("corr-1"));
-        verify(users).recordAuthAttempt(any(UserAccountRepository.AuthAttemptRecord.class));
+        verify(users).recordFailedAttempt(eq(new UserAccountRepository.AuthAttemptRecord(101L, "FAILURE",
+                "WRONG_PASSWORD", client.correlationId(), client.clientInfoJson(), "LOGIN")),
+                eq(appProperties().security().lockout()));
     }
 
     // T08: stored hash sai định dạng → safe failure 401, không crash.
@@ -232,7 +233,7 @@ class PasswordLoginServiceTest {
     void t08_invalidStoredHashFailsSafely() {
         when(users.findByUsername("customer01")).thenReturn(
                 Optional.of(user("ACTIVE", 0, null, "$2y$10$malformed-not-argon2")));
-        when(users.recordFailedAttempt(101L, 5, 10)).thenReturn(
+        when(users.recordFailedAttempt(any(), eq(appProperties().security().lockout()))).thenReturn(
                 Optional.of(new UserAccountRepository.FailedAttemptOutcome(1, false, null)));
 
         assertThatThrownBy(() -> service.login(wrongCommand(), client))
@@ -252,7 +253,7 @@ class PasswordLoginServiceTest {
                     assertThat(failure.code()).isEqualTo(ErrorCode.AUTH_ACCOUNT_LOCKED);
                     assertThat(failure.extensions().get("lockedUntil")).isEqualTo(lockedUntil);
                 });
-        verify(users, never()).recordFailedAttempt(anyLong(), anyInt(), anyInt());
+        verify(users, never()).recordFailedAttempt(any(), any());
     }
 
     // T12b: DISABLED → 403 (không verify, không bump).
@@ -271,7 +272,7 @@ class PasswordLoginServiceTest {
     void t13_loginAfterLockoutExpiryRecovers() {
         String stored = hasher.hash(PASSWORD.toCharArray());
         when(users.findByUsername("customer01")).thenReturn(Optional.of(user("LOCKED", 5,
-                NOW.minusSeconds(1), stored)));
+                NOW.minusSeconds(1), stored)), Optional.of(user("ACTIVE", 0, null, stored)));
         when(users.unlockIfLockExpired(101L)).thenReturn(true);
         when(users.confirmPrimaryAuthentication(101L)).thenReturn(true);
 
@@ -304,7 +305,7 @@ class PasswordLoginServiceTest {
 
         var auditCapture = org.mockito.ArgumentCaptor.forClass(AuthAuditPort.AuthAuditEvent.class);
         when(users.findByUsername("customer01")).thenReturn(Optional.of(user("ACTIVE", 4, null, stored)));
-        when(users.recordFailedAttempt(101L, 5, 10)).thenReturn(
+        when(users.recordFailedAttempt(any(), eq(appProperties().security().lockout()))).thenReturn(
                 Optional.of(new UserAccountRepository.FailedAttemptOutcome(5, true, NOW.plusSeconds(600))));
         assertThatThrownBy(() -> service.login(wrongCommand(), client)).isInstanceOf(BankingBusinessException.class);
         verify(audit, org.mockito.Mockito.times(2)).recordStandalone(auditCapture.capture(), eq("corr-1"));
@@ -418,7 +419,7 @@ class PasswordLoginServiceTest {
         var capacityProps = new AppProperties("Asia/Ho_Chi_Minh", null,
                 new AppProperties.Security(new AppProperties.Security.Cookie("DB_SESSION", false, "Strict", "/", 28800L),
                         List.of("http://localhost:5173"), new AppProperties.Security.Session(15, 8),
-                        new AppProperties.Security.Lockout(5, 10), null, null,
+                        new AppProperties.Security.Lockout(5, 10, 3, 24), null, null,
                         new AppProperties.Security.Http(65536, 0), null),
                 null, null, null, null);
         var tinyLimiter = new com.simulatedbank.banking.common.config.RequestRateLimiter(
@@ -437,7 +438,7 @@ class PasswordLoginServiceTest {
     void tMET01_loginAttemptsAreCountedWithDuration() {
         String stored = hasher.hash(PASSWORD.toCharArray());
         when(users.findByUsername("customer01")).thenReturn(Optional.of(user("ACTIVE", 0, null, stored)));
-        when(users.recordFailedAttempt(101L, 5, 10)).thenReturn(
+        when(users.recordFailedAttempt(any(), eq(appProperties().security().lockout()))).thenReturn(
                 Optional.of(new UserAccountRepository.FailedAttemptOutcome(1, false, null)));
 
         assertThatThrownBy(() -> service.login(wrongCommand(), client))

@@ -300,6 +300,8 @@ app:
     lockout:
       max-failed-attempts: ${APP_LOCKOUT_MAX_FAILED_ATTEMPTS:5} # 07 §3.7 (DEC-DOC-001)
       lock-duration-minutes: ${APP_LOCKOUT_DURATION_MINUTES:10} # 07 §3.7 (DEC-DOC-001)
+      max-locks-in-window: ${APP_LOCKOUT_MAX_LOCKS_IN_WINDOW:3}  # BRL-003, khóa không tự hết hạn
+      lock-window-hours: ${APP_LOCKOUT_WINDOW_HOURS:24}        # Cửa sổ lăn
     otp:
       ttl-seconds: 300                             # LOGIN_NEW_DEVICE/TRANSFER_STEP_UP/SENSITIVE_ACTION
       recovery-ttl-seconds: 120                    # Baseline OTP recovery (design/03 §4.1)

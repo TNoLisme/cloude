@@ -70,7 +70,9 @@ public record AppProperties(
 
         public record Lockout(
                 @DefaultValue("5") @Positive int maxFailedAttempts,
-                @DefaultValue("10") @Positive int lockDurationMinutes
+                @DefaultValue("10") @Positive int lockDurationMinutes,
+                @DefaultValue("3") @Positive int maxLocksInWindow,
+                @DefaultValue("24") @Positive int lockWindowHours
         ) {
         }
 

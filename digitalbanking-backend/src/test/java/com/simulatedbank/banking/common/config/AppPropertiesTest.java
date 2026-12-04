@@ -40,6 +40,8 @@ class AppPropertiesTest {
             assertThat(properties.timezone()).isEqualTo("Asia/Ho_Chi_Minh");
             assertThat(properties.security().lockout().maxFailedAttempts()).isEqualTo(5);
             assertThat(properties.security().lockout().lockDurationMinutes()).isEqualTo(10);
+            assertThat(properties.security().lockout().maxLocksInWindow()).isEqualTo(3);
+            assertThat(properties.security().lockout().lockWindowHours()).isEqualTo(24);
             assertThat(properties.security().rateLimit().transferPerCustomerPerMinute()).isEqualTo(30);
             assertThat(properties.security().session().idleTimeoutMinutes()).isEqualTo(15);
             assertThat(properties.security().session().absoluteTimeoutHours()).isEqualTo(8);
@@ -94,6 +96,8 @@ class AppPropertiesTest {
                                 "APP_TIMEZONE", "America/New_York",
                                 "APP_LOCKOUT_MAX_FAILED_ATTEMPTS", "7",
                                 "APP_LOCKOUT_DURATION_MINUTES", "12",
+                                "APP_LOCKOUT_MAX_LOCKS_IN_WINDOW", "4",
+                                "APP_LOCKOUT_WINDOW_HOURS", "48",
                                 "APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE", "40"))))
                 .run(context -> {
                     assertThat(context).hasNotFailed();
@@ -101,6 +105,8 @@ class AppPropertiesTest {
                     assertThat(context.getBean(ZoneId.class)).isEqualTo(ZoneId.of("America/New_York"));
                     assertThat(properties.security().lockout().maxFailedAttempts()).isEqualTo(7);
                     assertThat(properties.security().lockout().lockDurationMinutes()).isEqualTo(12);
+                    assertThat(properties.security().lockout().maxLocksInWindow()).isEqualTo(4);
+                    assertThat(properties.security().lockout().lockWindowHours()).isEqualTo(48);
                     assertThat(properties.security().rateLimit().transferPerCustomerPerMinute()).isEqualTo(40);
                     assertThat(context.getBean(Clock.class).getZone()).isEqualTo(ZoneOffset.UTC);
                 });

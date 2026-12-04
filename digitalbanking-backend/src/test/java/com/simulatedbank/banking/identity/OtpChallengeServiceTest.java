@@ -72,7 +72,7 @@ class OtpChallengeServiceTest {
                 new AppProperties.Security.Cookie("DB_SESSION", false, "Strict", "/", 28800L),
                 List.of("http://localhost:5173"),
                 new AppProperties.Security.Session(15, 8),
-                new AppProperties.Security.Lockout(5, 10),
+                new AppProperties.Security.Lockout(5, 10, 3, 24),
                 new AppProperties.Security.Otp(300, 120, 5, 60, 3),
                 new AppProperties.Security.RateLimit(10, 10, 10, 20, 30, 5, 120),
                 new AppProperties.Security.Http(65536, 10000),

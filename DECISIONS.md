@@ -970,3 +970,8 @@ Kết quả của hai quyết định ở mục này được ghi tại DEC-INT-
 ### VP-14 — Phạm vi tra cứu v1 (04/12/2026)
 
 - Người dùng yêu cầu audit E2E, sửa hết lỗi thuộc task và ghi phát hiện ngoài phạm vi đúng task. Dùng DEC-INT-008 và API §3.5–3.6 cho các điểm đọc exact-ID/reference. Giữ phạm vi read hiện hành của Auditor. Mâu thuẫn quyền hồ sơ và nguồn search được bàn giao VP-23; durable C3 thuộc VP-18. [Phiếu VP-14](digitalbanking-docs/integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).
+
+### VP-23 — Kiểm BRL-003 và phản hồi còn chờ (04/12/2026)
+
+- Áp dụng BRD BRL-003 và SRS FR-005/AUTH-03. Khóa thứ ba trong cửa sổ lăn 24 giờ giữ trạng thái LOCKED với locked_until vắng mặt. Lịch sử lấy từ transition account lock có thật trong auth_attempt và ghi cùng transaction với counter. API trả 423 cho khóa tạm hoặc khóa không tự hết hạn. C3 tiếp tục dùng catalog hiện hành. Đây là triển khai yêu cầu đã có.
+- Đã hỏi người điều hành về mâu thuẫn quyền đọc hồ sơ Auditor, nguồn target staff và cơ chế đăng ký thiết bị. Chưa nhận lựa chọn tại mốc bàn giao. Các quyết định scope/lifecycle khác và điều kiện kiểm được ghi ở VP-23A–G. [Phiếu kiểm](digitalbanking-docs/integration-e2e-audit/evidence/VP-23/2026-12-04-233459-bfbaae3/run.md) · [Checklist theo phạm vi](<digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-23-followups.md>).

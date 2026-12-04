@@ -21,6 +21,7 @@
 - [VP-20 · SMS timeout, log và worker restart](VP-20/2026-12-04-225433-205aa95/run.md)
 - [VP-21 · OpenAPI runtime và correlation header](VP-21/2026-12-04-230910-c741a88/run.md)
 - [VP-22 · Tải D5 Transfer và đối soát toàn bộ dữ liệu](VP-22/2026-12-04-231922-0b4c1dd/run.md)
+- [VP-23 · Lockout BRL-003 và phần phụ thuộc theo owner](VP-23/2026-12-04-233459-bfbaae3/run.md)
 
 Khi giao cả nhóm, dùng `group-<số>` cho thư mục ngoài và ghi kết quả từng task trong một phiếu chung. Tạo thư mục và file khi có kết quả thật.
 
