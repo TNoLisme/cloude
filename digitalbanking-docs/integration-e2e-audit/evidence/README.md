@@ -15,6 +15,7 @@
 - [VP-14 · Customer/history và tra cứu staff read-only](VP-14/2026-12-04-215431-428562b/run.md)
 - [VP-15 · Role, CHECKER và thu hồi phiên](VP-15/2026-12-04-220832-4a52adf/run.md)
 - [VP-16 · V27 và Fraud LARGE_VALUE 50M](VP-16/2026-12-04-221521-1dd27fa/run.md)
+- [VP-17 · Fraud review, C2 và đối soát tiền](VP-17/2026-12-04-222346-470e62a/run.md)
 
 Khi giao cả nhóm, dùng `group-<số>` cho thư mục ngoài và ghi kết quả từng task trong một phiếu chung. Tạo thư mục và file khi có kết quả thật.
 

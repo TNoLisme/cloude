@@ -344,3 +344,7 @@ FE-08-01 đạt QA Chrome/API v1 cho bốn role/CHECKER operation, REJECT, revoc
 ## VP-16 ngày 04/12/2026
 
 Fraud LARGE_VALUE v2, 50M inclusive, được kiểm với BE/API và hiển thị cờ staff. Thao tác review giữ phạm vi VP-17. [Phiếu VP-16](../../integration-e2e-audit/evidence/VP-16/2026-12-04-221521-1dd27fa/run.md).
+
+## VP-17 ngày 04/12/2026
+
+FE-06-02 bổ sung review Fraud v1 cho Operations, giữ Admin/Auditor read-only. Audit C3 tổng theo VP-18. [Phiếu VP-17](../../integration-e2e-audit/evidence/VP-17/2026-12-04-222346-470e62a/run.md).

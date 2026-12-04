@@ -210,7 +210,8 @@ public class FraudJdbcRepository implements FraudPersistencePort {
             String json = rs.getString("matched_value");
             Map<String, Object> matchedValue;
             try {
-                matchedValue = objectMapper.readValue(json, new TypeReference<Map<String, Object>>() {});
+                matchedValue = json == null ? Collections.emptyMap()
+                        : objectMapper.readValue(json, new TypeReference<Map<String, Object>>() {});
             } catch (JsonProcessingException e) {
                 matchedValue = Collections.emptyMap();
             }

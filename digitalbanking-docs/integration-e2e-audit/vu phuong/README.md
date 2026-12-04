@@ -30,7 +30,7 @@ P1/P2 trong bảng là thứ tự triển khai; Severity của defect vẫn theo
 | [VP-14](tasks/VP-14.md) | Customer/history và tra cứu staff | 5 | P1 | VP-01, VP-03; VP-23 cho scope chưa rõ | Chrome QA 46 response, FE 270/270, BE 108/108. [Evidence](../evidence/VP-14/2026-12-04-215431-428562b/run.md) |
 | [VP-15](tasks/VP-15.md) | FE role/privilege và thu hồi phiên | 2–5, song song | P1 | VP-02/03/04/05; VP-23 cho nguồn target | Chrome/API QA đạt bốn thao tác; target production theo VP-23. [Evidence](../evidence/VP-15/2026-12-04-220832-4a52adf/run.md) |
 | [VP-16](tasks/VP-16.md) | Version rule Fraud 50M và kiểm biên | 1 chuẩn bị, 5 nghiệm thu | P1 | VP-01; VP-10/11 cho transfer 50M thực | V27, 130/130 BE và Chrome/API QA đạt. [Evidence](../evidence/VP-16/2026-12-04-221521-1dd27fa/run.md) |
-| [VP-17](tasks/VP-17.md) | FE review fraud theo quyền | 5, song song | P1 | VP-03/04/05/16; VP-18 cho C3 cuối | Chưa bắt đầu |
+| [VP-17](tasks/VP-17.md) | FE review fraud theo quyền | 5, song song | P1 | VP-03/04/05/16; VP-18 cho C3 cuối | Chrome QA, 271/271 FE, 51/51 BE. C3 giao VP-18. [Evidence](../evidence/VP-17/2026-12-04-222346-470e62a/run.md) |
 | [VP-18](tasks/VP-18.md) | Audit bền AUTH và ma trận C1/C2/C3 | 1–5, song song | P1 | VP-01, VP-02 | Chưa bắt đầu |
 | [VP-19](tasks/VP-19.md) | Audit UI, filter, detail và export | 5 | P1 | VP-01, VP-03, VP-18 | Chưa bắt đầu |
 | [VP-20](tasks/VP-20.md) | Notification retry và log từng lần gửi lỗi | 5 | P1 | VP-01; VP-06/18 cho kiểm tích hợp | Chưa bắt đầu |

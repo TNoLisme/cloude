@@ -33,7 +33,12 @@ import {
   fraudApi,
   fraudSeverities,
   fraudStatuses,
+  type FraudFlag,
 } from "../../fraud/v2/fraud-api";
+import {
+  FraudReviewDialog,
+  isReviewable,
+} from "../../fraud/v1/FraudReviewDialog";
 import { auditApi } from "../../audit/v2/audit-api";
 import { AuditExportAction } from "../../audit/v1/AuditExportAction";
 import styles from "../../../layouts/AppLayout.module.css";
@@ -577,7 +582,15 @@ function ApprovalRead({
   );
 }
 
-function FraudRead({ user, client }: { user: User; client: ApiClient }) {
+function FraudRead({
+  user,
+  client,
+  csrf,
+}: {
+  user: User;
+  client: ApiClient;
+  csrf: string;
+}) {
   const [page, setPage] = useState(0);
   const [status, setStatus] = useState<
     (typeof fraudStatuses)[number] | undefined
@@ -586,18 +599,33 @@ function FraudRead({ user, client }: { user: User; client: ApiClient }) {
     (typeof fraudSeverities)[number] | undefined
   >();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [updated, setUpdated] = useState<FraudFlag>();
+  const [review, setReview] = useState(false);
+  const mayReview =
+    user.userType === "STAFF" &&
+    user.roles.includes("OPERATIONS") &&
+    !user.roles.includes("CUSTOMER");
   const list = useQuery({
     queryKey: staffKey(user, "fraud", page, status, severity),
     queryFn: ({ signal }) =>
       fraudApi.list(client, { page, status, severity }, signal),
     ...queryOptions,
   });
-  const selected = list.data?.items.find((item) => item.flagId === selectedId);
+  const selected = list.isError
+    ? undefined
+    : updated?.flagId === selectedId
+      ? updated
+      : list.data?.items.find((item) => item.flagId === selectedId);
+  function select(id: string | null) {
+    setSelectedId(id);
+    setUpdated(undefined);
+    setReview(false);
+  }
   return (
     <>
       <Heading
         title="Cờ rủi ro"
-        sub="Danh sách và chi tiết chỉ đọc từ GET fraud-flags."
+        sub="Tra cứu trạng thái cờ và kết quả thẩm định."
       />
       <Panel title="Bộ lọc">
         <Select
@@ -607,7 +635,7 @@ function FraudRead({ user, client }: { user: User; client: ApiClient }) {
           onChange={(value) => {
             setStatus(fraudStatuses.find((item) => item === value));
             setPage(0);
-            setSelectedId(null);
+            select(null);
           }}
           options={[
             { value: "ALL", label: "Tất cả" },
@@ -621,7 +649,7 @@ function FraudRead({ user, client }: { user: User; client: ApiClient }) {
           onChange={(value) => {
             setSeverity(fraudSeverities.find((item) => item === value));
             setPage(0);
-            setSelectedId(null);
+            select(null);
           }}
           options={[
             { value: "ALL", label: "Tất cả" },
@@ -639,10 +667,7 @@ function FraudRead({ user, client }: { user: User; client: ApiClient }) {
             <ul>
               {list.data.items.map((item) => (
                 <li key={item.flagId}>
-                  <Button
-                    type="link"
-                    onClick={() => setSelectedId(item.flagId)}
-                  >
+                  <Button type="link" onClick={() => select(item.flagId)}>
                     #{item.flagId}
                   </Button>{" "}
                   · {item.rule.code} · {item.severity} · {item.status}
@@ -652,12 +677,21 @@ function FraudRead({ user, client }: { user: User; client: ApiClient }) {
           ) : (
             <p>Không có cờ rủi ro trong phạm vi được phép.</p>
           ))}
-        <Button disabled={!page} onClick={() => setPage(page - 1)}>
+        <Button
+          disabled={!page}
+          onClick={() => {
+            select(null);
+            setPage(page - 1);
+          }}
+        >
           Trước
         </Button>
         <Button
           disabled={!list.data || list.data.page.last}
-          onClick={() => setPage(page + 1)}
+          onClick={() => {
+            select(null);
+            setPage(page + 1);
+          }}
         >
           Sau
         </Button>
@@ -685,9 +719,52 @@ function FraudRead({ user, client }: { user: User; client: ApiClient }) {
                 label: "Correlation ID",
                 children: selected.correlationId,
               },
+              ...(selected.reviewedBy
+                ? [
+                    {
+                      key: "reviewer",
+                      label: "Người thẩm định",
+                      children: selected.reviewedBy.displayName,
+                    },
+                  ]
+                : []),
+              ...(selected.reviewedAt
+                ? [
+                    {
+                      key: "reviewed",
+                      label: "Thẩm định lúc",
+                      children: date(selected.reviewedAt),
+                    },
+                  ]
+                : []),
+              ...(selected.decision
+                ? [
+                    {
+                      key: "decision",
+                      label: "Quyết định",
+                      children: selected.decision,
+                    },
+                  ]
+                : []),
             ]}
           />
-          <Button disabled>Quyết định review · chờ task ghi</Button>
+          {mayReview && isReviewable(selected) && (
+            <Button type="primary" onClick={() => setReview(true)}>
+              Thẩm định cờ
+            </Button>
+          )}
+          {mayReview && review && (
+            <FraudReviewDialog
+              flag={selected}
+              client={client}
+              csrf={csrf}
+              onClose={() => setReview(false)}
+              onStatus={(current) => {
+                setUpdated(current);
+                void list.refetch();
+              }}
+            />
+          )}
         </Panel>
       )}
     </>
@@ -935,7 +1012,12 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
             />
           )}
           {section === "risk" && mayFraud && (
-            <FraudRead user={user} client={client} />
+            <FraudRead
+              key={staffKey(user).join("|")}
+              user={user}
+              client={client}
+              csrf={auth.session.csrfToken}
+            />
           )}
           {section === "audit" && mayAudit && (
             <AuditRead user={user} client={client} ending={ending} />

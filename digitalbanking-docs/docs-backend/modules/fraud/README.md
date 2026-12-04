@@ -50,3 +50,5 @@ Fraud cung cấp `fraud.api.FraudEvaluation` cho Transfer. `JdbcFraudEvaluation`
 | [BE-FRD-01 — Báo cáo Kiểm chứng](BE-FRD-01-verification-report.md) | Kết quả kiểm chứng 45 tests (unit, MapStruct, Bean Validation, JPA CRUD và `FOR UPDATE NOWAIT` concurrency trên PostgreSQL 16 Testcontainers). | Component Verified |
 | [BE-AI-01 — Nghiên cứu Khả thi AI/ML Hỗ trợ Fraud](BE-AI-01-fraud-feasibility.md) | Khung đánh giá thử nghiệm offline trên dữ liệu synthetic (ngoài luồng hạch toán `T2` của MVP). | Hoàn thành thiết kế |
 | [BE-AI-01 — Báo cáo Kiểm chứng](BE-AI-01-verification-report.md) | Ma trận đánh giá nghiên cứu offline `BE-AI-01`. | Planned (Ngoài phạm vi MVP) |
+
+VP-17 sửa mapper của đường khóa review để đọc được `matched_value` SQL NULL trên cờ hợp lệ. Giữ khóa NOWAIT, giải quyết xung đột terminal và audit cùng transaction. [Phiếu VP-17](../../../integration-e2e-audit/evidence/VP-17/2026-12-04-222346-470e62a/run.md).

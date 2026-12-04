@@ -100,3 +100,7 @@ Người phụ trách FE yêu cầu ưu tiên `docs-common` và kết quả `dev
 ## VP-14 ngày 04/12/2026
 
 VP-14 nối hai điểm tra cứu chỉ đọc: chi tiết account từ danh sách exact-ID và giao dịch theo reference từ menu staff. Auditor có quyền account và transfer, giữ giới hạn profile theo DEC-INT-008. GAP-03 và quyền profile còn theo VP-23. [Phiếu VP-14](../../integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).
+
+## VP-17 ngày 04/12/2026
+
+VP-17 nối Operations review ALLOW/BLOCK/ESCALATE/CLOSE qua API v1. Admin/Auditor đọc. Khi 409 hoặc mất response, đọc lại theo reference/rule trước khi tiếp tục. BLOCK chỉ áp lên cờ và không đảo giao dịch. Modal giữ notes trong bộ nhớ, API không hiển thị notes. [Phiếu VP-17](../../integration-e2e-audit/evidence/VP-17/2026-12-04-222346-470e62a/run.md).
