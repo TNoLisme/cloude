@@ -189,6 +189,46 @@ class SafeJsonLogEncoderTest {
         assertThat(fields).doesNotContainKeys("password", "customerName", "message");
     }
 
+    @Test
+    void smsFailureEventsKeepOnlyBoundedDeliveryFacts() throws Exception {
+        var worker = capture("com.simulatedbank.banking.notification.application.NotificationOutboxWorker",
+                logger -> logger.atWarn()
+                        .addKeyValue("notification_id", 9L)
+                        .addKeyValue("challenge_id", 8L)
+                        .addKeyValue("attempt", 5)
+                        .addKeyValue("channel", "SMS")
+                        .addKeyValue("reason_code", "GATEWAY_TIMEOUT")
+                        .addKeyValue("failure_code", "DELIVERY_EXHAUSTED")
+                        .addKeyValue("outcome", "FAILED")
+                        .addKeyValue("correlation_id", "vp20-worker")
+                        .addKeyValue("destination", "0900000011")
+                        .setCause(new IllegalStateException("provider body"))
+                        .log("NOTIFICATION_DELIVERY_FAILED"));
+        assertThat(encode(worker)).containsEntry("event", "NOTIFICATION_DELIVERY_FAILED")
+                .containsEntry("notification_id", 9).containsEntry("attempt", 5).containsEntry("channel", "SMS")
+                .containsEntry("reason_code", "GATEWAY_TIMEOUT").containsEntry("failure_code", "DELIVERY_EXHAUSTED")
+                .containsEntry("outcome", "FAILED").containsEntry("correlation_id", "vp20-worker")
+                .doesNotContainKeys("challenge_id", "destination", "exception_type", "message");
+
+        var otp = capture("com.simulatedbank.banking.identity.application.OtpDispatchService",
+                logger -> logger.atWarn()
+                        .addKeyValue("challenge_id", 8L)
+                        .addKeyValue("attempt", 1)
+                        .addKeyValue("channel", "SMS")
+                        .addKeyValue("reason_code", "TIMEOUT")
+                        .addKeyValue("outcome", "RETRYABLE")
+                        .addKeyValue("correlation_id", "vp20-otp")
+                        .addKeyValue("challengeRef", "opaque proof")
+                        .addKeyValue("otp", "812345")
+                        .addKeyValue("payload", "provider body")
+                        .log("OTP_DELIVERY_FAILED"));
+        assertThat(encode(otp)).containsEntry("event", "OTP_DELIVERY_FAILED")
+                .containsEntry("challenge_id", 8).containsEntry("attempt", 1).containsEntry("channel", "SMS")
+                .containsEntry("reason_code", "TIMEOUT").containsEntry("outcome", "RETRYABLE")
+                .containsEntry("correlation_id", "vp20-otp")
+                .doesNotContainKeys("notification_id", "challengeRef", "otp", "payload", "message");
+    }
+
     private static ILoggingEvent capture(String loggerName, Consumer<Logger> action) {
         Logger logger = (Logger) LoggerFactory.getLogger(loggerName);
         ListAppender<ILoggingEvent> appender = new ListAppender<>();

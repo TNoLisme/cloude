@@ -1,0 +1,1137 @@
+{
+  "counts": {
+    "tests": 248,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "applicationMustNotDependOnOutboundAdapters",
+          "seconds": 2.56
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.01
+        },
+        {
+          "name": "externalModulesMustNotImportAuditInternals",
+          "seconds": 0.214
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "commonMustNotDependOnBusinessModules",
+          "seconds": 0.038
+        },
+        {
+          "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+          "seconds": 0.004
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.005
+        },
+        {
+          "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+          "seconds": 0.007
+        },
+        {
+          "name": "modulesMustBeFreeOfCycles",
+          "seconds": 0.284
+        },
+        {
+          "name": "customerApiMustNotExposeEntitiesOrInternals",
+          "seconds": 0.002
+        },
+        {
+          "name": "customerInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.065
+        },
+        {
+          "name": "customerMustNotReachCrossModuleInternals",
+          "seconds": 0.008
+        },
+        {
+          "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.004
+        },
+        {
+          "name": "accountApiMustDependOnJdkOrCommonOnly",
+          "seconds": 0.002
+        },
+        {
+          "name": "accountInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.081
+        },
+        {
+          "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.003
+        },
+        {
+          "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+          "seconds": 0.014
+        },
+        {
+          "name": "customerApiMustNotCarryTextualPiiFields",
+          "seconds": 0.007
+        },
+        {
+          "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+          "seconds": 0.019
+        },
+        {
+          "name": "adminInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.074
+        },
+        {
+          "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+          "seconds": 0.003
+        },
+        {
+          "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+          "seconds": 0.002
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "workflowEventKeepsOnlyBoundedKeys()",
+          "seconds": 0.114
+        },
+        {
+          "name": "nonCatalogActionAndEntityAreDropped()",
+          "seconds": 0.003
+        },
+        {
+          "name": "smsFailureEventsKeepOnlyBoundedDeliveryFacts()",
+          "seconds": 0.012
+        },
+        {
+          "name": "writeFailureFactKeepsOnlyBoundedFailureFields()",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminAuditFactIsSerializedWithAllowlistedFieldsOnly()",
+          "seconds": 0.002
+        },
+        {
+          "name": "workflowUnboundedOrSecretLookingValuesAreDropped()",
+          "seconds": 0.002
+        },
+        {
+          "name": "workflowLoggerWithAnotherMessageStaysGeneric()",
+          "seconds": 0.002
+        },
+        {
+          "name": "nonAuditLoggerNeverEmitsKeyValuesOrRawMessage()",
+          "seconds": 0.002
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest",
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "exhaustingOtpAttemptsLocksProofAndCorrectOtpCannotIssueSessionAfterwards()",
+          "seconds": 7.269
+        },
+        {
+          "name": "[1] expire=false",
+          "seconds": 3.381
+        },
+        {
+          "name": "[2] expire=true",
+          "seconds": 8.143
+        },
+        {
+          "name": "gatewayFailureCannotIssueSessionOrAuthorizeCapturedUndeliveredProof()",
+          "seconds": 4.942
+        },
+        {
+          "name": "deviceStorageFailureFailsClosedWithoutSessionOrChallengeAndCanRetry()",
+          "seconds": 4.093
+        },
+        {
+          "name": "purposeAndMethodMismatchUnknownAndMalformedProofNeverIssueSession()",
+          "seconds": 4.143
+        },
+        {
+          "name": "copiedTrustedIdFingerprintAndUserAgentNeverBypassMfaOrChangeForeignDevice()",
+          "seconds": 6.419
+        },
+        {
+          "name": "proofsCannotBeSubstitutedBetweenDistinctAttemptsOrUsersAndHeadersCannotChooseActor()",
+          "seconds": 8.788
+        },
+        {
+          "name": "passwordOnlyAlwaysRequiresMfaAndChallengeCannotAuthenticateProtectedApi()",
+          "seconds": 2.38
+        },
+        {
+          "name": "successfulMfaDoesNotGrantOrExtendPersistedTrustEvenForPreviouslyTrustedMetadata()",
+          "seconds": 4.841
+        },
+        {
+          "name": "repetition 1 of 3",
+          "seconds": 7.934
+        },
+        {
+          "name": "repetition 2 of 3",
+          "seconds": 7.262
+        },
+        {
+          "name": "repetition 3 of 3",
+          "seconds": 7.969
+        },
+        {
+          "name": "wrongOtpCommitsOnlyFailedAttemptAndCanThenSucceedWithOriginalProof()",
+          "seconds": 4.042
+        },
+        {
+          "name": "accountTemporarilyOrPermanentlyLockedAfterPasswordCannotCompleteMfa()",
+          "seconds": 3.976
+        },
+        {
+          "name": "deviceRevokedBetweenPasswordAndMfaCannotCompleteOrBeReactivatedByMetadata()",
+          "seconds": 4.868
+        },
+        {
+          "name": "primaryMfaIssuanceCommitsDeviceBeforeOwnChallengeInsideAmbientTransaction()",
+          "seconds": 3.184
+        },
+        {
+          "name": "accountDisabledAfterPasswordCannotCompleteMfa()",
+          "seconds": 3.149
+        },
+        {
+          "name": "insertSessionFailureRollsVerificationConsumptionLoginAndDeviceSeenBackThenSameProofCanRetry()",
+          "seconds": 4.05
+        },
+        {
+          "name": "unknownAndForeignReferencesWithoutFingerprintNeverAssociateAnotherUsersDevice()",
+          "seconds": 6.413
+        },
+        {
+          "name": "sessionAssociatedWithDeviceIsRejectedOnLaterRequestsAfterDatabaseRevocation()",
+          "seconds": 3.325
+        },
+        {
+          "name": "expiredProofIsDeniedWithoutSession()",
+          "seconds": 2.425
+        },
+        {
+          "name": "eachC2AuditFailureRollsBackAnActuallyInsertedSessionAndAllowsSameProofRetry()",
+          "seconds": 9.872
+        },
+        {
+          "name": "repetition 1 of 3",
+          "seconds": 6.172
+        },
+        {
+          "name": "repetition 2 of 3",
+          "seconds": 6.137
+        },
+        {
+          "name": "repetition 3 of 3",
+          "seconds": 5.88
+        },
+        {
+          "name": "otpReturnsExactAuthResponseAndConsumesProofInSamePersistedSessionDeviceBoundary()",
+          "seconds": 3.24
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "t17_t1RollbackRestoresPreConsumptionState()",
+          "seconds": 3.292
+        },
+        {
+          "name": "t01_issuePersistsChallengeWithBindingTtlAndAudit()",
+          "seconds": 2.405
+        },
+        {
+          "name": "t15_consumeExpiredReturns410AndExpires()",
+          "seconds": 3.207
+        },
+        {
+          "name": "t09_verifyWithWrongPurposeIsMismatch()",
+          "seconds": 2.396
+        },
+        {
+          "name": "t18_consumeWithoutTransactionFailsFast()",
+          "seconds": 3.222
+        },
+        {
+          "name": "t06_maxAttemptsLocksChallenge()",
+          "seconds": 6.398
+        },
+        {
+          "name": "t23_otpSecretsNeverLeakThroughLogsOrDb()",
+          "seconds": 3.181
+        },
+        {
+          "name": "t16_consumeIsSingleUse()",
+          "seconds": 3.152
+        },
+        {
+          "name": "t03_duplicateStepUpIssueReturnsSameChallenge()",
+          "seconds": 3.165
+        },
+        {
+          "name": "t19_concurrentConsumeOnlyOneWins()",
+          "seconds": 3.224
+        },
+        {
+          "name": "t07_expiredOtpRejectedAndTransitionPersisted()",
+          "seconds": 2.404
+        },
+        {
+          "name": "t10_foreignUserVerifyIsNotFound()",
+          "seconds": 2.389
+        },
+        {
+          "name": "t08_verifyingConsumedChallengeIsRejected()",
+          "seconds": 3.198
+        },
+        {
+          "name": "t04_wrongOtpRejectedAndCounted()",
+          "seconds": 3.197
+        },
+        {
+          "name": "t05_correctOtpOnFinalAttemptVerifies()",
+          "seconds": 6.365
+        },
+        {
+          "name": "t11_consumeUnverifiedReturnsStepUpRequiredWithChallenge()",
+          "seconds": 2.396
+        },
+        {
+          "name": "t22_consumedAfterExpiryIsImpossible()",
+          "seconds": 3.172
+        },
+        {
+          "name": "t21_concurrentVerifyAndConsumeStayConsistent()",
+          "seconds": 3.18
+        },
+        {
+          "name": "t13_consumeForeignUserAndLockedRejected()",
+          "seconds": 3.176
+        },
+        {
+          "name": "t20_concurrentWrongVerifiesCannotBypassMaxAttempts()",
+          "seconds": 5.902
+        },
+        {
+          "name": "t12_consumeWithBindingMismatchRejected()",
+          "seconds": 3.223
+        },
+        {
+          "name": "t02_invalidIssueContextRejected()",
+          "seconds": 1.611
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "throwingTimeoutDoesNotExposeProviderMessageOrAutomaticallyRetry()",
+          "seconds": 1.639
+        },
+        {
+          "name": "timeout fails closed without retry",
+          "seconds": 1.641
+        },
+        {
+          "name": "unavailable fails closed without retry",
+          "seconds": 1.585
+        },
+        {
+          "name": "throttled fails closed without retry",
+          "seconds": 1.584
+        },
+        {
+          "name": "rejected fails closed without retry",
+          "seconds": 1.636
+        },
+        {
+          "name": "invalid fails closed without retry",
+          "seconds": 1.591
+        },
+        {
+          "name": "null-result fails closed without retry",
+          "seconds": 1.599
+        },
+        {
+          "name": "contradictory fails closed without retry",
+          "seconds": 1.609
+        },
+        {
+          "name": "missing-failure fails closed without retry",
+          "seconds": 1.577
+        },
+        {
+          "name": "missing-outcome fails closed without retry",
+          "seconds": 1.656
+        },
+        {
+          "name": "acceptedDeliverySeesCommittedRowOutsideTransactionThenMarksSentAndWipesOtp()",
+          "seconds": 2.555
+        },
+        {
+          "name": "throwingC2AuditRollsBackInsertAndNeverCallsGateway()",
+          "seconds": 1.728
+        },
+        {
+          "name": "throwingVerificationC2AuditRollsBackStateAndAllowsSafeRetry()",
+          "seconds": 3.487
+        },
+        {
+          "name": "connectionRefusedCancelsTheGenerationBeforeAFreshDispatch()",
+          "seconds": 2.451
+        },
+        {
+          "name": "acknowledgementAndInvalidationUnavailableKeepCreatedAndFailClosed()",
+          "seconds": 2.412
+        },
+        {
+          "name": "concurrentExpiryWorkersRecoverCommittedRowsWithoutRedelivery()",
+          "seconds": 3.257
+        },
+        {
+          "name": "acceptedCodeVerifiesOnlyOnceUnderConcurrentVerificationAndCannotReplay()",
+          "seconds": 5.117
+        },
+        {
+          "name": "missingProductionGatewayFailsClosedWithoutInventingSuccess()",
+          "seconds": 1.766
+        },
+        {
+          "name": "expiryRecoveryExpiresOnlyUnconsumedActiveChallengesWithoutSendingAnything()",
+          "seconds": 8.105
+        },
+        {
+          "name": "repeatedRequestReturnsSameSentChallengeWithoutAnotherExternalInvocation()",
+          "seconds": 2.393
+        },
+        {
+          "name": "concurrentRequestsShareOneCommittedRowAndOneExternalInvocation()",
+          "seconds": 2.414
+        },
+        {
+          "name": "expiryWhileProviderIsInFlightPreventsSentAcknowledgementAndVerification()",
+          "seconds": 1.595
+        },
+        {
+          "name": "ambientCallerRollbackDoesNotUndoOwnChallengeAndGatewayRunsOutsideCallerTransaction()",
+          "seconds": 1.634
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "tests": 70,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "tRec01RestartsAfterT1AndProcessesOnlyAfterClaimCommit()",
+          "seconds": 0.883
+        },
+        {
+          "name": "committedTransferAndLedgerRejectDirectMutationAndKeepReplay()",
+          "seconds": 0.511
+        },
+        {
+          "name": "fraudIsMandatoryAndAuditLockIsTheFinalSqlPhase()",
+          "seconds": 0.683
+        },
+        {
+          "name": "tenConcurrentHttpRequestsKeepOneIntentAndReplayTheOriginalReceipt()",
+          "seconds": 0.688
+        },
+        {
+          "name": "readsExactDurableResponseAfterCommitAcknowledgementFails()",
+          "seconds": 0.468
+        },
+        {
+          "name": "oppositePairsAndIndependentTransfersSettleTogether()",
+          "seconds": 0.904
+        },
+        {
+          "name": "fraudRaceSerializesT1AndT2AndKeepsAuditGroupsContiguous()",
+          "seconds": 1.217
+        },
+        {
+          "name": "creditZeroRowsRollsBackMoneySavepointAndCommitsProcessingFailure()",
+          "seconds": 0.499
+        },
+        {
+          "name": "fraudCountAndT1UseTheSameCustomerGuardAcrossOverlappingTransactions()",
+          "seconds": 0.996
+        },
+        {
+          "name": "terminalUsesOneClockAcrossCutoverAndRejectsClockRegression()",
+          "seconds": 0.672
+        },
+        {
+          "name": "commitsMoneyLedgerBothScopesAuditAndOutboxThenReplaysExactBody()",
+          "seconds": 0.598
+        },
+        {
+          "name": "[1] metricsFail=false",
+          "seconds": 0.491
+        },
+        {
+          "name": "[2] metricsFail=true",
+          "seconds": 0.494
+        },
+        {
+          "name": "fraudBudgetExpirationRollsBackFlagsWhileT2StillHasTime()",
+          "seconds": 1.687
+        },
+        {
+          "name": "[1] phase=C2",
+          "seconds": 0.508
+        },
+        {
+          "name": "[2] phase=C1",
+          "seconds": 0.497
+        },
+        {
+          "name": "[3] phase=BLOCK",
+          "seconds": 0.516
+        },
+        {
+          "name": "[1] amount=10000000.00",
+          "seconds": 0.371
+        },
+        {
+          "name": "[2] amount=49999999.99",
+          "seconds": 2.055
+        },
+        {
+          "name": "[3] amount=50000000.00",
+          "seconds": 2.221
+        },
+        {
+          "name": "[4] amount=50000000.01",
+          "seconds": 0.25
+        },
+        {
+          "name": "tRec03LogsOnlyAllowlistedIncidentDetails()",
+          "seconds": 0.356
+        },
+        {
+          "name": "differentSourceAccountsCompeteForSharedCustomerDailyBudget()",
+          "seconds": 0.639
+        },
+        {
+          "name": "fraudC3DenyAndConflictKeepResponseUnderAuditFailure()",
+          "seconds": 0.736
+        },
+        {
+          "name": "creditAbortMarkerSurvivesRestartBeforeTfailEvenForFreshIntent()",
+          "seconds": 0.467
+        },
+        {
+          "name": "fraudOverlapFailsClosedAndLeavesDurableIntentPending()",
+          "seconds": 0.321
+        },
+        {
+          "name": "[1] funded=10",
+          "seconds": 3.852
+        },
+        {
+          "name": "[2] funded=20",
+          "seconds": 4.74
+        },
+        {
+          "name": "[1] defect=partial-ledger",
+          "seconds": 0.386
+        },
+        {
+          "name": "[2] defect=mismatch-limit",
+          "seconds": 0.396
+        },
+        {
+          "name": "[3] defect=missing-audit",
+          "seconds": 0.568
+        },
+        {
+          "name": "[4] defect=unsafe-response",
+          "seconds": 0.47
+        },
+        {
+          "name": "[5] defect=db-read",
+          "seconds": 2.422
+        },
+        {
+          "name": "[6] defect=unknown-mode",
+          "seconds": 0.417
+        },
+        {
+          "name": "refusesToClaimBusyTransferRow()",
+          "seconds": 0.419
+        },
+        {
+          "name": "[1] failure=ACCOUNT_INACTIVE",
+          "seconds": 0.448
+        },
+        {
+          "name": "[2] failure=ACCOUNT_NOT_FOUND",
+          "seconds": 0.469
+        },
+        {
+          "name": "[3] failure=INSUFFICIENT_BALANCE",
+          "seconds": 0.494
+        },
+        {
+          "name": "[4] failure=LIMIT_EXCEEDED",
+          "seconds": 0.477
+        },
+        {
+          "name": "retriesWholeTransactionOnlyAfterConfirmedDeadlockRollback()",
+          "seconds": 0.549
+        },
+        {
+          "name": "configuredDemoStaffCanCompleteLoginWithoutACustomerRow()",
+          "seconds": 3.589
+        },
+        {
+          "name": "loginResendUsesCurrentContactAndOnlyAcknowledgedCodeCanCreateSession()",
+          "seconds": 8.605
+        },
+        {
+          "name": "stepUpFailsClosedThenDeliversOutboxUsingContactAtSendTime()",
+          "seconds": 3.383
+        },
+        {
+          "name": "fraudRollbackOnlyCannotFailOpen()",
+          "seconds": 0.368
+        },
+        {
+          "name": "fraudExplicitBlockReleasesReservationAndReplays422()",
+          "seconds": 0.562
+        },
+        {
+          "name": "tRec04SkipsBusyGuardAndRowAndOnlyOneWorkerProcesses()",
+          "seconds": 0.614
+        },
+        {
+          "name": "[1] observed=4",
+          "seconds": 0.674
+        },
+        {
+          "name": "[2] observed=5",
+          "seconds": 0.671
+        },
+        {
+          "name": "[3] observed=6",
+          "seconds": 0.73
+        },
+        {
+          "name": "fraudCutoverUsesRuleVersionAndWindowAcrossVietnamMidnight()",
+          "seconds": 0.652
+        },
+        {
+          "name": "tRec02RepairsFromCommittedProvidersAndOriginalReceiptWithoutReposting()",
+          "seconds": 0.644
+        },
+        {
+          "name": "staleFenceAndExpiredLeaseAreRejectedAndRecoveryJoinsCaller()",
+          "seconds": 0.478
+        },
+        {
+          "name": "tRec04RestartQuarantinesAnExpiredClaimAndRejectsTheOldWorker()",
+          "seconds": 0.409
+        },
+        {
+          "name": "duplicateExecutorAndHttpRetryNeverWriteTwice()",
+          "seconds": 0.534
+        },
+        {
+          "name": "[1] phase=debit",
+          "seconds": 0.472
+        },
+        {
+          "name": "[2] phase=credit",
+          "seconds": 0.48
+        },
+        {
+          "name": "[3] phase=ledgerFirst",
+          "seconds": 0.482
+        },
+        {
+          "name": "[4] phase=ledgerSecond",
+          "seconds": 0.44
+        },
+        {
+          "name": "[5] phase=ledgerDuplicate",
+          "seconds": 0.451
+        },
+        {
+          "name": "[6] phase=ledgerReadback",
+          "seconds": 0.45
+        },
+        {
+          "name": "[7] phase=usage",
+          "seconds": 0.494
+        },
+        {
+          "name": "[8] phase=terminal",
+          "seconds": 0.439
+        },
+        {
+          "name": "[9] phase=outbox",
+          "seconds": 0.451
+        },
+        {
+          "name": "[10] phase=audit",
+          "seconds": 0.44
+        },
+        {
+          "name": "customerGuardTimeoutBeforeClaimRecoversOriginalIntent()",
+          "seconds": 2.539
+        },
+        {
+          "name": "invalidTerminalTtlRollsBackAndSmallerTtlRetainsInitialExpiry()",
+          "seconds": 0.41
+        },
+        {
+          "name": "connectionLostBeforeCommitLeavesNoOutcomeEvidenceAndDoesNotRetry()",
+          "seconds": 0.332
+        },
+        {
+          "name": "[1] rejectTfailAudit=false",
+          "seconds": 0.393
+        },
+        {
+          "name": "[2] rejectTfailAudit=true",
+          "seconds": 0.355
+        },
+        {
+          "name": "accountLockTimeoutIsBoundedAndLeavesNonterminalIntent()",
+          "seconds": 4.377
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.adapter.out.persistence.NotificationJpaRepositoryIT",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "JPA Entity correctly persists and maps JSONB, enums, timestamps, and lease fields on PostgreSQL",
+          "seconds": 1.487
+        },
+        {
+          "name": "JPA query methods findByCustomerId, findByTransferId, and countByStatusIn operate correctly",
+          "seconds": 0.037
+        },
+        {
+          "name": "JPA entity persists nullable fields and respects transaction rollback",
+          "seconds": 0.014
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.adapter.out.persistence.NotificationMapperTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "MapStruct maps between NotificationEntity and NotificationItem bidirectionally",
+          "seconds": 0.003
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.application.NotificationConfigurationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "1. In default profile without explicit opt-in, simulator gateway and worker are NOT registered (fail-closed)",
+          "seconds": 0.238
+        },
+        {
+          "name": "An existing delivery port wins over the simulator profile",
+          "seconds": 0.01
+        },
+        {
+          "name": "3. Explicit simulator profile opt-in registers simulator gateway and activates worker with isSimulator=true",
+          "seconds": 0.008
+        },
+        {
+          "name": "A direct delivery port provider creates a worker without a simulator",
+          "seconds": 0.008
+        },
+        {
+          "name": "4. Explicit property opt-in registers simulator gateway and activates worker with isSimulator=true",
+          "seconds": 0.007
+        },
+        {
+          "name": "An existing delivery port wins over the simulator property",
+          "seconds": 0.008
+        },
+        {
+          "name": "2. In explicit prod profile without real gateway, simulator and worker are NOT registered",
+          "seconds": 0.008
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.application.NotificationContextHandoffTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "explicitHandoffBindsAndClearsContextOnWorkerThread()",
+          "seconds": 0.002
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.application.NotificationOutboxMetricsTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "recordsOnlyFixedCardinalitySafeOutboxMetrics()",
+          "seconds": 0.004
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "4. Stale worker completion rejected",
+          "seconds": 1.48
+        },
+        {
+          "name": "3. Lease expiry allows reclaim by another worker",
+          "seconds": 0.01
+        },
+        {
+          "name": "1. T2 rollback leaves zero notification rows",
+          "seconds": 0.007
+        },
+        {
+          "name": "13. Repeated worker crash and lease expiry exceeding maxAttempts marks row FAILED and stops re-delivery",
+          "seconds": 0.018
+        },
+        {
+          "name": "6. Gateway failure schedules retry with safe failure code",
+          "seconds": 0.012
+        },
+        {
+          "name": "14. deliverItem rejects invocation when caller transaction is active and holding database lock",
+          "seconds": 0.021
+        },
+        {
+          "name": "11. No OTP plaintext or raw credentials in payload, log or DB",
+          "seconds": 0.007
+        },
+        {
+          "name": "8. Success then crash before SENT can duplicate; proves at-least-once duplicate window",
+          "seconds": 0.012
+        },
+        {
+          "name": "10. No transfer or ledger mutation on T3 failure",
+          "seconds": 0.012
+        },
+        {
+          "name": "5. Gateway success marks SENT with sent_at and clears lease",
+          "seconds": 0.009
+        },
+        {
+          "name": "7. Retry reaches FAILED at configured max attempts",
+          "seconds": 0.014
+        },
+        {
+          "name": "9. Batch bound is strictly respected",
+          "seconds": 0.017
+        },
+        {
+          "name": "2. Two PostgreSQL connections cannot claim same active row (FOR UPDATE SKIP LOCKED)",
+          "seconds": 0.019
+        },
+        {
+          "name": "Worker records fixed-cardinality delivery metrics",
+          "seconds": 0.012
+        },
+        {
+          "name": "12. Worker rejects invocation from an active caller transaction",
+          "seconds": 0.011
+        },
+        {
+          "name": "Worker delivery does not inherit request context from caller thread",
+          "seconds": 0.01
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest",
+      "tests": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "rejectsSensitiveTopLevelTemplateCode()",
+          "seconds": 0.0
+        },
+        {
+          "name": "Negative fee is rejected",
+          "seconds": 0.0
+        },
+        {
+          "name": "Invalid types for specific fields (amount, currency) are rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "Notice payloadMasked is unmodifiable and prevents direct modification",
+          "seconds": 0.001
+        },
+        {
+          "name": "Nested structures (maps, lists) in payload values are rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "[1] account=123456789012*",
+          "seconds": 0.001
+        },
+        {
+          "name": "[2] account=*123456789012",
+          "seconds": 0.0
+        },
+        {
+          "name": "[3] account=1234 5678 9012*",
+          "seconds": 0.0
+        },
+        {
+          "name": "Arbitrary unapproved free-text keys are rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "[1] email=customer@example.com",
+          "seconds": 0.001
+        },
+        {
+          "name": "[2] email=test.user@bank.com",
+          "seconds": 0.001
+        },
+        {
+          "name": "[1] phone=+84912345678",
+          "seconds": 0.001
+        },
+        {
+          "name": "[2] phone=0912345678",
+          "seconds": 0.0
+        },
+        {
+          "name": "[3] phone=84901234567",
+          "seconds": 0.001
+        },
+        {
+          "name": "Valid transfer notice with masked fields passes validation",
+          "seconds": 0.0
+        },
+        {
+          "name": "Negative or zero amount is rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "[1] fullAccount=123456789012",
+          "seconds": 0.001
+        },
+        {
+          "name": "[2] fullAccount=0123456789",
+          "seconds": 0.0
+        },
+        {
+          "name": "[3] fullAccount=9876543210123456",
+          "seconds": 0.0
+        },
+        {
+          "name": "[4] fullAccount=1234 5678 9012",
+          "seconds": 0.0
+        },
+        {
+          "name": "[5] fullAccount=1234-5678-9012",
+          "seconds": 0.001
+        },
+        {
+          "name": "[6] fullAccount=9876 5432 1012 3456",
+          "seconds": 0.0
+        },
+        {
+          "name": "[1] sensitiveKey=otp",
+          "seconds": 0.001
+        },
+        {
+          "name": "[2] sensitiveKey=password",
+          "seconds": 0.0
+        },
+        {
+          "name": "[3] sensitiveKey=pin",
+          "seconds": 0.0
+        },
+        {
+          "name": "[4] sensitiveKey=token",
+          "seconds": 0.001
+        },
+        {
+          "name": "[5] sensitiveKey=secret",
+          "seconds": 0.0
+        },
+        {
+          "name": "[6] sensitiveKey=session",
+          "seconds": 0.001
+        },
+        {
+          "name": "[7] sensitiveKey=authorization",
+          "seconds": 0.0
+        },
+        {
+          "name": "Email embedded with prefix or suffix in payload values is rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "Invalid outcome, channel, or transferId in payload is rejected",
+          "seconds": 0.0
+        },
+        {
+          "name": "Null or blank correlationId is rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "Null channel or templateCode is rejected",
+          "seconds": 0.0
+        },
+        {
+          "name": "rejectsAccountLikeValuesInReferenceAndTemplateFields()",
+          "seconds": 0.001
+        },
+        {
+          "name": "rejectsNonVndNonFiniteAndInvalidTimeValues()",
+          "seconds": 0.001
+        },
+        {
+          "name": "Phone embedded with prefix or suffix in payload values is rejected",
+          "seconds": 0.0
+        },
+        {
+          "name": "[1] currency=USD",
+          "seconds": 0.001
+        },
+        {
+          "name": "[2] currency=EUR",
+          "seconds": 0.0
+        },
+        {
+          "name": "[3] currency=vnd",
+          "seconds": 0.0
+        },
+        {
+          "name": "[4] currency= VND ",
+          "seconds": 0.0
+        },
+        {
+          "name": "[5] currency=JPY",
+          "seconds": 0.0
+        },
+        {
+          "name": "Caller mutation of payload map after TransferNotice construction cannot alter enqueued notice",
+          "seconds": 0.0
+        },
+        {
+          "name": "Zero or negative customerId is rejected",
+          "seconds": 0.0
+        },
+        {
+          "name": "Null customerId is rejected",
+          "seconds": 0.001
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.domain.NotificationRetryPolicyTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "Initial retry calculates backoff deterministically",
+          "seconds": 0.001
+        },
+        {
+          "name": "Next status becomes FAILED when retry count reaches or exceeds max attempts",
+          "seconds": 0.001
+        },
+        {
+          "name": "Safe internal failure codes do not expose provider details",
+          "seconds": 0.0
+        }
+      ]
+    }
+  ]
+}

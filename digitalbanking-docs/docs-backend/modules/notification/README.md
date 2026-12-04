@@ -5,6 +5,8 @@
 > **Phiên bản:** 1.0
 > **Ngày cập nhật:** 18/11/2026
 > **Trạng thái:** OTP qua adapter SMS, contact Customer và outbox T2/T3 đã được kiểm chứng trong [BE-INT-08](../../workofteam/integration%20modules/BE-INT-08-verification.md).
+
+Tra lỗi gửi SMS và đối chiếu outbox theo [quy trình quan sát lỗi gửi](BE-NOT-01-transactional-outbox.md#quan-sát-lỗi-gửi). Mỗi sự kiện dùng các trường giới hạn theo catalog và giữ correlation của transfer hoặc OTP.
 > **Owner:** Thịnh
 > **Phối hợp / Reviewer:** Vũ (`transfer`), Đạt (`identity`, `customer`), Phương (`common`), Thắng (`FE`)
 > **Nguồn tham chiếu:** [[digitalbanking-docs/docs-common/03. SRS.md]] (FR-041..043, NFR-008, AC-025), [[digitalbanking-docs/docs-common/04. Database design & analysis.md]] (§4.7.3), [[digitalbanking-docs/docs-common/06. System architecture.md]] (§6.2, §7.5, §10), [[digitalbanking-docs/docs-common/design/02. consistency-concurrency.md]] (§5.4, §10.4, Phụ lục A.10, A.13, B.6), [[digitalbanking-docs/docs-common/design/05. Modules contract.md]] (§11.3), [[digitalbanking-docs/docs-backend/modules/_overview/09-notification.md]], [[DECISIONS.md]] (`DEC-COM-001`, `DEC-ID-006`, `DEC-TRF-011`)

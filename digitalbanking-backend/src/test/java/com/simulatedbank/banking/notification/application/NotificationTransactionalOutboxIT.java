@@ -225,7 +225,7 @@ class NotificationTransactionalOutboxIT {
     }
 
     @Test
-    @DisplayName("4. Stale worker completion rejected")
+    @DisplayName("4. Expired or reclaimed workers cannot send or mark completion")
     void staleWorkerCompletionRejected() {
         TransferNotice notice = createNotice(1001L, 9004L, "TXN-STALE-COMPLETION");
         enqueueDue(notice);
@@ -243,8 +243,12 @@ class NotificationTransactionalOutboxIT {
         boolean acceptedAfterExpiry = Boolean.TRUE.equals(transactions.execute(status ->
                 repository.markSent(notifId, "token-1", Instant.now())));
         assertThat(acceptedAfterExpiry).isFalse();
+        assertThat(worker.deliverItem(claimed1.get(0), "token-1")).isFalse();
 
-        transactions.execute(status -> repository.claimBatch(1, Duration.ofSeconds(30), "token-2"));
+        List<NotificationItem> claimed2 = transactions.execute(status ->
+                repository.claimBatch(1, Duration.ofSeconds(30), "token-2"));
+        assertThat(worker.deliverItem(claimed1.get(0), "token-1")).isFalse();
+        assertThat(fakeGateway.getDeliveryCount("TXN-STALE-COMPLETION")).isZero();
 
         // Now Worker 1 attempts to complete using stale token-1
         boolean updated = Boolean.TRUE.equals(transactions.execute(status ->
@@ -257,6 +261,8 @@ class NotificationTransactionalOutboxIT {
         var row = jdbc.queryForMap("SELECT status, claim_token FROM banking.notification WHERE notification_id = ?", notifId);
         assertThat(row.get("status")).isEqualTo("RETRYING");
         assertThat(row.get("claim_token")).isEqualTo("token-2");
+        assertThat(worker.deliverItem(claimed2.get(0), "token-2")).isTrue();
+        assertThat(fakeGateway.getDeliveryCount("TXN-STALE-COMPLETION")).isEqualTo(1);
     }
 
     @Test
@@ -269,11 +275,16 @@ class NotificationTransactionalOutboxIT {
         int processed = worker.processBatch(10);
 
         assertThat(processed).isEqualTo(1);
-        var row = jdbc.queryForMap("SELECT status, sent_at, claim_token, locked_until FROM banking.notification WHERE transfer_id = 9005");
+        var row = jdbc.queryForMap("""
+                SELECT status, sent_at, claim_token, locked_until, next_retry_at, failure_code
+                FROM banking.notification WHERE transfer_id = 9005
+                """);
         assertThat(row.get("status")).isEqualTo("SENT");
         assertThat(row.get("sent_at")).isNotNull();
         assertThat(row.get("claim_token")).isNull();
         assertThat(row.get("locked_until")).isNull();
+        assertThat(row.get("next_retry_at")).isNull();
+        assertThat(row.get("failure_code")).isNull();
     }
 
     @Test

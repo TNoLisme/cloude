@@ -165,7 +165,15 @@ public class OtpDispatchService {
     private void record(ChallengeRepository.ChallengeSnapshot challenge, String correlationId, Result result) {
         metrics.counter("auth.otp.delivery", "outcome", result.outcome().name(),
                 "failure", result.failure().name()).increment();
-        LOG.info("OTP_DELIVERY outcome={} failure={} challengeRef={} correlationId={}",
-                result.outcome(), result.failure(), challenge.challengeRef(), correlationId);
+        if (result.outcome() != Outcome.ACCEPTED) {
+            LOG.atWarn()
+                    .addKeyValue("challenge_id", challenge.challengeId())
+                    .addKeyValue("attempt", 1)
+                    .addKeyValue("channel", challenge.channel())
+                    .addKeyValue("reason_code", result.failure().name())
+                    .addKeyValue("outcome", result.outcome().name())
+                    .addKeyValue("correlation_id", correlationId)
+                    .log("OTP_DELIVERY_FAILED");
+        }
     }
 }
