@@ -1,0 +1,8 @@
+{
+  "status": "FAIL",
+  "source": "banking-qa-vp24-17a6d3b1",
+  "restore": "banking-qa-vp24-17a6d3b1-restore",
+  "timeline": {
+    "backupStarted": "2026-12-04T17:09:59.816652+00:00"
+  }
+}

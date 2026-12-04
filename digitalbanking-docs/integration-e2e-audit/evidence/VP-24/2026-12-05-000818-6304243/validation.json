@@ -1,0 +1,19 @@
+{
+  "verifiedAtUtc": "2026-12-04T17:31:07.882709+00:00",
+  "sourceCommit": "8c4f8b0dab6efeb80a8b1f93f24124bdc27601c2",
+  "checks": {
+    "pythonSyntax": true,
+    "nodeSyntax": true,
+    "gitDiffWhitespace": true,
+    "sourceMatchesManifest": true,
+    "relativeMarkdownLinks": true,
+    "secretsAcrossFourQaConfigs": true,
+    "d4Acceptance": "PASS: 11 groups, 0 CSP violations",
+    "restoreAcceptance": "PASS",
+    "backendFinal": "180 passed, 0 failed/skipped",
+    "frontendGate": "PASS: 272 tests",
+    "cleanup": "PASS: no running VP-24 containers",
+    "review": "Pending human Security/DevOps/QA review"
+  },
+  "unchangedOriginalWorktree": "dev2 user changes preserved"
+}

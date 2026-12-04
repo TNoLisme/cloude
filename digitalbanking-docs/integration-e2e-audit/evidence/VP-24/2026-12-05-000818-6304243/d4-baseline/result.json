@@ -1,0 +1,112 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp24-17a6d3b1",
+    "sourceSha": "6304243787b6d8d62618f8279b24d128ec5ff38b",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "c04dc11a265ea3553aea19c97831bc0a5b8f7b8ff5eef6cec28a892e34fefa49",
+    "spa": "/private/tmp/cloude-vp24-spa-6304243",
+    "spaSha256": "bddc75283f68fd11a8551a0593a1836c9e4c026bacb10fa8d9ea8b3e4c3d8b1c",
+    "origin": "https://localhost:18443"
+  },
+  "mode": "exercise",
+  "browser": "158.0.8127.108",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "HTTPS ingress",
+      "protocols": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "redirectStatus": 308,
+      "privatePorts": true,
+      "proxyOverwritesForwarded": true,
+      "appForwardingDisabled": true,
+      "cors": [
+        200,
+        403
+      ],
+      "leafFingerprint": "51:CA:A7:1E:50:0E:B2:99:23:8B:5B:E7:37:29:10:7B:DF:4A:FF:0D:69:4B:EB:1B:F9:84:2B:78:C8:61:10:11"
+    },
+    {
+      "name": "01 credential hashing and temporary lock",
+      "hashes": {
+        "otpArgon2": true,
+        "blindIndex": true,
+        "piiCiphertext": true,
+        "passwordArgon2": true,
+        "phoneEncrypted": true,
+        "accountEncrypted": true,
+        "fullNameEncrypted": true
+      },
+      "lockStatuses": [
+        401,
+        401,
+        401,
+        401,
+        423
+      ]
+    },
+    {
+      "name": "02 cookie and CSRF",
+      "flags": [
+        "HttpOnly",
+        "Secure",
+        "SameSite=Strict",
+        "Path=/",
+        "Max-Age=28800"
+      ],
+      "statusWithoutToken": 403,
+      "statusWithWrongToken": 403,
+      "apiTransfersBeforeStepUp": 0
+    },
+    {
+      "name": "03 step-up and exact replay",
+      "status": [
+        428,
+        200,
+        201,
+        201
+      ],
+      "consumed": true,
+      "transferCount": 1
+    },
+    {
+      "name": "04 ownership denial",
+      "status": 403,
+      "correlation": "0f4100d1-5d52-45b5-91bf-20e6d38553ce"
+    },
+    {
+      "name": "05 staff boundary",
+      "status": 403,
+      "correlation": "b54bc580-d68e-4229-baf1-fb51a7cf407f"
+    },
+    {
+      "name": "05 same actor cannot approve",
+      "status": 409,
+      "approvalStatus": "PENDING",
+      "correlation": "17fb46ba-02f3-46aa-af55-d04ea8ccaccb"
+    },
+    {
+      "name": "06 masked API and CSV",
+      "otpArgon2": true,
+      "blindIndex": true,
+      "piiCiphertext": true,
+      "passwordArgon2": true,
+      "phoneEncrypted": true,
+      "accountEncrypted": true,
+      "fullNameEncrypted": true,
+      "csvSha256": "fb40d1668b48845fc302c831f3961421a1192830f3642752a70d737eee3b376c"
+    },
+    {
+      "name": "07 secret and log scan",
+      "application": true,
+      "ingress": true,
+      "problems": true
+    }
+  ],
+  "transfer": {
+    "reference": "TXN89733372BUEBI8H374D6",
+    "correlation": "f8df5a23-d7a8-434a-8484-fa9ed3866ad3"
+  }
+}
