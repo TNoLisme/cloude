@@ -44,6 +44,7 @@ import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -217,7 +218,10 @@ class TransferLimitPostgreSqlIntegrationTest {
                     var guard = adapter.lockCustomer(CUSTOMER);
                     return limits.evaluateStepUpUnderGuard(guard, SECOND_SOURCE, money("0.01"), "VND", StepUpPolicy.DEFAULT);
                 }));
-                waitForBlocked(secondReady.get(10, TimeUnit.SECONDS), blocker);
+                int waiter = secondReady.get(10, TimeUnit.SECONDS);
+                waitForBlocked(waiter, blocker);
+                System.out.printf("VP12_GATE customerGuard blocker=%d waiter=%d pendingFromPreviousDay=true%n",
+                        blocker, waiter);
                 var other = pool.submit(() -> tx.execute(status -> {
                     var guard = adapter.lockCustomer(OTHER);
                     return limits.evaluateStepUpUnderGuard(guard, DESTINATION, money("10000000"), "VND", StepUpPolicy.DEFAULT);
@@ -335,6 +339,77 @@ class TransferLimitPostgreSqlIntegrationTest {
         assertUsage(SOURCE, date(midnight), "100", 1);
         assertThat(evidence(first).terminalAt()).contains(before);
         assertThat(evidence(second).terminalAt()).contains(midnight);
+        System.out.printf("VP12_CLOCK before=%s date=%s after=%s date=%s amountPerScopePerDay=100.00%n",
+                before, date(before), midnight, date(midnight));
+    }
+
+    @Test
+    void enforcesCentBoundariesAndReconcilesBothScopes() {
+        config(CUSTOMER, null, "100.00", "300.00");
+        config(CUSTOMER, SOURCE, "200.00", "250.00");
+        var below = create(command(CUSTOMER, SOURCE, DESTINATION, "99.99"));
+        var equal = create(command(CUSTOMER, SOURCE, DESTINATION, "100.00"));
+        var above = create(command(CUSTOMER, SOURCE, DESTINATION, "100.01"));
+        var dailyBelow = create(command(CUSTOMER, SOURCE, DESTINATION, "50.00"));
+        var dailyAbove = create(command(CUSTOMER, SOURCE, DESTINATION, "0.02"));
+        var dailyEqual = create(command(CUSTOMER, SOURCE, DESTINATION, "0.01"));
+        Instant terminalAt = dbNow();
+        LocalDate day = date(terminalAt);
+        complete(below, terminalAt);
+        complete(equal, terminalAt);
+        denyAndRelease(above, terminalAt);
+        complete(dailyBelow, terminalAt);
+        denyAndRelease(dailyAbove, terminalAt);
+        complete(dailyEqual, terminalAt);
+
+        var snapshot = limits.getUsageSnapshot(CUSTOMER, SOURCE, terminalAt, day);
+        assertThat(snapshot.scopes()).extracting(ScopeUsage::remaining)
+                .containsExactly(money("50.00"), money("0.00"));
+        assertUsage(null, day, "250.00", 4);
+        assertUsage(SOURCE, day, "250.00", 4);
+        var effects = observer.queryForList("""
+                SELECT e.scope, count(*) AS effects, sum(e.amount_delta) AS amount,
+                       sum(e.count_delta) AS transfers
+                FROM banking.limit_transfer_usage_effect e
+                JOIN banking.limit_transfer_reservation r USING (transfer_id)
+                WHERE r.customer_id = ? AND r.terminal_date = ?
+                GROUP BY e.scope ORDER BY e.scope
+                """, CUSTOMER, day);
+        assertThat(effects).hasSize(2).allSatisfy(scope -> {
+            assertThat(scope).containsEntry("effects", 4L).containsEntry("amount", money("250.00"))
+                    .containsEntry("transfers", 4L);
+        });
+        for (var reservation : List.of(below, equal, dailyBelow, dailyEqual)) {
+            var proof = evidence(reservation);
+            assertThat(proof.terminalAt()).contains(terminalAt);
+            assertThat(proof.terminalDate()).contains(day);
+            assertThat(proof.effects()).hasSize(2);
+            for (int i = 0; i < proof.effects().size(); i++) {
+                var effect = proof.effects().get(i);
+                var config = snapshot.scopes().get(i);
+                assertThat(effect.configId()).isEqualTo(config.configId());
+                assertThat(effect.configVersion()).isEqualTo(config.configVersion());
+                assertThat(effect.perTransactionLimit()).isEqualByComparingTo(config.perTransactionLimit());
+                assertThat(effect.dailyLimit()).isEqualByComparingTo(config.dailyLimit());
+                assertThat(effect.amount()).isEqualByComparingTo(reservation.transfer().amount());
+                assertThat(effect.count()).isOne();
+            }
+        }
+        System.out.printf("VP12_CENTS terminalAt=%s businessDate=%s scopes=%s effects=%s%n",
+                terminalAt, day, snapshot.scopes(), effects);
+    }
+
+    private void denyAndRelease(Reservation reservation, Instant terminalAt) {
+        var day = date(terminalAt);
+        tx.executeWithoutResult(status -> {
+            var guard = adapter.lockCustomer(CUSTOMER);
+            var check = adapter.check(guard, reservation, terminalAt, day);
+            assertThat(check.result()).isEqualTo(Denial.LIMIT_EXCEEDED);
+            adapter.finish(guard, reservation, TransferSettlementCandidate.Outcome.failed(
+                    TransferSettlementCandidate.Failure.LIMIT_EXCEEDED), terminalAt, day, check);
+        });
+        assertThat(evidence(reservation).state()).isEqualTo(ReservationState.RELEASED);
+        assertThat(evidence(reservation).effects()).isEmpty();
     }
 
     @Test
@@ -479,7 +554,9 @@ class TransferLimitPostgreSqlIntegrationTest {
                     adminReady.complete(pid());
                     apply(1, 1);
                 }));
-                waitForBlocked(adminReady.get(10, TimeUnit.SECONDS), blocker);
+                int waiter = adminReady.get(10, TimeUnit.SECONDS);
+                waitForBlocked(waiter, blocker);
+                System.out.printf("VP12_APPROVAL customerGuard blocker=%d waiter=%d%n", blocker, waiter);
                 commitT2.countDown();
                 t2.get(10, TimeUnit.SECONDS);
                 decision.get(10, TimeUnit.SECONDS);

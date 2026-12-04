@@ -39,3 +39,5 @@ Loading/empty/error và thử lại; toolbar dev/test chọn default/empty/slow/
 ## 9. Nhật ký
 
 19/11/2026: demo mock tại [[digitalbanking-docs/docs-frontend/evidence/FE-05-01-MOCK/2026-11-19-b9ba604/run-01.md]]. Thiết kế cuối chờ vòng review UI sau các task demo.
+
+- 04/12/2026, VP-12. Chrome ở chế độ API v1 đọc bản hạn mức có hiệu lực trước và sau cutover QA đã duyệt. [Ảnh và phản hồi GET](../../../integration-e2e-audit/evidence/VP-12/2026-12-04-203933-3e3a349/run.md).

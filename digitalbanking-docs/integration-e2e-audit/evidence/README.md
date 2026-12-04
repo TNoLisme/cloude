@@ -9,6 +9,7 @@
 - [VP-09 · Recovery, fencing và restart JVM thật](VP-09/2026-12-04-191046-3aa2157/run.md)
 - [VP-10 · Trần Limit và xử lý policy thiếu hoặc sai](VP-10/2026-12-04-200928-276cdf1/run.md)
 - [VP-11 · Fixture CUSTOMER 5M/20M và điều kiện cấp lần đầu](VP-11/2026-12-04-202715-b0ed564/run.md)
+- [VP-12 · Usage ngày nghiệp vụ, race và cutover hạn mức](VP-12/2026-12-04-203933-3e3a349/run.md)
 
 Khi giao cả nhóm, dùng `group-<số>` cho thư mục ngoài và ghi kết quả từng task trong một phiếu chung. Tạo thư mục và file khi có kết quả thật.
 

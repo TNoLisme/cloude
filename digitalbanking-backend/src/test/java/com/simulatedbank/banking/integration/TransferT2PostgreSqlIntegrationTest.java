@@ -813,6 +813,14 @@ class TransferT2PostgreSqlIntegrationTest {
         assertThat(count("""
                 SELECT transfer_count FROM banking.limit_usage WHERE customer_id=? AND account_id IS NULL
                 """, a.customer)).isEqualTo(1);
+        String winnerAmount = result.getFirst() == 201 ? "2000.00" : "2000.01";
+        String sourceBalance = result.getFirst() == 201 ? "89998000.00" : "90000000.00";
+        String secondBalance = result.getLast() == 201 ? "89997999.99" : "90000000.00";
+        assertBalance(a.account, sourceBalance);
+        assertBalance(second.account, secondBalance);
+        assertBalance(b.account, new BigDecimal("90000000.00").add(new BigDecimal(winnerAmount)).toPlainString());
+        TransferAtomicityProbe.assertPairs(observer, List.of(first, other));
+        TransferAtomicityProbe.capture(observer, "vp12-shared-daily-budget", List.of(first, other));
     }
 
     @Test

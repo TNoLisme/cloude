@@ -35,6 +35,8 @@ def main():
     parser.add_argument("state", type=Path)
     parser.add_argument("--jar", type=Path)
     parser.add_argument("--image")
+    parser.add_argument("--limit-writes", action="store_true",
+                        help="Configure the DEC-AUDIT-002 ceilings for maker–checker QA")
     args = parser.parse_args()
     state = args.state.resolve()
     if state == ROOT or ROOT in state.parents:
@@ -52,7 +54,8 @@ def main():
         jar.chmod(0o644)
         head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         runtime = {"project": config["project"], "sourceSha": head, "image": args.image,
-                   "jarSha256": hashlib.sha256(jar.read_bytes()).hexdigest(), "ports": PORTS}
+                   "jarSha256": hashlib.sha256(jar.read_bytes()).hexdigest(), "ports": PORTS,
+                   "limitWrites": args.limit_writes}
         runtime_path.write_text(json.dumps(runtime, indent=2) + "\n")
     else:
         runtime = json.loads(runtime_path.read_text())
@@ -62,6 +65,9 @@ def main():
                BACKEND_PORT=str(PORTS["backend"]), POSTGRES_PORT=str(PORTS["postgres"]),
                QA_SMS_PORT=str(PORTS["mailbox"]), APP_CORS_ALLOWED_ORIGINS=ORIGIN,
                APP_COOKIE_SECURE="false", APP_VERSION=runtime["sourceSha"], APP_TIMEZONE="Asia/Ho_Chi_Minh")
+    if runtime.get("limitWrites"):
+        env.update(APP_LIMIT_POLICY_MAX_PER_TRANSACTION="50000000.00",
+                   APP_LIMIT_POLICY_MAX_DAILY="100000000.00")
     compose = ["docker", "compose", "-p", config["project"], "--env-file", "/dev/null",
                "-f", str(BACKEND / "compose.yaml"), "-f", str(BACKEND / "compose.qa.yaml"),
                "-f", str(Path(__file__).with_name("compose.yaml"))]

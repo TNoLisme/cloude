@@ -25,7 +25,7 @@ P1/P2 trong bảng là thứ tự triển khai; Severity của defect vẫn theo
 | [VP-09](tasks/VP-09.md) | Recovery, fencing và restart tiến trình thật | 3 | P1 | VP-01, VP-08 | Hai JVM/scheduler/restart/browser đã kiểm, chờ review. [Evidence](../evidence/VP-09/2026-12-04-191046-3aa2157/run.md) |
 | [VP-10](tasks/VP-10.md) | Thực thi trần Limit và fail-closed | 1 chuẩn bị, 4 nghiệm thu | P1 | VP-01, VP-02 | BE/HTTP PostgreSQL đạt, chờ review. [Evidence](../evidence/VP-10/2026-12-04-200928-276cdf1/run.md) |
 | [VP-11](tasks/VP-11.md) | Provision CUSTOMER default và backfill | 1 chốt contract, 4 nghiệm thu | P1 | VP-10; contract lifecycle, VP-18 cho audit kích hoạt | Fixture QA đạt; lifecycle/backfill bị chặn. [Evidence](../evidence/VP-11/2026-12-04-202715-b0ed564/run.md) |
-| [VP-12](tasks/VP-12.md) | Usage, biên ngày, cutover và race cấu hình | 4 | P1 | VP-08, VP-10, VP-11 | Chưa bắt đầu |
+| [VP-12](tasks/VP-12.md) | Usage, biên ngày, cutover và race cấu hình | 4 | P1 | VP-08, VP-10, VP-11 | PostgreSQL 141/141 và Chrome QA cutover đạt, chờ review. [Evidence](../evidence/VP-12/2026-12-04-203933-3e3a349/run.md) |
 | [VP-13](tasks/VP-13.md) | FE maker–checker hạn mức | 2–4, song song | P1 | VP-02/03/04/05/10/11/12 | Chưa bắt đầu |
 | [VP-14](tasks/VP-14.md) | Customer/history và tra cứu staff | 5 | P1 | VP-01, VP-03; VP-23 cho scope chưa rõ | Chưa bắt đầu |
 | [VP-15](tasks/VP-15.md) | FE role/privilege và thu hồi phiên | 2–5, song song | P1 | VP-02/03/04/05; VP-23 cho nguồn target | Chưa bắt đầu |

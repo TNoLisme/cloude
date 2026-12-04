@@ -320,3 +320,7 @@ FET-07/E2E-TRF-04C được kiểm qua Chrome/API thật: proxy nhận201 đã c
 ## VP-10 ngày 04/12/2026
 
 BE/HTTP PostgreSQL đã kiểm biên trần 50M/100M, 422 vượt trần và 503 thiếu/sai policy trên proposal/APPROVE. REJECT và GET hạn mức đã duyệt đạt khi policy lỗi. Generated types v1 được đồng bộ và kiểm tra. FE-05-01/02 tiếp tục theo gate UI maker–checker VP-13 và FET-09. [Phiếu VP-10](../../integration-e2e-audit/evidence/VP-10/2026-12-04-200928-276cdf1/run.md).
+
+## VP-12 ngày 04/12/2026
+
+Chrome/API v1 thật xác nhận FE-05-01 đọc đúng bản CUSTOMER trước/sau cutover đã duyệt, dùng cùng ngày và số đã dùng. PostgreSQL 141/141 đạt gồm race và effect. UI staff maker–checker và lifecycle production giữ mốc review riêng. [Phiếu VP-12](../../integration-e2e-audit/evidence/VP-12/2026-12-04-203933-3e3a349/run.md).
