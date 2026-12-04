@@ -43,6 +43,7 @@ import java.net.InetSocketAddress;
 import java.util.concurrent.LinkedBlockingQueue;
 import org.junit.jupiter.api.AfterAll;
 import com.simulatedbank.banking.testsupport.PostgreSqlIntegrationTestSupport;
+import com.simulatedbank.banking.testsupport.TransferAtomicityProbe;
 import com.simulatedbank.banking.transfer.adapter.out.integration.TransferCreateAdapters.PostCommitSettlement;
 import com.simulatedbank.banking.transfer.adapter.out.integration.TransferSettlementHandoff;
 import com.simulatedbank.banking.transfer.adapter.out.persistence.TransferSettlementStore;
@@ -432,6 +433,33 @@ class TransferT2PostgreSqlIntegrationTest {
     }
 
     @Test
+    void committedTransferAndLedgerRejectDirectMutationAndKeepReplay() throws Exception {
+        Actor a = actor();
+        Actor b = actor();
+        Order order = order(a, b, "2000.00");
+        String receipt = mvc.perform(post(a, order, "vp08-immutable"))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        long id = id(order);
+        for (String assignment : List.of("status='FAILED'", "amount=amount+1",
+                "source_account_id=destination_account_id", "destination_account_id=source_account_id")) {
+            assertThatThrownBy(() -> observer.update("UPDATE banking.transfer SET " + assignment + " WHERE transfer_id=?", id))
+                    .isInstanceOf(org.springframework.dao.DataAccessException.class);
+        }
+        assertThatThrownBy(() -> jdbc.update("UPDATE banking.ledger_entry SET amount=amount+1 WHERE transfer_id=?", id))
+                .isInstanceOf(org.springframework.dao.DataAccessException.class);
+        assertThatThrownBy(() -> jdbc.update("DELETE FROM banking.ledger_entry WHERE transfer_id=?", id))
+                .isInstanceOf(org.springframework.dao.DataAccessException.class);
+        mvc.perform(post(a, order, "vp08-immutable-replay")).andExpect(status().isCreated())
+                .andExpect(header().string("Idempotent-Replayed", "true"))
+                .andExpect(r -> assertThat(r.getResponse().getContentAsString()).isEqualTo(receipt));
+        assertTerminal(id, true, 1);
+        assertBalance(a.account, "89998000.00");
+        assertBalance(b.account, "90002000.00");
+        TransferAtomicityProbe.assertPairs(observer, List.of(id));
+        TransferAtomicityProbe.capture(observer, "terminal-immutable", List.of(id));
+    }
+
+    @Test
     void creditZeroRowsRollsBackMoneySavepointAndCommitsProcessingFailure() throws Exception {
         Actor a = actor();
         Actor b = actor();
@@ -457,13 +485,17 @@ class TransferT2PostgreSqlIntegrationTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"ledgerDuplicate", "ledgerReadback", "usage", "terminal", "outbox", "audit"})
+    @ValueSource(strings = {"debit", "credit", "ledgerFirst", "ledgerSecond", "ledgerDuplicate", "ledgerReadback", "usage", "terminal", "outbox", "audit"})
     void rollsBackAllT2WritesAfterInjectedFailure(String phase) throws Exception {
         Actor a = actor();
         Actor b = actor();
         Order order = order(a, b, "2500.00");
         String reject = "RAISE EXCEPTION 'INT06 injected failure' USING ERRCODE='23514';";
         try (var fault = switch (phase) {
+            case "debit" -> trigger("account", "AFTER UPDATE", "NEW.account_id=" + a.account, reject);
+            case "credit" -> trigger("account_transfer_movement", "BEFORE INSERT", "true", reject);
+            case "ledgerFirst" -> trigger("ledger_entry", "AFTER INSERT", "NEW.entry_seq=1", reject);
+            case "ledgerSecond" -> trigger("ledger_entry", "AFTER INSERT", "NEW.entry_seq=2", reject);
             case "ledgerDuplicate" -> trigger("ledger_entry", "BEFORE INSERT", "NEW.entry_seq=2",
                     "NEW.entry_seq := 1;");
             case "ledgerReadback" -> trigger("ledger_entry", "BEFORE INSERT", "NEW.entry_seq=2",
@@ -483,6 +515,8 @@ class TransferT2PostgreSqlIntegrationTest {
         assertNoUsage(a);
         mvc.perform(post(a, order, "retry-rollback")).andExpect(status().isConflict())
                 .andExpect(header().exists("Retry-After"));
+        TransferAtomicityProbe.assertPairs(observer, List.of(id(order)));
+        TransferAtomicityProbe.capture(observer, "rollback-" + phase, List.of(id(order)));
     }
 
     @Test
@@ -716,9 +750,13 @@ class TransferT2PostgreSqlIntegrationTest {
         var pending = new ArrayList<Long>();
         for (int index = 0; index < 20; index++) pending.add(prepare(a, order(a, b, "100000.00")));
         balance(a.account, Integer.toString(funded * 100_000));
-        var outcomes = race(pending);
+        var outcomes = race("funded-" + funded, pending);
         assertThat(outcomes.stream().filter(s -> s == 201).count()).isEqualTo(funded);
         assertThat(outcomes.stream().filter(s -> s == 422).count()).isEqualTo(20 - funded);
+        for (int index = 0; index < pending.size(); index++) {
+            boolean completed = outcomes.get(index) == 201;
+            assertTerminal(pending.get(index), completed, completed ? 1 : 0);
+        }
         assertBalance(a.account, "0.00");
         assertBalance(b.account, new BigDecimal("90000000.00").add(BigDecimal.valueOf(funded * 100_000L)).toPlainString());
         assertThat(count("""
@@ -747,7 +785,7 @@ class TransferT2PostgreSqlIntegrationTest {
         Actor d = actor();
         List<Long> transfers = List.of(prepare(a, order(a, b, "2000.00")),
                 prepare(b, order(b, a, "3000.00")), prepare(c, order(c, d, "4000.00")));
-        assertThat(race(transfers)).containsExactly(201, 201, 201);
+        assertThat(race("opposite-independent", transfers)).containsExactly(201, 201, 201);
         transfers.forEach(id -> assertTerminal(id, true, 1));
         assertBalance(a.account, "90001000.00");
         assertBalance(b.account, "89999000.00");
@@ -766,7 +804,7 @@ class TransferT2PostgreSqlIntegrationTest {
                 UPDATE banking.limit_config SET per_transaction_limit=3000, daily_limit=4000
                 WHERE customer_id=? AND account_id IS NULL
                 """, a.customer);
-        var result = race(List.of(first, other));
+        var result = race("shared-daily-budget", List.of(first, other));
         assertThat(result).containsExactlyInAnyOrder(201, 422);
         assertTerminal(first, result.get(0) == 201, result.get(0) == 201 ? 1 : 0);
         assertTerminal(other, result.get(1) == 201, result.get(1) == 201 ? 1 : 0);
@@ -1487,15 +1525,26 @@ class TransferT2PostgreSqlIntegrationTest {
         return timestamp.atOffset(java.time.ZoneOffset.UTC);
     }
 
-    private List<Integer> race(List<Long> ids) throws Exception {
+    private List<Integer> race(String name, List<Long> ids) throws Exception {
         var barrier = new CyclicBarrier(ids.size());
-        try (var pool = Executors.newFixedThreadPool(ids.size())) {
+        try (var probe = new TransferAtomicityProbe(observer, source,
+                new DriverManagerDataSource(POSTGRES.getJdbcUrl(), POSTGRES.getUsername(), POSTGRES.getPassword()), name, ids);
+             var pool = Executors.newFixedThreadPool(ids.size())) {
             var futures = ids.stream().map(id -> pool.submit(() -> {
                 barrier.await(10, TimeUnit.SECONDS);
-                return handoff.settle(id).committed().response().httpStatus();
+                long started = System.nanoTime();
+                try {
+                    int status = handoff.settle(id).committed().response().httpStatus();
+                    probe.outcome(id, started, status, null);
+                    return status;
+                } catch (RuntimeException | Error failure) {
+                    probe.outcome(id, started, null, failure);
+                    throw failure;
+                }
             })).toList();
             var result = new ArrayList<Integer>();
             for (var future : futures) result.add(future.get(20, TimeUnit.SECONDS));
+            TransferAtomicityProbe.assertPairs(observer, ids);
             return result;
         }
     }
