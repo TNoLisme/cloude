@@ -1,0 +1,194 @@
+{
+  "counts": {
+    "tests": 37,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "INT-01: a durable audit C2 failure rolls back the limit change and retries once",
+          "seconds": 2.041
+        },
+        {
+          "name": "customerDefaultFixtureIsVisibleOnlyAfterAuditedApproval(JdbcTemplate)",
+          "seconds": 1.002
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "applicationMustNotDependOnOutboundAdapters",
+          "seconds": 3.793
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.021
+        },
+        {
+          "name": "externalModulesMustNotImportAuditInternals",
+          "seconds": 0.372
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "commonMustNotDependOnBusinessModules",
+          "seconds": 0.057
+        },
+        {
+          "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+          "seconds": 0.005
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.005
+        },
+        {
+          "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+          "seconds": 0.007
+        },
+        {
+          "name": "modulesMustBeFreeOfCycles",
+          "seconds": 0.329
+        },
+        {
+          "name": "customerApiMustNotExposeEntitiesOrInternals",
+          "seconds": 0.003
+        },
+        {
+          "name": "customerInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.075
+        },
+        {
+          "name": "customerMustNotReachCrossModuleInternals",
+          "seconds": 0.012
+        },
+        {
+          "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.005
+        },
+        {
+          "name": "accountApiMustDependOnJdkOrCommonOnly",
+          "seconds": 0.002
+        },
+        {
+          "name": "accountInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.063
+        },
+        {
+          "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.002
+        },
+        {
+          "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+          "seconds": 0.013
+        },
+        {
+          "name": "customerApiMustNotCarryTextualPiiFields",
+          "seconds": 0.006
+        },
+        {
+          "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+          "seconds": 0.013
+        },
+        {
+          "name": "adminInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.059
+        },
+        {
+          "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+          "seconds": 0.001
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "candidateChallengeAndAuditFailureLeaveNoBusinessRows()",
+          "seconds": 0.184
+        },
+        {
+          "name": "duplicateKeyAndMismatchedTransferLinkRollBackTogether()",
+          "seconds": 0.116
+        },
+        {
+          "name": "missingCustomerConfigurationAndGappedAccountHistoryFailClosed()",
+          "seconds": 0.1
+        },
+        {
+          "name": "checkAtDayBoundaryUsesFixedInstantAndRejectsBackwardClock()",
+          "seconds": 0.21
+        },
+        {
+          "name": "scheduledReplacementUsesOldConfigUpToCutoverAndPreservesUsage()",
+          "seconds": 0.184
+        },
+        {
+          "name": "settlesExactlyOnceAcrossAccountsAndReleasesOverLimit()",
+          "seconds": 0.145
+        },
+        {
+          "name": "firstAccountConfigurationStartsCountingAtActivationAndNeverResetsCustomerUsage()",
+          "seconds": 0.143
+        },
+        {
+          "name": "lockTimeoutRollsBackTheWaitingTransactionAndGuardIsReusable()",
+          "seconds": 0.205
+        },
+        {
+          "name": "recoveryDistinguishesAbsentPendingMismatchPartialAndDatabaseFailure()",
+          "seconds": 0.182
+        },
+        {
+          "name": "rejectsForeignTransactionRefsAndRollsBackSettlementOnDownstreamFailure()",
+          "seconds": 0.151
+        },
+        {
+          "name": "readUsesRealSessionOwnershipAndDoesNotCreateUsage()",
+          "seconds": 0.308
+        },
+        {
+          "name": "guardSerializesDifferentAccountsAndIncludesPendingFromYesterday()",
+          "seconds": 0.262
+        },
+        {
+          "name": "adminApprovalWaitsForT2AndSnapshotRemainsCoherent()",
+          "seconds": 0.213
+        }
+      ]
+    }
+  ]
+}

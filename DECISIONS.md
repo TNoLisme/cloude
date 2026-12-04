@@ -954,3 +954,8 @@ Kết quả của hai quyết định ở mục này được ghi tại DEC-INT-
 - **Nguồn và ảnh hưởng:** BRD/SRS; API contracts §5.6/§8.5 và OpenAPI v1; Modules contract §10; tài liệu Limit/configuration; E2E-CUST-03 và E2E-ADM-01. Đồng bộ baseline nghiệp vụ trước khi cập nhật generated types và chạy contract/integration tests.
 
 - **Cập nhật VP-10 ngày 04/12/2026:** Người dùng xác nhận trong chat “à tôi prompt nhầm. Vp07 xong rồi,. Giờ chỉ chạy vp10 thôi”. VP-10 dùng một policy startup cho các đường ghi Limit; chạy lại trên PostgreSQL đã đạt và đang chờ review. Phạm vi provisioning/backfill theo VP-11. [Phiếu VP-10](digitalbanking-docs/integration-e2e-audit/evidence/VP-10/2026-12-04-200928-276cdf1/run.md).
+
+### VP-11 — Lần cấp hạn mức CUSTOMER đầu tiên
+
+- **04/12/2026:** Người dùng yêu cầu “Commit rồi chạy tiếp!”. VP-10 đã commit tại `b0ed564`; bắt đầu VP-11 với proposal contract và fixture QA.
+- **Phản hồi người dùng ngày 04/12/2026:** “tuân theo SRS, BRD” và “tuân theo SRS BRD”. Dùng BRD §6.7/BP-005 và SRS UC-011 để kiểm workflow maker–checker cấp CUSTOMER default 5M/20M trong QA. Modules §6.5 chưa có caller/sự kiện Customer activation. Authority backfill và điều kiện chỉ cấp lần đầu dưới guard còn mở. Schema §4.5.1 yêu cầu người tạo khác người duyệt cho row ACTIVE. [Phiếu VP-11](digitalbanking-docs/integration-e2e-audit/evidence/VP-11/2026-12-04-202715-b0ed564/run.md). Quyền backfill và C2 trước khi mở money path cần xác nhận. [Đề xuất VP-11](digitalbanking-docs/integration-e2e-audit/evidence/VP-11/2026-12-04-202715-b0ed564/contract-proposal.md).

@@ -152,6 +152,50 @@ class LimitApprovalHttpPostgreSqlIntegrationTest {
     }
 
     @Test
+    void customerDefaultFixtureIsVisibleOnlyAfterAuditedApproval(@Autowired JdbcTemplate jdbc)
+            throws Exception {
+        var before = readCustomerLimits();
+        assertEmptyCustomerLimits(before);
+        long approvalId = propose("vp11-default-proposal", "vp11-default-proposal");
+        var pending = readCustomerLimits();
+        assertEmptyCustomerLimits(pending);
+        assertThat(approvalStatus(jdbc, approvalId)).isEqualTo("PENDING");
+
+        approve(approvalId, checkerToken, "vp11-default-decision", "vp11-default-decision-key");
+        var after = readCustomerLimits();
+        assertThat(after.path("items").size()).isEqualTo(1);
+        var item = after.path("items").get(0);
+        var row = jdbc.queryForMap("""
+                SELECT limit_id, version, status, account_id, created_by, approved_by, approved_at
+                FROM banking.limit_config WHERE approval_id = ?
+                """, approvalId);
+        assertThat(item.path("limitId").asText()).isEqualTo(row.get("limit_id").toString());
+        assertThat(item.path("version").asInt()).isEqualTo(1);
+        assertThat(item.path("scope").asText()).isEqualTo("CUSTOMER");
+        assertThat(item.path("perTransactionLimit").asText()).isEqualTo(PER_TX);
+        assertThat(item.path("dailyLimit").asText()).isEqualTo(DAILY);
+        assertThat(after.path("effectivePerTransactionLimit").asText()).isEqualTo(PER_TX);
+        assertThat(after.path("effectiveRemainingDaily").asText()).isEqualTo(DAILY);
+        assertThat(row).containsEntry("version", 1).containsEntry("status", "ACTIVE")
+                .containsEntry("account_id", null).containsEntry("created_by", maker).containsEntry("approved_by", checker);
+        assertThat(row.get("approved_at")).isNotNull();
+        assertThat(auditCount(jdbc, approvalId, "LIMIT_CHANGE_REQUESTED")).isEqualTo(1);
+        assertThat(auditCount(jdbc, approvalId, "LIMIT_CHANGE_APPROVED")).isEqualTo(1);
+        assertThat(auditChainIsLinked(jdbc, approvalId)).isTrue();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM banking.limit_usage WHERE customer_id = ?",
+                Long.class, customerId)).isZero();
+        System.out.println("VP11_QA_LIMITS " + JSON.writeValueAsString(Map.of(
+                "before", before, "pending", pending, "after", after, "approvalId", approvalId)));
+    }
+
+    private static void assertEmptyCustomerLimits(JsonNode response) {
+        assertThat(response.path("items").isArray()).isTrue();
+        assertThat(response.path("items").isEmpty()).isTrue();
+        assertThat(response.path("effectivePerTransactionLimit").isNull()).isTrue();
+        assertThat(response.path("effectiveRemainingDaily").isNull()).isTrue();
+    }
+
+    @Test
     @DisplayName("INT-01: approval activates the pending version once and records C2 evidence")
     void approvalActivatesOnceAndIsIdempotent(CapturedOutput output, @Autowired JdbcTemplate jdbc)
             throws Exception {
@@ -373,19 +417,23 @@ class LimitApprovalHttpPostgreSqlIntegrationTest {
     }
 
     private void assertEffectiveLimitStillAvailable(TransferLimits limits) throws Exception {
+        var body = readCustomerLimits();
+        assertThat(body.path("effectivePerTransactionLimit").asText()).isEqualTo(PER_TX);
+        assertThat(body.path("effectiveRemainingDaily").asText()).isEqualTo(DAILY);
+        var now = Instant.now();
+        var date = now.atZone(java.time.ZoneId.of("Asia/Ho_Chi_Minh")).toLocalDate();
+        assertThat(limits.getUsageSnapshot(customerId, accountId, now, date).scopes())
+                .singleElement().satisfies(scope -> assertThat(scope.configVersion()).isEqualTo(1));
+    }
+
+    private JsonNode readCustomerLimits() throws Exception {
         var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/v1/limits"))
                 .header("Authorization", "Bearer " + customerToken).GET().build();
         try (HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build()) {
             var response = http.send(request, HttpResponse.BodyHandlers.ofString());
             assertThat(response.statusCode()).as(response.body()).isEqualTo(200);
-            var body = JSON.readTree(response.body());
-            assertThat(body.path("effectivePerTransactionLimit").asText()).isEqualTo(PER_TX);
-            assertThat(body.path("effectiveRemainingDaily").asText()).isEqualTo(DAILY);
+            return JSON.readTree(response.body());
         }
-        var now = Instant.now();
-        var date = now.atZone(java.time.ZoneId.of("Asia/Ho_Chi_Minh")).toLocalDate();
-        assertThat(limits.getUsageSnapshot(customerId, accountId, now, date).scopes())
-                .singleElement().satisfies(scope -> assertThat(scope.configVersion()).isEqualTo(1));
     }
 
     @Test
