@@ -17,6 +17,7 @@
 - [VP-16 · V27 và Fraud LARGE_VALUE 50M](VP-16/2026-12-04-221521-1dd27fa/run.md)
 - [VP-17 · Fraud review, C2 và đối soát tiền](VP-17/2026-12-04-222346-470e62a/run.md)
 - [VP-18 · AUTH, C3 deny và audit fault](VP-18/2026-12-04-223333-f698ddc/run.md)
+- [VP-19 · Audit filter và CSV/JSONL khớp hash C2](VP-19/2026-12-04-224530-99077fb/run.md)
 
 Khi giao cả nhóm, dùng `group-<số>` cho thư mục ngoài và ghi kết quả từng task trong một phiếu chung. Tạo thư mục và file khi có kết quả thật.
 

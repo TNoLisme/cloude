@@ -348,3 +348,7 @@ Fraud LARGE_VALUE v2, 50M inclusive, được kiểm với BE/API và hiển th�
 ## VP-17 ngày 04/12/2026
 
 FE-06-02 bổ sung review Fraud v1 cho Operations, giữ Admin/Auditor read-only. Audit C3 tổng theo VP-18. [Phiếu VP-17](../../integration-e2e-audit/evidence/VP-17/2026-12-04-222346-470e62a/run.md).
+
+## VP-19 ngày 04/12/2026
+
+FE-07-01 và lát export GAP-12 có kiểm chứng browser QA với tải CSV/JSONL thật, SHA-256 khớp C2 và 413/429. Manifest ngoài hợp đồng v1 giao VP-21/23. [Phiếu VP-19](../../integration-e2e-audit/evidence/VP-19/2026-12-04-224530-99077fb/run.md).

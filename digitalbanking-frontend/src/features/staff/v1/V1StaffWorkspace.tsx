@@ -41,6 +41,14 @@ import {
 } from "../../fraud/v1/FraudReviewDialog";
 import { auditApi } from "../../audit/v2/audit-api";
 import { AuditExportAction } from "../../audit/v1/AuditExportAction";
+import {
+  auditFilterSearch,
+  readAuditFilters,
+  fromAuditInstant,
+  toAuditInstant,
+  validAuditFilters,
+  type AppliedAuditFilters,
+} from "../../audit/v1/audit-filters";
 import styles from "../../../layouts/AppLayout.module.css";
 
 type User = AuthResponse["user"];
@@ -783,14 +791,25 @@ function AuditRead({
   const location = useLocation();
   const navigate = useNavigate();
   const auditId = location.pathname.match(/^\/staff\/audit\/([^/]+)$/)?.[1];
-  const [page, setPage] = useState(0);
-  const [reference, setReference] = useState("");
-  const [filter, setFilter] = useState("");
+  const params = new URLSearchParams(location.search);
+  const pageParam = params.get("page") ?? "";
+  const page =
+    /^\d+$/.test(pageParam) && Number(pageParam) <= 2147483647
+      ? Number(pageParam)
+      : 0;
+  const filter = readAuditFilters(params);
+  const valid = validAuditFilters(filter);
+  const [draft, setDraft] = useState<AppliedAuditFilters>(() => ({
+    ...filter,
+    from: fromAuditInstant(filter.from),
+    to: fromAuditInstant(filter.to),
+  }));
+  const [failedValidation, setFailedValidation] = useState(false);
   const list = useQuery({
     queryKey: staffKey(user, "audit", page, filter),
     queryFn: ({ signal }) =>
-      auditApi.search(client, { page, reference: filter || undefined }, signal),
-    enabled: !auditId,
+      auditApi.search(client, { page, ...filter }, signal),
+    enabled: !auditId && valid,
     ...queryOptions,
   });
   const detail = useQuery({
@@ -807,7 +826,11 @@ function AuditRead({
       />
       {auditId ? (
         <Panel title="Chi tiết">
-          <Button onClick={() => void navigate("/staff/audit")}>
+          <Button
+            onClick={() =>
+              void navigate("/staff/audit" + auditFilterSearch(filter, page))
+            }
+          >
             Về danh sách
           </Button>
           {!isApiId(auditId) && (
@@ -824,8 +847,50 @@ function AuditRead({
                 { key: "id", label: "Audit ID", children: detail.data.auditId },
                 {
                   key: "time",
-                  label: "Thời gian",
+                  label: "Thời gian sự kiện",
                   children: date(detail.data.occurredAt),
+                },
+                {
+                  key: "recorded",
+                  label: "Ghi lúc",
+                  children: date(detail.data.recordedAt),
+                },
+                ...(detail.data.amount
+                  ? [
+                      {
+                        key: "amount",
+                        label: "Số tiền",
+                        children: formatMoney(detail.data.amount),
+                      },
+                    ]
+                  : []),
+                ...(detail.data.requestId
+                  ? [
+                      {
+                        key: "request",
+                        label: "Request ID",
+                        children: detail.data.requestId,
+                      },
+                    ]
+                  : []),
+                ...(detail.data.afterState?.reasonCode
+                  ? [
+                      {
+                        key: "reason",
+                        label: "Mã lý do",
+                        children: detail.data.afterState.reasonCode,
+                      },
+                    ]
+                  : []),
+                {
+                  key: "hash",
+                  label: "Hash bản ghi",
+                  children: detail.data.recordHash,
+                },
+                {
+                  key: "hash-version",
+                  label: "Phiên bản hash",
+                  children: detail.data.hashVersion,
                 },
                 {
                   key: "action",
@@ -840,17 +905,43 @@ function AuditRead({
                 {
                   key: "actor",
                   label: "Actor",
-                  children: detail.data.actor.role,
+                  children: [detail.data.actor.role, detail.data.actor.userId]
+                    .filter(Boolean)
+                    .join(" · "),
                 },
                 {
                   key: "entity",
                   label: "Đối tượng",
-                  children: `${detail.data.entity.type} · ${detail.data.entity.id}`,
+                  children:
+                    detail.data.entity.type === "TRANSFER" &&
+                    isTransferReference(detail.data.entity.id) ? (
+                      <Link to={`/staff/transactions/${detail.data.entity.id}`}>
+                        {detail.data.entity.id}
+                      </Link>
+                    ) : (
+                      `${detail.data.entity.type} · ${detail.data.entity.id}`
+                    ),
                 },
                 {
                   key: "correlation",
                   label: "Correlation ID",
-                  children: detail.data.correlationId,
+                  children: validAuditFilters({
+                    correlationId: detail.data.correlationId,
+                  }) ? (
+                    <Link
+                      to={
+                        "/staff/audit" +
+                        auditFilterSearch(
+                          { correlationId: detail.data.correlationId },
+                          0,
+                        )
+                      }
+                    >
+                      {detail.data.correlationId}
+                    </Link>
+                  ) : (
+                    detail.data.correlationId
+                  ),
                 },
               ]}
             />
@@ -859,30 +950,73 @@ function AuditRead({
       ) : (
         <>
           <Panel title="Bộ lọc">
-            <Input
-              aria-label="Reference"
-              value={reference}
-              onChange={(event) => setReference(event.target.value)}
-              style={{ maxWidth: 320 }}
-            />
-            <Button
-              onClick={() => {
-                setFilter(reference.trim());
-                setPage(0);
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                const input = {
+                  reference: draft.reference?.trim(),
+                  correlationId: draft.correlationId?.trim(),
+                  actorUserId: draft.actorUserId?.trim(),
+                  action: draft.action?.trim(),
+                  from: toAuditInstant(draft.from ?? ""),
+                  to: toAuditInstant(draft.to ?? ""),
+                };
+                setFailedValidation(!validAuditFilters(input));
+                if (validAuditFilters(input)) {
+                  const search = auditFilterSearch(input, 0);
+                  if (search === location.search) void list.refetch();
+                  else void navigate("/staff/audit" + search);
+                }
               }}
             >
-              Tra cứu
-            </Button>
-            {!ending && canExportAudit(user) && (
+              {(
+                [
+                  ["reference", "Reference"],
+                  ["correlationId", "Correlation ID"],
+                  ["actorUserId", "Mã người thực hiện"],
+                  ["action", "Hành động"],
+                  ["from", "Từ thời điểm (giờ Việt Nam)"],
+                  ["to", "Đến thời điểm (giờ Việt Nam, không bao gồm)"],
+                ] as const
+              ).map(([name, label]) => (
+                <div key={name}>
+                  <label htmlFor={`audit-filter-${name}`}>{label}</label>
+                  <Input
+                    id={`audit-filter-${name}`}
+                    type={
+                      name === "from" || name === "to"
+                        ? "datetime-local"
+                        : "text"
+                    }
+                    value={draft[name] ?? ""}
+                    maxLength={name === "actorUserId" ? 19 : 64}
+                    onChange={(event) =>
+                      setDraft({ ...draft, [name]: event.target.value })
+                    }
+                    style={{ display: "block", maxWidth: 400, marginBottom: 8 }}
+                  />
+                </div>
+              ))}
+              <Button htmlType="submit" type="primary">
+                Tra cứu
+              </Button>
+            </form>
+            {(failedValidation || !valid) && (
+              <Alert
+                type="warning"
+                message="Bộ lọc chưa hợp lệ. Kiểm tra mã và khoảng thời gian tối đa 366 ngày."
+              />
+            )}
+            {!ending && valid && canExportAudit(user) && (
               <AuditExportAction
                 key={user.userId}
                 client={client}
-                reference={filter}
+                filters={filter}
               />
             )}
           </Panel>
           <Panel title="Danh sách">
-            {list.isPending && <Spin />}
+            {valid && list.isPending && <Spin />}
             {list.isError && (
               <Problem error={list.error} retry={() => void list.refetch()} />
             )}
@@ -891,7 +1025,9 @@ function AuditRead({
                 <ul>
                   {list.data.items.map((item) => (
                     <li key={item.auditId}>
-                      <Link to={`/staff/audit/${item.auditId}`}>
+                      <Link
+                        to={`/staff/audit/${item.auditId}${auditFilterSearch(filter, page)}`}
+                      >
                         #{item.auditId}
                       </Link>{" "}
                       · {item.action} · {item.outcome} · {date(item.occurredAt)}
@@ -901,12 +1037,23 @@ function AuditRead({
               ) : (
                 <p>Không có bản ghi phù hợp.</p>
               ))}
-            <Button disabled={!page} onClick={() => setPage(page - 1)}>
+            <Button
+              disabled={!page}
+              onClick={() =>
+                void navigate(
+                  "/staff/audit" + auditFilterSearch(filter, page - 1),
+                )
+              }
+            >
               Trước
             </Button>
             <Button
               disabled={!list.data || list.data.page.last}
-              onClick={() => setPage(page + 1)}
+              onClick={() =>
+                void navigate(
+                  "/staff/audit" + auditFilterSearch(filter, page + 1),
+                )
+              }
             >
               Sau
             </Button>
@@ -1020,7 +1167,12 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
             />
           )}
           {section === "audit" && mayAudit && (
-            <AuditRead user={user} client={client} ending={ending} />
+            <AuditRead
+              key={location.search}
+              user={user}
+              client={client}
+              ending={ending}
+            />
           )}
           {((section === "customers" && !mayProfile && !mayAccounts) ||
             ((section === "accounts" || section === "transactions") &&

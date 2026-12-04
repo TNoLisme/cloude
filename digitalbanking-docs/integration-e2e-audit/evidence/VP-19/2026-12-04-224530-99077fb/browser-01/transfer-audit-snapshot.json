@@ -1,0 +1,96 @@
+{
+    "audit": [
+        {
+            "action": "TRANSFER_CREATED",
+            "outcome": "SUCCESS",
+            "correlationId": "b16503ce-0b3b-489f-b2e1-ff7c9c8488f8"
+        },
+        {
+            "action": "TRANSFER_COMPLETED",
+            "outcome": "SUCCESS",
+            "correlationId": "b16503ce-0b3b-489f-b2e1-ff7c9c8488f8"
+        }
+    ],
+    "flyway": 27,
+    "ledger": [
+        {
+            "type": "DEBIT",
+            "amount": "2100.01",
+            "currency": "VND",
+            "sequence": 1,
+            "accountId": "1",
+            "balanceAfter": "49997899.99",
+            "correlationId": "b16503ce-0b3b-489f-b2e1-ff7c9c8488f8"
+        },
+        {
+            "type": "CREDIT",
+            "amount": "2100.01",
+            "currency": "VND",
+            "sequence": 2,
+            "accountId": "2",
+            "balanceAfter": "2100.01",
+            "correlationId": "b16503ce-0b3b-489f-b2e1-ff7c9c8488f8"
+        }
+    ],
+    "outbox": [
+        {
+            "status": "SENT",
+            "channel": "SMS",
+            "outcome": "COMPLETED",
+            "reference": "TXN186429693XTSESGOTU8I",
+            "accountMasked": "**** **** 0012",
+            "correlationId": "b16503ce-0b3b-489f-b2e1-ff7c9c8488f8"
+        }
+    ],
+    "accounts": [
+        {
+            "id": "1",
+            "last4": "0011",
+            "ledger": "49997899.99",
+            "status": "ACTIVE",
+            "currency": "VND",
+            "available": "49997899.99"
+        },
+        {
+            "id": "2",
+            "last4": "0012",
+            "ledger": "2100.01",
+            "status": "ACTIVE",
+            "currency": "VND",
+            "available": "2100.01"
+        }
+    ],
+    "movement": {
+        "amount": "2100.01",
+        "currency": "VND",
+        "sourceAccountId": "1",
+        "destinationAccountId": "2"
+    },
+    "transfer": {
+        "id": "1",
+        "amount": "2100.01",
+        "status": "COMPLETED",
+        "currency": "VND",
+        "reference": "TXN186429693XTSESGOTU8I",
+        "completedAt": "2026-12-04T15:49:20.420876+00:00",
+        "correlationId": "b16503ce-0b3b-489f-b2e1-ff7c9c8488f8"
+    },
+    "capturedAt": "2026-12-04T15:50:46.010082+00:00",
+    "idempotency": {
+        "status": "COMPLETED",
+        "responseStatus": 201
+    },
+    "reservation": {
+        "state": "SETTLED",
+        "amount": "2100.01",
+        "effectCount": 1
+    },
+    "usageEffects": [
+        {
+            "count": 1,
+            "scope": "CUSTOMER",
+            "amount": "2100.01"
+        }
+    ],
+    "pairTransferCount": 1
+}

@@ -85,3 +85,7 @@ GAP-07 quyền export và GAP-12 đã có quyết định cho lát M6 v1 tại D
 Preview staff độc lập tại `/staff/audit?auditPreview=v2` dùng dữ liệu tổng hợp và contract v2 Draft FE/mock để gọi `searchAudit`; route `/staff/audit/{auditId}?auditPreview=v2` gọi `getAuditRecord`. Bộ lọc mock gồm actor ID, action, outcome và khoảng thời gian; page 0-based; không gửi `sort` khi whitelist chưa xác nhận. Chi tiết chỉ render metadata có schema, không render `beforeState`/`afterState` object tự do hay `clientInfo`. Kịch bản default/empty/slow/error/forbidden dùng MSW rõ ràng trong dev/test. Nút export bị khóa vì GAP-12 và quyền GAP-07 chưa chốt cho runtime v2. Không nối session staff, không khẳng định audit chain hoặc export BE. Kết quả [[digitalbanking-docs/docs-frontend/evidence/FE-07-01-MOCK/2026-11-21-70eb0ea/run-01.md]].
 
 Run-02 ngày 22/11/2026 đã xem list/detail trên Chrome mock và sửa lưới bộ lọc tại viewport hẹp. UI vẫn chờ review; GAP-07/12, export và tích hợp API thật không thay đổi. [[digitalbanking-docs/docs-frontend/evidence/FE-07-01-MOCK/2026-11-22-07ccdaf/result.md]].
+
+## VP-19 ngày 04/12/2026
+
+VP-19 bổ sung reference, correlation ID, actor ID, action và thời gian local Việt Nam sang UTC. URL giữ filter đã áp dụng qua back/reload; modal xuất snapshot của filter và bỏ page. Detail dùng metadata có schema/allowlist, liên kết transfer và correlation. Browser kiểm CSV/JSONL và hash C2. [Phiếu VP-19](../../integration-e2e-audit/evidence/VP-19/2026-12-04-224530-99077fb/run.md).
