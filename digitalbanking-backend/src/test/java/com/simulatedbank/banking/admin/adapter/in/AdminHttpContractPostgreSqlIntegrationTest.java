@@ -13,6 +13,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -517,12 +518,14 @@ class AdminHttpContractPostgreSqlIntegrationTest {
                 {"operation":"ASSIGN_ROLE","targetUserId":"%d","roleCode":"AUDITOR","privilegeCode":null,
                  "expectedVersion":%d,"reason":"contract idor"}
                 """.formatted(target, expectedVersion);
+        // This suite tests scope, not DB/JVM clock skew at the exclusive upper time bound.
         return tx.execute(ignored -> jdbc.queryForObject("""
                 INSERT INTO banking.approval_request
-                    (request_type, target_type, target_id, payload, status, maker_id, correlation_id)
-                VALUES ('ROLE_CHANGE', 'APP_USER', ?, ?::jsonb, ?, ?, ?)
+                    (request_type, target_type, target_id, payload, status, maker_id, correlation_id, created_at)
+                VALUES ('ROLE_CHANGE', 'APP_USER', ?, ?::jsonb, ?, ?, ?, ?)
                 RETURNING approval_id
-                """, Long.class, Long.toString(target), payload, status, makerId, correlation));
+                """, Long.class, Long.toString(target), payload, status, makerId, correlation,
+                java.sql.Timestamp.from(Instant.now().minusSeconds(60))));
     }
 
     private List<String> roleCodes(long userId) {
