@@ -87,9 +87,13 @@ Path tương đối với /api/v1. DTO và response theo OpenAPI.
 
 Username normalize theo 07, password giữ nguyên. OTP/passcode là string theo schema. 401 AUTH_OTP_INVALID ở challenge, 401 session expired ở session. 423/410/429 hiển thị theo API-ERR-01, attempts/TTL từ server.
 
+VP-04 tách thời hạn chờ theo `Retry-After` của verify và resend trong flow đăng nhập. Resend bị giới hạn vẫn cho phép xác minh mã còn hiệu lực. Verify bị giới hạn khóa nhập và xác minh tới mốc máy chủ trả về. Challenge terminal hoặc quá TTL dừng cả hai thao tác, còn đường đăng nhập lại.
+
 ## 9. Trường hợp đặc biệt
 
 Double submit bị khóa. Challenge context hết khi đổi user/purpose. Resend vô hiệu OTP nhập cũ. Tab sleep tính lại countdown. WebAuthn cancel/unsupported cho fallback được phép. Thay đổi phiên trong lúc request đang chạy loại response cũ. Logout offline báo kết quả server chưa xác nhận.
+
+VP-05 cho phép logout v1 lấy lại CSRF và gửi lại đúng một lần sau 403, nếu session vẫn khớp actor và thời điểm hết hạn tuyệt đối của phiên đang logout. Tín hiệu đa tab chỉ dùng để dọn phiên và cache local. Browser kiểm 204, 401 ở cả hai tab và lỗi mạng chưa xác nhận theo [phiếu VP-05](../../integration-e2e-audit/evidence/VP-05/2026-12-04-152109-952044a/run.md).
 
 ## 10. Tiêu chí nghiệm thu
 

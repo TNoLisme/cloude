@@ -1,0 +1,981 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-b95d9db9",
+    "sourceSha": "952044a12c830af105427da24a48340b36e184bf",
+    "image": "banking-audit-group00-backend:c1092cc",
+    "jarSha256": "f0bf8c0925dc126d958e279b295149a115fdba78720be6fa80ce8f7057e5541b",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "runningJarSha256": "f0bf8c0925dc126d958e279b295149a115fdba78720be6fa80ce8f7057e5541b",
+    "runningImage": "sha256:1fe85ba25c852c233e1aae4d67ade0d013d1b2d56b2161ce910db014b2fb41e1",
+    "health": "healthy",
+    "openapiSha256": "f34f002983b58d431a37e5d08d9a8f1a63d654c5d4a05cde4d14c599e5348b58",
+    "feDiffSha256": "edff231ad08517584708d457d7bdc826e2f1b9525774c49afbdbe03156f598c2"
+  },
+  "runs": {
+    "before": {
+      "matched": 11,
+      "total": 11,
+      "requests": [
+        {
+          "phase": "before-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 401,
+          "cid": "5a4e06f0-833e-41f5-a91f-e8864bb87166",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:23:09.782Z",
+              "request_id": "30191c13-523a-4162-84fb-775dd9296144",
+              "error_code": "AUTH_SESSION_EXPIRED",
+              "route": "UNMATCHED"
+            }
+          ]
+        },
+        {
+          "phase": "before-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/login",
+          "method": "POST",
+          "status": 202,
+          "cid": "04c9c465-9153-4b48-93cb-ae6ea13d377e",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:23:12.514Z",
+              "request_id": "56b07bcf-4dc1-492f-9431-70ad0ce44abb",
+              "route": "/api/v1/auth/login"
+            }
+          ]
+        },
+        {
+          "phase": "before-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/otp/verify",
+          "method": "POST",
+          "status": 200,
+          "cid": "d7b1c256-142d-4ea2-b35d-4826bbce8a6f",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:23:15.004Z",
+              "request_id": "e5dbe8ba-b544-48d8-9a19-30fd308721ae",
+              "route": "/api/v1/auth/otp/verify"
+            }
+          ]
+        },
+        {
+          "phase": "before-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "cid": "972f60ad-6270-4ef3-ae7f-8d957fab74d8",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:23:15.082Z",
+              "request_id": "de39f526-d1a9-4a2b-ae6b-1949d1d72fd0",
+              "route": "/api/v1/accounts"
+            }
+          ]
+        },
+        {
+          "phase": "before-two-tab-logout",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "cid": "e57798e6-cf62-459f-a40c-4aa7bcbec268",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:23:15.505Z",
+              "request_id": "85f7489d-3647-461f-bc9b-3ba0368454e9",
+              "route": "/api/v1/auth/session"
+            }
+          ]
+        },
+        {
+          "phase": "before-two-tab-logout",
+          "source": "QA HTTP",
+          "scope": "missing CSRF",
+          "path": "/auth/logout",
+          "method": "POST",
+          "status": 403,
+          "cid": "14ad5690-56ac-42ec-b42f-c158bba758c6",
+          "problem": "AUTH_FORBIDDEN",
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:23:15.540Z",
+              "request_id": "e1100bc5-2252-4748-9782-a0fdd27d27e1",
+              "error_code": "AUTH_FORBIDDEN",
+              "route": "UNMATCHED"
+            }
+          ]
+        },
+        {
+          "phase": "before-two-tab-logout",
+          "source": "QA HTTP",
+          "scope": "wrong CSRF",
+          "path": "/auth/logout",
+          "method": "POST",
+          "status": 403,
+          "cid": "9269e3c1-17ef-470f-b0c2-51172a857461",
+          "problem": "AUTH_FORBIDDEN",
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:23:15.569Z",
+              "request_id": "24f268f8-4353-4c71-b777-9adf82c6125e",
+              "error_code": "AUTH_FORBIDDEN",
+              "route": "UNMATCHED"
+            }
+          ]
+        },
+        {
+          "phase": "before-two-tab-logout",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/transactions",
+          "method": "GET",
+          "status": 200,
+          "cid": "3e826067-5a3b-46db-a6e8-a7260390020f",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:23:15.616Z",
+              "request_id": "e1ca8587-d673-492b-bbc0-ffd5e5fc6739",
+              "route": "/api/v1/transactions"
+            }
+          ]
+        },
+        {
+          "phase": "before-two-tab-logout",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "cid": "d478f9a9-e2b1-4bfa-b918-637c0ebb7987",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:23:15.617Z",
+              "request_id": "6872379a-9c9b-4799-bdda-ed0518753018",
+              "route": "/api/v1/accounts"
+            }
+          ]
+        },
+        {
+          "phase": "before-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/logout",
+          "method": "POST",
+          "status": 403,
+          "cid": "8c37b6d0-b07c-4957-8108-a54dbef4a05c",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:23:17.208Z",
+              "request_id": "58236d8d-df19-4c1c-8f38-f8fb3d07fcb9",
+              "error_code": "AUTH_FORBIDDEN",
+              "route": "UNMATCHED"
+            }
+          ]
+        },
+        {
+          "phase": "before-two-tab-logout",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "cid": "a4b48a4f-000f-4aab-90a9-0ecb7fe30228",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:23:17.346Z",
+              "request_id": "18240518-f13f-4b6b-ac3e-f5d608fcd2ca",
+              "route": "/api/v1/auth/session"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "matched": 44,
+      "total": 44,
+      "requests": [
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 401,
+          "cid": "ce8fae95-e495-4368-94ed-e419192ffb33",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:25.600Z",
+              "request_id": "9ac576cb-581a-4589-afdf-1c74353969c1",
+              "error_code": "AUTH_SESSION_EXPIRED",
+              "route": "UNMATCHED"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/login",
+          "method": "POST",
+          "status": 202,
+          "cid": "e36604e7-9735-439f-b798-88254dc30f8e",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:27.327Z",
+              "request_id": "1794c1e7-3ced-4338-bce6-2e2bb8463fd3",
+              "route": "/api/v1/auth/login"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/otp/verify",
+          "method": "POST",
+          "status": 200,
+          "cid": "cbe1011b-575f-410e-b300-61ace993e079",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:29.185Z",
+              "request_id": "f72feab2-a05e-4c62-8f0b-61d953955170",
+              "route": "/api/v1/auth/otp/verify"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "cid": "6c5e2728-ccf0-415b-bbc7-205d6799c4d0",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:29.239Z",
+              "request_id": "8b0a6951-ec05-4df2-94e4-33e8067e6613",
+              "route": "/api/v1/accounts"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "cid": "2b26ded2-0656-4af0-9ebe-98ac0ecda5b3",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:29.775Z",
+              "request_id": "a7ed6cc9-fa5f-4944-adb1-f33ae79d5f8b",
+              "route": "/api/v1/auth/session"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "source": "QA HTTP",
+          "scope": "missing CSRF",
+          "path": "/auth/logout",
+          "method": "POST",
+          "status": 403,
+          "cid": "4bd72f0b-52ce-4aad-b406-6ca472bdbd7b",
+          "problem": "AUTH_FORBIDDEN",
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:29.821Z",
+              "request_id": "5fc62c52-c020-4a95-8b88-d2f11a5f5345",
+              "error_code": "AUTH_FORBIDDEN",
+              "route": "UNMATCHED"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "source": "QA HTTP",
+          "scope": "wrong CSRF",
+          "path": "/auth/logout",
+          "method": "POST",
+          "status": 403,
+          "cid": "039ced3a-d1d1-4146-9409-1e7e5e6fa368",
+          "problem": "AUTH_FORBIDDEN",
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:29.857Z",
+              "request_id": "4f84418a-cbec-47ee-bce9-6f122955b265",
+              "error_code": "AUTH_FORBIDDEN",
+              "route": "UNMATCHED"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "cid": "7d3973f1-7658-4fee-b3ae-392cf92df24c",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:29.932Z",
+              "request_id": "d3506f8f-3715-4332-bd79-b1029d3308df",
+              "route": "/api/v1/accounts"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/transactions",
+          "method": "GET",
+          "status": 200,
+          "cid": "18e00a18-9ee8-4583-94cd-ad4ba39d818d",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:29.934Z",
+              "request_id": "827b910d-21aa-49c8-b231-30f404199022",
+              "route": "/api/v1/transactions"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/logout",
+          "method": "POST",
+          "status": 403,
+          "cid": "b68b2184-ea65-4cf7-b7b5-d15189faef9d",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:31.370Z",
+              "request_id": "e0eed80b-fc84-4bff-9879-90767fafca46",
+              "error_code": "AUTH_FORBIDDEN",
+              "route": "UNMATCHED"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "cid": "026468d9-32c8-47c8-b8fb-4754f81b206b",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:31.558Z",
+              "request_id": "830b5298-42b1-40b5-9c78-8c611fb5ec66",
+              "route": "/api/v1/auth/session"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/logout",
+          "method": "POST",
+          "status": 204,
+          "cid": "99d6ab27-f765-4b01-b8ef-ef51e0b45860",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:31.583Z",
+              "request_id": "c77ec94a-156f-4fca-8bb9-188586a01773",
+              "route": "/api/v1/auth/logout"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 401,
+          "cid": "56d07926-24bf-4aa2-8c8a-75bab7379351",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:31.674Z",
+              "request_id": "b48dcb5a-ea92-4638-929d-f6230f55c73d",
+              "error_code": "AUTH_SESSION_EXPIRED",
+              "route": "UNMATCHED"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 401,
+          "cid": "dd1b1924-8ee4-46cf-9d8c-4839be252a28",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:31.690Z",
+              "request_id": "0d713378-a0c5-4062-a1d2-c8299f7669f9",
+              "error_code": "AUTH_SESSION_EXPIRED",
+              "route": "UNMATCHED"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "source": "QA HTTP",
+          "scope": "original cookie after logout",
+          "path": "/auth/session",
+          "method": "GET",
+          "status": 401,
+          "cid": "3e93dc50-1a43-4a30-b706-34aa2de97ea0",
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:31.704Z",
+              "request_id": "55f17151-c5ae-457e-a0b5-c5831081e587",
+              "error_code": "AUTH_SESSION_EXPIRED",
+              "route": "UNMATCHED"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 401,
+          "cid": "d5ebdf5d-5d52-4911-ae93-9482e17a2f38",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:33.942Z",
+              "request_id": "4ffd9633-1ab4-4d19-87ef-af271b35a0e8",
+              "error_code": "AUTH_SESSION_EXPIRED",
+              "route": "UNMATCHED"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/auth/login",
+          "method": "POST",
+          "status": 202,
+          "cid": "70a81a6f-016e-4ab0-a6c5-a803be6d7e4c",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:34.653Z",
+              "request_id": "07352801-5f14-4ef3-a462-84189862dac4",
+              "route": "/api/v1/auth/login"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/auth/otp/verify",
+          "method": "POST",
+          "status": 200,
+          "cid": "a1e9c31a-7afd-4fa1-a2c6-8ee484f6d460",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:35.016Z",
+              "request_id": "c53a5021-7621-40e2-a351-939965c85878",
+              "route": "/api/v1/auth/otp/verify"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/audit",
+          "method": "GET",
+          "status": 200,
+          "cid": "b09a1ebb-9ece-456a-aa1a-831f0a541560",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:35.158Z",
+              "request_id": "63a6863c-fc6e-4de2-b30e-ea125d39b9b2",
+              "route": "/api/v1/audit"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "cid": "1abe8508-43b5-4ede-a062-5bcf37051b8b",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:35.455Z",
+              "request_id": "08b8ade5-0349-4653-8cd1-c4fdf337a706",
+              "route": "/api/v1/auth/session"
+            }
+          ]
+        },
+        {
+          "phase": "after-two-tab-logout",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/audit",
+          "method": "GET",
+          "status": 200,
+          "cid": "9cd9d21f-bce9-4dee-a150-d1f9d14519f0",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:35.553Z",
+              "request_id": "b9452b29-da9b-4bb4-94bc-88a688d158cf",
+              "route": "/api/v1/audit"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 401,
+          "cid": "55cf295b-29ef-421d-8441-c8245ddfaf25",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:37.263Z",
+              "request_id": "d757f994-b215-4129-ba1a-cf10936da350",
+              "error_code": "AUTH_SESSION_EXPIRED",
+              "route": "UNMATCHED"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/login",
+          "method": "POST",
+          "status": 202,
+          "cid": "2e5d7a16-b8c8-4d49-8077-028f6f8c8f0d",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:37.970Z",
+              "request_id": "0db6bcb4-9f2e-49d1-a799-64e4ea3906af",
+              "route": "/api/v1/auth/login"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/otp/verify",
+          "method": "POST",
+          "status": 200,
+          "cid": "d936ed19-998e-4f13-91bc-b0dac0cc99fe",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:39.730Z",
+              "request_id": "f9705dbd-1d0d-4bb7-8e58-c8f2698b35ec",
+              "route": "/api/v1/auth/otp/verify"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "cid": "fdbfce3b-2575-4129-abb3-c956098b1b0b",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:39.786Z",
+              "request_id": "fc6e71ba-4846-4c5b-93d3-f5ca499dd93b",
+              "route": "/api/v1/accounts"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "cid": "97f97180-be54-46d6-a4ff-566a4600d4d8",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:40.338Z",
+              "request_id": "ff3088a5-0e94-40b4-a541-e4ee63cc3a4d",
+              "route": "/api/v1/auth/session"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/transactions",
+          "method": "GET",
+          "status": 200,
+          "cid": "dd75c7e2-8f62-4960-8629-5da9a2a77562",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:40.506Z",
+              "request_id": "86812e0c-0770-467d-a3a6-6cd3ef8c757e",
+              "route": "/api/v1/transactions"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "cid": "f15b5c77-77ae-496e-996e-619b9c8bd845",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:40.514Z",
+              "request_id": "3af2c523-7118-4e93-9345-8f5dba498994",
+              "route": "/api/v1/accounts"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "cid": "f9e24be8-6e10-4932-bbc8-20da042384f3",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:40.747Z",
+              "request_id": "1707328b-f6fa-488e-8bc8-c66c28ce9ebb",
+              "route": "/api/v1/auth/session"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "cid": "8c6c2ff0-06db-4312-9b22-12f3a4437e13",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:41.122Z",
+              "request_id": "8c1e7893-38ec-4435-94fe-5b7031662757",
+              "route": "/api/v1/auth/session"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "cid": "ed3f80a3-befb-4229-a584-cc7c60a9c2e1",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:41.322Z",
+              "request_id": "bbdaa53c-f21d-4baf-aa50-678ccd609a8e",
+              "route": "/api/v1/accounts"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "cid": "96fc7499-526e-4d20-8759-7d5490860d96",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:51.478Z",
+              "request_id": "18c86b8b-eb5e-4c7c-a1d9-e97963f0cc8e",
+              "route": "/api/v1/limits"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/transfer-recipients/resolve",
+          "method": "POST",
+          "status": 200,
+          "cid": "d79e431a-558e-4363-b620-9138d3957f0d",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:53.456Z",
+              "request_id": "284886e4-8b27-4c56-9d20-ecec0b8c4150",
+              "route": "/api/v1/transfer-recipients/resolve"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/transfers",
+          "method": "POST",
+          "status": 201,
+          "cid": "0e64401d-6bdc-4b4b-92f6-780dbb99bebf",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:57.796Z",
+              "request_id": "bcbddced-a48c-48db-8cfb-a2af4f71c989",
+              "route": "/api/v1/transfers"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/limits",
+          "method": "GET",
+          "status": 200,
+          "cid": "35fff00e-03e3-470d-83e5-240327465623",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:57.836Z",
+              "request_id": "2acfc317-97d3-49d3-8729-8e783c99cae4",
+              "route": "/api/v1/limits"
+            }
+          ]
+        },
+        {
+          "phase": "mutation-after-tab-rotation",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "cid": "d72f0896-6e1d-4a4b-9169-7194f982eb2a",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:57.837Z",
+              "request_id": "77d84fd8-721b-4a6b-b86f-c51bf928a736",
+              "route": "/api/v1/accounts"
+            }
+          ]
+        },
+        {
+          "phase": "logout-network-failure",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 401,
+          "cid": "ab977c7e-1dfc-4485-b2ed-bc396ff06765",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:24:59.585Z",
+              "request_id": "441e01f8-bbcc-4bb3-bf40-be8f2bd3fa4c",
+              "error_code": "AUTH_SESSION_EXPIRED",
+              "route": "UNMATCHED"
+            }
+          ]
+        },
+        {
+          "phase": "logout-network-failure",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/login",
+          "method": "POST",
+          "status": 202,
+          "cid": "06d3b93c-afda-434f-8723-a6501a8301c9",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:25:00.211Z",
+              "request_id": "aa316d57-0c1e-45df-99c7-51e4f4946a5b",
+              "route": "/api/v1/auth/login"
+            }
+          ]
+        },
+        {
+          "phase": "logout-network-failure",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/auth/otp/verify",
+          "method": "POST",
+          "status": 200,
+          "cid": "13a8aaf5-023e-4245-b119-551cc0079b48",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:25:02.502Z",
+              "request_id": "bac40a58-2ef4-4e0f-a4df-ff0d2ab24392",
+              "route": "/api/v1/auth/otp/verify"
+            }
+          ]
+        },
+        {
+          "phase": "logout-network-failure",
+          "tab": "A",
+          "source": "Chrome",
+          "path": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "cid": "570e1a2b-6653-4267-a7c6-88148e615911",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:25:02.541Z",
+              "request_id": "00847f62-5b8d-476b-ae71-e9b0504d0c56",
+              "route": "/api/v1/accounts"
+            }
+          ]
+        },
+        {
+          "phase": "logout-network-failure",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "cid": "bbeb313e-7cab-406a-bbed-74a0e79ea2a8",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:25:03.019Z",
+              "request_id": "c111cd05-f2f9-400c-a5b8-fa361547b6d2",
+              "route": "/api/v1/auth/session"
+            }
+          ]
+        },
+        {
+          "phase": "logout-network-failure",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/accounts",
+          "method": "GET",
+          "status": 200,
+          "cid": "a3fcfc39-7b36-41cc-adab-f6f5c5ddaeee",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:25:03.115Z",
+              "request_id": "023536ea-85c4-4e44-a0e4-79c50a0476b3",
+              "route": "/api/v1/accounts"
+            }
+          ]
+        },
+        {
+          "phase": "logout-network-failure",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/transactions",
+          "method": "GET",
+          "status": 200,
+          "cid": "11899b2c-cc39-4955-8a46-d9849689b63c",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:25:03.124Z",
+              "request_id": "2c711412-73f9-4510-a8bc-81598de6a75b",
+              "route": "/api/v1/transactions"
+            }
+          ]
+        },
+        {
+          "phase": "logout-network-failure",
+          "tab": "B",
+          "source": "Chrome",
+          "path": "/api/v1/auth/session",
+          "method": "GET",
+          "status": 200,
+          "cid": "3c9afbcf-925d-4853-b74d-645b7918c7ed",
+          "worker": false,
+          "matches": [
+            {
+              "timestamp": "2026-12-04T08:25:04.790Z",
+              "request_id": "581ce97a-d4ba-4be0-9f6e-4cee6511f817",
+              "route": "/api/v1/auth/session"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

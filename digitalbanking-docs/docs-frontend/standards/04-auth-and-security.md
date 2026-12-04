@@ -20,6 +20,8 @@ Bootstrap phân biệt anonymous/session expired với network error. Lỗi AUTH
 
 POST /auth/logout mang CSRF. Khi server xác nhận, clear cache/intent và về login. Nếu mất mạng khi logout, clear local, thông báo server logout chưa được xác nhận và cho thử lại. Lần bootstrap kế tiếp đối chiếu server. Session expiry dùng metadata idle/absolute, server quyết định hiệu lực.
 
+VP-05 xử lý riêng logout v1 khi BE trả `403 AUTH_FORBIDDEN` dù tab đã gửi CSRF của phiên. Controller đọc lại session một lần và thử lại logout nếu actor, thời điểm hết hạn tuyệt đối và context local vẫn khớp phiên cần thu hồi. CSRF mới giữ trong bộ nhớ của lượt logout. UI chỉ báo đã đăng xuất khi nhận 204. Mutation khác vẫn dùng proof hiện hành theo API-CLIENT-01.
+
 Đồng bộ logout/session invalidation đa tab qua event/BroadcastChannel chỉ mang tín hiệu, mỗi tab xóa dữ liệu và kiểm tra session phù hợp. Secret không truyền qua kênh này.
 
 ## FE-AUTH-02 — CSRF và quyền

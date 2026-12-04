@@ -16,10 +16,10 @@ P1/P2 trong bảng là thứ tự triển khai; Severity của defect vẫn theo
 |---|---|---|---|---|---|
 | [VP-01](tasks/VP-01.md) | Ghim baseline, QA và dữ liệu | 1 | P1 | Không | Hoàn thành QA local — [evidence](../evidence/VP-01/2026-12-03-184921-bdee2c9/run.md) |
 | [VP-02](tasks/VP-02.md) | Gỡ lỗi fixture migration và phục hồi gate BE | 1 | P1 | VP-01 | Hoàn thành gate BE — 2.439/2.439; [kết quả](VP-02-RESULT.md) |
-| [VP-03](tasks/VP-03.md) | Lưu runner browser, đối soát và ma trận evidence | 1, mở rộng xuyên tuần | P1 | VP-01 | Chưa bắt đầu |
-| [VP-04](tasks/VP-04.md) | Sửa OTP resend 429 khóa nhầm verify | 2, song song | P1 | VP-01, VP-03 | Chưa bắt đầu |
-| [VP-05](tasks/VP-05.md) | Phiên, CSRF và logout đa tab | 2, song song | P1 | VP-01, VP-03; chốt phần contract còn mâu thuẫn | Chưa bắt đầu |
-| [VP-06](tasks/VP-06.md) | Validation, transfer cùng/khác chủ và biên nhận | 2 | P1 | VP-01, VP-03 | Chưa bắt đầu |
+| [VP-03](tasks/VP-03.md) | Lưu runner browser, đối soát và ma trận evidence | 1, mở rộng xuyên tuần | P1 | VP-01 | Runner ban đầu đã kiểm chứng, chờ review. Biên nhận còn Fail ở VP-06. [Evidence](../evidence/VP-03/2026-12-04-145514-952044a/run.md) |
+| [VP-04](tasks/VP-04.md) | Sửa OTP resend 429 khóa nhầm verify | 2, song song | P1 | VP-01, VP-03 | Chrome QA đạt cho CUSTOMER/ADMIN, chờ review. [Evidence](../evidence/VP-04/2026-12-04-151122-952044a/run.md) |
+| [VP-05](tasks/VP-05.md) | Phiên, CSRF và logout đa tab | 2, song song | P1 | VP-01, VP-03; chốt phần contract còn mâu thuẫn | Logout v1 đã kiểm chứng Chrome QA, chờ review. Audit bền theo VP-18. [Evidence](../evidence/VP-05/2026-12-04-152109-952044a/run.md) |
+| [VP-06](tasks/VP-06.md) | Validation, transfer cùng/khác chủ và biên nhận | 2 | P1 | VP-01, VP-03 | Biên nhận đã sửa, Chrome QA và validation đạt, chờ review. [Evidence](../evidence/VP-06/2026-12-04-153010-952044a/run.md) |
 | [VP-07](tasks/VP-07.md) | Step-up, idempotency và mất phản hồi | 2–3 | P1 | VP-06; VP-04/05 cho hồi quy browser cuối | Chưa bắt đầu |
 | [VP-08](tasks/VP-08.md) | Đồng thời, ledger và rollback | 3 | P1 | VP-01, VP-02 | Chưa bắt đầu |
 | [VP-09](tasks/VP-09.md) | Recovery, fencing và restart tiến trình thật | 3 | P1 | VP-01, VP-08 | Chưa bắt đầu |

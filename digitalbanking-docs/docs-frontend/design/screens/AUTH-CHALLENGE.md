@@ -37,7 +37,9 @@ Tái dùng `.auth/.authCard`, `.auth-sub/.spaced` và AntD từ shared layout/fo
 
 ## 5. Trạng thái và tương tác
 
-Busy ref khóa verify/resend gửi đôi. Wrong OTP401 giữ challenge, ẩn số lần thử cũ đến khi có metadata mới; không tự trừ ở UI. 404/409/410/423 challenge terminal hoặc hết hạn theo expiresAt khóa verify/resend, còn restart. 429 chờ đúng Retry-After, không tự retry hay đặt max-resend/cooldown tùy ý. Chỉ render form hoạt động khi methods đúng `[OTP]`; phương thức khác hiển thị chưa hỗ trợ. Direct URL/reload không có challenge memory về login. Không lưu OTP/challenge vào storage/URL.
+Busy ref khóa verify/resend gửi đôi. Wrong OTP401 giữ challenge, ẩn số lần thử cũ đến khi có metadata mới; không tự trừ ở UI. 404/409/410/423 challenge terminal hoặc hết hạn theo expiresAt khóa verify/resend, còn restart. Chỉ render form hoạt động khi methods đúng `[OTP]`; phương thức khác hiển thị chưa hỗ trợ. Direct URL/reload không có challenge memory về login. Không lưu OTP/challenge vào storage/URL.
+
+VP-04 áp dụng trên form đăng nhập dùng chung của API v1 và preview v2. Khi resend nhận 429, nút **Gửi lại mã OTP** đếm theo `Retry-After`, còn mã đang hiệu lực vẫn nhập và xác minh được. Khi verify nhận 429, ô OTP và nút **Xác minh OTP** chờ theo thời hạn của verify, kèm thông báo số giây còn lại. Resend dùng cooldown riêng. Hết thời gian chờ, người dùng xác nhận thao tác lại.
 
 ## 6. Responsive
 

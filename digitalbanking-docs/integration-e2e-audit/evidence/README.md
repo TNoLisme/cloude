@@ -1,5 +1,10 @@
 # Bằng chứng audit
 
+- [VP-03 · Runner Chrome và đối soát PostgreSQL](VP-03/2026-12-04-145514-952044a/run.md)
+- [VP-04 · Xác minh OTP khi gửi lại bị giới hạn](VP-04/2026-12-04-151122-952044a/run.md)
+- [VP-05 · Logout đa tab với CSRF rotation](VP-05/2026-12-04-152109-952044a/run.md)
+- [VP-06 · Validation và biên nhận chuyển tiền](VP-06/2026-12-04-153010-952044a/run.md)
+
 Khi giao cả nhóm, dùng `group-<số>` cho thư mục ngoài và ghi kết quả từng task trong một phiếu chung. Tạo thư mục và file khi có kết quả thật.
 
 ```text

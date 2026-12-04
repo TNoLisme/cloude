@@ -35,6 +35,11 @@ const blank = (phase: State["phase"]): State => ({
   challenge: null,
 });
 
+function expiryMicros(instant: string) {
+  const microseconds = instant.match(/\.\d{3}(\d{1,3})/)?.[1] ?? "";
+  return Date.parse(instant) * 1_000 + Number(microseconds.padEnd(3, "0"));
+}
+
 /** Memory session primitives; the preview host owns query/router integration. */
 type SessionConfig = {
   baseUrl: string;
@@ -193,14 +198,49 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
   }
   async function logout() {
     if (disposed) throw new Error("Session controller has been disposed");
-    const token = state.auth?.session.csrfToken;
+    const auth = state.auth;
     clear("anonymous", true);
     const started = generation;
+    const requestLogout = (csrfToken?: string) =>
+      client.request("/auth/logout", { method: "POST", csrfToken });
+
     try {
-      const response = await client.request("/auth/logout", {
-        method: "POST",
-        csrfToken: token,
-      });
+      let response: ApiResponse<unknown>;
+      try {
+        response = await requestLogout(auth?.session.csrfToken);
+      } catch (error) {
+        assertCurrent(started);
+        if (
+          version !== "v1" ||
+          !auth?.session.csrfToken ||
+          !(error instanceof ApiError) ||
+          error.meta.status !== 403 ||
+          error.code !== "AUTH_FORBIDDEN"
+        )
+          throw error;
+
+        const refreshed = await client.request("/auth/session");
+        assertCurrent(started);
+        const current = sessionSchema.safeParse(refreshed.data);
+        // A second tab may have logged in again. Absolute expiry is immutable
+        // for a session; PostgreSQL can round the login timestamp by 1 µs.
+        if (
+          refreshed.status !== 200 ||
+          !current.success ||
+          current.data.user.userId !== auth.user.userId ||
+          !(
+            Math.abs(
+              expiryMicros(current.data.session.absoluteExpiresAt) -
+                expiryMicros(auth.session.absoluteExpiresAt),
+            ) <= 1
+          ) ||
+          !current.data.session.csrfToken
+        )
+          throw error;
+
+        // Keep the refreshed proof local to this explicit logout.
+        response = await requestLogout(current.data.session.csrfToken);
+      }
       assertCurrent(started);
       if (response.status !== 204)
         throw new ApiError("INVALID_RESPONSE", response);

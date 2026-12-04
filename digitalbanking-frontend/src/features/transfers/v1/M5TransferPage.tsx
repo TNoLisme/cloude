@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Alert, Button, Descriptions, Form, Input, Select } from "antd";
-import { Heading, Panel } from "../../../components/shared";
+import { Heading, Panel, date } from "../../../components/shared";
 import type { createV1CustomerReadApi } from "../../accounts/v1/customer-read-api";
 import type { createV1LimitsReadApi } from "../../limits/v1/limits-read-api";
 import { RecipientResolvePanel } from "./RecipientResolvePanel";
@@ -109,6 +109,14 @@ export function M5TransferPage({
     !quota.isError &&
     !!quota.data;
   const challenge = state.phase === "challenge" || state.phase === "verifying";
+  const receipt = state.receipt;
+  const completed = state.phase === "completed";
+  const terminalAt = completed ? receipt?.completedAt : receipt?.failedAt;
+  const receiptTimeLabel = terminalAt
+    ? completed
+      ? "Thời điểm hoàn tất"
+      : "Thời điểm thất bại"
+    : "Thời điểm tạo";
   return (
     <>
       <Heading
@@ -383,14 +391,30 @@ export function M5TransferPage({
       {["completed", "failed"].includes(state.phase) && (
         <Panel
           narrow
-          title={
-            state.phase === "completed"
-              ? "Chuyển tiền thành công"
-              : "Giao dịch thất bại"
-          }
+          title={completed ? "Chuyển tiền thành công" : "Giao dịch thất bại"}
         >
           <p>Mã giao dịch: {state.reference}</p>
-          {state.receipt && <p>Số tiền: {state.receipt.amount} VND</p>}
+          {receipt && (
+            <>
+              <p>
+                Số tiền: {receipt.amount} {receipt.currency}
+              </p>
+              <p>
+                {receiptTimeLabel}:{" "}
+                <time dateTime={terminalAt ?? receipt.createdAt}>
+                  {date(terminalAt ?? receipt.createdAt)}
+                </time>
+              </p>
+              <p>
+                Tài khoản nguồn:{" "}
+                <span>{receipt.sourceAccount.accountNumberMasked}</span>
+              </p>
+              <p>
+                Tài khoản nhận:{" "}
+                <span>{receipt.destinationAccount.accountNumberMasked}</span>
+              </p>
+            </>
+          )}
           {state.code && <p>Mã kết quả: {state.code}</p>}
         </Panel>
       )}

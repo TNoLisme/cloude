@@ -119,3 +119,5 @@ DEC-INT-024 / management/18 là trạng thái mới hơn những ghi chú trư�
 Retry chỉ thủ công tối đa 3 lần/15 phút monotonic; OTP continuation không tính retry lỗi. Không thêm ngưỡng tiền FE; server quyết định eligibility/limit/fraud. Unknown/reload không tạo key mới, không persist PII/key/body/reference/OTP. `202` chỉ phòng vệ, runtime chưa phát. Tiêu chí đóng FE-03-01/02/M5 vẫn cần browser critical flow, invariant và review; không suy API hoặc component pass thành nghiệm thu. Kết quả/lệnh thực tế tại evidence FE-REL-V1-M5/2026-11-28-b368888/run-04.md.
 
 29/11/2026 — form v1 hướng dẫn định dạng Money tại ô số tiền và báo lỗi sau khi rời ô. FET-04 bao gồm thao tác nhập `20000`, thấy lỗi và nút xem lại khóa, sau đó sửa thành số tiền hợp lệ với hai chữ số thập phân. Evidence M5 `2026-11-29-b368888/run-06.md`.
+
+VP-06 bổ sung cho biên nhận v1 thời điểm và số tài khoản nguồn/nhận đã che theo response. Khi BE chưa trả thời điểm terminal, dùng thời điểm tạo và nhãn tương ứng. UI giữ trạng thái server đã xác nhận cả khi đọc lại tài khoản gặp lỗi. [Design CUST-RESULT](../design/screens/CUST-RESULT.md)

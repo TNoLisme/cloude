@@ -292,3 +292,19 @@ FE-06-02 và GAP-11 có báo cáo Chrome/API QA, MSW tắt. Checklist 3 Pass, 3 
 ## VP-01 — QA baseline ngày 03/12/2026
 
 Đã chuẩn bị project riêng `banking-qa-vp01` trên `audit-E2E@bdee2c9`: Node22.14.0/pnpm10.34.9, Java21, PostgreSQL16/V26; FE API mode5181, MSW tắt. `pnpm check` exit0, 43 file/252 test; HTTP smoke 6 actor đạt; Chromium login→OTP→accounts→reload đạt và 6 correlation/request ID khớp log BE. Chỉ kiểm chuẩn bị QA, không đóng FE-01/02, các GAP/review đang mở hay D1–D5. Policy Fraud/Limit mới vẫn cần triển khai riêng. [Phiếu VP-01](../../integration-e2e-audit/evidence/VP-01/2026-12-03-184921-bdee2c9/run.md), [hướng dẫn tái lập](<../../integration-e2e-audit/vu phuong/qa/README.md>).
+
+## Runner VP-03 ngày 04/12/2026
+
+Smoke trên `952044a` kiểm phần FET-01/03/04/08 qua Chrome, BE QA thật và MSW tắt. Login OTP, chuyển nội bộ khác chủ, đối soát ledger, history hai phía và logout có bằng chứng. Biên nhận thiếu thời điểm và hai tài khoản đã che, giữ Fail tại VP-06. Runner chờ review, trạng thái tích hợp FE-01/03/04 vẫn theo từng task. [Phiếu VP-03](../../integration-e2e-audit/evidence/VP-03/2026-12-04-145514-952044a/run.md)
+
+## VP-04 ngày 04/12/2026
+
+FE-01/FET-02 đã tách thời hạn chờ resend và verify cho OTP đăng nhập. Chrome API v1 với BE QA thật xác nhận mã hiện tại dùng được sau 429 cooldown và 429 hết quota resend. Ca CUSTOMER và ADMIN vào đúng workspace. Component tests kiểm riêng verify 429, expired và locked. Chờ review FE theo FE-TEST-03. [Phiếu VP-04](../../integration-e2e-audit/evidence/VP-04/2026-12-04-151122-952044a/run.md)
+
+## VP-05 ngày 04/12/2026
+
+FE-01/FET-13 có Chrome QA sau sửa logout v1 đa tab. Tab bị stale CSRF lấy proof mới và thử lại logout một lần sau 403. Đã kiểm 204, 401 ở cả hai tab và cảnh báo khi mất mạng. C3 logout bền còn mở theo VP-18. Chờ review FE; GAP-05 giữ mốc Security/HTTPS riêng. [Phiếu VP-05](../../integration-e2e-audit/evidence/VP-05/2026-12-04-152109-952044a/run.md)
+
+## VP-06 ngày 04/12/2026
+
+FE-03-01/02 có biên nhận v1 dùng thời điểm và tài khoản che từ BE. Chrome QA xác nhận hai ca cùng chủ/khác chủ, history CREDIT phía người nhận và ledger/usage/audit. Kiểm recipient cùng validation trước T1, các trạng thái FAILED sau T1 có suite PostgreSQL chọn lọc. Review FE và kiểm step-up/replay theo VP-07 còn mở. [Phiếu VP-06](../../integration-e2e-audit/evidence/VP-06/2026-12-04-153010-952044a/run.md)

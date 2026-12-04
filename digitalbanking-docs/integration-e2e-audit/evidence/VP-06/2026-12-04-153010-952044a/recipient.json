@@ -1,0 +1,232 @@
+{
+  "mode": "recipient",
+  "startedAt": "2026-12-04T08:36:53.811Z",
+  "requests": [
+    {
+      "phase": "login",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlation": "8c1e9129-6f76-4eb0-b2bc-b7d37853e157",
+      "worker": false
+    },
+    {
+      "phase": "login",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlation": "b59870ac-11b8-4213-8742-51cd89e87c4a",
+      "worker": false
+    },
+    {
+      "phase": "login",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlation": "c0cf3082-6761-4739-a34c-b3c5f8dd5b87",
+      "worker": false
+    },
+    {
+      "phase": "login",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "ffc820af-d3f9-460a-9bbd-79d0121b444a",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "1c1eac5b-25a0-4efc-b1bc-2167b62601fb",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "2205a690-8f36-4092-81c9-a343799a2769",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlation": "7f45ae2a-39ed-4277-8437-91b60e180767",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 200,
+      "correlation": "98875086-ee16-452f-9a28-bd7894246029",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 422,
+      "correlation": "f5f7e1b0-aa54-405d-b7d9-d17013523c05",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 422,
+      "correlation": "bac5d2d0-13df-4241-b2c3-7a71811b1a46",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 422,
+      "correlation": "94d1c28a-9dba-4c0d-b9f1-454f9419e44a",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 422,
+      "correlation": "e48b483c-a443-45f8-b5e9-455d019e88ed",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 422,
+      "correlation": "99516417-6f9e-471b-92f6-a35e2c286d64",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 422,
+      "correlation": "d946d429-adbd-46c6-aa04-f381964e3d95",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 422,
+      "correlation": "4d9af451-8fb6-4777-8a4b-2b8f11227065",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 429,
+      "correlation": "fab11517-731b-4b20-840c-b36e9bb50f2a",
+      "retryAfter": "2",
+      "worker": false
+    }
+  ],
+  "checks": [
+    {
+      "phase": "login",
+      "id": "MSW inactive",
+      "ok": true,
+      "detail": {
+        "actor": "qa-sender"
+      }
+    },
+    {
+      "phase": "recipient-controls",
+      "id": "scale invalid is marked by UI",
+      "ok": true
+    },
+    {
+      "phase": "recipient-controls",
+      "id": "changed recipient clears the old result and blocks review",
+      "ok": true
+    },
+    {
+      "phase": "recipient-controls",
+      "id": "recipient edit left fixture number and active button",
+      "ok": true,
+      "detail": {
+        "inputSet": true,
+        "buttonEnabled": true,
+        "loading": false
+      }
+    },
+    {
+      "phase": "recipient-controls",
+      "id": "locked and missing recipient share public problem",
+      "ok": true
+    },
+    {
+      "phase": "recipient-controls",
+      "id": "late response cannot restore old name",
+      "ok": true
+    },
+    {
+      "phase": "recipient-controls",
+      "id": "429 Retry-After blocks verification and recipient stays out of storage/URL",
+      "ok": true,
+      "detail": {
+        "retryAfter": "2"
+      }
+    },
+    {
+      "phase": "recipient-controls",
+      "id": "all recipient operations left financial tables unchanged",
+      "ok": true
+    }
+  ],
+  "pageErrors": [],
+  "errors": [],
+  "receipts": {},
+  "chrome": "152.0.7977.82",
+  "recipientEditDiagnostic": {
+    "path": "/customer/transfers/new",
+    "buttons": [
+      "Xác minh người nhận",
+      "Xem lại giao dịch"
+    ]
+  },
+  "finishedAt": "2026-12-04T08:36:58.344Z"
+}

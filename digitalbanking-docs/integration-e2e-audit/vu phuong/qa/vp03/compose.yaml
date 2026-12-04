@@ -1,0 +1,11 @@
+services:
+  backend:
+    image: ${VP03_JAVA_IMAGE:?Set a local Java 21 image with wget}
+    entrypoint: ["java", "-jar", "/vp03/app.jar"]
+    volumes:
+      - type: bind
+        source: ${VP03_JAR:?Build the QA backend JAR first}
+        target: /vp03/app.jar
+        read_only: true
+    labels:
+      qa.task: VP-03

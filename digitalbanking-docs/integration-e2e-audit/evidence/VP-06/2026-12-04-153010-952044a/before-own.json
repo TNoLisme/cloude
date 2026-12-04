@@ -1,0 +1,155 @@
+{
+  "mode": "before-own",
+  "startedAt": "2026-12-04T08:33:28.782Z",
+  "requests": [
+    {
+      "phase": "login",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlation": "f10b0206-b36b-441d-915e-ce7ec3ca6bd9",
+      "worker": false
+    },
+    {
+      "phase": "login",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlation": "f3e1ed45-65fd-48e5-8adc-585110ac7103",
+      "worker": false
+    },
+    {
+      "phase": "login",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlation": "9fc81349-7f5f-4914-b58a-0d82ad892d1e",
+      "worker": false
+    },
+    {
+      "phase": "same-owner",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "5daa5eb3-3580-45d4-bcdd-616cd3cdb201",
+      "worker": false
+    },
+    {
+      "phase": "same-owner",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "31b91140-69e4-49e3-98f0-c2e30fa65b1b",
+      "worker": false
+    },
+    {
+      "phase": "same-owner",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "830e3846-5a9b-4ebe-b4c9-7282504ab035",
+      "worker": false
+    },
+    {
+      "phase": "same-owner",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlation": "e543aa3c-71a6-40e3-9eb4-526d8179eff7",
+      "worker": false
+    },
+    {
+      "phase": "same-owner",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/transfers",
+      "status": 201,
+      "correlation": "a6c6c413-d7e9-41ff-93fc-1c4dded60f80",
+      "worker": false
+    },
+    {
+      "phase": "same-owner",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "fb616e3a-cc46-42b9-b6fc-8c60ad581e92",
+      "worker": false
+    },
+    {
+      "phase": "same-owner",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlation": "73924efd-e6e2-4a73-b2f3-3b339fe32cd4",
+      "worker": false
+    }
+  ],
+  "checks": [
+    {
+      "phase": "login",
+      "id": "MSW inactive",
+      "ok": true,
+      "detail": {
+        "actor": "qa-sender"
+      }
+    },
+    {
+      "phase": "same-owner",
+      "id": "exactly one commit and balanced ledger own-before-own",
+      "ok": true
+    },
+    {
+      "phase": "same-owner",
+      "id": "receipt own-before-own",
+      "ok": true,
+      "detail": {
+        "source": false,
+        "destination": false,
+        "completedAt": null
+      }
+    }
+  ],
+  "pageErrors": [],
+  "errors": [],
+  "receipts": {
+    "own-before-own": {
+      "receipt": {
+        "reference": "TXN901379990D7QBTE56K20",
+        "status": "COMPLETED",
+        "amount": "2000.50",
+        "currency": "VND",
+        "createdAt": "2026-12-04T08:33:32.649106Z",
+        "completedAt": "2026-12-04T08:33:32.667586Z",
+        "correlationId": "a6c6c413-d7e9-41ff-93fc-1c4dded60f80",
+        "sourceMasked": "**** **** 0011",
+        "destinationMasked": "**** **** 0013"
+      },
+      "shown": {
+        "source": false,
+        "destination": false,
+        "completedAt": null
+      }
+    }
+  },
+  "chrome": "152.0.7977.82",
+  "finishedAt": "2026-12-04T08:33:33.254Z"
+}

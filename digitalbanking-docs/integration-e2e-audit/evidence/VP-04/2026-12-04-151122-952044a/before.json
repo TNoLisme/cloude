@@ -1,0 +1,82 @@
+{
+  "mode": "before",
+  "actions": [
+    {
+      "phase": "baseline-early-cooldown",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401,
+      "correlationId": "0478b6dc-1a49-431e-98b7-8285ff326c65",
+      "serviceWorker": false
+    },
+    {
+      "phase": "baseline-early-cooldown",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "correlationId": "dac149db-1d6d-492b-b490-51f4cd11223f",
+      "serviceWorker": false,
+      "problem": "AUTH_CHALLENGE_REQUIRED"
+    },
+    {
+      "phase": "baseline-early-cooldown",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/challenges/{challengeId}/resend",
+      "method": "POST",
+      "status": 429,
+      "correlationId": "ba7c5c5a-53e3-42a9-9a0d-759c60ba2d4f",
+      "retryAfter": "60",
+      "serviceWorker": false,
+      "problem": "RATE_LIMITED"
+    },
+    {
+      "phase": "baseline-early-cooldown",
+      "source": "HTTP QA",
+      "label": "valid code via independent HTTP client during resend cooldown",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlationId": "5e7ddeff-ec44-4f99-9296-bee8d6997bd5"
+    }
+  ],
+  "checks": [
+    {
+      "phase": "baseline-early-cooldown",
+      "name": "MSW inactive",
+      "ok": true
+    },
+    {
+      "phase": "baseline-early-cooldown",
+      "name": "BE rate limited only resend",
+      "ok": true,
+      "detail": {
+        "status": 429,
+        "retryAfter": "60",
+        "code": "RATE_LIMITED",
+        "expiry": "2026-12-04T08:18:06.721988Z",
+        "verifyEnabled": false,
+        "inputEnabled": false
+      }
+    },
+    {
+      "phase": "baseline-early-cooldown",
+      "name": "baseline blocks verify UI while BE accepts current OTP",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    }
+  ],
+  "errors": [],
+  "pageErrors": [],
+  "startedAt": "2026-12-04T08:13:04.724Z",
+  "browser": "152.0.7977.82",
+  "node": "v24.18.0",
+  "finishedAt": "2026-12-04T08:13:08.546Z"
+}
