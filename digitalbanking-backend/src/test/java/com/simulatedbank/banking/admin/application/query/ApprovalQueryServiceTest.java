@@ -18,6 +18,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -34,7 +35,7 @@ class ApprovalQueryServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new ApprovalQueryService(reader, Clock.fixed(NOW, ZoneOffset.UTC));
+        service = new ApprovalQueryService(reader, Clock.fixed(NOW, ZoneOffset.UTC), Optional.empty());
         when(reader.findPage(any())).thenReturn(new ApprovalPage(List.of(), 0, 20, 0, 0));
         when(reader.findDetail(org.mockito.ArgumentMatchers.anyLong(), any())).thenReturn(java.util.Optional.empty());
     }

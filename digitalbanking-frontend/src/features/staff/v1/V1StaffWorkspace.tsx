@@ -15,6 +15,10 @@ import { Brand, Heading, Panel, date } from "../../../components/shared";
 import { staffCustomerApi } from "../v2/staff-customer-api";
 import { approvalApi } from "../../approvals/v2/approval-api";
 import {
+  LimitDecision,
+  LimitProposal,
+} from "../../approvals/v1/LimitApprovalActions";
+import {
   fraudApi,
   fraudSeverities,
   fraudStatuses,
@@ -55,7 +59,15 @@ function Problem({ error, retry }: { error: unknown; retry: () => void }) {
   );
 }
 
-function CustomerRead({ user, client }: { user: User; client: ApiClient }) {
+function CustomerRead({
+  user,
+  client,
+  csrf,
+}: {
+  user: User;
+  client: ApiClient;
+  csrf: string;
+}) {
   const location = useLocation();
   const navigate = useNavigate();
   const customerId =
@@ -148,6 +160,17 @@ function CustomerRead({ user, client }: { user: User; client: ApiClient }) {
           )}
         </Panel>
       )}
+      {profile.data &&
+        !profile.isError &&
+        profile.data.customerId === customerId && (
+          <LimitProposal
+            key={customerId}
+            customerId={customerId}
+            accounts={accounts.isError ? [] : (accounts.data?.items ?? [])}
+            client={client}
+            csrf={csrf}
+          />
+        )}
       {valid && mayAccounts && (
         <Panel title="Tài khoản">
           {accounts.isPending && <Spin />}
@@ -176,7 +199,15 @@ function CustomerRead({ user, client }: { user: User; client: ApiClient }) {
   );
 }
 
-function ApprovalRead({ user, client }: { user: User; client: ApiClient }) {
+function ApprovalRead({
+  user,
+  client,
+  csrf,
+}: {
+  user: User;
+  client: ApiClient;
+  csrf: string;
+}) {
   const location = useLocation();
   const navigate = useNavigate();
   const approvalId = location.pathname.match(
@@ -204,7 +235,7 @@ function ApprovalRead({ user, client }: { user: User; client: ApiClient }) {
     <>
       <Heading
         title={approvalId ? "Chi tiết yêu cầu phê duyệt" : "Yêu cầu phê duyệt"}
-        sub="Chỉ hiển thị metadata được phép; thao tác duyệt/từ chối thuộc task sau."
+        sub="Theo dõi trạng thái và lịch sử xử lý yêu cầu."
       />
       {approvalId ? (
         <Panel title="Chi tiết">
@@ -252,6 +283,33 @@ function ApprovalRead({ user, client }: { user: User; client: ApiClient }) {
                   label: "Tạo lúc",
                   children: date(detail.data.createdAt),
                 },
+                ...(detail.data.checker
+                  ? [
+                      {
+                        key: "checker",
+                        label: "Người xử lý",
+                        children: detail.data.checker.displayName,
+                      },
+                    ]
+                  : []),
+                ...(detail.data.decidedAt
+                  ? [
+                      {
+                        key: "decided",
+                        label: "Quyết định lúc",
+                        children: date(detail.data.decidedAt),
+                      },
+                    ]
+                  : []),
+                ...(detail.data.appliedAt
+                  ? [
+                      {
+                        key: "applied",
+                        label: "Áp dụng lúc",
+                        children: date(detail.data.appliedAt),
+                      },
+                    ]
+                  : []),
                 {
                   key: "correlation",
                   label: "Correlation ID",
@@ -260,7 +318,18 @@ function ApprovalRead({ user, client }: { user: User; client: ApiClient }) {
               ]}
             />
           )}
-          <Button disabled>Duyệt / từ chối · chờ task ghi</Button>
+          {detail.data &&
+            !detail.isError &&
+            detail.data.requestType === "LIMIT_CHANGE" && (
+              <LimitDecision
+                key={detail.data.approvalId}
+                detail={detail.data}
+                user={user}
+                client={client}
+                csrf={csrf}
+                onRefresh={() => void detail.refetch()}
+              />
+            )}
         </Panel>
       ) : (
         <Panel title="Danh sách">
@@ -640,10 +709,18 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
         </header>
         <main className={styles.main}>
           {section === "customers" && (mayProfile || mayAccounts) && (
-            <CustomerRead user={user} client={client} />
+            <CustomerRead
+              user={user}
+              client={client}
+              csrf={auth.session.csrfToken}
+            />
           )}
           {section === "approvals" && mayApprovals && (
-            <ApprovalRead user={user} client={client} />
+            <ApprovalRead
+              user={user}
+              client={client}
+              csrf={auth.session.csrfToken}
+            />
           )}
           {section === "risk" && mayFraud && (
             <FraudRead user={user} client={client} />

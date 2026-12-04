@@ -124,6 +124,7 @@ type Options = {
   csrf?: "required" | "optional";
   csrfToken?: string;
   idempotencyKey?: string;
+  stepUpChallenge?: string;
 };
 export type ApiClient = ReturnType<typeof createApiClient>;
 
@@ -202,6 +203,16 @@ export function createApiClient(config: {
     if (method !== "GET" && token) headers.set("X-CSRF-Token", token);
     if (options.idempotencyKey !== undefined)
       headers.set("Idempotency-Key", options.idempotencyKey);
+    if (options.stepUpChallenge !== undefined) {
+      if (
+        method !== "POST" ||
+        !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(
+          options.stepUpChallenge,
+        )
+      )
+        throw new ApiError("INVALID_REQUEST", emptyMeta());
+      headers.set("X-Step-Up-Challenge", options.stepUpChallenge);
+    }
     const meta = emptyMeta();
     meta.correlationId = headers.get("X-Correlation-ID");
     const requestEpoch = epoch;

@@ -568,7 +568,7 @@ export interface paths {
         };
         /**
          * Chi tiết approval
-         * @description Quyền OPERATIONS/ADMIN với cùng scope như list. Trả ApprovalSummary + payload đã mask (không có expectedVersion; không lộ secret/full PII/entity). `result` chỉ có khi provider đã trả. Id không tồn tại và id ngoài scope đều trả 404 APPROVAL_NOT_FOUND để chống enumeration. Read-only: không đổi trạng thái, không tạo audit nghiệp vụ.
+         * @description Quyền OPERATIONS/ADMIN với cùng scope như list. Trả ApprovalSummary + payload đã mask (không có expectedVersion; không lộ secret/full PII/entity). `result` chỉ có khi provider đã trả. Với LIMIT_CHANGE, payload có proposed. Khi PENDING và provider Limit sẵn sàng, current là cấu hình đang hiệu lực ở đúng scope tại lúc đọc hoặc null nếu chưa có. Id không tồn tại và id ngoài scope đều trả 404 APPROVAL_NOT_FOUND để chống enumeration. Read-only: không đổi trạng thái, không tạo audit nghiệp vụ.
          */
         get: operations["getApproval"];
         put?: never;
@@ -975,6 +975,19 @@ export interface components {
         };
         ApprovalDetail: components["schemas"]["ApprovalSummary"] & {
             payload: {
+                /** @description Snapshot hiện hành của LIMIT_CHANGE đang PENDING. Null khi scope chưa có cấu hình. Vắng khi provider không cung cấp. */
+                current?: {
+                    perTransactionLimit: components["schemas"]["Money"];
+                    dailyLimit: components["schemas"]["Money"];
+                    version: number;
+                } | null;
+                /** @description Giới hạn được đề xuất trong LIMIT_CHANGE. */
+                proposed?: {
+                    perTransactionLimit: components["schemas"]["Money"];
+                    dailyLimit: components["schemas"]["Money"];
+                    effectiveFrom: components["schemas"]["Instant"] | null;
+                };
+            } & {
                 [key: string]: unknown;
             };
             result?: {

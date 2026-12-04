@@ -959,3 +959,10 @@ Kết quả của hai quyết định ở mục này được ghi tại DEC-INT-
 
 - **04/12/2026:** Người dùng yêu cầu “Commit rồi chạy tiếp!”. VP-10 đã commit tại `b0ed564`; bắt đầu VP-11 với proposal contract và fixture QA.
 - **Phản hồi người dùng ngày 04/12/2026:** “tuân theo SRS, BRD” và “tuân theo SRS BRD”. Dùng BRD §6.7/BP-005 và SRS UC-011 để kiểm workflow maker–checker cấp CUSTOMER default 5M/20M trong QA. Modules §6.5 chưa có caller/sự kiện Customer activation. Authority backfill và điều kiện chỉ cấp lần đầu dưới guard còn mở. Schema §4.5.1 yêu cầu người tạo khác người duyệt cho row ACTIVE. [Phiếu VP-11](digitalbanking-docs/integration-e2e-audit/evidence/VP-11/2026-12-04-202715-b0ed564/run.md). Quyền backfill và C2 trước khi mở money path cần xác nhận. [Đề xuất VP-11](digitalbanking-docs/integration-e2e-audit/evidence/VP-11/2026-12-04-202715-b0ed564/contract-proposal.md).
+
+### VP-13 — Metadata và quyền ghi của FE maker–checker hạn mức
+
+- **04/12/2026:** Người dùng yêu cầu “Tuân thủ BRD/SRD”. Áp dụng BRD BP-005/BR-039/BRL-008/032 và SRS UC-011/FR-033/051 cho quy trình. Bổ sung metadata đọc theo phạm vi M4 đã chốt.
+- **Còn mở:** Owner BE xác nhận projection checker theo request type, FE/Security xác nhận quyền ghi và nguồn target có scope. Tài liệu nguồn yêu cầu checker đối chiếu current/proposed; GET v1 hiện trả payload phẳng. Session không công bố quyền ghi. [Phiếu VP-13](digitalbanking-docs/integration-e2e-audit/evidence/VP-13/2026-12-04-210822-4dd6c11/run.md).
+
+- **Tiếp tục VP-13 theo chỉ đạo 04/12/2026:** Người dùng yêu cầu “xử lý hết trong phạm vi có thể làm, nếu việc đó là của task khác thì thôi còn không thì phải xử lý hết”. Dùng nguồn read exact-ID hiện có và ma trận role MVP cho entry, scoped approval + CHECKER khác maker cho hiển thị quyết định; BE giữ gate authority. Hiện thực current/proposed theo hợp đồng v1 qua public module Limit và giữ payload phẳng tương thích. FET-09 đã kiểm QA; provisioning/backfill và scope khác vẫn theo task sở hữu. [Phiếu FET-09](digitalbanking-docs/integration-e2e-audit/evidence/VP-13/2026-12-04-212756-4dd6c11/run.md).

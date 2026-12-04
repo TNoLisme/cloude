@@ -324,3 +324,11 @@ BE/HTTP PostgreSQL đã kiểm biên trần 50M/100M, 422 vượt trần và 503
 ## VP-12 ngày 04/12/2026
 
 Chrome/API v1 thật xác nhận FE-05-01 đọc đúng bản CUSTOMER trước/sau cutover đã duyệt, dùng cùng ngày và số đã dùng. PostgreSQL 141/141 đạt gồm race và effect. UI staff maker–checker và lifecycle production giữ mốc review riêng. [Phiếu VP-12](../../integration-e2e-audit/evidence/VP-12/2026-12-04-203933-3e3a349/run.md).
+
+## VP-13 ngày 04/12/2026
+
+FE-05-02 bổ sung metadata quyết định chỉ đọc. GAP-07-B/C vẫn mở cho action write. GET approval v1 thiếu current/proposed theo contract và còn cần chốt nguồn target cho form maker. [Phiếu VP-13](../../integration-e2e-audit/evidence/VP-13/2026-12-04-210822-4dd6c11/run.md).
+
+### VP-13 · FET-09 v1
+
+FE-05-01/02 đạt Chrome/API QA cho exact-ID maker, REVIEW → OTP → PENDING, checker APPROVE/REJECT, direct deny và customer cutover. Approval payload current/proposed đã đồng bộ v1. Backend vẫn là gate quyền theo request và scoped detail. Provisioning/backfill production theo VP-11/18. [Phiếu FET-09](../../integration-e2e-audit/evidence/VP-13/2026-12-04-212756-4dd6c11/run.md).

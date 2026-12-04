@@ -39,3 +39,7 @@ Loading/403/404/lỗi chung không lộ raw Problem hoặc payload; có quay v�
 ## 9. Nhật ký
 
 19/11/2026: bản demo đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-05-02-MOCK/2026-11-19-65bd72f/run-01.md]].
+
+- 04/12/2026, VP-13. V1 dùng Panel và Descriptions hiện có để bổ sung người xử lý, thời điểm quyết định và thời điểm áp dụng khi API có giá trị. Giữ nút duyệt/từ chối khóa và chỉ render metadata được phép. [Phiếu và ảnh](../../../integration-e2e-audit/evidence/VP-13/2026-12-04-210822-4dd6c11/run.md).
+
+- VP-13 FET-09 v1. Chi tiết LIMIT_CHANGE dùng Panel và Descriptions để hiển thị phạm vi, current/proposed, thời điểm và người xử lý. Hai hành động xuất hiện khi approval PENDING, snapshot đủ, checker khác maker. Modal giữ request trong lúc xác minh OTP. Sau đó tải lại trạng thái server. [Ảnh và kiểm chứng](../../../integration-e2e-audit/evidence/VP-13/2026-12-04-212756-4dd6c11/run.md).

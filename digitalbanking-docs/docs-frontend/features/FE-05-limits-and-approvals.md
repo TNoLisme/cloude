@@ -92,3 +92,7 @@ FE-05-02-MOCK mở phần list/detail chỉ đọc ngày 19/11/2026. User chốt
 ## 12. Vấn đề cần chốt
 
 GAP-07 về quyền/checker, GAP-08 về binding khi create và retry approval, GAP-11 về phạm vi milestone. DEC-AUDIT-002 đã chốt trần 50M/lệnh, 100M/ngày và mặc định CUSTOMER 5M/20M. API proposal/APPROVE trả `422 LIMIT_OUT_OF_POLICY` khi vượt trần, `503 SERVICE_UNAVAILABLE` khi policy thiếu hoặc cấu hình sai. REJECT và đọc hạn mức có hiệu lực tiếp tục theo hợp đồng. Tích hợp UI maker–checker theo VP-13.
+
+VP-13 đã đối chiếu GET approval v1 với UC-011 và §§7.2.14/8.8.4. FE chỉ đọc metadata đã duyệt. Payload hiện trả phẳng nên checker còn cần contract current/proposed cùng cách xác định quyền ghi. Lát QA có thể chuẩn bị approval qua API hiện có. [Phiếu VP-13](../../integration-e2e-audit/evidence/VP-13/2026-12-04-210822-4dd6c11/run.md).
+
+Ngày 04/12/2026 VP-13 đã nối ghi hạn mức trên v1. Maker xác định customer exact-ID và chọn CUSTOMER hoặc account có trong kết quả GET đã được phép, nhập số tiền/lý do/mốc hiệu lực rồi review OTP. Checker xem current/proposed ở approval LIMIT_CHANGE PENDING, cần CHECKER và phải khác maker; BE gate per-request theo scope và authority thật. Mỗi intent giữ key/body trong bộ nhớ, chỉ retry thủ công sau lỗi chưa xác định; 409 stale yêu cầu tải lại. Chrome maker/checker, customer cutover và audit PostgreSQL đã kiểm trên fixture. [FET-09](../../integration-e2e-audit/evidence/VP-13/2026-12-04-212756-4dd6c11/run.md).

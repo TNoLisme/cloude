@@ -1527,6 +1527,8 @@ paths:
       description: >-
         Quyền OPERATIONS/ADMIN với cùng scope như list. Trả ApprovalSummary + payload đã mask
         (không có expectedVersion; không lộ secret/full PII/entity). `result` chỉ có khi provider đã trả.
+        Với LIMIT_CHANGE, payload có proposed. Khi PENDING và provider Limit sẵn sàng,
+        current là cấu hình đang hiệu lực ở đúng scope tại lúc đọc hoặc null nếu chưa có.
         Id không tồn tại và id ngoài scope đều trả 404 APPROVAL_NOT_FOUND để chống enumeration. Read-only:
         không đổi trạng thái, không tạo audit nghiệp vụ.
       parameters:
@@ -3034,6 +3036,32 @@ components:
             payload:
               type: object
               additionalProperties: true
+              properties:
+                current:
+                  description: Snapshot hiện hành của LIMIT_CHANGE đang PENDING. Null khi scope chưa có cấu hình. Vắng khi provider không cung cấp.
+                  type: [object, 'null']
+                  required: [perTransactionLimit, dailyLimit, version]
+                  properties:
+                    perTransactionLimit:
+                      $ref: '#/components/schemas/Money'
+                    dailyLimit:
+                      $ref: '#/components/schemas/Money'
+                    version:
+                      type: integer
+                      minimum: 1
+                proposed:
+                  description: Giới hạn được đề xuất trong LIMIT_CHANGE.
+                  type: object
+                  required: [perTransactionLimit, dailyLimit, effectiveFrom]
+                  properties:
+                    perTransactionLimit:
+                      $ref: '#/components/schemas/Money'
+                    dailyLimit:
+                      $ref: '#/components/schemas/Money'
+                    effectiveFrom:
+                      anyOf:
+                        - $ref: '#/components/schemas/Instant'
+                        - type: 'null'
             result:
               type: object
               additionalProperties: true

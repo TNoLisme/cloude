@@ -1,0 +1,92 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-4f67dcdc",
+    "sourceSha": "4dd6c118ba7fb92cec6c484c684d714a92186089",
+    "image": "banking-audit-group00-backend:c1092cc",
+    "jarSha256": "4da420d05c2a232945f8d9849d016296193bee8369ff4b904d573732c3b9c5af",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezoneId": "Asia/Ho_Chi_Minh",
+  "browser": "152.0.7977.82",
+  "status": "PASS",
+  "phase": "approved",
+  "actions": [
+    {
+      "actor": "qa-maker",
+      "path": "/admin/limits",
+      "status": 201,
+      "correlationId": "81152268-fced-4925-b157-35a010dc6391"
+    },
+    {
+      "path": "/admin/approvals/2",
+      "status": 200,
+      "approvalStatus": "PENDING",
+      "correlationId": "1d61363d-b9c6-4ca3-bc0d-3e23f1c403b1",
+      "payloadKeys": [
+        "accountId",
+        "currency",
+        "customerId",
+        "dailyLimit",
+        "effectiveFrom",
+        "perTransactionLimit",
+        "reason"
+      ],
+      "resultPresent": false,
+      "checkerPresent": false,
+      "decidedAt": null,
+      "appliedAt": null
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/admin/limits/2/approve",
+      "status": 200,
+      "correlationId": "80913da1-96c5-4f26-8854-fd51d8d75ea2"
+    },
+    {
+      "path": "/admin/approvals/2",
+      "status": 200,
+      "approvalStatus": "APPLIED",
+      "correlationId": "81bf9e5b-7486-43a6-9d8c-ca15f1c631b9",
+      "payloadKeys": [
+        "accountId",
+        "currency",
+        "customerId",
+        "dailyLimit",
+        "effectiveFrom",
+        "perTransactionLimit",
+        "reason"
+      ],
+      "resultPresent": false,
+      "checkerPresent": true,
+      "decidedAt": "2026-12-04T14:14:16.916570Z",
+      "appliedAt": "2026-12-04T14:14:16.916570Z"
+    }
+  ],
+  "sessionMetadata": {
+    "roles": [
+      "ADMIN"
+    ],
+    "privileges": [
+      "CHECKER"
+    ],
+    "userKeys": [
+      "customerId",
+      "displayName",
+      "privileges",
+      "roles",
+      "userId",
+      "userType"
+    ]
+  },
+  "browserMutationRequests": []
+}

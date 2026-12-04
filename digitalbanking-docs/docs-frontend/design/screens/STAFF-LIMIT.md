@@ -6,13 +6,15 @@
 | Trạng thái tài liệu | Khung tài liệu đã chốt — chờ bổ sung khi có UI |
 | Phê duyệt v1.2 | Người phụ trách Frontend chốt trong chat ngày 09/11/2026 |
 | Screen ID | STAFF-LIMIT |
-| Trạng thái UI | Chưa có UI màn đích — chờ cập nhật |
-| Route đích | /staff/limits (đề xuất) |
+| Trạng thái UI | Đã có form v1 trong workspace hồ sơ khách hàng |
+| Route | /staff/customers/{customerId} |
 | Đặc tả | [[digitalbanking-docs/docs-frontend/features/FE-05-limits-and-approvals.md]] |
 | Task thực hiện | FE-05-01 |
 | Owner | Frontend |
 
 ## 1. Nguồn UI và phạm vi
+
+V1 dùng hồ sơ exact-ID và danh sách tài khoản do API kiểm scope. Tại Panel hạn mức, maker mở form, chọn scope và nhập tiền/lý do/mốc ngày theo schema. Modal review và OTP dùng trực tiếp flow approval canonical.
 
 ## 2. Bố cục và thứ tự vùng
 
@@ -29,3 +31,5 @@
 ## 8. Cập nhật khi triển khai
 
 ## 9. Nhật ký
+
+- 04/12/2026. [FET-09 maker–checker hạn mức](../../../integration-e2e-audit/evidence/VP-13/2026-12-04-212756-4dd6c11/run.md).
