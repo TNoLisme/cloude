@@ -25,7 +25,7 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 @Transactional(propagation = Propagation.MANDATORY, noRollbackFor = BankingBusinessException.class)
 public class LimitChangeService implements LimitChanges {
     private final LimitStore repository;
-    private final LimitChangePolicy policy;
+    private final LimitPolicy policy;
     private final ZoneId businessZoneId;
     private final EntityManagerFactory entityManagerFactory;
 
@@ -34,7 +34,7 @@ public class LimitChangeService implements LimitChanges {
     public void validateChange(java.math.BigDecimal perTransaction, java.math.BigDecimal daily, String currency, Instant effectiveFrom) {
         if (!"VND".equals(currency)) throw new BankingBusinessException(ErrorCode.VALIDATION_ERROR);
         validateAmounts(perTransaction, daily);
-        policy.check(perTransaction, daily);
+        policy.requireWithinPolicy(perTransaction, daily);
         requireNonFuture(effectiveFrom, repository.currentTime());
     }
 
@@ -47,7 +47,7 @@ public class LimitChangeService implements LimitChanges {
             throw new BankingBusinessException(ErrorCode.VALIDATION_ERROR);
         }
         validateAmounts(proposal.perTransactionLimit(), proposal.dailyLimit());
-        policy.check(proposal.perTransactionLimit(), proposal.dailyLimit());
+        policy.requireWithinPolicy(proposal.perTransactionLimit(), proposal.dailyLimit());
         repository.lockCustomerScope(proposal.customerId());
         Instant now = repository.currentTime();
         requireNonFuture(proposal.effectiveFrom(), now);
@@ -94,7 +94,7 @@ public class LimitChangeService implements LimitChanges {
         requireConsistentScope(scope, pending.customerId());
         if (approve) {
             validateAmounts(pending.perTransactionLimit(), pending.dailyLimit());
-            policy.check(pending.perTransactionLimit(), pending.dailyLimit());
+            policy.requireWithinPolicy(pending.perTransactionLimit(), pending.dailyLimit());
             requireNonFuture(pending.effectiveFrom(), now);
             var active = scope.stream().filter(config -> config.status() == Status.ACTIVE).findFirst().orElse(null);
             boolean effectiveAccount = active != null && !active.effectiveFrom().isAfter(now)

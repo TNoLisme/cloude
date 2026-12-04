@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.simulatedbank.banking.BackendApplication;
 import com.simulatedbank.banking.common.crypto.HmacService;
 import com.simulatedbank.banking.limit.api.TransferLimits;
 import com.simulatedbank.banking.notification.api.OtpGateway;
@@ -23,13 +24,18 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext;
 import org.springframework.context.annotation.Bean;
+import org.springframework.core.env.MapPropertySource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.test.context.ActiveProfiles;
@@ -71,9 +77,8 @@ class LimitApprovalHttpPostgreSqlIntegrationTest {
         registry.add("app.security.rate-limit.step-up-per-user-per-5-minutes", () -> "10000");
         registry.add("app.identity.otp-expiry-sweep-delay", () -> "PT24H");
         registry.add("app.admin.ops.enabled", () -> "false");
-        // OI-API-05 leaves numeric bounds unresolved: the test context pins a high bound so the
-        // policy-422 case can be exercised deterministically without inventing a production default.
-        registry.add("app.limit.policy.max-daily", () -> "100000000");
+        registry.add("app.limit.policy.max-per-transaction", () -> "50000000.00");
+        registry.add("app.limit.policy.max-daily", () -> "100000000.00");
     }
 
     @TestConfiguration
@@ -102,6 +107,7 @@ class LimitApprovalHttpPostgreSqlIntegrationTest {
     private String makerToken;
     private String checkerToken;
     private String auditorToken;
+    private String customerToken;
 
     @BeforeEach
     void setUp(@Autowired JdbcTemplate jdbc) {
@@ -124,6 +130,7 @@ class LimitApprovalHttpPostgreSqlIntegrationTest {
         makerToken = session(jdbc, maker);
         checkerToken = session(jdbc, checker);
         auditorToken = session(jdbc, auditor);
+        customerToken = session(jdbc, customerUser);
     }
 
     @Test
@@ -311,20 +318,150 @@ class LimitApprovalHttpPostgreSqlIntegrationTest {
         assertThat(output).contains("\"action\":\"SECURITY_ACCESS_DENIED\"");
     }
 
-    @Test
-    @DisplayName("INT-01: a configured policy bound rejects the proposal with 422 and no state")
-    void policyViolationCreatesNoState(@Autowired JdbcTemplate jdbc) throws Exception {
-        String body = limitBody("200000000.00", "300000000.00");
-        HttpResponse<String> challengeRequired = call("/api/v1/admin/limits", makerToken,
-                "adm-lim-policy-428", body, "adm-lim-key-7", null);
-        assertProblem(challengeRequired, 428, "STEP_UP_REQUIRED", "adm-lim-policy-428");
-        String challengeId = challengeId(challengeRequired);
-        verify(makerToken, challengeId, "adm-lim-policy-verify");
+    @ParameterizedTest
+    @CsvSource({"50000000.01,100000000.00", "50000000.00,100000000.01"})
+    void eachPolicyCeilingRejectsAnExtraCent(String perTransaction, String daily, @Autowired JdbcTemplate jdbc)
+            throws Exception {
+        assertBlockedProposal(jdbc, limitBody(perTransaction, daily), 422, "LIMIT_OUT_OF_POLICY");
+    }
 
-        assertProblem(call("/api/v1/admin/limits", makerToken, "adm-lim-policy-422", body, "adm-lim-key-7",
-                challengeId), 422, "LIMIT_OUT_OF_POLICY", "adm-lim-policy-422");
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM banking.approval_request", Long.class)).isZero();
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM banking.limit_config", Long.class)).isZero();
+    @Test
+    void policyCeilingsAreInclusiveAtProposalAndApproval(@Autowired JdbcTemplate jdbc) throws Exception {
+        long approvalId = propose("vp10-inclusive-proposal", "vp10-inclusive",
+                limitBody("50000000.00", "100000000.00"));
+        approve(approvalId, checkerToken, "vp10-inclusive-decision", "vp10-inclusive-decision-key");
+        assertThat(jdbc.queryForMap("""
+                SELECT status, per_transaction_limit, daily_limit FROM banking.limit_config WHERE approval_id = ?
+                """, approvalId)).containsEntry("status", "ACTIVE")
+                .containsEntry("per_transaction_limit", new java.math.BigDecimal("50000000.00"))
+                .containsEntry("daily_limit", new java.math.BigDecimal("100000000.00"));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "'',100000000.00",
+            "50000000.00,''",
+            "'',''",
+            "invalid,100000000.00",
+            "50000000.00,49999999.99"
+    })
+    void badPolicyBlocksProposalAndApprovalButAllowsRejection(String maxPer, String maxDaily,
+            @Autowired JdbcTemplate jdbc) throws Exception {
+        long active = propose("vp10-active-proposal", "vp10-active");
+        approve(active, checkerToken, "vp10-active-decision", "vp10-active-decision-key");
+        long pending = propose("vp10-pending-proposal", "vp10-pending");
+
+        try (var revision = startPolicyRevision(maxPer, maxDaily)) {
+            int originalPort = port;
+            try {
+                port = revision.getWebServer().getPort();
+                assertBlockedProposal(jdbc, limitBody(PER_TX, DAILY), 503, "SERVICE_UNAVAILABLE");
+                assertBlockedDecision(jdbc, pending, 503, "SERVICE_UNAVAILABLE");
+                String reject = "{\"decision\":\"REJECT\"}";
+                String proof = decisionChallenge(pending, checkerToken, "vp10-reject", reject);
+                assertThat(decide(pending, checkerToken, "vp10-reject-200", reject, "vp10-reject-key", proof)
+                        .statusCode()).isEqualTo(200);
+                assertThat(approvalStatus(jdbc, pending)).isEqualTo("REJECTED");
+                assertThat(approvalStatus(jdbc, active)).isEqualTo("APPLIED");
+                assertThat(activeCount(jdbc)).isEqualTo(1);
+                assertThat(auditCount(jdbc, pending, "LIMIT_CHANGE_REJECTED")).isEqualTo(1);
+                assertEffectiveLimitStillAvailable(revision.getBean(TransferLimits.class));
+            } finally {
+                port = originalPort;
+            }
+        }
+    }
+
+    private void assertEffectiveLimitStillAvailable(TransferLimits limits) throws Exception {
+        var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/v1/limits"))
+                .header("Authorization", "Bearer " + customerToken).GET().build();
+        try (HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build()) {
+            var response = http.send(request, HttpResponse.BodyHandlers.ofString());
+            assertThat(response.statusCode()).as(response.body()).isEqualTo(200);
+            var body = JSON.readTree(response.body());
+            assertThat(body.path("effectivePerTransactionLimit").asText()).isEqualTo(PER_TX);
+            assertThat(body.path("effectiveRemainingDaily").asText()).isEqualTo(DAILY);
+        }
+        var now = Instant.now();
+        var date = now.atZone(java.time.ZoneId.of("Asia/Ho_Chi_Minh")).toLocalDate();
+        assertThat(limits.getUsageSnapshot(customerId, accountId, now, date).scopes())
+                .singleElement().satisfies(scope -> assertThat(scope.configVersion()).isEqualTo(1));
+    }
+
+    @Test
+    void earlierPolicyDoesNotAuthorizeApprovalAfterCeilingIsLowered(@Autowired JdbcTemplate jdbc) throws Exception {
+        long pending = propose("vp10-previous-revision", "vp10-previous",
+                limitBody("50000000.00", "100000000.00"));
+        try (var revision = startPolicyRevision("49999999.99", "100000000.00")) {
+            int originalPort = port;
+            try {
+                port = revision.getWebServer().getPort();
+                assertBlockedDecision(jdbc, pending, 422, "LIMIT_OUT_OF_POLICY");
+            } finally {
+                port = originalPort;
+            }
+        }
+    }
+
+    private static ServletWebServerApplicationContext startPolicyRevision(String maxPer, String maxDaily) {
+        var database = PostgreSqlIntegrationTestSupport.springApplicationProperties(postgres);
+        return (ServletWebServerApplicationContext) new SpringApplicationBuilder(BackendApplication.class,
+                OtpTransport.class).profiles("test")
+                .initializers(context -> context.getEnvironment().getPropertySources()
+                        .addFirst(new MapPropertySource("vp10-database", database)))
+                .run("--server.port=0", "--server.address=127.0.0.1", "--app.admin.ops.enabled=false",
+                        "--spring.datasource.hikari.maximum-pool-size=6",
+                        "--spring.datasource.hikari.minimum-idle=1",
+                        "--app.limit.policy.max-per-transaction=" + maxPer, "--app.limit.policy.max-daily=" + maxDaily);
+    }
+
+    private void assertBlockedProposal(JdbcTemplate jdbc, String body, int status, String code) throws Exception {
+        String path = "/api/v1/admin/limits";
+        String key = "vp10-policy-propose-key";
+        var challenge = call(path, makerToken, "vp10-policy-propose-428", body, key, null);
+        assertProblem(challenge, 428, "STEP_UP_REQUIRED", "vp10-policy-propose-428");
+        String proof = challengeId(challenge);
+        verify(makerToken, proof, "vp10-policy-propose-verify");
+        var before = mutationSnapshot(jdbc);
+        var response = call(path, makerToken, "vp10-policy-propose-error", body, key, proof);
+        assertProblem(response, status, code, "vp10-policy-propose-error");
+        assertNoPolicyMutation(jdbc, proof, before, body, response);
+    }
+
+    private void assertBlockedDecision(JdbcTemplate jdbc, long approvalId, int status, String code) throws Exception {
+        String approve = "{\"decision\":\"APPROVE\"}";
+        String proof = decisionChallenge(approvalId, checkerToken, "vp10-policy-decide", approve);
+        var before = mutationSnapshot(jdbc);
+        var response = decide(approvalId, checkerToken, "vp10-policy-decide-error", approve,
+                "vp10-policy-decide-key", proof);
+        assertProblem(response, status, code, "vp10-policy-decide-error");
+        assertNoPolicyMutation(jdbc, proof, before, approve, response);
+        assertThat(approvalStatus(jdbc, approvalId)).isEqualTo("PENDING");
+    }
+
+    private static Map<String, Object> mutationSnapshot(JdbcTemplate jdbc) {
+        return jdbc.queryForMap("""
+                SELECT
+                    (SELECT count(*) FROM banking.approval_request) AS approvals,
+                    (SELECT count(*) FROM banking.limit_config WHERE status = 'PENDING_APPROVAL') AS pending,
+                    (SELECT count(*) FROM banking.limit_config WHERE status = 'ACTIVE') AS active,
+                    (SELECT count(*) FROM banking.admin_idempotency_record) AS idempotency,
+                    (SELECT coalesce(sum(used_amount), 0) FROM banking.limit_usage) AS used_amount,
+                    (SELECT count(*) FROM banking.audit_log WHERE action IN
+                        ('LIMIT_CHANGE_REQUESTED', 'LIMIT_CHANGE_APPROVED', 'LIMIT_CHANGE_REJECTED')) AS success_audits
+                """);
+    }
+
+    private static void assertNoPolicyMutation(JdbcTemplate jdbc, String proof, Map<String, Object> before,
+            String body, HttpResponse<String> response) throws Exception {
+        var after = mutationSnapshot(jdbc);
+        assertThat(after).isEqualTo(before);
+        assertThat(jdbc.queryForObject("SELECT status = 'VERIFIED' AND consumed_at IS NULL "
+                        + "FROM banking.auth_challenge WHERE challenge_ref = ?::uuid",
+                Boolean.class, proof)).isTrue();
+        System.out.println("VP10_POLICY_EVIDENCE " + JSON.writeValueAsString(Map.of("path", response.uri().getPath(),
+                "request", JSON.readTree(body), "problem", JSON.readTree(response.body()),
+                "before", before, "after", after, "proofConsumed", false)));
     }
 
     @Test

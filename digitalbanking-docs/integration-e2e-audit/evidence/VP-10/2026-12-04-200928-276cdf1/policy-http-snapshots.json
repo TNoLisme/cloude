@@ -1,0 +1,472 @@
+[
+  {
+    "before": {
+      "approvals": 1,
+      "pending": 1,
+      "active": 0,
+      "idempotency": 1,
+      "used_amount": 0,
+      "success_audits": 8
+    },
+    "path": "/api/v1/admin/limits/5/approve",
+    "after": {
+      "approvals": 1,
+      "pending": 1,
+      "active": 0,
+      "idempotency": 1,
+      "used_amount": 0,
+      "success_audits": 8
+    },
+    "proofConsumed": false,
+    "problem": {
+      "type": "https://api.demo.local/problems/limit-out-of-policy",
+      "title": "Limit out of policy",
+      "status": 422,
+      "detail": "Không thể thực hiện yêu cầu. Vui lòng kiểm tra mã lỗi và điều kiện thử lại.",
+      "instance": "/api/v1/admin/limits/5/approve",
+      "code": "LIMIT_OUT_OF_POLICY",
+      "correlationId": "vp10-policy-decide-error",
+      "timestamp": "2026-12-04T13:20:29.213416236Z",
+      "retryable": false
+    },
+    "request": {
+      "decision": "APPROVE"
+    }
+  },
+  {
+    "before": {
+      "approvals": 0,
+      "pending": 0,
+      "active": 0,
+      "idempotency": 0,
+      "used_amount": 0,
+      "success_audits": 18
+    },
+    "path": "/api/v1/admin/limits",
+    "after": {
+      "approvals": 0,
+      "pending": 0,
+      "active": 0,
+      "idempotency": 0,
+      "used_amount": 0,
+      "success_audits": 18
+    },
+    "proofConsumed": false,
+    "problem": {
+      "type": "https://api.demo.local/problems/limit-out-of-policy",
+      "title": "Limit out of policy",
+      "status": 422,
+      "detail": "Không thể thực hiện yêu cầu. Vui lòng kiểm tra mã lỗi và điều kiện thử lại.",
+      "instance": "/api/v1/admin/limits",
+      "code": "LIMIT_OUT_OF_POLICY",
+      "correlationId": "vp10-policy-propose-error",
+      "timestamp": "2026-12-04T13:20:35.380922146Z",
+      "retryable": false
+    },
+    "request": {
+      "customerId": "8",
+      "perTransactionLimit": "50000000.01",
+      "dailyLimit": "100000000.00",
+      "currency": "VND",
+      "reason": "synthetic limit"
+    }
+  },
+  {
+    "before": {
+      "approvals": 0,
+      "pending": 0,
+      "active": 0,
+      "idempotency": 0,
+      "used_amount": 0,
+      "success_audits": 18
+    },
+    "path": "/api/v1/admin/limits",
+    "after": {
+      "approvals": 0,
+      "pending": 0,
+      "active": 0,
+      "idempotency": 0,
+      "used_amount": 0,
+      "success_audits": 18
+    },
+    "proofConsumed": false,
+    "problem": {
+      "type": "https://api.demo.local/problems/limit-out-of-policy",
+      "title": "Limit out of policy",
+      "status": 422,
+      "detail": "Không thể thực hiện yêu cầu. Vui lòng kiểm tra mã lỗi và điều kiện thử lại.",
+      "instance": "/api/v1/admin/limits",
+      "code": "LIMIT_OUT_OF_POLICY",
+      "correlationId": "vp10-policy-propose-error",
+      "timestamp": "2026-12-04T13:20:35.847960258Z",
+      "retryable": false
+    },
+    "request": {
+      "customerId": "9",
+      "perTransactionLimit": "50000000.00",
+      "dailyLimit": "100000000.01",
+      "currency": "VND",
+      "reason": "synthetic limit"
+    }
+  },
+  {
+    "before": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 24
+    },
+    "path": "/api/v1/admin/limits",
+    "after": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 24
+    },
+    "proofConsumed": false,
+    "problem": {
+      "type": "https://api.demo.local/problems/service-unavailable",
+      "title": "Service unavailable",
+      "status": 503,
+      "detail": "Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau.",
+      "instance": "/api/v1/admin/limits",
+      "code": "SERVICE_UNAVAILABLE",
+      "correlationId": "vp10-policy-propose-error",
+      "timestamp": "2026-12-04T13:20:39.966409166Z",
+      "retryable": true
+    },
+    "request": {
+      "customerId": "12",
+      "perTransactionLimit": "5000000.00",
+      "dailyLimit": "20000000.00",
+      "currency": "VND",
+      "reason": "synthetic limit"
+    }
+  },
+  {
+    "before": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 24
+    },
+    "path": "/api/v1/admin/limits/16/approve",
+    "after": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 24
+    },
+    "proofConsumed": false,
+    "problem": {
+      "type": "https://api.demo.local/problems/service-unavailable",
+      "title": "Service unavailable",
+      "status": 503,
+      "detail": "Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau.",
+      "instance": "/api/v1/admin/limits/16/approve",
+      "code": "SERVICE_UNAVAILABLE",
+      "correlationId": "vp10-policy-decide-error",
+      "timestamp": "2026-12-04T13:20:40.418850020Z",
+      "retryable": true
+    },
+    "request": {
+      "decision": "APPROVE"
+    }
+  },
+  {
+    "before": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 28
+    },
+    "path": "/api/v1/admin/limits",
+    "after": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 28
+    },
+    "proofConsumed": false,
+    "problem": {
+      "type": "https://api.demo.local/problems/service-unavailable",
+      "title": "Service unavailable",
+      "status": 503,
+      "detail": "Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau.",
+      "instance": "/api/v1/admin/limits",
+      "code": "SERVICE_UNAVAILABLE",
+      "correlationId": "vp10-policy-propose-error",
+      "timestamp": "2026-12-04T13:20:43.782315446Z",
+      "retryable": true
+    },
+    "request": {
+      "customerId": "13",
+      "perTransactionLimit": "5000000.00",
+      "dailyLimit": "20000000.00",
+      "currency": "VND",
+      "reason": "synthetic limit"
+    }
+  },
+  {
+    "before": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 28
+    },
+    "path": "/api/v1/admin/limits/19/approve",
+    "after": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 28
+    },
+    "proofConsumed": false,
+    "problem": {
+      "type": "https://api.demo.local/problems/service-unavailable",
+      "title": "Service unavailable",
+      "status": 503,
+      "detail": "Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau.",
+      "instance": "/api/v1/admin/limits/19/approve",
+      "code": "SERVICE_UNAVAILABLE",
+      "correlationId": "vp10-policy-decide-error",
+      "timestamp": "2026-12-04T13:20:44.208642129Z",
+      "retryable": true
+    },
+    "request": {
+      "decision": "APPROVE"
+    }
+  },
+  {
+    "before": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 32
+    },
+    "path": "/api/v1/admin/limits",
+    "after": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 32
+    },
+    "proofConsumed": false,
+    "problem": {
+      "type": "https://api.demo.local/problems/service-unavailable",
+      "title": "Service unavailable",
+      "status": 503,
+      "detail": "Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau.",
+      "instance": "/api/v1/admin/limits",
+      "code": "SERVICE_UNAVAILABLE",
+      "correlationId": "vp10-policy-propose-error",
+      "timestamp": "2026-12-04T13:20:47.308265529Z",
+      "retryable": true
+    },
+    "request": {
+      "customerId": "14",
+      "perTransactionLimit": "5000000.00",
+      "dailyLimit": "20000000.00",
+      "currency": "VND",
+      "reason": "synthetic limit"
+    }
+  },
+  {
+    "before": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 32
+    },
+    "path": "/api/v1/admin/limits/22/approve",
+    "after": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 32
+    },
+    "proofConsumed": false,
+    "problem": {
+      "type": "https://api.demo.local/problems/service-unavailable",
+      "title": "Service unavailable",
+      "status": 503,
+      "detail": "Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau.",
+      "instance": "/api/v1/admin/limits/22/approve",
+      "code": "SERVICE_UNAVAILABLE",
+      "correlationId": "vp10-policy-decide-error",
+      "timestamp": "2026-12-04T13:20:47.724881963Z",
+      "retryable": true
+    },
+    "request": {
+      "decision": "APPROVE"
+    }
+  },
+  {
+    "before": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 36
+    },
+    "path": "/api/v1/admin/limits",
+    "after": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 36
+    },
+    "proofConsumed": false,
+    "problem": {
+      "type": "https://api.demo.local/problems/service-unavailable",
+      "title": "Service unavailable",
+      "status": 503,
+      "detail": "Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau.",
+      "instance": "/api/v1/admin/limits",
+      "code": "SERVICE_UNAVAILABLE",
+      "correlationId": "vp10-policy-propose-error",
+      "timestamp": "2026-12-04T13:20:50.800685852Z",
+      "retryable": true
+    },
+    "request": {
+      "customerId": "15",
+      "perTransactionLimit": "5000000.00",
+      "dailyLimit": "20000000.00",
+      "currency": "VND",
+      "reason": "synthetic limit"
+    }
+  },
+  {
+    "before": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 36
+    },
+    "path": "/api/v1/admin/limits/25/approve",
+    "after": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 36
+    },
+    "proofConsumed": false,
+    "problem": {
+      "type": "https://api.demo.local/problems/service-unavailable",
+      "title": "Service unavailable",
+      "status": 503,
+      "detail": "Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau.",
+      "instance": "/api/v1/admin/limits/25/approve",
+      "code": "SERVICE_UNAVAILABLE",
+      "correlationId": "vp10-policy-decide-error",
+      "timestamp": "2026-12-04T13:20:51.217203711Z",
+      "retryable": true
+    },
+    "request": {
+      "decision": "APPROVE"
+    }
+  },
+  {
+    "before": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 40
+    },
+    "path": "/api/v1/admin/limits",
+    "after": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 40
+    },
+    "proofConsumed": false,
+    "problem": {
+      "type": "https://api.demo.local/problems/service-unavailable",
+      "title": "Service unavailable",
+      "status": 503,
+      "detail": "Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau.",
+      "instance": "/api/v1/admin/limits",
+      "code": "SERVICE_UNAVAILABLE",
+      "correlationId": "vp10-policy-propose-error",
+      "timestamp": "2026-12-04T13:20:54.348341424Z",
+      "retryable": true
+    },
+    "request": {
+      "customerId": "16",
+      "perTransactionLimit": "5000000.00",
+      "dailyLimit": "20000000.00",
+      "currency": "VND",
+      "reason": "synthetic limit"
+    }
+  },
+  {
+    "before": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 40
+    },
+    "path": "/api/v1/admin/limits/28/approve",
+    "after": {
+      "approvals": 2,
+      "pending": 1,
+      "active": 1,
+      "idempotency": 3,
+      "used_amount": 0,
+      "success_audits": 40
+    },
+    "proofConsumed": false,
+    "problem": {
+      "type": "https://api.demo.local/problems/service-unavailable",
+      "title": "Service unavailable",
+      "status": 503,
+      "detail": "Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau.",
+      "instance": "/api/v1/admin/limits/28/approve",
+      "code": "SERVICE_UNAVAILABLE",
+      "correlationId": "vp10-policy-decide-error",
+      "timestamp": "2026-12-04T13:20:54.774647248Z",
+      "retryable": true
+    },
+    "request": {
+      "decision": "APPROVE"
+    }
+  }
+]

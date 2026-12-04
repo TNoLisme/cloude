@@ -104,7 +104,7 @@ class TransferLimitPostgreSqlIntegrationTest {
         registry.add("spring.flyway.url", postgres::getJdbcUrl);
         registry.add("spring.flyway.user", () -> "banking_migrator");
         registry.add("spring.flyway.password", () -> "test_migrator");
-        registry.add("app.limit.policy.max-per-transaction", () -> "100000000");
+        registry.add("app.limit.policy.max-per-transaction", () -> "50000000");
         registry.add("app.limit.policy.max-daily", () -> "100000000");
     }
 

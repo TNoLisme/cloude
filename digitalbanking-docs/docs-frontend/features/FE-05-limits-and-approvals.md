@@ -91,4 +91,4 @@ FE-05-02-MOCK mở phần list/detail chỉ đọc ngày 19/11/2026. User chốt
 
 ## 12. Vấn đề cần chốt
 
-GAP-07 về quyền/checker, GAP-08 về binding khi create và retry approval, GAP-11 về phạm vi milestone. Policy max/default đang đề xuất ở 07 được chốt bởi BA/BE.
+GAP-07 về quyền/checker, GAP-08 về binding khi create và retry approval, GAP-11 về phạm vi milestone. DEC-AUDIT-002 đã chốt trần 50M/lệnh, 100M/ngày và mặc định CUSTOMER 5M/20M. API proposal/APPROVE trả `422 LIMIT_OUT_OF_POLICY` khi vượt trần, `503 SERVICE_UNAVAILABLE` khi policy thiếu hoặc cấu hình sai. REJECT và đọc hạn mức có hiệu lực tiếp tục theo hợp đồng. Tích hợp UI maker–checker theo VP-13.

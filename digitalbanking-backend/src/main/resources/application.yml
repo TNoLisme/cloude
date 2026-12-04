@@ -153,6 +153,11 @@ app:
     t2-statement-timeout-ms: 5000
     fraud-eval-timeout-ms: 1000
 
+  limit:
+    policy:
+      max-per-transaction: ${APP_LIMIT_POLICY_MAX_PER_TRANSACTION:}
+      max-daily: ${APP_LIMIT_POLICY_MAX_DAILY:}
+
   notification:
     sms:
       enabled: ${APP_NOTIFICATION_SMS_ENABLED:false}

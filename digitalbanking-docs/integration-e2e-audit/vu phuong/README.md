@@ -23,7 +23,7 @@ P1/P2 trong bảng là thứ tự triển khai; Severity của defect vẫn theo
 | [VP-07](tasks/VP-07.md) | Step-up, idempotency và mất phản hồi | 2–3 | P1 | VP-06; VP-04/05 cho hồi quy browser cuối | PostgreSQL/FE/Chrome QA đã kiểm chứng, chờ review. [Evidence](../evidence/VP-07/2026-12-04-182900-0a41ee5/run.md) |
 | [VP-08](tasks/VP-08.md) | Đồng thời, ledger và rollback | 3 | P1 | VP-01, VP-02 | PostgreSQL183/183 và 5 vòng stress30/30 đã kiểm, chờ review. [Evidence](../evidence/VP-08/2026-12-04-184503-e1251f6/run.md) |
 | [VP-09](tasks/VP-09.md) | Recovery, fencing và restart tiến trình thật | 3 | P1 | VP-01, VP-08 | Hai JVM/scheduler/restart/browser đã kiểm, chờ review. [Evidence](../evidence/VP-09/2026-12-04-191046-3aa2157/run.md) |
-| [VP-10](tasks/VP-10.md) | Thực thi trần Limit và fail-closed | 1 chuẩn bị, 4 nghiệm thu | P1 | VP-01, VP-02 | Chưa bắt đầu |
+| [VP-10](tasks/VP-10.md) | Thực thi trần Limit và fail-closed | 1 chuẩn bị, 4 nghiệm thu | P1 | VP-01, VP-02 | BE/HTTP PostgreSQL đạt, chờ review. [Evidence](../evidence/VP-10/2026-12-04-200928-276cdf1/run.md) |
 | [VP-11](tasks/VP-11.md) | Provision CUSTOMER default và backfill | 1 chốt contract, 4 nghiệm thu | P1 | VP-10; contract lifecycle, VP-18 cho audit kích hoạt | Chưa bắt đầu |
 | [VP-12](tasks/VP-12.md) | Usage, biên ngày, cutover và race cấu hình | 4 | P1 | VP-08, VP-10, VP-11 | Chưa bắt đầu |
 | [VP-13](tasks/VP-13.md) | FE maker–checker hạn mức | 2–4, song song | P1 | VP-02/03/04/05/10/11/12 | Chưa bắt đầu |

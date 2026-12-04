@@ -69,6 +69,8 @@ class AdminMakerCheckerPostgreSqlIntegrationTest {
 
     @DynamicPropertySource
     static void properties(DynamicPropertyRegistry registry) {
+        registry.add("app.limit.policy.max-per-transaction", () -> "50000000.00");
+        registry.add("app.limit.policy.max-daily", () -> "100000000.00");
         registry.add("spring.datasource.url", POSTGRES::getJdbcUrl);
         registry.add("spring.datasource.username", () -> "banking_app");
         registry.add("spring.datasource.password", () -> "test_app");

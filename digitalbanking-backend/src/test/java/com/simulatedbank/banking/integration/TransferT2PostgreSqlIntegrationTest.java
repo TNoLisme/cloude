@@ -147,6 +147,8 @@ class TransferT2PostgreSqlIntegrationTest {
 
     @DynamicPropertySource
     static void database(DynamicPropertyRegistry registry) {
+        registry.add("app.limit.policy.max-per-transaction", () -> "50000000.00");
+        registry.add("app.limit.policy.max-daily", () -> "100000000.00");
         registry.add("app.notification.sms.enabled", () -> true);
         registry.add("app.notification.sms.demo-staff-contacts[80001]", () -> "0900000301");
         registry.add("app.notification.sms.endpoint", () -> "http://127.0.0.1:" + SMS.getAddress().getPort() + "/messages");
