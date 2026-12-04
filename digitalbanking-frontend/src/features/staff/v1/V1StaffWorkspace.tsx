@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Alert, Button, Descriptions, Input, Select, Spin } from "antd";
 import { useQuery } from "@tanstack/react-query";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import type { AuthResponse } from "../../../shared/auth/contracts";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
 import {
@@ -13,6 +13,12 @@ import { isApiId } from "../../../shared/lib/id";
 import { formatMoney } from "../../../shared/lib/money";
 import { Brand, Heading, Panel, date } from "../../../components/shared";
 import { staffCustomerApi } from "../v2/staff-customer-api";
+import { AccountDetail } from "../../accounts/v1/AccountDetail";
+import { readAccountDetail } from "../../accounts/v1/customer-read-api";
+import {
+  isTransferReference,
+  readTransferStatus,
+} from "../../transfers/v1/transfer-status-api";
 import { approvalApi } from "../../approvals/v2/approval-api";
 import {
   LimitDecision,
@@ -185,14 +191,182 @@ function CustomerRead({
               <ul>
                 {accounts.data.items.map((item) => (
                   <li key={item.accountId}>
-                    {item.accountNumberMasked} ·{" "}
-                    {formatMoney(item.availableBalance)} · {item.status}
+                    <Link
+                      to={`/staff/accounts/${item.accountId}`}
+                      state={{ customerId }}
+                    >
+                      {item.accountNumberMasked}
+                    </Link>{" "}
+                    · {formatMoney(item.availableBalance)} · {item.status}
                   </li>
                 ))}
               </ul>
             ) : (
               <p>Không có tài khoản trong phạm vi được phép.</p>
             ))}
+        </Panel>
+      )}
+    </>
+  );
+}
+
+function StaffAccountRead({ user, client }: { user: User; client: ApiClient }) {
+  const { pathname, state } = useLocation();
+  const accountId = pathname.match(/^\/staff\/accounts\/([^/]+)$/)?.[1] ?? "";
+  const customerId = state?.customerId;
+  const valid = isApiId(accountId);
+  const detail = useQuery({
+    queryKey: staffKey(user, "account", accountId),
+    queryFn: ({ signal }) => readAccountDetail(client, accountId, signal),
+    enabled: valid,
+    ...queryOptions,
+  });
+  return (
+    <>
+      <Heading title="Chi tiết tài khoản" />
+      <Link
+        to={
+          typeof customerId === "string" && isApiId(customerId)
+            ? `/staff/customers/${customerId}`
+            : "/staff/customers"
+        }
+      >
+        Quay lại tra cứu khách hàng
+      </Link>
+      {!valid && <Alert type="warning" message="Mã tài khoản không hợp lệ." />}
+      {valid && detail.isPending && <Spin />}
+      {detail.isError && (
+        <Problem error={detail.error} retry={() => void detail.refetch()} />
+      )}
+      {detail.data && !detail.isError && (
+        <AccountDetail account={detail.data} />
+      )}
+    </>
+  );
+}
+
+function StaffTransferLookup({
+  user,
+  client,
+}: {
+  user: User;
+  client: ApiClient;
+}) {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const reference =
+    pathname.match(/^\/staff\/transactions\/([^/]+)$/)?.[1] ?? "";
+  const [input, setInput] = useState(reference);
+  const valid = isTransferReference(reference);
+  const detail = useQuery({
+    queryKey: staffKey(user, "transfer", reference),
+    queryFn: ({ signal }) => readTransferStatus(client, reference, signal),
+    enabled: valid,
+    ...queryOptions,
+  });
+  const transfer = detail.isError ? undefined : detail.data;
+  return (
+    <>
+      <Heading title="Tra cứu giao dịch" />
+      <Panel title="Tra cứu theo mã tham chiếu">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            const target = input.trim();
+            if (!isTransferReference(target)) return;
+            if (target === reference) void detail.refetch();
+            else void navigate(`/staff/transactions/${target}`);
+          }}
+        >
+          <label htmlFor="staff-transfer-reference">Mã tham chiếu</label>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <Input
+              id="staff-transfer-reference"
+              value={input}
+              maxLength={31}
+              onChange={(event) => setInput(event.target.value)}
+              style={{ maxWidth: 360 }}
+            />
+            <Button
+              htmlType="submit"
+              type="primary"
+              disabled={!isTransferReference(input.trim())}
+              loading={detail.isFetching}
+            >
+              Tra cứu
+            </Button>
+          </div>
+        </form>
+        {reference && !valid && (
+          <Alert type="warning" message="Mã tham chiếu không hợp lệ." />
+        )}
+        {detail.isError && (
+          <Problem error={detail.error} retry={() => void detail.refetch()} />
+        )}
+      </Panel>
+      {transfer && (
+        <Panel title="Kết quả giao dịch">
+          <Descriptions
+            column={1}
+            items={[
+              {
+                key: "reference",
+                label: "Mã tham chiếu",
+                children: transfer.reference,
+              },
+              { key: "status", label: "Trạng thái", children: transfer.status },
+              {
+                key: "amount",
+                label: "Số tiền",
+                children: formatMoney(transfer.amount),
+              },
+              {
+                key: "source",
+                label: "Tài khoản nguồn",
+                children: (
+                  <Link
+                    to={`/staff/accounts/${transfer.sourceAccount.accountId}`}
+                  >
+                    {transfer.sourceAccount.accountNumberMasked}
+                  </Link>
+                ),
+              },
+              {
+                key: "destination",
+                label: "Tài khoản đích",
+                children: (
+                  <Link
+                    to={`/staff/accounts/${transfer.destinationAccount.accountId}`}
+                  >
+                    {transfer.destinationAccount.accountNumberMasked}
+                  </Link>
+                ),
+              },
+              {
+                key: "created",
+                label: "Tạo lúc",
+                children: date(transfer.createdAt),
+              },
+              ...(transfer.completedAt
+                ? [
+                    {
+                      key: "completed",
+                      label: "Hoàn tất lúc",
+                      children: date(transfer.completedAt),
+                    },
+                  ]
+                : []),
+              ...(transfer.failedAt
+                ? [
+                    {
+                      key: "failed",
+                      label: "Thất bại lúc",
+                      children: date(transfer.failedAt),
+                    },
+                  ]
+                : []),
+            ]}
+          />
         </Panel>
       )}
     </>
@@ -665,38 +839,33 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
   const mayAudit = mayFraud;
   const section = location.pathname.startsWith("/staff/customers")
     ? "customers"
-    : location.pathname.startsWith("/staff/approvals")
-      ? "approvals"
-      : location.pathname === "/staff/risk"
-        ? "risk"
-        : location.pathname.startsWith("/staff/audit")
-          ? "audit"
-          : "unknown";
+    : /^\/staff\/accounts(?:\/|$)/.test(location.pathname)
+      ? "accounts"
+      : /^\/staff\/transactions(?:\/|$)/.test(location.pathname)
+        ? "transactions"
+        : location.pathname.startsWith("/staff/approvals")
+          ? "approvals"
+          : location.pathname === "/staff/risk"
+            ? "risk"
+            : location.pathname.startsWith("/staff/audit")
+              ? "audit"
+              : "unknown";
   return (
     <div className={styles.shell}>
       <aside className={styles.sidebar}>
         <Brand compact />
-        <nav aria-label="Điều hướng staff">
+        <nav className={styles.nav} aria-label="Điều hướng staff">
           {(mayProfile || mayAccounts) && (
-            <p>
-              <Link to="/staff/customers">Khách hàng / tài khoản</Link>
-            </p>
+            <NavLink to="/staff/customers">Khách hàng / tài khoản</NavLink>
           )}
           {mayApprovals && (
-            <p>
-              <Link to="/staff/approvals">Yêu cầu phê duyệt</Link>
-            </p>
+            <NavLink to="/staff/approvals">Yêu cầu phê duyệt</NavLink>
           )}
-          {mayFraud && (
-            <p>
-              <Link to="/staff/risk">Cờ rủi ro</Link>
-            </p>
+          {mayAccounts && (
+            <NavLink to="/staff/transactions">Tra cứu giao dịch</NavLink>
           )}
-          {mayAudit && (
-            <p>
-              <Link to="/staff/audit">Nhật ký kiểm toán</Link>
-            </p>
-          )}
+          {mayFraud && <NavLink to="/staff/risk">Cờ rủi ro</NavLink>}
+          {mayAudit && <NavLink to="/staff/audit">Nhật ký kiểm toán</NavLink>}
         </nav>
       </aside>
       <div className={styles.workspace}>
@@ -722,6 +891,16 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
               csrf={auth.session.csrfToken}
             />
           )}
+          {section === "accounts" && mayAccounts && (
+            <StaffAccountRead user={user} client={client} />
+          )}
+          {section === "transactions" && mayAccounts && (
+            <StaffTransferLookup
+              key={location.pathname}
+              user={user}
+              client={client}
+            />
+          )}
           {section === "risk" && mayFraud && (
             <FraudRead user={user} client={client} />
           )}
@@ -729,6 +908,8 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
             <AuditRead user={user} client={client} ending={ending} />
           )}
           {((section === "customers" && !mayProfile && !mayAccounts) ||
+            ((section === "accounts" || section === "transactions") &&
+              !mayAccounts) ||
             (section === "approvals" && !mayApprovals) ||
             (section === "risk" && !mayFraud) ||
             (section === "audit" && !mayAudit) ||

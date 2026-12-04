@@ -966,3 +966,7 @@ Kết quả của hai quyết định ở mục này được ghi tại DEC-INT-
 - **Còn mở:** Owner BE xác nhận projection checker theo request type, FE/Security xác nhận quyền ghi và nguồn target có scope. Tài liệu nguồn yêu cầu checker đối chiếu current/proposed; GET v1 hiện trả payload phẳng. Session không công bố quyền ghi. [Phiếu VP-13](digitalbanking-docs/integration-e2e-audit/evidence/VP-13/2026-12-04-210822-4dd6c11/run.md).
 
 - **Tiếp tục VP-13 theo chỉ đạo 04/12/2026:** Người dùng yêu cầu “xử lý hết trong phạm vi có thể làm, nếu việc đó là của task khác thì thôi còn không thì phải xử lý hết”. Dùng nguồn read exact-ID hiện có và ma trận role MVP cho entry, scoped approval + CHECKER khác maker cho hiển thị quyết định; BE giữ gate authority. Hiện thực current/proposed theo hợp đồng v1 qua public module Limit và giữ payload phẳng tương thích. FET-09 đã kiểm QA; provisioning/backfill và scope khác vẫn theo task sở hữu. [Phiếu FET-09](digitalbanking-docs/integration-e2e-audit/evidence/VP-13/2026-12-04-212756-4dd6c11/run.md).
+
+### VP-14 — Phạm vi tra cứu v1 (04/12/2026)
+
+- Người dùng yêu cầu audit E2E, sửa hết lỗi thuộc task và ghi phát hiện ngoài phạm vi đúng task. Dùng DEC-INT-008 và API §3.5–3.6 cho các điểm đọc exact-ID/reference. Giữ phạm vi read hiện hành của Auditor. Mâu thuẫn quyền hồ sơ và nguồn search được bàn giao VP-23; durable C3 thuộc VP-18. [Phiếu VP-14](digitalbanking-docs/integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).

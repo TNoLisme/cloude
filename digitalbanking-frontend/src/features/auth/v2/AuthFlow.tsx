@@ -127,6 +127,9 @@ export function V2AuthFlow({
     const staffPath =
       location.pathname === "/staff/customers" ||
       /^\/staff\/customers\/[^/]+$/.test(location.pathname) ||
+      /^\/staff\/accounts\/[^/]+$/.test(location.pathname) ||
+      location.pathname === "/staff/transactions" ||
+      /^\/staff\/transactions\/[^/]+$/.test(location.pathname) ||
       location.pathname === "/staff/approvals" ||
       /^\/staff\/approvals\/[^/]+$/.test(location.pathname) ||
       location.pathname === "/staff/risk" ||

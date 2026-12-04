@@ -266,9 +266,13 @@ it("reads masked v1 accounts, opens detail without inventing owner name, and rea
   fireEvent.click(screen.getByRole("button", { name: "Hồ sơ của tôi" }));
   expect(await screen.findByText("*******123")).toBeTruthy();
   expect(screen.getByText("n***@example.test")).toBeTruthy();
-  expect(fetcher.mock.calls.map(([url]) => url)).toEqual([
+  const paths = fetcher.mock.calls.map(([url]) => url);
+  expect(paths.slice(0, 2)).toEqual([
     "/api/v1/accounts",
     "/api/v1/accounts/3001",
+  ]);
+  expect(paths.slice(2).sort()).toEqual([
+    "/api/v1/accounts",
     "/api/v1/customers/me",
   ]);
   unmount();

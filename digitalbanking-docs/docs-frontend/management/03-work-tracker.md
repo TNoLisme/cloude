@@ -332,3 +332,7 @@ FE-05-02 bổ sung metadata quyết định chỉ đọc. GAP-07-B/C vẫn mở 
 ### VP-13 · FET-09 v1
 
 FE-05-01/02 đạt Chrome/API QA cho exact-ID maker, REVIEW → OTP → PENDING, checker APPROVE/REJECT, direct deny và customer cutover. Approval payload current/proposed đã đồng bộ v1. Backend vẫn là gate quyền theo request và scoped detail. Provisioning/backfill production theo VP-11/18. [Phiếu FET-09](../../integration-e2e-audit/evidence/VP-13/2026-12-04-212756-4dd6c11/run.md).
+
+## VP-14 ngày 04/12/2026
+
+FE-02-01, FE-04-01, FE-06-01 và lát đọc approval đã có kết quả VP-14 trên Chrome/API v1. Bổ sung workspace staff account detail và transfer exact reference. Giữ phone/user search và quyền hồ sơ Auditor ở VP-23, durable C3 ở VP-18. [Phiếu VP-14](../../integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).

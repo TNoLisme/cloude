@@ -43,3 +43,7 @@ Loading/403/404/lỗi chung không lộ raw Problem hoặc payload; có quay v�
 - 04/12/2026, VP-13. V1 dùng Panel và Descriptions hiện có để bổ sung người xử lý, thời điểm quyết định và thời điểm áp dụng khi API có giá trị. Giữ nút duyệt/từ chối khóa và chỉ render metadata được phép. [Phiếu và ảnh](../../../integration-e2e-audit/evidence/VP-13/2026-12-04-210822-4dd6c11/run.md).
 
 - VP-13 FET-09 v1. Chi tiết LIMIT_CHANGE dùng Panel và Descriptions để hiển thị phạm vi, current/proposed, thời điểm và người xử lý. Hai hành động xuất hiện khi approval PENDING, snapshot đủ, checker khác maker. Modal giữ request trong lúc xác minh OTP. Sau đó tải lại trạng thái server. [Ảnh và kiểm chứng](../../../integration-e2e-audit/evidence/VP-13/2026-12-04-212756-4dd6c11/run.md).
+
+## VP-14 ngày 04/12/2026
+
+VP-14 kiểm lại metadata cho LIMIT_CHANGE và ROLE_CHANGE theo scope đọc. Hành động quyết định của LIMIT_CHANGE thuộc VP-13, ROLE_CHANGE thuộc VP-15. [Phiếu VP-14](../../../integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).
