@@ -54,3 +54,5 @@ evidence/
 - [Nhóm 07 · Audit dữ liệu, xuất tệp và lưu giữ](group-07/2026-11-30-1036-c1092cc/run.md)
 - [Nhóm 08 · OTP và thông báo kết quả](group-08/2026-11-30-1055-c1092cc/run.md)
 - [Phiếu lập kế hoạch và kiểm tra tài liệu](plan-2026-11-29-c1092cc.md)
+
+- **VP-24, 05/12/2026:** [HTTPS/D4 và restore demo](VP-24/2026-12-05-000818-6304243/run.md), 180/180 BE, 272/272 FE, Chrome11 nhóm; RTO29,953s/RPO cận trên2,788s. SEC-06 và phạm vi VP-23E chưa nghiệm thu toàn bộ.

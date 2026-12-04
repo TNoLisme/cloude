@@ -40,3 +40,7 @@ python3 scripts/qa-api-smoke.py
 - Phạm vi bàn giao là QA local. Kiểm chứng browser và release gate D1–D5 theo kế hoạch BE-INT-11/12.
 
 **VP-09 ngày04/12/2026:** đã kiểm recovery trên hai JVM đóng gói và PostgreSQL16 riêng: SIGKILL sauT1/trướcT2commit/saucommit trướcresponse; startup và polling60s thật, lease120s hết tự nhiên, owner/fence, evidence thiếu/lệch/read-error và exact replay. Browser sau restart giữ Unknown/flag, reload không tự POST và GET terminal không tự bind lại. Không thay application contract/config/ledger/status; chờ review. [Phiếu VP-09](../../integration-e2e-audit/evidence/VP-09/2026-12-04-191046-3aa2157/run.md). Full release/HTTPS/DR/D5 giữ gate riêng.
+
+## VP-24 · Nginx HTTPS và backup/restore
+
+Runner demo cô lập tại [QA VP-24](<../../integration-e2e-audit/vu phuong/qa/vp24/README.md>) dùng artifact JAR hiện tại trên Java21, SPA build API mode, Nginx ghim digest và PostgreSQL16. Chỉ ingress bind loopback; profile demo seed tắt sau pha khởi tạo. Secret sinh riêng ngoài repo. Restore vào volume mới trước khi mở ingress, kiểm immutable roles, chuỗi audit và các bất biến tiền; DB clone `vp24_tamper` giữ riêng, không phục vụ. Kết quả ngày05/12/2026: RTO29,953s/RPO upper bound2,788s. [Evidence VP-24](../../integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md). Đây là drill demo nhỏ, không chứng minh PITR, lịch backup/retention 5 năm, HA hoặc cloud release gate.

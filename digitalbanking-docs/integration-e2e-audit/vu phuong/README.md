@@ -37,7 +37,7 @@ P1/P2 trong bảng là thứ tự triển khai; Severity của defect vẫn theo
 | [VP-21](tasks/VP-21.md) | Contract, status lỗi và correlation header | 1 rà, 5 sửa/kiểm lại | P1 | VP-01, VP-02 | 31 operation khớp công bố; 11 ca HTTP đúng một header. FE 272/272, BE 54/54. [Evidence](../evidence/VP-21/2026-12-04-230910-c741a88/run.md) |
 | [VP-22](tasks/VP-22.md) | Runner, fixture và thực thi D5 | 1 chuẩn bị, 6 chạy tải | P1 | Đường tiền, audit, notification và policy đủ điều kiện theo file | QA local đạt 12.000/12.000 target, 200/200 mixed và toàn vẹn DB/hash. [Evidence](../evidence/VP-22/2026-12-04-231922-0b4c1dd/run.md) |
 | [VP-23](tasks/VP-23.md) | Chốt scope mở và tách việc còn thiếu | 1 chốt, theo dõi xuyên tuần | P1 | Nguồn và người điều hành/owner tương ứng | BRL-003 đã sửa/kiểm. [VP-23A–G](tasks/VP-23-followups.md) ghi các quyết định còn chặn. [Evidence](../evidence/VP-23/2026-12-04-233459-bfbaae3/run.md) |
-| [VP-24](tasks/VP-24.md) | D4, HTTPS, triển khai và restore drill | 1 chuẩn bị, 6 kiểm | P1 | VP-04/05/18/21; môi trường và scope đã chốt | Chưa bắt đầu |
+| [VP-24](tasks/VP-24.md) | D4, HTTPS, triển khai và restore drill | 1 chuẩn bị, 6 kiểm | P1 | VP-04/05/18/21; môi trường và scope đã chốt | Demo HTTPS/DR đã kiểm, chờ review; SEC-06 còn mở. [Evidence](../evidence/VP-24/2026-12-05-000818-6304243/run.md) |
 | [VP-25](tasks/VP-25.md) | Hồi quy, traceability và báo cáo nghiệm thu | 7 | P1 | Kết quả hoặc lý do chặn của VP-01–VP-24 | Chưa bắt đầu |
 
 Phụ thuộc trong bảng là điều kiện đóng task; phần đọc nguồn, thiết kế, fixture hoặc test cô lập có thể làm sớm theo từng file. Không đợi tới ngày 6 mới viết runner D5 hoặc tới ngày 5 mới bắt đầu FE staff. VP-23 không chặn toàn dự án: chỉ chặn phần hành vi chưa có quyết định.

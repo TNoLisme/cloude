@@ -136,3 +136,7 @@ User gửi ảnh và yêu cầu hai nửa hình/form, logo/tên dự án hiện 
 ### Cập nhật ngày 18/11/2026 — CUSTOMER sau đăng nhập
 
 Người phụ trách FE chốt trong chat: “tôi muốn sau khi đăng nhập thành công thì vào phần dashboard của customer, và trên màn hình chính của customer thì bỏ phần hiển thị trạng thái hoạt động của tài khoản ( đang hoạt động )”. Quyết định này thay thế phần giữ màn phiên chung sau login **đối với CUSTOMER**: trong preview auth v2, người dùng có userType và role CUSTOMER đến tổng quan `/customer?authPreview=v2`, dùng cùng controller phiên; không seed phiên customer riêng. Màn tổng quan không hiển thị status tài khoản; chi tiết vẫn đọc status theo contract. Vai trò khác giữ màn phiên chung; chưa chốt mapping GAP-07. Preview riêng vẫn tồn tại. Bản mock đang chờ review, không chứng minh runtime v2 hay quyền/ownership BE. Chi tiết: [[digitalbanking-docs/docs-frontend/evidence/FE-02-01/2026-11-18-b9ba604/run-03.md]].
+
+## VP-24 · Kiểm chứng trên demo HTTPS (05/12/2026)
+
+SPA đóng gói đã kiểm Chrome với API thật qua Nginx TLS: username/password → OTP → cookie `DB_SESSION` đủ flags/Max-Age → session reload/account deep link → logout và 401 sau thu hồi. CSRF sai/vắng bị chặn, không phát sinh transfer. Auth flow dùng CSP nonce cho CSS Ant Design và Zod `jitless`; không đổi contract auth v1. Gate review Security và phạm vi còn mở được tách trong [phiếu VP-24](../../integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md).

@@ -352,3 +352,7 @@ FE-06-02 bổ sung review Fraud v1 cho Operations, giữ Admin/Auditor read-only
 ## VP-19 ngày 04/12/2026
 
 FE-07-01 và lát export GAP-12 có kiểm chứng browser QA với tải CSV/JSONL thật, SHA-256 khớp C2 và 413/429. Manifest ngoài hợp đồng v1 giao VP-21/23. [Phiếu VP-19](../../integration-e2e-audit/evidence/VP-19/2026-12-04-224530-99077fb/run.md).
+
+## VP-24 · Demo HTTPS và DR ngày 05/12/2026
+
+FE-REL-01/03, FET-01/13/15 có evidence mới trên SPA đóng gói, Nginx TLS và Spring demo API v1 thật. Cookie Secure/HttpOnly/Strict, CSRF, direct URL/account masked, logout, ownership, maker self-approve, audit export và rate limit đã kiểm. FE truyền CSP nonce của HTML cho Ant Design; Zod `jitless`, không bật inline script/eval. `pnpm check` đạt 272/272; Chrome không có CSP violation trong luồng. DR đo RTO29,953s và RPO cận trên2,788s; đối soát tiền và chuỗi audit đạt. Chờ review demo; không ghi Cloud/M5/AC-030 toàn bộ đạt. CCCD (CUS-OI-01) và retention/hold giữ phần chưa chứng minh; email kiểm riêng ở provider/PostgreSQL, không có fixture Chrome. [Phiếu VP-24](../../integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md).

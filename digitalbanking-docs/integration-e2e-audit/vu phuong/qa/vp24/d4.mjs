@@ -58,6 +58,13 @@ function noLeak(text) {
 }
 async function newActor() {
   const context = await browser.newContext({ locale: "vi-VN", timezoneId: "Asia/Ho_Chi_Minh", viewport: { width: 1440, height: 900 } });
+  await context.exposeBinding("vp24CspViolation", (_source, violation) => {
+    report.cspViolations ??= [];
+    report.cspViolations.push(violation);
+  });
+  await context.addInitScript(() => document.addEventListener("securitypolicyviolation", event => {
+    window.vp24CspViolation({ directive: event.effectiveDirective, blocked: event.blockedURI });
+  }));
   const page = await context.newPage();
   await page.goto(origin + "/login");
   let csrf;
@@ -71,7 +78,7 @@ async function newActor() {
         ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
       return { status: res.status, headers: Object.fromEntries(res.headers.entries()), text: await res.text() };
     }, { path, trace, body, headers, csrf: omitCsrf ? undefined : csrf });
-    assert.equal(result.status, expected, path);
+    if (expected !== undefined) assert.equal(result.status, expected, path);
     assert.equal(result.headers["x-correlation-id"], trace, path);
     if (result.status >= 400) noLeak(result.text);
     const parsed = result.headers["content-type"]?.includes("json") ? JSON.parse(result.text) : {};
@@ -126,10 +133,10 @@ async function uiLogin() {
   await actor.call("/auth/session", 200);
   return actor;
 }
-async function negotiate(version) {
+async function negotiate(version, ciphers) {
   return new Promise((resolve, reject) => {
     const socket = connect({ host: "127.0.0.1", port: 18443, servername: "localhost", ca: pem,
-      minVersion: version, maxVersion: version });
+      minVersion: version, maxVersion: version, ...(ciphers ? { ciphers } : {}) });
     socket.setTimeout(3000, () => socket.destroy(new Error("TLS timeout")));
     socket.once("error", reject);
     socket.once("secureConnect", () => {
@@ -189,6 +196,8 @@ try {
       assert.deepEqual(await negotiate(version), { protocol: version, authorized: true });
     }
     await assert.rejects(negotiate("TLSv1.1"));
+    await assert.rejects(negotiate("TLSv1", "ALL:@SECLEVEL=0"));
+    await assert.rejects(negotiate("TLSv1.2", "ECDHE-RSA-AES128-SHA256"));
     const redirect = await new Promise((resolve, reject) => {
       httpGet({ host: "127.0.0.1", port: 18089, path: "/customer/accounts" }, response => {
         response.resume();
@@ -199,7 +208,14 @@ try {
     for (const service of ["backend", "postgres", "sms"]) {
       assert.equal(docker(["port", project + "-" + service + "-1"]), "", service);
     }
-    assert.match((await ingress("/login", {})).headers["strict-transport-security"], /max-age=31536000/);
+    for (const path of ["/login", "/customer/accounts", "/api/v1/auth/session"]) {
+      const { headers } = await ingress(path, {});
+      assert.equal(headers["strict-transport-security"], "max-age=31536000; includeSubDomains");
+      assert.match(headers["content-security-policy"], /^default-src 'self'; style-src 'self' 'nonce-[a-f0-9]{32}'; img-src 'self' data:; frame-ancestors 'none'; object-src 'none'$/);
+      assert.equal(headers["x-frame-options"], "DENY");
+      assert.equal(headers["x-content-type-options"], "nosniff");
+      if (path.startsWith("/api/")) assert.equal(headers["cache-control"], "no-store, no-cache, must-revalidate, max-age=0");
+    }
     const preflight = { "Access-Control-Request-Method": "POST",
       "Access-Control-Request-Headers": "Content-Type, X-CSRF-Token, Idempotency-Key" };
     const trusted = await ingress("/api/v1/transfers", { method: "OPTIONS", headers: { ...preflight, Origin: origin } });
@@ -216,10 +232,28 @@ try {
     const envKeys = JSON.parse(docker(["inspect", "--format", "{{json .Config.Env}}", project + "-backend-1"]));
     assert(envKeys.includes("SERVER_FORWARD_HEADERS_STRATEGY=none"));
     assert(envKeys.includes("SPRING_PROFILES_ACTIVE=demo") && envKeys.includes("APP_QA_SEED=false"));
+    report.database = JSON.parse(sql(`BEGIN READ ONLY;
+      SELECT jsonb_build_object('primary',NOT pg_is_in_recovery(),'timezone',current_setting('TimeZone'),
+        'version',current_setting('server_version'),
+        'flyway',(SELECT max(version::int) FROM banking.flyway_schema_history WHERE success),
+        'emailFixtures',(SELECT count(email_enc) FROM banking.customer),
+        'nationalIdColumnPresent',EXISTS(SELECT 1 FROM information_schema.columns
+          WHERE table_schema='banking' AND table_name='customer' AND column_name='national_id_enc'));
+      COMMIT;`));
+    assert(report.database.primary && report.database.flyway === 27);
     record("HTTPS ingress", { protocols: ["TLSv1.2", "TLSv1.3"], redirectStatus: 308, privatePorts: true,
-      proxyOverwritesForwarded: true, appForwardingDisabled: true, cors: [200, 403], leafFingerprint: cert.fingerprint256 });
+      proxyOverwritesForwarded: true, appForwardingDisabled: true, cors: [200, 403], leafFingerprint: cert.fingerprint256,
+      rejectedProtocols: ["TLSv1", "TLSv1.1"], rejectedCipher: "ECDHE-RSA-AES128-SHA256", securityHeaders: true });
 
     const customer = await uiLogin();
+    const nonces = await customer.page.evaluate(() => ({
+      meta: document.querySelector('meta[name="csp-nonce"]').content,
+      styles: Array.from(document.querySelectorAll("style")).map(style => style.nonce),
+    }));
+    assert.match(nonces.meta, /^[a-f0-9]{32}$/);
+    assert(nonces.styles.length > 0 && nonces.styles.every(nonce => nonce === nonces.meta));
+    assert.deepEqual(report.cspViolations ?? [], []);
+    record("CSP style nonce", { styles: nonces.styles.length, violations: 0, evalEnabled: false });
     const accounts = accountIds();
     await customer.page.goto(origin + "/customer/accounts/" + accounts["0011"]);
     await customer.page.getByText("**** **** 0011", { exact: true }).first().waitFor();
@@ -270,7 +304,14 @@ try {
     assert.equal(sql(`SELECT count(*) FROM banking.transfer t JOIN banking.auth_challenge h ON h.challenge_id=t.step_up_challenge_id
       WHERE t.reference_no=:'reference' AND h.consumed_at IS NOT NULL;`, { reference: created.body.reference }), "1");
     report.transfer = { reference: created.body.reference, correlation: created.trace };
-    record("03 step-up and exact replay", { status: [428, 200, 201, 201], consumed: true, transferCount: 1 });
+    // Transfer locates VERIFIED proof by actor/key/hash; the header is for Admin
+    // SENSITIVE_ACTION. A new binding must receive its own unverified challenge.
+    const reused = await customer.call("/transfers", 428, { body: { ...body, amount: "10000000.01" },
+      headers: { ...headers, "Idempotency-Key": randomUUID() } });
+    assert.equal(reused.body.code, "STEP_UP_REQUIRED");
+    assert.notEqual(reused.body.challenge.challengeId, challengeId);
+    assert.equal(sql("SELECT count(*) FROM banking.transfer;"), "1");
+    record("03 step-up and exact replay", { status: [428, 200, 201, 201, 428], consumed: true, transferCount: 1 });
 
     for (const path of ["/accounts/" + accounts["0012"], "/admin/approvals"]) {
       const denied = await customer.call(path, 403);
@@ -302,6 +343,18 @@ try {
     noLeak(exported.text);
     facts(exported.trace, ["AUDIT_EXPORTED"]);
     record("06 masked API and CSV", { ...hashes, csvSha256: createHash("sha256").update(exported.text).digest("hex") });
+    // Spoofed forwarding headers must not buy a fresh login/IP quota bucket.
+    let rateLimited;
+    for (let attempt = 0; attempt < 11; attempt++) {
+      const result = await fault.call("/auth/login", undefined, { body: {
+        username: "vp24-missing-" + attempt, password: "WrongSyntheticCredential" },
+        headers: { "X-Forwarded-For": "203.0.113." + (attempt + 1), Forwarded: "for=198.51.100." + (attempt + 1) } });
+      if (result.status === 429) { rateLimited = result; break; }
+      assert.equal(result.status, 401);
+    }
+    assert(rateLimited && rateLimited.body.code === "RATE_LIMITED");
+    assert(Number(rateLimited.headers["retry-after"]) > 0);
+    record("rate limit and forwarded-header spoof", { status: 429, retryAfter: Number(rateLimited.headers["retry-after"]) });
     await customer.call("/auth/logout", 204, { body: {} });
     await customer.call("/auth/session", 401);
     for (const service of ["backend", "ingress"]) {
@@ -311,8 +364,10 @@ try {
     }
     record("07 secret and log scan", { application: true, ingress: true, problems: true });
   }
+  assert.deepEqual(report.cspViolations ?? [], []);
   report.status = "PASS";
 } finally {
+  report.finishedAt = new Date().toISOString();
   writeFileSync(join(output, "result.json"), JSON.stringify(report, null, 2) + "\n");
   await browser.close();
 }

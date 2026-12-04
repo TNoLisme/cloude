@@ -115,3 +115,7 @@ PreviewShell bổ sung thanh chọn màn/trạng thái bằng AntD Select/Button
 ## Iconography draft 18/11/2026
 
 Bộ Icon/FeatureIcon/Illustration trong `src/components/icons` và SVG tại `src/assets/icons` được mô tả ở [[digitalbanking-docs/docs-frontend/design/shared/03-iconography.md]]. Đã chốt và áp dụng trên customer mock hiện tại; màu và kích thước theo FE-UI-01/04.
+
+## VP-24 · CSS runtime với CSP
+
+Entry `src/main.tsx` truyền `csp.nonce` từ meta HTML do ingress cung cấp vào Ant Design `ConfigProvider`. CSS component chỉ được chèn khi nonce khớp header, giữ bố cục/theme hiện hành. Browser demo kiểm các style tag có đúng nonce và không có CSP violation; xem [VP-24](../../../integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md). Không đổi nội dung hay thao tác màn hình.

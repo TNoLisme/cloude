@@ -99,3 +99,7 @@ Bài kiểm thử tích hợp `PackagedApplicationReadinessIntegrationTest` kh�
 |---|---|---|
 | `v1.0` | 12/11/2026 | Khởi tạo checklist sẵn sàng ứng dụng, quy tắc secret profile `demo`, quy trình start/restart/rollback và ma trận kiểm chứng `W7`/`W8` (`BE-COM-IMP-08`). |
 | `v1.1` | 18/11/2026 | Chuẩn hóa khối metadata, đồng bộ chuỗi Flyway `V1`–`V10` (`DEC-COM-001`) và chuẩn hóa văn phong kỹ thuật. |
+
+## VP-24 · Evidence demo local ngày05/12/2026
+
+Nginx HTTPS + SPA + Spring demo đã kiểm cookie/CSRF/CORS, forwarded-header boundary, fail-closed503 và restore vào PostgreSQL/volume mới. RTO29,953s/RPO cận trên2,788s, ledger/usage/outbox và 28 bản ghi audit khớp; clone tamper trả RECORD_HASH. [Phiếu](../../integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md). Kết quả này bổ sung W6/demo, không tự đóng W7/W8 cloud, retention/hold/CCCD hoặc phê duyệt AC-030.

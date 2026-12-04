@@ -81,6 +81,9 @@ def main():
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
         source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=vp03.ROOT, text=True).strip()
         runtime = {"project": config["project"], "sourceSha": source, "image": args.image,
+                   "sourceDirty": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=vp03.ROOT)),
+                   "javaImageId": subprocess.check_output(["docker", "image", "inspect", args.image,
+                       "--format", "{{.Id}}"], text=True).strip(),
                    "jarSha256": hashlib.sha256(jar.read_bytes()).hexdigest(), "spa": str(args.spa.resolve()),
                    "spaSha256": manifest(args.spa), "origin": ORIGIN}
         (state / "runtime.json").write_text(json.dumps(runtime, indent=2) + "\n")

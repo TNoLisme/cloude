@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Restore the encrypted VP-24 source snapshot into a new QA database."""
 import datetime
+from decimal import Decimal
 import hashlib
 import json
 import os
@@ -25,18 +26,21 @@ assert re.fullmatch(r"banking-qa-vp24-[a-f0-9]{8}", source)
 restore = source + "-restore"
 reference = json.loads((d4 / "result.json").read_text())
 assert reference["status"] == "PASS"
+rate_check = next((row for row in reference["checks"] if row["name"] == "rate limit and forwarded-header spoof"), None)
+cooldown = (datetime.datetime.fromisoformat(reference["finishedAt"].replace("Z", "+00:00")).timestamp()
+            + rate_check["retryAfter"] + 1) if rate_check else 0
+assert cooldown <= time.time() + 62, "Unexpected QA login cooldown"
 reference = reference["transfer"]["reference"]
 assert re.fullmatch(r"TXN[0-9]{8}[A-Z0-9]{8,20}", reference)
 report = {"status": "FAIL", "source": source, "restore": restore, "timeline": {}}
 os.umask(0o077)
 output.mkdir()
-artifact = state / "backup"
-artifact.mkdir()
+artifact = Path(tempfile.mkdtemp(prefix="backup-", dir=state))
 secure = artifact / "key"
 secure.write_text(secrets.token_urlsafe(48))
 backup = artifact / "digital-banking.pgp"
-keyring = artifact / "gnupg"
-keyring.mkdir()
+# macOS Unix-domain socket paths cannot fit a long /var/folders state path.
+keyring = Path(tempfile.mkdtemp(prefix="vp24-gpg-", dir="/tmp"))
 node = os.environ.get("VP24_NODE", "node")
 
 
@@ -44,9 +48,9 @@ def execute(args, *, input_text=None, timeout=150):
     return subprocess.run(args, input=input_text, text=True, capture_output=True, check=True, timeout=timeout).stdout.strip()
 
 
-def psql(project, statement, *, user="postgres", arguments=()):
+def psql(project, statement, *, user="postgres", arguments=(), database="digital_banking"):
     return execute(["docker", "exec", "-i", project + "-postgres-1", "psql", "-qAtX", "-v", "ON_ERROR_STOP=1",
-                    "-U", user, "-d", "digital_banking", *arguments], input_text=statement)
+                    "-U", user, "-d", database, *arguments], input_text=statement)
 
 
 def stack(action):
@@ -73,7 +77,51 @@ def snapshot(project):
             'amount',used_amount::text,'count',transfer_count) ORDER BY usage_id),'[]') FROM banking.limit_usage;
         COMMIT;
         """))
+    document["counts"] = json.loads(psql(project, """
+        BEGIN READ ONLY;
+        SELECT jsonb_build_object('transfers',(SELECT count(*) FROM banking.transfer),
+            'ledger',(SELECT count(*) FROM banking.ledger_entry),
+            'movement',(SELECT count(*) FROM banking.account_transfer_movement),
+            'idempotency',(SELECT count(*) FROM banking.idempotency_record),
+            'reservation',(SELECT count(*) FROM banking.limit_transfer_reservation),
+            'usageEffects',(SELECT count(*) FROM banking.limit_transfer_usage_effect),
+            'outbox',(SELECT count(*) FROM banking.notification),
+            'audit',(SELECT count(*) FROM banking.audit_log));
+        COMMIT;
+        """))
     return document
+
+
+def validate_money(document):
+    transfer = document["transfer"]
+    amount = Decimal(transfer["amount"])
+    assert amount == Decimal("10000000.00") and transfer["status"] == "COMPLETED"
+    accounts = {row["last4"]: row for row in document["accounts"]}
+    source_account, destination_account = accounts["0011"], accounts["0012"]
+    for account, expected in [(source_account, Decimal("50000000.00") - amount), (destination_account, amount)]:
+        assert Decimal(account["available"]) == Decimal(account["ledger"]) == expected >= 0
+    for line, account, kind, sequence in zip(document["ledger"], [source_account, destination_account],
+                                              ["DEBIT", "CREDIT"], [1, 2], strict=True):
+        assert line["accountId"] == account["id"] and line["type"] == kind and line["sequence"] == sequence
+        assert Decimal(line["amount"]) == amount and line["currency"] == transfer["currency"] == "VND"
+        assert line["correlationId"] == transfer["correlationId"] and line["balanceAfter"] == account["ledger"]
+    assert document["movement"] == {"sourceAccountId": source_account["id"], "destinationAccountId": destination_account["id"],
+        "amount": transfer["amount"], "currency": "VND"}
+    assert document["idempotency"] == {"status": "COMPLETED", "responseStatus": 201}
+    assert document["reservation"] == {"state": "SETTLED", "effectCount": 1, "amount": transfer["amount"]}
+    assert document["usageEffects"] == [{"scope": "CUSTOMER", "amount": transfer["amount"], "count": 1}]
+    assert len(document["usage"]) == 1 and Decimal(document["usage"][0]["amount"]) == amount
+    assert document["usage"][0]["count"] == 1
+    assert [row["action"] for row in document["audit"]] == ["TRANSFER_CREATED", "TRANSFER_COMPLETED"]
+    assert all(row["correlationId"] == transfer["correlationId"] and row["outcome"] == "SUCCESS" for row in document["audit"])
+    assert len(document["outbox"]) == 1
+    notice = document["outbox"][0]
+    assert notice["status"] == "SENT" and notice["reference"] == transfer["reference"]
+    assert notice["correlationId"] == transfer["correlationId"]
+    assert notice["accountMasked"] == "**** **** " + destination_account["last4"]
+    for name, expected in [("transfers", 1), ("ledger", 2), ("movement", 1), ("idempotency", 1),
+                           ("reservation", 1), ("usageEffects", 1), ("outbox", 1)]:
+        assert document["counts"][name] == expected
 
 
 def pipeline(producer, consumer):
@@ -99,7 +147,13 @@ def rejected_sql(project, table, role, statement):
 
 gpg = ["gpg", "--homedir", str(keyring), "--batch", "--pinentry-mode", "loopback", "--passphrase-file", str(secure)]
 try:
+    # Preserve the production quota; let the D4 rate-limit window expire before
+    # the backup/marker measurements instead of resetting or raising it.
+    while time.time() < cooldown:
+        time.sleep(min(1, cooldown - time.time()))
     before = snapshot(source)
+    (output / "before.json").write_text(json.dumps(before, indent=2) + "\n")
+    validate_money(before)
     assert before["transfer"]["status"] == "COMPLETED" and len(before["ledger"]) == 2
     assert before["outbox"][0]["status"] == "SENT"
     backup_time = data_time(source)
@@ -128,7 +182,7 @@ try:
     stamp("faultInjected")
     stack("source-fault")
     trace = str(uuid.uuid4())
-    probe = urllib.request.Request(runtime["origin"] + "/api/v1/auth/session",
+    probe = urllib.request.Request(runtime["origin"] + "/api/v1/health",
                                    headers={"X-Correlation-ID": trace})
     try:
         with urllib.request.urlopen(probe, timeout=10,
@@ -149,13 +203,13 @@ try:
               "-d", "digital_banking", "--clean", "--if-exists", "--single-transaction", "--exit-on-error"])
     stamp("restoreDatabaseCompleted")
     after = snapshot(restore)
+    (output / "restored.json").write_text(json.dumps(after, indent=2) + "\n")
+    validate_money(after)
     assert before == after
     assert psql(restore, "SELECT count(*) FROM banking.transfer WHERE reference_no=:'ref';",
                 arguments=("-v", "ref=" + marker)) == "0"
     assert psql(source, "SELECT count(*) FROM banking.transfer WHERE reference_no=:'ref';",
                 arguments=("-v", "ref=" + marker)) == "1"
-    (output / "before.json").write_text(json.dumps(before, indent=2) + "\n")
-    (output / "restored.json").write_text(json.dumps(after, indent=2) + "\n")
     report["financialSnapshotEqual"] = True
     report["lostCommittedTransfers"] = 1
 
@@ -167,17 +221,39 @@ try:
             if table == "audit_log" and verb == "UPDATE":
                 stmt = "UPDATE banking.audit_log SET recorded_at=recorded_at WHERE false"
             report["appendOnly"][table + ":" + verb] = rejected_sql(restore, table, "banking_app", stmt)
-        rejected_sql(restore, table, "postgres", f"DELETE FROM banking.{table} WHERE false")
+        # audit_log's trigger is FOR EACH ROW: a no-op DELETE cannot exercise it.
+        rejected_sql(restore, table, "postgres", f"DELETE FROM banking.{table}")
     report["ownerTriggerDenies"] = ["audit_log", "ledger_entry"]
     stamp("financialValidationCompleted")
 
-    ip = execute(["docker", "inspect", "--format", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}",
-                  restore + "-postgres-1"])
     with tempfile.TemporaryDirectory(prefix="vp24-audit-") as expanded:
         subprocess.run(["unzip", "-q", str(state / "app.jar"), "BOOT-INF/classes/*", "BOOT-INF/lib/*", "-d", expanded], check=True)
         classpath = str(Path(expanded) / "BOOT-INF/classes") + ":" + str(Path(expanded) / "BOOT-INF/lib/*")
-        report["chain"] = json.loads(execute(["java", "--class-path", classpath,
-            str(HERE.parent / "vp22" / "AuditVerify.java"), str(state), ip], timeout=60))
+        execute(["javac", "--release", "21", "--class-path", classpath, "-d", expanded,
+                 str(HERE.parent / "vp22" / "AuditVerify.java")], timeout=60)
+        # Run inside the private Docker network: Docker Desktop DB IPs are not host-routable.
+        # Only this read-only verifier container sees the private config; no DB port is published.
+        verifier = ["docker", "run", "--rm", "--user", "0:0",
+            "--network", restore + "_banking-net", "--read-only", "--tmpfs", "/tmp",
+            "--mount", f"type=bind,src={expanded},dst=/verify,readonly",
+            "--mount", f"type=bind,src={state},dst=/state,readonly",
+            "--entrypoint", "java", runtime["image"], "--class-path",
+            "/verify:/verify/BOOT-INF/classes:/verify/BOOT-INF/lib/*", "AuditVerify", "/state", "postgres"]
+        report["chain"] = json.loads(execute(verifier, timeout=60))
+        # Tamper a separate database cloned before serving traffic. Keep the damaged
+        # chain for investigation; never repair or rewrite the clean restored chain.
+        psql(restore, "CREATE DATABASE vp24_tamper TEMPLATE digital_banking;")
+        psql(restore, """BEGIN;
+            ALTER TABLE banking.audit_log DISABLE TRIGGER USER;
+            UPDATE banking.audit_log SET record_hash=repeat('0',64)
+                WHERE audit_id=(SELECT min(audit_id) FROM banking.audit_log);
+            ALTER TABLE banking.audit_log ENABLE TRIGGER USER;
+            COMMIT;""", database="vp24_tamper")
+        tampered = subprocess.run(verifier + ["vp24_tamper"], text=True, capture_output=True, timeout=60)
+        assert tampered.returncode == 1
+        report["databaseTamper"] = json.loads(tampered.stdout)
+        assert report["databaseTamper"]["status"] == "MISMATCH" and report["databaseTamper"]["reason"] == "RECORD_HASH"
+        assert json.loads(execute(verifier, timeout=60))["status"] == "PASS"
     assert report["chain"]["status"] == "PASS" and report["chain"]["tamperedHash"] == "RECORD_HASH"
     stamp("auditValidationCompleted")
     stack("restore-up")
