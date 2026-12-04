@@ -17,6 +17,8 @@ Thư mục này chứa hợp đồng API **máy đọc** của Digital Banking M
 
 ## 2. Quan hệ với `07. API contracts`
 
+Profile BE `local` công bố YAML chuẩn ở `/v3/api-docs.yaml` và cùng nội dung dạng JSON ở `/v3/api-docs`. Swagger UI đọc bản công bố này và dùng server cùng origin mặc định. `/v3/runtime-api-docs` dùng để rà mapping MVC trong QA. Client và sinh SDK dùng YAML chuẩn trong repo hoặc bản công bố chính thức.
+
 | Nội dung | Nguồn |
 |---|---|
 | Quy tắc nghiệp vụ, error semantics, idempotency, step-up | `07. API contracts` |

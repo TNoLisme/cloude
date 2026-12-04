@@ -12,6 +12,8 @@ info:
   license:
     name: Internal Demo
 servers:
+  - url: /api/v1
+    description: Cùng origin với tài liệu API
   - url: https://api.demo.local/api/v1
     description: Demo environment (Nginx TLS)
   - url: http://localhost:8080/api/v1
@@ -990,7 +992,12 @@ paths:
         Trả cấu hình có hiệu lực tại asOf. Bản bị thay đang còn trong khoảng
         hiệu lực được dùng đến mốc bản mới bắt đầu. ACCOUNT lần đầu tính usage
         từ mốc kích hoạt, còn CUSTOMER tính usage của cả ngày nghiệp vụ.
+        accountId không tồn tại trả 404 ACCOUNT_NOT_FOUND; tài khoản thuộc
+        customer khác trả 403 AUTH_FORBIDDEN.
       operationId: getLimits
+      x-error-codes:
+        '403': [AUTH_FORBIDDEN]
+        '404': [ACCOUNT_NOT_FOUND]
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/AccountIdQuery'
@@ -1013,6 +1020,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
         '500':
           $ref: '#/components/responses/InternalServerError'
         '503':

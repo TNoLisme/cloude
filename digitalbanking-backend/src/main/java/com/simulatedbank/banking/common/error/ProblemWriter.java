@@ -1,6 +1,7 @@
 package com.simulatedbank.banking.common.error;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.simulatedbank.banking.common.context.CorrelationAndRequestIdFilter;
 import com.simulatedbank.banking.common.context.RequestContext;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -42,9 +43,14 @@ public class ProblemWriter {
                 errors, safeExtensions);
     }
 
-    public ResponseEntity<ProblemResponse> response(ProblemResponse problem) {
+    public ResponseEntity<ProblemResponse> response(ProblemResponse problem, HttpServletRequest request) {
         log(problem);
-        return ResponseEntity.status(problem.status()).headers(headers(problem)).body(problem);
+        HttpHeaders headers = headers(problem);
+        // MVC appends entity headers. The servlet filter already owns this header on a traced request.
+        if (request.getAttribute(CorrelationAndRequestIdFilter.CONTEXT_ATTRIBUTE) instanceof RequestContext) {
+            headers.remove(CorrelationAndRequestIdFilter.HEADER);
+        }
+        return ResponseEntity.status(problem.status()).headers(headers).body(problem);
     }
 
     public void write(HttpServletResponse response, ProblemResponse problem) throws IOException {
@@ -76,7 +82,7 @@ public class ProblemWriter {
     private HttpHeaders headers(ProblemResponse problem) {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_PROBLEM_JSON);
-        headers.set("X-Correlation-ID", problem.correlationId());
+        headers.set(CorrelationAndRequestIdFilter.HEADER, problem.correlationId());
         if (problem.status() == 401) {
             headers.set(HttpHeaders.WWW_AUTHENTICATE, "Bearer realm=\"digital-banking\"");
         }

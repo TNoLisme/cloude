@@ -1,0 +1,307 @@
+{
+  "counts": {
+    "tests": 54,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "requestSchemasMatchTheControllerDtosAndDomainEnums()",
+          "seconds": 0.038
+        },
+        {
+          "name": "documentedAdminOperationsMatchTheImplementedControllersExactly()",
+          "seconds": 0.093
+        },
+        {
+          "name": "documentEnvelopeAndPathParametersMatchEveryAdminOperation()",
+          "seconds": 0.015
+        },
+        {
+          "name": "documentedStatusSetsMatchTheApprovedContract()",
+          "seconds": 0.013
+        },
+        {
+          "name": "everyDocumentedReferenceResolvesToACompleteComponent()",
+          "seconds": 0.005
+        },
+        {
+          "name": "adminOperationsRequireAuthenticationAndTheDocumentedWriteHeaders()",
+          "seconds": 0.022
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "applicationMustNotDependOnOutboundAdapters",
+          "seconds": 4.172
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.016
+        },
+        {
+          "name": "externalModulesMustNotImportAuditInternals",
+          "seconds": 0.395
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "commonMustNotDependOnBusinessModules",
+          "seconds": 0.058
+        },
+        {
+          "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+          "seconds": 0.008
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.008
+        },
+        {
+          "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+          "seconds": 0.01
+        },
+        {
+          "name": "modulesMustBeFreeOfCycles",
+          "seconds": 0.41
+        },
+        {
+          "name": "customerApiMustNotExposeEntitiesOrInternals",
+          "seconds": 0.002
+        },
+        {
+          "name": "customerInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.121
+        },
+        {
+          "name": "customerMustNotReachCrossModuleInternals",
+          "seconds": 0.012
+        },
+        {
+          "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.005
+        },
+        {
+          "name": "accountApiMustDependOnJdkOrCommonOnly",
+          "seconds": 0.003
+        },
+        {
+          "name": "accountInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.112
+        },
+        {
+          "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.003
+        },
+        {
+          "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+          "seconds": 0.017
+        },
+        {
+          "name": "customerApiMustNotCarryTextualPiiFields",
+          "seconds": 0.011
+        },
+        {
+          "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+          "seconds": 0.03
+        },
+        {
+          "name": "adminInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.093
+        },
+        {
+          "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+          "seconds": 0.003
+        },
+        {
+          "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+          "seconds": 0.003
+        },
+        {
+          "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+          "seconds": 0.002
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.common.config.ObservabilityIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "realLogsCoverSuccessValidationSecurityAndServerErrorWithoutLeaks(CapturedOutput)",
+          "seconds": 1.442
+        },
+        {
+          "name": "invalidCorrelationAndSensitiveUnknownPathsNeverEnterLogs(CapturedOutput)",
+          "seconds": 0.123
+        },
+        {
+          "name": "asyncAndConcurrentRequestsKeepOneCompletionAndDistinctRequestIds(CapturedOutput)",
+          "seconds": 0.179
+        },
+        {
+          "name": "realHttpMetricsCountLatencyErrorsAndUseBoundedLabels(CapturedOutput)",
+          "seconds": 0.404
+        },
+        {
+          "name": "healthAndOperationalEndpointsEnforceRolesAndHideDetails()",
+          "seconds": 0.265
+        },
+        {
+          "name": "stoppedPostgresReturnsSafe503HealthResponseAndPublicDownProbe(CapturedOutput)",
+          "seconds": 6.423
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.common.context.ContextServletTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "actualServletRegistrationRunsOnceBeforeProductionSecurityAndIgnoresForwardHeaders()",
+          "seconds": 0.045
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.common.error.PostgreSqlErrorPipelineIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "realStatementTimeoutIsRetryable503AfterRollback()",
+          "seconds": 0.197
+        },
+        {
+          "name": "realUniqueAndCheckViolationsAreInternalUnlessOwnerClassifiesConflict()",
+          "seconds": 0.115
+        },
+        {
+          "name": "realClosedPostgresConnectionUses08003AndMapsTo503()",
+          "seconds": 0.054
+        },
+        {
+          "name": "productionHealthAndPreMvcSecurityResponsesMatchAvailableOpenApiFields()",
+          "seconds": 0.14
+        },
+        {
+          "name": "realNowaitRequiresExplicitOwnerContextAndAuditClassificationWins()",
+          "seconds": 0.116
+        },
+        {
+          "name": "independentSerializableTransactionsProduceReal40001AndMapSafely()",
+          "seconds": 0.059
+        },
+        {
+          "name": "independentTransactionsProduceRealDeadlockAndMapVictimSafely()",
+          "seconds": 1.044
+        },
+        {
+          "name": "realLockTimeoutRollsBackBefore503WithoutHttpRetry()",
+          "seconds": 0.14
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.IdentityOpenApiContractTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "fidoOptionsRequireUserVerificationNotTheRetiredExample()",
+          "seconds": 0.001
+        },
+        {
+          "name": "securitySemanticsMatchTheApprovedContract()",
+          "seconds": 0.002
+        },
+        {
+          "name": "runtimeStatusIsHonestAboutApprovedBlockers()",
+          "seconds": 0.0
+        },
+        {
+          "name": "successSchemasNeverExposeCredentialOrSecretFields()",
+          "seconds": 0.0
+        },
+        {
+          "name": "allEightAuthOperationsExistWithExactMethodsAndPaths()",
+          "seconds": 0.001
+        },
+        {
+          "name": "everyLocalRefTargetResolvesInsideTheDocument()",
+          "seconds": 0.003
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "readUsesRealSessionOwnershipAndDoesNotCreateUsage()",
+          "seconds": 0.775
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.readiness.PackagedApplicationReadinessIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "missingOrWildcardCorsOriginFailsPackagedDemoStartup()",
+          "seconds": 8.485
+        },
+        {
+          "name": "missingInvalidAndPublishedCryptoKeysFailPackagedStartupWithoutLeaking()",
+          "seconds": 32.014
+        },
+        {
+          "name": "packagedDemoStartsWithSeparateDatabaseRolesAndRestartsSameArtifact()",
+          "seconds": 28.035
+        },
+        {
+          "name": "wrongRuntimeOrMigrationCredentialsFailStartupWithoutLeaking()",
+          "seconds": 24.812
+        }
+      ]
+    }
+  ]
+}

@@ -363,7 +363,7 @@ export interface paths {
         };
         /**
          * Hạn mức hiện tại và còn lại
-         * @description Trả cấu hình có hiệu lực tại asOf. Bản bị thay đang còn trong khoảng hiệu lực được dùng đến mốc bản mới bắt đầu. ACCOUNT lần đầu tính usage từ mốc kích hoạt, còn CUSTOMER tính usage của cả ngày nghiệp vụ.
+         * @description Trả cấu hình có hiệu lực tại asOf. Bản bị thay đang còn trong khoảng hiệu lực được dùng đến mốc bản mới bắt đầu. ACCOUNT lần đầu tính usage từ mốc kích hoạt, còn CUSTOMER tính usage của cả ngày nghiệp vụ. accountId không tồn tại trả 404 ACCOUNT_NOT_FOUND; tài khoản thuộc customer khác trả 403 AUTH_FORBIDDEN.
          */
         get: operations["getLimits"];
         put?: never;
@@ -2098,6 +2098,7 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             500: components["responses"]["InternalServerError"];
             503: components["responses"]["ServiceUnavailable"];
         };

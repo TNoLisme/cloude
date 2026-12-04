@@ -1,7 +1,0 @@
-.git
-.gitignore
-.gradle
-build
-outputs
-.env
-*.log

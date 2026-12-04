@@ -8,6 +8,8 @@ docker compose -p banking-qa --env-file /dev/null -f compose.yaml -f compose.qa.
 
 API mặc định tại `http://localhost:18080/api/v1`. Có thể đổi `BACKEND_PORT`, `POSTGRES_PORT` và `QA_SMS_PORT` để chạy song song. Giữ profile `local`. Dùng cùng hostname cho trình duyệt và API, hoặc proxy cùng origin. Cookie là `DB_SESSION`, còn `X-CSRF-Token` lấy từ `session.csrfToken` sau OTP hoặc đọc phiên.
 
+Swagger UI local đọc OpenAPI v1 đóng gói từ YAML chuẩn của repo, qua `/v3/api-docs`. Tải YAML ở `/v3/api-docs.yaml`. Kiểm danh sách route được đăng ký bằng `/v3/runtime-api-docs`, tài liệu chẩn đoán sinh từ MVC. Khi build trực tiếp Dockerfile, dùng gốc repo làm context với `docker build -f digitalbanking-backend/Dockerfile .`. Docker Compose từ thư mục BE đã chọn context này.
+
 | Username | Vai trò | Điện thoại mailbox | Số tài khoản QA |
 |---|---|---|---|
 | qa-sender | CUSTOMER | 0900000011 | 000000000011 |

@@ -58,7 +58,7 @@ LimitSummary, LimitChangeForm, ApprovalList, ApprovalDetail, DecisionDialog. App
 
 | operationId | Method / path | Ghi chú |
 |---|---|---|
-| getLimits | GET /limits | Customer self, optional account scope theo YAML |
+| getLimits | GET /limits | Customer self, accountId tùy chọn. ID ngoài sở hữu trả 403, ID không tồn tại trả 404 `ACCOUNT_NOT_FOUND`. |
 | createLimitChange | POST /admin/limits | LimitChangeRequest |
 | approveLimitChange | POST /admin/limits/{id}/approve | id là approvalId LIMIT_CHANGE |
 | listApprovals | GET /admin/approvals | Filter/page theo YAML |

@@ -79,6 +79,12 @@ tasks.withType<JavaCompile> {
     )
 }
 
+tasks.processResources {
+    val contract = layout.projectDirectory.file("../digitalbanking-docs/openapi/digital-banking-v1.yaml")
+    from(contract) { into("contracts") }
+    doFirst { check(contract.asFile.isFile) { "Missing canonical OpenAPI: ${contract.asFile}" } }
+}
+
 tasks.withType<Test> {
     // Readiness tests launch the exact packaged application, not the test classpath.
     dependsOn(tasks.named("bootJar"))
