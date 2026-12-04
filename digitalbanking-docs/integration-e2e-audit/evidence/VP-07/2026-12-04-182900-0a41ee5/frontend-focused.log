@@ -1,0 +1,11 @@
+
+ RUN  v3.2.4 /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+
+ ✓ src/features/transfers/v1/transfer-recovery.test.ts (7 tests) 5ms
+ ✓ src/features/transfers/v1/transfer-controller.test.ts (10 tests) 580ms
+ ✓ src/features/transfers/v1/TransferRecoveryView.test.tsx (5 tests) 556ms
+
+ Test Files  3 passed (3)
+      Tests  22 passed (22)
+   Start at  18:35:59
+   Duration  2.77s (transform 151ms, setup 0ms, collect 1.97s, tests 1.14s, environment 200ms, prepare 157ms)

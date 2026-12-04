@@ -121,3 +121,7 @@ Retry chỉ thủ công tối đa 3 lần/15 phút monotonic; OTP continuation k
 29/11/2026 — form v1 hướng dẫn định dạng Money tại ô số tiền và báo lỗi sau khi rời ô. FET-04 bao gồm thao tác nhập `20000`, thấy lỗi và nút xem lại khóa, sau đó sửa thành số tiền hợp lệ với hai chữ số thập phân. Evidence M5 `2026-11-29-b368888/run-06.md`.
 
 VP-06 bổ sung cho biên nhận v1 thời điểm và số tài khoản nguồn/nhận đã che theo response. Khi BE chưa trả thời điểm terminal, dùng thời điểm tạo và nhãn tương ứng. UI giữ trạng thái server đã xác nhận cả khi đọc lại tài khoản gặp lỗi. [Design CUST-RESULT](../design/screens/CUST-RESULT.md)
+
+## VP-07 ngày 04/12/2026
+
+FET-05/06/07 và E2E-TRF-03/04/05B có kiểm chứng mới trên `audit-E2E@0a41ee5` cộng test/runner VP-07. Chrome API thật đạt 22/22 assertion: step-up 428 → OTP sai/đúng, double click, bỏ response sau commit rồi replay cùng key/body, reload/tab mới/404/GET terminal/đổi actor giữ cảnh báo đúng. PostgreSQL kiểm biên tiền và proof binding, đồng thời 10 request, replay 201/422, TTL/purge. FE kiểm riêng Retry-After, ba retry lỗi/15 phút monotonic và OTP continuation. Không đổi hành vi runtime; chờ review task, giữ gate nghiệm thu M5/HTTPS và audit AUTH VP-18 riêng. [Phiếu VP-07](../../integration-e2e-audit/evidence/VP-07/2026-12-04-182900-0a41ee5/run.md).

@@ -60,6 +60,8 @@ import javax.sql.DataSource;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -190,6 +192,29 @@ class TransferT0T1PostgreSqlIntegrationTest {
         assertThat(handoff.calls).hasValue(2);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"9999999.99", "10000000.00", "10000000.01"})
+    void stepUpSingleAmountBoundaryHasNoMoneyEffectsBeforeT1(String amount) throws Exception {
+        Actor owner = actor();
+        Actor destination = actor();
+        var order = order(owner, destination, amount, key());
+        if (new BigDecimal(amount).compareTo(new BigDecimal(STEP_UP_AMOUNT)) < 0) {
+            mvc.perform(create(owner, order)).andExpect(status().isServiceUnavailable());
+            assertIntent(owner, order.key(), null);
+            assertThat(handoff.calls).hasValue(1);
+        } else {
+            issue(owner, order);
+            assertNoIntent(owner, order.key());
+            assertThat(handoff.calls).hasValue(0);
+            assertThat(observer.queryForObject("SELECT available_balance FROM banking.account WHERE account_id=?",
+                    BigDecimal.class, owner.account())).isEqualByComparingTo("90000000");
+            assertThat(observer.queryForObject("SELECT available_balance FROM banking.account WHERE account_id=?",
+                    BigDecimal.class, destination.account())).isEqualByComparingTo("90000000");
+            assertThat(count("SELECT count(*) FROM banking.ledger_entry")).isZero();
+            assertThat(count("SELECT count(*) FROM banking.limit_usage WHERE customer_id=?", owner.customer())).isZero();
+        }
+    }
+
     @Test
     void t0WaitsForDeliveryPersistsAuditAndVerifiedProofIsAttachedOnce() throws Exception {
         Actor owner = actor();
@@ -222,6 +247,37 @@ class TransferT0T1PostgreSqlIntegrationTest {
         assertThat(observer.queryForList("SELECT action FROM banking.audit_log WHERE entity_id=? ORDER BY audit_id",
                 String.class, ref.toString())).containsExactly("AUTH_CHALLENGE_CREATED",
                         "AUTH_STEP_UP_FAILED", "AUTH_STEP_UP_VERIFIED");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"actor", "key", "payload", "purpose"})
+    void verifiedProofRejectsChangedBindingAndCannotBeConsumedTwice(String changed) throws Exception {
+        Actor owner = actor();
+        var order = order(owner, actor(), STEP_UP_AMOUNT, key());
+        UUID ref = issue(owner, order);
+        mvc.perform(verify(owner, ref, gateway.peek(ref))).andExpect(status().isOk());
+        var binding = binding(owner, order);
+        var command = new StepUpChallengePort.ConsumeCommand(ref.toString(),
+                changed.equals("actor") ? actor().userId() : owner.userId(),
+                changed.equals("purpose") ? StepUpChallengePort.ChallengePurpose.SENSITIVE_ACTION
+                        : StepUpChallengePort.ChallengePurpose.TRANSFER_STEP_UP,
+                changed.equals("payload") ? "e".repeat(64) : binding.requestHash(),
+                changed.equals("key") ? key() : order.key());
+        var transaction = new org.springframework.transaction.support.TransactionTemplate(
+                context.getBean(PlatformTransactionManager.class));
+        assertThatThrownBy(() -> transaction.execute(status -> identity.consumeVerified(command)))
+                .isInstanceOfSatisfying(BankingBusinessException.class, failure -> assertThat(failure.code())
+                        .isEqualTo(changed.equals("actor") ? ErrorCode.AUTH_CHALLENGE_NOT_FOUND
+                                : ErrorCode.STEP_UP_CHALLENGE_MISMATCH));
+        assertNoIntent(owner, order.key());
+        assertThat(identity.findVerifiedBindingIfPresent(binding)).isPresent();
+        mvc.perform(create(owner, order)).andExpect(status().isServiceUnavailable());
+        assertIntent(owner, order.key(), ref);
+        assertThatThrownBy(() -> transaction.execute(status -> identity.consumeTransferChallenge(binding, ref.toString())))
+                .isInstanceOfSatisfying(BankingBusinessException.class,
+                        failure -> assertThat(failure.code()).isEqualTo(ErrorCode.INVALID_STATE_TRANSITION));
+        assertIntent(owner, order.key(), ref);
+        assertThat(handoff.calls).hasValue(1);
     }
 
     @Test

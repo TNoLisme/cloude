@@ -308,3 +308,7 @@ FE-01/FET-13 có Chrome QA sau sửa logout v1 đa tab. Tab bị stale CSRF lấ
 ## VP-06 ngày 04/12/2026
 
 FE-03-01/02 có biên nhận v1 dùng thời điểm và tài khoản che từ BE. Chrome QA xác nhận hai ca cùng chủ/khác chủ, history CREDIT phía người nhận và ledger/usage/audit. Kiểm recipient cùng validation trước T1, các trạng thái FAILED sau T1 có suite PostgreSQL chọn lọc. Review FE và kiểm step-up/replay theo VP-07 còn mở. [Phiếu VP-06](../../integration-e2e-audit/evidence/VP-06/2026-12-04-153010-952044a/run.md)
+
+## VP-07 ngày 04/12/2026
+
+FET-05/06/07 và E2E-TRF-03/04/05B có kiểm chứng mới trên `audit-E2E@0a41ee5` cộng test/runner VP-07. Chrome API thật đạt 22/22 assertion: step-up 428 → OTP sai/đúng, double click, bỏ response sau commit rồi replay cùng key/body, reload/tab mới/404/GET terminal/đổi actor giữ cảnh báo đúng. PostgreSQL kiểm biên tiền và proof binding, đồng thời 10 request, replay 201/422, TTL/purge. FE kiểm riêng Retry-After, ba retry lỗi/15 phút monotonic và OTP continuation. Không đổi hành vi runtime; chờ review task, giữ gate nghiệm thu M5/HTTPS và audit AUTH VP-18 riêng. [Phiếu VP-07](../../integration-e2e-audit/evidence/VP-07/2026-12-04-182900-0a41ee5/run.md).

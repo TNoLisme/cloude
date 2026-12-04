@@ -776,6 +776,68 @@ class TransferT2PostgreSqlIntegrationTest {
     }
 
     @Test
+    void tenConcurrentHttpRequestsKeepOneIntentAndReplayTheOriginalReceipt() throws Exception {
+        Actor a = actor();
+        Actor b = actor();
+        Order order = order(a, b, "2000.00");
+        var ready = new CountDownLatch(10);
+        var committedT1 = new CountDownLatch(1);
+        var resume = new CountDownLatch(1);
+        seams.afterIntent = id -> {
+            committedT1.countDown();
+            try {
+                assertThat(resume.await(15, TimeUnit.SECONDS)).isTrue();
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+                throw new AssertionError(interrupted);
+            }
+        };
+        try (var pool = Executors.newFixedThreadPool(10)) {
+            var futures = new ArrayList<java.util.concurrent.Future<org.springframework.test.web.servlet.MvcResult>>();
+            try {
+                for (int index = 0; index < 10; index++) {
+                    String correlation = "vp07-duplicate-" + index;
+                    futures.add(pool.submit(() -> {
+                        ready.countDown();
+                        assertThat(ready.await(5, TimeUnit.SECONDS)).isTrue();
+                        return mvc.perform(post(a, order, correlation)).andReturn();
+                    }));
+                }
+                assertThat(committedT1.await(5, TimeUnit.SECONDS)).isTrue();
+                await().atMost(Duration.ofSeconds(10)).until(() -> futures.stream().filter(f -> f.isDone()).count() == 9);
+            } finally {
+                resume.countDown();
+            }
+            String original = null;
+            int inProgress = 0;
+            for (var future : futures) {
+                var response = future.get(10, TimeUnit.SECONDS).getResponse();
+                if (response.getStatus() == 201) {
+                    assertThat(original).isNull();
+                    original = response.getContentAsString();
+                } else {
+                    assertThat(response.getStatus()).isEqualTo(409);
+                    assertThat(json.readTree(response.getContentAsString()).path("code").asText())
+                            .isEqualTo("IDEMPOTENCY_IN_PROGRESS");
+                    assertThat(response.getHeader("Retry-After")).isNotBlank();
+                    inProgress++;
+                }
+            }
+            assertThat(inProgress).isEqualTo(9);
+            assertThat(original).isNotNull();
+            var replay = mvc.perform(post(a, order, "vp07-terminal-replay")).andExpect(status().isCreated())
+                    .andExpect(header().string("Idempotent-Replayed", "true"))
+                    .andExpect(header().string("X-Correlation-ID", "vp07-terminal-replay"))
+                    .andReturn().getResponse();
+            assertThat(replay.getContentAsString()).isEqualTo(original);
+            assertThat(count("SELECT count(*) FROM banking.transfer WHERE customer_id=?", a.customer)).isEqualTo(1);
+            assertTerminal(id(order), true, 1);
+            assertBalance(a.account, "89998000.00");
+            assertBalance(b.account, "90002000.00");
+        }
+    }
+
+    @Test
     void duplicateExecutorAndHttpRetryNeverWriteTwice() throws Exception {
         Actor a = actor();
         Actor b = actor();
