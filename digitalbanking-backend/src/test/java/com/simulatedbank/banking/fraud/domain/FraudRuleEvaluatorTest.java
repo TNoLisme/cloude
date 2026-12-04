@@ -18,6 +18,15 @@ class FraudRuleEvaluatorTest {
     private final FraudRuleEvaluator evaluator = new FraudRuleEvaluator();
     private final Instant now = Instant.parse("2026-11-15T10:00:00Z");
 
+    @ParameterizedTest
+    @CsvSource({"49999999.99,false", "50000000.00,true", "50000000.01,true"})
+    void comparesDefaultLargeValueThresholdAtCentPrecision(String amount, boolean flagged) {
+        var config = createLargeValueConfig("LARGE_VALUE_TRANSFER", 2, new BigDecimal("50000000.00"), true);
+        var result = evaluator.evaluate(createSnapshot(new BigDecimal(amount), 1, false),
+                List.of(config), now, FrequencyComparator.GREATER_THAN);
+        assertThat(result.flagged()).isEqualTo(flagged);
+    }
+
     @Test
     @DisplayName("1. Large-value below threshold does not match")
     void largeValueBelowThresholdDoesNotMatch() {

@@ -340,3 +340,7 @@ FE-02-01, FE-04-01, FE-06-01 và lát đọc approval đã có kết quả VP-14
 ## VP-15 ngày 04/12/2026
 
 FE-08-01 đạt QA Chrome/API v1 cho bốn role/CHECKER operation, REJECT, revocation và stale/replay ở PostgreSQL. GAP-03 vẫn giao VP-23 cho nguồn target production; QA exact-ID có dev flag. [Phiếu VP-15](../../integration-e2e-audit/evidence/VP-15/2026-12-04-220832-4a52adf/run.md).
+
+## VP-16 ngày 04/12/2026
+
+Fraud LARGE_VALUE v2, 50M inclusive, được kiểm với BE/API và hiển thị cờ staff. Thao tác review giữ phạm vi VP-17. [Phiếu VP-16](../../integration-e2e-audit/evidence/VP-16/2026-12-04-221521-1dd27fa/run.md).

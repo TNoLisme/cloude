@@ -1,0 +1,69 @@
+{
+    "flags": 1,
+    "usage": [
+        {
+            "amount": "99999999.99",
+            "transferCount": 2
+        },
+        {
+            "amount": "10000000.00",
+            "transferCount": 1
+        }
+    ],
+    "accounts": [
+        {
+            "last4": "0011",
+            "ledger": "70000000.01",
+            "available": "70000000.01"
+        },
+        {
+            "last4": "0012",
+            "ledger": "89999999.99",
+            "available": "89999999.99"
+        }
+    ],
+    "transfers": [
+        {
+            "audit": [
+                "TRANSFER_CREATED",
+                "TRANSFER_COMPLETED"
+            ],
+            "amount": "49999999.99",
+            "status": "COMPLETED",
+            "effects": "49999999.99",
+            "reference": "TXN62945636YEJ14OSCR50J",
+            "countLedger": 2,
+            "idempotency": "COMPLETED",
+            "reservation": "SETTLED",
+            "countMovement": 1
+        },
+        {
+            "audit": [
+                "TRANSFER_CREATED",
+                "TRANSFER_COMPLETED"
+            ],
+            "amount": "50000000.00",
+            "status": "COMPLETED",
+            "effects": "50000000.00",
+            "reference": "TXN429216737GC1EEOVNN5Y",
+            "countLedger": 2,
+            "idempotency": "COMPLETED",
+            "reservation": "SETTLED",
+            "countMovement": 1
+        },
+        {
+            "audit": [
+                "TRANSFER_CREATED",
+                "TRANSFER_COMPLETED"
+            ],
+            "amount": "10000000.00",
+            "status": "COMPLETED",
+            "effects": "10000000.00",
+            "reference": "TXN00104496NSNOO8BJSAXZ",
+            "countLedger": 2,
+            "idempotency": "COMPLETED",
+            "reservation": "SETTLED",
+            "countMovement": 1
+        }
+    ]
+}

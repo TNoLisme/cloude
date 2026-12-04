@@ -42,6 +42,8 @@ import com.sun.net.httpserver.HttpServer;
 import java.net.InetSocketAddress;
 import java.util.concurrent.LinkedBlockingQueue;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
+import com.simulatedbank.banking.testsupport.CanonicalMigrationAssertions;
 import com.simulatedbank.banking.testsupport.PostgreSqlIntegrationTestSupport;
 import com.simulatedbank.banking.testsupport.TransferAtomicityProbe;
 import com.simulatedbank.banking.transfer.adapter.out.integration.TransferCreateAdapters.PostCommitSettlement;
@@ -183,6 +185,26 @@ class TransferT2PostgreSqlIntegrationTest {
     private JdbcTemplate observer;
     private static final AtomicInteger RULE_VERSIONS = new AtomicInteger();
     private static final AtomicInteger NUMBERS = new AtomicInteger(1000);
+
+    private boolean tenMillionFaultFixture;
+
+    private void useTenMillionFraudFaultFixture() {
+        assertThat(observer.update("""
+                UPDATE banking.fraud_rule_config SET threshold_amount=10000000.00
+                WHERE rule_code='LARGE_VALUE_TRANSFER' AND version=2 AND threshold_amount=50000000.00
+                """)).isEqualTo(1);
+        tenMillionFaultFixture = true;
+    }
+
+    @AfterEach
+    void restoreDefaultFraudPolicy() {
+        if (tenMillionFaultFixture) {
+            assertThat(observer.update("""
+                    UPDATE banking.fraud_rule_config SET threshold_amount=50000000.00
+                    WHERE rule_code='LARGE_VALUE_TRANSFER' AND version=2 AND threshold_amount=10000000.00
+                    """)).isEqualTo(1);
+        }
+    }
 
     @BeforeEach
     void setUp() {
@@ -364,8 +386,7 @@ class TransferT2PostgreSqlIntegrationTest {
 
     @Test
     void commitsMoneyLedgerBothScopesAuditAndOutboxThenReplaysExactBody() throws Exception {
-        flyway.validate();
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("26");
+        CanonicalMigrationAssertions.assertCurrent(flyway);
         Actor a = actor();
         Actor b = actor();
         addAccountConfig(a, a.account, "2000.00", "2500.00", "2020-01-01T00:00:00Z");
@@ -463,6 +484,7 @@ class TransferT2PostgreSqlIntegrationTest {
 
     @Test
     void creditZeroRowsRollsBackMoneySavepointAndCommitsProcessingFailure() throws Exception {
+        useTenMillionFraudFaultFixture();
         Actor a = actor();
         Actor b = actor();
         Order order = order(a, b, "10000000.00");
@@ -481,7 +503,7 @@ class TransferT2PostgreSqlIntegrationTest {
         assertBalance(a.account, "90000000.00");
         assertBalance(b.account, "90000000.00");
         assertTerminal(id(order), false, 0);
-        assertThat(flagCodes(id(order))).containsExactly("LARGE_VALUE_TRANSFER:1");
+        assertThat(flagCodes(id(order))).containsExactly("LARGE_VALUE_TRANSFER:2");
         assertAuditGroup(id(order), "TRANSFER_FAILED", "PROCESSING_ERROR");
         assertNoUsage(a);
     }
@@ -962,31 +984,61 @@ class TransferT2PostgreSqlIntegrationTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"9999999.99", "10000000.00", "10000000.01"})
-    void fraudLargeValueUsesInclusiveDecimalThreshold(String amount) throws Exception {
+    @ValueSource(strings = {"10000000.00", "49999999.99", "50000000.00", "50000000.01"})
+    void fraudLargeValueUsesDefaultThresholdAndEnforcesProductLimit(String amount) throws Exception {
         Actor a = actor();
         Actor b = actor();
+        observer.update("""
+                UPDATE banking.limit_config SET per_transaction_limit=50000000.00, daily_limit=100000000.00
+                WHERE customer_id=?
+                """, a.customer);
+        contact(a, "0900000201", true);
         Order order = order(a, b, amount);
-        String body = mvc.perform(post(a, order, "fraud-large")).andExpect(status().isCreated())
-                .andReturn().getResponse().getContentAsString();
+        if (amount.equals("50000000.01")) {
+            mvc.perform(post(a, order, "fraud-over-product-limit")).andExpect(status().isUnprocessableEntity())
+                    .andExpect(jsonPath("$.code").value("LIMIT_EXCEEDED"));
+            assertThat(count("SELECT count(*) FROM banking.transfer WHERE customer_id=?", a.customer)).isZero();
+            assertThat(count("SELECT count(*) FROM banking.idempotency_record WHERE idempotency_key=?", order.key))
+                    .isZero();
+            assertBalance(a.account, "90000000.00");
+            assertBalance(b.account, "90000000.00");
+            assertNoUsage(a);
+            return;
+        }
+        // The shared T2 fixture uses an 11M step-up threshold; verify the production 10M edge in the QA HTTP run.
+        if (!amount.equals("10000000.00")) {
+            var required = json.readTree(mvc.perform(post(a, order, "fraud-large-challenge"))
+                    .andExpect(status().isPreconditionRequired()).andReturn().getResponse().getContentAsString());
+            String ref = required.at("/challenge/challengeId").asText();
+            Sms code = sms();
+            mvc.perform(authPost("/step-up/verify", Map.of("challengeId", ref, "method", "OTP",
+                            "otp", code.body().path("otp").asText())).header("Authorization", "Bearer " + a.token))
+                    .andExpect(status().isOk());
+        }
+        boolean atThreshold = amount.equals("50000000.00");
+        var result = mvc.perform(post(a, order, "fraud-large"))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse();
         long id = id(order);
         assertTerminal(id, true, 1);
-        assertThat(flagCodes(id)).containsExactlyElementsOf(amount.equals("9999999.99")
-                ? List.of() : List.of("LARGE_VALUE_TRANSFER:1"));
-        if (!amount.equals("9999999.99")) {
+        assertThat(flagCodes(id)).containsExactlyElementsOf(atThreshold
+                ? List.of("LARGE_VALUE_TRANSFER:2") : List.of());
+        if (atThreshold) {
             String state = observer.queryForObject("""
                     SELECT after_state::text FROM banking.audit_log l JOIN banking.fraud_flag f
                         ON l.entity_id=f.flag_id::text WHERE l.action='FRAUD_FLAG_CREATED' AND f.transfer_id=?
                     """, String.class, id);
             assertThat(AuditDetailProjection.projectSnapshot("FRAUD_FLAG", state))
                     .containsEntry("ruleCode", "LARGE_VALUE_TRANSFER")
-                    .containsEntry("ruleVersion", 1L);
+                    .containsEntry("ruleVersion", 2L);
         }
         assertAuditGroup(id, "TRANSFER_COMPLETED", null);
         seams.beforeMoney = ignored -> { throw new AssertionError("Terminal replay evaluated Fraud again"); };
-        mvc.perform(post(a, order, "fraud-large-replay")).andExpect(status().isCreated())
+        mvc.perform(post(a, order, "fraud-large-replay"))
+                .andExpect(status().isCreated())
                 .andExpect(header().string("Idempotent-Replayed", "true"))
-                .andExpect(result -> assertThat(result.getResponse().getContentAsString()).isEqualTo(body));
+                .andExpect(replay -> assertThat(replay.getResponse().getContentAsString())
+                        .isEqualTo(result.getContentAsString()));
     }
 
     @ParameterizedTest
@@ -1114,6 +1166,7 @@ class TransferT2PostgreSqlIntegrationTest {
     @ParameterizedTest
     @ValueSource(booleans = {false, true})
     void fraudSqlErrorAfterFirstFlagRecoversEvenIfMetricsFail(boolean metricsFail) throws Exception {
+        useTenMillionFraudFaultFixture();
         Actor a = actor();
         Actor b = actor();
         fiveRecent(a, b);
@@ -1149,6 +1202,7 @@ class TransferT2PostgreSqlIntegrationTest {
 
     @Test
     void fraudBudgetExpirationRollsBackFlagsWhileT2StillHasTime() throws Exception {
+        useTenMillionFraudFaultFixture();
         Actor a = actor();
         Actor b = actor();
         Order order = order(a, b, "10000000.00");
@@ -1228,6 +1282,7 @@ class TransferT2PostgreSqlIntegrationTest {
     @ParameterizedTest
     @ValueSource(strings = {"C2", "C1", "BLOCK"})
     void fraudAuditFailureRollsBackFlagsChainAndAllT2Writes(String phase) throws Exception {
+        useTenMillionFraudFaultFixture();
         Actor a = actor();
         Actor b = actor();
         boolean block = phase.equals("BLOCK");
@@ -1272,6 +1327,7 @@ class TransferT2PostgreSqlIntegrationTest {
 
     @Test
     void fraudRaceSerializesT1AndT2AndKeepsAuditGroupsContiguous() throws Exception {
+        useTenMillionFraudFaultFixture();
         Actor a = actor();
         Actor b = actor();
         Actor c = actor();
@@ -1309,7 +1365,7 @@ class TransferT2PostgreSqlIntegrationTest {
         }
         for (long id : List.of(id(first), id(second), third)) {
             assertTerminal(id, true, 1);
-            assertThat(flagCodes(id)).containsExactly("HIGH_FREQUENCY_TRANSFER:1", "LARGE_VALUE_TRANSFER:1");
+            assertThat(flagCodes(id)).containsExactly("HIGH_FREQUENCY_TRANSFER:1", "LARGE_VALUE_TRANSFER:2");
             assertThat(count("""
                     SELECT count(*) FROM banking.fraud_flag
                     WHERE transfer_id=? AND rule_code='HIGH_FREQUENCY_TRANSFER' AND matched_value->>'count'='6'
@@ -1328,6 +1384,7 @@ class TransferT2PostgreSqlIntegrationTest {
 
     @Test
     void fraudIsMandatoryAndAuditLockIsTheFinalSqlPhase() throws Exception {
+        useTenMillionFraudFaultFixture();
         assertThatThrownBy(() -> fraud.evaluateTransfer(new FraudEvaluation.Facts(1, 1, 1, 2,
                 BigDecimal.ONE, "VND", Instant.now(), "fraud-mandatory")))
                 .isInstanceOf(org.springframework.transaction.IllegalTransactionStateException.class);
