@@ -34,7 +34,21 @@ async function zoom(factor){return background.evaluate(async({origin,factor})=>{
 async function zoomValue(){return background.evaluate(async origin=>{const tabs=(await chrome.tabs.query({})).filter(t=>t.url?.startsWith(origin+'/'));if(tabs.length!==1)throw Error('Ambiguous owned QA tab');return chrome.tabs.getZoom(tabs[0].id);},origin);}
 async function layout(page,name){
  await page.waitForLoadState('networkidle');
+ const geometry=await page.evaluate(()=>{
+  const rect=e=>{const r=e.getBoundingClientRect();return {tag:e.tagName,left:r.left,right:r.right,width:r.width,display:getComputedStyle(e).display};};
+  return {innerWidth,media767:matchMedia('(max-width:767px)').matches,mains:[...document.querySelectorAll('main')].map(rect),asides:[...document.querySelectorAll('aside')].map(rect),controls:[...document.querySelectorAll('button,input')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'&&!e.disabled;}).map(e=>({...rect(e),role:e.getAttribute('role'),label:e.getAttribute('aria-label')??(e.tagName==='BUTTON'?e.textContent?.trim():e.id)}))};
+ });
+ report.renderDiagnostics??=[];report.renderDiagnostics.push({name,...geometry});
+ assert.equal(geometry.media767,true,'Native zoom must change responsive media queries');
+ assert(geometry.controls.every(r=>r.left>=-1&&r.right<=geometry.innerWidth+1),'Critical enabled controls must fit horizontally at native200%');
+ await page.screenshot({path:join(output,name+'-viewport.png'),fullPage:false,animations:'disabled'});
  await page.screenshot({path:join(output,name+'.png'),fullPage:true,animations:'disabled'});
+ await delay(300);await page.waitForFunction(()=>[...document.querySelectorAll('.ant-modal,.ant-modal-mask')].filter(e=>e.getBoundingClientRect().width>0).every(e=>getComputedStyle(e).opacity==='1'));
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ const cdp=await context.newCDPSession(page);
+ const surface=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+ writeFileSync(join(output,name+'-surface.png'),Buffer.from(surface.data,'base64'));await cdp.detach();
+
  const value=await page.evaluate(()=>({innerWidth,outerWidth,innerHeight,devicePixelRatio,visualScale:visualViewport.scale,cssZoom:getComputedStyle(document.documentElement).zoom,bodyZoom:getComputedStyle(document.body).zoom,scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth}));
  value.nativeZoom=await zoomValue();assert.equal(value.cssZoom,'1');assert.equal(value.bodyZoom,'1');assert.equal(value.visualScale,1);assert.equal(value.nativeZoom,2);assert(value.scrollWidth<=value.clientWidth+1,'Horizontal page overflow at native200%');
  report.layouts??=[];report.layouts.push({name,...value});return value;
