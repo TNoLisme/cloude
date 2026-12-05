@@ -117,7 +117,7 @@ async function mount() {
         token: {
           colorPrimary: "#2868B2",
           colorText: "#223449",
-          colorTextSecondary: "#65768A",
+          colorTextSecondary: "#5c6c80",
           colorBgLayout: "#F5F7FA",
           colorBorder: "#E1E7EF",
           colorSuccess: "#237A52",
@@ -133,7 +133,7 @@ async function mount() {
           Button: { fontWeight: 600 },
           Table: {
             headerBg: "#F7F9FC",
-            headerColor: "#65768A",
+            headerColor: "#5c6c80",
             cellPaddingBlock: 17,
           },
         },

@@ -20,3 +20,6 @@ Frontend-account-status-01 full6 gate exit0:285tests/49files; AccountStatusActio
 
 
 VP27 customer-account-browser-01 PASS/cleanup0 trên Chrome158:9 checks thật (CCCD self masked/encrypted/C2/reload/clear/focus/Escape/no storage/owner isolation, account synthetic0 trước test, OTP maker/checker LOCKED→ACTIVE→CLOSED/version/C2/terminal). Không mock API; QA exact-ID false. Account-status-05 ops/recovery/lifecycle/architecture37/37; full-source freeze chưa chốt.
+
+
+DEC-GOLIVE-009: Account dialog title bắt đỏ (legal hold fallthrough) rồi sửa đúng status; secondary/focus tokens tăng contrast trên existing surfaces. Frontend-accessibility-01 đủ6 gate285/285/49files. Static WCAG pair checks5/5 đạt trong contrast-tokens-01, không thay native zoom/keyboard/computed style hoặc human UI review; gate cuối vẫn mở.

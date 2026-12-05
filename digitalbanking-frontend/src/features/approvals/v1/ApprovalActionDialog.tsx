@@ -254,7 +254,9 @@ export function ApprovalActionDialog({
             ? "Xác nhận đề xuất hạn mức"
             : action.resource === "roles"
               ? "Xác nhận đề xuất phân quyền"
-              : "Xác nhận đề nghị legal hold"
+              : action.resource === "account-status"
+                ? "Xác nhận đề xuất trạng thái"
+                : "Xác nhận đề nghị legal hold"
           : "Xác nhận quyết định"
       }
       onCancel={busy || uncertain ? undefined : onClose}

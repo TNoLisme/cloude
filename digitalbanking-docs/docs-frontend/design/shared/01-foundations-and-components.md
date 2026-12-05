@@ -27,7 +27,7 @@ Mô tả cấu hình hiện diện trong source tham chiếu dùng cho task FE-F
 | Font mặc định / line-height CSS | 14 px / 1.5 |
 | Primary | #2868B2 |
 | Heading navy | #173B5E |
-| Text / secondary | #223449 / #65768A |
+| Text / secondary | #223449 / #5C6C80 |
 | Layout / surface | #F5F7FA / white |
 | Border | #E1E7EF |
 | Success / warning / error | #237A52 / #9C5B0A / #B53A3A |
@@ -35,10 +35,10 @@ Mô tả cấu hình hiện diện trong source tham chiếu dùng cho task FE-F
 | ControlHeight token | 44 px |
 | Card borderRadiusLG | 12 px |
 | Button fontWeight | 600 |
-| Table header background / text | #F7F9FC / #65768A |
+| Table header background / text | #F7F9FC / #5C6C80 |
 | Table cellPaddingBlock | 17 px |
 | Locale Ant Design | vi_VN |
-| Focus visible global | Outline 3 px #8CB4E4, offset 3 px |
+| Focus visible global | Outline 3 px #2868B2, offset 3 px |
 
 Global .ant-btn đặt height auto, min-height 40 px và white-space normal. Vì vậy controlHeight 44 là theme token, chiều cao render cuối còn phụ thuộc variant/nội dung/CSS. Hover/focus/disabled của Input/Button/Table dùng theme Ant Design tại phiên bản source, các giá trị chưa override cần kiểm tra computed style khi thực thi UI.
 
@@ -119,3 +119,6 @@ Bộ Icon/FeatureIcon/Illustration trong `src/components/icons` và SVG tại `s
 ## VP-24 · CSS runtime với CSP
 
 Entry `src/main.tsx` truyền `csp.nonce` từ meta HTML do ingress cung cấp vào Ant Design `ConfigProvider`. CSS component chỉ được chèn khi nonce khớp header, giữ bố cục/theme hiện hành. Browser demo kiểm các style tag có đúng nonce và không có CSP violation; xem [VP-24](../../../integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md). Không đổi nội dung hay thao tác màn hình.
+
+
+GO-LIVE05/12: secondary text #5C6C80 thay #65768A vì contrast trên layout/table header cũ chỉ4.337/4.413 (<4.5); focus ring #2868B2 thay #8CB4E4 (2.151:1 trên trắng). Selector interactive focus có specificity cao hơn Ant Design để theme không ghi đè outline. Ratio tính theo WCAG relative luminance; native browser/computed-style evidence thu trên bản cuối, không coi static token check là chứng nhận toàn WCAG.

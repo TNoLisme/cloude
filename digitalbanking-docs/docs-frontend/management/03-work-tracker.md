@@ -377,3 +377,6 @@ CCCD self masked/AAD/C2 đã có backend/API/UI theo DEC-GOLIVE-003; fullFE6 gat
 
 
 Account status UI/API đã nối canonical maker-checker, enum/target guard, terminal/C2/version/balance enforcement backend. Frontend-account-status-01:6 gate285/285/49files,3 ca mới review/payload/CSRF/role/maker/terminal/decision target. Account-status-04:70/70 backend. Browser/full frozen release tiếp tục Đang làm; không coi gate targeted là toàn bộ nghiệm thu.
+
+
+DEC-GOLIVE-009: Account dialog title bắt đỏ (legal hold fallthrough) rồi sửa đúng status; secondary/focus tokens tăng contrast trên existing surfaces. Frontend-accessibility-01 đủ6 gate285/285/49files. Static WCAG pair checks5/5 đạt trong contrast-tokens-01, không thay native zoom/keyboard/computed style hoặc human UI review; gate cuối vẫn mở.

@@ -48,15 +48,16 @@ select,
 textarea {
   font: inherit;
 }
-:focus-visible {
-  outline: 3px solid #8cb4e4;
+:focus-visible,
+:root :is(button, input, select, textarea, a):focus-visible {
+  outline: 3px solid #2868b2;
   outline-offset: 3px;
 }
 h1:focus {
   outline: none;
 }
 .muted {
-  color: #65768a;
+  color: #5c6c80;
 }
 .small {
   font-size: 12px;
@@ -83,7 +84,7 @@ h1:focus {
 }
 .page-heading p {
   font-size: 13px;
-  color: #65768a;
+  color: #5c6c80;
   margin-top: 7px;
 }
 .panel {
@@ -169,7 +170,7 @@ h1:focus {
 .footnote {
   text-align: center;
   margin-top: 24px;
-  color: #65768a;
+  color: #5c6c80;
   font-size: 11px;
 }
 .simulation {
@@ -209,14 +210,14 @@ h1:focus {
 }
 .brand small {
   display: block;
-  color: #65768a;
+  color: #5c6c80;
   font-size: 11px;
   letter-spacing: 0.3px;
   margin-top: 3px;
 }
 .auth-sub {
   font-size: 13px;
-  color: #65768a;
+  color: #5c6c80;
   margin: 9px 0 25px;
 }
 .auth-row {
@@ -233,13 +234,13 @@ h1:focus {
   padding-top: 22px;
   text-align: center;
   font-size: 12px;
-  color: #65768a;
+  color: #5c6c80;
 }
 .security-note {
   display: flex;
   align-items: flex-start;
   gap: 7px;
-  color: #65768a;
+  color: #5c6c80;
   font-size: 12px;
   line-height: 1.6;
   margin: 18px 0;
@@ -262,7 +263,7 @@ input.code-input {
   gap: 10px;
   justify-content: space-between;
   font-size: 12px;
-  color: #65768a;
+  color: #5c6c80;
   margin-bottom: 18px;
 }
 .countdown strong {
@@ -333,7 +334,7 @@ input.code-input {
 .direction small {
   display: block;
   font-size: 11px;
-  color: #65768a;
+  color: #5c6c80;
   margin-top: 4px;
 }
 .direction-icon {
@@ -420,7 +421,7 @@ input.code-input {
 }
 .area-choice small {
   display: block;
-  color: #65768a;
+  color: #5c6c80;
   font-size: 12px;
   margin-top: 2px;
 }

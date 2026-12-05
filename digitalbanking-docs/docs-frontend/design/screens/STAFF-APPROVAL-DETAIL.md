@@ -63,3 +63,6 @@ Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/
 ## GO-LIVE / Account status
 
 Staff account detail có AccountStatusProposal: chọn trạng thái khác hiện tại, mã lý do bounded, cảnh báo closure chỉ khi số dư0 và không thể mở lại; review trước shared OTP dialog. Account đã CLOSED chỉ thông báo terminal. Approval list/filter thêm ACCOUNT_STATUS_CHANGE; AccountStatusDecision hiển thị accountId/previousStatus→status/reasonCode, kiểm targetId khớp payload và role/checker/maker/status trước nút duyệt/từ chối. Route /staff/accounts/:id và /staff/approvals/:id giữ nguyên; không thêm screen hoặc quyền client. Async/error/focus theo ApprovalActionDialog hiện hữu.
+
+
+Review tạo AccountStatus dùng title “Xác nhận đề xuất trạng thái”, không dùng title legal hold; regression trong AccountStatusActions.test. Focus outline theo DEC-GOLIVE-009/shared foundations.

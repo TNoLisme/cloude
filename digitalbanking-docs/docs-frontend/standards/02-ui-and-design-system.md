@@ -68,3 +68,6 @@ Mỗi Screen ID có một file design riêng trong design/screens. Phần đã c
 ### FE-UI-01 / iconography draft ngày 18/11/2026
 
 Navigation dùng SVG outline một màu/currentColor; feature dùng cùng họ flat duotone theo primary/navy; illustration vector riêng. Dùng `Icon`, `FeatureIcon`, `Illustration` và catalog tập trung; không dùng emoji. Kích thước, trạng thái và phạm vi áp dụng tại [[digitalbanking-docs/docs-frontend/design/shared/03-iconography.md]]. Bản bổ sung này chờ review, không tự đổi baseline đã duyệt.
+
+
+GO-LIVE/DEC-GOLIVE-009: secondary #5C6C80 và focus outline3px #2868B2, offset3px. Interactive focus selector phải thắng Ant Design default; kiểm computed style/native keyboard trên bản cuối. Text bình thường≥4.5, focus indicator≥3 trên adjacent surfaces, so threshold bằng ratio chưa làm tròn. Source và token changes theo shared foundations; không ghi toàn WCAG đạt chỉ từ token pairs.
