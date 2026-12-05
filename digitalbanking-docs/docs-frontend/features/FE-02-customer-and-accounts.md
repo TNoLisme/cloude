@@ -125,3 +125,8 @@ HTTP QA local trên BE thật đạt ba GET, masking, decimal string, 403 owners
 ## VP-14 ngày 04/12/2026
 
 VP-14 dùng chung component AccountDetail cho workspace customer/staff; hồ sơ tiếp tục lấy danh sách để điểm mở chi tiết hoạt động sau điều hướng. Customer scope/cache và 403/404 được kiểm bằng browser. [Phiếu VP-14](../../integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).
+
+
+## GO-LIVE / CCCD tùy chọn — DEC-GOLIVE-003
+
+Customer mở “CCCD của tôi” từ security tools. GET chỉ masked nullable; nhập đúng12digits trong password input, POST CSRF/recent MFA. Xóa input trước khi gửi và khi đóng/đổi owner; không cache/storage/log. Không tự retry khi mất phản hồi: hướng dẫn tải masked để đối chiếu. Disable đóng/gửi lúc pending, phục hồi focus sau kết thúc. Không full-ID disclosure, KYC, search hoặc bắt buộc backfill. RTL3 ca mới đạt trong full6 gate282/282; browser thật giữ mở tới gate cuối.

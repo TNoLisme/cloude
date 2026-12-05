@@ -1,5 +1,7 @@
 import { MaintenancePanel } from "../../staff/v1/MaintenancePanel";
 import { TrustedDevicePanel } from "./TrustedDevicePanel";
+import { NationalIdPanel } from "./NationalIdPanel";
+import { Space } from "antd";
 import { useEffect, useState } from "react";
 import { BrowserRouter } from "react-router-dom";
 import { queryClient } from "../../../app/query";
@@ -88,11 +90,14 @@ export function AuthApiApp() {
           canOpenCustomerDashboard(auth.user) ? (
             <V1CustomerDashboard
               securityTools={
-                <TrustedDevicePanel
-                  key={`${auth.user.userId}:${auth.session.absoluteExpiresAt}`}
-                  client={controller.client}
-                  auth={auth}
-                />
+                <Space wrap>
+                  <NationalIdPanel client={controller.client} auth={auth} />
+                  <TrustedDevicePanel
+                    key={`${auth.user.userId}:${auth.session.absoluteExpiresAt}`}
+                    client={controller.client}
+                    auth={auth}
+                  />
+                </Space>
               }
               auth={auth}
               reader={reader}

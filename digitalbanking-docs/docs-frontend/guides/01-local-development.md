@@ -230,3 +230,6 @@ Vitest4.1.12 thay3.2.4 để vá runner/mocker và loại bỏ Tinypool khỏi g
 ESLint10.16.0 thay10.14.0; cập nhật trong dải tương thích các dependency Cross-spawn7.1.1 và Minimatch11.0.10 của graph ESLint bằng pnpm, không override major hoặc sửa lockfile tay. [Release notes](https://github.com/eslint/eslint/releases/tag/v10.16.0); Node22 giữ nguyên.6 gate/279 test đạt, Critical trong graph dev đã hết ở bước này; parser TypeScript còn2 Moderate và jsdom/ws còn1 High được xử lý riêng.
 
 TypeScript-ESLint8.74.0 thay8.72.2, giữ TypeScript5.8/Node22/ESLint10 trong peer ranges được công bố và đưa Minimatch lên dải11.x có bản vá. [Release notes](https://github.com/typescript-eslint/typescript-eslint/releases/tag/v8.74.0).6 gate/279 test đạt, không đổi rule để bỏ qua lỗi; không override major dependency của parser.
+
+
+ws8.23.0 thay8.22.2 trong dải dependency jsdom; pnpm cập nhật lockfile, không thêm ws trực tiếp hoặc override. Native audit toàn graph442 dependency đạt0 advisory; full6 gate282/282 sau bổ sung CCCD (frontend-national-id-01). Production audit trước đó0 được kiểm lại trên bản freeze cuối.

@@ -369,3 +369,8 @@ Kết luận sản phẩm NO-GO: R25-01 High thiếu durable C3 cho bốn POST A
 FINAL-FIX đạt kiểm chứng kỹ thuật: FE-01 native credentials, FE-05 durable default lifecycle, FE-08 hold/retention theo ủy quyền chat05/12. Full FE đủ6 gate, 275/275 test; browser tính năng mới15/15 và hồi quy16/16 luồng (14 Pass lượt chính,2 Pass kiểm lại, giữ bằng chứng Fail ban đầu). UI review/human sign-off và cloud/AI acceptance chưa được tự đóng. Phiếu FE-FINAL-CREDENTIALS và báo cáo FINAL-FIX là nguồn kết quả revision mới, giữ nguyên lịch sử VP23/24/25.
 
 Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].
+
+
+## GO-LIVE incremental — 05/12/2026
+
+CCCD self masked/AAD/C2 đã có backend/API/UI theo DEC-GOLIVE-003; fullFE6 gate282/282 và backend targeted105/105. Chưa đóng task cha trước browser/full-release. Staff directory production và Auditor masked đã qua browser thật; frontend dependency audit toàn graph442 dependency không còn advisory sau ws8.23.0 (lockfile cập nhật trong dải jsdom). Account lifecycle, backend dependency triage và toàn bộ freeze gates tiếp tục Đang làm; evidence GO-LIVE/2026-12-05-163222 và FE-GOLIVE tương ứng.
