@@ -39,7 +39,10 @@ spring:
     validate-on-migrate: true
     out-of-order: false
 
-  jackson:
+  http:
+    converters:
+      preferred-json-mapper: jackson2
+  jackson2:
     deserialization:
       fail-on-unknown-properties: true
     serialization:

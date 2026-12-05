@@ -1,5 +1,5 @@
 -- DEC-GOLIVE-001: version is independent of balance updates, preventing lifecycle ABA.
-ALTER TABLE banking.account ADD COLUMN status_version BIGINT NOT NULL DEFAULT 0 CHECK(status_version>=0);
+ALTER TABLE banking.account ADD COLUMN status_version BIGINT NOT NULL DEFAULT 0 CONSTRAINT ck_account_status_version CHECK(status_version>=0);
 INSERT INTO banking.permission(permission_code) VALUES ('ACCOUNT_MANAGE') ON CONFLICT DO NOTHING;
 INSERT INTO banking.role_permission(role_id,permission_id)
 SELECT r.role_id,p.permission_id FROM banking.role r CROSS JOIN banking.permission p

@@ -190,7 +190,7 @@ class AdminIdempotencyV7MigrationPostgreSqlIntegrationTest {
 
             assertThat(checkValues(connection, "ck_admin_idempotency_operation"))
                     .containsExactlyInAnyOrder(
-                            "CREATE_LIMIT_PROPOSAL", "CREATE_ROLE_PROPOSAL", "CREATE_RETENTION_HOLD_PROPOSAL", "DECIDE_APPROVAL");
+                            "CREATE_LIMIT_PROPOSAL", "CREATE_ROLE_PROPOSAL", "CREATE_RETENTION_HOLD_PROPOSAL", "CREATE_ACCOUNT_STATUS_PROPOSAL", "DECIDE_APPROVAL");
             assertThat(checkValues(connection, "ck_admin_idempotency_status"))
                     .containsExactlyInAnyOrder("RECEIVED", "COMPLETED", "FAILED");
             assertThat(definition(checks, "ck_admin_idempotency_key_len"))

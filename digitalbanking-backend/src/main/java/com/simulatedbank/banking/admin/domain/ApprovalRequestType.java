@@ -8,7 +8,7 @@ public enum ApprovalRequestType {
     RETENTION_HOLD,
     RETENTION_POLICY_CHANGE;
 
-    /** Only the two request types with an approved API/BA contract are open in the MVP. */
+    /** Only request types with the current approved release contract are open in the MVP. */
     public boolean openInMvp() {
         return this == LIMIT_CHANGE
                 || this == ROLE_CHANGE

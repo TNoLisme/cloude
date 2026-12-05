@@ -323,6 +323,22 @@ class AccountStatusLifecyclePostgreSqlIntegrationTest {
     }
 
     @Test
+    void zeroAvailableBalanceDoesNotPermitClosureWithRemainingLedgerBalance() throws Exception {
+        var maker = actor("OPERATIONS", false);
+        var checker = actor("ADMIN", true);
+        long id = account("0");
+        // A DB-permitted boundary fixture; closure must check both balances, not only spendable
+        // money.
+        jdbc.update("UPDATE banking.account SET ledger_balance=50 WHERE account_id=?", id);
+        long approval = propose(maker, id, "CLOSED");
+        String key = UUID.randomUUID().toString();
+        String proof = verify(checker, decide(checker, approval, "APPROVE", key, null));
+        assertThat(decide(checker, approval, "APPROVE", key, proof).statusCode()).isEqualTo(409);
+        assertThat(status(id)).isEqualTo("ACTIVE");
+        assertThat(version(id)).isZero();
+    }
+
+    @Test
     void staleAndAbaSnapshotsCannotApply() throws Exception {
         var maker = actor("ADMIN", false);
         var checker = actor("ADMIN", true);
@@ -355,6 +371,15 @@ class AccountStatusLifecyclePostgreSqlIntegrationTest {
                     .isEqualTo("AUDIT_WRITE_FAILED");
             assertThat(status(id)).isEqualTo("ACTIVE");
             assertThat(version(id)).isZero();
+            assertThat(
+                            jdbc.queryForObject(
+                                    "SELECT count(*) FROM banking.admin_approval_attempt WHERE"
+                                        + " approval_id=? AND request_type='ACCOUNT_STATUS_CHANGE'"
+                                        + " AND outcome='AUDIT_FAILURE' AND"
+                                        + " error_code='AUDIT_WRITE_FAILED'",
+                                    Long.class,
+                                    approval))
+                    .isEqualTo(1);
             assertThat(
                             jdbc.queryForObject(
                                     "SELECT status FROM banking.approval_request WHERE"

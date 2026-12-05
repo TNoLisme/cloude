@@ -9,7 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.autoconfigure.security.SecurityProperties;
+import org.springframework.boot.security.autoconfigure.web.servlet.SecurityFilterProperties;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -406,7 +406,7 @@ public class SecurityFilterChainConfig {
     @Bean
     public FilterRegistrationBean<ApiSecurityHeadersFilter> apiSecurityHeadersFilter() {
         var registration = new FilterRegistrationBean<>(new ApiSecurityHeadersFilter());
-        registration.setOrder(SecurityProperties.DEFAULT_FILTER_ORDER - 2);
+        registration.setOrder(SecurityFilterProperties.DEFAULT_FILTER_ORDER - 2);
         registration.setDispatcherTypes(
                 DispatcherType.REQUEST, DispatcherType.ASYNC, DispatcherType.ERROR);
         registration.setAsyncSupported(true);

@@ -100,3 +100,11 @@ docs-backend/
 | Phân công nhân sự 11 module | [[digitalbanking-docs/docs-common/11. Resource & Staffing Plan.md]] |
 | Thiết kế chuyên sâu (`Audit`, `Concurrency`, `Fraud`, `Security`, `Modules contract`) | [[digitalbanking-docs/docs-common/design/README.md]] |
 | Hợp đồng OpenAPI 3.1 (Máy đọc) | [[digitalbanking-docs/openapi/digital-banking-v1.yaml]] |
+
+
+## GO-LIVE — dependency migration
+
+Baseline hiện hành DEC-GOLIVE-008: Boot4.1.3/BOM, Java21, Springdoc3.1.1, BC1.87, PostgreSQL16. Spring6/Boot3.5 trong báo cáo module cũ là lịch sử. Module chính thức Jackson2 giữ API strict và canonical audit qua transition; không thay public payload/error hoặc golden hash. Health/security/test imports và starters được chuyển theo upstream. Inventory OSV127 packaged libs0 advisory tại dependency-audit-02; build đã đạt, full compatibility gate đang chạy, không ghi hoàn thành trước kết quả. Xem backend README/Technical stack/DECISIONS và evidence GO-LIVE/2026-12-05-163222.
+
+
+GO-LIVE compatibility repairs: full migration run2508pass/10fail đã được phân loại (fixture health3, error response1, exact schema/RBAC oracles6). Repair02 đạt100/100 và architecture-final22/22; production ProblemWriter giữ header/CORS/cookie sau reset I/O, legacy audit whitelist thêm đúng ACCOUNT_STATUS_CHANGE. Account tests thêm ledger-only closure rejection và durable AUDIT_FAILURE attempt. Full frozen check còn chờ, không suy gate toàn bộ từ targeted.

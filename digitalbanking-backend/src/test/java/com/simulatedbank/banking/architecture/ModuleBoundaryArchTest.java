@@ -7,6 +7,7 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
 
 import com.simulatedbank.banking.account.api.AccountBalance;
 import com.simulatedbank.banking.account.api.AccountQuery;
+import com.simulatedbank.banking.account.api.AccountStatusCommand;
 import com.simulatedbank.banking.customer.api.CustomerQuery;
 import com.simulatedbank.banking.customer.api.CustomerDeliveryContact;
 import com.simulatedbank.banking.customer.api.RecipientNameQuery;
@@ -169,6 +170,7 @@ class ModuleBoundaryArchTest {
             classes()
                     .that().implement(AccountQuery.class)
                     .or().implement(AccountBalance.class)
+                    .or().implement(AccountStatusCommand.class)
                     .should().resideInAPackage("..banking.account.application..")
                     .allowEmptyShould(true)
                     .because("BE-ACC-01 / BE-CON-43: exactly one application-owned implementation of each port");

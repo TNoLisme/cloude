@@ -10,7 +10,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.security.SecurityProperties;
+import org.springframework.boot.security.autoconfigure.web.servlet.SecurityFilterProperties;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.core.env.Environment;
@@ -25,9 +25,9 @@ import org.springframework.test.context.ActiveProfiles;
         "app.limit.enabled=false",
         "app.fraud.enabled=false",
         "app.notification.enabled=false",
-        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,"
-                + "org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration,"
-                + "org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration"
+        "spring.autoconfigure.exclude=org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration,"
+                + "org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration,"
+                + "org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration"
 })
 @ActiveProfiles("test")
 class ContextServletTest {
@@ -42,7 +42,7 @@ class ContextServletTest {
         assertThat(servletContext.getFilterRegistrations().values().stream()
                 .filter(registration -> registration.getClassName().equals(CorrelationAndRequestIdFilter.class.getName())))
                 .hasSize(1);
-        assertThat(config.correlationAndRequestIdFilter(writer).getOrder()).isLessThan(SecurityProperties.DEFAULT_FILTER_ORDER);
+        assertThat(config.correlationAndRequestIdFilter(writer).getOrder()).isLessThan(SecurityFilterProperties.DEFAULT_FILTER_ORDER);
         assertThat(servletContext.getFilterRegistration("correlationAndRequestIdFilter").getUrlPatternMappings()).contains("/*");
         assertThat(environment.getProperty("server.forward-headers-strategy")).isEqualTo("none");
         assertThat(servletContext.getFilterRegistrations()).doesNotContainKey("forwardedHeaderFilter");

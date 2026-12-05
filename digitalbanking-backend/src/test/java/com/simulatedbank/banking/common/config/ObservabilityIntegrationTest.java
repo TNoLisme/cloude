@@ -43,7 +43,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = "app.identity.enabled=false")
-@org.springframework.boot.test.autoconfigure.actuate.observability.AutoConfigureObservability
+@org.springframework.boot.micrometer.metrics.test.autoconfigure.AutoConfigureMetrics
 @ActiveProfiles("test")
 @Testcontainers
 @Import({ObservabilityIntegrationTest.Harness.class, ObservabilityIntegrationTest.Fixture.class})
