@@ -1,0 +1,5 @@
+# VP-30 — Native browser200% and keyboard
+
+Use full Chrome for Testing (VP30_CHROMIUM_EXECUTABLE), pinned Playwright1.62.1 and the same isolated real API stack as VP27. `python3.12 run.py OUTPUT`. No user browser profile or tabs are used. A temporary MV3 extension in private state calls the documented chrome.tabs.setZoom/getZoom API on the only owned QA origin tab. Context viewport=null; no setViewportSize, device-metrics override, CSS zoom or pinch scaling. Record native factor2, unchanged outerWidth, halved innerWidth, doubled DPR, CSS/body zoom1 and visualViewport.scale1. Close owned context and services; keep only sanitized metrics/screenshots.
+
+At native200% check login/customer/optional-ID/staff account/review reflow, keyboard reachability/focus outline, modal Tab traps, Escape and trigger focus return. Vertical scrolling is allowed. Product API/OTP remains real; native zoom extension never changes DOM or business state. This is automated technical UI verification, not human acceptance or whole WCAG certification. Chrome API: https://developer.chrome.com/docs/extensions/reference/api/tabs#method-setZoom

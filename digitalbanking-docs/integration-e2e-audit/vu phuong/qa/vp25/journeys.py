@@ -60,7 +60,7 @@ def main():
     (private / "output.txt").write_text(str(args.output.resolve()))
     print(f"Private QA logs: {private}", flush=True)
     env = os.environ | {"VITE_API_MODE": "api", "VITE_ENABLE_MOCKS": "false", "VITE_API_BASE_URL": "/api/v1",
-                       "API_PROXY_TARGET": "http://127.0.0.1:18190", "VITE_QA_ROLE_EXACT_ID": "true",
+                       "API_PROXY_TARGET": "http://127.0.0.1:18190", "VITE_QA_ROLE_EXACT_ID": "false",
                        "PYTHONDONTWRITEBYTECODE": "1"}
     jar = ROOT / "digitalbanking-backend/build/libs/digitalbanking-backend-0.1.0-SNAPSHOT.jar"
     for name in args.scenarios:

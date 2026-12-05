@@ -144,9 +144,10 @@ async function propose(maker, selfId, targetId, operation) {
   await maker.page.getByRole("link", { name: "Quản trị vai trò", exact: true }).click();
   const input = maker.page.getByLabel("Mã người dùng");
   const review = maker.page.getByRole("button", { name: "Xem lại đề xuất" });
-  await input.fill(selfId);
+  await input.locator(`option[value="${targetId}"]`).waitFor({ state: "attached" });
+  assert.equal(await input.locator(`option[value="${selfId}"]`).count(), 0);
   assert(await review.isDisabled());
-  await input.fill(targetId);
+  await input.selectOption(targetId);
   await maker.page.getByLabel("Thao tác", { exact: true }).selectOption(operation);
   if (operation.endsWith("_ROLE")) await maker.page.getByLabel("Vai trò", { exact: true }).selectOption("AUDITOR");
   await maker.page.getByLabel("Lý do", { exact: true }).fill("QA VP-15 role change");

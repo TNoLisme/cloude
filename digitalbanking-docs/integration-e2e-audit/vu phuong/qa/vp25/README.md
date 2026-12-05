@@ -6,7 +6,7 @@
 
 Dùng JDK21, Node22, Python3.12, pnpm qua Corepack, Docker Compose, Chrome, Playwright, `lsof`, OpenSSL và GnuPG. VP-09 còn cần Python có `requests`. Đặt `JAVA_HOME`, Java21 lên PATH, Docker socket và `VP03_PLAYWRIGHT_MODULE` theo máy. State phải nằm ngoài repo, quyền 0700; config/secret không được đưa vào evidence. Chỉ dùng dữ liệu synthetic. Volume riêng được giữ lại; `down` xóa container/network đúng project, không prune chung.
 
-Build JAR và SPA từ source cần kiểm. Image Java `cloude-vp01-backend:bdee2c9` chỉ cấp JRE/wget/user; JAR hiện hành được mount riêng. Ghi SHA256 JAR/SPA và git diff cùng mỗi lượt. `VITE_QA_ROLE_EXACT_ID=true` chỉ dành cho form staff QA, không chứng minh nguồn target production.
+Build JAR và SPA từ source cần kiểm. Image Java `cloude-vp01-backend:bdee2c9` chỉ cấp JRE/wget/user; JAR hiện hành được mount riêng. Ghi SHA256 JAR/SPA và git diff cùng mỗi lượt. GO-LIVE dùng `VITE_QA_ROLE_EXACT_ID=false`; role target lấy từ staff directory production thật, không còn phụ thuộc form QA nhập ID.
 
 ## Gate và browser
 

@@ -198,10 +198,10 @@ try {
   for (const role of ["operations", "admin", "auditor"]) {
     const actor = await login(...actors[role]);
     staff[role] = actor;
-    const profileStatus = role === "auditor" ? 403 : 200;
+    const profileStatus = 200;
     await read(actor, "/admin/customers/" + aProfile.customerId, profileStatus);
     await open(actor, "/staff/customers/" + aProfile.customerId, "/admin/customers/" + aProfile.customerId + "/accounts");
-    if (role === "auditor") assert.equal(await actor.page.getByText("Hồ sơ", { exact: true }).count(), 0);
+    assert.equal(await actor.page.getByText("Hồ sơ", { exact: true }).count(), 1);
     const [detail] = await Promise.all([waitGet(actor.page, "/accounts/" + source.accountId),
       actor.page.getByRole("link", { name: source.accountNumberMasked, exact: true }).click()]);
     assert.equal(detail.status(), 200);

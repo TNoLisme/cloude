@@ -8,7 +8,7 @@ def main():
  os.umask(0o077);parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('output',type=Path);args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=False)
  private=Path(tempfile.mkdtemp(prefix='cloude-vp26-'));state=private/'state';log=private/'run.log';jar=ROOT/'digitalbanking-backend/build/libs/digitalbanking-backend-0.1.0-SNAPSHOT.jar'
  report={'status':'FAIL','startedAtUtc':datetime.now(timezone.utc).isoformat(),'sourceSha':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'jarSha256':hashlib.sha256(jar.read_bytes()).hexdigest()};vite=None
- env=os.environ|{'VITE_API_MODE':'api','VITE_ENABLE_MOCKS':'false','VITE_API_BASE_URL':'/api/v1','API_PROXY_TARGET':'http://127.0.0.1:18190','VITE_QA_ROLE_EXACT_ID':'true','PYTHONDONTWRITEBYTECODE':'1'}
+ env=os.environ|{'VITE_API_MODE':'api','VITE_ENABLE_MOCKS':'false','VITE_API_BASE_URL':'/api/v1','API_PROXY_TARGET':'http://127.0.0.1:18190','VITE_QA_ROLE_EXACT_ID':'false','PYTHONDONTWRITEBYTECODE':'1'}
  print('Private logs:',private,flush=True)
  with log.open('w') as sink:
   try:

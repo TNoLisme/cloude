@@ -284,7 +284,7 @@ def main():
     env=dict(os.environ,VITE_API_MODE='api',VITE_ENABLE_MOCKS='false',VITE_API_BASE_URL='/api/v1',API_PROXY_TARGET='http://127.0.0.1:18193')
     vite=subprocess.Popen(['node','node_modules/vite/bin/vite.js','--mode','development','--host','127.0.0.1','--port','5189','--strictPort'],cwd=ROOT/'digitalbanking-frontend',env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     wait(lambda:requests.get('http://127.0.0.1:5189',timeout=2).status_code==200,15)
-    env['VP03_PLAYWRIGHT_MODULE']='/Users/dllv/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+    env['VP03_PLAYWRIGHT_MODULE']=os.environ.get('VP03_PLAYWRIGHT_MODULE','/Users/dllv/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs')
     browser=subprocess.run(['node',str(HERE/'browser.mjs'),str(state),str(output/'browser')],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=180)
     check('Browser post-restart recovery flow',browser.returncode==0 and not proxy_failures)
     event('BROWSER_RECOVERY_COMPLETE')
