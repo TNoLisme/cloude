@@ -6,5 +6,5 @@ import java.time.Instant;
 public record TransferResponse(String reference, String status, String amount, String currency, String description,
                                AccountRef sourceAccount, AccountRef destinationAccount, String failureCode,
                                String failureMessage, String correlationId, Instant createdAt, Instant completedAt,
-                               Instant failedAt) {
+                               Instant failedAt, String purposeCategory) {
 }

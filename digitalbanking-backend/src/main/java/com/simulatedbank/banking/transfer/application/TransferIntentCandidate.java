@@ -155,8 +155,15 @@ public final class TransferIntentCandidate {
     }
 
     public record Command(TransferIdentity identity, TransferAmount amount, String description,
-                          String correlationId, String idempotencyKey, String requestHash, UUID verifiedChallengeRef) {
+                          String correlationId, String idempotencyKey, String requestHash, UUID verifiedChallengeRef,
+                          String purposeCategory) {
+        public Command(TransferIdentity identity, TransferAmount amount, String description, String correlationId,
+                       String idempotencyKey, String requestHash, UUID verifiedChallengeRef) {
+            this(identity, amount, description, correlationId, idempotencyKey, requestHash, verifiedChallengeRef, "UNKNOWN");
+        }
+
         public Command {
+            com.simulatedbank.banking.transfer.domain.TransferPurpose.valueOf(purposeCategory);
             Objects.requireNonNull(identity, "identity");
             Objects.requireNonNull(amount, "amount");
             if (identity.stepUpChallengeId() != null

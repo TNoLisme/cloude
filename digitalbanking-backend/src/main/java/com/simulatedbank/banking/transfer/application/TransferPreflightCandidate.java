@@ -35,7 +35,7 @@ public final class TransferPreflightCandidate {
         }
         Payload payload = request.payload();
         String requestHash = hasher.hash(request.customerId(), payload.sourceAccountId(),
-                payload.destination(), payload.amount(), payload.description());
+                payload.destination(), payload.amount(), payload.description(), payload.purposeCategory());
         Optional<Stored> existing = lookup(request);
         if (existing.isPresent()) return classify(request, requestHash, existing.get());
 
@@ -78,6 +78,16 @@ public final class TransferPreflightCandidate {
         telemetry.idempotency(IdempotencyDecision.NEW);
         // The settlement adapter must claim a durable fence and return only after T2 commit.
         Settlement settlement = Objects.requireNonNull(ports.settleCreated(transferId), "T2 settlement");
+        String linkedReference = settlement.committed() != null
+                ? settlement.committed().reference()
+                : (settlement.receipt() != null ? settlement.receipt().reference() : null);
+        if (request.advisoryDraftId() != null && linkedReference != null) {
+            try {
+                ports.linkAdvisoryTrace(request, destinationId, transferId, linkedReference);
+            } catch (RuntimeException ignored) {
+                // Advisory trace linking is strictly fail-open.
+            }
+        }
         return new Settled(transferId, settlement);
     }
 
@@ -114,6 +124,7 @@ public final class TransferPreflightCandidate {
                 || command.identity().sourceAccountId() != request.payload().sourceAccountId()
                 || command.identity().destinationAccountId() != destinationId
                 || !command.amount().equals(request.payload().amount())
+                || !command.purposeCategory().equals(request.payload().purposeCategory())
                 || !Objects.toString(command.description(), "").equals(request.payload().description())) {
             throw new IllegalStateException("Preflight command binding mismatch");
         }
@@ -135,10 +146,17 @@ public final class TransferPreflightCandidate {
         /** Claim a durable attempt and execute T2; return the terminal outcome and masked receipt only
          * after commit. Unknown commit and other errors propagate. */
         Settlement settleCreated(long transferId);
+        default void linkAdvisoryTrace(Request request, long destinationId, long transferId, String transferReference) { }
     }
 
-    public record Payload(long sourceAccountId, Destination destination, TransferAmount amount, String description) {
+    public record Payload(long sourceAccountId, Destination destination, TransferAmount amount, String description,
+                          String purposeCategory) {
+        public Payload(long sourceAccountId, Destination destination, TransferAmount amount, String description) {
+            this(sourceAccountId, destination, amount, description, "UNKNOWN");
+        }
+
         public Payload {
+            com.simulatedbank.banking.transfer.domain.TransferPurpose.valueOf(purposeCategory);
             if (sourceAccountId <= 0) throw new IllegalArgumentException("Invalid source account");
             Objects.requireNonNull(destination, "destination");
             Objects.requireNonNull(amount, "amount");
@@ -151,9 +169,14 @@ public final class TransferPreflightCandidate {
         @Override public String toString() { return "Payload[redacted]"; }
     }
 
-    public record Request(long actorId, long customerId, String idempotencyKey, Payload payload, String correlationId) {
+    public record Request(long actorId, long customerId, String idempotencyKey, Payload payload,
+                          String correlationId, String advisoryDraftId) {
         public Request(long actorId, long customerId, String idempotencyKey, Payload payload) {
-            this(actorId, customerId, idempotencyKey, payload, null);
+            this(actorId, customerId, idempotencyKey, payload, null, null);
+        }
+
+        public Request(long actorId, long customerId, String idempotencyKey, Payload payload, String correlationId) {
+            this(actorId, customerId, idempotencyKey, payload, correlationId, null);
         }
 
         public Request {
@@ -164,6 +187,9 @@ public final class TransferPreflightCandidate {
             Objects.requireNonNull(payload, "payload");
             if (correlationId != null && !RequestContext.isValidCorrelationId(correlationId)) {
                 throw new IllegalArgumentException("Invalid transfer request correlation");
+            }
+            if (advisoryDraftId != null && !advisoryDraftId.matches("[A-Za-z0-9._:-]{1,64}")) {
+                throw new IllegalArgumentException("Invalid advisory draft ID");
             }
         }
         @Override public String toString() { return "Request[redacted]"; }

@@ -54,7 +54,8 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        properties = {"app.transfer.enabled=true", "app.transfer.advisory.enabled=true"})
 @ActiveProfiles("test")
 @Testcontainers
 @Import(SessionCustomerAccountReadPostgreSqlIntegrationTest.GatewayConfiguration.class)
@@ -98,6 +99,55 @@ class SessionCustomerAccountReadPostgreSqlIntegrationTest {
         // External fixture/observability statements commit independently of the application pool.
         jdbc = new JdbcTemplate(new DriverManagerDataSource(
                 postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword()));
+    }
+
+    @Test
+    void paymentAdvisoryReadsRealOwnedHistoryWithCookieCsrfAndCreatesNoMoneyRecords() throws Exception {
+        PostgreSqlIntegrationTestSupport.assertContainerDataSource(dataSource, postgres);
+        Customer owner = customer("advisory-owner", CustomerStatus.ACTIVE, true);
+        Customer other = customer("advisory-recipient", CustomerStatus.ACTIVE, false);
+        long source = account(owner, "0099008411", "ACTIVE");
+        long known = account(other, "0099008412", "ACTIVE");
+        account(other, "0099008413", "ACTIVE");
+        jdbc.update("""
+                INSERT INTO banking.transfer (reference_no, customer_id, initiated_by_user_id,
+                   source_account_id, destination_account_id, amount, status, correlation_id, created_at, completed_at)
+                SELECT 'ADVISORYSEED' || slot, ?, ?, ?, ?, 70000 + slot * 10000,
+                   'COMPLETED', 'advisory-fixture', now() - slot * interval '1 day', now() - slot * interval '1 day'
+                FROM generate_series(1, 5) AS seed(slot)
+                """, owner.customerId(), owner.userId(), source, known);
+
+        Reply login = verify(beginLogin("advisory-owner"), "advisory-fixture-login");
+        String cookie = "DB_SESSION=" + login.cookieToken();
+        String csrf = login.ok().path("session").path("csrfToken").asText();
+        String draft = """
+                {"sourceAccountId":"%s","destination":{"accountNumber":"0099008413"},"amount":"350000.00"}
+                """.formatted(source);
+        var moneyBefore = businessSnapshot();
+        var separateBefore = jdbc.queryForMap("""
+                SELECT (SELECT count(*) FROM banking.auth_challenge) AS challenges,
+                       (SELECT count(*) FROM banking.idempotency_record) AS idempotency,
+                       (SELECT count(*) FROM banking.audit_log) AS audit_events
+                """);
+
+        JsonNode warning = send("POST", "/transfer-risk-assessment", "advisory-fixture-warning", draft,
+                Map.of("Cookie", cookie, "X-CSRF-Token", csrf)).ok();
+        assertThat(warning.path("status").asText()).isEqualTo("WARNING");
+        assertThat(warning.path("reasons").valueStream().map(JsonNode::asText))
+                .containsExactlyInAnyOrder("NEW_RECIPIENT", "AMOUNT_ABOVE_BASELINE");
+        JsonNode edited = send("POST", "/transfer-risk-assessment", "advisory-fixture-edited",
+                draft.replace("350000.00", "150000.00"), Map.of("Cookie", cookie, "X-CSRF-Token", csrf)).ok();
+        assertThat(edited.path("status").asText()).isEqualTo("NO_WARNING");
+        assertThat(businessSnapshot()).isEqualTo(moneyBefore);
+        assertThat(jdbc.queryForMap("""
+                SELECT (SELECT count(*) FROM banking.auth_challenge) AS challenges,
+                       (SELECT count(*) FROM banking.idempotency_record) AS idempotency,
+                       (SELECT count(*) FROM banking.audit_log) AS audit_events
+                """)).isEqualTo(separateBefore);
+
+        Reply missingCsrf = send("POST", "/transfer-risk-assessment", "advisory-fixture-no-csrf", draft,
+                Map.of("Cookie", cookie));
+        assertThat(missingCsrf.response().statusCode()).isEqualTo(403);
     }
 
     @Test

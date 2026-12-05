@@ -86,14 +86,15 @@ public class TransferPersistence {
                 INSERT INTO banking.transfer
                     (reference_no, customer_id, initiated_by_user_id, source_account_id,
                      destination_account_id, amount, currency, description, correlation_id,
-                     step_up_challenge_id)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                     step_up_challenge_id, purpose_category)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 RETURNING transfer_id, created_at
                 """, (rs, row) -> new PendingTransfer(
                 rs.getLong("transfer_id"), rs.getObject("created_at", OffsetDateTime.class).toInstant()),
                 input.identity().reference(), input.identity().customerId(), input.identity().initiatedByUserId(),
                 input.identity().sourceAccountId(), input.identity().destinationAccountId(), input.amount().value(),
-                input.amount().currency(), input.description(), input.correlationId(), input.identity().stepUpChallengeId());
+                input.amount().currency(), input.description(), input.correlationId(), input.identity().stepUpChallengeId(),
+                input.purposeCategory());
         Objects.requireNonNull(transfer, "insert returned no transfer");
 
         Instant expiry = IdempotencyRetention.initialExpiry(transfer.createdAt(),
@@ -122,8 +123,15 @@ public class TransferPersistence {
     /** Sensitive key/hash are intentionally omitted from the generated string representation. */
     public record PendingInsert(TransferIdentity identity, TransferAmount amount, String description,
                                 String correlationId, String idempotencyKey, String requestHash,
-                                long ttlSeconds, String ttlConfigVersion) {
+                                long ttlSeconds, String ttlConfigVersion, String purposeCategory) {
+        public PendingInsert(TransferIdentity identity, TransferAmount amount, String description, String correlationId,
+                             String idempotencyKey, String requestHash, long ttlSeconds, String ttlConfigVersion) {
+            this(identity, amount, description, correlationId, idempotencyKey, requestHash, ttlSeconds,
+                    ttlConfigVersion, "UNKNOWN");
+        }
+
         public PendingInsert {
+            com.simulatedbank.banking.transfer.domain.TransferPurpose.valueOf(purposeCategory);
             Objects.requireNonNull(identity, "identity");
             Objects.requireNonNull(amount, "amount");
             requireLength(correlationId, 1, 64, "correlation ID");

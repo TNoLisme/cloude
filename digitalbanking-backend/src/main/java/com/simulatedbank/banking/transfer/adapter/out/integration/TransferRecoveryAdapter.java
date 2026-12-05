@@ -39,7 +39,7 @@ final class TransferRecoveryAdapter implements Ports {
     private static final Logger LOG = LoggerFactory.getLogger(TransferRecoveryAdapter.class);
     private static final Set<String> RECEIPT_FIELDS = Set.of("reference", "status", "amount", "currency", "description",
             "sourceAccount", "destinationAccount", "failureCode", "failureMessage", "correlationId", "createdAt",
-            "completedAt", "failedAt");
+            "completedAt", "failedAt", "purposeCategory");
     private static final Set<String> MASKED_ACCOUNT_FIELDS = Set.of("accountId", "accountNumberMasked", "accountNumberLast4");
 
     private final TransferSettlementHandoff handoff;
@@ -145,6 +145,7 @@ final class TransferRecoveryAdapter implements Ports {
                         || !body.path("amount").isTextual()
                         || intent.amount().compareTo(new BigDecimal(body.path("amount").asText())) != 0
                         || !Objects.equals(details.description(), body.path("description").asText(null))
+                        || !details.purposeCategory().equals(body.path("purposeCategory").asText("UNKNOWN"))
                         || !intent.createdAt().equals(readInstant(body.path("createdAt")))
                         || body.hasNonNull("failureCode") || body.hasNonNull("failureMessage") || body.hasNonNull("failedAt")
                         || !maskedAccount(body.path("sourceAccount"), intent.sourceId())

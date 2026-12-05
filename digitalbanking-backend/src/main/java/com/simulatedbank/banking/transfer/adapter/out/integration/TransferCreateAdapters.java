@@ -12,6 +12,7 @@ import com.simulatedbank.banking.account.api.AccountQuery;
 import com.simulatedbank.banking.account.api.AccountQuery.AccountViewQuery;
 import com.simulatedbank.banking.common.error.BankingBusinessException;
 import com.simulatedbank.banking.customer.api.CustomerQuery;
+import com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort;
 import com.simulatedbank.banking.limit.api.TransferLimits;
 import com.simulatedbank.banking.transfer.adapter.out.limit.TransferLimitAdapter;
 import com.simulatedbank.banking.transfer.adapter.out.persistence.TransferPersistence;
@@ -54,12 +55,22 @@ public final class TransferCreateAdapters implements TransferPreflightCandidate.
     private final ZoneId zone;
     private final int ttlHours;
     private final TransferLimits.StepUpPolicy stepUpPolicy;
+    private final AdvisoryAssessmentTracePort advisoryTrace;
     private final TransferReferenceGenerator references = new TransferReferenceGenerator();
 
     public TransferCreateAdapters(AccountQuery accounts, CustomerQuery customers, TransferLimits limits,
             TransferLimitAdapter limitAdapter, TransferPersistence transfers, TransferIdentityAdapter identity,
             TransferAuditAdapter audit, PlatformTransactionManager manager, TransferTelemetry telemetry,
             PostCommitSettlement settlement, ZoneId zone, int ttlHours, TransferLimits.StepUpPolicy stepUpPolicy) {
+        this(accounts, customers, limits, limitAdapter, transfers, identity, audit, manager, telemetry,
+                settlement, zone, ttlHours, stepUpPolicy, AdvisoryAssessmentTracePort.NO_OP);
+    }
+
+    public TransferCreateAdapters(AccountQuery accounts, CustomerQuery customers, TransferLimits limits,
+            TransferLimitAdapter limitAdapter, TransferPersistence transfers, TransferIdentityAdapter identity,
+            TransferAuditAdapter audit, PlatformTransactionManager manager, TransferTelemetry telemetry,
+            PostCommitSettlement settlement, ZoneId zone, int ttlHours, TransferLimits.StepUpPolicy stepUpPolicy,
+            AdvisoryAssessmentTracePort advisoryTrace) {
         this.accounts = accounts;
         this.customers = customers;
         this.limits = limits;
@@ -73,6 +84,22 @@ public final class TransferCreateAdapters implements TransferPreflightCandidate.
         this.zone = zone;
         this.ttlHours = ttlHours;
         this.stepUpPolicy = stepUpPolicy;
+        this.advisoryTrace = advisoryTrace == null ? AdvisoryAssessmentTracePort.NO_OP : advisoryTrace;
+    }
+
+    @Override
+    public void linkAdvisoryTrace(Request request, long destinationId, long transferId, String transferReference) {
+        if (request.advisoryDraftId() == null) return;
+        advisoryTrace.linkTransfer(new AdvisoryAssessmentTracePort.TransferLinkCommand(
+                request.customerId(),
+                request.advisoryDraftId(),
+                request.payload().sourceAccountId(),
+                destinationId,
+                request.payload().amount().value(),
+                request.payload().amount().currency(),
+                request.payload().purposeCategory(),
+                transferId,
+                transferReference));
     }
 
     @Override
@@ -138,7 +165,7 @@ public final class TransferCreateAdapters implements TransferPreflightCandidate.
         var transfer = new TransferIdentity(references.generate(), request.customerId(), request.actorId(),
                 source.accountId(), destinationId, null);
         return new Accepted(new Command(transfer, amount, payload.description(), request.correlationId(),
-                request.idempotencyKey(), requestHash, null));
+                request.idempotencyKey(), requestHash, null, payload.purposeCategory()));
     }
 
     @Override
@@ -184,7 +211,7 @@ public final class TransferCreateAdapters implements TransferPreflightCandidate.
             try {
                 pending = transfers.insertPending(new PendingInsert(command.identity(), command.amount(),
                         command.description(), command.correlationId(), command.idempotencyKey(), command.requestHash(),
-                        ttl.seconds(), ttl.version()));
+                        ttl.seconds(), ttl.version(), command.purposeCategory()));
                 return pending.id();
             } catch (TransferPersistence.DuplicateIdempotencyKeyException duplicate) {
                 throw new TransferIntentCandidate.DuplicateKeyRace();

@@ -115,8 +115,35 @@ public record AppProperties(
             @DefaultValue("24") int idempotencyTtlHours,
             @DefaultValue("2000") long t2LockTimeoutMs,
             @DefaultValue("5000") long t2StatementTimeoutMs,
-            @DefaultValue("1000") long fraudEvalTimeoutMs
+            @DefaultValue("1000") long fraudEvalTimeoutMs,
+            @DefaultValue Advisory advisory
     ) {
+        /** Advisory-only pre-transfer warning. Never read by POST /transfers. */
+        public record Advisory(
+                @DefaultValue("false") boolean enabled,
+                @DefaultValue("2000") long budgetMillis,
+                @DefaultValue SystemOne systemOne
+        ) {
+            /**
+             * External classifier. Off by default and only reachable when the advisory flag is on.
+             * The API key is never logged; {@link #toString()} redacts it.
+             */
+            public record SystemOne(
+                    @DefaultValue("false") boolean enabled,
+                    @DefaultValue("") String baseUrl,
+                    @DefaultValue("") String apiKey,
+                    @DefaultValue("") String model,
+                    @DefaultValue("") java.util.List<String> fallbackModels,
+                    @DefaultValue("2") int timeoutSeconds
+            ) {
+                @Override
+                public String toString() {
+                    return "SystemOne[enabled=" + enabled + ", baseUrl=" + baseUrl
+                            + ", model=" + model + ", fallbackModels=" + fallbackModels
+                            + ", apiKey=redacted]";
+                }
+            }
+        }
     }
 
     public record Fraud(

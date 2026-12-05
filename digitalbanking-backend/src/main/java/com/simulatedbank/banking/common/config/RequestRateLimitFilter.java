@@ -34,7 +34,14 @@ final class RequestRateLimitFilter extends OncePerRequestFilter {
         var session = (SessionAuthenticator.Session) request.getAttribute(SessionAuthenticationFilter.SESSION);
         try {
             String subject = session == null ? "ip:" + request.getRemoteAddr() : "user:" + session.userId();
-            long retry = limiter.acquire("global", subject, limits.readPerUserPerMinute(), Duration.ofMinutes(1));
+            // Signed-in advisory calls are governed only by the dedicated customer bucket below.
+            // Also taking a shared read token would let review renders return 429 on POST /transfers.
+            // The dedicated bucket (transferPerCustomerPerMinute) is stricter than the read quota,
+            // and anonymous callers still fall through to the shared IP quota.
+            boolean dedicatedAdvisory = session != null && request.getMethod().equals("POST")
+                    && path.equals("/api/v1/transfer-risk-assessment");
+            long retry = dedicatedAdvisory ? 0
+                    : limiter.acquire("global", subject, limits.readPerUserPerMinute(), Duration.ofMinutes(1));
             if (retry == 0 && request.getMethod().equals("POST")) {
                 if (path.equals("/api/v1/auth/login")) {
                     retry = limiter.acquire("login-ip", request.getRemoteAddr(), limits.loginPerIpPerMinute(), Duration.ofMinutes(1));
@@ -44,6 +51,15 @@ final class RequestRateLimitFilter extends OncePerRequestFilter {
                         return;
                     }
                     retry = limiter.acquire("transfer-customer", session.customerId(),
+                            limits.transferPerCustomerPerMinute(), Duration.ofMinutes(1));
+                } else if (session != null && path.equals("/api/v1/transfer-risk-assessment")) {
+                    // Advisory reads a bounded history sample: separate bucket so review renders
+                    // cannot consume the POST /transfers quota.
+                    if (session.customerId() == null) {
+                        fail(request, response, ErrorCode.AUTH_FORBIDDEN, null);
+                        return;
+                    }
+                    retry = limiter.acquire("advisory-customer", session.customerId(),
                             limits.transferPerCustomerPerMinute(), Duration.ofMinutes(1));
                 } else if (session != null && path.equals("/api/v1/auth/step-up/verify")) {
                     retry = limiter.acquire("step-up", session.userId(), limits.stepUpPerUserPer5Minutes(), Duration.ofMinutes(5));

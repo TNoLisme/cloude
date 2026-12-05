@@ -149,6 +149,11 @@ public interface AccountQuery {
      */
     Optional<AccountSnapshot> findAccount(long accountId);
 
+    /** Internal advisory projection, called after source ownership and destination validation. */
+    default Optional<Instant> findAccountOpenedAt(long accountId) {
+        return Optional.empty();
+    }
+
     /**
      * Phân giải tài khoản đích bằng số tài khoản (design/05 §7.1): normalize + HMAC-SHA256 blind
      * index do Account sở hữu, tra unique {@code account_no_hash}. Không log plaintext.

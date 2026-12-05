@@ -93,6 +93,9 @@ public class SecurityFilterChainConfig {
                                 .hasAuthority("ACCOUNT_READ_SELF")
                         .requestMatchers(HttpMethod.GET, "/api/v1/accounts/*").hasAnyAuthority("ACCOUNT_READ_SELF", "ACCOUNT_READ")
                         .requestMatchers(HttpMethod.POST, "/api/v1/transfers").hasAuthority("TRANSFER_CREATE")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/transfer-risk-assessment")
+                                .access(AuthorizationManagers.allOf(AuthorityAuthorizationManager.hasRole("CUSTOMER"),
+                                        AuthorityAuthorizationManager.hasAuthority("TRANSFER_CREATE")))
                         .requestMatchers(HttpMethod.POST, "/api/v1/transfer-recipients/resolve")
                                 .access(AuthorizationManagers.allOf(AuthorityAuthorizationManager.hasRole("CUSTOMER"),
                                         AuthorityAuthorizationManager.hasAuthority("TRANSFER_CREATE")))
@@ -116,6 +119,8 @@ public class SecurityFilterChainConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/admin/approvals", "/api/v1/admin/approvals/*")
                                 .hasAnyRole("OPERATIONS", "ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/v1/fraud-flags").hasAnyAuthority("FRAUD_REVIEW", "FRAUD_READ")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/admin/advisory-assessments",
+                                "/api/v1/admin/advisory-assessments/*").hasAnyAuthority("FRAUD_READ", "FRAUD_REVIEW")
                         .requestMatchers(HttpMethod.POST, "/api/v1/fraud-flags/*/review")
                                 .access(AuthorizationManagers.allOf(AuthorityAuthorizationManager.hasRole("OPERATIONS"),
                                         AuthorityAuthorizationManager.hasAuthority("FRAUD_REVIEW")))

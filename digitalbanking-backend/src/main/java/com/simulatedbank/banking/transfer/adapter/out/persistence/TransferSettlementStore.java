@@ -23,13 +23,14 @@ public class TransferSettlementStore {
     public Details read(long id) {
         return jdbc.queryForObject("""
                 SELECT customer_id, source_account_id, destination_account_id, amount, currency, correlation_id,
-                       created_at, reference_no, initiated_by_user_id, description
+                       created_at, reference_no, initiated_by_user_id, description, purpose_category
                 FROM banking.transfer WHERE transfer_id = ?
                 """, (rs, row) -> new Details(new Intent(id, rs.getLong("customer_id"),
                 rs.getLong("source_account_id"), rs.getLong("destination_account_id"), rs.getBigDecimal("amount"),
                 rs.getString("currency"), rs.getString("correlation_id"),
                 rs.getObject("created_at", OffsetDateTime.class).toInstant()),
-                rs.getString("reference_no"), rs.getLong("initiated_by_user_id"), rs.getString("description")), id);
+                rs.getString("reference_no"), rs.getLong("initiated_by_user_id"), rs.getString("description"),
+                rs.getString("purpose_category")), id);
     }
 
     public Instant primaryTime() {
@@ -90,7 +91,10 @@ public class TransferSettlementStore {
         }
     }
 
-    public record Details(Intent intent, String reference, long userId, String description) {
+    public record Details(Intent intent, String reference, long userId, String description, String purposeCategory) {
+        public Details(Intent intent, String reference, long userId, String description) {
+            this(intent, reference, userId, description, "UNKNOWN");
+        }
         public Context context() {
             return new Context(intent.id(), intent.customerId(), intent.createdAt(), intent.correlationId());
         }
