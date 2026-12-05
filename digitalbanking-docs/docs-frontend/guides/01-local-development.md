@@ -224,3 +224,5 @@ Backend `.env` local/ignored của project banking-qa-m5 phải có `APP_CORS_AL
 ## GO-LIVE security dependencies — 05/12/2026
 
 React Router DOM7.18.5 là pin runtime hiện hành thay7.6.2, cùng React Router7.18.5; Node22/pnpm10 giữ nguyên. Native production audit và full frontend6 gate279/279 đạt sau cập nhật. Nguồn upstream: [release notes](https://github.com/remix-run/react-router/releases/tag/react-router%407.18.5). Lockfile được pnpm sinh, không sửa tay; full browser/contract trên bản cuối ở evidence GO-LIVE. Các cập nhật toolchain khác được ghi trong commit/evidence tương ứng, không coi production audit là audit toàn dev graph.
+
+Vitest4.1.12 thay3.2.4 để vá runner/mocker và loại bỏ Tinypool khỏi graph test. Đã đọc [migration v4](https://v4.vitest.dev/guide/migration): Node22/Vite7 đáp ứng điều kiện, cấu hình hiện tại không dùng poolOptions/custom reporters, không cần nới assertion/mock behavior;6 gate và279 test giữ nguyên sau upgrade. Dùng runner CLI, không bật public Vitest UI server. Các advisory dev còn lại được xử lý riêng trước audit cuối.
