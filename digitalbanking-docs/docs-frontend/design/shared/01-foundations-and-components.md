@@ -122,3 +122,9 @@ Entry `src/main.tsx` truyền `csp.nonce` từ meta HTML do ingress cung cấp v
 
 
 GO-LIVE05/12: secondary text #5C6C80 thay #65768A vì contrast trên layout/table header cũ chỉ4.337/4.413 (<4.5); focus ring #2868B2 thay #8CB4E4 (2.151:1 trên trắng). Selector interactive focus có specificity cao hơn Ant Design để theme không ghi đè outline. Ratio tính theo WCAG relative luminance; native browser/computed-style evidence thu trên bản cuối, không coi static token check là chứng nhận toàn WCAG.
+
+
+GO-LIVE browser follow-up: explicit Link/hover/active và Tertiary/Description/Placeholder tokens theo DEC-GOLIVE-009. Ant Design Select virtualization tắt qua ConfigProvider virtual=false để options thật có role/aria-selected và screen reader truy cập đủ; enum/directory UI hiện hữu bounded, không đổi API. Không bỏ axe rules hoặc sửa DOM để làm pass. Kiểm visual sau network idle và finite CSS transitions; vẫn kiểm contrast của trạng thái enabled ổn định.
+
+
+Native follow-up: focus rule có thêm :root .ant-btn:not(:disabled):focus-visible để thắng Ant Design selector có :not(:disabled); generic interactive specificity trước đó chưa đủ cho Button. Input/control borders#7B899B, Select arrow#5C6C80; text/hover/active tokens giữ palette hiện hành. Native gate đo unfocused boundary≥3 và focus ring riêng.

@@ -1044,3 +1044,18 @@ Nguồn: [Boot3.5 end OSS](https://spring.io/blog/2026/06/25/spring-boot-3-5-16-
 ## DEC-GOLIVE-009 — Accessible contrast và review dialog,05/12/2026
 
 Trong quyền chốt blocker đã được ủy quyền: giữ palette hiện hành, secondary text #5C6C80 thay #65768A để đạt≥4.5 trên trắng/layout#F5F7FA/tableheader#F7F9FC; focus outline3px #2868B2 thay #8CB4E4 để đạt≥3, giữ offset3px và override interactive focus của Ant Design. Không đổi luồng/branding hoặc coi static contrast là toàn bộ WCAG. Account review dialog phải gọi đúng “Xác nhận đề xuất trạng thái”, không rơi vào title legal hold; RTL đã bắt đỏ nhánh mới. Native zoom/keyboard/computed style vẫn phải có evidence trên bản freeze. Nguồn tiêu chí: [WCAG contrast minimum](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html), [non-text contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html).
+
+
+DEC-GOLIVE-009 bổ sung sau axe browser thực: Ant Design link dùng colorLink độc lập (#1677FF,4.1:1), Descriptions/help dùng colorTextTertiary mặc định (#8C8C8C,3.36:1). Chốt explicit colorLink/primary base#2868B2, hover#1E548F, active#173B5E và Tertiary/Description/Placeholder#5C6C80, không chỉ đổi Secondary. Đánh giá trạng thái sau khi CSS transition finite kết thúc; không bỏ qua lỗi contrast ổn định. Combobox lazy aria-controls phải được kiểm khi expanded; incomplete không tự coi là pass.
+
+
+DEC-GOLIVE-009/Select: axe khi mở dropdown phát hiện aria-selected trên visible option div thiếu role do virtualization rc-select. Tắt virtual ở ConfigProvider cho các list UI bounded để render options có role/ARIA thật, theo [Ant Design accessibility FAQ](https://ant.design/components/select#faq); không suppress rule hoặc patch DOM. Kiểm closed→expanded→Escape và actual aria-controls/listbox trong browser. Logo DIGITAL BANKING nằm trong artwork aria-hidden, không là nội dung nghiệp vụ; incomplete contrast pseudo-element được phân loại decorative/logotype, không gọi kiểm tự động là whole-WCAG sign-off.
+
+
+DEC-GOLIVE-009/control boundaries: Input/InputNumber/Select/DatePicker/Checkbox/Radio dùng border#7B899B (≥3:1 trên các surface hiện hành), giữ decorative separators. Select arrow dùng Quaternary#5C6C80. Native keyboard gate đo trực tiếp boundary khi input không focus và focus outline3px riêng, không dựa border focus để che boundary thiếu tương phản. Các trạng thái disabled được nhận diện riêng theo ngoại lệ WCAG.
+
+
+DEC-GOLIVE-009/native proof: Ant Design button selector .ant-btn:not(:disabled):focus-visible mạnh hơn generic interactive selector và vẫn cho ring#98BDD9 thiếu contrast. Thêm :root .ant-btn:not(:disabled):focus-visible để áp ring3px#2868B2/offset3px đúng trên nút; không dùng !important hoặc bỏ kiểm native. Native username focus đã đạt, customer button đã bắt đỏ và được sửa selector theo computed style/source genFocusStyle.
+
+
+DEC-GOLIVE-009/dialog lifecycle: shared ApprovalActionDialog restore opener sau conditional unmount (khi connected/enabled, không cạnh tranh với dialog mới/khác). Không dựa afterClose của Modal đã bị unmount; giữ AbortController cleanup và không đổi OTP/key/unknown-outcome guard. RTL phải chuyển focus vào Cancel trước đóng để tái hiện đúng native, không nhận trigger còn focus sẵn là proof.

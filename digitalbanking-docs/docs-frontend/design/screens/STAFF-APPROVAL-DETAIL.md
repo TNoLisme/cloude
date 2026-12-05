@@ -66,3 +66,6 @@ Staff account detail có AccountStatusProposal: chọn trạng thái khác hiệ
 
 
 Review tạo AccountStatus dùng title “Xác nhận đề xuất trạng thái”, không dùng title legal hold; regression trong AccountStatusActions.test. Focus outline theo DEC-GOLIVE-009/shared foundations.
+
+
+GO-LIVE focus lifecycle: shared ApprovalActionDialog capture opener khi mount và restore sau unmount nếu node còn connected/enabled; không lấy focus khỏi dialog khác, cho phép return vào parent modal. Conditional parent unmount từng bỏ qua Ant Design afterClose nên focus về body; native và RTL đã tái hiện lỗi. Route/user change không focus node đã bị loại khỏi DOM.

@@ -71,3 +71,12 @@ Navigation dùng SVG outline một màu/currentColor; feature dùng cùng họ f
 
 
 GO-LIVE/DEC-GOLIVE-009: secondary #5C6C80 và focus outline3px #2868B2, offset3px. Interactive focus selector phải thắng Ant Design default; kiểm computed style/native keyboard trên bản cuối. Text bình thường≥4.5, focus indicator≥3 trên adjacent surfaces, so threshold bằng ratio chưa làm tròn. Source và token changes theo shared foundations; không ghi toàn WCAG đạt chỉ từ token pairs.
+
+
+GO-LIVE browser follow-up: explicit Link/hover/active và Tertiary/Description/Placeholder tokens theo DEC-GOLIVE-009. Ant Design Select virtualization tắt qua ConfigProvider virtual=false để options thật có role/aria-selected và screen reader truy cập đủ; enum/directory UI hiện hữu bounded, không đổi API. Không bỏ axe rules hoặc sửa DOM để làm pass. Kiểm visual sau network idle và finite CSS transitions; vẫn kiểm contrast của trạng thái enabled ổn định.
+
+
+Native follow-up: focus rule có thêm :root .ant-btn:not(:disabled):focus-visible để thắng Ant Design selector có :not(:disabled); generic interactive specificity trước đó chưa đủ cho Button. Input/control borders#7B899B, Select arrow#5C6C80; text/hover/active tokens giữ palette hiện hành. Native gate đo unfocused boundary≥3 và focus ring riêng.
+
+
+GO-LIVE focus lifecycle: shared ApprovalActionDialog capture opener khi mount và restore sau unmount nếu node còn connected/enabled; không lấy focus khỏi dialog khác, cho phép return vào parent modal. Conditional parent unmount từng bỏ qua Ant Design afterClose nên focus về body; native và RTL đã tái hiện lỗi. Route/user change không focus node đã bị loại khỏi DOM.

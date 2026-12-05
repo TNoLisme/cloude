@@ -74,6 +74,11 @@ export function ApprovalActionDialog({
   onDone: (approvalId: string) => void;
 }) {
   const [key] = useState(() => crypto.randomUUID());
+  const [returnFocus] = useState(() =>
+    document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null,
+  );
   const [challenge, setChallenge] = useState<Challenge>();
   const [otp, setOtp] = useState("");
   const [busy, setBusy] = useState(false);
@@ -83,7 +88,24 @@ export function ApprovalActionDialog({
   const [refreshRequired, setRefreshRequired] = useState(false);
   const active = useRef<AbortController | null>(null);
   const proof = useRef<string | undefined>(undefined);
-  useEffect(() => () => active.current?.abort(), []);
+  useEffect(
+    () => () => {
+      active.current?.abort();
+      // Callers unmount this conditional dialog on close, before Ant Design's afterClose runs.
+      requestAnimationFrame(() => {
+        if (!returnFocus?.isConnected || returnFocus.matches(":disabled"))
+          return;
+        const competingDialog = [
+          ...document.querySelectorAll<HTMLElement>('[role="dialog"]'),
+        ].some(
+          (dialog) =>
+            dialog.getClientRects().length > 0 && !dialog.contains(returnFocus),
+        );
+        if (!competingDialog) returnFocus.focus();
+      });
+    },
+    [returnFocus],
+  );
   useEffect(() => {
     if (!retryAt) return;
     const timer = setTimeout(

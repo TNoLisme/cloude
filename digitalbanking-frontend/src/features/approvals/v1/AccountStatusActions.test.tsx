@@ -173,3 +173,27 @@ it("rejects mismatched account payload and uses shared decision route", async ()
     decision: "REJECT",
   });
 });
+
+it("returns focus to the status proposal trigger after cancelling its conditional dialog", async () => {
+  const fetcher = vi.fn<typeof fetch>();
+  render(
+    <MemoryRouter>
+      <AccountStatusProposal
+        user={user}
+        client={createApiClient({ baseUrl: "/api/v1", fetch: fetcher })}
+        csrf="csrf"
+        account={{ accountId: "20", status: "ACTIVE" }}
+      />
+    </MemoryRouter>,
+  );
+  const trigger = screen.getByRole("button", { name: "Đề xuất trạng thái" });
+  trigger.focus();
+  fireEvent.click(trigger);
+  const dialog = await screen.findByRole("dialog");
+  const cancel = within(dialog).getByRole("button", { name: "Quay lại" });
+  cancel.focus();
+  expect(document.activeElement).toBe(cancel);
+  fireEvent.click(cancel);
+  await vi.waitFor(() => expect(document.activeElement).toBe(trigger));
+  expect(fetcher).not.toHaveBeenCalled();
+});

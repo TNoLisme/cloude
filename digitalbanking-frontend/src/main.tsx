@@ -113,11 +113,20 @@ async function mount() {
     <ConfigProvider
       csp={styleCsp}
       locale={viVN}
+      virtual={false}
       theme={{
         token: {
           colorPrimary: "#2868B2",
+          colorPrimaryHover: "#1E548F",
+          colorPrimaryActive: "#173B5E",
+          colorLink: "#2868B2",
+          colorLinkHover: "#1E548F",
+          colorLinkActive: "#173B5E",
           colorText: "#223449",
           colorTextSecondary: "#5c6c80",
+          colorTextTertiary: "#5c6c80",
+          colorTextDescription: "#5c6c80",
+          colorTextPlaceholder: "#5c6c80",
           colorBgLayout: "#F5F7FA",
           colorBorder: "#E1E7EF",
           colorSuccess: "#237A52",
@@ -129,6 +138,12 @@ async function mount() {
           controlHeight: 44,
         },
         components: {
+          Input: { colorBorder: "#7B899B" },
+          InputNumber: { colorBorder: "#7B899B" },
+          Select: { colorBorder: "#7B899B", colorTextQuaternary: "#5C6C80" },
+          DatePicker: { colorBorder: "#7B899B" },
+          Checkbox: { colorBorder: "#7B899B" },
+          Radio: { colorBorder: "#7B899B" },
           Card: { borderRadiusLG: 12 },
           Button: { fontWeight: 600 },
           Table: {
