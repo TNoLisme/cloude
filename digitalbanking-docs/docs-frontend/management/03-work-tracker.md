@@ -323,3 +323,8 @@ Người dùng cho triển khai UXR-01..08 và yêu cầu ghi tài liệu rõ r�
 ## FE-FND-03-UI-REFRESH — 05/12/2026
 
 FE-FND-03-UI-REFRESH: user cho triển khai visual Banking Essential sau login, giữ màn đăng nhập chờ chốt. Đang kiểm chứng; UI cuối/browser/API/FE-TEST-03 và merge còn riêng. [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. Không đóng task cha/GAP.
+
+
+## FE-REL-FRONTEND-PUSH — 05/12/2026
+
+Người dùng yêu cầu “push lên nhánh frontend giúp tôi”. Đã xuất bản mã nguồn/tài liệu tại [54d2550](https://github.com/TNoLisme/cloude/commit/54d2550d711c3ec7332af16e601aa17d9719c760), xác minh origin/frontend trùng SHA nguồn. Giữ9commit FE cũ, không kéo115commit lịch sử nhánh tích hợp/BE; không force/merge main hoặc đưa backend implementation đang dirty lên.383tests đã đạt,200source/scripts khớp,5gates worktree đích đạt. [Phiếu và receipt](../evidence/FE-REL-FRONTEND-PUSH/2026-12-05-c1092cc/run-01.md). Hoàn thành phần xuất bản nguồn; UI/browser/API/task cha/GAP/merge giữ trạng thái riêng.

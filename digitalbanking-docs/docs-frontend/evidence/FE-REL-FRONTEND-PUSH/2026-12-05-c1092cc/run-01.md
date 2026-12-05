@@ -39,4 +39,14 @@ Commit/push này chỉ là xuất bản nhánh frontend theo user; UI cuối, br
 
 ## 6. Kết quả
 
-Đang chuẩn bị, chưa push. Commit SHA/remote SHA và lệnh thật sẽ bổ sung sau khi thành công.
+Đã push nguồn thành công; SHA và xác minh remote tại mục7. Phần biên bản được commit riêng, không sửa application source.
+
+
+## 7. Kết quả xuất bản thực tế
+
+Đã commit mã nguồn/tài liệu ở **54d2550d711c3ec7332af16e601aa17d9719c760** (594file thay đổi) trên nhánh frontend, parent5a1f310. git push origin frontend:frontend thành công, remote từb0d695e→54d2550. Đã đọc lại git ls-remote origin refs/heads/frontend và xác nhận đúng SHA nguồn. [Receipt](source-push-receipt.json) lưu timestamp xác minh.
+
+5check trong worktree đích đều đạt;200file source/scripts khớp bản383test đã đạt. Không force-push/merge main, không đưa backend implementation hoặc7filetmp.log lên. Root workspace vẫn ở codex/fe-be-v1-integration@c1092cc, index gốc không bị stage và các thay đổi BE/FE chưa commit ở workspace nguồn giữ nguyên. Chỉ nhánh frontend ở worktree riêng được commit.
+
+Task xuất bản mã nguồn đã thực hiện; biên bản/tình trạng này được commit tài liệu tiếp theo, không sửa source. UI cuối/browser blocker/API/FE-TEST-03 và mốc merge vẫn giữ mở; không suy ra nghiệm thu từ push.
+
