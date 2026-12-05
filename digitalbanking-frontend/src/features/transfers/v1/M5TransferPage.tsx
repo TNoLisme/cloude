@@ -212,12 +212,17 @@ export function M5TransferPage({
             </Form.Item>
             <label htmlFor="transfer-description">Nội dung</label>
             <Input
+              aria-describedby="transfer-description-warning"
               id="transfer-description"
               maxLength={255}
               value={description}
               disabled={!editing}
               onChange={(e) => setDescription(e.target.value)}
             />
+            <p id="transfer-description-warning">
+              Không nhập mật khẩu, OTP, CCCD hoặc thông tin bí mật vào nội dung
+              chuyển tiền.
+            </p>
             {quota.data && (
               <p>
                 Hạn mức mỗi giao dịch:{" "}

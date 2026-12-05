@@ -46,3 +46,8 @@ Mỗi item dẫn đến chi tiết qua `approvalId`; list loading/empty/error c�
 FINAL thêm filter RETENTION_HOLD và target DATA_SCOPE; schema runtime/parser theo contract1.3.0. Không mở RETENTION_POLICY_CHANGE.
 
 Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].
+
+
+## GO-LIVE / Account status
+
+Staff account detail có AccountStatusProposal: chọn trạng thái khác hiện tại, mã lý do bounded, cảnh báo closure chỉ khi số dư0 và không thể mở lại; review trước shared OTP dialog. Account đã CLOSED chỉ thông báo terminal. Approval list/filter thêm ACCOUNT_STATUS_CHANGE; AccountStatusDecision hiển thị accountId/previousStatus→status/reasonCode, kiểm targetId khớp payload và role/checker/maker/status trước nút duyệt/từ chối. Route /staff/accounts/:id và /staff/approvals/:id giữ nguyên; không thêm screen hoặc quyền client. Async/error/focus theo ApprovalActionDialog hiện hữu.

@@ -1,3 +1,7 @@
+import {
+  AccountStatusProposal,
+  AccountStatusDecision,
+} from "../../approvals/v1/AccountStatusActions";
 import { RetentionDecision } from "../../approvals/v1/RetentionDecision";
 import type { ReactNode } from "react";
 import { useState } from "react";
@@ -231,7 +235,15 @@ function CustomerRead({
   );
 }
 
-function StaffAccountRead({ user, client }: { user: User; client: ApiClient }) {
+function StaffAccountRead({
+  user,
+  client,
+  csrf,
+}: {
+  user: User;
+  client: ApiClient;
+  csrf: string;
+}) {
   const { pathname, state } = useLocation();
   const accountId = pathname.match(/^\/staff\/accounts\/([^/]+)$/)?.[1] ?? "";
   const customerId = state?.customerId;
@@ -260,7 +272,18 @@ function StaffAccountRead({ user, client }: { user: User; client: ApiClient }) {
         <Problem error={detail.error} retry={() => void detail.refetch()} />
       )}
       {detail.data && !detail.isError && (
-        <AccountDetail account={detail.data} />
+        <>
+          <AccountDetail account={detail.data} />
+          {detail.isSuccess && !detail.isFetching && (
+            <AccountStatusProposal
+              key={`${user.userId}:${accountId}:${detail.data.status}`}
+              user={user}
+              client={client}
+              csrf={csrf}
+              account={detail.data}
+            />
+          )}
+        </>
       )}
     </>
   );
@@ -410,7 +433,11 @@ function ApprovalRead({
   )?.[1];
   const [page, setPage] = useState(0);
   const [requestType, setRequestType] = useState<
-    "LIMIT_CHANGE" | "ROLE_CHANGE" | "RETENTION_HOLD" | undefined
+    | "LIMIT_CHANGE"
+    | "ROLE_CHANGE"
+    | "RETENTION_HOLD"
+    | "ACCOUNT_STATUS_CHANGE"
+    | undefined
   >();
   const list = useQuery({
     queryKey: staffKey(user, "approvals", page, requestType),
@@ -526,6 +553,19 @@ function ApprovalRead({
               />
             )}
           {detail.data &&
+            detail.isSuccess &&
+            !detail.isFetching &&
+            detail.data.requestType === "ACCOUNT_STATUS_CHANGE" && (
+              <AccountStatusDecision
+                key={detail.data.approvalId}
+                detail={detail.data}
+                user={user}
+                client={client}
+                csrf={csrf}
+                onRefresh={() => void detail.refetch()}
+              />
+            )}
+          {detail.data &&
             !detail.isError &&
             detail.data.requestType === "RETENTION_HOLD" && (
               <RetentionDecision
@@ -559,6 +599,7 @@ function ApprovalRead({
               setRequestType(
                 value === "LIMIT_CHANGE" ||
                   value === "ROLE_CHANGE" ||
+                  value === "ACCOUNT_STATUS_CHANGE" ||
                   value === "RETENTION_HOLD"
                   ? value
                   : undefined,
@@ -570,6 +611,7 @@ function ApprovalRead({
               { value: "LIMIT_CHANGE", label: "Hạn mức" },
               { value: "ROLE_CHANGE", label: "Vai trò" },
               { value: "RETENTION_HOLD", label: "Legal hold" },
+              { value: "ACCOUNT_STATUS_CHANGE", label: "Trạng thái tài khoản" },
             ]}
           />
           {list.isPending && <Spin />}
@@ -1163,7 +1205,11 @@ export function V1StaffWorkspace({
             />
           )}
           {section === "accounts" && mayAccounts && (
-            <StaffAccountRead user={user} client={client} />
+            <StaffAccountRead
+              user={user}
+              client={client}
+              csrf={auth.session.csrfToken}
+            />
           )}
           {section === "transactions" && mayAccounts && (
             <StaffTransferLookup

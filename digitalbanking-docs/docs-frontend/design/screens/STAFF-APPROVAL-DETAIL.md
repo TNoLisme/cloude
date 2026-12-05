@@ -58,3 +58,8 @@ ROLE_CHANGE v1 thêm allowlist target/operation/role hoặc CHECKER. Checker h�
 FINAL thêm RETENTION_HOLD, hiển thị operation/holdId/scope/reasonCode, Admin+CHECKER khác maker mới có nút duyệt/từ chối. Shared ApprovalActionDialog ràng buộc OTP và idempotency; server403/409 vẫn là nguồn quyết định.
 
 Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].
+
+
+## GO-LIVE / Account status
+
+Staff account detail có AccountStatusProposal: chọn trạng thái khác hiện tại, mã lý do bounded, cảnh báo closure chỉ khi số dư0 và không thể mở lại; review trước shared OTP dialog. Account đã CLOSED chỉ thông báo terminal. Approval list/filter thêm ACCOUNT_STATUS_CHANGE; AccountStatusDecision hiển thị accountId/previousStatus→status/reasonCode, kiểm targetId khớp payload và role/checker/maker/status trước nút duyệt/từ chối. Route /staff/accounts/:id và /staff/approvals/:id giữ nguyên; không thêm screen hoặc quyền client. Async/error/focus theo ApprovalActionDialog hiện hữu.

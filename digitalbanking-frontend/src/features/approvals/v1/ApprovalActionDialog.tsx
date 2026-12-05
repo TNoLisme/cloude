@@ -11,6 +11,12 @@ type DecisionRequest = components["schemas"]["LimitApprovalRequest"];
 export type ApprovalAction =
   | {
       kind: "create";
+      resource: "account-status";
+      accountId: string;
+      body: components["schemas"]["AccountStatusChangeRequest"];
+    }
+  | {
+      kind: "create";
       resource: "limits";
       body: components["schemas"]["LimitChangeRequest"];
     }
@@ -26,7 +32,7 @@ export type ApprovalAction =
     }
   | {
       kind: "decide";
-      resource: "limits" | "roles" | "retention/holds";
+      resource: "limits" | "roles" | "retention/holds" | "account-status";
       approvalId: string;
       body: DecisionRequest;
     };
@@ -46,7 +52,12 @@ const verifiedSchema = z.object({
 });
 const receiptSchema = z.object({
   approvalId: z.string().refine(isApiId),
-  requestType: z.enum(["LIMIT_CHANGE", "ROLE_CHANGE", "RETENTION_HOLD"]),
+  requestType: z.enum([
+    "LIMIT_CHANGE",
+    "ROLE_CHANGE",
+    "RETENTION_HOLD",
+    "ACCOUNT_STATUS_CHANGE",
+  ]),
   status: z.enum(["PENDING", "APPLIED", "REJECTED"]),
 });
 export function ApprovalActionDialog({
@@ -117,7 +128,9 @@ export function ApprovalActionDialog({
       posting = true;
       const path =
         action.kind === "create"
-          ? `/admin/${action.resource}`
+          ? action.resource === "account-status"
+            ? `/admin/accounts/${action.accountId}/status`
+            : `/admin/${action.resource}`
           : `/admin/${action.resource}/${action.approvalId}/approve`;
       const response = await client.request(path, {
         method: "POST",
@@ -142,7 +155,9 @@ export function ApprovalActionDialog({
             ? "LIMIT_CHANGE"
             : action.resource === "roles"
               ? "ROLE_CHANGE"
-              : "RETENTION_HOLD") ||
+              : action.resource === "account-status"
+                ? "ACCOUNT_STATUS_CHANGE"
+                : "RETENTION_HOLD") ||
         receipt.data.status !== expected ||
         (action.kind === "decide" &&
           receipt.data.approvalId !== action.approvalId)

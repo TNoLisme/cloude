@@ -374,3 +374,6 @@ Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/
 ## GO-LIVE incremental — 05/12/2026
 
 CCCD self masked/AAD/C2 đã có backend/API/UI theo DEC-GOLIVE-003; fullFE6 gate282/282 và backend targeted105/105. Chưa đóng task cha trước browser/full-release. Staff directory production và Auditor masked đã qua browser thật; frontend dependency audit toàn graph442 dependency không còn advisory sau ws8.23.0 (lockfile cập nhật trong dải jsdom). Account lifecycle, backend dependency triage và toàn bộ freeze gates tiếp tục Đang làm; evidence GO-LIVE/2026-12-05-163222 và FE-GOLIVE tương ứng.
+
+
+Account status UI/API đã nối canonical maker-checker, enum/target guard, terminal/C2/version/balance enforcement backend. Frontend-account-status-01:6 gate285/285/49files,3 ca mới review/payload/CSRF/role/maker/terminal/decision target. Account-status-04:70/70 backend. Browser/full frozen release tiếp tục Đang làm; không coi gate targeted là toàn bộ nghiệm thu.

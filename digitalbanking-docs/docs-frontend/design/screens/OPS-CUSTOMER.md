@@ -95,3 +95,8 @@ Danh sách account exact-ID mở chi tiết qua getAccount tại /staff/accounts
 ## GO-LIVE — 05/12/2026
 
 GO-LIVE / DEC-GOLIVE-002: workspace v1 cho Operations/Admin/Auditor cùng đọc hồ sơ masked và accounts theo customerId. Form exact-ID có label và lời trợ giúp dùng mã khách hàng được cấp; không còn nội dung chờ BE/BA trong UI. Lookup phone/name không nằm trong release đầu; không mở full PII. Nguồn: feature-policy.ts, V1StaffWorkspace.tsx và V31; FE-GOLIVE giữ evidence mới.
+
+
+## GO-LIVE / Account status
+
+Staff account detail có AccountStatusProposal: chọn trạng thái khác hiện tại, mã lý do bounded, cảnh báo closure chỉ khi số dư0 và không thể mở lại; review trước shared OTP dialog. Account đã CLOSED chỉ thông báo terminal. Approval list/filter thêm ACCOUNT_STATUS_CHANGE; AccountStatusDecision hiển thị accountId/previousStatus→status/reasonCode, kiểm targetId khớp payload và role/checker/maker/status trước nút duyệt/từ chối. Route /staff/accounts/:id và /staff/approvals/:id giữ nguyên; không thêm screen hoặc quyền client. Async/error/focus theo ApprovalActionDialog hiện hữu.

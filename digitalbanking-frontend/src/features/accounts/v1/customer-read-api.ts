@@ -14,7 +14,7 @@ const account = z.object({
   accountNumberMasked: z.string().regex(/^\*{4} \*{4} [0-9]{4}$/),
   accountNumberLast4: z.string().regex(/^[0-9]{4}$/),
   currency: z.literal("VND"),
-  status: z.string(),
+  status: z.enum(["ACTIVE", "LOCKED", "CLOSED"]),
   availableBalance: z.string().refine(isMoney),
   ledgerBalance: z.string().refine(isMoney),
   asOf: instant,

@@ -103,3 +103,8 @@ Ngày 04/12/2026 VP-13 đã nối ghi hạn mức trên v1. Maker xác định c
 FINAL v1: MaintenancePanel hiển thị preview/apply batch default5M/20M và customer activation; server recent MFA + permissions quyết định. Approval list/detail/filter thêm RETENTION_HOLD/DATA_SCOPE, checker UI qua RetentionDecision và shared ApprovalActionDialog/OTP. Không tự áp dụng policy ở browser.
 
 Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].
+
+
+## GO-LIVE / Account status maker-checker
+
+Account detail staff Operations/Admin mở đề xuất trạng thái và mã lý do allowlist, qua shared ApprovalActionDialog (OTP/key/replay/unknown-outcome giữ semantics). Proposal ACCOUNT_STATUS_CHANGE hiển thị trong list/filter/detail; detail kiểm target khớp payload, checker độc lập mới có nút duyệt/từ chối. Server quyết định permission/version/balance; CLOSED không mở lại. Không dùng form gọi mutation trực tiếp ngoài approval hoặc QA flag. FE schema status enum ACTIVE/LOCKED/CLOSED, lỗi/refetch không dùng stale detail để hiện mutation. Full6 gate285/285, browser và full freeze chờ gate cuối.
