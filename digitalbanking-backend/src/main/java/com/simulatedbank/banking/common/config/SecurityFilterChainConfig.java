@@ -77,8 +77,9 @@ public class SecurityFilterChainConfig {
                         .requestMatchers("/actuator/**").hasAnyRole("ADMIN", "AUDITOR")
                         .requestMatchers("/v3/api-docs", "/v3/api-docs.yaml", "/v3/runtime-api-docs/**",
                                 "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/auth/capabilities").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login", "/api/v1/auth/passcode",
-                                "/api/v1/auth/fido/verify", "/api/v1/auth/otp/verify",
+                                "/api/v1/auth/fido/verify", "/api/v1/auth/passcode/verify", "/api/v1/auth/otp/verify",
                                 "/api/v1/auth/challenges/*/resend").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/customers/me", "/api/v1/accounts")
                                 .hasAuthority("ACCOUNT_READ_SELF")
@@ -96,6 +97,16 @@ public class SecurityFilterChainConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/audit", "/api/v1/audit/*").hasAuthority("AUDIT_READ")
                         .requestMatchers(HttpMethod.GET, "/api/v1/admin/customers/*/accounts").hasAuthority("ACCOUNT_READ")
                         .requestMatchers(HttpMethod.GET, "/api/v1/admin/customers/*").hasAuthority("CUSTOMER_READ")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/admin/customers/*/activate")
+                                .access(AuthorizationManagers.allOf(AuthorityAuthorizationManager.hasRole("ADMIN"),
+                                        AuthorityAuthorizationManager.hasAuthority("CUSTOMER_MANAGE")))
+                        .requestMatchers(HttpMethod.POST, "/api/v1/admin/limits/default-backfill")
+                                .access(AuthorizationManagers.allOf(AuthorityAuthorizationManager.hasRole("ADMIN"),
+                                        AuthorityAuthorizationManager.hasAuthority("LIMIT_MANAGE")))
+                        .requestMatchers(HttpMethod.POST,"/api/v1/admin/retention/holds/*/approve")
+                                .access(AuthorizationManagers.allOf(AuthorityAuthorizationManager.hasRole("ADMIN"),AuthorityAuthorizationManager.hasAuthority("RETENTION_MANAGE"),AuthorityAuthorizationManager.hasAuthority("CHECKER")))
+                        .requestMatchers("/api/v1/admin/retention/**")
+                                .access(AuthorizationManagers.allOf(AuthorityAuthorizationManager.hasRole("ADMIN"),AuthorityAuthorizationManager.hasAuthority("RETENTION_MANAGE")))
                         .requestMatchers(HttpMethod.POST, "/api/v1/admin/limits/*/approve")
                                 .access(AuthorizationManagers.allOf(AuthorityAuthorizationManager.hasAuthority("CHECKER"),
                                         AuthorityAuthorizationManager.hasAnyAuthority("LIMIT_MAKER", "LIMIT_MANAGE")))

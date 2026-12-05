@@ -20,3 +20,10 @@ Cấu hình chuẩn `app.limit.policy.max-per-transaction=50000000.00` và `app.
 `GET /api/v1/limits` yêu cầu session CUSTOMER có `LIMIT_READ_SELF`. Khi truyền `accountId`, Account provider kiểm ownership. Truy vấn chỉ đọc và trả config có hiệu lực tại `asOf`, từng scope có used/remaining, remaining tối thiểu bằng 0. Khi thiếu config, items rỗng và effective fields null.
 
 `LimitConfigMutationPort` tham gia transaction maker/checker của Admin. Bản cũ tiếp tục có hiệu lực đến cutover nếu chưa hết hạn sớm hơn. Bản mới có hiệu lực từ thời điểm muộn hơn giữa yêu cầu và thời điểm duyệt trên primary. ACCOUNT lần đầu chỉ tính các lệnh hoàn tất từ cutover. Thay version giữ nguyên counter. [API contracts §8.5](../../../docs-common/07.%20API%20contracts.md) · [Database design §4.5](../../../docs-common/04.%20Database%20design%20%26%20analysis.md)
+
+
+## Cập nhật FINAL — 05/12/2026
+
+FINAL bổ sung V28 default-policy SYSTEM v1 5M/20M, CustomerActivationPolicy JOIN SPI, atomic create/activate+C2 và preview/apply backfill bounded100. Bỏ qua mọi existing history, không sửa usage. Mọi discretionary changes vẫn maker–checker/trần50M/100M. See FINAL contract/evidence.
+
+Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].

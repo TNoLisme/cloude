@@ -111,6 +111,7 @@ public class AdminAuthorization {
         if (authorities.contains(LIMIT_MAKER_AUTHORITY) || authorities.contains(LIMIT_MANAGE_AUTHORITY)) {
             types.add(ApprovalRequestType.LIMIT_CHANGE);
         }
+        if(authorities.contains("RETENTION_MANAGE") && authorities.contains(ADMIN_ROLE)) types.add(ApprovalRequestType.RETENTION_HOLD);
         return Collections.unmodifiableSet(types);
     }
 

@@ -6,6 +6,7 @@ import com.simulatedbank.banking.admin.application.port.ApprovalPayloadCanonical
 import com.simulatedbank.banking.admin.application.port.ApprovalPayloadView;
 import com.simulatedbank.banking.admin.domain.ApprovalRequestType;
 import com.simulatedbank.banking.admin.domain.ChangePayload;
+import com.simulatedbank.banking.admin.domain.RetentionHoldPayload;
 import com.simulatedbank.banking.admin.domain.LimitChangePayload;
 import com.simulatedbank.banking.admin.domain.RoleChangeOperation;
 import com.simulatedbank.banking.admin.domain.RoleChangePayload;
@@ -80,6 +81,9 @@ class AdminPayloadJsonCodec implements ApprovalPayloadCanonicalizer, ApprovalPay
                 values.put("expectedVersion", limit.expectedVersion());
                 values.put("reason", limit.reason());
             }
+            case RetentionHoldPayload hold -> {
+                values.put("operation",hold.operation());values.put("holdId",hold.holdId());values.put("scopeType",hold.scopeType());values.put("scopeId",hold.scopeId());values.put("reasonCode",hold.reasonCode());values.put("expectedVersion",hold.expectedVersion());values.put("reason",hold.reason());
+            }
             case RoleChangePayload role -> {
                 values.put("operation", role.operation().name());
                 values.put("targetUserId", Long.toString(role.targetUserId()));
@@ -114,7 +118,8 @@ class AdminPayloadJsonCodec implements ApprovalPayloadCanonicalizer, ApprovalPay
                         string(values, "privilegeCode"),
                         number(values, "expectedVersion"),
                         string(values, "reason"));
-                case RETENTION_HOLD, RETENTION_POLICY_CHANGE -> throw new IllegalArgumentException();
+                case RETENTION_HOLD -> new RetentionHoldPayload(requiredString(values,"operation"),requiredString(values,"holdId"),requiredString(values,"scopeType"),requiredString(values,"scopeId"),requiredString(values,"reasonCode"),number(values,"expectedVersion"),string(values,"reason"));
+                case RETENTION_POLICY_CHANGE -> throw new IllegalArgumentException();
             };
         } catch (RuntimeException exception) {
             throw new IllegalStateException("Stored approval payload is invalid", exception);

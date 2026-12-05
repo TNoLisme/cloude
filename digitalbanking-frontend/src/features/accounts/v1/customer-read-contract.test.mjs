@@ -12,7 +12,7 @@ it("maps the three customer reads to the delivered v1 operation IDs", () => {
       "utf8",
     ),
   );
-  expect(contract.info.version).toBe("1.2.0");
+  expect(contract.info.version).toBe("1.3.0");
   expect(contract.paths["/customers/me"].get.operationId).toBe("getMyProfile");
   expect(contract.paths["/accounts"].get.operationId).toBe("listAccounts");
   expect(contract.paths["/accounts/{accountId}"].get.operationId).toBe(

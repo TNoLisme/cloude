@@ -127,8 +127,9 @@ class ApprovalQueryServiceTest {
 
     @Test
     void onlyRequestTypesOpenInTheApiAreAccepted() {
-        assertValidationRejected(new ApprovalListQuery(ApprovalRequestType.RETENTION_HOLD, null, null, null,
-                null, null, null, null, null));
+        service.list(new ApprovalListQuery(ApprovalRequestType.RETENTION_HOLD, null, null, null,
+                null, null, null, null, null), VISIBILITY);
+        verify(reader).findPage(any());
         assertValidationRejected(new ApprovalListQuery(ApprovalRequestType.RETENTION_POLICY_CHANGE, null, null,
                 null, null, null, null, null, null));
     }

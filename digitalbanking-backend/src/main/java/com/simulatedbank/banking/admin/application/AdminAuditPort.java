@@ -37,6 +37,9 @@ public interface AdminAuditPort {
         LIMIT_CHANGE_REQUESTED,
         LIMIT_CHANGE_APPROVED,
         LIMIT_CHANGE_REJECTED,
+        RETENTION_HOLD_REQUESTED,
+        RETENTION_HOLD_APPROVED,
+        RETENTION_HOLD_REJECTED,
         SECURITY_ACCESS_DENIED;
 
         /** C2 action of a successful decision; {@code null} when the request type has no catalog action. */
@@ -48,6 +51,7 @@ public interface AdminAuditPort {
                         ? ROLE_CHANGE_APPROVED : ROLE_CHANGE_REJECTED;
                 case LIMIT_CHANGE -> decision == ApprovalDecision.APPROVE
                         ? LIMIT_CHANGE_APPROVED : LIMIT_CHANGE_REJECTED;
+                case RETENTION_HOLD -> decision == ApprovalDecision.APPROVE ? RETENTION_HOLD_APPROVED : RETENTION_HOLD_REJECTED;
                 default -> null;
             };
         }
@@ -89,9 +93,12 @@ public interface AdminAuditPort {
         /** C2 {@code *_CHANGE_REQUESTED} for a freshly persisted PENDING approval. */
         public static AdminAuditEvent requested(ApprovalRequest approval, long actorUserId, String actorRole,
                 String correlationId, String requestId) {
-            AdminAction action = approval.requestType() == com.simulatedbank.banking.admin.domain
-                    .ApprovalRequestType.ROLE_CHANGE
-                    ? AdminAction.ROLE_CHANGE_REQUESTED : AdminAction.LIMIT_CHANGE_REQUESTED;
+            AdminAction action = switch(approval.requestType()){
+                case ROLE_CHANGE -> AdminAction.ROLE_CHANGE_REQUESTED;
+                case LIMIT_CHANGE -> AdminAction.LIMIT_CHANGE_REQUESTED;
+                case RETENTION_HOLD -> AdminAction.RETENTION_HOLD_REQUESTED;
+                default -> throw new IllegalArgumentException("Unsupported proposal type");
+            };
             return new AdminAuditEvent(action, AuditClass.C2, actorUserId, actorRole, "APPROVAL_REQUEST",
                     Long.toString(approval.approvalId()), approval.requestType().name(),
                     approval.targetType().name(), approval.targetId(), approval.makerId(), null, null,

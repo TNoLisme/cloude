@@ -32,3 +32,10 @@ Nguồn chuẩn: `docs-common/03. SRS.md`, `04. Database design & analysis.md`, 
 Sau thời điểm baseline lịch sử ở đầu README, Identity đã nối Audit bền cho login hoàn tất (C2), sai mật khẩu/lockout/logout (C3) và sự kiện challenge có metadata. Login C2 lỗi làm rollback session, logout C3 ghi ID database và không lặp khi session đã inactive. [Phiếu VP-18](../../../integration-e2e-audit/evidence/VP-18/2026-12-04-223333-f698ddc/run.md).
 
 VP-23 kiểm BRL-003 trên PostgreSQL và HTTP QA. Hai lần khóa đầu dùng hạn 10 phút. Lần khóa thứ ba trong 24 giờ ghi trạng thái `LOCKED` không có mốc tự mở khóa, với `AUTH_ACCOUNT_LOCKED` bền. Ngưỡng cấu hình qua `app.security.lockout`. [Phiếu VP-23](../../../integration-e2e-audit/evidence/VP-23/2026-12-04-233459-bfbaae3/run.md).
+
+
+## Cập nhật FINAL — 05/12/2026
+
+FINAL bổ sung production enrollment + owner list/revoke và expiry30 ngày; native PIN/sinh trắc dùng Yubico WebAuthn, strict UV/origin, session-bound ceremony2 phút, max8 trust. Raw passcode cũ vẫn fail-closed. Xem FINAL contract và evidence thay cho trạng thái enrollment chưa có ở báo cáo cũ.
+
+Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].

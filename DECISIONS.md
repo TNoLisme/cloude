@@ -987,3 +987,36 @@ Kết quả của hai quyết định ở mục này được ghi tại DEC-INT-
 
 - Reviewer độc lập phát hiện `OI-AUD-05/15` trong Audit design chốt `anon:` + 16 hex đầu nhưng phụ lục VP-18/runtime dùng Base64URL toàn SHA-256; bộ lọc entityId hiện so sánh bằng. Không tự chọn một định dạng khi lập báo cáo nghiệm thu.
 - Người điều hành trả lời trong chat: **“Giữ mở, giao BE/Security chốt”**. VP-25 ghi vấn đề contract và owner, không đổi định dạng hoặc sửa dữ liệu audit đã ghi.
+
+
+### Kiểm tra lại E2E — nguồn chạy được người dùng xác nhận (05/12/2026)
+
+- Trong chat yêu cầu kiểm tra toàn bộ chức năng giai đoạn final, người dùng làm rõ: “nhánh audit e2e”. Dùng worktree `cloude-audit-E2E`, nhánh `audit-E2E` tại `4e56c6790b5bbbcbb094f1214f13208bc7ceb1b5` cho lượt kiểm mới; giữ nguyên worktree `cloude`/`dev2`.
+- Phạm vi lượt này là audit và ghi nhận hiện trạng theo RUNBOOK: chạy gate FE/BE, browser/API thật trên DB synthetic cô lập, tái lập R25-01/R25-02. Không có chỉ đạo sửa nghiệp vụ, đổi contract hoặc phát hành trong yêu cầu này. AI/cloud chưa có runtime/endpoint được giao trong lượt kiểm; không suy kết quả QA local thành đạt AI/cloud.
+- Bằng chứng lượt mới: [RECHECK 05/12](digitalbanking-docs/integration-e2e-audit/evidence/RECHECK/2026-12-05-120002-4e56c67/run.md). Các quyết định còn mở của VP-23/25 tiếp tục giữ trạng thái hiện có; không ghi chúng là đã duyệt.
+
+- **Dung lượng Docker trong lượt RECHECK:** VM đầy 100% làm PostgreSQL mới không khởi động. Người dùng trả lời “Cho phép dọn build cache không dùng”. Đã chạy `docker builder prune --all --force --filter until=24h`, Docker báo thu hồi 17,1 GB. Không prune image/container/volume; giữ lượt đỏ và chạy lại trên database mới.
+
+
+## DEC-FINAL-001 — Quyền chốt phương án hoàn thiện sau audit (05/12/2026)
+
+Người dùng yêu cầu: “Fix nốt kịch bản 16 và các lỗi high luôn giúp tôi” và giao quyền điều chỉnh Trusted-device/FIDO, retention/legal hold, lifecycle hạn mức mặc định “sao cho tốt nhất cho dự án”, đồng thời sửa tài liệu liên quan. Quyền này thay việc chờ chốt thiết kế ở các lát được nêu; không tự coi là human sign-off, merge hoặc phát hành. Triển khai trên audit-E2E, giữ worktree dev2 và evidence cũ. Mỗi quyết định cụ thể, contract, migration và kết quả kiểm chứng được ghi cùng thay đổi.
+
+
+## DEC-FINAL-002 — Trusted credentials và passcode (05/12/2026)
+
+Theo quyền DEC-FINAL-001, chọn WebAuthn chuẩn với user verification bắt buộc cho cả PIN/khóa thiết bị và sinh trắc học. Không triển khai PIN ứng dụng 6 chữ số làm bằng chứng sở hữu, không lưu private key/OTP/PIN trong browser storage hoặc gửi PIN của authenticator tới server. Password + OTP vẫn là fallback. Enrollment chỉ từ phiên MFA không quá 5 phút, có CSRF; nonce 2 phút gắn user/phiên, dùng một lần; tối đa 8 credential/user, trust 30 ngày, revoke thu hồi các phiên gắn credential. RP/origin phải cấu hình tường minh. API passcode nhận WebAuthn proof theo flow FIDO; request legacy chỉ có PIN/metadata tiếp tục fail-closed. FE dùng lời nhắc PIN/sinh trắc của hệ điều hành, không giả xác nhận WebAuthn.
+
+## DEC-FINAL-003 — Default limit là policy bootstrap, không giả maker/checker (05/12/2026)
+
+Theo quyền DEC-FINAL-001, cho phép SYSTEM cấp duy nhất baseline CUSTOMER 5.000.000,00/lệnh và 20.000.000,00/ngày từ policy immutable version 1 trong transaction tạo/kích hoạt Customer. Đây là ngoại lệ bootstrap có provenance và Audit C2 `LIMIT_DEFAULT_PROVISIONED`; mọi thay đổi tùy nghi/nâng hạn mức tiếp tục maker–checker và trần 50M/100M. Không tạo user/approval giả. Schema phân biệt default-policy row với approval row; default có creator/checker null và policy version thật. Limit giữ write-owner và customer guard; Customer dùng lifecycle SPI sở hữu bởi Customer do Limit implement, tránh vòng Java dependencies. Thiếu provider chặn tạo/kích hoạt ACTIVE. Backfill là job opt-in có preview, chỉ ACTIVE chưa từng có CUSTOMER config, lock/recheck từng customer, không ghi đè history/pending/config hoặc usage; C2 lỗi rollback. Các row cố ý không có limit vẫn fail-closed trên money path.
+
+- **Storage của credential UI:** cho phép duy nhất public opaque deviceRef (UUID) như gợi ý chọn credential ở browser; không lưu username/userId, PIN, OTP, private key, session/CSRF hoặc assertion. deviceRef bị sao chép không có quyền đăng nhập. Logout giữ gợi ý public để người dùng dùng credential lần sau; quyền chỉ có sau WebAuthn UV/signature/owner/RP/origin server kiểm. Đây là ngoại lệ tường minh của FE-SEC-03 theo DEC-FINAL-001, không mở storage cho dữ liệu khác.
+
+## DEC-FINAL-004 — Retention bảo toàn dữ liệu và legal hold có maker–checker
+
+- Ngày 05/12/2026; nguồn là ủy quyền của người điều hành trong yêu cầu sửa final. Chọn triển khai retention MVP **không xóa dữ liệu gốc**: minimum 5 năm theo lịch, archive audit sau 4 năm theo lịch, không tự động purge ở bất kỳ môi trường nào. Không coi 1.825 ngày là đủ cho mọi khoảng 5 năm có năm nhuận. Việc lưu lâu hơn tối thiểu là có chủ đích; đây là chính sách kỹ thuật của dự án mô phỏng, không phải tư vấn pháp lý.
+- Audit sở hữu policy, hold và manifest/checkpoint archive. Admin tái sử dụng `approval_request`, idempotency, OTP SENSITIVE_ACTION, maker–checker cho đặt/gỡ hold. Quyền `RETENTION_MANAGE` và ADMIN; checker thêm CHECKER. Payload/version hold được khóa và ràng buộc vào proof. Không hard-delete hold hoặc sửa manifest/checkpoint.
+- Hold có scope CUSTOMER/ACCOUNT/TRANSFER/AUDIT_LOG/DATA_SCOPE. Để không bỏ sót quan hệ dữ liệu khi chưa có provider phân giải toàn bộ graph, **bất kỳ hold ACTIVE nào chặn toàn bộ archive** (bảo toàn dư, không lọt dữ liệu). Không cần module khác ghi bảng Audit hoặc Audit đọc trực tiếp bảng nghiệp vụ. Gỡ hold phải là approval riêng, không cho maker tự duyệt.
+- Archive audit là bản sao mã hóa AES-256-GCM vào volume ngoài DB, manifest ký HMAC-SHA256 bằng khóa riêng; kiểm lại bản sao trước checkpoint và audit. DB gốc/chuỗi genesis giữ nguyên, truy vấn hiện tại không mất dữ liệu. Job chỉ bật khi khai báo đường dẫn và các khóa độc lập; không suy khóa archive từ khóa PII hoặc dùng khóa fallback.
+- Runbook purge tiền tố cũ được giữ như thiết kế tương lai, chưa được triển khai/bật bằng quyết định này. Không tuyên bố đã chứng minh DR/cloud/KMS từ bài kiểm thử filesystem local.

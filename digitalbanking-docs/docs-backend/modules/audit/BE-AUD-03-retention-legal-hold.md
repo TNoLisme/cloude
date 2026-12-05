@@ -3,8 +3,8 @@
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-MOD-AUDIT-03` (`Task: BE-AUD-03`)
 > **Phiên bản:** 1.0
-> **Ngày cập nhật:** 18/11/2026
-> **Trạng thái:** Hoàn thành thiết kế — chờ triển khai sau khi ghép nối `admin` và `audit`
+> **Ngày cập nhật:** 05/12/2026
+> **Trạng thái:** FINAL 05/12/2026 đã triển khai hold maker–checker và archive copy; purge tắt theo DEC-FINAL-004, kiểm chứng tại FINAL-FIX
 > **Owner:** Thịnh · **Reviewer:** Đạt (`admin`, `identity`), Phương (`common`, `ledger`), Vũ (`transfer`)
 > **Nguồn tham chiếu:** [[digitalbanking-docs/docs-common/design/01. audit-traceability.md]] (§10), [[digitalbanking-docs/docs-common/04. Database design & analysis.md]] (§4.6), [[digitalbanking-docs/docs-common/07. API contracts.md]], [[digitalbanking-docs/docs-backend/modules/common/CURRENT-STATE.md]], [[DECISIONS.md]] (`DEC-COM-001`)
 
@@ -47,3 +47,10 @@
 |---|---|---|
 | `v0.1`–`v0.3` | 11–12/11/2026 | Khởi tạo thiết kế an toàn cho `retention_policy`, `legal_hold` và `audit_chain_checkpoint`. |
 | `v1.0` | 18/11/2026 | Chuẩn hóa văn phong tiếng Việt và đồng bộ chuỗi migration `DEC-COM-001`. |
+
+
+## Cập nhật FINAL — 05/12/2026
+
+FINAL runtime triển khai Admin RETENTION_HOLD maker–checker/OTP và Audit-owned holds/archive witnesses. Chính sách đã chọn giữ nguyên mọi dữ liệu nguồn; archive copy sau4 năm theo lịch và min5 năm, không cung cấp purge ở MVP. Do đó các bước purge8–9/anchor sau purge của thiết kế cũ vẫn là tương lai, không được đánh dấu đã kiểm. Mọi ACTIVE hold chặn toàn bộ archive, phạm vi bảo toàn dư được ghi DEC-FINAL-004.
+
+Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].

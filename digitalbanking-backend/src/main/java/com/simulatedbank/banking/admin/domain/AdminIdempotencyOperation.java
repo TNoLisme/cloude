@@ -7,5 +7,6 @@ package com.simulatedbank.banking.admin.domain;
 public enum AdminIdempotencyOperation {
     CREATE_LIMIT_PROPOSAL,
     CREATE_ROLE_PROPOSAL,
+    CREATE_RETENTION_HOLD_PROPOSAL,
     DECIDE_APPROVAL
 }

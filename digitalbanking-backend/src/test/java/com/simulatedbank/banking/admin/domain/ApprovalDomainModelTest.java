@@ -96,7 +96,7 @@ class ApprovalDomainModelTest {
     void onlyLimitAndRoleChangesAreOpenInTheMvp() {
         assertThat(ApprovalRequestType.LIMIT_CHANGE.openInMvp()).isTrue();
         assertThat(ApprovalRequestType.ROLE_CHANGE.openInMvp()).isTrue();
-        assertThat(ApprovalRequestType.RETENTION_HOLD.openInMvp()).isFalse();
+        assertThat(ApprovalRequestType.RETENTION_HOLD.openInMvp()).isTrue();
         assertThat(ApprovalRequestType.RETENTION_POLICY_CHANGE.openInMvp()).isFalse();
     }
 

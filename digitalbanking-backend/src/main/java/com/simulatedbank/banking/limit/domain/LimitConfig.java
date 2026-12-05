@@ -41,13 +41,13 @@ public final class LimitConfig {
     private final Instant effectiveFrom;
     private final LimitConfigStatus status;
     private final int version;
-    private final long createdBy;
+    private final Long createdBy;
     private final Long approvedBy;
     private final Long approvalId;
 
     private LimitConfig(long limitConfigId, long customerId, Long accountId, BigDecimal perTransactionLimit,
             BigDecimal dailyLimit, String currency, Instant effectiveFrom, LimitConfigStatus status, int version,
-            long createdBy, Long approvedBy, Long approvalId) {
+            Long createdBy, Long approvedBy, Long approvalId) {
         this.limitConfigId = limitConfigId;
         this.customerId = customerId;
         this.accountId = accountId;
@@ -151,7 +151,20 @@ public final class LimitConfig {
                 cutover, LimitConfigStatus.ACTIVE, version, createdBy, checkerUserId, approvalId);
     }
 
-    /** {@code ACTIVE -> SUPERSEDED}; keeps the checker/time that made the version effective. */
+    /** SYSTEM bootstrap rows carry immutable policy provenance rather than fictional staff approvals. */
+    public static LimitConfig restoreDefault(long id, long customerId, BigDecimal perTransaction,
+            BigDecimal daily, String currency, Instant effectiveFrom, LimitConfigStatus status, int version) {
+        if (id <= 0 || customerId <= 0 || version != 1
+                || (status != LimitConfigStatus.ACTIVE && status != LimitConfigStatus.SUPERSEDED)
+                || perTransaction.compareTo(new BigDecimal("5000000.00")) != 0
+                || daily.compareTo(new BigDecimal("20000000.00")) != 0) {
+            throw new IllegalStateException("Invalid default limit provenance");
+        }
+        return new LimitConfig(id, customerId, null, money(perTransaction), money(daily), currency(currency),
+                Objects.requireNonNull(effectiveFrom), status, version, null, null, null);
+    }
+
+    /** {@code ACTIVE -> SUPERSEDED}; preserves the original provenance. */
     public LimitConfig supersede() {
         status.requireTransitionTo(LimitConfigStatus.SUPERSEDED);
         return new LimitConfig(limitConfigId, customerId, accountId, perTransactionLimit, dailyLimit, currency,
@@ -217,7 +230,7 @@ public final class LimitConfig {
         return version;
     }
 
-    public long createdBy() {
+    public Long createdBy() {
         return createdBy;
     }
 

@@ -30,10 +30,18 @@ class RecipientQuotaMigrationTest {
              var rows = statement.executeQuery("SELECT count(*) FROM banking.permission")) {
             rows.next();
             int permissions = rows.getInt(1);
-            PostgreSqlIntegrationTestSupport.flyway(postgres).migrate();
+            // Isolate the V26 quota delta, then separately verify the V28 permission addition.
+            Flyway.configure().dataSource(postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword())
+                    .schemas("banking").defaultSchema("banking").locations("classpath:db/migration")
+                    .target("26").load().migrate();
             try (var after = admin.createStatement(); var values = after.executeQuery("SELECT count(*) FROM banking.permission")) {
                 values.next(); assertThat(values.getInt(1)).isEqualTo(permissions);
             }
+        }
+        PostgreSqlIntegrationTestSupport.flyway(postgres).migrate();
+        try (var admin = DriverManager.getConnection(postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword());
+             var statement = admin.createStatement();var rows=statement.executeQuery("SELECT r.role_code FROM banking.role_permission rp JOIN banking.role r USING(role_id) JOIN banking.permission p USING(permission_id) WHERE p.permission_code='CUSTOMER_MANAGE'")) {
+            assertThat(rows.next()).isTrue();assertThat(rows.getString(1)).isEqualTo("ADMIN");assertThat(rows.next()).isFalse();
         }
         try (var app = DriverManager.getConnection(postgres.getJdbcUrl(), "banking_app", password);
              var statement = app.createStatement()) {

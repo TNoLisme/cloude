@@ -53,7 +53,7 @@ class ErrorContractTest {
             assertThat(json.get("retryable").asBoolean()).isEqualTo(code.retryable());
             assertThat(json.get("code").asText()).isEqualTo(name);
         }
-        assertThat(codes).hasSize(47).containsExactlyElementsOf(
+        assertThat(codes).hasSize(48).containsExactlyElementsOf(
                 java.util.Arrays.stream(ErrorCode.values()).map(Enum::name).toList());
         Map<String, Object> spec = new Yaml().load(Files.readString(
                 Path.of("../digitalbanking-docs/openapi/digital-banking-v1.yaml")));

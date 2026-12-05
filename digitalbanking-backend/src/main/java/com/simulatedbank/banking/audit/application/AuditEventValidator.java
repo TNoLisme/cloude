@@ -53,7 +53,7 @@ public class AuditEventValidator {
 
     private static final Set<String> ENTITY_TYPES = Set.of(
             "TRANSFER", "ACCOUNT", "APP_USER", "CUSTOMER", "LIMIT_CONFIG", "APPROVAL_REQUEST", "FRAUD_FLAG",
-            "AUTH_CHALLENGE", "SESSION", "LEGAL_HOLD", "RETENTION_POLICY", "AUDIT_LOG", "DATA_SCOPE",
+            "AUTH_CHALLENGE", "SESSION", "DEVICE", "LEGAL_HOLD", "RETENTION_POLICY", "AUDIT_LOG", "DATA_SCOPE",
             "IDEMPOTENCY_RECORD", "SYSTEM");
 
     private static final Map<String, Set<String>> STATE_FIELDS = Map.ofEntries(
@@ -64,18 +64,19 @@ public class AuditEventValidator {
             Map.entry("APP_USER", Set.of("userId", "roleCodes", "status", "lockedUntil", "reasonCode")),
             Map.entry("CUSTOMER", Set.of("customerId", "status", "reasonCode")),
             Map.entry("LIMIT_CONFIG", Set.of("configId", "scopeType", "scopeId", "perTransactionLimit",
-                    "dailyLimit", "effectiveFrom", "effectiveTo", "status")),
+                    "dailyLimit", "effectiveFrom", "effectiveTo", "status", "policyVersion")),
             Map.entry("APPROVAL_REQUEST", Set.of("approvalId", "requestType", "targetType", "targetId", "status",
                     "makerId", "checkerId", "decision")),
             Map.entry("FRAUD_FLAG", Set.of("flagId", "transferReference", "ruleCode", "ruleVersion", "severity",
                     "status", "decision", "matchedValue")),
             Map.entry("AUTH_CHALLENGE", Set.of("challengeId", "purpose", "method", "status", "attemptCount",
                     "expiresAt", "reasonCode")),
+            Map.entry("DEVICE", Set.of("status", "reasonCode")),
             Map.entry("SESSION", Set.of("sessionId", "userId", "deviceId", "status", "reasonCode")),
             Map.entry("LEGAL_HOLD", Set.of("holdId", "entityType", "entityId", "status", "reasonCode",
                     "placedAt", "releasedAt")),
             Map.entry("RETENTION_POLICY", Set.of("policyId", "dataClass", "retentionDays", "archiveAfterDays",
-                    "purgeAfterDays", "enabled")),
+                    "purgeAfterDays", "enabled", "checkpointId", "fileHash", "rowCount")),
             Map.entry("AUDIT_LOG", Set.of("exportId", "filterHash", "rowCount", "from", "to", "format",
                     "fileHash")),
             Map.entry("IDEMPOTENCY_RECORD", Set.of("keyHash", "transferReference", "status")),
@@ -96,19 +97,19 @@ public class AuditEventValidator {
     private static final Set<String> STRING_ONLY_FIELDS = Set.of(
             "approvalId", "targetId", "makerId", "checkerId", "userId", "customerId", "accountId",
             "sourceAccountId", "destinationAccountId", "configId", "flagId", "challengeId", "sessionId",
-            "deviceId", "holdId", "policyId", "exportId", "scopeId", "entityId", "amount", "availableBalance",
+            "deviceId", "holdId", "checkpointId", "policyId", "exportId", "scopeId", "entityId", "amount", "availableBalance",
             "ledgerBalance", "perTransactionLimit", "dailyLimit");
 
     /** Counters are canonical JSON integers, never strings and never floats (design/01 §7.2). */
     private static final Set<String> INTEGER_ONLY_FIELDS = Set.of(
             "attemptCount", "rowCount", "recordCount", "count", "counts", "retentionDays", "archiveAfterDays",
-            "purgeAfterDays", "ruleVersion", "revokedSessionCount");
+            "purgeAfterDays", "ruleVersion", "revokedSessionCount", "policyVersion");
 
     /** Numeric-looking opaque identifiers are legitimate; they are exempt from the account/OTP numeric scan. */
     private static final Set<String> NUMERIC_SCAN_EXEMPT_FIELDS = Set.of(
             "approvalId", "targetId", "makerId", "checkerId", "userId", "customerId", "accountId",
             "sourceAccountId", "destinationAccountId", "configId", "flagId", "challengeId", "sessionId",
-            "deviceId", "holdId", "policyId", "exportId", "scopeId", "entityId", "version", "previousVersion",
+            "deviceId", "holdId", "checkpointId", "policyId", "exportId", "scopeId", "entityId", "version", "previousVersion",
             "resultingVersion", "ruleVersion", "keyHash", "fileHash", "filterHash", "scopeHash", "matchedValue",
             "range", "from", "to");
 

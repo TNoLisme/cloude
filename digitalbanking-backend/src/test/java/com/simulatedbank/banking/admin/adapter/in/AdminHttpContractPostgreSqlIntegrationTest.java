@@ -268,7 +268,7 @@ class AdminHttpContractPostgreSqlIntegrationTest {
 
         // A documented enum value outside the MVP contract is rejected as a validation error, not silently
         // accepted (the OpenAPI publishes only the open request types).
-        assertProblem(get("/api/v1/admin/approvals?requestType=RETENTION_HOLD", maker.token(),
+        assertProblem(get("/api/v1/admin/approvals?requestType=RETENTION_POLICY_CHANGE", maker.token(),
                 "contract-400-retention"), 400, "VALIDATION_ERROR", "contract-400-retention");
 
         // 404 — unknown approval id (anti-enumeration) and unknown role target.

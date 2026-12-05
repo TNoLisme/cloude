@@ -8,6 +8,7 @@ public enum ErrorCode {
     AUTH_INVALID_CREDENTIALS(401, false, "Auth invalid credentials"),
     AUTH_ACCOUNT_LOCKED(423, false, "Auth account locked"),
     AUTH_SESSION_EXPIRED(401, true, "Auth session expired"),
+    AUTH_REAUTH_REQUIRED(401, false, "Recent authentication required"),
     AUTH_FORBIDDEN(403, false, "Auth forbidden"),
     AUTH_DEVICE_NOT_TRUSTED(403, false, "Auth device not trusted"),
     AUTH_CHALLENGE_NOT_FOUND(404, false, "Auth challenge not found"),

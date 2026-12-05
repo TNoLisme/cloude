@@ -103,7 +103,7 @@ class IdentityV2MigrationPostgreSqlIntegrationTest {
 
         Integer permissionCount = jdbc.queryForObject(
                 "SELECT count(*) FROM banking.permission", Integer.class);
-        assertThat(permissionCount).isEqualTo(15);
+        assertThat(permissionCount).isEqualTo(16);
 
         List<Map<String, Object>> mapping = jdbc.queryForList(
                 "SELECT r.role_code, p.permission_code FROM banking.role_permission rp "
@@ -112,14 +112,14 @@ class IdentityV2MigrationPostgreSqlIntegrationTest {
                         + "ORDER BY r.role_code, p.permission_code");
 
         // DEC-INT-020 / V25 adds read-only fraud visibility to AUDITOR after the V2 seed.
-        assertThat(mapping).hasSize(23);
+        assertThat(mapping).hasSize(24);
         assertThat(permissionsOf(mapping, "CUSTOMER")).containsExactly(
                 "ACCOUNT_READ_SELF", "LIMIT_READ_SELF", "TRANSACTION_READ_SELF", "TRANSFER_CREATE");
         assertThat(permissionsOf(mapping, "OPERATIONS")).containsExactly(
                 "ACCOUNT_READ", "AUDIT_READ", "CUSTOMER_READ", "FRAUD_REVIEW",
                 "LIMIT_MAKER", "TRANSACTION_READ");
         assertThat(permissionsOf(mapping, "ADMIN")).containsExactly(
-                "ACCOUNT_READ", "AUDIT_READ", "CUSTOMER_READ", "FRAUD_READ", "LIMIT_MANAGE",
+                "ACCOUNT_READ", "AUDIT_READ", "CUSTOMER_MANAGE", "CUSTOMER_READ", "FRAUD_READ", "LIMIT_MANAGE",
                 "RETENTION_MANAGE", "ROLE_MANAGE", "TRANSACTION_READ");
         assertThat(permissionsOf(mapping, "AUDITOR")).containsExactly(
                 "ACCOUNT_READ", "AUDIT_EXPORT", "AUDIT_READ", "FRAUD_READ", "TRANSACTION_READ");

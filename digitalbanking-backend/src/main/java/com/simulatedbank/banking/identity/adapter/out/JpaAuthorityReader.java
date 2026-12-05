@@ -15,7 +15,8 @@ public class JpaAuthorityReader implements AuthorityReader {
             "ACCOUNT_READ_SELF", "TRANSACTION_READ_SELF", "TRANSFER_CREATE", "LIMIT_READ_SELF");
     private static final Set<String> STAFF_PERMISSIONS = Set.of(
             "CUSTOMER_READ", "ACCOUNT_READ", "TRANSACTION_READ", "AUDIT_READ", "FRAUD_REVIEW",
-            "LIMIT_MAKER", "ROLE_MANAGE", "LIMIT_MANAGE", "RETENTION_MANAGE", "FRAUD_READ", "AUDIT_EXPORT");
+            "LIMIT_MAKER", "ROLE_MANAGE", "LIMIT_MANAGE", "RETENTION_MANAGE", "FRAUD_READ", "AUDIT_EXPORT",
+            "CUSTOMER_MANAGE");
     private final AuthorityJpaRepository authorities;
 
     public JpaAuthorityReader(AuthorityJpaRepository authorities) {

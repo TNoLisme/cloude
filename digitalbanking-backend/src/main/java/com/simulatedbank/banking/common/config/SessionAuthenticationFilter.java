@@ -111,7 +111,7 @@ final class SessionAuthenticationFilter extends OncePerRequestFilter {
     private static boolean isPublicAuthentication(HttpServletRequest request) {
         String path = request.getRequestURI().substring(request.getContextPath().length());
         return request.getMethod().equals("POST") && (List.of("/api/v1/auth/login", "/api/v1/auth/passcode",
-                "/api/v1/auth/fido/verify", "/api/v1/auth/otp/verify").contains(path)
+                "/api/v1/auth/fido/verify", "/api/v1/auth/passcode/verify", "/api/v1/auth/otp/verify").contains(path)
                 || path.matches("/api/v1/auth/challenges/[^/]+/resend"));
     }
 

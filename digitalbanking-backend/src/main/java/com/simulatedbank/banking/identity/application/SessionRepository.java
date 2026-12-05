@@ -11,7 +11,11 @@ public interface SessionRepository {
     }
 
     record ActiveSession(long sessionId, long userId, String csrfTokenHash, Instant idleExpiresAt,
-            Instant absoluteExpiresAt) {
+            Instant absoluteExpiresAt, Instant authenticatedAt) {
+        public ActiveSession(long sessionId, long userId, String csrfTokenHash, Instant idleExpiresAt,
+                Instant absoluteExpiresAt) {
+            this(sessionId, userId, csrfTokenHash, idleExpiresAt, absoluteExpiresAt, null);
+        }
     }
 
     long createSession(CreateSessionCommand command);

@@ -8,7 +8,7 @@ public record LimitConfiguration(
         Long limitId, long customerId, Long accountId,
         BigDecimal perTransactionLimit, BigDecimal dailyLimit, String currency,
         Instant effectiveFrom, Instant effectiveTo, Status status, int version,
-        long createdBy, Long approvedBy, Long approvalId,
+        Long createdBy, Long approvedBy, Long approvalId,
         Instant createdAt, Instant approvedAt, Instant updatedAt
 ) {
     public enum Status { PENDING_APPROVAL, ACTIVE, SUPERSEDED, REJECTED }

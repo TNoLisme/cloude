@@ -68,7 +68,7 @@ class FraudV27MigrationPostgreSqlIntegrationTest {
                 INSERT INTO banking.fraud_flag(transfer_id,rule_code,rule_version,severity,correlation_id)
                 VALUES (?,'LARGE_VALUE_TRANSFER',1,'HIGH','vp16-history-fixture')
                 """, transfer);
-        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(1);
+        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(CanonicalMigrationAssertions.versions().size()-26);
         assertDefaultWindowsMeet();
         assertThat(Arrays.stream(flyway.info().applied()).limit(before.size())
                 .map(migration -> migration.getChecksum()).toList()).isEqualTo(before);

@@ -209,7 +209,7 @@ class ApprovalReadHttpPostgreSqlIntegrationTest {
     @Test
     @DisplayName("API-03: malformed filters and pagination are standard 400s")
     void malformedQueriesAre400() throws Exception {
-        for (String query : new String[] {"requestType=RETENTION_HOLD", "status=EXPIRED", "makerId=0",
+        for (String query : new String[] {"requestType=RETENTION_POLICY_CHANGE", "status=EXPIRED", "makerId=0",
                 "makerId=abc", "page=-1", "page=abc", "size=0", "size=101", "sort=status,desc",
                 "sort=createdAt", "from=yesterday", "from=2026-11-18T00:00:00Z&to=2026-11-17T00:00:00Z"}) {
             assertProblem(get("/api/v1/admin/approvals?" + query, makerAToken, "adm-read-bad"),

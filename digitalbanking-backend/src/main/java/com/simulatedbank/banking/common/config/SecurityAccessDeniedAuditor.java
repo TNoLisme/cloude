@@ -60,6 +60,7 @@ public class SecurityAccessDeniedAuditor {
 
     private static final Pattern CUSTOMER_DETAIL = Pattern.compile("/api/v1/admin/customers/([^/]+)");
     private static final Pattern CUSTOMER_ACCOUNTS = Pattern.compile("/api/v1/admin/customers/([^/]+)/accounts");
+    private static final Pattern CUSTOMER_ACTIVATE = Pattern.compile("/api/v1/admin/customers/([^/]+)/activate");
     private static final Pattern ACCOUNT_DETAIL = Pattern.compile("/api/v1/accounts/([^/]+)");
     private static final Pattern APPROVAL_DETAIL = Pattern.compile("/api/v1/admin/approvals/([^/]+)");
     private static final Pattern AUDIT_DETAIL = Pattern.compile("/api/v1/audit/([^/]+)");
@@ -160,7 +161,11 @@ public class SecurityAccessDeniedAuditor {
     }
 
     private static String[] durableTarget(String method, String path) {
+        if(path.startsWith("/api/v1/admin/retention/") && (method.equals("GET") || method.equals("POST"))) return new String[]{"LEGAL_HOLD",null};
         if ("POST".equals(method)) {
+            if ("/api/v1/admin/limits/default-backfill".equals(path)) return new String[] {"LIMIT_CONFIG", null};
+            var activation = CUSTOMER_ACTIVATE.matcher(path);
+            if (activation.matches()) return new String[] {"CUSTOMER", safeId(activation.group(1))};
             var adminWrite = ADMIN_WRITE.matcher(path);
             if (adminWrite.matches()) {
                 return new String[] {"APPROVAL_REQUEST", safeId(adminWrite.group(1))};

@@ -7,7 +7,7 @@ package com.simulatedbank.banking.admin.domain;
  * <p>OpenAPI request DTOs stay in the inbound adapter; these records are the Admin-owned domain representation
  * persisted in {@code approval_request.payload}.</p>
  */
-public sealed interface ChangePayload permits LimitChangePayload, RoleChangePayload {
+public sealed interface ChangePayload permits LimitChangePayload, RoleChangePayload, RetentionHoldPayload {
 
     ApprovalRequestType requestType();
 

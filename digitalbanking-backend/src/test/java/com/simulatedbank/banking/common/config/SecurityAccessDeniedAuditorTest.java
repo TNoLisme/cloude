@@ -146,6 +146,26 @@ class SecurityAccessDeniedAuditorTest {
         });
     }
 
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+        "POST,/api/v1/admin/customers/7001/activate,CUSTOMER,7001",
+        "POST,/api/v1/admin/limits/default-backfill,LIMIT_CONFIG,",
+        "GET,/api/v1/admin/retention/holds,LEGAL_HOLD,",
+        "POST,/api/v1/admin/retention/holds,LEGAL_HOLD,",
+        "POST,/api/v1/admin/retention/holds/7001/approve,LEGAL_HOLD,",
+        "POST,/api/v1/admin/retention/archive,LEGAL_HOLD,",
+        "POST,/api/v1/admin/retention/archives/11111111-2222-4333-8444-555555555555/verify,LEGAL_HOLD,"
+    })
+    void finalManagementDenialsPublishDurableC3(String method,String path,String type,String id) {
+        var published=new java.util.ArrayList<Object>();
+        var auditor=new SecurityAccessDeniedAuditor(registry,published::add);
+        auditor.onAuthorizationDenied(denial(method,path,new SessionAuthenticator.Session("501",null,
+                Set.of("ROLE_CUSTOMER"),"a".repeat(64))));
+        assertThat(published).singleElement().isInstanceOfSatisfying(ReadAccessDenied.class,event->{
+            assertThat(event.entityType()).isEqualTo(type);assertThat(event.entityId()).isEqualTo(id);
+        });
+    }
+
     @Test
     void adminWriteAuditPublisherFailureKeepsDenialAndRecordsFallback() {
         var auditor = new SecurityAccessDeniedAuditor(registry, event -> {

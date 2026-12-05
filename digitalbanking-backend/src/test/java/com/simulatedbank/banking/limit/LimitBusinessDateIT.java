@@ -73,7 +73,7 @@ class LimitBusinessDateIT {
                 repository.insertConfiguration(new LimitConfiguration(null, 11, account,
                         new BigDecimal("100"), new BigDecimal("100"), "VND",
                         Instant.parse("2020-01-01T00:00:00Z"), null, LimitConfiguration.Status.ACTIVE,
-                        1, 1, 2L, null, null, BEFORE.minusSeconds(3600), null));
+                        1, 1L, 2L, null, null, BEFORE.minusSeconds(3600), null));
             }
         });
     }
