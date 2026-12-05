@@ -1,0 +1,91 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-f00f553f",
+    "sourceSha": "4e56c6790b5bbbcbb094f1214f13208bc7ceb1b5",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "509f63ac6d9b33244b7dea284742b4ab650965a47d423c73cfcb4cfd329b3b47",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "healthy C3 control",
+      "method": "GET",
+      "path": "/admin/approvals",
+      "status": 403,
+      "correlationId": "4ce40631-3266-45c1-896e-cee88dbcd0d6",
+      "audit": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "outcome": "REJECTED",
+          "entityType": "APPROVAL_REQUEST"
+        }
+      ],
+      "durableC3": true
+    }
+  ],
+  "vectors": [
+    {
+      "method": "POST",
+      "path": "/admin/limits",
+      "status": 403,
+      "correlationId": "81c6c0fa-ce08-4474-b50c-735c300b6bfa",
+      "audit": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "outcome": "REJECTED",
+          "entityType": "APPROVAL_REQUEST"
+        }
+      ],
+      "durableC3": true
+    },
+    {
+      "method": "POST",
+      "path": "/admin/roles",
+      "status": 403,
+      "correlationId": "db21a0fc-9bbc-43f3-b45a-34b438cb01ea",
+      "audit": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "outcome": "REJECTED",
+          "entityType": "APPROVAL_REQUEST"
+        }
+      ],
+      "durableC3": true
+    },
+    {
+      "method": "POST",
+      "path": "/admin/limits/999999999/approve",
+      "status": 403,
+      "correlationId": "f36312c2-3340-4e23-8cd8-0f95cafe8afc",
+      "audit": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "outcome": "REJECTED",
+          "entityType": "APPROVAL_REQUEST"
+        }
+      ],
+      "durableC3": true
+    },
+    {
+      "method": "POST",
+      "path": "/admin/roles/999999999/approve",
+      "status": 403,
+      "correlationId": "58dfd2ce-2f3e-4ff7-b928-bd466fad88ac",
+      "audit": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "outcome": "REJECTED",
+          "entityType": "APPROVAL_REQUEST"
+        }
+      ],
+      "durableC3": true
+    }
+  ]
+}

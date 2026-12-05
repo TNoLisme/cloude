@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" tests="66" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:29:23.866Z" hostname="MacBook-Pro-3.local" time="0.694" originalXmlSha256="4223cea303ba2e577e3534f55e0885ace9f4d194177cffb236b56885da131179">
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.009" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.003" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.003" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.0" />
+  <testcase name="rejectsCrossOriginEvenWhenCorrectlySigned()" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.024" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.011" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.018" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.302" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.062" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.13" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.01" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.004" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.011" />
+  <testcase name="absentHandleStillBindsAssertionToRequestedUsersCredential()" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.003" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.004" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.002" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.002" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.002" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.002" />
+  <testcase name="rejectsDifferentCredentialAndDifferentUserHandle()" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="omittedCrossOriginUsesWebAuthnFalseDefault()" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.002" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.0" />
+  <testcase name="verifiesSignatureBeforeClassifyingCounterAnomaly()" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.002" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.002" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.0" />
+  <testcase name="rejectsTamperingWithEverySignedComponent()" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.002" />
+  <testcase name="rejectsDifferentChallengeEvenWhenCorrectlySigned()" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="zeroCounterDoesNotBypassSignatureVerification()" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.002" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.002" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="rejectsDifferentRpHashEvenWhenCorrectlySigned()" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.0" />
+  <testcase name="assertionToStringDoesNotExposeAnyMaterial()" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.002" />
+  <testcase name="rejectsDuplicateClientDataMembersAndTrailingJson()" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="rejectsNullsMissingKeyAndInvalidStoredCountersWithoutProviderLeak()" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.001" />
+  <testcase name="acceptsEachExplicitlyConfiguredOriginButNotOtherPorts()" classname="com.simulatedbank.banking.identity.FidoAssertionVerifierTest" time="0.002" />
+  </testsuite>

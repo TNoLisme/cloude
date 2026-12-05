@@ -77,12 +77,14 @@ async function sensitive(actor, path, expected) {
   assert.equal(problem.challenge.purpose, "SENSITIVE_ACTION");
   await dialog.getByLabel("Mã OTP").fill(await otp(phone, challenge));
   // Two clicks in one browser task exercise the synchronous request guard.
-  const [verified, result] = await Promise.all([
+  // Read the navigation-triggering receipt immediately; later header awaits can outlive its CDP body.
+  const [verified, receipt] = await Promise.all([
     wait(page, "/auth/step-up/verify", "POST"),
-    wait(page, path, "POST"),
+    wait(page, path, "POST").then(async response => ({ response, body: await response.json() })),
     dialog.getByRole("button", { name: "Xác minh OTP", exact: true })
       .evaluate(button => { button.click(); button.click(); }),
   ]);
+  const { response: result, body } = receipt;
   assert.equal(verified.status(), 200);
   assert.equal(result.status(), expected);
   const firstHeaders = await challenge.request().allHeaders();
@@ -91,7 +93,6 @@ async function sensitive(actor, path, expected) {
   assert.equal(firstHeaders["idempotency-key"], lastHeaders["idempotency-key"]);
   assert.deepEqual(challenge.request().postDataJSON(), result.request().postDataJSON());
   assert.equal(lastHeaders["x-step-up-challenge"], problem.challenge.challengeId);
-  const body = await result.json();
   page.off("request", countWrite);
   assert.equal(writes, 2);
   report.checks.push({ actor: username, path, status: expected, approvalId: body.approvalId,

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.audit.domain.AuditCanonicalJsonTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:04:05.962Z" hostname="MacBook-Pro-3.local" time="0.008" originalXmlSha256="4e2bd8f57ca6352661d754bf6e8ab036b0e667737db6f6c1987f1efa967c0664">
+  <testcase name="rejectsNumbersOutsideSafeIntegerRange()" classname="com.simulatedbank.banking.audit.domain.AuditCanonicalJsonTest" time="0.001" />
+  <testcase name="rejectsNonFiniteNumbers()" classname="com.simulatedbank.banking.audit.domain.AuditCanonicalJsonTest" time="0.001" />
+  <testcase name="usesEcmaNumberRenderingRatherThanJacksonDefaults()" classname="com.simulatedbank.banking.audit.domain.AuditCanonicalJsonTest" time="0.003" />
+  <testcase name="rejectsUnpairedSurrogate()" classname="com.simulatedbank.banking.audit.domain.AuditCanonicalJsonTest" time="0.0" />
+  <testcase name="sortsSupplementaryKeysByUtf16NotCodePoint()" classname="com.simulatedbank.banking.audit.domain.AuditCanonicalJsonTest" time="0.001" />
+  <testcase name="canonicalizesObjectKeysByUtf16AndEscapesJsonStrings()" classname="com.simulatedbank.banking.audit.domain.AuditCanonicalJsonTest" time="0.001" />
+  <testcase name="handlesNullRootAndAllJsonControlCharacters()" classname="com.simulatedbank.banking.audit.domain.AuditCanonicalJsonTest" time="0.0" />
+  </testsuite>

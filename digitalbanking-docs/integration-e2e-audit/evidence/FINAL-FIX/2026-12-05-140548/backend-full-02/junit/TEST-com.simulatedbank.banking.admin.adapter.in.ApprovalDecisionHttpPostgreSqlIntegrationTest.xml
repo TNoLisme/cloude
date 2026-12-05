@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.ApprovalDecisionHttpPostgreSqlIntegrationTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:26:45.252Z" hostname="MacBook-Pro-3.local" time="7.663" originalXmlSha256="462b9120e6d33978c6a4881a9df8446ac48d0070c7cb088d4f5b1963b0257532">
+  <testcase name="INT-01: role approval revokes the target's active sessions" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalDecisionHttpPostgreSqlIntegrationTest" time="1.159" />
+  <testcase name="API-02: verified checker step-up applies the role once and returns 200 APPLIED" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalDecisionHttpPostgreSqlIntegrationTest" time="1.06" />
+  <testcase name="API-02: a checker lacking the type permission is denied before any challenge or lock" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalDecisionHttpPostgreSqlIntegrationTest" time="0.486" />
+  <testcase name="INT-01: a session revocation failure rolls the role change back" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalDecisionHttpPostgreSqlIntegrationTest" time="0.947" />
+  <testcase name="API-02: concurrent checkers produce exactly one APPLIED winner and one conflict" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalDecisionHttpPostgreSqlIntegrationTest" time="1.335" />
+  <testcase name="API-02: a challenge bound to another approval is rejected without state change" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalDecisionHttpPostgreSqlIntegrationTest" time="1.358" />
+  <testcase name="API-02: a maker cannot decide their own request even with CHECKER privilege" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalDecisionHttpPostgreSqlIntegrationTest" time="0.456" />
+  <testcase name="API-02: rejection returns 200 REJECTED, keeps the provider untouched and records C2" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalDecisionHttpPostgreSqlIntegrationTest" time="0.858" />
+  </testsuite>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.HttpSecurityTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:20:21.999Z" hostname="MacBook-Pro-3.local" time="0.35" originalXmlSha256="7bcc16d044a9a268b88ad01f496adf6d4490a9b44de88054b07e9eb1fc49a7ec">
+  <testcase name="anonymousExpiredAndDeniedUseProblemAndTraceWithNoRedirect()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.058" />
+  <testcase name="stepUpAndOtpUserQuotasDoNotBecomePerSessionQuotas()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.043" />
+  <testcase name="expiredAmbientCookieDoesNotPreventPublicLoginButActiveCookieStillNeedsCsrf()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.008" />
+  <testcase name="loginIpGlobalAndAuditExportQuotasAreActuallyEnforced()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.142" />
+  <testcase name="corsAllowsOnlyConfiguredOriginMethodsHeadersAndExposesContractHeaders()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.015" />
+  <testcase name="headersAlsoCoverPreSecurityErrorsAndHstsRequiresActualSecureTransport()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.02" />
+  <testcase name="transferQuotaIsSharedAcrossSessionsAndUsersOfOneCustomerWithRealRetryAfter()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.035" />
+  <testcase name="permissionAndCheckerGatesApplyBeforeOwnersBusinessChecks()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.006" />
+  <testcase name="bodyBoundaryUsesBytesAndDoesNotLeakRejectedBody()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.006" />
+  <testcase name="cookieMutationsRequireMatchingSessionCsrfWhileAuthenticatedBearerDoesNot()" classname="com.simulatedbank.banking.common.config.HttpSecurityTest" time="0.013" />
+  </testsuite>

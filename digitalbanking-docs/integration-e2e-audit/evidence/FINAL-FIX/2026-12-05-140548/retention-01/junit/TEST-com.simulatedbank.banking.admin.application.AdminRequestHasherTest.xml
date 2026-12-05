@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.application.AdminRequestHasherTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T07:54:52.382Z" hostname="MacBook-Pro-3.local" time="0.008" originalXmlSha256="f2726ade8742bfc77e99129e789ba341a09e65d2cf91cecb9564d9c536a877ef">
+  <testcase name="roleHashExcludesServerCapturedExpectedVersion()" classname="com.simulatedbank.banking.admin.application.AdminRequestHasherTest" time="0.002" />
+  <testcase name="limitHashNormalizesMoneyAndInstants()" classname="com.simulatedbank.banking.admin.application.AdminRequestHasherTest" time="0.001" />
+  <testcase name="rejectedIdentifiersFailClosed()" classname="com.simulatedbank.banking.admin.application.AdminRequestHasherTest" time="0.001" />
+  <testcase name="decisionHashNormalizesNoteAndSeparatesActorDecisionAndApproval()" classname="com.simulatedbank.banking.admin.application.AdminRequestHasherTest" time="0.001" />
+  <testcase name="roleHashChangesWithAnyBusinessField()" classname="com.simulatedbank.banking.admin.application.AdminRequestHasherTest" time="0.001" />
+  </testsuite>

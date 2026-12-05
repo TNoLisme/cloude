@@ -37,6 +37,7 @@ def main():
     parser.add_argument("--image")
     parser.add_argument("--limit-writes", action="store_true",
                         help="Configure the DEC-AUDIT-002 ceilings for maker–checker QA")
+    parser.add_argument("--trusted-devices", action="store_true", help="Enable real WebAuthn on explicit localhost QA origin")
     args = parser.parse_args()
     state = args.state.resolve()
     if state == ROOT or ROOT in state.parents:
@@ -55,7 +56,7 @@ def main():
         head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         runtime = {"project": config["project"], "sourceSha": head, "image": args.image,
                    "jarSha256": hashlib.sha256(jar.read_bytes()).hexdigest(), "ports": PORTS,
-                   "limitWrites": args.limit_writes}
+                   "limitWrites": args.limit_writes, "trustedDevices": args.trusted_devices}
         runtime_path.write_text(json.dumps(runtime, indent=2) + "\n")
     else:
         runtime = json.loads(runtime_path.read_text())
@@ -63,7 +64,8 @@ def main():
            if not key.startswith(("APP_", "DB_", "QA_", "VP03_", "POSTGRES_", "SPRING_", "BACKEND_", "COMPOSE_"))}
     env.update(config["secrets"], VP03_JAR=str(state / "app.jar"), VP03_JAVA_IMAGE=runtime["image"],
                BACKEND_PORT=str(PORTS["backend"]), POSTGRES_PORT=str(PORTS["postgres"]),
-               QA_SMS_PORT=str(PORTS["mailbox"]), APP_CORS_ALLOWED_ORIGINS=ORIGIN,
+               QA_SMS_PORT=str(PORTS["mailbox"]), APP_CORS_ALLOWED_ORIGINS="http://localhost:5189" if runtime.get("trustedDevices") else ORIGIN,
+               VP03_FIDO_ENABLED="true" if runtime.get("trustedDevices") else "false",
                APP_COOKIE_SECURE="false", APP_VERSION=runtime["sourceSha"], APP_TIMEZONE="Asia/Ho_Chi_Minh")
     if runtime.get("limitWrites"):
         env.update(APP_LIMIT_POLICY_MAX_PER_TRANSACTION="50000000.00",

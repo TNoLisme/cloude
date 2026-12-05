@@ -43,3 +43,7 @@ Dùng [VP-24](../vp24/README.md) cho D4/restore, SPA build API thật, profile d
 Ghi rõ baseline + test-only patch và source manifest thay vì gọi dirty tree là commit sạch. Giữ lượt đỏ/runner lỗi, expected/actual, exit code, private-log hash; phân biệt code/fixture/môi trường/contract/thiếu feature. Link từng lát AC/FET/NFR/demo đến bằng chứng đúng revision và mức kiểm. Không tự chuyển Must sang Hoãn. Reviewer độc lập có phạm vi cụ thể; không ghi thành human sign-off. Task báo cáo không tự push/merge/phát hành.
 
 Sau khi điền hết trạng thái và evidence, chạy `python3.12 "$VP25_QA/validate-package.py" "$VP25_OUTPUT"`. Validator kiểm số lượng FR/AC/FET/NFR/SEC/demo, không còn Pending, link tồn tại, application hashes và test patch khớp full gate02. Validator chỉ kiểm tính nhất quán của gói bàn giao; kết quả của nó không chuyển các gate sản phẩm đang Fail/Blocked thành Pass.
+
+## FINAL retry browser
+
+VP-07/12 accept optional `VP03_CHROMIUM_EXECUTABLE` for an explicit Playwright-compatible browser executable. Default remains system Chrome. FINAL only uses this after observed system-Chrome context startup hangs; browser version stays in each report and business assertions/timeouts are unchanged. Use the headless-shell revision installed by the pinned Playwright1.62.1 CLI; this is not a mocked browser or proof of native zoom/cloud. Keep failed attempts and current JAR/source hashes.

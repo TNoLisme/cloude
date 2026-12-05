@@ -1,0 +1,224 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--offline",
+    "--console=plain",
+    "--tests",
+    "*TrustedDeviceLifecyclePostgreSqlIntegrationTest"
+  ],
+  "startedAtUtc": "2026-12-05T08:43:28.766356+00:00",
+  "exitCode": 1,
+  "finishedAtUtc": "2026-12-05T08:43:53.474716+00:00",
+  "rawLogSha256": "6eb9c7a5643690ae0c594c655d3bb8a84431b6f8a46809cb356583663da0795b",
+  "counts": {
+    "Pass": 27,
+    "Fail": 1,
+    "Skipped": 0
+  },
+  "total": 28,
+  "suites": 3,
+  "cases": [
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "applicationMustNotDependOnOutboundAdapters",
+      "seconds": 2.077,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "domainMustRemainFrameworkFree",
+      "seconds": 0.009,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "externalModulesMustNotImportAuditInternals",
+      "seconds": 0.193,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "commonMustNotDependOnBusinessModules",
+      "seconds": 0.032,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "domainMustRemainFrameworkFree",
+      "seconds": 0.005,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "modulesMustBeFreeOfCycles",
+      "seconds": 0.215,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerApiMustNotExposeEntitiesOrInternals",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.062,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerMustNotReachCrossModuleInternals",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountApiMustDependOnJdkOrCommonOnly",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.061,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+      "seconds": 0.011,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerApiMustNotCarryTextualPiiFields",
+      "seconds": 0.006,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+      "seconds": 0.011,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.067,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest",
+      "name": "activeTrustedCredentialsRemainVisibleBeyondHistoricalPage()",
+      "seconds": 1.045,
+      "status": "Fail",
+      "failureTypes": [
+        "java.lang.AssertionError"
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest",
+      "name": "recentMfaIsRequiredAndAuditFailureRollsBackCredentialAndConsumption()",
+      "seconds": 0.172,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest",
+      "name": "wrongOwnerOriginMissingUvAndExpiredCeremoniesFailClosed()",
+      "seconds": 0.174,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest",
+      "name": "realAttestationEnrollsOnceAndOwnerRevocationInvalidatesBoundSessions()",
+      "seconds": 0.19,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest",
+      "name": "anotherOwnerCannotReuseAnExistingCredentialId()",
+      "seconds": 0.154,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest",
+      "name": "trustExpiryBlocksNewNativeLoginWithoutRevokingTheIndependentSession()",
+      "seconds": 0.178,
+      "status": "Pass",
+      "failureTypes": []
+    }
+  ]
+}

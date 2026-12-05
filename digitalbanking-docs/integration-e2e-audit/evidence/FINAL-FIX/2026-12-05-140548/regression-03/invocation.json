@@ -1,0 +1,26 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--offline",
+    "--console=plain",
+    "--tests",
+    "*LimitAdminHttpIT",
+    "--tests",
+    "*FraudV27MigrationPostgreSqlIntegrationTest",
+    "--tests",
+    "*TrustedDeviceLifecyclePostgreSqlIntegrationTest",
+    "--tests",
+    "*RetentionLifecyclePostgreSqlIntegrationTest",
+    "--tests",
+    "*DefaultLimitLifecyclePostgreSqlIntegrationTest",
+    "--tests",
+    "*SecurityAccessDeniedAuditorTest"
+  ],
+  "startedAtUtc": "2026-12-05T08:22:42.046529+00:00",
+  "exitCode": 1,
+  "finishedAtUtc": "2026-12-05T08:23:46.936884+00:00"
+}

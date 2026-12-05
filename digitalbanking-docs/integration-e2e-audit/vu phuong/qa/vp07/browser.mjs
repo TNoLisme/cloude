@@ -151,7 +151,7 @@ async function main() {
   assert(entry, "Set VP03_PLAYWRIGHT_MODULE to Playwright 1.62.1 index.mjs");
   assert.equal(read(join(dirname(entry), "package.json")).version, "1.62.1");
   const { chromium } = await import(pathToFileURL(entry).href);
-  browser = await chromium.launch({ channel: "chrome", headless: true });
+  browser = await chromium.launch({ ...(process.env.VP03_CHROMIUM_EXECUTABLE ? { executablePath: process.env.VP03_CHROMIUM_EXECUTABLE } : { channel: "chrome" }), headless: true });
   report.chrome = browser.version();
   report.node = process.version;
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "vi-VN", timezoneId: "Asia/Ho_Chi_Minh" });
@@ -223,10 +223,14 @@ async function main() {
   const raw = rawPosts.flatMap((p) => [p.key, p.body, JSON.parse(p.body).description]);
   check("Storage has no raw intent, reference or OTP", !raw.some((v) => JSON.stringify(storage).includes(v))
     && !JSON.stringify(storage).includes(committed.reference) && !JSON.stringify(storage).includes(code));
+  // The multi-tab guard left this page in the background. Simulate a user selecting it.
+  await page.bringToFront();
   await page.goto(origin + "/customer/transfers/recovery");
   await page.getByLabel("Mã giao dịch", { exact: true }).fill("TXN20261204ZZZZZZZZZZZZZZZZZZZZ");
   await Promise.all([page.waitForResponse((r) => r.url().includes("/api/v1/transfers/TXN20261204ZZZZZZZZZZZZZZZZZZZZ")),
     page.getByRole("button", { name: "Kiểm tra trạng thái", exact: true }).click()]);
+  await page.getByText("Chưa tìm thấy giao dịch theo mã này. Điều đó không chứng minh yêu cầu trước chưa được thực hiện.", { exact: true }).waitFor();
+  // A response event precedes React's error/finally render; do not click through its loading guard.
   await page.getByText("Chưa tìm thấy giao dịch theo mã này. Điều đó không chứng minh yêu cầu trước chưa được thực hiện.", { exact: true }).waitFor();
   check("404 never clears unknown warning", await page.evaluate((key) => localStorage.getItem(key), flag) === "1");
   await capture(page, "08a-not-found-remains-unknown");

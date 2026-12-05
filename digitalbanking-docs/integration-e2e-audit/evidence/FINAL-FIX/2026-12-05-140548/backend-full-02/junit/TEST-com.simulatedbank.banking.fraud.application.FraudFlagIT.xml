@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.fraud.application.FraudFlagIT" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:28:41.160Z" hostname="MacBook-Pro-3.local" time="0.909" originalXmlSha256="07b004011673e57eda6ad7b0ac892b8748abbe0d2f783b90d52af4c6d2155cb8">
+  <testcase name="3. Concurrent review on same flag: one terminal winner, second gets conflict" classname="com.simulatedbank.banking.fraud.application.FraudFlagIT" time="0.816" />
+  <testcase name="A held row lock triggers the current NOWAIT conflict mapping" classname="com.simulatedbank.banking.fraud.application.FraudFlagIT" time="0.023" />
+  <testcase name="6. reviewFlag validates reviewerId format rejecting null, zero, or negative ID (does not verify authenticated identity or RBAC)" classname="com.simulatedbank.banking.fraud.application.FraudFlagIT" time="0.007" />
+  <testcase name="5. Direct insertFlag rejects unsafe matched_value at persistence boundary" classname="com.simulatedbank.banking.fraud.application.FraudFlagIT" time="0.016" />
+  <testcase name="1. Composite foreign key constraint is enforced" classname="com.simulatedbank.banking.fraud.application.FraudFlagIT" time="0.021" />
+  <testcase name="4. Savepoint isolation: error in optional evaluation rolls back savepoint, main transaction usable" classname="com.simulatedbank.banking.fraud.application.FraudFlagIT" time="0.012" />
+  <testcase name="2. Unique flag constraint per transfer, rule_code, and rule_version" classname="com.simulatedbank.banking.fraud.application.FraudFlagIT" time="0.014" />
+  </testsuite>

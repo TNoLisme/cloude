@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.AdminAc028AcceptancePostgreSqlIntegrationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:26:19.536Z" hostname="MacBook-Pro-3.local" time="5.445" originalXmlSha256="adeaf87496e7c8a6fcddf271a64ddde8c0a95c9386474907af30ce8928b78941">
+  <testcase name="AC-028: Checker approval applies the limit change" classname="com.simulatedbank.banking.admin.adapter.in.AdminAc028AcceptancePostgreSqlIntegrationTest" time="1.144" />
+  <testcase name="AC-028: Checker rejection applies neither the role nor the limit change" classname="com.simulatedbank.banking.admin.adapter.in.AdminAc028AcceptancePostgreSqlIntegrationTest" time="2.748" />
+  <testcase name="AC-028: the Maker cannot decide their own request, even when holding CHECKER" classname="com.simulatedbank.banking.admin.adapter.in.AdminAc028AcceptancePostgreSqlIntegrationTest" time="0.516" />
+  <testcase name="AC-028: Checker approval applies the role/privilege change" classname="com.simulatedbank.banking.admin.adapter.in.AdminAc028AcceptancePostgreSqlIntegrationTest" time="1.033" />
+  </testsuite>

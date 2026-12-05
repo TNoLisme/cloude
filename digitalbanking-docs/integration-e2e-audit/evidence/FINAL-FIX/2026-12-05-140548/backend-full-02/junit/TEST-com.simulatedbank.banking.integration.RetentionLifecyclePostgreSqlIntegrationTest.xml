@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.RetentionLifecyclePostgreSqlIntegrationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:34:30.396Z" hostname="MacBook-Pro-3.local" time="4.714" originalXmlSha256="ab02172c707d4c595fb90a17795a55cbf238dbbf0158446884f8a33eaef4b698">
+  <testcase name="archiveRetainsSourceAndTamperingIsDetected()" classname="com.simulatedbank.banking.integration.RetentionLifecyclePostgreSqlIntegrationTest" time="0.207" />
+  <testcase name="makerCannotApproveAndIndependentCheckerPlacesAndReleasesWithC2()" classname="com.simulatedbank.banking.integration.RetentionLifecyclePostgreSqlIntegrationTest" time="2.416" />
+  <testcase name="holdAuditFailureRestoresProofAndApprovalAndNoHoldIsCreated()" classname="com.simulatedbank.banking.integration.RetentionLifecyclePostgreSqlIntegrationTest" time="1.087" />
+  <testcase name="archiveAuditFailureRollsBackCheckpointAndLeavesSourceAndEvidenceIntact()" classname="com.simulatedbank.banking.integration.RetentionLifecyclePostgreSqlIntegrationTest" time="1.0" />
+  </testsuite>

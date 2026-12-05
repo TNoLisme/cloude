@@ -1,0 +1,13 @@
+{
+  "ledger": "26689c8f567010e9ef544ed460b33444",
+  "outbox": "f64b5502b1887913646aced13018f3ce",
+  "account": "bd9f431f8adf566398da60c422885b1d",
+  "effects": "0a8d0663956f8a337ed22d25ab1743a7",
+  "approval": "b40e43e12bd1c17222ad8768aecbefa5",
+  "movement": "eff7d49b5c837763e9bf3cc6eba4a860",
+  "transfer": "28840624cdc68b12c5704dc41175c756",
+  "limitUsage": "fa3ed5aa7c530e1fe4b54d0e800665ee",
+  "idempotency": "9ea4ce9697c5946e14d57c2829b94096",
+  "limitConfig": "e87962b0a2c8a9a480308ed59652b5a3",
+  "reservation": "41f952a77d02aacc46608334761873e4"
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--offline",
+    "--console=plain"
+  ],
+  "startedAtUtc": "2026-12-05T08:45:51.231772+00:00",
+  "exitCode": 0,
+  "finishedAtUtc": "2026-12-05T09:03:07.927663+00:00"
+}

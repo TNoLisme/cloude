@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.ledger.domain.PairVerifierTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:14:19.650Z" hostname="MacBook-Pro-3.local" time="0.005" originalXmlSha256="ef57926b811951d4aed36e99c3749918a1a7b5c06ef54c51f2776d8e575bfe5d">
+  <testcase name="rejectsUnequalAmounts()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.0" />
+  <testcase name="acceptsAFullyMatchingPair()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.001" />
+  <testcase name="rejectsAmountMismatchEvenWhenSignedSumIsZero()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.0" />
+  <testcase name="rejectsWrongTransferId()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.001" />
+  <testcase name="rejectsInvalidAmountRepresentationOnReadBack()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.0" />
+  <testcase name="rejectsGeneratedIdMismatchAtEitherSide()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.0" />
+  <testcase name="rejectsWrongCurrency()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.0" />
+  <testcase name="rejectsNegativeBalanceOnReadBack()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.001" />
+  <testcase name="rejectsWrongBalanceSnapshot()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.0" />
+  <testcase name="rejectsWrongSide()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.0" />
+  <testcase name="rejectsWrongAccount()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.001" />
+  <testcase name="rejectsWrongCorrelationEvenWhenCountAndSumAreValid()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.0" />
+  <testcase name="rejectsDuplicateOrNonPositiveEntryIds()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.0" />
+  <testcase name="rejectsWrongSequenceOrder()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.0" />
+  <testcase name="rejectsMissingPartialAndExtraEntries()" classname="com.simulatedbank.banking.ledger.domain.PairVerifierTest" time="0.0" />
+  </testsuite>

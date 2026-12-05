@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:17:10.469Z" hostname="MacBook-Pro-3.local" time="0.01" originalXmlSha256="9f4e671f3c0cb134f3262165bcb60a8b4dcc6949c32cf503fb3ed758e7f55c36">
+  <testcase name="requiresServerSideCustomerContext()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.001" />
+  <testcase name="failedSettlementMapsToFailedReceipt()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.001" />
+  <testcase name="completedSettlementMapsToCompletedReceiptWithoutStepUp()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.0" />
+  <testcase name="refusesOuterTransaction()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.001" />
+  <testcase name="nonterminalRecordMapsToInProgress()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.0" />
+  <testcase name="auditWriteFailureMapsToAuditWriteFailed()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.001" />
+  <testcase name="preflightDenialsMapToTypedOutcomes()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.001" />
+  <testcase name="otpDispatchFailureMapsToServiceUnavailableWithoutIntent()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.001" />
+  <testcase name="commitUnknownRereadsPrimaryWithoutTakingOverSettlement()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.0" />
+  <testcase name="terminalReplayWinsBeforeAnyAccountRead()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.001" />
+  <testcase name="challengeMismatchRejectionMapsToConflict()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.001" />
+  <testcase name="challengeExpiredRejectionMapsToGone()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.0" />
+  <testcase name="challengeRequiredRequestsStepUpBoundToActorHashAndKeyAfterGate()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.001" />
+  <testcase name="systemFailurePropagatesWithoutBeingSwallowed()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.0" />
+  <testcase name="mismatchedActorMapsToConflict()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.0" />
+  <testcase name="terminalAuditWriteFailureMapsToSafeAuditProblem()" classname="com.simulatedbank.banking.transfer.application.TransferCreateOrchestratorTest" time="0.001" />
+  </testsuite>

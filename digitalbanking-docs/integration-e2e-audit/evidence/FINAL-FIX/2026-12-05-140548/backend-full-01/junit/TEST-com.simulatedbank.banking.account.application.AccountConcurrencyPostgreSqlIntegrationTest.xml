@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.account.application.AccountConcurrencyPostgreSqlIntegrationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:00:51.508Z" hostname="MacBook-Pro-3.local" time="0.939" originalXmlSha256="0fd81ee965a67eec2ffbac7d64ab015c3fd0cd8a2995a3d3b8ffeb05af4053ba">
+  <testcase name="debitIsInvisibleToOtherTransactionsUntilCommit()" classname="com.simulatedbank.banking.account.application.AccountConcurrencyPostgreSqlIntegrationTest" time="0.032" />
+  <testcase name="sequentialDebitsInsideOneTransactionSeeEarlierUpdatesAndStayAtomic()" classname="com.simulatedbank.banking.account.application.AccountConcurrencyPostgreSqlIntegrationTest" time="0.033" />
+  <testcase name="concurrentTransfersThatExceedTheBalanceApplyOnlyTheAffordableOnes()" classname="com.simulatedbank.banking.account.application.AccountConcurrencyPostgreSqlIntegrationTest" time="0.077" />
+  <testcase name="duplicateConcurrentDebitRequestsAreBothAppliedBecauseAccountDoesNotOwnIdempotency()" classname="com.simulatedbank.banking.account.application.AccountConcurrencyPostgreSqlIntegrationTest" time="0.024" />
+  <testcase name="duplicateBlindIndexInsertRacesHaveExactlyOneWinnerAndNoPartialRow()" classname="com.simulatedbank.banking.account.application.AccountConcurrencyPostgreSqlIntegrationTest" time="0.017" />
+  <testcase name="concurrentStatusChangeAndDebitSerializeAndNeverDebitANonActiveAccount()" classname="com.simulatedbank.banking.account.application.AccountConcurrencyPostgreSqlIntegrationTest" time="0.753" />
+  </testsuite>

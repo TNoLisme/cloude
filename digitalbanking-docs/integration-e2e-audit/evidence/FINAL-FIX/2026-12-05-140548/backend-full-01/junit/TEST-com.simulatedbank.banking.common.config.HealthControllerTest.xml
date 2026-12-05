@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.HealthControllerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:04:06.568Z" hostname="MacBook-Pro-3.local" time="0.011" originalXmlSha256="f01d6ec20eadb59043368d87dbe4c864a71ccebe2f7a1d308c9a702864998837">
+  <testcase name="brokenLivenessOverridesDatabaseUp()" classname="com.simulatedbank.banking.common.config.HealthControllerTest" time="0.009" />
+  <testcase name="degradedIs200AndUnsafeContributorDetailsAreDiscarded()" classname="com.simulatedbank.banking.common.config.HealthControllerTest" time="0.001" />
+  <testcase name="missingDatabaseCannotClaimHealthyEvenIfOtherContributorsAreUp()" classname="com.simulatedbank.banking.common.config.HealthControllerTest" time="0.001" />
+  </testsuite>

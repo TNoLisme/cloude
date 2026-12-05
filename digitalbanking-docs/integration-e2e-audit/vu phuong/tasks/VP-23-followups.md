@@ -51,3 +51,8 @@ Nguồn và phát hiện của lượt này nằm trong [phiếu VP-23](../../ev
 
 - [ ] Chốt kênh nào nằm trong phạm vi và việc cần UI inbox hay vận hành thuần BE. Chốt route, quyền người nhận, metadata/masking và acceptance trước khi thêm UI/provider.
 - [ ] Chạy đúng mailbox hoặc adapter thật cho kênh được chọn, kiểm actor isolation, timeout/retry và transfer vẫn giữ terminal.
+
+
+## Cập nhật FINAL 05/12/2026
+
+Người điều hành ủy quyền chốt giải pháp cho VP-23C/E/F trong chat; quyết định DEC-FINAL-001–004, contract [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Đã triển khai native WebAuthn enrollment/login/revoke/expiry; durable SYSTEM default/create/activate/backfill; canonical OTP maker–checker hold và encrypted archive copy (không purge). Kết quả kỹ thuật revision mới tại [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]]; không sửa kết quả audit lịch sử hoặc suy ra human sign-off/cloud acceptance. A/B/D/G và các phạm vi khác không tự được đóng bởi thay đổi này.

@@ -16,7 +16,7 @@ const viewport = { width: 1440, height: 900 };
 const timezoneId = "Asia/Ho_Chi_Minh";
 const report = { runtime, viewport, timezoneId, steps: [], status: "FAIL", phase: "setup" };
 mkdirSync(output);
-const browser = await chromium.launch({ channel: "chrome", headless: true });
+const browser = await chromium.launch({ ...(process.env.VP03_CHROMIUM_EXECUTABLE ? { executablePath: process.env.VP03_CHROMIUM_EXECUTABLE } : { channel: "chrome" }), headless: true });
 report.browser = browser.version();
 
 async function otp(phone, correlationId) {

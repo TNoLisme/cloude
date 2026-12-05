@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.PostgreSqlFlywayMigrationIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:15:47.456Z" hostname="MacBook-Pro-3.local" time="0.022" originalXmlSha256="d635683a7b7c0db86f0b59eaeb1c9929a5cf226069643b48c81ef3ebb36a9313">
+  <testcase name="flywayAppliesV1SchemaAndJpaEntityManagerIsOperational()" classname="com.simulatedbank.banking.migration.PostgreSqlFlywayMigrationIntegrationTest" time="0.022" />
+  </testsuite>

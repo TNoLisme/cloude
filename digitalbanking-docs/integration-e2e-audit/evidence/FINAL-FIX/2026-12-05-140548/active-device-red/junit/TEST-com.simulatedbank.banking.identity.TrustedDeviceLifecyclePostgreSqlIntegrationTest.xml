@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-05T08:42:24.256Z" hostname="MacBook-Pro-3.local" time="1.091" originalXmlSha256="2a97dd681593fb5b0a28cbdd8fd35835a21cc5e3ff89ed3760594b3c26fb39e4">
+  <testcase name="activeTrustedCredentialsRemainVisibleBeyondHistoricalPage()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="1.091">
+    <failure message="Redacted; see private Gradle diagnostic log" type="java.lang.AssertionError">	at com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest.activeTrustedCredentialsRemainVisibleBeyondHistoricalPage(TrustedDeviceLifecyclePostgreSqlIntegrationTest.java:323)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  </testsuite>

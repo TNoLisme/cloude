@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.AdminIdempotencyRestartPostgreSqlIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:25:32.793Z" hostname="MacBook-Pro-3.local" time="2.952" originalXmlSha256="af650f56361733d02fa320527219dc66a14bf2e58cddf4fc1ab68f316159a62b">
+  <testcase name="decisionReplaySurvivesApplicationRestartWithoutDuplicateEffects()" classname="com.simulatedbank.banking.admin.AdminIdempotencyRestartPostgreSqlIntegrationTest" time="2.952" />
+  </testsuite>

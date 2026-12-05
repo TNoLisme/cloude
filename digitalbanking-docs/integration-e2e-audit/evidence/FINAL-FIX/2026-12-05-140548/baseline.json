@@ -1,0 +1,13 @@
+{
+  "sourceSha": "4e56c6790b5bbbcbb094f1214f13208bc7ceb1b5",
+  "branch": "audit-E2E",
+  "scope": [
+    "C3 Admin",
+    "QA Audit response synchronization",
+    "Trusted device enrollment/login/revoke",
+    "Retention/legal hold/archive",
+    "Default limit lifecycle/backfill"
+  ],
+  "authorization": "User chat 05/12/2026 delegates technical decisions and requests related documentation updates",
+  "priorUncommitted": "DECISIONS.md and RECHECK evidence from preceding audit; preserved"
+}

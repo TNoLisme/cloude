@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.account.adapter.out.CommonAccountNumberProtectionAdapterTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:46:58.410Z" hostname="MacBook-Pro-3.local" time="0.019" originalXmlSha256="cdfedf365a1cd054cdba7b053d43582f5be5e40b88bad17f08a8856b4b979e0c">
+  <testcase name="masksWithTheApprovedWireFormatAndRejectsInvalidLast4()" classname="com.simulatedbank.banking.account.adapter.out.CommonAccountNumberProtectionAdapterTest" time="0.002" />
+  <testcase name="corruptCiphertextFailsClosedWithoutEchoingData()" classname="com.simulatedbank.banking.account.adapter.out.CommonAccountNumberProtectionAdapterTest" time="0.004" />
+  <testcase name="usesFreshIvPerEncryptionSoEqualNumbersProduceDifferentCiphertext()" classname="com.simulatedbank.banking.account.adapter.out.CommonAccountNumberProtectionAdapterTest" time="0.006" />
+  <testcase name="protectedNumberCarriesConsistentHashAndLast4AndDefensiveCiphertextCopy()" classname="com.simulatedbank.banking.account.adapter.out.CommonAccountNumberProtectionAdapterTest" time="0.001" />
+  <testcase name="blindIndexIsDeterministicKeyedHmacAndNeverUnkeyedSha256()" classname="com.simulatedbank.banking.account.adapter.out.CommonAccountNumberProtectionAdapterTest" time="0.001" />
+  <testcase name="encryptsWithAesGcmAndDecryptsOnlyWithMatchingKeyAndTag()" classname="com.simulatedbank.banking.account.adapter.out.CommonAccountNumberProtectionAdapterTest" time="0.0" />
+  <testcase name="normalizationIsStrictAndNeverStripsSpacesOrLeadingZeros()" classname="com.simulatedbank.banking.account.adapter.out.CommonAccountNumberProtectionAdapterTest" time="0.001" />
+  </testsuite>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:17:10.424Z" hostname="MacBook-Pro-3.local" time="0.039" originalXmlSha256="1421b76a2e74ed93bb6feb372ee303153095c1a51b21c72b906863da1a63981f">
+  <testcase name="idDestinationAndNullDescriptionAreAccepted()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.002" />
+  <testcase name="requiresExactDecimalStringPositiveAmountAndVnd()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.005" />
+  <testcase name="malformedAndTooLargeErrorsCarryNoField()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.001" />
+  <testcase name="validRequestDefaultsCurrencyTrimsDescriptionAndPreservesLeadingZeros()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.0" />
+  <testcase name="validationErrorsCarrySafeRelativeFieldPaths()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.001" />
+  <testcase name="rejectsBadIdsDestinationAndTypesWithoutLeakingInput()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.001" />
+  <testcase name="rejectsMissingInvalidOrMultipleIdempotencyHeaders()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.002" />
+  <testcase name="rejectsWrongShapeUnknownFieldsDuplicateKeysAndMultipleRoots()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.005" />
+  <testcase name="rejectsDescriptionControlsInvalidUnicodeAndExcessLength()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.002" />
+  <testcase name="sizeBoundIsByteBasedAndMalformedUtf8IsRejected()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.019" />
+  </testsuite>
