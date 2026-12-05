@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ApiError, createApiClient } from "../../../shared/api/client";
 import { isApiId } from "../../../shared/lib/id";
+import { purposeSchema } from "../../transfers/v1/transfer-purpose";
 import { isMoney, moneyToMinorUnits } from "../../../shared/lib/money";
 
 const instant = z.iso.datetime({ offset: true });
@@ -24,6 +25,7 @@ const common = z.object({
   status: z.enum(["PENDING", "COMPLETED", "FAILED"]),
   counterparty,
   description: z.string().nullable().optional(),
+  purposeCategory: purposeSchema.optional().default("UNKNOWN"),
   createdAt: instant,
   completedAt: instant.nullable().optional(),
 });

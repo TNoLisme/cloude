@@ -6,9 +6,11 @@ import type { AuthResponse } from "../../../shared/auth/contracts";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
 import {
   canExportAudit,
+  canReadAdvisoryAssessments,
   canReadStaffCustomerAccounts,
   canReadStaffCustomerProfile,
 } from "../../../shared/auth/feature-policy";
+import { AdvisoryAssessmentTracePanel } from "./AdvisoryAssessmentTracePanel";
 import { isApiId } from "../../../shared/lib/id";
 import { formatMoney } from "../../../shared/lib/money";
 import { Brand, Heading, Panel, date } from "../../../components/shared";
@@ -594,15 +596,18 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
       ["OPERATIONS", "ADMIN", "AUDITOR"].includes(role),
     );
   const mayAudit = mayFraud;
+  const mayAdvisory = canReadAdvisoryAssessments(user);
   const section = location.pathname.startsWith("/staff/customers")
     ? "customers"
     : location.pathname.startsWith("/staff/approvals")
       ? "approvals"
       : location.pathname === "/staff/risk"
         ? "risk"
-        : location.pathname.startsWith("/staff/audit")
-          ? "audit"
-          : "unknown";
+        : location.pathname.startsWith("/staff/advisory")
+          ? "advisory"
+          : location.pathname.startsWith("/staff/audit")
+            ? "audit"
+            : "unknown";
   return (
     <div className={styles.shell}>
       <aside className={styles.sidebar}>
@@ -621,6 +626,11 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
           {mayFraud && (
             <p>
               <Link to="/staff/risk">Cờ rủi ro</Link>
+            </p>
+          )}
+          {mayAdvisory && (
+            <p>
+              <Link to="/staff/advisory">Truy vết advisory</Link>
             </p>
           )}
           {mayAudit && (
@@ -648,12 +658,16 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
           {section === "risk" && mayFraud && (
             <FraudRead user={user} client={client} />
           )}
+          {section === "advisory" && mayAdvisory && (
+            <AdvisoryAssessmentTracePanel user={user} client={client} />
+          )}
           {section === "audit" && mayAudit && (
             <AuditRead user={user} client={client} ending={ending} />
           )}
           {((section === "customers" && !mayProfile && !mayAccounts) ||
             (section === "approvals" && !mayApprovals) ||
             (section === "risk" && !mayFraud) ||
+            (section === "advisory" && !mayAdvisory) ||
             (section === "audit" && !mayAudit) ||
             section === "unknown") && (
             <Alert

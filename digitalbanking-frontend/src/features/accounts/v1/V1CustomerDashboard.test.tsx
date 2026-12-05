@@ -39,38 +39,49 @@ it("reviews and submits the integrated M5 form once and shows an authoritative r
       ) => callback({}),
     },
   });
-  const fetcher = vi.fn<typeof fetch>().mockImplementation(async (url) => {
-    const path = String(url);
-    if (path === "/api/v1/accounts") return Response.json(accounts);
-    if (path.startsWith("/api/v1/limits")) return Response.json(limitsFixture);
-    if (path.endsWith("/resolve"))
-      return Response.json({
-        recipientName: "Nguyễn Văn An Fixture",
-        accountNumberMasked: "**** **** 0012",
-        accountNumberLast4: "0012",
-        correlationId: "fixture",
-      });
-    if (path === "/api/v1/transfers")
-      return Response.json(
-        {
-          reference: "TXN20261128ABCDEFGH",
-          status: "COMPLETED",
-          amount: "2000.00",
-          currency: "VND",
-          sourceAccount: account,
-          destinationAccount: {
-            ...account,
-            accountId: "3002",
-            accountNumberMasked: "**** **** 0012",
-            accountNumberLast4: "0012",
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockImplementation(async (url, options) => {
+      const path = String(url);
+      if (path === "/api/v1/accounts") return Response.json(accounts);
+      if (path.startsWith("/api/v1/limits"))
+        return Response.json(limitsFixture);
+      if (path.endsWith("/resolve"))
+        return Response.json({
+          recipientName: "Nguyễn Văn An Fixture",
+          accountNumberMasked: "**** **** 0012",
+          accountNumberLast4: "0012",
+          correlationId: "fixture",
+        });
+      if (path === "/api/v1/transfer-risk-assessment")
+        return new Promise((_resolve, reject) => {
+          options?.signal?.addEventListener(
+            "abort",
+            () => reject(new DOMException("Cancelled", "AbortError")),
+            { once: true },
+          );
+        });
+      if (path === "/api/v1/transfers")
+        return Response.json(
+          {
+            reference: "TXN20261128ABCDEFGH",
+            status: "COMPLETED",
+            amount: "2000.00",
+            currency: "VND",
+            sourceAccount: account,
+            destinationAccount: {
+              ...account,
+              accountId: "3002",
+              accountNumberMasked: "**** **** 0012",
+              accountNumberLast4: "0012",
+            },
+            createdAt: account.createdAt,
+            correlationId: "original-fixture",
           },
-          createdAt: account.createdAt,
-          correlationId: "original-fixture",
-        },
-        { status: 201 },
-      );
-    throw new Error("Unexpected test request");
-  });
+          { status: 201 },
+        );
+      throw new Error("Unexpected test request");
+    });
   const unmount = mount("/customer/transfers/new", fetcher);
   try {
     fireEvent.mouseDown(
@@ -101,12 +112,17 @@ it("reviews and submits the integrated M5 form once and shows an authoritative r
       expect((review as HTMLButtonElement).disabled).toBe(false),
     );
     fireEvent.click(review);
+    const advisory = fetcher.mock.calls.find(
+      ([url]) => String(url) === "/api/v1/transfer-risk-assessment",
+    );
+    expect(advisory?.[1]?.signal?.aborted).toBe(false);
     const confirm = screen.getByRole("button", {
       name: "Xác nhận chuyển tiền",
     });
     fireEvent.click(confirm);
     fireEvent.click(confirm);
     expect(await screen.findByText("Chuyển tiền thành công")).toBeTruthy();
+    expect(advisory?.[1]?.signal?.aborted).toBe(true);
     const posts = fetcher.mock.calls.filter(
       ([url]) => String(url) === "/api/v1/transfers",
     );

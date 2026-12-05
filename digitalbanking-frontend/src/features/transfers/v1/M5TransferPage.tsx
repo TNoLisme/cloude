@@ -13,7 +13,9 @@ import {
   type TransferInput,
 } from "./transfer-api";
 import { createTransferController } from "./transfer-controller";
+import { PreTransferAdvisoryPanel } from "./PreTransferAdvisoryPanel";
 import { transferRecovery } from "./transfer-recovery";
+import { purposeLabels, type TransferPurpose } from "./transfer-purpose";
 
 // FE owner approval, chat 28/11/2026. OTP continuation is not an error retry.
 export const M5_RETRY_POLICY = Object.freeze({
@@ -70,6 +72,8 @@ export function M5TransferPage({
   const [amount, setAmount] = useState("");
   const [amountTouched, setAmountTouched] = useState(false);
   const [description, setDescription] = useState("");
+  const [purposeCategory, setPurposeCategory] =
+    useState<TransferPurpose>("UNKNOWN");
   const [review, setReview] = useState<TransferInput>();
   const [otp, setOtp] = useState("");
   const accounts = useQuery({
@@ -98,6 +102,7 @@ export function M5TransferPage({
     amount,
     currency: "VND",
     description: description.trim(),
+    ...(purposeCategory === "UNKNOWN" ? {} : { purposeCategory }),
   });
   const ready =
     parsed.success &&
@@ -202,6 +207,19 @@ export function M5TransferPage({
                 onChange={(e) => setAmount(e.target.value)}
               />
             </Form.Item>
+            <label htmlFor="transfer-purpose">
+              Mục đích chuyển tiền (tùy chọn)
+            </label>
+            <Select
+              id="transfer-purpose"
+              value={purposeCategory}
+              disabled={!editing}
+              onChange={setPurposeCategory}
+              options={Object.entries(purposeLabels).map(([value, label]) => ({
+                value,
+                label,
+              }))}
+            />
             <label htmlFor="transfer-description">Nội dung</label>
             <Input
               id="transfer-description"
@@ -243,7 +261,11 @@ export function M5TransferPage({
               type="primary"
               disabled={!ready}
               onClick={() => {
-                if (parsed.success && ready) setReview(parsed.data);
+                if (parsed.success && ready)
+                  setReview({
+                    ...parsed.data,
+                    advisoryDraftId: crypto.randomUUID(),
+                  });
               }}
             >
               Xem lại giao dịch
@@ -286,7 +308,18 @@ export function M5TransferPage({
                     label: "Nội dung",
                     children: review.description,
                   },
+                  {
+                    key: "purpose",
+                    label: "Mục đích chuyển tiền",
+                    children:
+                      purposeLabels[review.purposeCategory ?? "UNKNOWN"],
+                  },
                 ]}
+              />
+              <PreTransferAdvisoryPanel
+                client={reader.client}
+                csrfToken={csrfToken}
+                draft={review}
               />
               <Button onClick={() => setReview(undefined)}>
                 Sửa thông tin
