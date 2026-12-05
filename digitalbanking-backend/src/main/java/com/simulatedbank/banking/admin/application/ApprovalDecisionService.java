@@ -142,6 +142,16 @@ public class ApprovalDecisionService {
         this.transaction = new TransactionTemplate(transactionManager);
     }
 
+    private com.simulatedbank.banking.account.api.AccountStatusCommand accounts;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    void accountProvider(
+            org.springframework.beans.factory.ObjectProvider<
+                            com.simulatedbank.banking.account.api.AccountStatusCommand>
+                    accounts) {
+        this.accounts = accounts.getIfUnique();
+    }
+
     private com.simulatedbank.banking.audit.api.RetentionHoldCommand retention;
     private com.simulatedbank.banking.audit.api.AuditModuleApi auditModule;
 
@@ -334,8 +344,8 @@ public class ApprovalDecisionService {
                         requestId,
                         applied == null ? null : applied.auditBeforeState(),
                         applied == null ? null : applied.auditAfterState()));
-        if (applied != null && applied.holdEvent() != null)
-            auditModule.recordInTransaction(applied.holdEvent());
+        if (applied != null && applied.providerEvent() != null)
+            auditModule.recordInTransaction(applied.providerEvent());
         return new DecisionResult(persisted, 200, body, false, command.decision());
     }
 
@@ -385,6 +395,48 @@ public class ApprovalDecisionService {
      */
     private AppliedChange applyApprovedChange(
             ApprovalRequest approval, long checkerId, String correlation, String requestId) {
+        if (approval.payload()
+                instanceof com.simulatedbank.banking.admin.domain.AccountStatusChangePayload p) {
+            if (accounts == null || auditModule == null)
+                throw new BankingBusinessException(ErrorCode.SERVICE_UNAVAILABLE);
+            var changed =
+                    accounts.apply(
+                            new com.simulatedbank.banking.account.api.AccountStatusCommand.Approved(
+                                    approval.approvalId(),
+                                    approval.makerId(),
+                                    checkerId,
+                                    p.accountId(),
+                                    p.previousStatus(),
+                                    p.status(),
+                                    p.reasonCode(),
+                                    p.expectedVersion()));
+            var event =
+                    new com.simulatedbank.banking.audit.api.AuditEvent(
+                            com.simulatedbank.banking.audit.api.AuditAction.ACCOUNT_STATUS_CHANGED,
+                            com.simulatedbank.banking.audit.api.AuditActorType.USER,
+                            checkerId,
+                            authorization.actorRole(),
+                            "ACCOUNT",
+                            Long.toString(changed.accountId()),
+                            Map.of("status", changed.previousStatus()),
+                            Map.of("status", changed.status(), "reasonCode", changed.reasonCode()),
+                            null,
+                            null,
+                            com.simulatedbank.banking.audit.api.AuditOutcome.SUCCESS,
+                            correlation,
+                            requestId,
+                            null,
+                            clock.instant());
+            return new AppliedChange(
+                    Map.of(
+                            "accountId",
+                            Long.toString(changed.accountId()),
+                            "status",
+                            changed.status()),
+                    null,
+                    null,
+                    event);
+        }
         if (approval.payload()
                 instanceof com.simulatedbank.banking.admin.domain.RetentionHoldPayload hold) {
             if (retention == null || auditModule == null)
@@ -512,7 +564,7 @@ public class ApprovalDecisionService {
             Map<String, Object> responseResult,
             Map<String, Object> auditBeforeState,
             Map<String, Object> auditAfterState,
-            com.simulatedbank.banking.audit.api.AuditEvent holdEvent) {
+            com.simulatedbank.banking.audit.api.AuditEvent providerEvent) {
         AppliedChange(
                 Map<String, Object> response,
                 Map<String, Object> before,

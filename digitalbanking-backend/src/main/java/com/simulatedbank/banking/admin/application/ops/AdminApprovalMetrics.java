@@ -2,22 +2,25 @@ package com.simulatedbank.banking.admin.application.ops;
 
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Tags;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicLong;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
+
 /**
  * BE-ADM-OPS-01: bounded Micrometer meters for the Admin Maker/Checker workflow.
  *
- * <p>BE-OBS-18 forbids unbounded label values. Every public method accepts only values from a fixed catalog and
- * silently ignores anything else, so a caller can never create a per-user/per-approval series. Metric recording
- * is telemetry only: a failure in Micrometer is caught and logged and can never change an approval decision.</p>
+ * <p>BE-OBS-18 forbids unbounded label values. Every public method accepts only values from a fixed
+ * catalog and silently ignores anything else, so a caller can never create a per-user/per-approval
+ * series. Metric recording is telemetry only: a failure in Micrometer is caught and logged and can
+ * never change an approval decision.
  */
 @Component
 @ConditionalOnProperty(name = "app.admin.enabled", havingValue = "true", matchIfMissing = true)
@@ -36,18 +39,33 @@ public final class AdminApprovalMetrics {
     static final String RECOVERY = "admin.approval.recovery";
     static final String STUCK = "admin.approval.stuck";
 
-    private static final Set<String> METRIC_NAMES = Set.of(
-            PROPOSALS, DECISIONS, PROCESSING_DURATION, PROVIDER_EXECUTIONS, PROVIDER_LATENCY,
-            VERSION_CONFLICTS, RETRY_ATTEMPTS, RETRY_EXHAUSTED, RECOVERY, STUCK);
+    private static final Set<String> METRIC_NAMES =
+            Set.of(
+                    PROPOSALS,
+                    DECISIONS,
+                    PROCESSING_DURATION,
+                    PROVIDER_EXECUTIONS,
+                    PROVIDER_LATENCY,
+                    VERSION_CONFLICTS,
+                    RETRY_ATTEMPTS,
+                    RETRY_EXHAUSTED,
+                    RECOVERY,
+                    STUCK);
 
-    private static final Set<String> REQUEST_TYPES = Set.of("LIMIT_CHANGE", "ROLE_CHANGE");
+    private static final Set<String> REQUEST_TYPES =
+            Set.of("LIMIT_CHANGE", "ROLE_CHANGE", "RETENTION_HOLD", "ACCOUNT_STATUS_CHANGE");
     private static final Set<String> DECISIONS_CATALOG = Set.of("APPROVE", "REJECT");
-    private static final Set<String> OUTCOMES = Set.of(
-            "SUCCESS", "FAILURE", "REJECTED", "REPLAYED", "CONFLICT", "EXHAUSTED", "ERROR");
+    private static final Set<String> OUTCOMES =
+            Set.of("SUCCESS", "FAILURE", "REJECTED", "REPLAYED", "CONFLICT", "EXHAUSTED", "ERROR");
     private static final Set<String> PROVIDERS = Set.of("IDENTITY", "LIMIT", "AUDIT");
-    private static final Set<String> OPERATIONS = Set.of(
-            "APPLY_ROLE_CHANGE", "APPLY_LIMIT_CHANGE", "RECORD_AUDIT",
-            "RECORD_IN_TRANSACTION", "RECORD_STANDALONE", "CONSUME_STEP_UP");
+    private static final Set<String> OPERATIONS =
+            Set.of(
+                    "APPLY_ROLE_CHANGE",
+                    "APPLY_LIMIT_CHANGE",
+                    "RECORD_AUDIT",
+                    "RECORD_IN_TRANSACTION",
+                    "RECORD_STANDALONE",
+                    "CONSUME_STEP_UP");
 
     private final MeterRegistry registry;
     private final Map<String, AtomicLong> stuckGauges = new ConcurrentHashMap<>();
@@ -64,20 +82,46 @@ public final class AdminApprovalMetrics {
     }
 
     public void decision(String requestType, String decision, String outcome, long nanos) {
-        if (!REQUEST_TYPES.contains(requestType) || !DECISIONS_CATALOG.contains(decision)
+        if (!REQUEST_TYPES.contains(requestType)
+                || !DECISIONS_CATALOG.contains(decision)
                 || !OUTCOMES.contains(outcome)) {
             return;
         }
         counter(DECISIONS, "request_type", requestType, "decision", decision, "outcome", outcome);
-        timer(PROCESSING_DURATION, nanos, "request_type", requestType, "decision", decision, "outcome", outcome);
+        timer(
+                PROCESSING_DURATION,
+                nanos,
+                "request_type",
+                requestType,
+                "decision",
+                decision,
+                "outcome",
+                outcome);
     }
 
     public void provider(String provider, String operation, String outcome, long nanos) {
-        if (!PROVIDERS.contains(provider) || !OPERATIONS.contains(operation) || !OUTCOMES.contains(outcome)) {
+        if (!PROVIDERS.contains(provider)
+                || !OPERATIONS.contains(operation)
+                || !OUTCOMES.contains(outcome)) {
             return;
         }
-        counter(PROVIDER_EXECUTIONS, "provider", provider, "operation", operation, "outcome", outcome);
-        timer(PROVIDER_LATENCY, nanos, "provider", provider, "operation", operation, "outcome", outcome);
+        counter(
+                PROVIDER_EXECUTIONS,
+                "provider",
+                provider,
+                "operation",
+                operation,
+                "outcome",
+                outcome);
+        timer(
+                PROVIDER_LATENCY,
+                nanos,
+                "provider",
+                provider,
+                "operation",
+                operation,
+                "outcome",
+                outcome);
     }
 
     public void versionConflict(String provider) {
@@ -114,19 +158,27 @@ public final class AdminApprovalMetrics {
         }
         long bounded = Math.max(0, count);
         try {
-            AtomicLong gauge = stuckGauges.computeIfAbsent(requestType, type -> {
-                AtomicLong value = new AtomicLong();
-                AtomicLong registered = registry.gauge(STUCK, Tags.of("request_type", type), value);
-                // Reuse the registry's gauge when another metrics instance registered it first.
-                return registered == null ? value : registered;
-            });
+            AtomicLong gauge =
+                    stuckGauges.computeIfAbsent(
+                            requestType,
+                            type -> {
+                                AtomicLong value = new AtomicLong();
+                                AtomicLong registered =
+                                        registry.gauge(STUCK, Tags.of("request_type", type), value);
+                                // Reuse the registry's gauge when another metrics instance
+                                // registered it first.
+                                return registered == null ? value : registered;
+                            });
             gauge.set(bounded);
         } catch (RuntimeException metricsFailure) {
             LOG.warn("ADMIN_METRIC_WRITE_FAILED meter={}", STUCK);
         }
     }
 
-    /** Base (dotted) meter names registered by this class; Prometheus rules derive the exported names. */
+    /**
+     * Base (dotted) meter names registered by this class; Prometheus rules derive the exported
+     * names.
+     */
     public static Set<String> metricNames() {
         return METRIC_NAMES;
     }

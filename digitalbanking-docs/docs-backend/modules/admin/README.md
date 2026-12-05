@@ -74,3 +74,8 @@ Các quyết định chưa được phân xử trong `docs-common` được gi�
 RETENTION_HOLD mở qua canonical approval/idempotency/OTP; RETENTION_POLICY_CHANGE vẫn đóng. Admin maker/checker không tự duyệt, provider Audit xác minh locked approval/payload/version và ghi C2 cuối. Staff UI có MaintenancePanel/RetentionDecision; C3 ở mọi gate mới.
 
 Hợp đồng/quyết định: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Evidence: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]]. Không có human sign-off hoặc merge/publish.
+
+
+## GO-LIVE / DEC-GOLIVE-001, V33
+
+Status transition+C2 đã được hiện thực bằng AccountStatusCommand (JDK-only API), AccountStatusService/JdbcAccountStatusStore và canonical Admin AccountStatusProposalService/ApprovalDecisionService. Operations/Admin+ACCOUNT_MANAGE, checker độc lập+CHECKER, OTP proposal/decision, idempotency. ACTIVE↔LOCKED; closure chỉ hai balances0, CLOSED terminal; status_version riêng chống stale/ABA. Row lock serialize với T2; rollback proof/approval/account/idempotency khi C2 lỗi. Contract hiện hành ở Modules contract/OpenAPI; các BLOCKED lịch sử về status transition được thay bằng implementation này, opening/provisioning ngoài phạm vi vẫn không được tự mở. Gate account-status-04:70/70 (lifecycle/architecture/migration/domain/OpenAPI), full release/browser còn chờ gate cuối. Admin failure attempts/recovery read-only/metric allowlist gồm RETENTION_HOLD và ACCOUNT_STATUS_CHANGE, không tự apply pending request.

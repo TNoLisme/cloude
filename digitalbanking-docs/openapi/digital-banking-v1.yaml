@@ -1960,6 +1960,108 @@ paths:
           $ref: '#/components/responses/InternalServerError'
         '503':
           $ref: '#/components/responses/ServiceUnavailable'
+  /admin/accounts/{accountId}/status:
+    post:
+      tags:
+        - Approval
+      operationId: proposeAccountStatus
+      summary: Đề nghị khóa, mở khóa hoặc đóng tài khoản qua maker-checker
+      description: >-
+        Operations/Admin + ACCOUNT_MANAGE. OTP SENSITIVE_ACTION bind actor/status snapshot/version/key.
+        ACTIVE↔LOCKED; ACTIVE/LOCKED→CLOSED chỉ khi hai số dư0 lúc apply; CLOSED terminal.
+        Cùng trạng thái/stale409 ROLE_CONFLICT. 428 không tạo approval;201 PENDING chưa thay status.
+      parameters:
+        - in: path
+          name: accountId
+          required: true
+          schema:
+            $ref: '#/components/schemas/ID'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/StepUpChallenge'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountStatusChangeRequest'
+      responses:
+        '201':
+          description: Thao tác thành công theo contract FINAL.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalSummary'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /admin/account-status/{id}/approve:
+    post:
+      tags:
+        - Approval
+      operationId: decideAccountStatus
+      summary: Checker duyệt/từ chối thay đổi trạng thái tài khoản
+      description: >-
+        Operations/Admin + ACCOUNT_MANAGE + CHECKER, khác maker. OTP và idempotency dùng canonical
+        Admin workflow. APPROVE khóa Account row, recheck version/transition/zero balances, tăng status_version,
+        APPLIED + C2 nguyên tử; REJECT không đổi Account. Audit/proof/provider lỗi rollback toàn bộ.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/ID'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/StepUpChallenge'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LimitApprovalRequest'
+      responses:
+        '200':
+          description: Thao tác thành công theo contract FINAL.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /admin/retention/holds:
     get:
       tags:
@@ -2973,7 +3075,7 @@ components:
       enum: [ALLOW, BLOCK, ESCALATE, CLOSE]
     ApprovalRequestType:
       type: string
-      enum: [LIMIT_CHANGE, ROLE_CHANGE, RETENTION_HOLD]
+      enum: [LIMIT_CHANGE, ROLE_CHANGE, RETENTION_HOLD, ACCOUNT_STATUS_CHANGE]
     ApprovalStatus:
       type: string
       enum: [PENDING, APPROVED, REJECTED, APPLIED, CANCELLED]
@@ -3164,6 +3266,16 @@ components:
           pattern: ^(0|[1-9][0-9]{0,18})$
         dryRun:
           type: boolean
+    AccountStatusChangeRequest:
+      type: object
+      additionalProperties: false
+      required: [status, reasonCode]
+      properties:
+        status:
+          $ref: '#/components/schemas/AccountStatus'
+        reasonCode:
+          type: string
+          enum: [SECURITY_REVIEW, CUSTOMER_REQUEST, OPERATIONS]
     RetentionHoldRequest:
       type: object
       additionalProperties: false

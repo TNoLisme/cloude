@@ -1,9 +1,9 @@
 package com.simulatedbank.banking.audit.api;
 
 /**
- * Stable audit action catalog (design/01 §5.3). Action codes never change meaning; every new action must be
- * versioned in the catalog and covered by tests. The criticality class is a property of the action, not of the
- * caller, so a consumer cannot downgrade a C2 event to a best-effort write.
+ * Stable audit action catalog (design/01 §5.3). Action codes never change meaning; every new action
+ * must be versioned in the catalog and covered by tests. The criticality class is a property of the
+ * action, not of the caller, so a consumer cannot downgrade a C2 event to a best-effort write.
  */
 public enum AuditAction {
     AUTH_LOGIN_SUCCESS(AuditClass.C2),
@@ -30,6 +30,9 @@ public enum AuditAction {
     ROLE_CHANGE_APPROVED(AuditClass.C2),
     ROLE_CHANGE_REJECTED(AuditClass.C2),
     ACCOUNT_STATUS_CHANGED(AuditClass.C2),
+    ACCOUNT_STATUS_REQUESTED(AuditClass.C2),
+    ACCOUNT_STATUS_APPROVED(AuditClass.C2),
+    ACCOUNT_STATUS_REJECTED(AuditClass.C2),
     CUSTOMER_STATUS_CHANGED(AuditClass.C2),
     CUSTOMER_NATIONAL_ID_CHANGED(AuditClass.C2),
     FRAUD_FLAG_CREATED(AuditClass.C2),

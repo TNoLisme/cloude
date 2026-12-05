@@ -753,6 +753,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/accounts/{accountId}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Đề nghị khóa, mở khóa hoặc đóng tài khoản qua maker-checker
+         * @description Operations/Admin + ACCOUNT_MANAGE. OTP SENSITIVE_ACTION bind actor/status snapshot/version/key. ACTIVE↔LOCKED; ACTIVE/LOCKED→CLOSED chỉ khi hai số dư0 lúc apply; CLOSED terminal. Cùng trạng thái/stale409 ROLE_CONFLICT. 428 không tạo approval;201 PENDING chưa thay status.
+         */
+        post: operations["proposeAccountStatus"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/account-status/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Checker duyệt/từ chối thay đổi trạng thái tài khoản
+         * @description Operations/Admin + ACCOUNT_MANAGE + CHECKER, khác maker. OTP và idempotency dùng canonical Admin workflow. APPROVE khóa Account row, recheck version/transition/zero balances, tăng status_version, APPLIED + C2 nguyên tử; REJECT không đổi Account. Audit/proof/provider lỗi rollback toàn bộ.
+         */
+        post: operations["decideAccountStatus"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/retention/holds": {
         parameters: {
             query?: never;
@@ -954,7 +994,7 @@ export interface components {
         /** @enum {string} */
         FraudDecision: "ALLOW" | "BLOCK" | "ESCALATE" | "CLOSE";
         /** @enum {string} */
-        ApprovalRequestType: "LIMIT_CHANGE" | "ROLE_CHANGE" | "RETENTION_HOLD";
+        ApprovalRequestType: "LIMIT_CHANGE" | "ROLE_CHANGE" | "RETENTION_HOLD" | "ACCOUNT_STATUS_CHANGE";
         /** @enum {string} */
         ApprovalStatus: "PENDING" | "APPROVED" | "REJECTED" | "APPLIED" | "CANCELLED";
         /** @enum {string} */
@@ -1007,6 +1047,11 @@ export interface components {
             applied: number;
             nextCustomerId: string;
             dryRun: boolean;
+        };
+        AccountStatusChangeRequest: {
+            status: components["schemas"]["AccountStatus"];
+            /** @enum {string} */
+            reasonCode: "SECURITY_REVIEW" | "CUSTOMER_REQUEST" | "OPERATIONS";
         };
         RetentionHoldRequest: {
             /** @enum {string} */
@@ -3287,6 +3332,94 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DefaultLimitBackfillResult"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    proposeAccountStatus: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+                /** @description Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255 ký tự, pattern hợp lệ, không chứa PII. Admin scope là actor + operation + resource (empty resource cho proposal, approvalId cho decision); cùng key + cùng canonical hash replay response gốc, khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là 409 IDEMPOTENCY_IN_PROGRESS. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                /** @description challengeId đã VERIFIED; bắt buộc sau 428 cho hành động nhạy cảm */
+                "X-Step-Up-Challenge"?: components["parameters"]["StepUpChallenge"];
+            };
+            path: {
+                accountId: components["schemas"]["ID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountStatusChangeRequest"];
+            };
+        };
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalSummary"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    decideAccountStatus: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+                /** @description Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255 ký tự, pattern hợp lệ, không chứa PII. Admin scope là actor + operation + resource (empty resource cho proposal, approvalId cho decision); cùng key + cùng canonical hash replay response gốc, khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là 409 IDEMPOTENCY_IN_PROGRESS. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                /** @description challengeId đã VERIFIED; bắt buộc sau 428 cho hành động nhạy cảm */
+                "X-Step-Up-Challenge"?: components["parameters"]["StepUpChallenge"];
+            };
+            path: {
+                id: components["schemas"]["ID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LimitApprovalRequest"];
+            };
+        };
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalDetail"];
                 };
             };
             400: components["responses"]["BadRequest"];
