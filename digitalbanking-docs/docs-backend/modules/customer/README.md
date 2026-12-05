@@ -27,3 +27,8 @@ Customer sở hữu `banking.customer`, PII hồ sơ và masked customer project
 CustomerPiiService.create(ACTIVE) và CustomerLifecycle.activate đồng bộ default+C2; CustomerActivationPolicy do Limit implement. Có REST Admin activate, recent MFA và CUSTOMER_MANAGE; test fault rollback/atomicity/concurrency ở FINAL-FIX.
 
 Hợp đồng/quyết định: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Evidence: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]]. Không có human sign-off hoặc merge/publish.
+
+
+## GO-LIVE — 05/12/2026
+
+GO-LIVE / DEC-GOLIVE-002: Auditor được CUSTOMER_READ cho masked exact-ID theo SRS; Operations/Admin/Auditor cùng single-bank read scope, không full PII. Khách hàng và snapshot trộn CUSTOMER/staff vẫn bị chặn. Search phone/name ngoài phạm vi release đầu, thay các open issue chờ quyền search; không tạo bulk lookup PII.

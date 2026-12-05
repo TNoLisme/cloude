@@ -95,6 +95,9 @@ public class SecurityFilterChainConfig {
                                 .access(AuthorizationManagers.allOf(AuthorityAuthorizationManager.hasRole("AUDITOR"),
                                         AuthorityAuthorizationManager.hasAuthority("AUDIT_EXPORT")))
                         .requestMatchers(HttpMethod.GET, "/api/v1/audit", "/api/v1/audit/*").hasAuthority("AUDIT_READ")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/admin/users")
+                                .access(AuthorizationManagers.allOf(AuthorityAuthorizationManager.hasRole("ADMIN"),
+                                        AuthorityAuthorizationManager.hasAuthority("ROLE_MANAGE")))
                         .requestMatchers(HttpMethod.GET, "/api/v1/admin/customers/*/accounts").hasAuthority("ACCOUNT_READ")
                         .requestMatchers(HttpMethod.GET, "/api/v1/admin/customers/*").hasAuthority("CUSTOMER_READ")
                         .requestMatchers(HttpMethod.POST, "/api/v1/admin/customers/*/activate")

@@ -307,7 +307,7 @@ class SessionCustomerAccountReadPostgreSqlIntegrationTest {
         String self = session(owner.userId());
         Map<String, Object> before = businessSnapshot();
 
-        for (String roleToken : List.of(ops, admin)) {
+        for (String roleToken : List.of(ops, admin, audit)) {
             JsonNode staffProfile = get(target, roleToken, "int03-t01-staff").ok();
             assertThat(staffProfile.path("fullName").asText()).isEqualTo("L*** E***");
             assertThat(staffProfile.path("phoneMasked").asText()).isEqualTo("********123");
@@ -323,9 +323,9 @@ class SessionCustomerAccountReadPostgreSqlIntegrationTest {
             assertMaskedAccount(result.path("items").get(0), locked, "4321", "LOCKED");
         }
 
-        Reply deniedAudit = get(target, audit, "int03-t01-auditor");
-        deniedAudit.problem(403, "AUTH_FORBIDDEN");
-        assertDeny(deniedAudit, auditor, "AUDITOR", "CUSTOMER", owner.customerId());
+        JsonNode auditorProfile = get(target, audit, "int03-t01-auditor").ok();
+        assertThat(auditorProfile.path("customerId").asText()).isEqualTo(Long.toString(owner.customerId()));
+        assertThat(auditorProfile.toString()).doesNotContain("_enc", "password");
         get(target, self, "int03-t01-self-to-staff").problem(403, "AUTH_FORBIDDEN");
         get(target, noRole, "int03-t01-no-permission").problem(403, "AUTH_FORBIDDEN");
         get("/admin/customers/" + MISSING_ID, noRole, "int03-t01-no-enumeration").problem(403, "AUTH_FORBIDDEN");

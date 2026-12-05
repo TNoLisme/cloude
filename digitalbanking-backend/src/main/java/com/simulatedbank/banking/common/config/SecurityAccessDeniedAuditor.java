@@ -41,6 +41,7 @@ public class SecurityAccessDeniedAuditor {
     /** Bảng ánh xạ đóng: tài nguyên REST → `entity_type` theo design/01 §6.3. */
     private static final Map<String, String> ENTITY_TYPES = Map.ofEntries(
             Map.entry("customers", "CUSTOMER"),
+            Map.entry("users", "APP_USER"),
             Map.entry("accounts", "ACCOUNT"),
             Map.entry("transfers", "TRANSFER"),
             Map.entry("transactions", "TRANSFER"),
@@ -177,6 +178,7 @@ public class SecurityAccessDeniedAuditor {
             return null;
         }
         if ("/api/v1/limits".equals(path)) return new String[] {"LIMIT_CONFIG", null};
+        if ("/api/v1/admin/users".equals(path)) return new String[] {"APP_USER", null};
         if ("/api/v1/fraud-flags".equals(path)) return new String[] {"FRAUD_FLAG", null};
         if ("/api/v1/admin/approvals".equals(path)) return new String[] {"APPROVAL_REQUEST", null};
         if ("/api/v1/audit".equals(path) || "/api/v1/audit/export".equals(path))

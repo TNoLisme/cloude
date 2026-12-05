@@ -398,8 +398,8 @@ class IdentitySecurityIntegrationTest {
         assertThat(customerAudit.status()).isEqualTo(403);
         assertThat(problemCode(customerAudit)).isEqualTo("AUTH_FORBIDDEN");
 
-        // AUDITOR có AUDIT_READ nhưng không có CUSTOMER_READ → /api/v1/admin/customers/* bị chặn.
-        HttpResult auditorCustomers = send("GET", "/api/v1/admin/customers/1", auditor.cookie(), Map.of(), null);
+        // Auditor masked profile is allowed by DEC-GOLIVE-002; the Admin staff directory remains forbidden.
+        HttpResult auditorCustomers = send("GET", "/api/v1/admin/users", auditor.cookie(), Map.of(), null);
         assertThat(auditorCustomers.status()).isEqualTo(403);
         assertThat(problemCode(auditorCustomers)).isEqualTo("AUTH_FORBIDDEN");
     }

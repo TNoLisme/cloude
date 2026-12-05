@@ -39,3 +39,8 @@ VP-23 kiểm BRL-003 trên PostgreSQL và HTTP QA. Hai lần khóa đầu dùng 
 FINAL bổ sung production enrollment + owner list/revoke và expiry30 ngày; native PIN/sinh trắc dùng Yubico WebAuthn, strict UV/origin, session-bound ceremony2 phút, max8 trust. Raw passcode cũ vẫn fail-closed. Xem FINAL contract và evidence thay cho trạng thái enrollment chưa có ở báo cáo cũ.
 
 Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].
+
+
+## GO-LIVE — 05/12/2026
+
+GO-LIVE / DEC-GOLIVE-002: Identity cung cấp GET /admin/users cho ADMIN+ROLE_MANAGE, keyset after/size1..50, active STAFF, không self/CUSTOMER-role, chỉ userId/roleCodes/privilegeCodes/version. Không username/contact/full PII. Role provider vẫn recheck actor/target/type/version dưới lock và revoke session khi apply. Auditor được CUSTOMER_READ theo SRS, single-bank masked exact-ID. Kết quả runtime ở evidence GO-LIVE; không suy directory snapshot thành quyền write.

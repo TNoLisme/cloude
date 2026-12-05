@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Digital Banking API
-  version: 1.3.0
+  version: 1.4.0
   summary: Hợp đồng API MVP cho Digital Banking
   description: >-
     Hợp đồng máy đọc được của Digital Banking MVP. Tài liệu ngữ nghĩa và quy tắc
@@ -2208,6 +2208,48 @@ paths:
         '503':
           $ref: '#/components/responses/ServiceUnavailable'
 
+  /admin/users:
+    get:
+      tags:
+        - Role
+      operationId: listStaffDirectory
+      summary: Eligible staff targets without PII
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - in: query
+          name: after
+          schema:
+            type: string
+            pattern: '^(0|[1-9][0-9]{0,18})$'
+            default: '0'
+            description: Canonical decimal cursor, at most 9223372036854775807; never parse as a JavaScript number.
+        - in: query
+          name: size
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: Active eligible staff; server-controlled keyset page
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffDirectoryPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
 components:
   securitySchemes:
     sessionCookie:
@@ -2704,6 +2746,52 @@ components:
           schema:
             $ref: '#/components/schemas/Problem'
   schemas:
+    StaffDirectoryEntry:
+      type: object
+      additionalProperties: false
+      required:
+        - userId
+        - roleCodes
+        - privilegeCodes
+        - version
+      properties:
+        userId:
+          $ref: '#/components/schemas/ID'
+        roleCodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoleCode'
+        privilegeCodes:
+          type: array
+          items:
+            type: string
+            enum:
+              - CHECKER
+        version:
+          type: integer
+          format: int64
+          minimum: 0
+    StaffDirectoryPage:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - hasMore
+        - nextAfter
+      properties:
+        items:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/StaffDirectoryEntry'
+        hasMore:
+          type: boolean
+        nextAfter:
+          type:
+            - string
+            - 'null'
+          pattern: ^[1-9][0-9]{0,18}$
+
     ID:
       type: string
       pattern: '^[1-9][0-9]{0,18}$'
