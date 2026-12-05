@@ -219,3 +219,8 @@ Backend `.env` local/ignored của project banking-qa-m5 phải có `APP_CORS_AL
 2. Tra cứu một reference có dữ liệu tổng hợp. Chọn **Xuất nhật ký**, kiểm reference hiển thị trong hộp xác nhận, chọn CSV hoặc JSONL rồi bấm **Tải tệp**. Kiểm trình duyệt nhận attachment đúng phần mở rộng và file có bản ghi trong phạm vi.
 3. Đặt giới hạn 1 với bộ lọc khớp ít nhất hai bản ghi để kiểm hướng dẫn 413. Mở lại bằng `qa-admin` để kiểm nút xuất không xuất hiện. Nếu BE trả 429, chờ đến mốc hiển thị theo `Retry-After` rồi thử lại.
 4. Từ thư mục backend, `node scripts/qa-m6-audit-export.mjs <reference-QA>` kiểm CSV/JSONL, hash C2, 413/400 và Admin 403 qua API. Mỗi lần chạy dùng hạn mức xuất của user QA. [Phiếu M6 run-02](../evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md).
+
+
+## GO-LIVE security dependencies — 05/12/2026
+
+React Router DOM7.18.5 là pin runtime hiện hành thay7.6.2, cùng React Router7.18.5; Node22/pnpm10 giữ nguyên. Native production audit và full frontend6 gate279/279 đạt sau cập nhật. Nguồn upstream: [release notes](https://github.com/remix-run/react-router/releases/tag/react-router%407.18.5). Lockfile được pnpm sinh, không sửa tay; full browser/contract trên bản cuối ở evidence GO-LIVE. Các cập nhật toolchain khác được ghi trong commit/evidence tương ứng, không coi production audit là audit toàn dev graph.
