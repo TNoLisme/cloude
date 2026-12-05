@@ -236,11 +236,15 @@ try {
       SELECT jsonb_build_object('primary',NOT pg_is_in_recovery(),'timezone',current_setting('TimeZone'),
         'version',current_setting('server_version'),
         'flyway',(SELECT max(version::int) FROM banking.flyway_schema_history WHERE success),
+        'successfulMigrations',(SELECT count(*) FROM banking.flyway_schema_history WHERE success AND version IS NOT NULL),
         'emailFixtures',(SELECT count(email_enc) FROM banking.customer),
         'nationalIdColumnPresent',EXISTS(SELECT 1 FROM information_schema.columns
-          WHERE table_schema='banking' AND table_name='customer' AND column_name='national_id_enc'));
+          WHERE table_schema='banking' AND table_name='customer' AND column_name='national_id_enc'),
+        'accountStatusVersionColumnPresent',EXISTS(SELECT 1 FROM information_schema.columns
+          WHERE table_schema='banking' AND table_name='account' AND column_name='status_version'));
       COMMIT;`));
-    assert(report.database.primary && report.database.flyway === 27);
+    assert(report.database.primary && report.database.flyway === 33 && report.database.successfulMigrations === 33);
+    assert(report.database.nationalIdColumnPresent && report.database.accountStatusVersionColumnPresent);
     record("HTTPS ingress", { protocols: ["TLSv1.2", "TLSv1.3"], redirectStatus: 308, privatePorts: true,
       proxyOverwritesForwarded: true, appForwardingDisabled: true, cors: [200, 403], leafFingerprint: cert.fingerprint256,
       rejectedProtocols: ["TLSv1", "TLSv1.1"], rejectedCipher: "ECDHE-RSA-AES128-SHA256", securityHeaders: true });
