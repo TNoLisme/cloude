@@ -15,7 +15,10 @@ import {
   type V2Session,
 } from "./AuthScreens";
 import type { AuthResponse } from "../../../shared/auth/contracts";
-import { canOpenCustomerDashboard } from "../../../shared/auth/feature-policy";
+import {
+  canOpenCustomerDashboard,
+  canOpenStaffWorkspace,
+} from "../../../shared/auth/feature-policy";
 
 export const v2PreviewPath = (path: string) => `${path}?authPreview=v2`;
 export function V2AuthFlow({
@@ -23,6 +26,10 @@ export function V2AuthFlow({
   renderAuthenticated,
   renderFrame,
   customerDashboard = false,
+  staffDashboard = false,
+  securitySettings = false,
+  renderLogin,
+  pathFor = v2PreviewPath,
 }: {
   session: V2Session;
   renderAuthenticated: (
@@ -32,6 +39,10 @@ export function V2AuthFlow({
   ) => ReactNode;
   renderFrame?: (content: ReactNode) => ReactNode;
   customerDashboard?: boolean;
+  staffDashboard?: boolean;
+  securitySettings?: boolean;
+  renderLogin?: (session: V2Session) => ReactNode;
+  pathFor?: (path: string) => string;
 }) {
   const state = useSyncExternalStore(
     session.subscribe,
@@ -50,6 +61,8 @@ export function V2AuthFlow({
     customerDashboard &&
     !!state.auth &&
     canOpenCustomerDashboard(state.auth.user);
+  const isStaff =
+    staffDashboard && !!state.auth && canOpenStaffWorkspace(state.auth.user);
   const mounted = useRef(true);
   const bootTicket = useRef(0);
   const bootstrap = useCallback(async () => {
@@ -94,7 +107,11 @@ export function V2AuthFlow({
       state.phase === "authenticated"
         ? isCustomer
           ? "/customer"
-          : "/workspace"
+          : isStaff
+            ? state.auth?.user.roles.includes("AUDITOR")
+              ? "/staff/audit"
+              : "/staff/approvals"
+            : "/workspace"
         : state.phase === "challenge"
           ? "/auth/challenge"
           : "/login";
@@ -104,21 +121,56 @@ export function V2AuthFlow({
       /^\/customer\/accounts\/[^/]+$/.test(location.pathname) ||
       location.pathname === "/customer/history" ||
       location.pathname === "/customer/limits" ||
+      (customerDashboard &&
+        pathFor("/customer") === "/customer" &&
+        location.pathname === "/customer/transfers/new") ||
+      (customerDashboard &&
+        pathFor("/customer") === "/customer" &&
+        location.pathname === "/customer/transfers/recovery") ||
       /^\/customer\/history\/[^/]+$/.test(location.pathname);
-    if (location.pathname !== target && !(isCustomer && customerPath)) {
+    const staffLookupPath =
+      pathFor("/staff/customers") === "/staff/customers" &&
+      (location.pathname === "/staff/transactions" ||
+        /^\/staff\/transactions\/[^/]+$/.test(location.pathname) ||
+        location.pathname === "/staff/accounts" ||
+        /^\/staff\/accounts\/[^/]+$/.test(location.pathname));
+    const staffPath =
+      staffLookupPath ||
+      location.pathname === "/staff/customers" ||
+      /^\/staff\/customers\/[^/]+$/.test(location.pathname) ||
+      location.pathname === "/staff/approvals" ||
+      /^\/staff\/approvals\/[^/]+$/.test(location.pathname) ||
+      location.pathname === "/staff/risk" ||
+      location.pathname === "/staff/audit" ||
+      /^\/staff\/audit\/[^/]+$/.test(location.pathname);
+    if (
+      location.pathname !== target &&
+      !(isCustomer && customerPath) &&
+      !(isStaff && staffPath) &&
+      !(
+        state.phase === "authenticated" &&
+        securitySettings &&
+        location.pathname === "/security/passcode"
+      )
+    ) {
       if (location.pathname === "/auth/challenge" && target === "/login")
         setNotice(
           "Yêu cầu xác minh không còn hiệu lực trên trang này. Vui lòng đăng nhập lại.",
         );
-      void navigate(v2PreviewPath(target), { replace: true });
+      void navigate(pathFor(target), { replace: true });
     }
   }, [
     state.phase,
+    customerDashboard,
+    securitySettings,
+    state.auth?.user.roles,
     isCustomer,
+    isStaff,
     booting,
     bootError,
     location.pathname,
     navigate,
+    pathFor,
   ]);
   useEffect(() => {
     document.querySelector<HTMLElement>("h1")?.focus();
@@ -175,7 +227,7 @@ export function V2AuthFlow({
               onClick={() => {
                 session.restartLogin();
                 setBootError(null);
-                void navigate(v2PreviewPath("/login"), { replace: true });
+                void navigate(pathFor("/login"), { replace: true });
               }}
             >
               Đến đăng nhập
@@ -205,7 +257,11 @@ export function V2AuthFlow({
         <V2ChallengeForm session={session} response={state.challenge} />
       ) : (
         <>
-          <V2LoginForm session={session} />
+          {renderLogin ? (
+            renderLogin(session)
+          ) : (
+            <V2LoginForm session={session} />
+          )}
           <Button
             className="spaced"
             type="link"
@@ -217,5 +273,5 @@ export function V2AuthFlow({
       )}
     </>
   );
-  return isCustomer || !renderFrame ? content : renderFrame(content);
+  return isCustomer || isStaff || !renderFrame ? content : renderFrame(content);
 }

@@ -1,0 +1,87 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+.setupGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+  align-items: start;
+}
+.securityNote {
+  padding: 28px;
+  background: var(--color-primary-subtle);
+  border-radius: 16px;
+}
+.securityNote h2 {
+  font-size: 20px;
+  margin-bottom: 24px;
+}
+.securityNote p {
+  font-size: 14px;
+  margin: 16px 0;
+}
+.page > :global(.panel) {
+  margin: 24px 0;
+}
+.devices li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.devices li > strong {
+  flex-basis: 100%;
+}
+.devices li :global(.ant-btn) {
+  margin-left: auto;
+}
+@media (max-width: 900px) {
+  .setupGrid {
+    grid-template-columns: 1fr;
+  }
+}
+.login {
+  display: grid;
+  gap: var(--space-3);
+  margin: 24px 0 12px;
+}
+.login > label {
+  font-weight: 600;
+}
+.login > button {
+  margin-top: var(--space-3);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 20px 0;
+}
+.field {
+  display: block;
+  margin: 16px 0;
+}
+.field > span:first-child {
+  display: block;
+  margin-bottom: var(--space-2);
+}
+.devices {
+  list-style: none;
+  padding: 0;
+}
+.devices li {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.devices p {
+  margin: 6px 0;
+  color: var(--color-text-secondary);
+}
+@media (max-width: 600px) {
+  .page {
+    padding: 24px 16px;
+  }
+}

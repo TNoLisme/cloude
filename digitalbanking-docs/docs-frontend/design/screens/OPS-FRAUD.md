@@ -1,5 +1,9 @@
 # OPS-FRAUD — Cờ rủi ro
 
+> M6 v1 ngày 29/11/2026: `/staff/risk` nối POST thẩm định theo DEC-INT-026. Operations có nút mở modal trên cờ `OPEN` hoặc `UNDER_REVIEW`. Modal hiển thị ID và reference, chọn ALLOW/BLOCK/ESCALATE/CLOSE, mô tả tác động và ghi chú tùy chọn. Kết quả read-only gồm quyết định, người và thời điểm thẩm định. Sau 409 hoặc kết quả không rõ, dùng thao tác đối chiếu theo reference và đúng flagId. [M6 run-03](../../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-03.md).
+
+> M7 v1 áp dụng điều hướng xuống dòng và giữ nội dung trong viewport nhỏ theo shell staff. Kiểm chứng Chrome tại [M7 run-01](../../evidence/FE-REL-V1-M7/2026-11-29-c1092cc/run-01.md).
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Phiên bản / ngày | 1.0 / 09/11/2026 |
@@ -78,3 +82,12 @@ Route demo `/staff/risk?fraudPreview=v2` là preview staff độc lập với d�
 ## Bổ sung preview ngày 13/11/2026 — được duyệt UI/mock ngày 14/11/2026
 
 Source tham chiếu đã được khôi phục tại digitalbanking-frontend. Màn này có thể mở qua thanh Preview UI; APP-BOOTSTRAP dùng trạng thái Khôi phục phiên. Khung preview tại src/mocks/PreviewShell.tsx, adapter tại src/mocks/legacy-preview.ts. Đây là fixture chỉ xem được người phụ trách FE cho phép ngày 13/11/2026; thao tác thiếu contract bị khóa, không thay đặc tả nghiệp vụ đích. Các trạng thái sâu của form register/recovery/PIN chưa được mô phỏng. Task FE-FND-02-MOCK được người phụ trách FE duyệt UI/mock trong chat ngày 14/11/2026; nhiệm vụ đồng bộ contract và tích hợp vẫn mở; bằng chứng và giới hạn ở [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-MOCK/2026-11-13-c1760f1/run-01.md]].
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Shell staff có NavLink/active/skip link và contrast; primitive/token dùng chung, giữ quyền review/quyết định và response server. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+Risk/review form giữ actor/privilege/reviewDenied/unknown guard và audit behavior. Chỉ shell trắng, cards/control/type/focus scoped mới; không đổi điều kiện enable action hoặc thêm thông tin chưa allowlist. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.

@@ -2,16 +2,43 @@ import { createRoot } from "react-dom/client";
 import { ConfigProvider } from "antd";
 import viVN from "antd/locale/vi_VN";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { App } from "./app/App";
 import { queryClient } from "./app/query";
 import "./styles.css";
+import { applyDesignTokens, bankingTheme } from "./shared/ui/theme";
 
 async function mount() {
+  applyDesignTokens(document.documentElement);
   const mock =
     import.meta.env.DEV && import.meta.env.VITE_ENABLE_MOCKS === "true";
+  // Switching from dev:mock to dev:api on the same origin must not leave an
+  // already controlling MSW worker between this entry and the real backend.
+  if (!mock && import.meta.env.DEV && "serviceWorker" in navigator) {
+    const registrations = await navigator.serviceWorker.getRegistrations();
+    const stale = registrations.filter((registration) =>
+      registration.active?.scriptURL.endsWith("/mockServiceWorker.js"),
+    );
+    await Promise.all(stale.map((registration) => registration.unregister()));
+    if (
+      navigator.serviceWorker.controller?.scriptURL.endsWith(
+        "/mockServiceWorker.js",
+      )
+    ) {
+      location.reload();
+      return;
+    }
+  }
+  const uiuxPreview =
+    mock && new URLSearchParams(location.search).get("uiuxPreview") === "v1"
+      ? await import("./mocks/UIUXPreview")
+      : null;
   const customerPreview =
     mock && new URLSearchParams(location.search).get("customerPreview") === "v2"
       ? await import("./mocks/CustomerPreview")
+      : null;
+  const makerCheckerPreview =
+    mock &&
+    new URLSearchParams(location.search).get("makerCheckerPreview") === "v1"
+      ? await import("./mocks/MakerCheckerPreview")
       : null;
   const approvalPreview =
     mock && new URLSearchParams(location.search).get("approvalPreview") === "v2"
@@ -43,7 +70,9 @@ async function mount() {
       : null;
   const Preview =
     mock &&
+    !uiuxPreview &&
     !authPreview &&
+    !makerCheckerPreview &&
     !customerPreview &&
     !approvalPreview &&
     !rolePreview &&
@@ -56,7 +85,10 @@ async function mount() {
   if (mock) {
     const { startMocks } = await import("./mocks/browser");
     await startMocks();
-    if (rolePreview) rolePreview.prepareRolePreview();
+    if (uiuxPreview) uiuxPreview.prepareUIUXPreview();
+    else if (makerCheckerPreview)
+      makerCheckerPreview.prepareMakerCheckerPreview();
+    else if (rolePreview) rolePreview.prepareRolePreview();
     else if (fraudPreview) fraudPreview.prepareFraudPreview();
     else if (auditPreview) auditPreview.prepareAuditPreview();
     else if (transferPreview) transferPreview.prepareTransferPreview();
@@ -67,7 +99,15 @@ async function mount() {
     else if (authPreview) authPreview.prepareV2AuthPreview();
     else (await import("./mocks/handlers")).selectPreviewSession();
   }
-  const app = rolePreview ? (
+  const LegacyApp = Preview ? (await import("./app/App")).App : null;
+  const AuthApiApp = !mock
+    ? (await import("./features/auth/v1/AuthApiApp")).AuthApiApp
+    : null;
+  const app = uiuxPreview ? (
+    <uiuxPreview.UIUXPreview />
+  ) : makerCheckerPreview ? (
+    <makerCheckerPreview.MakerCheckerPreview />
+  ) : rolePreview ? (
     <rolePreview.RolePreview />
   ) : fraudPreview ? (
     <fraudPreview.FraudPreview />
@@ -83,47 +123,20 @@ async function mount() {
     <customerPreview.CustomerPreview />
   ) : authPreview ? (
     <authPreview.AuthPreview />
-  ) : Preview ? (
+  ) : Preview && LegacyApp ? (
     <Preview>
-      <App />
+      <LegacyApp />
     </Preview>
-  ) : (
-    <App />
-  );
+  ) : AuthApiApp ? (
+    <AuthApiApp />
+  ) : null;
   createRoot(document.getElementById("root")!).render(
-    <ConfigProvider
-      locale={viVN}
-      theme={{
-        token: {
-          colorPrimary: "#2868B2",
-          colorText: "#223449",
-          colorTextSecondary: "#65768A",
-          colorBgLayout: "#F5F7FA",
-          colorBorder: "#E1E7EF",
-          colorSuccess: "#237A52",
-          colorWarning: "#9C5B0A",
-          colorError: "#B53A3A",
-          borderRadius: 8,
-          fontFamily: 'Inter, "Segoe UI", Arial, sans-serif',
-          fontSize: 14,
-          controlHeight: 44,
-        },
-        components: {
-          Card: { borderRadiusLG: 12 },
-          Button: { fontWeight: 600 },
-          Table: {
-            headerBg: "#F7F9FC",
-            headerColor: "#65768A",
-            cellPaddingBlock: 17,
-          },
-        },
-      }}
-    >
+    <ConfigProvider locale={viVN} theme={bankingTheme}>
       <QueryClientProvider client={queryClient}>{app}</QueryClientProvider>
     </ConfigProvider>,
   );
 }
 void mount().catch(() => {
   document.getElementById("root")!.textContent =
-    "Không khởi động được mock UI. Kiểm tra worker và tải lại; không gọi backend thay thế.";
+    "Không khởi động được giao diện. Vui lòng tải lại trang để thử lại.";
 });

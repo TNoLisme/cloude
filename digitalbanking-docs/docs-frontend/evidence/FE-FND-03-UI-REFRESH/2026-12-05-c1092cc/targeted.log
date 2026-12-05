@@ -1,0 +1,492 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx (7 tests | 1 failed) 17048ms
+   × integrated M5 form: validation/review 2694ms
+     → Found multiple elements with the text: 99.999.999.999.999.999,00 ₫
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<p[39m
+  [33mclass[39m=[32m"_reviewAmount_566617"[39m
+[36m>[39m
+  [0m99.999.999.999.999.999,00 ₫[0m
+[36m</p>[39m
+
+Ignored nodes: comments, script, style
+[36m<span[39m
+  [33mclass[39m=[32m"ant-descriptions-item-content"[39m
+[36m>[39m
+  [0m99.999.999.999.999.999,00 ₫[0m
+[36m</span>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"banking-shell customer-shell _shell_15b275 _customer_15b275 _shell_a8419b _v1_a8419b"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#customer-main"[39m
+      [36m>[39m
+        [0mBỏ qua điều hướng[0m
+      [36m</a>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"_sidebar_15b275 _sidebar_a8419b"[39m
+        [33mdata-menu-open[39m=[32m"false"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"workspace-brand"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"brand"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0mDB[0m
+            [36m</span>[39m
+            [36m<span>[39m
+              [36m<strong>[39m
+                [0mDigital Banking[0m
+              [36m</strong>[39m
+              [36m<small>[39m
+                [0mSIMULATOR[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"customer-navigation"[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined workspace-menu-toggle"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mMenu[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Điều hướng khách hàng"[39m
+          [33mclass[39m=[32m"_nav_a8419b"[39m
+          [33mid[39m=[32m"customer-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m3%2010%209-7%209%207v10a1%201%200%200%201-1%201h-5v-7H9v7H4a1%201%200%200%201-1-1V10Z'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mTrang chủ[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"_navItem_a8419b _active_a8419b"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/transfers/new"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='currentColor'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M4%208h16l-4-4M20%2016H4l4%204'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mChuyển tiền[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3crect%20x='2.5'%20y='5'%20width='19'%20height='14'%20rx='2'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M2.5%2010h19M6%2015h4'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mThông tin tài khoản[0m
+            [36m</span>[39m
+            [0m [0m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  _chevron_a8419b"[39m
+              [33mstyle[39m=[32m"--icon-size: 16px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m9%205%207%207-7%207'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/profile"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3ccircle%20cx='12'%20cy='8'%20r='3.5'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M4.5%2020a7.5%207.5%200%200%201%2015%200'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mHồ sơ của tôi[0m
+            [36m</span>[39m
+            [0m [0m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  _chevron_a8419b"[39m
+              [33mstyle[39m=[32m"--icon-size: 16px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m9%205%207%207-7%207'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/history"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[...
+   ✓ integrated M5 form: submit/receipt  2506ms
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  462ms
+   ✓ opens approved M3 history and limits screens through v1 reads  1084ms
+   ✓ reads masked v1 accounts, opens detail without inventing owner name, and reads profile  6715ms
+   ✓ does not show another account when v1 rejects a direct URL 51ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  3535ms
+stderr | src/features/audit/v1/AuditSearch.test.tsx > applies all filters only on submit, resets page/size and exports the applied snapshot
+Error: Not implemented: window.getComputedStyle(elt, pseudoElt)
+    at module.exports (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\jsdom@26.1.0\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at window.getComputedStyle (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\jsdom@26.1.0\node_modules\jsdom\lib\jsdom\browser\Window.js:895:7)
+    at measureScrollbarSize (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\getScrollBarSize.js:35:32)
+    at getTargetScrollBarSize (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\getScrollBarSize.js:83:10)
+    at C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\@rc-component+portal@1.1.2__8aa033335f6bdcfb032385b1cecccec1\node_modules\@rc-component\portal\lib\useScrollLocker.js:27:72
+    at C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\hooks\useLayoutEffect.js:18:12
+    at Object.react-stack-bottom-frame (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:23949:20)
+    at runWithFiberInDEV (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:1522:13)
+    at commitHookEffectListMount (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:11905:29)
+    at commitHookPassiveMountEffects (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:12028:11) undefined
+
+ ✓ src/features/audit/v1/AuditSearch.test.tsx (17 tests) 17304ms
+   ✓ applies all filters only on submit, resets page/size and exports the applied snapshot  4716ms
+   ✓ blocks invalid Actor user ID before requesting  2119ms
+   ✓ blocks invalid Reference before requesting  2128ms
+   ✓ blocks invalid Từ (UTC, bao gồm) before requesting  2262ms
+   ✓ handles detail HTTP 503 with safe feedback  315ms
+   ✓ shows empty results and hides export for operations  788ms
+   ✓ removes previous results after a forbidden search and does not retry automatically  4144ms
+ ✓ src/features/auth/v1/passcode.test.tsx (6 tests) 4685ms
+   ✓ logs in with a registered device context and preserves leading zeros without storing a credential  1361ms
+   ✓ explains invalid passcode input, focuses the field and does not send credentials  879ms
+   ✓ enrolls through a fresh OTP, validates confirmation, sends CSRF and clears secret fields  1566ms
+   ✓ requires a password/OTP session before lifecycle actions  630ms
+ ❯ src/features/transfers/v1/RecipientResolvePanel.test.tsx (6 tests | 1 failed) 1391ms
+   ✓ resolves exact input with cookie/CSRF and only permits recipient review; never sends a transfer  882ms
+   ✓ ignores an old response after destination changes 132ms
+   ✓ does not reveal a name on generic unavailable and honors Retry-After for quota errors 284ms
+   ✓ rejects a response that includes unexpected fields instead of caching or rendering it 2ms
+   ✓ auto-resolves only on blur, reuses an unchanged name and clears verification on edit 57ms
+   × does not restore a stale auto-resolved name or bypass quota cooldown 33ms
+     → Unable to find a label with the text of: Tên người nhận
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_field_566617"[39m
+    [36m>[39m
+      [36m<label[39m
+        [33mfor[39m=[32m"recipient-account"[39m
+      [36m>[39m
+        [0mSố tài khoản người nhận[0m
+      [36m</label>[39m
+      [36m<input[39m
+        [33maria-invalid[39m=[32m"false"[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ant-input css-dev-only-do-not-override-1vjf2v5 ant-input-outlined"[39m
+        [33mid[39m=[32m"recipient-account"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mmaxlength[39m=[32m"20"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"0000123457"[39m
+      [36m/>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_recipientArea_566617"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-busy[39m=[32m"false"[39m
+        [33maria-labelledby[39m=[32m"recipient-name-label"[39m
+        [33mclass[39m=[32m"_recipientBox_566617"[39m
+        [33mrole[39m=[32m"group"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mid[39m=[32m"recipient-name-label"[39m
+        [36m>[39m
+          [0mNgười nhận[0m
+        [36m</span>[39m
+        [36m<strong>[39m
+          [0mTên người nhận sẽ hiển thị tại đây[0m
+        [36m</strong>[39m
+      [36m</div>[39m
+      [36m<div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"small"[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m/>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/accounts/v1/V1CustomerDashboard.test.tsx > integrated M5 form: validation/review
+TestingLibraryElementError: Found multiple elements with the text: 99.999.999.999.999.999,00 ₫
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<p[39m
+  [33mclass[39m=[32m"_reviewAmount_566617"[39m
+[36m>[39m
+  [0m99.999.999.999.999.999,00 ₫[0m
+[36m</p>[39m
+
+Ignored nodes: comments, script, style
+[36m<span[39m
+  [33mclass[39m=[32m"ant-descriptions-item-content"[39m
+[36m>[39m
+  [0m99.999.999.999.999.999,00 ₫[0m
+[36m</span>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"banking-shell customer-shell _shell_15b275 _customer_15b275 _shell_a8419b _v1_a8419b"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#customer-main"[39m
+      [36m>[39m
+        [0mBỏ qua điều hướng[0m
+      [36m</a>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"_sidebar_15b275 _sidebar_a8419b"[39m
+        [33mdata-menu-open[39m=[32m"false"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"workspace-brand"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"brand"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0mDB[0m
+            [36m</span>[39m
+            [36m<span>[39m
+              [36m<strong>[39m
+                [0mDigital Banking[0m
+              [36m</strong>[39m
+              [36m<small>[39m
+                [0mSIMULATOR[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"customer-navigation"[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined workspace-menu-toggle"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mMenu[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Điều hướng khách hàng"[39m
+          [33mclass[39m=[32m"_nav_a8419b"[39m
+          [33mid[39m=[32m"customer-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m3%2010%209-7%209%207v10a1%201%200%200%201-1%201h-5v-7H9v7H4a1%201%200%200%201-1-1V10Z'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mTrang chủ[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"_navItem_a8419b _active_a8419b"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/transfers/new"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='currentColor'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M4%208h16l-4-4M20%2016H4l4%204'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mChuyển tiền[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3crect%20x='2.5'%20y='5'%20width='19'%20height='14'%20rx='2'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M2.5%2010h19M6%2015h4'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mThông tin tài khoản[0m
+            [36m</span>[39m
+            [0m [0m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  _chevron_a8419b"[39m
+              [33mstyle[39m=[32m"--icon-size: 16px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m9%205%207%207-7%207'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/profile"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3ccircle%20cx='12'%20cy='8'%20r='3.5'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M4.5%2020a7.5%207.5%200%200%201%2015%200'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mHồ sơ của tôi[0m
+            [36m</span>[39m
+            [0m [0m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  _chevron_a8419b"[39m
+              [33mstyle[39m=[32m"--icon-size: 16px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m9%205%207%207-7%207'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/history"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[...
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx:119:23
+    117|         fireEvent.click(review);
+    118|         expect(document.activeElement?.textContent).toBe("Xem lại giao…
+    119|         expect(screen.getByText("99.999.999.999.999.999,00 ₫")).toBeTr…
+       |                       ^
+    120|         fireEvent.click(screen.getByRole("button", { name: "Sửa thông …
+    121|         expect(document.activeElement).toBe(amount);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/features/transfers/v1/RecipientResolvePanel.test.tsx > does not restore a stale auto-resolved name or bypass quota cooldown
+TestingLibraryElementError: Unable to find a label with the text of: Tên người nhận
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_field_566617"[39m
+    [36m>[39m
+      [36m<label[39m
+        [33mfor[39m=[32m"recipient-account"[39m
+      [36m>[39m
+        [0mSố tài khoản người nhận[0m
+      [36m</label>[39m
+      [36m<input[39m
+        [33maria-invalid[39m=[32m"false"[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ant-input css-dev-only-do-not-override-1vjf2v5 ant-input-outlined"[39m
+        [33mid[39m=[32m"recipient-account"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mmaxlength[39m=[32m"20"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"0000123457"[39m
+      [36m/>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_recipientArea_566617"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-busy[39m=[32m"false"[39m
+        [33maria-labelledby[39m=[32m"recipient-name-label"[39m
+        [33mclass[39m=[32m"_recipientBox_566617"[39m
+        [33mrole[39m=[32m"group"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mid[39m=[32m"recipient-name-label"[39m
+        [36m>[39m
+          [0mNgười nhận[0m
+        [36m</span>[39m
+        [36m<strong>[39m
+          [0mTên người nhận sẽ hiển thị tại đây[0m
+        [36m</strong>[39m
+      [36m</div>[39m
+      [36m<div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"small"[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m/>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/features/transfers/v1/RecipientResolvePanel.test.tsx:208:13
+    206|   await act(async () => finish(response()));
+    207|   expect(
+    208|     (screen.getByLabelText("Tên người nhận") as HTMLInputElement).valu…
+       |             ^
+    209|   ).toBe("");
+    210|   expect(onVerified).toHaveBeenLastCalledWith(undefined);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  2 failed | 34 passed (36)
+   Start at  01:44:50
+   Duration  76.06s (transform 797ms, setup 0ms, collect 30.03s, tests 40.43s, environment 3.73s, prepare 565ms)
+

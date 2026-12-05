@@ -97,3 +97,21 @@ Source mới: `src/features/auth/v2/AuthSplitLayout.tsx` và `.module.css`, host
 Nửa phải form max-width500px, căn giữa theo chiều dọc. BrandDB56px; lời chào → h1 Digital Banking → lỗi → label trên input56px/username/password → nút52px → ghi chú contract → kiểm tra phiên → Simulation ở footer. Labels bỏ dấu colon và dấu sao trang trí; required vẫn do schema/validation. Icon hiện/ẩn mật khẩu AntD, RHF/Zod/error binding/submit lock giữ nguyên. Không thêm CAPTCHA/hotline/đổi ngôn ngữ hoặc link legal chưa có đích.
 
 <=1023px giảm padding/brand; <=767px ẩn artwork, form một cột padding24px, heading32px, giữ form và nội dung phản hồi. Toolbar fixture ở details thu gọn góc dưới trái “Điều khiển bản xem thử”, không chiếm vùng form. Browser IAB đã xem1440×1000,768×1024,360×800; có ảnh thật và số đo scrollWidth không vượt clientWidth trong các lần quan sát. Login200 → reload → logout → reload về login đã kiểm bằng fixture; OTP/đa tab/security/API thật chưa được kiểm lại toàn bộ. [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-18-6bceb5d/layout-result.md]].
+
+## Bổ sung tích hợp v1 — 23/11/2026, đang kiểm chứng
+
+Người phụ trách FE yêu cầu nối auth `/api/v1` theo BE OpenAPI v1.1.0, `DB_SESSION; Path=/`, `LOGIN_NEW_DEVICE`. Khi mock tắt, `src/main.tsx` dùng `src/features/auth/v1/AuthApiApp.tsx`; tái sử dụng bố cục `AuthSplitLayout`, form login/OTP và màn phiên metadata hiện có, không thay màu/bố cục. Luồng v1 không có toolbar fixture. `src/shared/auth/session.ts` dùng parser v1 riêng; challenge `LOGIN_MFA` của mock v2 bị từ chối trong mode v1. Login/OTP/bootstrap/logout và CSRF theo cookie browser, không dùng Bearer/refresh. Sau login v1 hiện vào `/workspace` chỉ xem phiên; nối dashboard customer v1 ở FE-02-01-API, không dùng endpoint v2 cho dữ liệu thật. UI cuối và API/browser QA chưa được duyệt/kiểm chứng; evidence tại [[digitalbanking-docs/docs-frontend/evidence/FE-01-01-V1-API/2026-11-23-c5469eb/run-01.md]].
+
+### Câu chữ người dùng — 30/11/2026
+
+Theo yêu cầu bỏ chú thích triển khai FE/BE trên UI thực tế, AuthScreens bỏ dòng “Đăng ký và khôi phục tài khoản đang chờ hoàn thiện hợp đồng” cùng khoảng chứa dòng đó. Form login/OTP/error/session giữ hành vi hiện có. Đây không phải mở register/recovery. Kiểm tra hồi quy AuthFlow 15/15 và QA login/OTP thật tại [phiếu chỉnh UI](../../evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-01.md); chưa phải người dùng duyệt thiết kế cuối.
+
+### Passcode và bảo mật v1 — 30/11/2026
+
+Giữ bố cục AuthSplitLayout/ảnh trái và bảng màu hiện có. Khi public device context xác nhận registered, login có lựa chọn Đăng nhập bằng passcode; username + input password passcode6–8 số, có Dùng mật khẩu và OTP và hướng dẫn đặt lại nếu quên. Không render alias/proof ở UI. Khi chưa đăng ký/hết hạn vẫn dùng login mật khẩu+OTP.
+
+Vùng authenticated thêm mục Bảo mật vào /security/passcode: tên thiết bị, đăng ký/đặt lại, danh sách thiết bị và Quên thiết bị; bước OTP mới có countdown, input passcode/nhập lại khi cần. Phiên passcode xem danh sách nhưng phải đăng nhập lại password+OTP trước lifecycle. Không đổi dashboard/sidebar nghiệp vụ hoặc mở action approval staff. UI mới chờ review; không ghi đã duyệt thiết kế cuối. [Phiếu chạy](../../evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/run-01.md).
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Login passcode dùng FieldFeedback/aria, submit validation và focus field đầu. Chuyển phương thức focus h1, trở về password focus nút chuyển; secret vẫn xóa sau request. Layout/font/colors theo token chung, input mobile16px. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.

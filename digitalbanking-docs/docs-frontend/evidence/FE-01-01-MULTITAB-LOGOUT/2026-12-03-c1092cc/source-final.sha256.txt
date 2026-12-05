@@ -1,0 +1,17 @@
+
+Algorithm : SHA256
+Hash      : CAEE539170002BD728570F888C227D3733B12B8BFBEA9689B714EE6A333AEA1C
+Path      : C:\project\cloude\digitalbanking-frontend\src\shared\auth\session.ts
+
+Algorithm : SHA256
+Hash      : 1D5AC3845FED34A2AA74B16F1FD22C61595601C2056DB680BC98C84DED3468BE
+Path      : C:\project\cloude\digitalbanking-frontend\src\shared\auth\session-coordination.ts
+
+Algorithm : SHA256
+Hash      : E1A027996CADA6C1AAE012D347D2A7946C97E4CF4CFFA6397333C5CC0ED830BE
+Path      : C:\project\cloude\digitalbanking-frontend\src\shared\auth\multitab-logout.test.ts
+
+Algorithm : SHA256
+Hash      : F3BE35B16237D96843DA1AEDC43E05FA6435695D42D68239963D066CECD334F2
+Path      : C:\project\cloude\digitalbanking-frontend\src\shared\auth\v1-session.test.ts
+

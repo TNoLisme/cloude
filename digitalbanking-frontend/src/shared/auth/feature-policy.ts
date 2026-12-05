@@ -8,6 +8,14 @@ export function canOpenCustomerDashboard(user: User): boolean {
   return user.userType === "CUSTOMER" && user.roles.includes("CUSTOMER");
 }
 
+export function canOpenStaffWorkspace(user: User): boolean {
+  return (
+    user.userType === "STAFF" &&
+    !user.roles.includes("CUSTOMER") &&
+    user.roles.some((role) => ["OPERATIONS", "ADMIN", "AUDITOR"].includes(role))
+  );
+}
+
 export function canReadStaffCustomerProfile(user: User): boolean {
   return (
     user.userType === "STAFF" &&
@@ -23,5 +31,26 @@ export function canReadStaffCustomerAccounts(user: User): boolean {
     (user.roles.includes("OPERATIONS") ||
       user.roles.includes("ADMIN") ||
       user.roles.includes("AUDITOR"))
+  );
+}
+
+export function canReadStaffTransactions(user: User): boolean {
+  return canOpenStaffWorkspace(user);
+}
+
+// GAP-12 display gate. The API checks AUDITOR and AUDIT_EXPORT on every request.
+export function canExportAudit(user: User): boolean {
+  return (
+    user.userType === "STAFF" &&
+    !user.roles.includes("CUSTOMER") &&
+    user.roles.includes("AUDITOR")
+  );
+}
+
+export function canReviewFraud(user: User): boolean {
+  return (
+    user.userType === "STAFF" &&
+    !user.roles.includes("CUSTOMER") &&
+    user.roles.includes("OPERATIONS")
   );
 }

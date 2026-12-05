@@ -35,6 +35,7 @@ const detail = summary.extend({
   payload: z.record(z.string(), z.unknown()),
   result: z.record(z.string(), z.unknown()).optional(),
 });
+export { summary as approvalSummarySchema, detail as approvalDetailSchema };
 async function read<T>(
   client: ApiClient,
   path: string,

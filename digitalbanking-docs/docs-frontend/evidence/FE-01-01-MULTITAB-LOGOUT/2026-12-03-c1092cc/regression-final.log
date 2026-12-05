@@ -1,0 +1,79 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/shared/auth/v1-session.test.ts > BE v1.1.0 auth boundary > uses 202 LOGIN_NEW_DEVICE, OTP session, rotated CSRF and 204 logout 48ms
+ ✓ src/shared/auth/v1-session.test.ts > BE v1.1.0 auth boundary > rejects v2 login purpose and wrong base without retaining a session 4ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > bootstraps anonymous, logs in without legacy token JSON, reloads metadata and logs out with CSRF/204 70ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > lowercases username and preserves password bytes 7ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > keeps LOGIN_MFA as pending challenge without authenticating 13ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > carries the previous session CSRF when a new login can have an ambient cookie 11ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > requires the explicit v2 base 2ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > rejects query/hash bases that only appear to end in v2 0ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > rejects legacy login DTO and unknown role before retaining a session 7ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > projects approved metadata only, stripping unexpected secret fields 3ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > distinguishes bootstrap network error from anonymous and permits explicit retry 9ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > clears local session/cache on offline logout and reports server outcome unconfirmed 9ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > does not let a delayed login restore data after logout 1ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > cannot let an old bootstrap overwrite a newer login 1ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > cannot let an old logout completion clear a newer login 1ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > clears the previous user's cache before a new login starts 8ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > retains an authenticated session for OTP 401 but clears for session expiry 2ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > returns unconfirmed logout for an already expired server session 7ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > rejects malformed challenge response without storing authentication 2ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > disposal cancels requests and clears secret metadata 4ms
+ ✓ src/shared/auth/session.test.ts > tab invalidation signals > clears peers without sharing session data or producing an echo 10ms
+ ✓ src/shared/auth/session.test.ts > tab invalidation signals > browser adapter sends only a literal signal and ignores arbitrary incoming data 3ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > revokes the shared session from a stale tab and clears both tabs without sending tokens in signals 52ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > waits for a peer bootstrap before refreshing CSRF and sending logout 65ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > does not publish refreshed authentication or revoke another actor's session 4ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > invalidates a queued peer bootstrap before it can restore authentication after logout 70ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > coalesces duplicate logout clicks into one refresh and one POST 62ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > does not send a queued logout after the initiating controller is disposed 63ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > discards a delayed logout preflight after the local context changes 62ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 401 or invalid metadata 2ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 503 or invalid metadata 2ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 500 or invalid metadata 1ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 202 or invalid metadata 2ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > never reports revocation or automatically retries logout after HTTP 403 4ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > never reports revocation or automatically retries logout after HTTP 503 2ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > uses an exclusive, credential-free browser lock and releases it after an error 2ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate 1078ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate 467ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After 1208ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > keeps resend limited after an incorrect OTP and unlocks resend at its own deadline 1168ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > does not allow verification after expiresAt even when resend was rate limited 1167ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > verify 410 remains terminal even after a resend cooldown 1154ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > verify 423 remains terminal even after a resend cooldown 1170ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate 502ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate 467ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After 1241ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > keeps resend limited after an incorrect OTP and unlocks resend at its own deadline 1205ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > does not allow verification after expiresAt even when resend was rate limited 1203ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > verify 410 remains terminal even after a resend cooldown 1145ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > verify 423 remains terminal even after a resend cooldown 1160ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for CUSTOMER without inferring business navigation 379ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for OPERATIONS without inferring business navigation 85ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for ADMIN without inferring business navigation 91ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for AUDITOR without inferring business navigation 69ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > shows bootstrap loading before anonymous login and validates required fields in Vietnamese 1627ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > logs in with username, renders an injected test-only authenticated slot and logs out 1621ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > keeps username and clears password after invalid credentials 481ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > keeps a network bootstrap error distinct from anonymous and supports explicit retry 449ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > can intentionally return to login from bootstrap failure 367ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > prevents double login while a response is delayed 1001ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > handles 202/incorrect OTP/resend and keeps attempts governed by server metadata 3763ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > shows an expired challenge and only offers a restart 1077ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > a direct challenge URL without memory context returns to login 142ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > reports logout failure without claiming server revocation 1564ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > is safe under StrictMode bootstrap effect replay 994ms
+ ✓ src/features/auth/v1/passcode.test.tsx > logs in with a registered device context and preserves leading zeros without storing a credential 1710ms
+ ✓ src/features/auth/v1/passcode.test.tsx > does not offer passcode on an unregistered browser 343ms
+ ✓ src/features/auth/v1/passcode.test.tsx > enrolls through a fresh OTP, validates confirmation, sends CSRF and clears secret fields 2721ms
+ ✓ src/features/auth/v1/passcode.test.tsx > requires a password/OTP session before lifecycle actions 1055ms
+ ✓ src/features/auth/v1/passcode.test.tsx > rejects device JSON with unexpected credential fields 4ms
+
+ Test Files  6 passed (6)
+      Tests  70 passed (70)
+   Start at  00:17:36
+   Duration  84.39s (transform 790ms, setup 0ms, collect 37.93s, tests 34.52s, environment 4.54s, prepare 1.02s)
+

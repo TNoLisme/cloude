@@ -1,5 +1,11 @@
 # FE-02 — Khách hàng và tài khoản
 
+> 23/11/2026: có adapter GET v1 độc lập cho profile, account list/detail theo YAML v1.1.0, kiểm fixture và owner chỉ `customerId/status`. Adapter chưa nối UI/session hoặc gọi BE thật; GAP-05/ownership API test còn mở. [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-V1-READ/2026-11-23-9832fa7/run-01.md]].
+
+> 24/11/2026: FE-02-01-V1-API nối adapter vào dashboard customer sau auth v1. Ba GET self đã đạt HTTP QA với BE `740ab5f`, gồm foreign account 403; browser sau OTP còn bị chặn bởi sai lệch `AuthResponse.user.privileges` INT-10, nên chưa nghiệm thu UI/API end-to-end. [[digitalbanking-docs/docs-frontend/evidence/FE-02-01-V1-API/2026-11-24-eb4e2e7/run-01.md]].
+
+> 25/11/2026: Sau khi sửa BE projection `INT-10` (`DEC-INT-021`), Playwright browser E2E trên QA local (`http://localhost:5173`) đã đạt OTP → dashboard → chi tiết tài khoản → hồ sơ → reload/CSRF rotation → logout và cô lập đa user/staff; người phụ trách FE đã chốt UI M2 ngày 25/11/2026. Chờ review BE/Security cho `DEC-INT-021`/`GAP-05` trước khi đóng hoàn toàn và merge `main`. [[digitalbanking-docs/docs-frontend/evidence/FE-BE-INT-10/2026-11-24-ce0d36e/run-01.md]].
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-02 |
@@ -17,11 +23,13 @@ Customer xem hồ sơ, danh sách tài khoản, số dư và chi tiết masked. 
 
 Yêu cầu tại [[digitalbanking-docs/docs-common/03. SRS.md]], API tại [[digitalbanking-docs/docs-common/07. API contracts.md]] và [[digitalbanking-docs/openapi/digital-banking-v1.yaml]].
 
-FR-008–012/039–040/052, UC-004, AC-005/006/023/024/029 trong SRS. Contract 07 §8.2 và [[digitalbanking-docs/docs-backend/modules/03-customer-and-account.md]].
+FR-008–012/039–040/052, UC-004, AC-005/006/023/024/029 trong SRS. Contract 07 §8.2 và [[03-customer-and-account]].
 
 [[digitalbanking-docs/docs-frontend/standards/03-api-and-data.md#API-DATA-01 — Kiểu dữ liệu và định dạng]], [[digitalbanking-docs/docs-frontend/standards/03-api-and-data.md#API-CACHE-01 — Cache và invalidation]], [[digitalbanking-docs/docs-frontend/standards/02-ui-and-design-system.md#FE-UI-03 — Ma trận trạng thái]].
 
 ## 3. Màn hình và điều hướng
+
+Ngày 29/11/2026 người phụ trách FE yêu cầu cập nhật trang chủ v1. Số dư ban đầu che, nút mắt mở/che. Thẻ bên phải hiển thị tối đa năm giao dịch COMPLETED của tài khoản đang chọn. Mặc định chuyển đi DEBIT; từ cập nhật UI/UX04/12, hai nút có nhãn Chuyển đi/Nhận tiền chọn DEBIT/CREDIT, thay nút dấu hỏi. User chốt số tài khoản theo masked contract và chọn account đầu tiên khi mở dashboard. [Home UI](../evidence/FE-02-01-HOME-UI/2026-11-29-c1092cc/run-01.md).
 
 CUST-HOME, CUST-PROFILE, CUST-ACCOUNT theo route map. Account detail mở từ danh sách hoặc direct link và kiểm tra quyền qua API. Action chuyển tiền đưa accountId sang form FE-03 theo selection đã kiểm tra lại.
 
@@ -109,3 +117,18 @@ Theo yêu cầu người phụ trách FE trong chat 18/11, trang chủ mock dùn
 ### Iconography customer mock ngày 18/11/2026
 
 Đã áp icon navigation/feature/illustration theo cùng một catalog trên customer mock theo chốt người phụ trách FE. Icon chỉ hỗ trợ nhận diện; nội dung masked/account và trạng thái API giữ nguyên. Kết quả tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-ICONS/2026-11-18-b9ba604/run-01.md]].
+
+## 15. Tích hợp lát đọc v1 ngày 24/11/2026
+
+`AuthApiApp` đưa phiên có `userType=CUSTOMER` và role `CUSTOMER` vào `/customer`. `V1CustomerDashboard` gọi `getMyProfile`, `listAccounts`, `getAccount` qua `createV1CustomerReadApi` với cookie browser, query key chứa version/userId/customerId và hủy request/xóa cache khi phiên đổi. Loading/error/retry, danh sách rỗng, direct detail, 403/404 có trạng thái riêng. Trang chủ không hiện account status theo chốt FE 18/11; detail vẫn hiện status. Response detail v1 chỉ có `owner.customerId/status`, nên UI hiển thị mã khách hàng, không dùng tên chủ của DTO v2. Không nối transfer/history/limits/PIN, staff hay mutation ở lát này.
+
+HTTP QA local trên BE thật đạt ba GET, masking, decimal string, 403 ownership và 404; component test kiểm route/UI. Browser chưa vào dashboard do INT-10: runtime BE cho mã permission vào `user.privileges` trái enum `PrivilegeCode` v1.1.0 (`CHECKER`). Không nới parser v1 khi chưa chốt; FE-02-01 vẫn Đang kiểm chứng, UI cuối/FE-TEST-03 còn mở.
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Dashboard vẫn size5/COMPLETED/account đang chọn, số dư ban đầu che. Bộ chọn Chuyển đi/Nhận tiền có pressed state rõ, tên người nhận wrap và thông tin chính đọc được hơn trên mobile. Menu v1 dùng link đúng semantics web, có skip link và điều hướng mobile đầy đủ; dữ liệu masked/Money/asOf giữ nguồn server. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+Home dùng HomeAccountSummary riêng (không đổi CustomerPanels v2 preview): masked account, balance che mặc định/remount theo user/account; không render account status/asOf/chú thích che số dư. Recent vẫn5COMPLETED/account/direction. Bổ sung GET limits(accountId) qua adapter hiện có, query key user/account, gcTime0, retryfalse; null không suy ra0, lỗi riêng không xóa dữ liệu khác. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].

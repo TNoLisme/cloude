@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1048" viewBox="0 0 1440 1048" role="img" aria-label="Đăng nhập"><title>Đăng nhập — đề xuất chưa duyệt</title><rect x="0" y="0" width="1440" height="48" rx="0" fill="#E5EBF2"/>
+<text x="20" y="24.560000000000002" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#173B5E" text-anchor="start">01 / ĐĂNG NHẬP · CONCEPT 01 · DỮ LIỆU TỔNG HỢP</text>
+<rect x="0" y="48" width="1440" height="1000" rx="0" fill="#F5F7FB"/>
+<rect x="0" y="48" width="620" height="1000" rx="0" fill="#173B5E"/>
+<rect x="52" y="96" width="40" height="40" rx="11" fill="#FFFFFF"/>
+<text x="72" y="120.08" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#173B5E" text-anchor="middle">DB</text>
+<text x="104" y="112.96000000000001" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="start">Digital Banking</text>
+<text x="104" y="133.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#D8E5F2" text-anchor="start">NGÂN HÀNG MÔ PHỎNG</text>
+<text x="64" y="330.24" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF" text-anchor="start">Ngân hàng số.</text>
+<text x="64" y="396.24" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF" text-anchor="start">Rõ ràng trong</text>
+<text x="64" y="462.24" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF" text-anchor="start">từng giao dịch.</text>
+<text x="66" y="529.84" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#D8E5F2" text-anchor="start">Theo dõi tài khoản, chuyển tiền và</text>
+<text x="66" y="561.84" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#D8E5F2" text-anchor="start">kiểm tra kết quả trong cùng một nơi.</text>
+<rect x="66" y="652" width="484" height="188" rx="20" fill="#22496F"/>
+<polyline points="107,684.5 118.25,689.5 117,700.75 112,707 107,710.75 102,707 97,700.75 95.75,689.5 107,684.5" fill="none" stroke="#D8E5F2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="102,697 105.75,700.75 113.25,693.25" fill="none" stroke="#D8E5F2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="696.84" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="start">Chủ động kiểm tra trước khi gửi</text>
+<text x="92" y="748.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#D8E5F2" text-anchor="start">Xem lại người nhận và số tiền trước khi xác nhận.</text>
+<text x="92" y="779.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#D8E5F2" text-anchor="start">Thông tin nhạy cảm luôn có nhãn và vùng che rõ ràng.</text>
+<text x="66" y="979.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#D8E5F2" text-anchor="start">Digital Banking · Môi trường mô phỏng</text>
+<text x="785" y="238.16" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="32" font-weight="700" fill="#173B5E" text-anchor="start">Chào mừng trở lại</text>
+<text x="785" y="275.08" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#53667E" text-anchor="start">Đăng nhập để tiếp tục với tài khoản của bạn.</text>
+<text x="785" y="345.32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#223449" text-anchor="start">Tên đăng nhập</text>
+<rect x="785" y="359" width="490" height="50" rx="9" fill="#FFFFFF" stroke="#8294A8"/>
+<text x="801" y="388.08" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#53667E" text-anchor="start">Nhập tên đăng nhập</text>
+<text x="785" y="460.32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#223449" text-anchor="start">Mật khẩu</text>
+<rect x="785" y="474" width="490" height="50" rx="9" fill="#FFFFFF" stroke="#8294A8"/>
+<text x="801" y="503.08" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#53667E" text-anchor="start">Nhập mật khẩu</text>
+<polyline points="1235.8333333333333,500 1240.4166666666667,494.5 1249.5833333333333,494.5 1254.1666666666667,500 1249.5833333333333,505.5 1240.4166666666667,505.5 1235.8333333333333,500" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1245" cy="500" r="2.75" fill="none" stroke="#53667E" stroke-width="1.8"/>
+<text x="785" y="564.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#53667E" text-anchor="start">Mật khẩu và mã xác thực không được chia sẻ cho người khác.</text>
+<rect x="785" y="600" width="490" height="48" rx="10" fill="#2868B2"/>
+<text x="1030" y="627.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Đăng nhập</text>
+<line x1="785" y1="698" x2="990" y2="698" stroke="#DCE5EE" stroke-width="1"/>
+<text x="1030" y="699.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#53667E" text-anchor="middle">hoặc</text>
+<line x1="1070" y1="698" x2="1275" y2="698" stroke="#DCE5EE" stroke-width="1"/>
+<rect x="785" y="738" width="490" height="48" rx="10" fill="#FFFFFF" stroke="#DCE5EE"/>
+<rect x="807.1666666666666" y="760.3333333333334" width="11.666666666666666" height="9.166666666666666" rx="3" fill="none" stroke="#2868B2"/>
+<polyline points="809.6666666666666,760.3333333333334 809.6666666666666,756.1666666666666 811.3333333333334,754.5 814.6666666666666,754.5 816.3333333333334,756.1666666666666 816.3333333333334,760.3333333333334" fill="none" stroke="#2868B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="813" cy="764.5" r="0.8333333333333334" fill="none" stroke="#2868B2" stroke-width="1.8"/>
+<text x="833" y="765.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#2868B2" text-anchor="start">Đăng nhập bằng passcode</text>
+<text x="785" y="819.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#53667E" text-anchor="start">Passcode dành cho thiết bị đã đăng ký.</text>
+<text x="785" y="969.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#53667E" text-anchor="start">Mô phỏng — không sử dụng tiền thật</text></svg>

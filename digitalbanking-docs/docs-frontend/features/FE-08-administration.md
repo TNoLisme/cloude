@@ -17,7 +17,7 @@ Admin tạo yêu cầu assign/revoke role hoặc grant/revoke CHECKER privilege.
 
 Yêu cầu tại [[digitalbanking-docs/docs-common/03. SRS.md]], API tại [[digitalbanking-docs/docs-common/07. API contracts.md]] và [[digitalbanking-docs/openapi/digital-banking-v1.yaml]].
 
-FR-035/040/050–052, UC-013, AC-019/024/028–029. Contract 07 §8.8 và [[digitalbanking-docs/docs-backend/modules/05-limit-and-admin-approval.md]].
+FR-035/040/050–052, UC-013, AC-019/024/028–029. Contract 07 §8.8 và [[05-limit-and-admin-approval]].
 
 [[digitalbanking-docs/docs-frontend/features/FE-05-limits-and-approvals.md]], [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md#FE-AUTH-02 — CSRF và quyền]], [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md#FE-AUTH-03 — Challenge và step-up dùng chung]].
 
@@ -80,6 +80,12 @@ FET-12 chứng minh 4 operation, maker/checker tách người, 428 verify/retry,
 FE-08-01 trong tracker, phụ thuộc FE-05-02. FE-08-01 bổ sung form role/privilege và áp dụng policy dùng chung với FE-FND-02. Kết quả triển khai mới theo FET-12.
 
 ## 12. Vấn đề cần chốt
+
+Chỉ đạo cuối 03/12/2026: tích hợp API thật trước, UI chốt tổng thể sau. `/staff/maker-checker` dùng actor/CSRF phiên thật; QA targetUserId lấy từ login `qa-maker`, không dùng4002 fixture. Smoke bốn role/privilege operations apply/replay đạt, role AUDITOR và CHECKER thêm cho target QA được thu hồi bằng cặp operation ngược. [Run-03](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-03.md); browser critical flow, UI acceptance và merge chưa đóng.
+
+Chốt tiếp 03/12/2026: người điều hành đồng ý cả 5 phương án P2. Preview v1 mới dùng shared workspace/controller FE-05: Admin nhập exact targetUserId từ QA (gợi ý tổng hợp 4002), chọn 4 operation và review trước gửi. Maker khác target; checker ADMIN + CHECKER khác maker và target. Không tạo API lookup hoặc xác nhận danh tính từ ID. Host API thật chưa mở write, production lookup và owner review giữ mở. Preview v2 §13 giữ nguyên. [Run-02](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-02.md).
+
+P2 ngày 03/12/2026: [readiness](../management/22-p2-maker-checker-readiness.md) phân biệt server idempotency/binding đã có với lựa chọn FE chưa chốt về nguồn targetUserId, action policy và retry/reload. Chưa mở role proposal/decision hoặc handler POST; metadata approval dùng chung bổ sung theo FE-05. Không đóng FET-12 từ phần đọc.
 
 GAP-03 tìm target user, GAP-07 matrix và session capability, GAP-08 binding/retry admin. Định nghĩa role/permission và quản trị user đầy đủ thuộc OI-API-10/18 cần BA/BE chốt trước mở rộng.
 

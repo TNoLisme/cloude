@@ -68,3 +68,12 @@ Mỗi Screen ID có một file design riêng trong design/screens. Phần đã c
 ### FE-UI-01 / iconography draft ngày 18/11/2026
 
 Navigation dùng SVG outline một màu/currentColor; feature dùng cùng họ flat duotone theo primary/navy; illustration vector riêng. Dùng `Icon`, `FeatureIcon`, `Illustration` và catalog tập trung; không dùng emoji. Kích thước, trạng thái và phạm vi áp dụng tại [[digitalbanking-docs/docs-frontend/design/shared/03-iconography.md]]. Bản bổ sung này chờ review, không tự đổi baseline đã duyệt.
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Triển khai một phần FE-UI-01..04: nguồn token dùng chung `src/shared/ui/theme.ts` cấp CSS variables và AntD, giữ palette hiện có; focus global dùng primary #2868b2. FieldFeedback gắn aria cho validation; CooldownNotice tách giây khỏi live status. Navigation v1 có skip link/active state; customer mobile có menu đầy đủ. Mobile input 16px và button min-height44px; không áp đơn vị native hoặc đổi toàn bộ font bảng staff. Không thay chuẩn quyền/secret/retry/Money. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+Nguồn authenticated visual: BankingAppearance (ConfigProvider con + CSS .banking-refresh). Sidebar trắng240px, panel16/control10, control48, body16/table14, secondary#53667E và control border#8294A8. Login và global theme không đổi. Vùng table cuộn có tên/focus, recipient box read-only và status chữ/icon; runtime browser accessibility còn mở. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].

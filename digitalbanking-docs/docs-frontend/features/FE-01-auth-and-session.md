@@ -1,5 +1,7 @@
 # FE-01 — Xác thực và phiên
 
+> M4 v1 ngày 27/11/2026: phiên staff Operations/Admin/Auditor được điều hướng vào khu vực staff chỉ đọc; role ở FE chỉ quyết định menu/route, GET vẫn do BE gate. 403 từ BE loại cache staff, 401 quay lại đăng nhập; logout/đổi phiên xóa cache và hủy request. Browser M4 đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-01 |
@@ -17,7 +19,9 @@ Cung cấp password login, challenge thiết bị mới, trusted-device passcode
 
 API tại [[digitalbanking-docs/docs-common/07. API contracts.md]] và [[digitalbanking-docs/openapi/digital-banking-v1.yaml]].
 
-FR-001–007, FR-026, FR-040, FR-042–043, UC-001–003/015, AC-001–004/019/024/033 trong [[digitalbanking-docs/docs-common/03. SRS.md]]. Contract 07 §3/6/8.1 và [[digitalbanking-docs/docs-backend/modules/02-identity-and-auth.md]].
+BE v1.1.0 `dev2` mô tả password login hợp lệ đi qua MFA 202; mock v1 cũ trả session 200 ngay đã được bỏ handler để fail closed. Preview session fixture vẫn là dữ liệu chỉ xem, không chứng minh login. Ngày 23/11 người phụ trách FE chốt `/api/v1`, `DB_SESSION; Path=/`, `LOGIN_NEW_DEVICE` và yêu cầu nối auth. FE đã có entry auth v1; API/browser QA và review BE/Security còn mở ở GAP-05. [[digitalbanking-docs/docs-frontend/evidence/FE-01-01-V1-API/2026-11-23-c5469eb/run-01.md]].
+
+FR-001–007, FR-026, FR-040, FR-042–043, UC-001–003/015, AC-001–004/019/024/033 trong [[digitalbanking-docs/docs-common/03. SRS.md]]. Contract 07 §3/6/8.1 và [[digitalbanking-docs/docs-backend/modules/identity/README.md]].
 
 Quy tắc dùng chung tại [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md#FE-AUTH-01 — Session lifecycle]], [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md#FE-AUTH-03 — Challenge và step-up dùng chung]], [[digitalbanking-docs/docs-frontend/standards/03-api-and-data.md#API-ERR-01 — Lỗi và thông báo]].
 
@@ -49,6 +53,16 @@ Trạng thái đã có code và các vùng chờ cập nhật được ghi trong
 7. Logout gọi server, xử lý local và đa tab theo FE-AUTH-01.
 
 ## 5. Trạng thái giao diện
+
+### FE-01-01-MULTITAB-LOGOUT — P0 ngày 03/12/2026
+
+Runtime v1 logout xóa dữ liệu local, lấy CSRF mới qua GET session rồi POST logout trong một lượt Web Lock cùng origin dùng chung với bootstrap/cấp phiên. Refresh phục vụ logout không mở lại dashboard/metadata UI. Signal tới peer chỉ chứa invalidate và phát sau khi lượt logout kết thúc; không abort bootstrap peer trước bước lấy CSRF mới. UI chỉ báo “Đã đăng xuất” khi server trả 204; lỗi/actor khác/context cũ không được ghi nhận thành công. Không tự retry 403 hoặc sửa policy BE. [Nguồn yêu cầu, chi tiết và kiểm chứng](../evidence/FE-01-01-MULTITAB-LOGOUT/2026-12-03-c1092cc/run-01.md). Browser/API và mức nghiệm thu được ghi riêng; không đóng FET-13/task cha từ unit test.
+
+### FE-01-01-OTP-COOLDOWN — sửa P0 ngày 02/12/2026
+
+Login OTP dùng cùng form cho runtime v1 và preview v2. `Retry-After` từ `resendChallenge` chỉ chặn gửi lại; ô OTP và `verifyOtp` tiếp tục dùng mã hiện tại còn hiệu lực. `Retry-After` từ `verifyOtp` chặn riêng việc xác minh. Gửi lại thành công hoặc lỗi không xóa thời gian chờ của verify, không reset attempts tại FE. Mỗi thao tác vẫn dùng khóa request chung để tránh verify/resend đồng thời. Hết hạn theo `expiresAt`, mã terminal và phương thức chưa hỗ trợ khóa cả hai thao tác. Không tự retry.
+
+Chỉ đạo người dùng và kết quả thực hiện tại [phiếu P0-OTP](../evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/run-01.md). Không suy ra FET-02 hoặc task cha đã nghiệm thu từ sửa lỗi này.
 
 | Trạng thái | UI |
 |---|---|
@@ -128,3 +142,22 @@ User gửi ảnh và yêu cầu hai nửa hình/form, logo/tên dự án hiện 
 ### Cập nhật ngày 18/11/2026 — CUSTOMER sau đăng nhập
 
 Người phụ trách FE chốt trong chat: “tôi muốn sau khi đăng nhập thành công thì vào phần dashboard của customer, và trên màn hình chính của customer thì bỏ phần hiển thị trạng thái hoạt động của tài khoản ( đang hoạt động )”. Quyết định này thay thế phần giữ màn phiên chung sau login **đối với CUSTOMER**: trong preview auth v2, người dùng có userType và role CUSTOMER đến tổng quan `/customer?authPreview=v2`, dùng cùng controller phiên; không seed phiên customer riêng. Màn tổng quan không hiển thị status tài khoản; chi tiết vẫn đọc status theo contract. Vai trò khác giữ màn phiên chung; chưa chốt mapping GAP-07. Preview riêng vẫn tồn tại. Bản mock đang chờ review, không chứng minh runtime v2 hay quyền/ownership BE. Chi tiết: [[digitalbanking-docs/docs-frontend/evidence/FE-02-01/2026-11-18-b9ba604/run-03.md]].
+
+### Cập nhật ngày 29/11/2026 — Bố cục login OTP
+
+Màn AUTH-CHALLENGE dùng cách trình bày mới theo ảnh người phụ trách FE cung cấp. Đồng hồ góc trên bên phải đọc `expiresAt` từ challenge, sáu ô hiển thị mặc định và có thể nhập mã 7–8 chữ số theo contract. Kiểm chứng Chrome QA v1 và preview v2 MSW ở [OTP UI run-01](../evidence/FE-01-01-OTP-UI/2026-11-29-c1092cc/run-01.md).
+
+### Passcode v1 — 30/11/2026
+
+Theo DEC-ID-PASSCODE-20261130 và OpenAPI1.3.0, v1 có login nhanh bằng passcode6–8 số chỉ khi server xác nhận cookie DB_DEVICE còn hiệu lực, không lưu proof ở FE. Login mật khẩu vẫn OTP. Màn /security/passcode quản lý đăng ký/đặt lại/quên thiết bị: chỉ phiên password+OTP, từng thao tác phải OTP mới; đổi/đặt lại hủy các đăng ký cũ và session passcode. CanManage do server trả. Secret chỉ ở input/request memory, xóa sau gửi/kết thúc; countdown dùng expiresAt, Retry-After điều khiển thử lại. Feature mặc định tắt, v2/mock cũ không tự hỗ trợ lifecycle mới.
+
+Shared step-up nhận OTP/PASSCODE theo challenge server; PASSCODE có fallback OTP giữ ID/budget/binding/expiry. Không tự mở approval write UI staff: người dùng chốt chỉ API/helper dùng chung, staff vẫn chỉ đọc. Bằng chứng và giới hạn tại [run-01](../evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/run-01.md); FIDO enrollment vẫn ngoài phạm vi.
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Passcode login hiện lỗi local theo field, focus lỗi đầu khi submit; username/passcode không hợp lệ không phát request. Chọn phương thức nhận focus h1; quay về password trả focus cho nút chuyển phương thức. Settings có helper/error/aria cho device name, OTP/passcode/confirm, thời điểm hết hạn và focus challenge/opener. Xóa secret sau xử lý và mọi khóa quyền/busy/Retry-After giữ nguyên. Host customer/staff lazy có loading và lỗi tải giao diện, không thay session lifecycle. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+BankingAppearance chỉ bọc renderAuthenticated. Login/password/passcode picker và login OTP chưa redesign, chờ người dùng chốt riêng. Security/passcode sau login đổi shell/panel thiết bị/setup/lưu ý; quyền, OTP, busy/cooldown, cảnh báo hậu quả reset và secret clearing giữ nguyên. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].

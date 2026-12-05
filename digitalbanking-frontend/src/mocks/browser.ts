@@ -7,8 +7,10 @@ import { staffCustomerHandlers } from "./staff-customer-handlers";
 import { fraudHandlers } from "./fraud-handlers";
 import { auditHandlers } from "./audit-handlers";
 import { waitForMockControl } from "./wait-for-control";
+import { makerCheckerHandlers } from "./maker-checker-handlers";
 
 export const worker = setupWorker(
+  ...makerCheckerHandlers,
   ...handlers,
   ...v2AuthHandlers,
   ...approvalHandlers,

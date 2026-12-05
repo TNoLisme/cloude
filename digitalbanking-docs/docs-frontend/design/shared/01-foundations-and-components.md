@@ -115,3 +115,12 @@ PreviewShell bổ sung thanh chọn màn/trạng thái bằng AntD Select/Button
 ## Iconography draft 18/11/2026
 
 Bộ Icon/FeatureIcon/Illustration trong `src/components/icons` và SVG tại `src/assets/icons` được mô tả ở [[digitalbanking-docs/docs-frontend/design/shared/03-iconography.md]]. Đã chốt và áp dụng trên customer mock hiện tại; màu và kích thước theo FE-UI-01/04.
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Phần cập nhật này thay mô tả theme/focus tương ứng của source snapshot cũ: `src/shared/ui/theme.ts` là nguồn token chung; ConfigProvider dùng `bankingTheme`, CSS lấy custom properties được gắn lên documentElement đầu mount. Primary/focus #2868b2, heading/navy #173b5e, text #223449, secondary #65768a, background #f5f7fa, border #e1e7ef, surface trắng. Spacing4/8/12/16/20/24/32; radius8/12/14 được đặt tên. Giữ override riêng và geometry có sẵn; chưa loại mọi raw hex. Heading focus khi mount/title đổi, Panel h2 có tabIndex=-1; FieldFeedback và CooldownNotice ở shared/ui. h2 chỉ nhận focus chương trình, không thêm vào chuỗi Tab. Input mobile16px/button44px; reduced-motion tắt Skeleton shimmer. Error catalog legacy không được dùng thay error v1. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+Sau login dùng BankingAppearance và banking-appearance.css; không ghi đè global root tokens/login. Native table có header/scope và region cuộn; AccountSummary navy và recipient box thêm. Frame login01 không được triển khai. Các màn không có frame riêng kế thừa cùng hệ visual; giữ states/error/pending/forbidden. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].

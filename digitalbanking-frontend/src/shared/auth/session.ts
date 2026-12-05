@@ -9,7 +9,17 @@ import {
   type LoginRequest,
   type OtpVerifyRequest,
 } from "./contracts";
+import {
+  v1AuthSchema,
+  v1ChallengeSchema,
+  passcodeLoginSchema,
+  type PasscodeLoginInput,
+  type V1ChallengeResponse,
+} from "./v1-contracts";
 import type { SessionSync } from "./session-sync";
+import { browserSessionCoordinator } from "./session-coordination";
+
+export type SessionChallenge = ChallengeResponse | V1ChallengeResponse;
 
 type State = {
   phase:
@@ -20,7 +30,7 @@ type State = {
     | "challenge"
     | "error";
   auth: AuthResponse | null;
-  challenge: ChallengeResponse | null;
+  challenge: SessionChallenge | null;
 };
 const blank = (phase: State["phase"]): State => ({
   phase,
@@ -29,17 +39,30 @@ const blank = (phase: State["phase"]): State => ({
 });
 
 /** Memory session primitives; the preview host owns query/router integration. */
-export function createV2Session(config: {
+type SessionConfig = {
   baseUrl: string;
   onSessionCleared: () => void;
   sync?: SessionSync;
   fetch?: typeof fetch;
-}) {
+};
+
+function createSession(config: SessionConfig, version: "v1" | "v2") {
   const url = new URL(config.baseUrl, "http://relative-base.invalid");
-  if (url.pathname.replace(/\/$/, "") !== "/api/v2" || url.search || url.hash)
+  const expectedBase = `/api/${version}`;
+  if (
+    url.pathname.replace(/\/$/, "") !== expectedBase ||
+    url.search ||
+    url.hash
+  )
     throw new TypeError(
-      "Session controller requires the explicit /api/v2 base",
+      `Session controller requires the explicit ${expectedBase} base`,
     );
+  const sessionSchema = version === "v1" ? v1AuthSchema : authSchema;
+  const loginChallengeSchema =
+    version === "v1" ? v1ChallengeSchema : challengeSchema;
+  const coordinate = version === "v1" ? browserSessionCoordinator() : undefined;
+  const withLifecycle = <T>(action: () => Promise<T>): Promise<T> =>
+    coordinate ? coordinate(action) : action();
   let state: State = blank("idle");
   let generation = 0;
   let disposed = false;
@@ -76,10 +99,22 @@ export function createV2Session(config: {
     if (disposed || started !== generation)
       throw new DOMException("Session context changed", "AbortError");
   };
+  function lifecycleRequest(
+    started: number,
+    path: string,
+    options: Parameters<typeof client.request>[1] = {},
+  ) {
+    return withLifecycle(async () => {
+      assertCurrent(started);
+      const response = await client.request(path, options);
+      assertCurrent(started);
+      return response;
+    });
+  }
   function accept(response: ApiResponse<unknown>) {
     if (response.status !== 200)
       throw new ApiError("INVALID_RESPONSE", response);
-    const parsed = authSchema.safeParse(response.data);
+    const parsed = sessionSchema.safeParse(response.data);
     if (!parsed.success) throw new ApiError("INVALID_RESPONSE", response);
     emit({ phase: "authenticated", auth: parsed.data, challenge: null });
     publicAuthCsrf = undefined;
@@ -88,7 +123,7 @@ export function createV2Session(config: {
   async function bootstrap() {
     const started = begin();
     try {
-      const response = await client.request("/auth/session");
+      const response = await lifecycleRequest(started, "/auth/session");
       assertCurrent(started);
       return accept(response);
     } catch (error) {
@@ -112,7 +147,7 @@ export function createV2Session(config: {
     const started = begin(true);
     publicAuthCsrf = csrfToken;
     try {
-      const response = await client.request("/auth/login", {
+      const response = await lifecycleRequest(started, "/auth/login", {
         method: "POST",
         csrf: "optional",
         csrfToken,
@@ -120,7 +155,7 @@ export function createV2Session(config: {
       });
       assertCurrent(started);
       if (response.status === 202) {
-        const parsed = challengeSchema.safeParse(response.data);
+        const parsed = loginChallengeSchema.safeParse(response.data);
         if (!parsed.success) throw new ApiError("INVALID_RESPONSE", response);
         emit({ phase: "challenge", auth: null, challenge: parsed.data });
         return { kind: "challenge" as const, data: parsed.data };
@@ -144,7 +179,7 @@ export function createV2Session(config: {
     )
       throw new Error("A matching login challenge is required");
     const started = generation;
-    const response = await client.request("/auth/otp/verify", {
+    const response = await lifecycleRequest(started, "/auth/otp/verify", {
       method: "POST",
       csrf: "optional",
       csrfToken: publicAuthCsrf,
@@ -154,6 +189,33 @@ export function createV2Session(config: {
     const data = accept(response);
     config.sync?.publish();
     return data;
+  }
+  async function loginPasscode(input: PasscodeLoginInput) {
+    if (version !== "v1")
+      throw new TypeError(
+        "Passcode requires the approved v1 device-proof contract",
+      );
+    const body = passcodeLoginSchema.parse({
+      ...input,
+      username: input.username.toLowerCase(),
+    });
+    const csrfToken = state.auth?.session.csrfToken;
+    const started = begin(true);
+    try {
+      const response = await lifecycleRequest(started, "/auth/passcode", {
+        method: "POST",
+        csrf: "optional",
+        csrfToken,
+        body,
+      });
+      assertCurrent(started);
+      const data = accept(response);
+      config.sync?.publish();
+      return data;
+    } catch (error) {
+      if (started === generation) emit(blank("error"));
+      throw error;
+    }
   }
   async function resendChallenge() {
     if (!state.challenge) throw new Error("A login challenge is required");
@@ -168,36 +230,77 @@ export function createV2Session(config: {
       },
     );
     assertCurrent(started);
-    const parsed = challengeSchema.safeParse(response.data);
+    const parsed = loginChallengeSchema.safeParse(response.data);
     if (response.status !== 202 || !parsed.success)
       throw new ApiError("INVALID_RESPONSE", response);
     emit({ phase: "challenge", auth: null, challenge: parsed.data });
     return parsed.data;
   }
-  async function logout() {
+  async function performLogout() {
     if (disposed) throw new Error("Session controller has been disposed");
     const token = state.auth?.session.csrfToken;
-    clear("anonymous", true);
+    const actor = state.auth?.user;
+    // A peer must finish an already-running GET/CSRF rotation before we refresh
+    // and revoke. Broadcasting here would abort that request prematurely.
+    clear("anonymous", version !== "v1");
     const started = generation;
     try {
-      const response = await client.request("/auth/logout", {
-        method: "POST",
-        csrfToken: token,
+      return await withLifecycle(async () => {
+        assertCurrent(started);
+        let csrfToken = token;
+        if (version === "v1") {
+          if (!actor)
+            throw new Error("An authenticated logout context is required");
+          const refreshed = await client.request("/auth/session");
+          assertCurrent(started);
+          const parsed = sessionSchema.safeParse(refreshed.data);
+          if (refreshed.status !== 200 || !parsed.success)
+            throw new ApiError("INVALID_RESPONSE", refreshed);
+          if (
+            parsed.data.user.userId !== actor.userId ||
+            parsed.data.user.userType !== actor.userType
+          )
+            throw new DOMException(
+              "Server session actor changed",
+              "InvalidStateError",
+            );
+          // Never restore authentication/cache just to obtain a fresh token.
+          csrfToken = parsed.data.session.csrfToken;
+        }
+        const response = await client.request("/auth/logout", {
+          method: "POST",
+          csrfToken,
+        });
+        assertCurrent(started);
+        if (response.status !== 204)
+          throw new ApiError("INVALID_RESPONSE", response);
+        config.sync?.publish();
+        return { serverConfirmed: true as const };
       });
-      assertCurrent(started);
-      if (response.status !== 204)
-        throw new ApiError("INVALID_RESPONSE", response);
-      config.sync?.publish();
-      return { serverConfirmed: true as const };
     } catch (error) {
       // No stale completion can clear a later user's session.
       assertCurrent(started);
+      if (version === "v1") config.sync?.publish();
       return { serverConfirmed: false as const, error };
     }
+  }
+  let pendingLogout: ReturnType<typeof performLogout> | undefined;
+  let pendingLogoutGeneration = -1;
+  function logout() {
+    if (version !== "v1") return performLogout();
+    if (!pendingLogout || pendingLogoutGeneration !== generation) {
+      const pending = performLogout().finally(() => {
+        if (pendingLogout === pending) pendingLogout = undefined;
+      });
+      pendingLogout = pending;
+      pendingLogoutGeneration = generation;
+    }
+    return pendingLogout;
   }
   return {
     client,
     login,
+    loginPasscode,
     verifyOtp,
     resendChallenge,
     restartLogin: () => {
@@ -222,4 +325,14 @@ export function createV2Session(config: {
       listeners.clear();
     },
   };
+}
+
+/** BE v1.1.0 session: DB_SESSION/Path=/ is managed by the browser and BE. */
+export function createV1Session(config: SessionConfig) {
+  return createSession(config, "v1");
+}
+
+/** FE/mock v2 remains a separate draft contract and explicit preview. */
+export function createV2Session(config: SessionConfig) {
+  return createSession(config, "v2");
 }

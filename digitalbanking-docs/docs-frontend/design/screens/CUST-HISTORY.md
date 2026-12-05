@@ -1,5 +1,7 @@
 # CUST-HISTORY — Lịch sử giao dịch
 
+> 26/11/2026: người phụ trách FE duyệt bố cục mock hiện tại cho lát tích hợp M3. Bản customer v1 dùng lại `HistoryView`, GET `/api/v1/transactions`, route `/customer/history`, page 0-based và sort mặc định; chi tiết tại `/customer/history/:reference`. Thiết kế cuối vẫn có thể chỉnh. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M3/2026-11-26-edd5889/run-01.md]]
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Phiên bản / ngày | 1.0 / 09/11/2026 |
@@ -82,3 +84,8 @@ Source tham chiếu đã được khôi phục tại digitalbanking-frontend. M�
 ## FE-04-01-MOCK — demo customer ngày 19/11/2026
 
 Theo yêu cầu người phụ trách FE ngày 18/11 và tiếp tục ngày 19/11, đã dựng demo CUSTOMER đọc danh sách `/transactions` và chi tiết `/transactions/{reference}` theo v2 FE/mock: status/account/direction/from-to/min-max/page20, masked counterparty, Money string, loading/empty/error và 403/404. `sort` dùng mặc định server theo chốt trong chat ngày 18/11: “Dùng thứ tự mặc định, chờ BE (đề xuất)”; whitelist sort của endpoint vẫn cần BE xác nhận trước bộ chọn. Không triển khai staff scope, transfer mutation/recovery hoặc kết luận quyền BE từ fixture. UI demo còn sửa sau, không ghi duyệt UI. Kết quả và giới hạn tại [[digitalbanking-docs/docs-frontend/evidence/FE-04-01-MOCK/2026-11-18-b9ba604/run-01.md]].
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+HistoryView native table có col headers/scope, người giao dịch+masked account+reference, time, direction, amount căn phải, status badge chữ. Filter card vẫn đủ trường/UTC/schema/page/URL. Table nằm trong region có tên/tabIndex và cuộn riêng; mobile không bỏ cột. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.

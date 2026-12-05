@@ -1,5 +1,7 @@
 # FE-07 — Audit và bằng chứng tra soát
 
+> M4 v1 ngày 27/11/2026: khu vực staff đã nối GET audit list/detail chỉ đọc qua v1; export khóa. QA browser, masking và correlation đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-07 |
@@ -17,7 +19,7 @@ Staff được quyền tra cứu/xem audit theo reference, correlation, actor, a
 
 Yêu cầu tại [[digitalbanking-docs/docs-common/03. SRS.md]], API tại [[digitalbanking-docs/docs-common/07. API contracts.md]] và [[digitalbanking-docs/openapi/digital-banking-v1.yaml]].
 
-FR-034–040/052–053, UC-012, AC-018–024/029. Contract 07 §8.6 và [[digitalbanking-docs/docs-backend/modules/06-audit-and-traceability.md]], [[digitalbanking-docs/docs-common/design/01. audit-traceability.md]].
+FR-034–040/052–053, UC-012, AC-018–024/029. Contract 07 §8.6 và [[06-audit-and-traceability]], [[digitalbanking-docs/docs-common/design/01. audit-traceability.md]].
 
 [[digitalbanking-docs/docs-frontend/standards/03-api-and-data.md#API-PAGE-01 — Filter và phân trang]], [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md#FE-SEC-03 — Dữ liệu nhạy cảm và browser storage]].
 
@@ -76,10 +78,23 @@ FE-07-01 trong tracker. Source ReadOnlyPages.tsx cũ chỉ là phần tham khả
 
 ## 12. Vấn đề cần chốt
 
-GAP-07 quyền export khác nhau giữa nguồn, GAP-12 export sync/giới hạn và GAP-10 retention/legal hold. Giá trị 10000 là schema baseline, ngưỡng ngữ nghĩa vẫn được đánh dấu đề xuất tại 07.
+GAP-07 quyền export và GAP-12 đã có quyết định cho lát M6 v1 tại DEC-INT-025. Người phụ trách FE chốt tải trực tiếp `exportAudit` cho Auditor theo filter đang áp dụng, CSV hoặc JSONL, mặc định và tối đa 10.000 dòng. FE dùng permission gate của BE, kiểm MIME/tên attachment và xử lý 413/403/429. File không đi qua cache ứng dụng. Job export/giới hạn khác thuộc `OI-API-11` và retention/legal hold thuộc GAP-10. [M6 run-02](../evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md).
+
+Chrome đã kiểm tải JSONL theo reference đang áp dụng và lỗi 413 với `maxRows=1`. Modal hướng dẫn thu hẹp bộ lọc và trình duyệt không phát sinh lượt tải mới ở ca 413. [M6 run-04](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-04.md).
 
 ### FE-07-01-MOCK ngày 21/11/2026
 
 Preview staff độc lập tại `/staff/audit?auditPreview=v2` dùng dữ liệu tổng hợp và contract v2 Draft FE/mock để gọi `searchAudit`; route `/staff/audit/{auditId}?auditPreview=v2` gọi `getAuditRecord`. Bộ lọc mock gồm actor ID, action, outcome và khoảng thời gian; page 0-based; không gửi `sort` khi whitelist chưa xác nhận. Chi tiết chỉ render metadata có schema, không render `beforeState`/`afterState` object tự do hay `clientInfo`. Kịch bản default/empty/slow/error/forbidden dùng MSW rõ ràng trong dev/test. Nút export bị khóa vì GAP-12 và quyền GAP-07 chưa chốt cho runtime v2. Không nối session staff, không khẳng định audit chain hoặc export BE. Kết quả [[digitalbanking-docs/docs-frontend/evidence/FE-07-01-MOCK/2026-11-21-70eb0ea/run-01.md]].
 
 Run-02 ngày 22/11/2026 đã xem list/detail trên Chrome mock và sửa lưới bộ lọc tại viewport hẹp. UI vẫn chờ review; GAP-07/12, export và tích hợp API thật không thay đổi. [[digitalbanking-docs/docs-frontend/evidence/FE-07-01-MOCK/2026-11-22-07ccdaf/result.md]].
+
+### P1 — Audit search v1 / 03/12/2026
+
+FE-07-01-AUDIT-SEARCH bổ sung correlationId/reference/actorUserId/actorType/action/entityType/entityId/outcome/from/to theo searchAudit v1. Form có label, validation theo YAML; thời gian nhập UTC, from bao gồm/to không bao gồm; không gửi sort, giữ mặc định thời gian BE khi bỏ trống. Nháp chỉ gửi khi Tra cứu; áp dụng/xóa lọc hoặc đổi size reset trang 0. Bộ lọc trong memory, không persist URL/storage. Export chụp bộ lọc đang áp dụng khi mở dialog, bỏ page/size, không lấy nháp chưa áp dụng.
+
+List có actor/entity/correlation/asOf; detail thêm recordedAt, actor type/userId/role, requestId, recordHash/prevHash/hashVersion. Chỉ metadata allowlist, không render raw beforeState/afterState/clientInfo; không tự xác minh hash-chain từ UI. Lỗi 403/404 có thông báo an toàn, không retry tự động; 403 không giữ kết quả cũ. UI/mock và kiểm chứng ghi tại [Run-01](../evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/run-01.md). Chưa duyệt UI hoặc nghiệm thu API/browser; GAP-07/12 và task cha giữ mở.
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+Audit list dùng bảng native với time/action/entity/actor/outcome và correlation được phép. Detail có navigation các kết quả đã tải nếu query còn data; không mở GET list khi direct detail. Export/403/allowlist và ngữ nghĩa filter UTC không đổi. Ảnh concept là hướng visual, chưa là browser evidence. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Digital Banking API
-  version: 1.0.0
+  version: 1.3.0
   summary: Hợp đồng API MVP cho Digital Banking
   description: >-
     Hợp đồng máy đọc được của Digital Banking MVP. Tài liệu ngữ nghĩa và quy tắc
@@ -43,15 +43,466 @@ security:
   - sessionCookie: []
   - bearerAuth: []
 paths:
+  /auth/passcode/device:
+    get:
+      tags:
+        - Auth
+      operationId: getPasscodeDevice
+      summary: Kiểm tra đăng ký passcode của trình duyệt hiện tại
+      description: >-
+        PC-01 / DEC-ID-PASSCODE-20261130. Runtime requires app.security.passcode.enabled. Device proof never
+        replaces a session; no raw credential is returned in JSON.
+      security: []
+      responses:
+        '200':
+          description: Kết quả theo DEC-ID-PASSCODE-20261130; no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PasscodeDeviceContextResponse'
+        '400':
+          description: 'HTTP 400: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: 'HTTP 401: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: 'HTTP 403: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: 'HTTP 404: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: 'HTTP 409: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '410':
+          description: 'HTTP 410: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '423':
+          description: 'HTTP 423: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: 'HTTP 429: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '500':
+          description: 'HTTP 500: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: 'HTTP 503: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /auth/passcode/devices:
+    get:
+      tags:
+        - Auth
+      operationId: listPasscodeDevices
+      summary: Danh sách thiết bị passcode của actor
+      description: >-
+        PC-01 / DEC-ID-PASSCODE-20261130. Runtime requires app.security.passcode.enabled. Device proof never
+        replaces a session; no raw credential is returned in JSON.
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Kết quả theo DEC-ID-PASSCODE-20261130; no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PasscodeDeviceList'
+        '400':
+          description: 'HTTP 400: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: 'HTTP 401: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: 'HTTP 403: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: 'HTTP 404: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: 'HTTP 409: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '410':
+          description: 'HTTP 410: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '423':
+          description: 'HTTP 423: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: 'HTTP 429: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '500':
+          description: 'HTTP 500: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: 'HTTP 503: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /auth/passcode/operations:
+    post:
+      tags:
+        - Auth
+      operationId: beginPasscodeOperation
+      summary: Mở thao tác passcode với OTP mới
+      description: >-
+        PC-01 / DEC-ID-PASSCODE-20261130. Runtime requires app.security.passcode.enabled. Device proof never
+        replaces a session; no raw credential is returned in JSON.
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasscodeOperationRequest'
+      responses:
+        '202':
+          description: Kết quả theo DEC-ID-PASSCODE-20261130; no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChallengeRequiredResponse'
+        '400':
+          description: 'HTTP 400: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: 'HTTP 401: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: 'HTTP 403: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: 'HTTP 404: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: 'HTTP 409: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '410':
+          description: 'HTTP 410: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '423':
+          description: 'HTTP 423: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: 'HTTP 429: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '500':
+          description: 'HTTP 500: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: 'HTTP 503: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /auth/passcode/operations/{challengeId}/complete:
+    post:
+      tags:
+        - Auth
+      operationId: completePasscodeOperation
+      summary: Hoàn tất đăng ký/reset/thu hồi passcode
+      description: >-
+        PC-01 / DEC-ID-PASSCODE-20261130. Runtime requires app.security.passcode.enabled. Device proof never
+        replaces a session; no raw credential is returned in JSON.
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasscodeOperationCompleteRequest'
+      responses:
+        '200':
+          description: Kết quả theo DEC-ID-PASSCODE-20261130; no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PasscodeOperationResult'
+          headers:
+            Set-Cookie:
+              $ref: '#/components/headers/SetDeviceCookie'
+        '400':
+          description: 'HTTP 400: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: 'HTTP 401: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: 'HTTP 403: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: 'HTTP 404: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: 'HTTP 409: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '410':
+          description: 'HTTP 410: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '423':
+          description: 'HTTP 423: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: 'HTTP 429: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '500':
+          description: 'HTTP 500: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: 'HTTP 503: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      parameters:
+        - name: challengeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/CsrfToken'
+  /auth/challenges/{challengeId}/method:
+    post:
+      tags:
+        - Auth
+      operationId: changeStepUpMethod
+      summary: Fallback PASSCODE sang OTP, giữ binding và budget
+      description: >-
+        PC-01 / DEC-ID-PASSCODE-20261130. Runtime requires app.security.passcode.enabled. Device proof never
+        replaces a session; no raw credential is returned in JSON.
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - method
+              properties:
+                method:
+                  type: string
+                  const: OTP
+      responses:
+        '202':
+          description: Kết quả theo DEC-ID-PASSCODE-20261130; no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChallengeRequiredResponse'
+        '400':
+          description: 'HTTP 400: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: 'HTTP 401: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: 'HTTP 403: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: 'HTTP 404: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: 'HTTP 409: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '410':
+          description: 'HTTP 410: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '423':
+          description: 'HTTP 423: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: 'HTTP 429: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '500':
+          description: 'HTTP 500: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: 'HTTP 503: catalog Problem hiện hành'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      parameters:
+        - name: challengeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/CsrfToken'
   /auth/login:
     post:
       tags: [Auth]
       summary: Đăng nhập bằng password
       description: >-
-        Xác thực username/password. Thiết bị tin cậy trả session; thiết bị mới
-        trả 202 kèm challenge OTP. Không trả password/token trong body.
+        API-AUTH-01. DEC-ID-008 requires MFA for every valid password login:
+        return 202 without a session, even for trusted device metadata. deviceRef
+        and fingerprint are identification metadata, never proof or an OTP bypass.
+        The advertised 200 branch remains inactive pending an approved device-proof
+        protocol. Dispatch failure returns 503 OTP_DISPATCH_FAILED, never a session.
       operationId: login
       security: []
+      x-runtime-status: partial
+      x-error-codes:
+        '400': [VALIDATION_ERROR, MALFORMED_REQUEST]
+        '401': [AUTH_INVALID_CREDENTIALS]
+        '403': [AUTH_FORBIDDEN]
+        '423': [AUTH_ACCOUNT_LOCKED]
+        '429': [RATE_LIMITED]
+        '500': [INTERNAL_ERROR, AUDIT_WRITE_FAILED]
+        '503': [OTP_DISPATCH_FAILED, SERVICE_UNAVAILABLE]
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/CsrfToken'
@@ -72,7 +523,7 @@ paths:
                   deviceFingerprint: opaque-device-fingerprint
       responses:
         '200':
-          description: Session được tạo
+          description: Advertised trusted-device session; inactive under DEC-ID-008
           headers:
             X-Correlation-ID:
               $ref: '#/components/headers/XCorrelationId'
@@ -86,7 +537,7 @@ paths:
                 success:
                   $ref: '#/components/examples/LoginSuccessExample'
         '202':
-          description: Cần OTP cho thiết bị mới
+          description: Password accepted; OTP required for every login, no session cookie
           headers:
             X-Correlation-ID:
               $ref: '#/components/headers/XCorrelationId'
@@ -116,8 +567,23 @@ paths:
     post:
       tags: [Auth]
       summary: Đăng nhập bằng passcode trên thiết bị tin cậy
+      description: >-
+        API-AUTH-02, DEC-ID-PASSCODE-20261130. Opt-in positive login requires an active
+        DB_DEVICE HttpOnly cookie, correct passcode and matching owned device context.
+        With app.security.passcode.enabled=false or metadata without valid proof, fail
+        closed with 403 AUTH_DEVICE_NOT_TRUSTED. Password login still requires OTP.
+        Device enrollment/lifecycle uses the additive passcode operations.
       operationId: loginPasscode
       security: []
+      x-runtime-status: opt-in-device-proof
+      x-error-codes:
+        '400': [VALIDATION_ERROR, MALFORMED_REQUEST]
+        '401': [AUTH_INVALID_CREDENTIALS]
+        '403': [AUTH_DEVICE_NOT_TRUSTED, AUTH_FORBIDDEN]
+        '423': [AUTH_ACCOUNT_LOCKED]
+        '429': [RATE_LIMITED]
+        '500': [INTERNAL_ERROR, AUDIT_WRITE_FAILED]
+        '503': [SERVICE_UNAVAILABLE]
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/CsrfToken'
@@ -129,7 +595,7 @@ paths:
               $ref: '#/components/schemas/PasscodeLoginRequest'
       responses:
         '200':
-          description: Session được tạo
+          description: Advertised session contract; positive flow blocked by DEC-ID-009
           headers:
             X-Correlation-ID:
               $ref: '#/components/headers/XCorrelationId'
@@ -159,10 +625,28 @@ paths:
       tags: [Auth]
       summary: Đăng nhập FIDO/WebAuthn (begin/finish)
       description: >-
-        Begin: gửi username + deviceRef để nhận 202 challenge/WebAuthn options.
-        Finish: gửi challengeId + fido assertion để nhận session.
+        API-AUTH-03. Begin requires username and deviceRef with neither challengeId
+        nor fido; finish requires both challengeId and a nested assertion. Requires
+        an active trusted credential provisioned outside this API. DEC-ID-010 requires
+        user verification, exact RP ID and configured origin, signature, single-use
+        nonce and counter verification (0 to 0 is valid; otherwise counter increases).
+        Verification is opt-in; enrollment and production Audit remain dependencies.
+        On cancellation/unavailability/failure start a fresh password + OTP login;
+        never convert this challenge to OTP or carry FIDO assurance to fallback.
       operationId: loginFido
       security: []
+      x-runtime-status: partial
+      x-error-codes:
+        '400': [VALIDATION_ERROR, MALFORMED_REQUEST]
+        '401': [AUTH_INVALID_CREDENTIALS]
+        '403': [AUTH_DEVICE_NOT_TRUSTED, AUTH_FORBIDDEN]
+        '404': [AUTH_CHALLENGE_NOT_FOUND]
+        '409': [INVALID_STATE_TRANSITION]
+        '410': [AUTH_CHALLENGE_EXPIRED]
+        '423': [AUTH_ACCOUNT_LOCKED, AUTH_CHALLENGE_LOCKED]
+        '429': [RATE_LIMITED]
+        '500': [INTERNAL_ERROR, AUDIT_WRITE_FAILED]
+        '503': [SERVICE_UNAVAILABLE]
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/CsrfToken'
@@ -220,8 +704,25 @@ paths:
     post:
       tags: [Auth]
       summary: Xác thực OTP thiết bị mới
+      description: >-
+        API-AUTH-04. Public proof is challengeId plus OTP, not the reference alone.
+        Only a dispatched SENT OTP for LOGIN_NEW_DEVICE may activate a session
+        (DEC-ID-006). User/device come from the stored challenge, never request data.
+        Success verifies and consumes the challenge and creates a session atomically.
+        DEC-ID-008 forbids automatic persistent trust; deviceTrusted remains false.
       operationId: verifyOtp
       security: []
+      x-error-codes:
+        '400': [VALIDATION_ERROR, MALFORMED_REQUEST]
+        '401': [AUTH_OTP_INVALID]
+        '403': [AUTH_FORBIDDEN, AUTH_DEVICE_NOT_TRUSTED]
+        '404': [AUTH_CHALLENGE_NOT_FOUND]
+        '409': [INVALID_STATE_TRANSITION]
+        '410': [AUTH_OTP_EXPIRED]
+        '423': [AUTH_CHALLENGE_LOCKED, AUTH_ACCOUNT_LOCKED]
+        '429': [RATE_LIMITED]
+        '500': [INTERNAL_ERROR, AUDIT_WRITE_FAILED]
+        '503': [SERVICE_UNAVAILABLE]
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/CsrfToken'
@@ -247,6 +748,8 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
         '409':
@@ -266,7 +769,30 @@ paths:
     post:
       tags: [Auth]
       summary: Xác thực step-up cho transfer hoặc hành động nhạy cảm
+      description: >-
+        API-AUTH-05. Requires an active session and ownership of a TRANSFER_STEP_UP
+        or SENSITIVE_ACTION challenge. Select exactly the credential required by
+        method; method must match the stored challenge. Current runtime verifies
+        OTP and opt-in PASSCODE with an owned live DB_DEVICE proof bound to the stored
+        challenge's device/version are supported. FIDO remains unsupported and returns
+        409 STEP_UP_CHALLENGE_MISMATCH. Changing method never carries verification.
+        Verification never creates a login session, transfer or ledger entry.
+        Cookie-authenticated POST requires CSRF; bearer-only authentication is exempt.
       operationId: verifyStepUp
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      x-error-codes:
+        '400': [VALIDATION_ERROR, MALFORMED_REQUEST]
+        '401': [AUTH_SESSION_EXPIRED, AUTH_OTP_INVALID, AUTH_INVALID_CREDENTIALS]
+        '403': [AUTH_FORBIDDEN]
+        '404': [AUTH_CHALLENGE_NOT_FOUND]
+        '409': [STEP_UP_CHALLENGE_MISMATCH, INVALID_STATE_TRANSITION]
+        '410': [AUTH_OTP_EXPIRED, AUTH_CHALLENGE_EXPIRED]
+        '423': [AUTH_CHALLENGE_LOCKED]
+        '429': [RATE_LIMITED]
+        '500': [INTERNAL_ERROR, AUDIT_WRITE_FAILED]
+        '503': [SERVICE_UNAVAILABLE]
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/CsrfToken'
@@ -314,7 +840,21 @@ paths:
     post:
       tags: [Auth]
       summary: Logout và vô hiệu hóa session
+      description: >-
+        API-AUTH-06. No request body. Revoke the current active session and clear
+        DB_SESSION (Max-Age=0); 204 has no body. Cookie authentication requires
+        X-CSRF-Token; bearer-only authentication is exempt. An already invalid or
+        logged-out token may return 401 without revealing session details.
       operationId: logout
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      x-error-codes:
+        '400': [VALIDATION_ERROR]
+        '401': [AUTH_SESSION_EXPIRED]
+        '403': [AUTH_FORBIDDEN]
+        '500': [INTERNAL_ERROR, AUDIT_WRITE_FAILED]
+        '503': [SERVICE_UNAVAILABLE]
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/CsrfToken'
@@ -326,6 +866,8 @@ paths:
               $ref: '#/components/headers/XCorrelationId'
             Set-Cookie:
               $ref: '#/components/headers/SetCookie'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -339,7 +881,19 @@ paths:
     get:
       tags: [Auth]
       summary: Lấy session hiện tại
+      description: >-
+        API-AUTH-07. Requires an active cookie or bearer session. Returns the
+        current authorities and session metadata, rotating the session-bound CSRF
+        token. No opaque session token in JSON. GET does not require CSRF.
       operationId: getSession
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      x-error-codes:
+        '400': [VALIDATION_ERROR]
+        '401': [AUTH_SESSION_EXPIRED]
+        '500': [INTERNAL_ERROR]
+        '503': [SERVICE_UNAVAILABLE]
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
       responses:
@@ -352,6 +906,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AuthResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -365,9 +921,32 @@ paths:
       summary: Gửi lại OTP cho challenge
       description: >-
         Public cho challenge LOGIN_NEW_DEVICE; yêu cầu session cho challenge
-        TRANSFER_STEP_UP/SENSITIVE_ACTION. Tối đa 3 lần resend/challenge.
+        TRANSFER_STEP_UP/SENSITIVE_ACTION. Tối đa 3 lần resend/challenge, cooldown
+        mặc định 60 giây và TTL 5 phút; xoay OTP và generation, không reset
+        số lần nhập sai. 202 chỉ sau ACK và lưu SENT cho generation hiện tại;
+        lỗi hoặc kết quả dispatch không rõ trả 503 OTP_DISPATCH_FAILED.
+        Session cookie yêu cầu CSRF. Request không có body. Gửi SMS yêu cầu
+        cấu hình gateway và địa chỉ nhận hợp lệ.
       operationId: resendChallenge
-      security: []
+      security:
+        - {}
+        - sessionCookie: []
+        - bearerAuth: []
+      x-runtime-status: sms-gateway-required
+      x-security-by-purpose:
+        LOGIN_NEW_DEVICE: public-challenge-proof
+        TRANSFER_STEP_UP: authenticated-owner
+        SENSITIVE_ACTION: authenticated-owner
+      x-error-codes:
+        '400': [VALIDATION_ERROR, MALFORMED_REQUEST]
+        '401': [AUTH_SESSION_EXPIRED]
+        '403': [AUTH_FORBIDDEN]
+        '404': [AUTH_CHALLENGE_NOT_FOUND]
+        '409': [INVALID_STATE_TRANSITION]
+        '410': [AUTH_CHALLENGE_EXPIRED]
+        '423': [AUTH_CHALLENGE_LOCKED]
+        '429': [RATE_LIMITED]
+        '503': [OTP_DISPATCH_FAILED, SERVICE_UNAVAILABLE]
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/CsrfToken'
@@ -434,6 +1013,7 @@ paths:
       tags: [Account]
       summary: Danh sách tài khoản của customer
       operationId: listAccounts
+      description: Danh sách theo ánh xạ Customer của user đã xác thực. Mapping vắng trả 404 CUSTOMER_NOT_FOUND.
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - name: status
@@ -451,10 +1031,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AccountsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
         '500':
           $ref: '#/components/responses/InternalServerError'
         '503':
@@ -465,6 +1049,10 @@ paths:
       tags: [Account]
       summary: Chi tiết tài khoản
       operationId: getAccount
+      description: >
+        Customer chỉ đọc tài khoản của mình; staff có ACCOUNT_READ đọc trong phạm vi single-bank MVP.
+        404 trả ACCOUNT_NOT_FOUND cho account vắng hoặc CUSTOMER_NOT_FOUND cho chính chủ chưa có mapping.
+        Owner chỉ gồm customerId và status theo DEC-INT-020.
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/AccountIdPath'
@@ -494,8 +1082,9 @@ paths:
   /admin/customers/{customerId}:
     get:
       tags: [Customer]
-      summary: Hồ sơ customer cho Operations/Admin/Auditor
+      summary: Hồ sơ customer đã mask cho Operations/Admin
       operationId: getAdminCustomer
+      description: Yêu cầu vai trò staff và CUSTOMER_READ. Seed AUDITOR không có permission này.
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/CustomerIdPath'
@@ -527,9 +1116,17 @@ paths:
       tags: [Customer, Account]
       summary: Danh sách tài khoản của customer cho staff
       operationId: getAdminCustomerAccounts
+      description: >
+        Staff có ACCOUNT_READ. Customer tồn tại mà không có tài khoản trả 200 với items rỗng.
+        Customer vắng trả 404 CUSTOMER_NOT_FOUND.
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/CustomerIdPath'
+        - name: status
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/AccountStatus'
       responses:
         '200':
           description: Danh sách tài khoản
@@ -553,6 +1150,63 @@ paths:
         '503':
           $ref: '#/components/responses/ServiceUnavailable'
 
+  /transfer-recipients/resolve:
+    post:
+      tags: [Transfer]
+      summary: Xác minh người nhận trước chuyển tiền
+      operationId: resolveTransferRecipient
+      description: >-
+        CUSTOMER với TRANSFER_CREATE tra chính xác số tài khoản. Ngoại lệ GAP-02
+        cho phép trả tên đầy đủ để đối chiếu, số tài khoản vẫn masked.
+        Không có side effect tiền, OTP hoặc idempotency record.
+        Quota chia sẻ 10/user/phút và 30/IP/phút; quota lỗi fail closed.
+        Lookup không thay kiểm tra lại ở POST /transfers. Response no-store.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecipientResolveRequest'
+      responses:
+        '200':
+          description: Snapshot tên người nhận, chỉ phục vụ đối chiếu
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+            X-Correlation-ID:
+              $ref: '#/components/headers/XCorrelationId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipientResolveResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          description: Không thể xác minh; không tiết lộ không tồn tại hoặc bị khóa
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
   /transfers:
     post:
       tags: [Transfer]
@@ -560,6 +1214,13 @@ paths:
       description: >-
         Yêu cầu Idempotency-Key. Có thể trả 201 COMPLETED, 422 FAILED,
         428 STEP_UP_REQUIRED, 500 AUDIT_WRITE_FAILED hoặc 409 idempotency.
+        Cùng actor/key/hash terminal replay nguyên status/body gốc 201 hoặc 422
+        kèm Idempotent-Replayed; record chưa terminal trả 409 Retry-After,
+        worker recovery nội bộ xử lý. Record terminal hết TTL nhưng chưa purge
+        vẫn replay/conflict; sau purge key có thể tạo yêu cầu mới. Step-up chỉ trả
+        428 sau gateway ACK và SENT được lưu cho generation hiện tại; lỗi
+        dispatch hoặc quota store không sẵn sàng trả 503. Với key mới, Customer
+        INACTIVE nhận 403 trước khi resolve đích hoặc phát OTP.
       operationId: createTransfer
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
@@ -582,24 +1243,18 @@ paths:
                   currency: VND
                   description: Chuyển tiền tháng 11
       responses:
-        '200':
-          description: Replay kết quả cũ
-          headers:
-            X-Correlation-ID:
-              $ref: '#/components/headers/XCorrelationId'
-            Idempotent-Replayed:
-              $ref: '#/components/headers/IdempotentReplayed'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/TransferResponse'
         '201':
-          description: Transfer COMPLETED
+          description: Transfer COMPLETED; replay giữ 201 và body gốc
           headers:
             X-Correlation-ID:
               $ref: '#/components/headers/XCorrelationId'
             Location:
               $ref: '#/components/headers/Location'
+            Idempotent-Replayed:
+              description: Chỉ có giá trị true khi replay terminal response.
+              schema:
+                type: string
+                enum: ['true']
           content:
             application/json:
               schema:
@@ -628,8 +1283,34 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '410':
+          $ref: '#/components/responses/Gone'
         '422':
-          $ref: '#/components/responses/UnprocessableEntity'
+          description: >-
+            Vi phạm business rule; nếu terminal FAILED thì replay giữ nguyên
+            422 và body gốc, với Idempotent-Replayed true. Lỗi trước T1 không
+            có reference/transferStatus và không phải terminal replay. Account
+            inactive/not-found sau T1 dùng code TRANSFER_FAILED cùng failureCode
+            ACCOUNT_INACTIVE/ACCOUNT_NOT_FOUND; trước T1 dùng 409/404 tương ứng.
+          headers:
+            X-Correlation-ID:
+              $ref: '#/components/headers/XCorrelationId'
+            Idempotent-Replayed:
+              description: Chỉ có giá trị true khi replay terminal response.
+              schema:
+                type: string
+                enum: ['true']
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              examples:
+                insufficientBalance:
+                  $ref: '#/components/examples/InsufficientBalanceExample'
+                transferFailed:
+                  $ref: '#/components/examples/TransferFailedExample'
+                accountInactiveAfterT1:
+                  $ref: '#/components/examples/AccountInactiveAfterT1Example'
         '428':
           $ref: '#/components/responses/StepUpRequired'
         '429':
@@ -744,6 +1425,10 @@ paths:
     get:
       tags: [Limit]
       summary: Hạn mức hiện tại và còn lại
+      description: >-
+        Trả cấu hình có hiệu lực tại asOf. Bản bị thay đang còn trong khoảng
+        hiệu lực được dùng đến mốc bản mới bắt đầu. ACCOUNT lần đầu tính usage
+        từ mốc kích hoạt, còn CUSTOMER tính usage của cả ngày nghiệp vụ.
       operationId: getLimits
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
@@ -777,11 +1462,18 @@ paths:
       tags: [Limit, Approval]
       summary: Maker tạo yêu cầu thay đổi hạn mức
       description: >-
-        Lần gọi đầu chưa có step-up trả 428 SENSITIVE_ACTION; verify rồi retry
-        với X-Step-Up-Challenge. Chưa tạo approval trước khi verify.
+        Idempotency-Key bắt buộc. Lần gọi đầu chưa có step-up trả 428
+        SENSITIVE_ACTION (challenge bind idempotency key + canonical proposal
+        hash); verify rồi retry với X-Step-Up-Challenge. Cùng key + cùng payload
+        replay 201 gốc với Idempotent-Replayed: true; payload khác trả 409
+        IDEMPOTENCY_CONFLICT. Chưa tạo approval/idempotency record trước khi
+        verify hoặc khi payload/validation fail. LIMIT_CHANGE tạo limit_config
+        PENDING_APPROVAL trong cùng transaction; 422 LIMIT_OUT_OF_POLICY khi
+        vượt policy cấu hình.
       operationId: createLimitChange
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
         - $ref: '#/components/parameters/CsrfToken'
         - $ref: '#/components/parameters/StepUpChallenge'
       requestBody:
@@ -792,12 +1484,14 @@ paths:
               $ref: '#/components/schemas/LimitChangeRequest'
       responses:
         '201':
-          description: Approval LIMIT_CHANGE đã tạo
+          description: Approval LIMIT_CHANGE đã tạo hoặc replay từ idempotency record
           headers:
             X-Correlation-ID:
               $ref: '#/components/headers/XCorrelationId'
             Location:
               $ref: '#/components/headers/Location'
+            Idempotent-Replayed:
+              $ref: '#/components/headers/IdempotentReplayed'
           content:
             application/json:
               schema:
@@ -810,6 +1504,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
         '428':
@@ -826,11 +1522,21 @@ paths:
       tags: [Limit, Approval]
       summary: Checker duyệt/từ chối yêu cầu hạn mức
       description: >-
-        Path id là approvalId của LIMIT_CHANGE. Yêu cầu privilege CHECKER,
-        maker khác checker và step-up SENSITIVE_ACTION.
+        Path id là approvalId của LIMIT_CHANGE. Idempotency-Key bắt buộc. Yêu cầu
+        privilege CHECKER, quyền LIMIT_MAKER/LIMIT_MANAGE được re-check ở service, maker khác
+        checker và step-up SENSITIVE_ACTION.
+        Cùng key + cùng decision/note replay 200 gốc; payload khác trả 409
+        IDEMPOTENCY_CONFLICT; record RECEIVED trả 409 IDEMPOTENCY_IN_PROGRESS.
+        APPROVE áp version mới sau khi kiểm expectedVersion/policy (409
+        ROLE_CONFLICT khi stale hoặc scope đã có bản chờ hiệu lực, 422
+        LIMIT_OUT_OF_POLICY). Bản cũ còn hiệu lực đến mốc bản mới bắt đầu nếu
+        chưa hết hạn sớm hơn. result.effectiveFrom là mốc hiệu lực thực tế,
+        lấy thời điểm muộn hơn giữa yêu cầu và thời điểm duyệt trên primary.
+        REJECT đánh dấu cấu hình pending REJECTED và idempotent.
       operationId: approveLimitChange
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
         - $ref: '#/components/parameters/CsrfToken'
         - $ref: '#/components/parameters/StepUpChallenge'
         - $ref: '#/components/parameters/LimitApprovalIdPath'
@@ -842,10 +1548,12 @@ paths:
               $ref: '#/components/schemas/LimitApprovalRequest'
       responses:
         '200':
-          description: Approval đã được xử lý
+          description: Approval đã được xử lý hoặc replay từ idempotency record
           headers:
             X-Correlation-ID:
               $ref: '#/components/headers/XCorrelationId'
+            Idempotent-Replayed:
+              $ref: '#/components/headers/IdempotentReplayed'
           content:
             application/json:
               schema:
@@ -1092,11 +1800,17 @@ paths:
       tags: [Role, Approval]
       summary: Maker tạo yêu cầu role/privilege
       description: >-
-        Lần gọi đầu chưa có step-up trả 428 SENSITIVE_ACTION; verify rồi retry
-        với X-Step-Up-Challenge. Chưa tạo approval trước khi verify.
+        Idempotency-Key bắt buộc. Lần gọi đầu chưa có step-up trả 428
+        SENSITIVE_ACTION (challenge bind idempotency key + canonical proposal
+        hash, gồm expectedVersion server-capture); verify rồi retry với
+        X-Step-Up-Challenge. Cùng key + cùng payload replay 201 gốc với
+        Idempotent-Replayed: true; payload khác trả 409 IDEMPOTENCY_CONFLICT.
+        Chưa tạo approval/idempotency record trước khi verify hoặc khi payload
+        fail. expectedVersion không nằm trong request/response public.
       operationId: createRoleChange
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
         - $ref: '#/components/parameters/CsrfToken'
         - $ref: '#/components/parameters/StepUpChallenge'
       requestBody:
@@ -1107,12 +1821,14 @@ paths:
               $ref: '#/components/schemas/RoleChangeRequest'
       responses:
         '201':
-          description: Approval ROLE_CHANGE đã tạo
+          description: Approval ROLE_CHANGE đã tạo hoặc replay từ idempotency record
           headers:
             X-Correlation-ID:
               $ref: '#/components/headers/XCorrelationId'
             Location:
               $ref: '#/components/headers/Location'
+            Idempotent-Replayed:
+              $ref: '#/components/headers/IdempotentReplayed'
           content:
             application/json:
               schema:
@@ -1141,11 +1857,15 @@ paths:
       tags: [Role, Approval]
       summary: Checker duyệt/từ chối yêu cầu role/privilege
       description: >-
-        Path id là approvalId của ROLE_CHANGE. Yêu cầu privilege CHECKER,
-        maker khác checker và step-up SENSITIVE_ACTION.
+        Path id là approvalId của ROLE_CHANGE. Idempotency-Key bắt buộc. Yêu cầu privilege
+        CHECKER, quyền ROLE_MANAGE được re-check ở service, maker khác checker và step-up
+        SENSITIVE_ACTION. Cùng key + cùng decision/note replay 200 gốc; payload khác trả 409
+        IDEMPOTENCY_CONFLICT; record RECEIVED trả 409 IDEMPOTENCY_IN_PROGRESS. Response
+        ApprovalDetail đã mask (không có expectedVersion).
       operationId: approveRoleChange
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
         - $ref: '#/components/parameters/CsrfToken'
         - $ref: '#/components/parameters/StepUpChallenge'
         - $ref: '#/components/parameters/RoleApprovalIdPath'
@@ -1157,10 +1877,12 @@ paths:
               $ref: '#/components/schemas/RoleApprovalRequest'
       responses:
         '200':
-          description: Approval đã được xử lý
+          description: Approval đã được xử lý hoặc replay từ idempotency record
           headers:
             X-Correlation-ID:
               $ref: '#/components/headers/XCorrelationId'
+            Idempotent-Replayed:
+              $ref: '#/components/headers/IdempotentReplayed'
           content:
             application/json:
               schema:
@@ -1189,6 +1911,14 @@ paths:
       tags: [Approval]
       summary: Danh sách approval
       operationId: listApprovals
+      description: >-
+        Quyền OPERATIONS/ADMIN. Chỉ trả approval trong scope server-side: actor luôn thấy request do
+        mình tạo; checker thấy thêm mọi request thuộc loại mình được duyệt (ROLE_CHANGE cần
+        ROLE_MANAGE; LIMIT_CHANGE cần LIMIT_MAKER/LIMIT_MANAGE). Scope áp trong cùng predicate SQL
+        với filter, sort và count nên makerId/checkerId không thể mở rộng quyền xem. Filter:
+        requestType/status/makerId/checkerId/from (inclusive)/to (exclusive); phân trang 0-based
+        size 1-100; sort whitelist createdAt (mặc định desc). Page vượt cuối trả items rỗng. Read-only:
+        không đổi trạng thái, không tạo audit nghiệp vụ.
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/RequestTypeQuery'
@@ -1226,6 +1956,11 @@ paths:
       tags: [Approval]
       summary: Chi tiết approval
       operationId: getApproval
+      description: >-
+        Quyền OPERATIONS/ADMIN với cùng scope như list. Trả ApprovalSummary + payload đã mask
+        (không có expectedVersion; không lộ secret/full PII/entity). `result` chỉ có khi provider đã trả.
+        Id không tồn tại và id ngoài scope đều trả 404 APPROVAL_NOT_FOUND để chống enumeration. Read-only:
+        không đổi trạng thái, không tạo audit nghiệp vụ.
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/ApprovalIdPath'
@@ -1303,7 +2038,13 @@ components:
       name: Idempotency-Key
       in: header
       required: true
-      description: Bắt buộc cho POST /transfers; 1-255 ký tự, không chứa PII
+      description: >-
+        Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255
+        ký tự, pattern hợp lệ, không chứa PII. Admin scope là
+        actor + operation + resource (empty resource cho proposal, approvalId
+        cho decision); cùng key + cùng canonical hash replay response gốc,
+        khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là
+        409 IDEMPOTENCY_IN_PROGRESS.
       schema:
         type: string
         minLength: 1
@@ -1563,6 +2304,14 @@ components:
       description: 'DB_SESSION cookie hoặc xóa cookie khi logout'
       schema:
         type: string
+    SetDeviceCookie:
+      description: >-
+        DB_DEVICE opaque cookie for REGISTER/RESET; HttpOnly, SameSite=Strict, Path=/api/v1,
+        host-only, Max-Age bounded by absolute 30-day expiry, Secure on HTTPS. REVOKE current
+        device clears it with Max-Age=0; revoking another device leaves this cookie unchanged.
+        Raw proof must never appear in JSON or client storage.
+      schema:
+        type: string
     Location:
       description: URI của resource vừa tạo
       schema:
@@ -1768,6 +2517,148 @@ components:
           schema:
             $ref: '#/components/schemas/Problem'
   schemas:
+    PasscodeDeviceContext:
+      type: object
+      additionalProperties: false
+      required:
+        - deviceRef
+        - deviceName
+        - deviceFingerprint
+        - expiresAt
+      properties:
+        deviceRef:
+          type: string
+          format: uuid
+        deviceName:
+          type: string
+        deviceFingerprint:
+          type: string
+        expiresAt:
+          type: string
+          format: date-time
+    PasscodeDeviceContextResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - available
+        - registered
+        - device
+      properties:
+        available:
+          type: boolean
+        registered:
+          type: boolean
+        device:
+          oneOf:
+            - $ref: '#/components/schemas/PasscodeDeviceContext'
+            - type: 'null'
+    PasscodeDeviceSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - deviceRef
+        - deviceName
+        - expiresAt
+        - lastUsedAt
+        - current
+      properties:
+        deviceRef:
+          type: string
+          format: uuid
+        deviceName:
+          type: string
+        expiresAt:
+          type: string
+          format: date-time
+        lastUsedAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+        current:
+          type: boolean
+    PasscodeDeviceList:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - canManage
+      properties:
+        canManage:
+          type: boolean
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PasscodeDeviceSummary'
+    PasscodeOperationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - operation
+      properties:
+        operation:
+          type: string
+          enum:
+            - REGISTER
+            - RESET
+            - REVOKE
+        deviceName:
+          type: string
+          minLength: 1
+          maxLength: 100
+        targetDeviceRef:
+          type: string
+          format: uuid
+      oneOf:
+        - properties:
+            operation:
+              enum:
+                - REGISTER
+                - RESET
+          required:
+            - deviceName
+          not:
+            required:
+              - targetDeviceRef
+        - properties:
+            operation:
+              const: REVOKE
+          required:
+            - targetDeviceRef
+          not:
+            required:
+              - deviceName
+    PasscodeOperationCompleteRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - otp
+      properties:
+        otp:
+          type: string
+          pattern: ^[0-9]{6,8}$
+          writeOnly: true
+        passcode:
+          type: string
+          pattern: ^[0-9]{6,8}$
+          writeOnly: true
+    PasscodeOperationResult:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - device
+      properties:
+        status:
+          type: string
+          enum:
+            - REGISTERED
+            - RESET
+            - REVOKED
+        device:
+          oneOf:
+            - $ref: '#/components/schemas/PasscodeDeviceSummary'
+            - type: 'null'
     ID:
       type: string
       pattern: '^[1-9][0-9]{0,18}$'
@@ -1881,6 +2772,7 @@ components:
         - NOT_FOUND
         - RATE_LIMITED
         - ACCOUNT_NOT_FOUND
+        - RECIPIENT_UNAVAILABLE
         - ACCOUNT_INACTIVE
         - INSUFFICIENT_BALANCE
         - LIMIT_EXCEEDED
@@ -2014,9 +2906,57 @@ components:
           type: integer
           minimum: 0
         fidoRequestOptions:
-          type: [object, 'null']
-          additionalProperties: true
-          description: WebAuthn request options khi methods có FIDO
+          anyOf:
+            - $ref: '#/components/schemas/FidoRequestOptions'
+            - type: 'null'
+      allOf:
+        - if:
+            properties:
+              methods:
+                contains:
+                  const: FIDO
+          then:
+            required: [fidoRequestOptions]
+            properties:
+              fidoRequestOptions:
+                $ref: '#/components/schemas/FidoRequestOptions'
+    FidoRequestOptions:
+      type: object
+      required: [challenge, rpId, allowCredentials, timeout, userVerification]
+      properties:
+        challenge:
+          type: string
+          minLength: 1
+          pattern: '^[A-Za-z0-9_-]+$'
+        rpId:
+          type: string
+          minLength: 1
+        allowCredentials:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [type, id]
+            properties:
+              type:
+                type: string
+                const: public-key
+              id:
+                type: string
+                minLength: 1
+                pattern: '^[A-Za-z0-9_-]+$'
+              transports:
+                type: array
+                items:
+                  type: string
+        timeout:
+          type: integer
+          minimum: 1
+          description: Milliseconds; default 30000, configurable with the challenge TTL
+        userVerification:
+          type: string
+          const: required
+          description: Required by DEC-ID-010; preferred is not an accepted policy
     ChallengeRequiredResponse:
       type: object
       required: [code, message, challenge, correlationId]
@@ -2049,6 +2989,7 @@ components:
           items:
             $ref: '#/components/schemas/PrivilegeCode'
         customerId:
+          description: ID theo CustomerQuery khi user là CUSTOMER và đã có mapping, kể cả INACTIVE. Staff hoặc mapping vắng trả null.
           type: [string, 'null']
           pattern: '^[1-9][0-9]{0,18}$'
     SessionInfo:
@@ -2087,13 +3028,15 @@ components:
           minLength: 1
           maxLength: 128
         deviceRef:
-          $ref: '#/components/schemas/UUID'
+          anyOf:
+            - $ref: '#/components/schemas/UUID'
+            - type: 'null'
         deviceName:
-          type: string
+          type: [string, 'null']
           minLength: 1
           maxLength: 100
         deviceFingerprint:
-          type: string
+          type: [string, 'null']
           minLength: 1
           maxLength: 512
     PasscodeLoginRequest:
@@ -2113,7 +3056,6 @@ components:
         deviceFingerprint:
           type: string
           minLength: 1
-          maxLength: 512
     FidoBeginRequest:
       type: object
       additionalProperties: false
@@ -2125,6 +3067,10 @@ components:
           maxLength: 64
         deviceRef:
           $ref: '#/components/schemas/UUID'
+        challengeId:
+          type: 'null'
+        fido:
+          type: 'null'
     FidoVerifyRequest:
       type: object
       additionalProperties: false
@@ -2147,14 +3093,24 @@ components:
       properties:
         credentialId:
           type: string
+          minLength: 1
+          pattern: '^[A-Za-z0-9_-]+={0,2}$'
         clientDataJSON:
           type: string
+          minLength: 1
+          pattern: '^[A-Za-z0-9_-]+={0,2}$'
         authenticatorData:
           type: string
+          minLength: 1
+          pattern: '^[A-Za-z0-9_-]+={0,2}$'
         signature:
           type: string
+          minLength: 1
+          pattern: '^[A-Za-z0-9_-]+={0,2}$'
         userHandle:
-          type: string
+          type: [string, 'null']
+          minLength: 1
+          pattern: '^[A-Za-z0-9_-]+={0,2}$'
     OtpVerifyRequest:
       type: object
       additionalProperties: false
@@ -2178,6 +3134,10 @@ components:
         otp:
           type: string
           pattern: '^[0-9]{6,8}$'
+        passcode:
+          type: [string, 'null']
+        fido:
+          type: [object, 'null']
     StepUpPasscodeRequest:
       type: object
       additionalProperties: false
@@ -2191,6 +3151,10 @@ components:
         passcode:
           type: string
           pattern: '^[0-9]{6,8}$'
+        otp:
+          type: [string, 'null']
+        fido:
+          type: [object, 'null']
     StepUpFidoRequest:
       type: object
       additionalProperties: false
@@ -2203,6 +3167,10 @@ components:
           const: FIDO
         fido:
           $ref: '#/components/schemas/FidoAssertion'
+        otp:
+          type: [string, 'null']
+        passcode:
+          type: [string, 'null']
     StepUpVerifyResponse:
       type: object
       required: [challengeId, status, purpose, verifiedAt, expiresAt, correlationId]
@@ -2220,14 +3188,12 @@ components:
           $ref: '#/components/schemas/Instant'
         correlationId:
           type: string
-    CustomerSummary:
+    AccountOwner:
       type: object
-      required: [customerId, fullName, status]
+      required: [customerId, status]
       properties:
         customerId:
           $ref: '#/components/schemas/ID'
-        fullName:
-          type: string
         status:
           $ref: '#/components/schemas/CustomerStatus'
     CustomerProfile:
@@ -2299,7 +3265,7 @@ components:
           required: [owner, createdAt, updatedAt]
           properties:
             owner:
-              $ref: '#/components/schemas/CustomerSummary'
+              $ref: '#/components/schemas/AccountOwner'
             createdAt:
               $ref: '#/components/schemas/Instant'
             updatedAt:
@@ -2329,6 +3295,32 @@ components:
         accountNumber:
           type: string
           pattern: '^[0-9]{6,20}$'
+    RecipientResolveRequest:
+      type: object
+      additionalProperties: false
+      required: [accountNumber]
+      properties:
+        accountNumber:
+          type: string
+          pattern: '^[0-9]{6,20}$'
+    RecipientResolveResponse:
+      type: object
+      additionalProperties: false
+      required: [recipientName, accountNumberMasked, accountNumberLast4, correlationId]
+      properties:
+        recipientName:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: Tên đầy đủ; ngoại lệ Security GAP-02 chỉ cho xác minh trước chuyển
+        accountNumberMasked:
+          type: string
+          pattern: '^\*{4} \*{4} [0-9]{4}$'
+        accountNumberLast4:
+          type: string
+          pattern: '^[0-9]{4}$'
+        correlationId:
+          type: string
     Destination:
       oneOf:
         - $ref: '#/components/schemas/DestinationAccountId'
@@ -2450,6 +3442,7 @@ components:
       properties:
         displayName:
           type: string
+          description: Nhãn hiển thị từ bốn số cuối của tài khoản đối ứng.
         accountNumberMasked:
           type: string
           pattern: '^\*{4} \*{4} [0-9]{4}$'
@@ -2888,8 +3881,6 @@ components:
         decision:
           type: [string, 'null']
           enum: [ALLOW, BLOCK, ESCALATE, CLOSE, null]
-        notes:
-          type: [string, 'null']
         reviewedBy:
           anyOf:
             - $ref: '#/components/schemas/ActorSummary'
@@ -3058,6 +4049,21 @@ components:
         reference: TXN20261103A1B2C3D4
         transferStatus: FAILED
         failureCode: PROCESSING_ERROR
+    AccountInactiveAfterT1Example:
+      summary: Account inactive sau khi tạo intent T1
+      value:
+        type: https://api.demo.local/problems/transfer-failed
+        title: Transfer failed
+        status: 422
+        detail: Giao dịch không hoàn tất vì tài khoản không còn hoạt động.
+        instance: /api/v1/transfers
+        code: TRANSFER_FAILED
+        correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+        timestamp: '2026-11-16T10:15:30Z'
+        retryable: false
+        reference: TXN20261103A1B2C3D4
+        transferStatus: FAILED
+        failureCode: ACCOUNT_INACTIVE
     StepUpRequiredExample:
       summary: Step-up required
       value:

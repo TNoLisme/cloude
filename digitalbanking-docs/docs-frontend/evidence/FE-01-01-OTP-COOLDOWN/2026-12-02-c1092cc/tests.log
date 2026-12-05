@@ -1,0 +1,335 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > blocks an auditor's direct approval URL without requesting approval data 633ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate 1563ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate 400ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > keeps fraud review read-only for ADMIN 1546ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After 1272ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > keeps resend limited after an incorrect OTP and unlocks resend at its own deadline 1151ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > keeps fraud review read-only for AUDITOR 1905ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > does not allow verification after expiresAt even when resend was rate limited 1190ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > verify 410 remains terminal even after a resend cooldown 1247ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > verify 423 remains terminal even after a resend cooldown 1191ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate 442ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate 436ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After 1261ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > keeps resend limited after an incorrect OTP and unlocks resend at its own deadline 1129ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > sends one v1 POST for ALLOW and displays ALLOWED 6085ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > does not allow verification after expiresAt even when resend was rate limited 1134ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > verify 410 remains terminal even after a resend cooldown 1150ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > verify 423 remains terminal even after a resend cooldown 1167ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > sends one v1 POST for BLOCK and displays BLOCKED 5208ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > sends one v1 POST for ESCALATE and displays UNDER_REVIEW 5382ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > sends one v1 POST for CLOSE and displays CLOSED 5979ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > reconciles review HTTP 409 using exact reference without replay 5110ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > reconciles review HTTP 500 using exact reference without replay 7376ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > removes the fraud review action after an authoritative 403 8135ms
+ × src/features/accounts/v1/V1CustomerDashboard.test.tsx > reviews and submits the integrated M5 form once and shows an authoritative receipt 22499ms
+   → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx > opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation 901ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > does not expose audit export to an Admin with read access 1410ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > shows export HTTP 413 without downloading or retrying 6849ms
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx > opens approved M3 history and limits screens through v1 reads 3148ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > shows export HTTP 403 without downloading or retrying 6959ms
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx > reads masked v1 accounts, opens detail without inventing owner name, and reads profile 12903ms
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx > does not show another account when v1 rejects a direct URL 107ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > shows export HTTP 429 without downloading or retrying 6667ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > hands a successful export to the browser once and releases its object URL 6226ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx > reads only masked accounts for an auditor's exact-ID customer URL 1332ms
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx > scopes recent transactions to the chosen account and direction and resets its balance mask 8639ms
+ ✓ src/mocks/CustomerPreview.test.tsx > shows customer account, detail and masked profile through the v2 mock 3189ms
+ ✓ src/mocks/CustomerPreview.test.tsx > shows explicit forbidden and missing fixture outcomes 3886ms
+ ✓ src/mocks/CustomerPreview.test.tsx > shows an empty list and service error without stale account data 362ms
+ ✓ src/mocks/CustomerPreview.test.tsx > supports a direct detail URL and renders the fixture ownership denial 156ms
+ ✓ src/mocks/CustomerPreview.test.tsx > loads customer data under StrictMode effect replay 311ms
+ ✓ src/mocks/AuthPreview.test.tsx > mounts the actual preview host, clears old cache, restores its fixture on remount and clears it on logout 12044ms
+ ✓ src/mocks/CustomerPreview.test.tsx > opens customer history and a masked transaction detail without transfer actions 10700ms
+ ✓ src/mocks/CustomerPreview.test.tsx > keeps a contract status filter and shows a safe missing detail 275ms
+ ✓ src/mocks/AuthPreview.test.tsx > runs MFA through the actual preview host and exposes only an explicit synthetic OTP helper 5452ms
+ ✓ src/mocks/AuthPreview.test.tsx > keeps a staff fixture in the session summary without opening customer screens 1762ms
+ ✓ src/mocks/CustomerPreview.test.tsx > filters by owned account, direction, money and an exclusive time range 195ms
+ ✓ src/mocks/CustomerPreview.test.tsx > shows customer limits, nullable empty state and service error from the mock 932ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for CUSTOMER without inferring business navigation 301ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for OPERATIONS without inferring business navigation 79ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for ADMIN without inferring business navigation 65ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for AUDITOR without inferring business navigation 43ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > shows bootstrap loading before anonymous login and validates required fields in Vietnamese 1131ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > logs in with username, renders an injected test-only authenticated slot and logs out 723ms
+ ✓ src/mocks/TransferPreview.test.tsx > loads only source accounts and keeps submit disabled while recipient confirmation is unresolved 2202ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > keeps username and clears password after invalid credentials 390ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > keeps a network bootstrap error distinct from anonymous and supports explicit retry 337ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > can intentionally return to login from bootstrap failure 336ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > prevents double login while a response is delayed 1289ms
+ ✓ src/mocks/TransferPreview.test.tsx > reviews schema-valid input while keeping the transfer action disabled 3588ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > handles 202/incorrect OTP/resend and keeps attempts governed by server metadata 3433ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > shows an expired challenge and only offers a restart 673ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > a direct challenge URL without memory context returns to login 91ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > reports logout failure without claiming server revocation 1700ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx > auth v2 UI wiring to real session primitives and MSW > is safe under StrictMode bootstrap effect replay 832ms
+ ✓ src/features/auth/v1/passcode.test.tsx > logs in with a registered device context and preserves leading zeros without storing a credential 1692ms
+ ✓ src/features/auth/v1/passcode.test.tsx > does not offer passcode on an unregistered browser 293ms
+ ✓ src/features/auth/AuthPages.test.tsx > recovery never opens password form before server verification; confirmation mismatch never sends reset 4781ms
+ ✓ src/features/auth/AuthPages.test.tsx > registration verifies OTP through the new API before displaying profile and sends proof without OTP 1797ms
+ ✓ src/features/auth/v1/passcode.test.tsx > enrolls through a fresh OTP, validates confirmation, sends CSRF and clears secret fields 2594ms
+ ✓ src/features/auth/v1/passcode.test.tsx > requires a password/OTP session before lifecycle actions 830ms
+ ✓ src/features/auth/v1/passcode.test.tsx > rejects device JSON with unexpected credential fields 5ms
+ ✓ src/mocks/RolePreview.test.tsx > builds exactly the four contract discriminants without mixing role and privilege fields 4ms
+ ✓ src/mocks/RolePreview.test.tsx > shows review and reads only ROLE_CHANGE approvals without sending a mutation 2217ms
+ ✓ src/mocks/FraudPreview.test.tsx > reads flags and shows detail from list with all review decisions disabled 2156ms
+ ✓ src/mocks/FraudPreview.test.tsx > shows empty and forbidden states 586ms
+ ✓ src/mocks/RolePreview.test.tsx > switches the approval panel to an empty GET fixture 2328ms
+ ✓ src/features/transfers/TransferPage.test.tsx > blocks a new transfer after an unknown response and manually reconciles with the original key and payload 2207ms
+ ✓ src/mocks/AuditPreview.test.tsx > reads the audit page and detail through the declared GET paths without rendering open state 1898ms
+ ✓ src/mocks/AuditPreview.test.tsx > shows empty and forbidden states 417ms
+ ✓ src/features/transfers/v1/RecipientResolvePanel.test.tsx > resolves exact input with cookie/CSRF and only permits recipient review; never sends a transfer 1098ms
+ ✓ src/features/transfers/v1/RecipientResolvePanel.test.tsx > ignores an old response after destination changes 226ms
+ ✓ src/features/transfers/v1/RecipientResolvePanel.test.tsx > does not reveal a name on generic unavailable and honors Retry-After for quota errors 358ms
+ ✓ src/features/transfers/v1/RecipientResolvePanel.test.tsx > rejects a response that includes unexpected fields instead of caching or rendering it 4ms
+ ✓ src/features/transfers/v1/RecipientResolvePanel.test.tsx > auto-resolves only on blur, reuses an unchanged name and clears verification on edit 65ms
+ ✓ src/features/transfers/v1/RecipientResolvePanel.test.tsx > does not restore a stale auto-resolved name or bypass quota cooldown 177ms
+ ✓ src/mocks/StaffCustomerPreview.test.tsx > reads masked customer and accounts by ID without sending phone search 1754ms
+ ✓ src/mocks/StaffCustomerPreview.test.tsx > shows a safe empty-account state and a forbidden state 303ms
+ ✓ src/mocks/StaffCustomerPreview.test.tsx > shows a safe not-found state for an unknown ID 93ms
+ ✓ src/mocks/ApprovalPreview.test.tsx > shows only approval metadata and disables decisions 1121ms
+ ✓ src/mocks/ApprovalPreview.test.tsx > shows empty and error states from explicit fixture scenarios 423ms
+ ✓ src/features/transfers/v1/TransferRecoveryView.test.tsx > respects a valid Retry-After across reference edits without retrying automatically 773ms
+ ✓ src/mocks/ApprovalPreview.test.tsx > applies contract request type filter and gives a safe missing-detail state 200ms
+ ✓ src/features/transfers/v1/TransferRecoveryView.test.tsx > queries only existing GET by reference; PENDING keeps the warning and blocks acknowledgement 204ms
+ ✓ src/features/transfers/v1/TransferRecoveryView.test.tsx > does not infer an old attempt from an arbitrary terminal lookup after reload; manual acknowledgement is explicit 178ms
+ ✓ src/features/transfers/v1/TransferRecoveryView.test.tsx > keeps a missing transfer uncertain rather than interpreting 404 as a failed submission 88ms
+ ✓ src/features/transfers/v1/TransferRecoveryView.test.tsx > ignores stale terminal GET when the reference input changes 118ms
+ ✓ src/mocks/v2-auth-persistence.test.ts > stores one explicit fixture flag only and restores the synthetic session after reload setup 101ms
+ ✓ src/mocks/v2-auth-persistence.test.ts > ignores arbitrary storage data instead of decoding it as user/session metadata 6ms
+ ✓ src/mocks/v2-auth-persistence.test.ts > clears the fixture flag on failed logout but retains same-page mock state for explicit server recheck 18ms
+ ✓ src/features/fraud/v2/fraud-api.test.ts > filters contract GET by status and keeps page metadata 46ms
+ ✓ src/features/fraud/v2/fraud-api.test.ts > rejects invalid pagination before any request 2ms
+ ✓ src/mocks/legacy-preview.test.ts > UI fixture adapter boundary > blocks every legacy mutation before a network request is made 11ms
+ ✓ src/mocks/legacy-preview.test.ts > UI fixture adapter boundary > does not silently lose new-contract decimal fractions in the legacy renderer 5ms
+ ✓ src/features/transfers/v1/transfer-controller.test.ts > verifies PASSCODE then submits the identical intent/key without storing its secret 103ms
+ ✓ src/features/transfers/v1/transfer-controller.test.ts > switches a passcode challenge to OTP without creating another intent or sending before verification 59ms
+ ✓ src/features/transfers/v1/transfer-controller.test.ts > blocks double submit and sends one immutable payload/key with CSRF after 428/OTP verification 63ms
+ ✓ src/features/transfers/v1/transfer-controller.test.ts > retains unknown and replays the same key/body after a lost response 59ms
+ ✓ src/features/transfers/v1/transfer-controller.test.ts > keeps 422 terminal replay FAILED and never turns it into a success toast 61ms
+ ✓ src/features/transfers/v1/transfer-controller.test.ts > separates pre-T1 rejection from unknown, and refuses a malformed terminal proof 126ms
+ ✓ src/features/transfers/v1/transfer-controller.test.ts > honors in-progress Retry-After and stops retrying a conflict 64ms
+ ✓ src/features/transfers/v1/transfer-controller.test.ts > limits manual retries by injected monotonic policy without generating a replacement key 63ms
+ ✓ src/features/transfers/v1/transfer-controller.test.ts > never treats a defensive 202 PENDING as completed; GET terminal ends the attempt 61ms
+ ✓ src/features/transfers/v1/transfer-controller.test.ts > disposal preserves the guard and never schedules an automatic retry 62ms
+ ✓ src/shared/auth/mfa.test.ts > login MFA controller and explicit MSW fixtures > verifies the current challenge and refuses reuse without creating another session 106ms
+ ✓ src/shared/auth/mfa.test.ts > login MFA controller and explicit MSW fixtures > resend changes the fixture OTP without resetting used attempts 36ms
+ ✓ src/shared/auth/mfa.test.ts > login MFA controller and explicit MSW fixtures > locks after the attempt count declared by the synthetic challenge and cannot resend 23ms
+ ✓ src/shared/auth/mfa.test.ts > login MFA controller and explicit MSW fixtures > does not accept or resend an expired fixture challenge 6ms
+ ✓ src/shared/auth/mfa.test.ts > login MFA controller and explicit MSW fixtures > requires the exact current challenge and clears local context when restarting 5ms
+ ✓ src/shared/auth/mfa.test.ts > login MFA controller and explicit MSW fixtures > rejects OTP outside the wire schema: "12345" 3ms
+ ✓ src/shared/auth/mfa.test.ts > login MFA controller and explicit MSW fixtures > rejects OTP outside the wire schema: "123456789" 2ms
+ ✓ src/shared/auth/mfa.test.ts > login MFA controller and explicit MSW fixtures > rejects OTP outside the wire schema: "12A456" 3ms
+ ✓ src/shared/auth/mfa.test.ts > login MFA controller and explicit MSW fixtures > rejects OTP outside the wire schema: "123456\n" 2ms
+ ✓ src/features/accounts/v2/CustomerPanels.test.tsx > renders masked customer profile and handles missing optional fields 148ms
+ ✓ src/features/accounts/v2/CustomerPanels.test.tsx > shows masked account and preserves full decimal precision 23ms
+ ✓ src/features/accounts/v2/CustomerPanels.test.tsx > shows account detail using only the masked number and server owner 35ms
+ ✓ src/features/accounts/v2/CustomerPanels.test.tsx > shows a safe fallback for an unknown account status 27ms
+ ✓ src/api/client.test.ts > HTTP and session lifecycle > uses real base, credentials, authorization and the supplied idempotency key 281ms
+ ✓ src/api/client.test.ts > HTTP and session lifecycle > handles 204 without parsing JSON 9ms
+ ✓ src/api/client.test.ts > HTTP and session lifecycle > refreshes once for concurrent callers and checks server user shape 11ms
+ ✓ src/api/client.test.ts > HTTP and session lifecycle > retries a safe read once after refresh 11ms
+ ✓ src/api/client.test.ts > HTTP and session lifecycle > does not refresh/replay a money mutation after 401 13ms
+ ✓ src/api/client.test.ts > HTTP and session lifecycle > never accepts a late response from a previous user 6ms
+ ✓ src/api/client.test.ts > HTTP and session lifecycle > honors Retry-After before allowing another request 8ms
+ ✓ src/api/client.test.ts > HTTP and session lifecycle > treats network/invalid successful responses as unknown outcomes 9ms
+ ✓ src/mocks/v2-customer.test.ts > customer self v2 mock > requires a synthetic session for each read 31ms
+ ✓ src/mocks/v2-customer.test.ts > customer self v2 mock > returns masked profile and account DTOs with decimal-string balances 29ms
+ ✓ src/mocks/v2-customer.test.ts > customer self v2 mock > distinguishes malformed IDs, another customer's synthetic account and missing accounts 11ms
+ ✓ src/mocks/v2-customer.test.ts > customer self v2 mock > fails closed on an invalid status filter whose response is unspecified 7ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > bootstraps anonymous, logs in without legacy token JSON, reloads metadata and logs out with CSRF/204 46ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > lowercases username and preserves password bytes 6ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > keeps LOGIN_MFA as pending challenge without authenticating 8ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > carries the previous session CSRF when a new login can have an ambient cookie 11ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > requires the explicit v2 base 1ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > rejects query/hash bases that only appear to end in v2 1ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > rejects legacy login DTO and unknown role before retaining a session 7ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > projects approved metadata only, stripping unexpected secret fields 2ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > distinguishes bootstrap network error from anonymous and permits explicit retry 4ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > clears local session/cache on offline logout and reports server outcome unconfirmed 7ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > does not let a delayed login restore data after logout 2ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > cannot let an old bootstrap overwrite a newer login 2ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > cannot let an old logout completion clear a newer login 2ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > clears the previous user's cache before a new login starts 4ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > retains an authenticated session for OTP 401 but clears for session expiry 2ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > returns unconfirmed logout for an already expired server session 3ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > rejects malformed challenge response without storing authentication 2ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > disposal cancels requests and clears secret metadata 2ms
+ ✓ src/shared/auth/session.test.ts > tab invalidation signals > clears peers without sharing session data or producing an echo 6ms
+ ✓ src/shared/auth/session.test.ts > tab invalidation signals > browser adapter sends only a literal signal and ignores arbitrary incoming data 2ms
+ ✓ src/features/audit/v1/audit-export.test.ts > reads an authorized attachment as binary with the applied filters and no pagination 43ms
+ ✓ src/features/audit/v1/audit-export.test.ts > rejects unsafe export metadata (text/html, attachment; filename="audit-fixture.jsonl") 2ms
+ ✓ src/features/audit/v1/audit-export.test.ts > rejects unsafe export metadata (application/x-ndjson, inline; filename="audit-fixture.jsonl") 1ms
+ ✓ src/features/audit/v1/audit-export.test.ts > rejects unsafe export metadata (application/x-ndjson, attachment; filename="../audit-fixture.jsonl") 1ms
+ ✓ src/features/audit/v1/audit-export.test.ts > rejects unsafe export metadata (application/x-ndjson, attachment; filename="audit-fixture.csv") 1ms
+ ✓ src/features/audit/v1/audit-export.test.ts > cancels a streaming export after the session is invalidated 2ms
+ ✓ src/mocks/v2-auth.test.ts > v2 Security baseline mock > uses the v2 cookie name/path and clears it only after CSRF logout 55ms
+ ✓ src/mocks/v2-auth.test.ts > v2 Security baseline mock > returns LOGIN_MFA for the explicit challenge fixture without creating a session 6ms
+ ✓ src/mocks/v2-auth.test.ts > v2 Security baseline mock > keeps the v1 preview fixture independent from the v2 mock session 3ms
+ ✓ src/mocks/v2-auth.test.ts > v2 Security baseline mock > rejects malformed login JSON and the legacy phone payload 4ms
+ ✓ src/shared/auth/v1-session.test.ts > BE v1.1.0 auth boundary > uses 202 LOGIN_NEW_DEVICE, OTP session, rotated CSRF and 204 logout 39ms
+ ✓ src/shared/auth/v1-session.test.ts > BE v1.1.0 auth boundary > rejects v2 login purpose and wrong base without retaining a session 7ms
+ ✓ src/features/limits/v1/limits-read-api.test.ts > reads customer self limits by optional account scope 67ms
+ ✓ src/features/limits/v1/limits-read-api.test.ts > rejects unsafe scope and malformed limits response 8ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > notifies the staff host on a valid 403 without treating it as session expiry 27ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > preserves status and original body correlation separately from request headers 2ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > does not parse a 204 body 1ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > requires CSRF before protected POST but public login can explicitly omit it 1ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > does not invalidate session for AUTH_OTP_INVALID 1ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > does not invalidate session for AUTH_INVALID_CREDENTIALS 1ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > does not invalidate session for FUTURE_AUTH_CODE 1ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > invalidates only the current AUTH_SESSION_EXPIRED response 1ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > preserves error metadata, allows only known form fields, and renders safe messages 2ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > rejects invalid upstream response without treating it as a session expiry 1ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > rejects invalid upstream response without treating it as a session expiry 2ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > has no implicit retries even for retryable errors and Retry-After 1ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > rejects a non-JSON-serializable body before sending a request 0ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > keeps only trace metadata when an error is constructed from a response envelope 0ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > cancels an in-flight request through the caller signal 1ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > uses a safe fallback for unknown code __proto__ 0ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > uses a safe fallback for unknown code constructor 0ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > blocks requests after client disposal 0ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > rejects a stale response even when a fetch implementation ignores cancellation 1ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > honors external cancellation, including already aborted signals 0ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > times out ordinary requests at 10 seconds without claiming server failure 3ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > rejects base escaping path https://elsewhere.test/ 0ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > rejects base escaping path //elsewhere.test 0ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > rejects base escaping path /../auth/session 0ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > rejects base escaping path /%2e%2e/auth/session 0ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > rejects base escaping path /
+../auth/session 0ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > rejects base escaping path /%2e%2e%2fauth/session 0ms
+ ✓ src/shared/api/client.test.ts > shared transport primitives (fetch doubles, no business handlers) > rejects base escaping path /a\b 0ms
+ ✓ src/shared/api/v1-transport.test.mjs > preserves the v1 422 replay body and both correlation IDs without retry 24ms
+ ✓ src/shared/api/v1-transport.test.mjs > preserves the v1 428 challenge and 409 Retry-After without performing a retry 2ms
+ ✓ src/features/history/v1/history-read-api.test.ts > reads v1 history with a safe customer filter and reference detail 32ms
+ ✓ src/features/history/v1/history-read-api.test.ts > rejects unsafe history query and reference before any request 2ms
+ ✓ src/features/accounts/v2/customer-api.test.ts > preserves an unknown status for the safe UI fallback and drops unexpected fields 35ms
+ ✓ src/features/accounts/v2/customer-api.test.ts > rejects an invalid decimal amount instead of displaying a corrupted balance 7ms
+stderr | src/mocks/handlers.test.ts > target-contract mock API > fails closed for v1 login until the MFA flow is implemented
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • POST http://localhost/api/v1/auth/login
+
+  • Request body: {"username":"fixture","password":"fixture"}
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | src/mocks/handlers.test.ts > target-contract mock API > fails closed for an unimplemented API instead of reaching backend
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET http://localhost/api/v1/not-in-contract
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ ✓ src/mocks/handlers.test.ts > target-contract mock API > starts anonymous, exposes fixture session/accounts and clears on logout 42ms
+ ✓ src/mocks/handlers.test.ts > target-contract mock API > fails closed for v1 login until the MFA flow is implemented 6ms
+ ✓ src/mocks/handlers.test.ts > target-contract mock API > fails closed for an unimplemented API instead of reaching backend 2ms
+ ✓ src/features/accounts/v1/customer-read-contract.test.mjs > maps the three customer reads to the delivered v1 operation IDs 34ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > round-trips 0.00 without Number conversion 2ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > round-trips 0.01 without Number conversion 1ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > round-trips 1.05 without Number conversion 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > round-trips 150000.00 without Number conversion 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > round-trips 99999999999999999.99 without Number conversion 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > adds decimal amounts exactly and serializes a two-digit scale 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: "1" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: "1.2" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: "1.230" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: "01.00" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: "-1.00" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: "+1.00" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: ".10" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: "1e2" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: "1,00" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: "1,000.00" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: " 1.00" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: "1.00 " 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: "100000000000000000.00" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: "NaN" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: "Infinity" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: "1.00\n" 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: 1 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: 0 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: null 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: undefined 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects invalid Money rather than rounding/coercing: {} 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > rejects negative results and precision overflow 0ms
+ ✓ src/shared/lib/money.test.ts > Money contract and exact arithmetic > retains cents and large integer precision when formatting VND 0ms
+ ✓ src/features/accounts/v1/customer-read-api.test.ts > reads v1 customer endpoints and retains only the masked owner projection 40ms
+ ✓ src/features/accounts/v1/customer-read-api.test.ts > rejects wrong version, unsafe IDs and invalid v1 balances 4ms
+ ✓ src/features/accounts/v1/customer-read-api.test.ts > preserves a v1 forbidden response for the caller 1ms
+ ✓ src/features/accounts/v1/customer-read-api.test.ts > notifies the auth host when a customer GET finds an expired session 1ms
+ ✓ src/shared/auth/step-up.test.ts > verifies a sensitive action using only the advertised passcode method and CSRF 27ms
+ ✓ src/shared/auth/step-up.test.ts > rejects verification for a different purpose without accepting it as authorization 2ms
+ ✓ src/shared/auth/step-up.test.ts > rejects a fallback response for another challenge 3ms
+ ✓ src/shared/auth/step-up.test.ts > does not silently send an OTP for an unsupported FIDO-only challenge 1ms
+ ✓ src/mocks/wait-for-control.test.ts > permits startup immediately when a worker controls the page 3ms
+ ✓ src/mocks/wait-for-control.test.ts > holds startup until controllerchange, ignoring events without a controller 1ms
+ ✓ src/mocks/wait-for-control.test.ts > fails closed after the dev startup timeout and removes the listener 9ms
+ ✓ src/shared/api/contracts.test.mjs > separate v1/v2 contracts > preserves v1 session and masked account owner in the additive v1.3.0 contract 5ms
+ ✓ src/shared/api/contracts.test.mjs > separate v1/v2 contracts > keeps the historical v2 draft separate from the newer v1 contract 5ms
+ ✓ src/features/approvals/v2/approval-api.test.ts > requests only contract list filters and validates page metadata 10ms
+ ✓ src/features/approvals/v2/approval-api.test.ts > rejects malformed approval IDs before sending a request 2ms
+ ✓ src/features/transfers/v1/transfer-recovery.test.ts > persists only a warning before sending, keeps it on unknown, and blocks a fresh attempt after reload 7ms
+ ✓ src/features/transfers/v1/transfer-recovery.test.ts > does not send on storage failure, silent write failure, or missing cross-tab lock 1ms
+ ✓ src/features/transfers/v1/transfer-recovery.test.ts > serializes tabs and acknowledgement while a submission is still running 1ms
+ ✓ src/features/transfers/v1/transfer-recovery.test.ts > clears automatically only for the authoritative terminal reference of the live attempt 1ms
+ ✓ src/features/transfers/v1/transfer-recovery.test.ts > session invalidation discards reference and rejects late bindings without erasing the warning 0ms
+ ✓ src/features/transfers/v1/transfer-recovery.test.ts > does not replace the reference of an existing attempt 0ms
+ ✓ src/features/transfers/v1/transfer-recovery.test.ts > retains the warning if clearing storage silently fails after a known terminal result 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > preserves the exact string 1 2ms
+ ✓ src/shared/lib/id.test.ts > ID contract > preserves the exact string 3001 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > preserves the exact string 9007199254740993 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > preserves the exact string 9223372036854775807 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > preserves the exact string 9999999999999999999 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > rejects invalid ID without coercion: "0" 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > rejects invalid ID without coercion: "01" 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > rejects invalid ID without coercion: "-1" 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > rejects invalid ID without coercion: "1.0" 1ms
+ ✓ src/shared/lib/id.test.ts > ID contract > rejects invalid ID without coercion: "1e3" 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > rejects invalid ID without coercion: "10000000000000000000" 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > rejects invalid ID without coercion: " 1" 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > rejects invalid ID without coercion: "1\n" 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > rejects invalid ID without coercion: 3001 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > rejects invalid ID without coercion: 9007199254740992 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > rejects invalid ID without coercion: null 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > rejects invalid ID without coercion: undefined 0ms
+ ✓ src/shared/lib/id.test.ts > ID contract > rejects invalid ID without coercion: {} 0ms
+ ✓ src/shared/auth/feature-policy.test.ts > single-bank read display policy > opens the customer dashboard only for a customer session 2ms
+ ✓ src/shared/auth/feature-policy.test.ts > single-bank read display policy > opens the staff workspace only for a staff role snapshot 1ms
+ ✓ src/shared/auth/feature-policy.test.ts > single-bank read display policy > maps OPERATIONS to profile=true and accounts=true 0ms
+ ✓ src/shared/auth/feature-policy.test.ts > single-bank read display policy > maps ADMIN to profile=true and accounts=true 0ms
+ ✓ src/shared/auth/feature-policy.test.ts > single-bank read display policy > maps AUDITOR to profile=false and accounts=true 0ms
+ ✓ src/shared/auth/feature-policy.test.ts > single-bank read display policy > fails closed for a customer or mixed customer/staff role snapshot 0ms
+ ✓ src/stores/session.test.ts > role routing and pending intents > requires customer PIN but never forces staff PIN 5ms
+ ✓ src/stores/session.test.ts > role routing and pending intents > uses the server transfer state rather than amount to choose OTP/results 1ms
+ ✓ src/stores/session.test.ts > role routing and pending intents > retains the same business intent without PIN and clears it on user change 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/accounts/v1/V1CustomerDashboard.test.tsx > reviews and submits the integrated M5 form once and shows an authoritative receipt
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx:29:1
+     27| afterEach(cleanup);
+     28| 
+     29| it("reviews and submits the integrated M5 form once and shows an autho…
+       | ^
+     30|   localStorage.clear();
+     31|   Object.defineProperty(navigator, "locks", {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 45 passed (46)
+      Tests  1 failed | 288 passed (289)
+   Start at  23:51:28
+   Duration  277.85s (transform 3.81s, setup 0ms, collect 230.74s, tests 229.88s, environment 33.71s, prepare 9.73s)
+

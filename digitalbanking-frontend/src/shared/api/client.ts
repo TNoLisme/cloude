@@ -1,4 +1,4 @@
-import type { components } from "./generated/v2/openapi";
+import type { components } from "./generated/openapi";
 
 // Pick declared properties: OpenAPI's additionalProperties index signature
 // would otherwise erase named fields when using Omit<Problem, "code">.
@@ -34,6 +34,8 @@ export type ApiResponse<T> = ResponseMeta & { data: T };
 const messages: Record<string, string> = {
   AUTH_SESSION_EXPIRED: "Phiên đã hết hiệu lực. Vui lòng đăng nhập lại.",
   AUTH_INVALID_CREDENTIALS: "Thông tin đăng nhập không hợp lệ.",
+  AUTH_DEVICE_NOT_TRUSTED:
+    "Thiết bị chưa được đăng ký hoặc đã hết hiệu lực. Vui lòng đăng nhập bằng mật khẩu và OTP.",
   AUTH_OTP_INVALID: "Mã xác thực không hợp lệ.",
   AUTH_FORBIDDEN: "Bạn không có quyền thực hiện thao tác này.",
   VALIDATION_ERROR: "Vui lòng kiểm tra thông tin đã nhập.",
@@ -123,6 +125,8 @@ type Options = {
   signal?: AbortSignal;
   csrf?: "required" | "optional";
   csrfToken?: string;
+  idempotencyKey?: string;
+  stepUpChallengeId?: string;
 };
 export type ApiClient = ReturnType<typeof createApiClient>;
 
@@ -130,6 +134,7 @@ export function createApiClient(config: {
   baseUrl: string;
   getCsrfToken?: () => string | undefined;
   onSessionExpired?: () => void;
+  onForbidden?: () => void;
   fetch?: typeof fetch;
 }) {
   const base = config.baseUrl.replace(/\/$/, "");
@@ -143,9 +148,10 @@ export function createApiClient(config: {
     pending.clear();
   };
 
-  async function request<T = unknown>(
+  async function perform<T>(
     path: string,
-    options: Options = {},
+    options: Options,
+    download?: { contentType: string },
   ): Promise<ApiResponse<T>> {
     if (closed) throw new DOMException("Client disposed", "AbortError");
     // Paths stay inside the configured API base; no absolute URL or traversal.
@@ -169,6 +175,13 @@ export function createApiClient(config: {
         "Expected an API path inside the configured base URL",
       );
     const method = options.method ?? "GET";
+    if (
+      options.idempotencyKey !== undefined &&
+      (method !== "POST" ||
+        !/^[A-Za-z0-9._:~-]{1,255}$/.test(options.idempotencyKey))
+    ) {
+      throw new ApiError("INVALID_REQUEST", emptyMeta());
+    }
     let serializedBody: string | undefined;
     try {
       serializedBody =
@@ -184,12 +197,24 @@ export function createApiClient(config: {
     )
       throw new ApiError("CSRF_REQUIRED", emptyMeta());
     const headers = new Headers({
-      Accept: "application/json, application/problem+json",
+      Accept: `${download?.contentType ?? "application/json"}, application/problem+json`,
       "X-Correlation-ID": crypto.randomUUID(),
     });
     if (options.body !== undefined)
       headers.set("Content-Type", "application/json");
     if (method !== "GET" && token) headers.set("X-CSRF-Token", token);
+    if (options.idempotencyKey !== undefined)
+      headers.set("Idempotency-Key", options.idempotencyKey);
+    if (options.stepUpChallengeId !== undefined) {
+      if (
+        method !== "POST" ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+          options.stepUpChallengeId,
+        )
+      )
+        throw new ApiError("INVALID_REQUEST", emptyMeta());
+      headers.set("X-Step-Up-Challenge", options.stepUpChallengeId);
+    }
     const meta = emptyMeta();
     meta.correlationId = headers.get("X-Correlation-ID");
     const requestEpoch = epoch;
@@ -233,6 +258,26 @@ export function createApiClient(config: {
       meta.idempotentReplayed =
         response.headers.get("Idempotent-Replayed") === "true";
       assertCurrent();
+      if (download && response.ok) {
+        const contentType = response.headers
+          .get("Content-Type")
+          ?.split(";", 1)[0]
+          .trim()
+          .toLowerCase();
+        const disposition = response.headers.get("Content-Disposition");
+        if (
+          response.status !== 200 ||
+          contentType !== download.contentType ||
+          !disposition ||
+          !/^attachment\s*;/i.test(disposition)
+        ) {
+          await response.body?.cancel();
+          throw new ApiError("INVALID_RESPONSE", meta);
+        }
+        const blob = await response.blob();
+        assertCurrent();
+        return { ...meta, data: { blob, disposition } as T };
+      }
       if (response.status === 204) return { ...meta, data: undefined as T };
       let data: unknown;
       try {
@@ -248,6 +293,7 @@ export function createApiClient(config: {
         const error = new ApiError(data.code, meta, data);
         if (response.status === 401 && data.code === "AUTH_SESSION_EXPIRED")
           config.onSessionExpired?.();
+        if (response.status === 403) config.onForbidden?.();
         throw error;
       }
       return { ...meta, data: data as T };
@@ -263,7 +309,12 @@ export function createApiClient(config: {
   }
   // Retry/poll policy is deliberately owned by approved feature flows.
   return {
-    request,
+    request: <T = unknown>(path: string, options: Options = {}) =>
+      perform<T>(path, options),
+    download: (
+      path: string,
+      options: Pick<Options, "query" | "signal"> & { contentType: string },
+    ) => perform<{ blob: Blob; disposition: string }>(path, options, options),
     invalidate,
     dispose() {
       closed = true;

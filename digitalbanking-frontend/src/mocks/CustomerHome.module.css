@@ -5,7 +5,7 @@
 .sidebar {
   width: 284px;
   flex-basis: 284px;
-  background: #fff;
+  background: var(--color-surface);
   color: #4b5563;
   padding: 0;
   border-right: 1px solid #e7e9f0;
@@ -20,7 +20,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
   width: 100%;
   min-height: 66px;
   padding: 0 22px;
@@ -56,7 +56,7 @@
 }
 .sidebarNote {
   margin: auto 22px 28px;
-  padding-top: 20px;
+  padding-top: var(--space-5);
   border-top: 1px solid #e8ebf1;
   color: #7d8796;
   line-height: 1.6;
@@ -102,19 +102,19 @@
 }
 .accountGrid {
   display: grid;
-  gap: 20px;
+  gap: var(--space-5);
   margin-top: 22px;
 }
 .accountRow {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
-  gap: 20px;
+  gap: var(--space-5);
 }
 .accountRow :global(.panel) {
   min-width: 0;
-  background: white;
+  background: var(--color-surface);
   border: 1px solid #e8ebf2;
-  border-radius: 14px;
+  border-radius: var(--radius-panel);
   box-shadow: 0 6px 22px #1723560c;
 }
 .accountRow :global(.balance-value) {
@@ -128,12 +128,12 @@
 .emptyAccounts {
   display: grid;
   justify-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   padding: 30px;
-  background: white;
-  border: 1px solid #e1e7ef;
-  border-radius: 12px;
-  color: #65768a;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-text-secondary);
 }
 @media (max-width: 1050px) {
   .sidebar {
@@ -141,8 +141,9 @@
     flex-basis: 232px;
   }
   .topbar {
-    gap: 20px;
+    gap: var(--space-5);
     padding: 14px 24px;
+    flex-wrap: wrap;
   }
   .topbar :global(.brand) {
     min-width: 0;
@@ -152,6 +153,35 @@
   }
 }
 @media (max-width: 767px) {
+  .v1 {
+    display: block;
+  }
+  .v1 .sidebar {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    position: static;
+    padding: var(--space-3) 18px;
+  }
+  .v1 .nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .v1 .navItem {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    gap: var(--space-2);
+    border-left-width: 3px;
+    min-height: 44px;
+    padding: 10px var(--space-2);
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .v1 .navItem .chevron {
+    display: none;
+  }
   .sidebar {
     display: none;
   }
@@ -172,6 +202,6 @@
     padding: 24px 18px 90px;
   }
   .accountGrid {
-    margin-top: 16px;
+    margin-top: var(--space-4);
   }
 }

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { AuthResponse } from "./contracts";
 import {
   canOpenCustomerDashboard,
+  canOpenStaffWorkspace,
   canReadStaffCustomerAccounts,
   canReadStaffCustomerProfile,
 } from "./feature-policy";
@@ -21,6 +22,16 @@ describe("single-bank read display policy", () => {
     expect(canOpenCustomerDashboard(user("CUSTOMER", ["CUSTOMER"]))).toBe(true);
     expect(canOpenCustomerDashboard(user("STAFF", ["CUSTOMER"]))).toBe(false);
     expect(canOpenCustomerDashboard(user("CUSTOMER", []))).toBe(false);
+  });
+
+  it("opens the staff workspace only for a staff role snapshot", () => {
+    for (const role of ["OPERATIONS", "ADMIN", "AUDITOR"] as const)
+      expect(canOpenStaffWorkspace(user("STAFF", [role]))).toBe(true);
+    expect(canOpenStaffWorkspace(user("CUSTOMER", ["CUSTOMER"]))).toBe(false);
+    expect(canOpenStaffWorkspace(user("STAFF", ["CUSTOMER", "ADMIN"]))).toBe(
+      false,
+    );
+    expect(canOpenStaffWorkspace(user("STAFF", []))).toBe(false);
   });
 
   it.each([

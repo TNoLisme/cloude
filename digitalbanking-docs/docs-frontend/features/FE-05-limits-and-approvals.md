@@ -1,5 +1,7 @@
 # FE-05 — Hạn mức và quy trình phê duyệt
 
+> M4 v1 ngày 27/11/2026: staff Operations/Admin đã có route list/detail approval chỉ đọc qua GET v1; UI chỉ render metadata có schema, không render payload/result và không gửi quyết định. Browser/detail có dữ liệu còn đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-05 |
@@ -17,7 +19,7 @@ Customer xem hạn mức giao dịch/ngày và phần còn lại. Staff có quy�
 
 Yêu cầu tại [[digitalbanking-docs/docs-common/03. SRS.md]], API tại [[digitalbanking-docs/docs-common/07. API contracts.md]] và [[digitalbanking-docs/openapi/digital-banking-v1.yaml]].
 
-FR-031–033/035/051, UC-011, AC-017/019/028. Contract 07 §8.5/8.8 và [[digitalbanking-docs/docs-backend/modules/05-limit-and-admin-approval.md]].
+FR-031–033/035/051, UC-011, AC-017/019/028. Contract 07 §8.5/8.8 và [[05-limit-and-admin-approval]].
 
 [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md#FE-AUTH-02 — CSRF và quyền]], [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md#FE-AUTH-03 — Challenge và step-up dùng chung]], [[digitalbanking-docs/docs-frontend/standards/03-api-and-data.md#API-RETRY-01 — Retry và kết quả chưa rõ]].
 
@@ -81,10 +83,18 @@ FET-09 chứng minh customer chỉ xem self, tạo PENDING, checker khác maker,
 
 FE-05-01 và FE-05-02 trong tracker. Cơ chế approval là public interface dùng lại tại FE-08. Evidence mới gắn FET-09 và AC-028.
 
+Ngày 26/11/2026, người phụ trách FE duyệt UI mock hạn mức customer cho lát M3. Shell customer v1 đã nối GET `/api/v1/limits` với `accountId` tùy chọn qua adapter riêng; phần maker/checker/approval không thuộc lát này. Adapter/component, QA HTTP 200/403 và Chrome browser/reload đã đạt; review PR và merge giữ riêng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M3/2026-11-26-edd5889/run-01.md]].
+
 FE-05-01-MOCK ngày 19/11/2026 chỉ hiện `getLimits` cho CUSTOMER với fixture tổng hợp. Đây là demo đọc self, chưa chứng minh ownership BE hoặc FET-09 đầy đủ; maker/checker và mutation vẫn chờ GAP-07/08. [[digitalbanking-docs/docs-frontend/evidence/FE-05-01-MOCK/2026-11-19-b9ba604/run-01.md]].
 
 FE-05-02-MOCK mở phần list/detail chỉ đọc ngày 19/11/2026. User chốt preview staff độc lập, chỉ metadata có schema, ẩn `payload/result` và khóa duyệt/từ chối. Client/UI/MSW theo phạm vi này đã qua gate mock và browser list/detail ngày 20/11, đang chờ review UI; không coi quyền staff là đã chốt. [[digitalbanking-docs/docs-frontend/evidence/FE-05-02-MOCK/2026-11-19-65bd72f/run-01.md]].
 
 ## 12. Vấn đề cần chốt
+
+Chỉ đạo cuối 03/12/2026 cho phép tích hợp thật ngay, UI sẽ chốt tổng thể sau. Staff menu “Tạo và duyệt thay đổi” mở `/staff/maker-checker` dùng phiên/CSRF v1 thật. Không dùng actor fixture của preview. GET payload đọc nullable optional fields từ BE, vẫn strict POST và allowlist/target check. HTTP QA đã đạt role 4 operation + limit apply/reject/replay; browser critical flow và review/merge giữ mở. [Run-03](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-03.md). Nội dung “host API chưa mở write” bên dưới giữ lịch sử run-02.
+
+Chốt tiếp 03/12/2026: người điều hành đồng ý cả 5 phương án P2, mở preview v1 `/?makerCheckerPreview=v1`. Maker limit Operations/Admin; checker có CHECKER đúng loại, khác maker. Form/review, proposal PENDING, shared step-up, approve/reject nhận APPLIED/REJECTED từ response. Payload review chỉ chọn field khai báo theo loại và kiểm target mapping; thiếu/sai thì khóa quyết định. Retry thủ công 3 lần/15 phút, giữ key/body memory, không persist credential. Guard Web Locks + localStorage chỉ lưu `pending`; lỗi/unknown/reload phải đọc lại rồi xác nhận đối chiếu, danh sách rỗng không là bằng chứng chưa gửi. Host API thật chưa mở write. [Run-02](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-02.md). Các đoạn chờ chốt dưới đây là lịch sử trước quyết định mới; FET-09/12/13 tích hợp vẫn mở.
+
+P2 ngày 03/12/2026: v1 detail đã bổ sung checker/decidedAt/appliedAt/decisionNote và nút GET cập nhật trạng thái; dữ liệu null/missing không suy diễn. Mutation chưa mở: [readiness và câu hỏi P2](../management/22-p2-maker-checker-readiness.md), [evidence](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-01.md). Common 07 §5.6 đã có server idempotency/binding; phần cần chốt là policy FE admin và các mâu thuẫn nguồn, không phải thiếu toàn bộ contract BE. FET-09/12 đầy đủ tiếp tục mở.
 
 GAP-07 về quyền/checker, GAP-08 về binding khi create và retry approval, GAP-11 về phạm vi milestone. Policy max/default đang đề xuất ở 07 được chốt bởi BA/BE.

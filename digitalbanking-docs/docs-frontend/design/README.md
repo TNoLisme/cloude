@@ -1,5 +1,7 @@
 # Design UI theo màn hình
 
+> Đề xuất visual mới04/12/2026: [Banking Essential / Concept01](proposals/2026-12-04-banking-refresh/README.md), gồm12 khung SVG/PNG và kế hoạch file Figma mới. Trạng thái chờ review; chưa thay baseline trong các screen docs bên dưới. Native Figma chờ cài/kết nối, chưa có URL/frame được tạo.
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Phiên bản / ngày | 1.0 / 09/11/2026 |
