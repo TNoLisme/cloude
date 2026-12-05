@@ -1,0 +1,14 @@
+{
+  "files": {
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp25/README.md": "a2a5c3fd62ae9bb3d92eab7070aa9728db96e6a16e7fafc9e418e72a18a6bc4d",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp25/SlowNotificationProbe.java": "999eb1749350be95520390c4d01ac7e491c43704f0c18db7a4d1d268892e3b52",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp25/admin-denials.mjs": "3419aab72a25b5af2c0f9f319d5ba396a5af03ead7c97677a25e233f2071b15b",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp25/auth.mjs": "7ea20eace09e52a9cd0692c7c0f569f15c2e06ffee010a69e7f6c3a8d40e057d",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp25/collect-gate.py": "737b8d53b656c12280579c081730b1d26cdb86881b0dc07a7b54bd37ba55bc07",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp25/journeys.py": "e83888772092d5e0d7738e08321f00e228ce7a3bb24f0f61691bd5128c2af25d",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp25/responsive.mjs": "f5df0e424ba8e3ec41333ddc694c88bbcecd65942fddb6070cb877709d0694c8",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp25/slow-notification.py": "23d6b7ea839e31c701bb034300fca3cd84814a24619f11d1abc97fe4cc0fa08f",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp25/validate-package.py": "fc49823537128c374d98f587b1f57c5139cdb7d70d51b58a2653b8829c6d5efe"
+  },
+  "scope": "final VP25 QA helpers; runtime evidence records earlier/helper versions where different"
+}

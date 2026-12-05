@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:38:17.374Z" hostname="MacBook-Pro-3.local" time="0.908" originalXmlSha256="d5e9b727004fc886188f6f1914502722026007309f1ad8e9ee6d622862b9bd05">
+  <testcase name="SEC-01: disabled, expired and revoked sessions are rejected with 401" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.039" />
+  <testcase name="SEC-01: a checker without ROLE_MANAGE cannot approve a role change and changes nothing" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.019" />
+  <testcase name="SEC-01: a CUSTOMER actor is denied every Admin route with 403 and a C3 fact" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.084" />
+  <testcase name="SEC-01: missing or unverifiable credentials are 401, never 403 or 200" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.021" />
+  <testcase name="SEC-01: a maker cannot propose a role change for themselves" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.027" />
+  <testcase name="SEC-01: forged role/user headers and body claims never escalate an actor" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.229" />
+  <testcase name="SEC-01: AUDITOR keeps only its approved read permissions" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.047" />
+  <testcase name="SEC-01: a maker cannot approve their own request even with the CHECKER privilege" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.44" />
+  </testsuite>

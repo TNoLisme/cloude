@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.OtpDispatchServiceTest" tests="36" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:07:25.134Z" hostname="MacBook-Pro-3.local" time="0.312" originalXmlSha256="3e670fb8df52b8e5507eb8ed839c5583c36645264860b17d3aec3c7d4fa7f6f5">
+  <testcase name="expiryDuringAcceptedSendCannotBeAcknowledged()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.174" />
+  <testcase name="changedVerifierCannotBeAcknowledgedByAnOldAcceptedSend()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.01" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.004" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.005" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.004" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.005" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="acknowledgementDatabaseFailureIsSanitizedAndNotRetried()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.005" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.001" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[10] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[11] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[12] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="conditionalAcknowledgementLossFailsClosedWithoutResending()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="causeCyclesAreBoundedAndDoNotTriggerRetry()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="noConfiguredProviderFailsClosed()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="deeplyWrappedCausesAreBoundedWithoutRetry()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.002" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="acceptedMarksOnlyTheExpectedVerifierAndBorrowsTheOriginalArray()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.003" />
+  <testcase name="gatewayRunsOutsideTheAmbientPostgreSqlTransactionAndAcknowledgementCommitsIndependently()" classname="com.simulatedbank.banking.identity.OtpDispatchServiceTest" time="0.02" />
+  </testsuite>

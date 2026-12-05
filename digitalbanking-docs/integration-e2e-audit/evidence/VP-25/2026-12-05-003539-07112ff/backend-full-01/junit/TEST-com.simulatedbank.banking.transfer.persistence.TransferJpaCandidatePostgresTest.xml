@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:51:22.750Z" hostname="MacBook-Pro-3.local" time="0.69" originalXmlSha256="00673f56b670d957c190acfb870ee778c151bedf799b6b8b4185e97133825f6a">
+  <testcase name="staleFenceThrowsAndMarksTransactionRollbackOnlyEvenWhenCallerCatchesIt()" classname="com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest" time="0.068" />
+  <testcase name="terminalJsonResponseRoundTripsAndCannotBeMutatedThroughReturnedNode()" classname="com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest" time="0.172" />
+  <testcase name="competingTerminalUpdatesAllowExactlyOneWinner()" classname="com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest" time="0.102" />
+  <testcase name="entitySaveAndRepositoriesReadDatabaseGeneratedValuesAndDecimal()" classname="com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest" time="0.053" />
+  <testcase name="conditionalTerminalWritePreservesOtherProvidersManagedEntities()" classname="com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest" time="0.093" />
+  <testcase name="keyConflictRollsBackJpaInsertInSameDatabaseTransaction()" classname="com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest" time="0.105" />
+  <testcase name="conditionalUpdateRejectsClockRegressionAndRefreshesManagedTransfer()" classname="com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest" time="0.066" />
+  <testcase name="repositoryAndTerminalAdapterRefuseWritesWithoutExistingTransaction()" classname="com.simulatedbank.banking.transfer.persistence.TransferJpaCandidatePostgresTest" time="0.03" />
+  </testsuite>

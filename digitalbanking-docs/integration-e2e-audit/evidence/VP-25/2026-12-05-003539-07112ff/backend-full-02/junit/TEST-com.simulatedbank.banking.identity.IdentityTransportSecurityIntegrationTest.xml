@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:06:04.005Z" hostname="MacBook-Pro-3.local" time="14.065" originalXmlSha256="c5ae35ce00a7fa0dfae29be1205a38e817471b5528c8dbd9c1963e04fb8d4ab2">
+  <testcase name="tsec10_customerTokenDeniedAcrossAdministrativeSurface()" classname="com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest" time="0.967" />
+  <testcase name="tsec07_anonymousRequestsToProtectedEndpointsAreFailClosed()" classname="com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest" time="0.653" />
+  <testcase name="tsec05_nonBearerOrMalformedAuthorizationRejectedNoCookieFallback()" classname="com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest" time="0.884" />
+  <testcase name="tsec01_sessionCookieAttributesMatchDesignContract()" classname="com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest" time="1.039" />
+  <testcase name="tsec12_otpNeverAppearsInResponsesOrChallengePayload()" classname="com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest" time="1.109" />
+  <testcase name="tsec08_disabledUserForbiddenLockedUser423WithoutSessionOrChallenge()" classname="com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest" time="0.462" />
+  <testcase name="tsec09_massAssignmentFieldsRejectedAndChallengeUntouched()" classname="com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest" time="1.464" />
+  <testcase name="tsec03_forgedCredentialCannotRideOnValidOtherChannel()" classname="com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest" time="0.852" />
+  <testcase name="tsec04_duplicateCredentialsRejectedWithoutChoosingOne()" classname="com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest" time="1.872" />
+  <testcase name="tsec06_bearerMutationDoesNotRequireOrVerifyCsrfProof()" classname="com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest" time="2.393" />
+  <testcase name="tsec11_sessionViewNeverExposesSessionTokenOrHash()" classname="com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest" time="0.883" />
+  <testcase name="tsec02_combinedCookieAndBearerCredentialsAreRejectedFailClosed()" classname="com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest" time="1.479" />
+  </testsuite>

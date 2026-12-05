@@ -1,0 +1,11 @@
+{
+  "startedAtUtc": "2026-12-04T18:16:49.014955+00:00",
+  "status": "PASS",
+  "profile": "demo",
+  "spaBuild": "frontend-full-01",
+  "stackExit": 0,
+  "d4Exit": 0,
+  "drExit": 0,
+  "cleanupExit": 0,
+  "finishedAtUtc": "2026-12-04T18:18:24.096983+00:00"
+}

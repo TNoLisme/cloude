@@ -356,3 +356,9 @@ FE-07-01 và lát export GAP-12 có kiểm chứng browser QA với tải CSV/JS
 ## VP-24 · Demo HTTPS và DR ngày 05/12/2026
 
 FE-REL-01/03, FET-01/13/15 có evidence mới trên SPA đóng gói, Nginx TLS và Spring demo API v1 thật. Cookie Secure/HttpOnly/Strict, CSRF, direct URL/account masked, logout, ownership, maker self-approve, audit export và rate limit đã kiểm. FE truyền CSP nonce của HTML cho Ant Design; Zod `jitless`, không bật inline script/eval. `pnpm check` đạt 272/272; Chrome không có CSP violation trong luồng. DR đo RTO29,953s và RPO cận trên2,788s; đối soát tiền và chuỗi audit đạt. Chờ review demo; không ghi Cloud/M5/AC-030 toàn bộ đạt. CCCD (CUS-OI-01) và retention/hold giữ phần chưa chứng minh; email kiểm riêng ở provider/PostgreSQL, không có fixture Chrome. [Phiếu VP-24](../../integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md).
+
+## VP-25 · Hồi quy và bàn giao ngày 05/12/2026
+
+Full FE `corepack pnpm check` đạt272/272; full BE đạt2470/2470 sau ba sửa fixture/expectation test, không sửa application source. Critical browser chạy API/SMS/PG QA thật: own/intrabank receipt, OTP cooldown/quota, CSRF/logout đa tab, step-up/replay, staff reads, Limit/Role, Fraud và Audit export. Có ảnh dashboard đã load ở360/768/1440; CSS200% chỉ là smoke, native browser zoom/focus review vẫn mở. HTTPS/DR demo đạt RTO29,867s/RPO cận trên2,621s.
+
+Kết luận sản phẩm NO-GO: R25-01 High thiếu durable C3 cho bốn POST Admin403; R25-02 Notification đánh dấu10 row FAILED trước gửi gateway; anon format và VP23A–G/CCCD giữ mở. Không tự đóng M5, user UI approval hoặc sign-off. [Report, ma trận và hướng dẫn tái lập](../../integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/run.md).

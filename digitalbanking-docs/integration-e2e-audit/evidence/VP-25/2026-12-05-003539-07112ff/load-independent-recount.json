@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "modes": {
+    "target": {
+      "requests": 12000,
+      "allExpected": true,
+      "p95MsRecomputed": 46.25,
+      "p99MsRecomputed": 141.18,
+      "chainRows": 35802,
+      "mismatches": 0
+    },
+    "mixed": {
+      "requests": 200,
+      "allExpected": true,
+      "p95MsRecomputed": 217.65,
+      "p99MsRecomputed": 400.1,
+      "chainRows": 404,
+      "mismatches": 0
+    }
+  }
+}

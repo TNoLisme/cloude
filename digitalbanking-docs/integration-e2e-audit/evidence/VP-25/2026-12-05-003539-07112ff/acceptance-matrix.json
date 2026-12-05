@@ -1,0 +1,1289 @@
+[
+  {
+    "id": "AC-001",
+    "part": "Password, khóa tạm và escalation",
+    "status": "Pass",
+    "tasks": "VP-04/18/23/24",
+    "cases": "E2E-AUTH-01/02",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-001, FR-005, FR-007",
+    "priorities": {
+      "FR-001": "Must",
+      "FR-005": "Must",
+      "FR-007": "Must"
+    },
+    "BR": [
+      "BR-001",
+      "BR-003",
+      "BR-005"
+    ],
+    "evidence": [
+      "journeys-01/lockout/result.json",
+      "https-dr-02/d4/result.json"
+    ],
+    "limitations": "Không thay AC-002 bằng password OTP.",
+    "FR": [
+      "FR-001",
+      "FR-005",
+      "FR-007"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-002",
+    "part": "Trusted-device passcode/FIDO dương tính",
+    "status": "Blocked",
+    "tasks": "VP-23C",
+    "cases": "E2E-AUTH-03",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-002, FR-003, FR-006",
+    "priorities": {
+      "FR-002": "Must",
+      "FR-003": "Must",
+      "FR-006": "Must"
+    },
+    "BR": [
+      "BR-001",
+      "BR-003"
+    ],
+    "evidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "Thiếu enrollment/device proof/UI/RP/origin được giao; FR-002/003 Must.",
+    "FR": [
+      "FR-002",
+      "FR-003",
+      "FR-006"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-003",
+    "part": "OTP login/resend/TTL/attempts",
+    "status": "Pass",
+    "tasks": "VP-04/18/20",
+    "cases": "E2E-AUTH-01;E2E-NOT-01A",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-004, FR-042, FR-043",
+    "priorities": {
+      "FR-004": "Must",
+      "FR-026": "Must",
+      "FR-042": "Must",
+      "FR-043": "Must"
+    },
+    "BR": [
+      "BR-002",
+      "BR-034"
+    ],
+    "evidence": [
+      "journeys-04/auth/observations/result.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Browser kiểm cooldown/quota, OTP cũ và đúng; PG kiểm TTL/locked/single-use.",
+    "FR": [
+      "FR-004",
+      "FR-026",
+      "FR-042",
+      "FR-043"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-004",
+    "part": "Idle/absolute/logout và CSRF đa tab",
+    "status": "Pass",
+    "tasks": "VP-05/18",
+    "cases": "E2E-AUTH-02C",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-006",
+    "priorities": {
+      "FR-006": "Must"
+    },
+    "BR": [
+      "BR-003"
+    ],
+    "evidence": [
+      "journeys-04/auth/observations/result.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Đợi 204 thực trước kết luận thu hồi; offline vẫn cảnh báo chưa xác nhận.",
+    "FR": [
+      "FR-006"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-005",
+    "part": "Profile/account/balance có scope",
+    "status": "Pass",
+    "tasks": "VP-14",
+    "cases": "E2E-CUST-01",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-008 – FR-010, FR-039",
+    "priorities": {
+      "FR-008": "Must",
+      "FR-009": "Must",
+      "FR-010": "Must",
+      "FR-039": "Must"
+    },
+    "BR": [
+      "BR-006",
+      "BR-030"
+    ],
+    "evidence": [
+      "journeys-01/reads/observations/result.json",
+      "journeys-01/smoke/observations/result.json"
+    ],
+    "limitations": "Không suy ra policy hồ sơ Auditor đang mở.",
+    "FR": [
+      "FR-008",
+      "FR-009",
+      "FR-010",
+      "FR-039"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-006",
+    "part": "Validation trước/sauT1",
+    "status": "Pass",
+    "tasks": "VP-06/08/10",
+    "cases": "E2E-TRF-01;T-CON-02",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-012, FR-015",
+    "priorities": {
+      "FR-012": "Must",
+      "FR-015": "Must"
+    },
+    "BR": [
+      "BR-008",
+      "BR-011"
+    ],
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Các lớp TransferT0T1/T2/PostgreSQL giữ không side effect trên từ chối.",
+    "FR": [
+      "FR-012",
+      "FR-015"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-007",
+    "part": "Chuyển cùng chủ và receipt",
+    "status": "Pass",
+    "tasks": "VP-06/08",
+    "cases": "E2E-TRF-02A",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-013, FR-018 – FR-023",
+    "priorities": {
+      "FR-013": "Must",
+      "FR-018": "Must",
+      "FR-019": "Must",
+      "FR-020": "Must",
+      "FR-021": "Must",
+      "FR-022": "Must",
+      "FR-023": "Must"
+    },
+    "BR": [
+      "BR-009",
+      "BR-013",
+      "BR-014",
+      "BR-015",
+      "BR-016",
+      "BR-017"
+    ],
+    "evidence": [
+      "journeys-04/auth/observations/result.json",
+      "journeys-04/auth/observations/own-transfer-after.json"
+    ],
+    "limitations": "Fixture account0013 là QA provisioning, không là lifecycle runtime.",
+    "FR": [
+      "FR-013",
+      "FR-018",
+      "FR-019",
+      "FR-020",
+      "FR-021",
+      "FR-022",
+      "FR-023"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-008",
+    "part": "Chuyển khác chủ và receipt",
+    "status": "Pass",
+    "tasks": "VP-06/08",
+    "cases": "E2E-TRF-02B",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-014, FR-018 – FR-023",
+    "priorities": {
+      "FR-014": "Must",
+      "FR-018": "Must",
+      "FR-019": "Must",
+      "FR-020": "Must",
+      "FR-021": "Must",
+      "FR-022": "Must",
+      "FR-023": "Must"
+    },
+    "BR": [
+      "BR-010",
+      "BR-013",
+      "BR-014",
+      "BR-015",
+      "BR-016",
+      "BR-017"
+    ],
+    "evidence": [
+      "journeys-01/smoke/observations/result.json"
+    ],
+    "limitations": "Đối soát balance/ledger/movement/idem/reservation/usage/C1/outbox.",
+    "FR": [
+      "FR-014",
+      "FR-018",
+      "FR-019",
+      "FR-020",
+      "FR-021",
+      "FR-022",
+      "FR-023"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-009",
+    "part": "Enforce hạn mức lệnh/ngày",
+    "status": "Pass",
+    "tasks": "VP-10/12",
+    "cases": "E2E-CUST-03;T-LIM",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-016",
+    "priorities": {
+      "FR-016": "Must"
+    },
+    "BR": [
+      "BR-012"
+    ],
+    "evidence": [
+      "backend-full-02/summary.json",
+      "journeys-01/cutover/observations/result.json"
+    ],
+    "limitations": "Trần50M/100M, thiếu policy failclosed; không tự cấp default.",
+    "FR": [
+      "FR-016"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-010",
+    "part": "Replay byte-exact và một money effect",
+    "status": "Pass",
+    "tasks": "VP-07/08",
+    "cases": "E2E-TRF-03/04;D2",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-017, FR-021",
+    "priorities": {
+      "FR-017": "Must",
+      "FR-021": "Must"
+    },
+    "BR": [
+      "BR-013",
+      "BR-015"
+    ],
+    "evidence": [
+      "journeys-01/transfer/observations/result.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Same key/body sau bỏ response thật; PG race10request.",
+    "FR": [
+      "FR-017",
+      "FR-021"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-011",
+    "part": "Key conflict và audit",
+    "status": "Pass",
+    "tasks": "VP-07/18",
+    "cases": "T-IDEM;E2E-TRF-05",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-017",
+    "priorities": {
+      "FR-017": "Must"
+    },
+    "BR": [
+      "BR-013"
+    ],
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Không lộ kết quả actor khác; body/key chỉ ở memory.",
+    "FR": [
+      "FR-017"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-012",
+    "part": "Credit failure/rollback/fence",
+    "status": "Pass",
+    "tasks": "VP-08/09",
+    "cases": "T-CREDIT-FENCE;D3",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-019, FR-020",
+    "priorities": {
+      "FR-019": "Must",
+      "FR-020": "Must"
+    },
+    "BR": [
+      "BR-014",
+      "BR-015"
+    ],
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Không kết luận terminal khi commit chưa rõ.",
+    "FR": [
+      "FR-019",
+      "FR-020"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-013",
+    "part": "Restart JVM/scheduler thật",
+    "status": "Pass",
+    "tasks": "VP-09",
+    "cases": "E2E-TRF-04/05;D3",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-022",
+    "priorities": {
+      "FR-022": "Must"
+    },
+    "BR": [
+      "BR-015"
+    ],
+    "evidence": [
+      "recovery-full-01/result.json",
+      "recovery-full-01/snapshot-validation.json",
+      "recovery-precommit-01/result.json",
+      "recovery-precommit-01/snapshot-validation.json"
+    ],
+    "limitations": "Hai JVM, lease120s/poll60s thật; SIGKILL trước commit và sau commit, startup/periodic, worker cũ fencing và browser Unknown/replay.",
+    "FR": [
+      "FR-022"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-014",
+    "part": "Lookup/receipt masked time và reference",
+    "status": "Pass",
+    "tasks": "VP-06/14",
+    "cases": "E2E-TRF-02A/B;E2E-OPS-01A",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-023, FR-024",
+    "priorities": {
+      "FR-023": "Must",
+      "FR-024": "Should"
+    },
+    "BR": [
+      "BR-014",
+      "BR-016"
+    ],
+    "evidence": [
+      "journeys-01/smoke/observations/result.json",
+      "journeys-04/auth/observations/result.json",
+      "journeys-01/reads/observations/result.json"
+    ],
+    "limitations": "Tách phần Must lookup và Should receipt; cả hai có dữ liệu.",
+    "FR": [
+      "FR-023",
+      "FR-024"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-015",
+    "part": "History filter/page/detail",
+    "status": "Pass",
+    "tasks": "VP-14",
+    "cases": "E2E-CUST-02",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-027 – FR-029",
+    "priorities": {
+      "FR-027": "Must",
+      "FR-028": "Must",
+      "FR-029": "Should"
+    },
+    "BR": [
+      "BR-018",
+      "BR-019",
+      "BR-020"
+    ],
+    "evidence": [
+      "journeys-01/reads/observations/result.json"
+    ],
+    "limitations": "Fixture22history phục vụ đọc, không giả chứng cứ settling22transfer.",
+    "FR": [
+      "FR-027",
+      "FR-028",
+      "FR-029"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-016",
+    "part": "Read-only history",
+    "status": "Pass",
+    "tasks": "VP-14",
+    "cases": "E2E-CUST-02C",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-030",
+    "priorities": {
+      "FR-030": "Must"
+    },
+    "BR": [
+      "BR-021"
+    ],
+    "evidence": [
+      "journeys-01/reads/observations/result.json"
+    ],
+    "limitations": "Digest business trước/sau và không có mutation UI/API.",
+    "FR": [
+      "FR-030"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-017",
+    "part": "Current/remaining, cutover, maker/checker",
+    "status": "Pass",
+    "tasks": "VP-12/13",
+    "cases": "FET-09;E2E-ADM-01",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-031 – FR-033, FR-051",
+    "priorities": {
+      "FR-031": "Should",
+      "FR-032": "Should",
+      "FR-033": "Must",
+      "FR-051": "Must"
+    },
+    "BR": [
+      "BR-022",
+      "BR-023",
+      "BR-039"
+    ],
+    "evidence": [
+      "journeys-01/limits/observations/result.json",
+      "journeys-01/cutover/observations/result.json"
+    ],
+    "limitations": "QA fixture có cấu hình; không suy thành cấp lần đầu.",
+    "FR": [
+      "FR-031",
+      "FR-032",
+      "FR-033",
+      "FR-051"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-017",
+    "part": "Default durable5M/20M/lifecycle/backfill",
+    "status": "Blocked",
+    "tasks": "VP-11/23F",
+    "cases": "E2E-CUST-03B",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-031 – FR-033, FR-051",
+    "priorities": {
+      "FR-033": "Must"
+    },
+    "BR": [
+      "BR-022",
+      "BR-023",
+      "BR-039"
+    ],
+    "evidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "Giữ thiếu caller/authority/provenance; seed20M/50M không đáp ứng default.",
+    "FR": [
+      "FR-033"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-018",
+    "part": "C1 cho terminal và linkage",
+    "status": "Pass",
+    "tasks": "VP-08/18",
+    "cases": "T-AUD;D1-D3",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-034",
+    "priorities": {
+      "FR-034": "Must"
+    },
+    "BR": [
+      "BR-024"
+    ],
+    "evidence": [
+      "backend-full-02/summary.json",
+      "journeys-01/smoke/observations/result.json"
+    ],
+    "limitations": "Không đồng nhất C1 money với C3 deny đang thiếu.",
+    "FR": [
+      "FR-034"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-019",
+    "part": "AUTH/login/lockout/logout, Limit/Role C2",
+    "status": "Pass",
+    "tasks": "VP-18",
+    "cases": "E2E-AUD-01B",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-035",
+    "priorities": {
+      "FR-007": "Must",
+      "FR-035": "Must"
+    },
+    "BR": [
+      "BR-005",
+      "BR-025"
+    ],
+    "evidence": [
+      "journeys-01/audit-denials/observations/result.json",
+      "journeys-01/roles/observations/result.json",
+      "journeys-01/limits/observations/result.json"
+    ],
+    "limitations": "Các hành động hiện có có durable audit; anonymous format giữ contract issue riêng.",
+    "FR": [
+      "FR-007",
+      "FR-035"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-019",
+    "part": "Account status transition + C2",
+    "status": "Blocked",
+    "tasks": "VP-23D",
+    "cases": "E2E-AUD-01B",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-035",
+    "priorities": {
+      "FR-007": "Must",
+      "FR-035": "Must"
+    },
+    "BR": [
+      "BR-005",
+      "BR-025"
+    ],
+    "evidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "Thiếu transition/caller/authority; không dùng UPDATE fixture thay evidence.",
+    "FR": [
+      "FR-007",
+      "FR-035"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-020",
+    "part": "Audit filter/detail/export và deny hiện có",
+    "status": "Pass",
+    "tasks": "VP-18/19",
+    "cases": "E2E-AUD-01/02",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-036",
+    "priorities": {
+      "FR-036": "Must"
+    },
+    "BR": [
+      "BR-026"
+    ],
+    "evidence": [
+      "journeys-01/audit/observations/result.json",
+      "journeys-01/audit-denials/observations/result.json"
+    ],
+    "limitations": "Actual query/export hiện hành; không giải quyết anon entityId contract.",
+    "FR": [
+      "FR-036"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-020",
+    "part": "Unknown username entityId lookup format",
+    "status": "Blocked",
+    "tasks": "VP-18/25",
+    "cases": "R25-03",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-036",
+    "priorities": {
+      "FR-036": "Must"
+    },
+    "BR": [
+      "BR-026"
+    ],
+    "evidence": [
+      "independent-review.md"
+    ],
+    "limitations": "Người dùng giữ mở giaoBE/Security; không rewrite audit lịch sử.",
+    "FR": [
+      "FR-036"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-021",
+    "part": "Append-only/chain/tamper",
+    "status": "Pass",
+    "tasks": "VP-24",
+    "cases": "E2E-AUD-03A",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-037",
+    "priorities": {
+      "FR-037": "Must"
+    },
+    "BR": [
+      "BR-028"
+    ],
+    "evidence": [
+      "https-dr-02/dr/restore.json"
+    ],
+    "limitations": "Append-only role ứng dụng, canonical chain verifier và clone DB tamper; DR02 snapshot sạch bằng source backup.",
+    "FR": [
+      "FR-037"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-022",
+    "part": "Correlation qua HTTP/providers và published API",
+    "status": "Pass",
+    "tasks": "VP-18/21",
+    "cases": "CT-API;E2E-AUD-01B",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-038",
+    "priorities": {
+      "FR-038": "Must"
+    },
+    "BR": [
+      "BR-027"
+    ],
+    "evidence": [
+      "journeys-01/contract/result.json",
+      "journeys-01/audit-denials/observations/result.json"
+    ],
+    "limitations": "31operation và một header; replay giữ correlation body cũ.",
+    "FR": [
+      "FR-038"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-023",
+    "part": "PII hiện hữu API/log/DB/SMS/export",
+    "status": "Pass",
+    "tasks": "VP-14/18/19/20/24",
+    "cases": "CT-API-017",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-039, FR-043",
+    "priorities": {
+      "FR-010": "Must",
+      "FR-039": "Must",
+      "FR-043": "Must"
+    },
+    "BR": [
+      "BR-006",
+      "BR-030",
+      "BR-034"
+    ],
+    "evidence": [
+      "journeys-01/audit/observations/result.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Email PG riêng; CCCD không có schema và được giữ mở ở SEC-06.",
+    "FR": [
+      "FR-010",
+      "FR-039",
+      "FR-043"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-024",
+    "part": "Customer ownership, read RBAC",
+    "status": "Pass",
+    "tasks": "VP-14/18",
+    "cases": "E2E-CUST-01;E2E-OPS-01B",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-011, FR-040",
+    "priorities": {
+      "FR-011": "Must",
+      "FR-040": "Must"
+    },
+    "BR": [
+      "BR-004",
+      "BR-007"
+    ],
+    "evidence": [
+      "journeys-01/reads/observations/result.json",
+      "journeys-01/audit-denials/observations/result.json"
+    ],
+    "limitations": "Các vector đã có C3 được tách khỏi POST Admin.",
+    "FR": [
+      "FR-011",
+      "FR-040"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-024",
+    "part": "POST Admin403 phải có C3",
+    "status": "Fail",
+    "tasks": "VP-18/25",
+    "cases": "R25-01",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-011, FR-040",
+    "priorities": {
+      "FR-040": "Must"
+    },
+    "BR": [
+      "BR-004",
+      "BR-007"
+    ],
+    "evidence": [
+      "journeys-05/admin-denials/observations/result.json"
+    ],
+    "limitations": "High:4endpoint0row; GET control1row chứng minh Audit khỏe.",
+    "FR": [
+      "FR-040"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-024",
+    "part": "Quyền hồ sơ Auditor/search staff",
+    "status": "Blocked",
+    "tasks": "VP-23A",
+    "cases": "E2E-OPS-01B",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-011, FR-040",
+    "priorities": {
+      "FR-011": "Must",
+      "FR-040": "Must"
+    },
+    "BR": [
+      "BR-004",
+      "BR-007"
+    ],
+    "evidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "SRS matrix và API/DEC-INT-008 chưa đồng bộ; không mở rộng quyền.",
+    "FR": [
+      "FR-011",
+      "FR-040"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-025",
+    "part": "Gateway lỗi/retry/restart không đảo tiền",
+    "status": "Pass",
+    "tasks": "VP-20",
+    "cases": "E2E-NOT-01C",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-041 – FR-043",
+    "priorities": {
+      "FR-041": "Should",
+      "FR-043": "Must"
+    },
+    "BR": [
+      "BR-033",
+      "BR-034"
+    ],
+    "evidence": [
+      "journeys-01/notifications/observations/result.json"
+    ],
+    "limitations": "OTP failclosed, notification bất đồng bộ và log từng lần lỗi.",
+    "FR": [
+      "FR-041",
+      "FR-043"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-025",
+    "part": "Queue khỏe nhưng chậm4s/50row",
+    "status": "Fail",
+    "tasks": "VP-20/25",
+    "cases": "R25-02",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-041 – FR-043",
+    "priorities": {
+      "FR-041": "Should"
+    },
+    "BR": [
+      "BR-033",
+      "BR-034"
+    ],
+    "evidence": [
+      "slow-notification-03/result.json"
+    ],
+    "limitations": "Medium regression:10FAILED trước gateway; money path không bị ảnh hưởng.",
+    "FR": [
+      "FR-041"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-025",
+    "part": "Inbox/email/channels ngoài SMS",
+    "status": "Blocked",
+    "tasks": "VP-23G",
+    "cases": "E2E-SCOPE-01B",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-041 – FR-043",
+    "priorities": {
+      "FR-041": "Should"
+    },
+    "BR": [
+      "BR-033",
+      "BR-034"
+    ],
+    "evidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "FR-041 Should; chưa có quyết định defer toàn bộ.",
+    "FR": [
+      "FR-041"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-026",
+    "part": "LargeValue50M/high-frequency/block/failopen",
+    "status": "Pass",
+    "tasks": "VP-16/08",
+    "cases": "E2E-FRD-01",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-044 – FR-048",
+    "priorities": {
+      "FR-044": "Must",
+      "FR-045": "Must",
+      "FR-046": "Must"
+    },
+    "BR": [
+      "BR-035",
+      "BR-036",
+      "BR-037",
+      "BR-038"
+    ],
+    "evidence": [
+      "journeys-01/fraud-boundary/observations/result.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "50M+0,01 chỉ evaluator vì vượt product ceiling; không chuyển vượt trần.",
+    "FR": [
+      "FR-044",
+      "FR-045",
+      "FR-046"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-026",
+    "part": "Bốn quyết định review",
+    "status": "Pass",
+    "tasks": "VP-17/18",
+    "cases": "E2E-FRD-02",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-044 – FR-048",
+    "priorities": {
+      "FR-048": "Must"
+    },
+    "BR": [
+      "BR-035",
+      "BR-036",
+      "BR-037",
+      "BR-038"
+    ],
+    "evidence": [
+      "journeys-01/fraud-review/observations/result.json"
+    ],
+    "limitations": "Không đảo transfer/balance/ledger/usage khi BLOCK/review.",
+    "FR": [
+      "FR-048"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-026",
+    "part": "Unusual device/time/recipient nâng cao",
+    "status": "Chưa chạy",
+    "tasks": "VP-23",
+    "cases": "FR-047 Should",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-044 – FR-048",
+    "priorities": {
+      "FR-047": "Should"
+    },
+    "BR": [
+      "BR-035",
+      "BR-036",
+      "BR-037",
+      "BR-038"
+    ],
+    "evidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "Không coi hai rule mặc định là bằng chứng mọi unusual vector.",
+    "FR": [
+      "FR-047"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-027",
+    "part": "Ops exact-ID/ref scoped read",
+    "status": "Pass",
+    "tasks": "VP-14",
+    "cases": "E2E-OPS-01",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-049",
+    "priorities": {
+      "FR-048": "Must",
+      "FR-049": "Must"
+    },
+    "BR": [
+      "BR-037",
+      "BR-038"
+    ],
+    "evidence": [
+      "journeys-01/reads/observations/result.json"
+    ],
+    "limitations": "Search phone/Auditor profile riêngVP23A.",
+    "FR": [
+      "FR-048",
+      "FR-049"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-028",
+    "part": "Limit/Role propose/approve/reject/revoke",
+    "status": "Pass",
+    "tasks": "VP-13/15",
+    "cases": "E2E-ADM-01/02",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-050, FR-051",
+    "priorities": {
+      "FR-033": "Must",
+      "FR-050": "Must",
+      "FR-051": "Must"
+    },
+    "BR": [
+      "BR-023",
+      "BR-039"
+    ],
+    "evidence": [
+      "journeys-01/roles/observations/result.json",
+      "journeys-01/limits/observations/result.json"
+    ],
+    "limitations": "Bốn role/privilege operations, reject/stale, revocation trên QA.",
+    "FR": [
+      "FR-033",
+      "FR-050",
+      "FR-051"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-028",
+    "part": "Nguồn target staff production",
+    "status": "Blocked",
+    "tasks": "VP-23B",
+    "cases": "E2E-SCOPE-01B",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-050, FR-051",
+    "priorities": {
+      "FR-050": "Must"
+    },
+    "BR": [
+      "BR-023",
+      "BR-039"
+    ],
+    "evidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "VITE_QA_ROLE_EXACT_ID là cờ dev; không xác nhận nguồn target production.",
+    "FR": [
+      "FR-050"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-029",
+    "part": "Retention/archival/legal hold/checkpoint/anchor",
+    "status": "Fail",
+    "tasks": "VP-23E",
+    "cases": "E2E-AUD-03B",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-052, FR-053",
+    "priorities": {
+      "FR-053": "Must"
+    },
+    "BR": [
+      "BR-040",
+      "BR-041"
+    ],
+    "evidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "Feature runtime thiếu; phụ thuộc scope resolver/archive/secret/authority giữBlocked riêng.",
+    "FR": [
+      "FR-053"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-030",
+    "part": "Security toàn bộ/không High",
+    "status": "Fail",
+    "tasks": "VP-24/25",
+    "cases": "SEC-CHK-01–08;R25-01",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "NFR-013 – NFR-020",
+    "priorities": {
+      "NFR-013": "Must",
+      "NFR-014": "Must",
+      "NFR-015": "Must",
+      "NFR-016": "Must",
+      "NFR-017": "Must",
+      "NFR-018": "Must",
+      "NFR-019": "Must",
+      "NFR-020": "Must"
+    },
+    "BR": [
+      "BR-029",
+      "BR-031",
+      "BR-032"
+    ],
+    "evidence": [
+      "independent-review.md",
+      "journeys-05/admin-denials/observations/result.json"
+    ],
+    "limitations": "High C3 mở; SEC-06 CCCD được user giữ mở không là nghiệm thu toàn bộ.",
+    "FR": [],
+    "NFR": [
+      "NFR-013",
+      "NFR-014",
+      "NFR-015",
+      "NFR-016",
+      "NFR-017",
+      "NFR-018",
+      "NFR-019",
+      "NFR-020"
+    ]
+  },
+  {
+    "id": "AC-031",
+    "part": "D5 target20/s600s + mixed + invariant",
+    "status": "Pass",
+    "tasks": "VP-22/25",
+    "cases": "E2E-REL-02;D5",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "NFR-001 – NFR-004",
+    "priorities": {
+      "NFR-001": "Must",
+      "NFR-002": "Should",
+      "NFR-003": "Should",
+      "NFR-004": "Must"
+    },
+    "BR": [
+      "BR-042"
+    ],
+    "evidence": [
+      "load-target-02/load.json",
+      "load-target-02/reconciliation.json",
+      "load-mixed-01/load.json",
+      "load-mixed-01/reconciliation.json"
+    ],
+    "limitations": "Target02 đủ12000/12000 trong600s, p95=46.25ms/p99=141.18ms,0%error; mixed200/200; reconcile0mismatch vàchainPASS. Target01 bị host sleep được giữ Fail; Node runner theo taskVP22, không phải k6.",
+    "FR": [],
+    "NFR": [
+      "NFR-001",
+      "NFR-002",
+      "NFR-003",
+      "NFR-004"
+    ]
+  },
+  {
+    "id": "AC-032",
+    "part": "Gói trace/evidence tái lập",
+    "status": "Pass",
+    "tasks": "VP-25",
+    "cases": "E2E-REL-03",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "BR-042, NFR-025 – NFR-027",
+    "priorities": {
+      "NFR-025": "Must",
+      "NFR-026": "Should",
+      "NFR-027": "Should"
+    },
+    "BR": [
+      "BR-042"
+    ],
+    "evidence": [
+      "run.md"
+    ],
+    "limitations": "Có cả kết quả đỏ và hướng dẫn tái lập D1–D5. AC này đánh giá gói evidence; sign-off sản phẩm riêng tại SRS§10.4 vẫn chưa có.",
+    "FR": [],
+    "NFR": [
+      "NFR-025",
+      "NFR-026",
+      "NFR-027"
+    ]
+  },
+  {
+    "id": "AC-033",
+    "part": "428/OTP/continuation/replay binding",
+    "status": "Pass",
+    "tasks": "VP-07/09",
+    "cases": "E2E-TRF-03;FET-05",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-004, FR-026, FR-042",
+    "priorities": {
+      "FR-004": "Must",
+      "FR-026": "Must",
+      "FR-035": "Must",
+      "FR-042": "Must",
+      "FR-043": "Must"
+    },
+    "BR": [
+      "BR-002",
+      "BR-025",
+      "BR-034"
+    ],
+    "evidence": [
+      "journeys-01/transfer/observations/result.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "No T1 ở428; retry cùng key/body, tối đa một money effect.",
+    "FR": [
+      "FR-004",
+      "FR-026",
+      "FR-035",
+      "FR-042",
+      "FR-043"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-034",
+    "part": "C1/audit failure rollback/unknown",
+    "status": "Pass",
+    "tasks": "VP-08/09",
+    "cases": "T-AUD;D3",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-019, FR-034, FR-037",
+    "priorities": {
+      "FR-019": "Must",
+      "FR-034": "Must",
+      "FR-037": "Must"
+    },
+    "BR": [
+      "BR-014",
+      "BR-015",
+      "BR-024",
+      "BR-028"
+    ],
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Không trả COMPLETED giả và không money effect khi T2 rollback; manual khi evidence thiếu.",
+    "FR": [
+      "FR-019",
+      "FR-034",
+      "FR-037"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-007",
+    "part": "Mô tả giao dịch và dữ liệu nhạy cảm",
+    "status": "Chưa chạy",
+    "tasks": "VP-06/25",
+    "cases": "E2E-TRF-02 / US-007",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-025; SRS§2/§11.1/US-007",
+    "priorities": {
+      "FR-025": "Should"
+    },
+    "BR": [
+      "BR-017"
+    ],
+    "evidence": [
+      "backend-full-02/summary.json",
+      "journeys-01/smoke/observations/result.json"
+    ],
+    "limitations": "Nhập mô tả smoke, normalization và length/control/unicode tests đạt. Chưa kiểm đầy đủ vế không lưu dữ liệu nhạy cảm trong mô tả; BE/Security/BA cần xác nhận cơ chế và kiểm tương ứng.",
+    "FR": [
+      "FR-025"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-008",
+    "part": "Mô tả giao dịch và dữ liệu nhạy cảm",
+    "status": "Chưa chạy",
+    "tasks": "VP-06/25",
+    "cases": "E2E-TRF-02 / US-007",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-025; SRS§2/§11.1/US-007",
+    "priorities": {
+      "FR-025": "Should"
+    },
+    "BR": [
+      "BR-017"
+    ],
+    "evidence": [
+      "backend-full-02/summary.json",
+      "journeys-01/smoke/observations/result.json"
+    ],
+    "limitations": "Nhập mô tả smoke, normalization và length/control/unicode tests đạt. Chưa kiểm đầy đủ vế không lưu dữ liệu nhạy cảm trong mô tả; BE/Security/BA cần xác nhận cơ chế và kiểm tương ứng.",
+    "FR": [
+      "FR-025"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-029",
+    "part": "Phân loại và quyền truy cập dữ liệu",
+    "status": "Blocked",
+    "tasks": "VP-23E",
+    "cases": "E2E-AUD-03B",
+    "applicationRevision": "07112ff (same application-source-manifest; test-only fixes for full02)",
+    "sourceReferences": "FR-052, FR-053",
+    "priorities": {
+      "FR-052": "Must"
+    },
+    "BR": [
+      "BR-040"
+    ],
+    "evidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "Dữ liệu synthetic và phân loại có thiết kế; chưa đủ policy quyền hồ sơ Auditor. Không suy Fail retention sang toàn FR-052.",
+    "FR": [
+      "FR-052"
+    ],
+    "NFR": []
+  }
+]

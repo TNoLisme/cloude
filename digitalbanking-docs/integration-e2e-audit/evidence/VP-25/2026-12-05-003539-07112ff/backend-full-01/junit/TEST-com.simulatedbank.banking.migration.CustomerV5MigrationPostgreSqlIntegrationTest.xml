@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:49:03.845Z" hostname="MacBook-Pro-3.local" time="0.116" originalXmlSha256="c6682a1106d92da02fa98ec79f4efc36114618a2f0a3e514f414decb6d245d98">
+  <testcase name="primaryForeignUniqueCheckConstraintsAndIndexesMatchApprovedDesign()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.038" />
+  <testcase name="invalidIdentityReferenceIsRejected()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="duplicateUserIdIsRejected()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="freshMigrationCreatesExactCustomerColumnsAndDefaults()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.015" />
+  <testcase name="customerForeignKeyRestrictsIdentityDeleteAndKeyUpdate()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="missingRequiredFullNameIsRejected()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.005" />
+  <testcase name="invalidCustomerStatusIsRejected()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.008" />
+  <testcase name="duplicatePrimaryKeyIsRejected()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.008" />
+  <testcase name="validCustomerWithNullableContactsUsesApprovedDefaultsAndIdentityRelationship()" classname="com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest" time="0.006" />
+  </testsuite>

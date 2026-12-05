@@ -1,0 +1,74 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-4c2fdaba",
+    "sourceSha": "07112fff9e87bf929bb7cc09fee6dd400fa910ee",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "841ba8a464c02b21c7afe2857fc4bfe8acb6e70b9ebaf6851788d4e595f7b9ad",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezoneId": "Asia/Ho_Chi_Minh",
+  "browser": "158.0.8127.108",
+  "status": "PASS",
+  "phase": "roles and snapshot",
+  "actions": [
+    {
+      "flagId": "1",
+      "decision": "ALLOW",
+      "status": "ALLOWED",
+      "http": 200,
+      "correlation": "7078b1fb-f9a0-4e82-86b0-fe47658766a7",
+      "auditC2": true
+    },
+    {
+      "flagId": "2",
+      "decision": "BLOCK",
+      "status": "BLOCKED",
+      "http": 200,
+      "correlation": "3b56b4b3-c463-4510-9837-f02a79295857",
+      "auditC2": true
+    },
+    {
+      "flagId": "3",
+      "decision": "ESCALATE",
+      "status": "UNDER_REVIEW",
+      "http": 200,
+      "correlation": "9d58e611-fc34-46c2-9e0c-0b93da4d139a",
+      "auditC2": true
+    },
+    {
+      "flagId": "3",
+      "decision": "CLOSE",
+      "status": "CLOSED",
+      "http": 200,
+      "correlation": "ab8a7ae0-c66f-4f03-b5e7-38769c3a17e0",
+      "auditC2": true
+    },
+    {
+      "role": "ADMIN",
+      "http": 403,
+      "correlation": "3575002b-9cde-4247-a364-90f929ade843"
+    },
+    {
+      "role": "AUDITOR",
+      "http": 403,
+      "correlation": "5e50e6df-cf4f-4d8a-9d5b-abb75d0ccb07"
+    }
+  ],
+  "stale409": true,
+  "lostResponse": {
+    "sent": 1,
+    "correlation": "fc8d7021-bfab-4001-91d8-fd434c4a4aa7",
+    "terminalAfterRead": true
+  },
+  "moneyUnchanged": true
+}

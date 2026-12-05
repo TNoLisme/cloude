@@ -1,0 +1,19 @@
+> digitalbanking-frontend@0.1.0 check /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> pnpm lint && pnpm typecheck && pnpm api:check && pnpm format:check && pnpm test && pnpm build
+> digitalbanking-frontend@0.1.0 lint /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> eslint . --max-warnings=0
+> digitalbanking-frontend@0.1.0 typecheck /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> tsc -b
+> digitalbanking-frontend@0.1.0 api:check /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> node scripts/check-api.mjs
+> digitalbanking-frontend@0.1.0 format:check /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> prettier --check src scripts vite.config.ts tsconfig.json package.json index.html eslint.config.js
+> digitalbanking-frontend@0.1.0 test /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> vitest run
+ Test Files  45 passed (45)
+      Tests  272 passed (272)
+   Duration  35.95s (transform 2.50s, setup 0ms, collect 78.64s, tests 145.42s, environment 9.24s, prepare 3.45s)
+> digitalbanking-frontend@0.1.0 build /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> tsc -b && vite build
+(!) Some chunks are larger than 500 kB after minification. Consider:
+✓ built in 4.02s

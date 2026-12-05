@@ -1,0 +1,1509 @@
+{
+  "source": "digitalbanking-docs/docs-common/03. SRS.md §2/§10.1",
+  "FR": {
+    "FR-001": {
+      "description": "Hệ thống phải xác thực khách hàng bằng định danh và password; tạo session khi thành công",
+      "priority": "Must",
+      "BR": "BR-001",
+      "UC_AC": "UC-001 / AC-001"
+    },
+    "FR-002": {
+      "description": "Hệ thống phải cho phép xác thực bằng passcode trên thiết bị tin cậy sau lần đăng nhập đầu tiên",
+      "priority": "Must",
+      "BR": "BR-001",
+      "UC_AC": "UC-002 / AC-002"
+    },
+    "FR-003": {
+      "description": "Hệ thống phải cho phép xác thực bằng FIDO/biometric trên thiết bị hỗ trợ; có fallback passcode/password",
+      "priority": "Must",
+      "BR": "BR-001",
+      "UC_AC": "UC-002 / AC-002"
+    },
+    "FR-004": {
+      "description": "Hệ thống phải tạo, gửi và xác thực OTP cho tình huống rủi ro cao; OTP dùng một lần, có TTL và giới hạn số lần thử",
+      "priority": "Must",
+      "BR": "BR-002",
+      "UC_AC": "UC-003, UC-015 / AC-003, AC-033"
+    },
+    "FR-005": {
+      "description": "Hệ thống phải đếm số lần xác thực sai, khóa tạm thời/khóa tài khoản theo BRL-003 và ghi audit",
+      "priority": "Must",
+      "BR": "BR-003",
+      "UC_AC": "UC-001 / AC-001"
+    },
+    "FR-006": {
+      "description": "Hệ thống phải quản lý session timeout, absolute timeout và logout",
+      "priority": "Must",
+      "BR": "BR-003",
+      "UC_AC": "UC-001 / AC-004"
+    },
+    "FR-007": {
+      "description": "Hệ thống phải ghi nhận sự kiện xác thực/bảo mật quan trọng với correlation ID",
+      "priority": "Must",
+      "BR": "BR-005",
+      "UC_AC": "UC-001 / AC-001, AC-019"
+    },
+    "FR-008": {
+      "description": "Hệ thống phải cho phép khách hàng xem thông tin hồ sơ tối thiểu của mình",
+      "priority": "Must",
+      "BR": "BR-006",
+      "UC_AC": "UC-004 / AC-005"
+    },
+    "FR-009": {
+      "description": "Hệ thống phải cho phép khách hàng xem danh sách tài khoản và số dư khả dụng",
+      "priority": "Must",
+      "BR": "BR-006",
+      "UC_AC": "UC-004 / AC-005"
+    },
+    "FR-010": {
+      "description": "Hệ thống phải cho phép xem chi tiết tài khoản với số tài khoản được che dấu",
+      "priority": "Must",
+      "BR": "BR-006",
+      "UC_AC": "UC-004 / AC-005, AC-023"
+    },
+    "FR-011": {
+      "description": "Hệ thống phải giới hạn khách hàng chỉ truy cập tài khoản thuộc sở hữu; nhân viên truy cập theo vai trò",
+      "priority": "Must",
+      "BR": "BR-007",
+      "UC_AC": "UC-004 / AC-024"
+    },
+    "FR-012": {
+      "description": "Hệ thống phải kiểm tra trạng thái tài khoản nguồn/đích trước khi cho phép chuyển tiền",
+      "priority": "Must",
+      "BR": "BR-008",
+      "UC_AC": "UC-005, UC-006 / AC-006"
+    },
+    "FR-013": {
+      "description": "Hệ thống phải cho phép khách hàng tạo giao dịch chuyển tiền giữa các tài khoản của mình",
+      "priority": "Must",
+      "BR": "BR-009",
+      "UC_AC": "UC-005 / AC-007"
+    },
+    "FR-014": {
+      "description": "Hệ thống phải cho phép khách hàng tạo giao dịch chuyển tiền đến tài khoản của khách hàng khác trong hệ thống",
+      "priority": "Must",
+      "BR": "BR-010",
+      "UC_AC": "UC-006 / AC-008"
+    },
+    "FR-015": {
+      "description": "Hệ thống phải kiểm tra số tiền, số chữ số thập phân, tài khoản nguồn/đích, quyền sở hữu, trạng thái tài khoản và số dư khả dụng",
+      "priority": "Must",
+      "BR": "BR-011",
+      "UC_AC": "UC-005, UC-006 / AC-006"
+    },
+    "FR-016": {
+      "description": "Hệ thống phải thực thi hạn mức giao dịch và hạn mức ngày",
+      "priority": "Must",
+      "BR": "BR-012",
+      "UC_AC": "UC-005, UC-006 / AC-009"
+    },
+    "FR-017": {
+      "description": "Hệ thống phải xử lý idempotency key cho yêu cầu tạo chuyển tiền: replay trả kết quả cũ, xung đột payload bị từ chối",
+      "priority": "Must",
+      "BR": "BR-013",
+      "UC_AC": "UC-007 / AC-010, AC-011"
+    },
+    "FR-018": {
+      "description": "Hệ thống phải tạo giao dịch ở trạng thái PENDING với mã tham chiếu duy nhất trước khi xử lý tiền",
+      "priority": "Must",
+      "BR": "BR-014",
+      "UC_AC": "UC-005, UC-006 / AC-007, AC-008"
+    },
+    "FR-019": {
+      "description": "Hệ thống phải xử lý debit/credit nguyên tử và chuyển trạng thái PENDING sang COMPLETED hoặc FAILED",
+      "priority": "Must",
+      "BR": "BR-014, BR-015",
+      "UC_AC": "UC-005, UC-006 / AC-007, AC-008, AC-012, AC-034"
+    },
+    "FR-020": {
+      "description": "Hệ thống phải rollback/compensate khi debit thành công nhưng credit thất bại; không để lại trạng thái không nhất quán",
+      "priority": "Must",
+      "BR": "BR-015",
+      "UC_AC": "UC-005, UC-006 / AC-012"
+    },
+    "FR-021": {
+      "description": "Hệ thống phải xử lý retry do timeout bằng cùng idempotency key mà không debit lần hai",
+      "priority": "Must",
+      "BR": "BR-013, BR-015",
+      "UC_AC": "UC-007 / AC-010"
+    },
+    "FR-022": {
+      "description": "Hệ thống phải đối soát giao dịch PENDING sau crash/restart và xác định trạng thái cuối cùng",
+      "priority": "Must",
+      "BR": "BR-015",
+      "UC_AC": "UC-014 / AC-013"
+    },
+    "FR-023": {
+      "description": "Hệ thống phải cho phép khách hàng/vận hành tra cứu trạng thái và chi tiết giao dịch theo mã tham chiếu",
+      "priority": "Must",
+      "BR": "BR-014, BR-016",
+      "UC_AC": "UC-008 / AC-014"
+    },
+    "FR-024": {
+      "description": "Hệ thống nên cung cấp biên nhận giao dịch có mã tham chiếu, thời gian và trạng thái",
+      "priority": "Should",
+      "BR": "BR-016",
+      "UC_AC": "UC-008 / AC-014"
+    },
+    "FR-025": {
+      "description": "Hệ thống nên cho phép nhập mô tả giao dịch trong giới hạn độ dài; không lưu dữ liệu nhạy cảm trong mô tả",
+      "priority": "Should",
+      "BR": "BR-017",
+      "UC_AC": "UC-005, UC-006 / AC-007, AC-008"
+    },
+    "FR-026": {
+      "description": "Hệ thống phải xác định giao dịch cần step-up auth và yêu cầu OTP/FIDO/passcode theo chính sách rủi ro",
+      "priority": "Must",
+      "BR": "BR-002",
+      "UC_AC": "UC-005, UC-006, UC-015 / AC-003, AC-033"
+    },
+    "FR-027": {
+      "description": "Hệ thống phải cho phép khách hàng xem danh sách lịch sử giao dịch với trạng thái, số tiền, đối tác và thời gian",
+      "priority": "Must",
+      "BR": "BR-018",
+      "UC_AC": "UC-009 / AC-015"
+    },
+    "FR-028": {
+      "description": "Hệ thống phải cho phép xem chi tiết giao dịch với mã tham chiếu, trạng thái và thông tin an toàn",
+      "priority": "Must",
+      "BR": "BR-019",
+      "UC_AC": "UC-009 / AC-015"
+    },
+    "FR-029": {
+      "description": "Hệ thống nên cho phép lọc/tìm kiếm lịch sử theo khoảng thời gian, trạng thái và số tiền",
+      "priority": "Should",
+      "BR": "BR-020",
+      "UC_AC": "UC-009 / AC-015"
+    },
+    "FR-030": {
+      "description": "Hệ thống phải đảm bảo lịch sử giao dịch là read-only; không có chức năng sửa/xóa",
+      "priority": "Must",
+      "BR": "BR-021",
+      "UC_AC": "UC-009 / AC-016"
+    },
+    "FR-031": {
+      "description": "Hệ thống nên cho phép khách hàng xem hạn mức hiện tại và hạn mức ngày còn lại",
+      "priority": "Should",
+      "BR": "BR-022",
+      "UC_AC": "UC-009, UC-011 / AC-017"
+    },
+    "FR-032": {
+      "description": "Hệ thống nên cho phép vận hành cấu hình hạn mức trong phạm vi chính sách",
+      "priority": "Should",
+      "BR": "BR-023",
+      "UC_AC": "UC-011 / AC-017"
+    },
+    "FR-033": {
+      "description": "Hệ thống phải kiểm tra giá trị hạn mức, yêu cầu maker/checker và ghi audit khi thay đổi",
+      "priority": "Must",
+      "BR": "BR-023, BR-039",
+      "UC_AC": "UC-011 / AC-017, AC-028"
+    },
+    "FR-034": {
+      "description": "Hệ thống phải tạo audit record cho mọi giao dịch tiền với actor, thời gian, action, entity, amount, status và correlation ID",
+      "priority": "Must",
+      "BR": "BR-024",
+      "UC_AC": "UC-005, UC-006, UC-014 / AC-018, AC-034"
+    },
+    "FR-035": {
+      "description": "Hệ thống phải tạo audit record cho hành động nhạy cảm (đăng nhập, khóa, đổi hạn mức, đổi vai trò, đổi trạng thái tài khoản)",
+      "priority": "Must",
+      "BR": "BR-025",
+      "UC_AC": "UC-001, UC-011, UC-013, UC-015 / AC-019, AC-033"
+    },
+    "FR-036": {
+      "description": "Hệ thống phải cho phép vận hành/auditor tra cứu audit theo quyền",
+      "priority": "Must",
+      "BR": "BR-026",
+      "UC_AC": "UC-012 / AC-020"
+    },
+    "FR-037": {
+      "description": "Hệ thống phải bảo vệ audit record theo hướng append-only/tamper-evident",
+      "priority": "Must",
+      "BR": "BR-028",
+      "UC_AC": "UC-012 / AC-021"
+    },
+    "FR-038": {
+      "description": "Hệ thống phải sinh/propagate correlation ID xuyên suốt request, giao dịch, ledger, audit và notification",
+      "priority": "Must",
+      "BR": "BR-027",
+      "UC_AC": "UC-005, UC-006, UC-012 / AC-022"
+    },
+    "FR-039": {
+      "description": "Hệ thống phải che dấu PII trong response/log/notification theo chính sách",
+      "priority": "Must",
+      "BR": "BR-030",
+      "UC_AC": "UC-004, UC-009 / AC-023"
+    },
+    "FR-040": {
+      "description": "Hệ thống phải thực thi RBAC trên mọi endpoint và kiểm tra quyền sở hữu dữ liệu",
+      "priority": "Must",
+      "BR": "BR-004, BR-007",
+      "UC_AC": "UC-001 – UC-014 / AC-024"
+    },
+    "FR-041": {
+      "description": "Hệ thống nên gửi thông báo kết quả giao dịch qua in-app/email/SMS (mô phỏng)",
+      "priority": "Should",
+      "BR": "BR-033",
+      "UC_AC": "UC-008 / AC-025"
+    },
+    "FR-042": {
+      "description": "Hệ thống phải gửi OTP qua kênh thông báo với TTL và giới hạn số lần thử",
+      "priority": "Must",
+      "BR": "BR-034",
+      "UC_AC": "UC-003, UC-015 / AC-003, AC-033"
+    },
+    "FR-043": {
+      "description": "Hệ thống phải đảm bảo nội dung thông báo không chứa đầy đủ số tài khoản/dữ liệu nhạy cảm",
+      "priority": "Must",
+      "BR": "BR-034",
+      "UC_AC": "UC-003, UC-008, UC-015 / AC-025, AC-033"
+    },
+    "FR-044": {
+      "description": "Hệ thống phải đánh giá rule fraud khi tạo giao dịch chuyển tiền",
+      "priority": "Must",
+      "BR": "BR-035, BR-036, BR-037",
+      "UC_AC": "UC-005, UC-006 / AC-026"
+    },
+    "FR-045": {
+      "description": "Hệ thống phải tạo cờ cho giao dịch vượt ngưỡng giá trị lớn",
+      "priority": "Must",
+      "BR": "BR-035",
+      "UC_AC": "UC-005, UC-006 / AC-026"
+    },
+    "FR-046": {
+      "description": "Hệ thống phải tạo cờ cho giao dịch vượt ngưỡng tần suất trong khoảng thời gian",
+      "priority": "Must",
+      "BR": "BR-036",
+      "UC_AC": "UC-005, UC-006 / AC-026"
+    },
+    "FR-047": {
+      "description": "Hệ thống nên tạo cờ cho dấu hiệu bất thường cơ bản (người nhận mới, thời điểm/thiết bị bất thường)",
+      "priority": "Should",
+      "BR": "BR-037",
+      "UC_AC": "UC-010 / AC-026"
+    },
+    "FR-048": {
+      "description": "Hệ thống phải cho phép vận hành xem và ghi nhận quyết định rà soát fraud flag",
+      "priority": "Must",
+      "BR": "BR-037, BR-038",
+      "UC_AC": "UC-010 / AC-026, AC-027"
+    },
+    "FR-049": {
+      "description": "Hệ thống phải cho phép vận hành xem dữ liệu khách hàng/tài khoản/giao dịch trong phạm vi quyền",
+      "priority": "Must",
+      "BR": "BR-038",
+      "UC_AC": "UC-010, UC-012 / AC-027"
+    },
+    "FR-050": {
+      "description": "Hệ thống phải cho phép admin quản lý người dùng, vai trò và quyền",
+      "priority": "Must",
+      "BR": "BR-039",
+      "UC_AC": "UC-013 / AC-028"
+    },
+    "FR-051": {
+      "description": "Hệ thống phải áp dụng maker/checker cho thay đổi nhạy cảm và không cho cùng một người vừa tạo vừa duyệt",
+      "priority": "Must",
+      "BR": "BR-039",
+      "UC_AC": "UC-011, UC-013 / AC-028"
+    },
+    "FR-052": {
+      "description": "Hệ thống phải phân loại dữ liệu và thực thi quy tắc truy cập theo phân loại",
+      "priority": "Must",
+      "BR": "BR-040",
+      "UC_AC": "UC-004, UC-012 / AC-029"
+    },
+    "FR-053": {
+      "description": "Hệ thống phải hỗ trợ lưu trữ/archival/legal hold theo chính sách",
+      "priority": "Must",
+      "BR": "BR-041",
+      "UC_AC": "UC-012 / AC-029"
+    }
+  },
+  "AC": [
+    {
+      "id": "AC-001",
+      "given": "Khách hàng có credentials hợp lệ; tài khoản active",
+      "when": "Đăng nhập bằng password",
+      "expected": "Tạo session, trả thành công, ghi audit; sai 5 lần liên tiếp thì lần tiếp theo trả `AUTH_ACCOUNT_LOCKED`",
+      "sourceReferences": "FR-001, FR-005, FR-007",
+      "FR": [
+        "FR-001",
+        "FR-005",
+        "FR-007"
+      ],
+      "priorities": {
+        "FR-001": "Must",
+        "FR-005": "Must",
+        "FR-007": "Must"
+      },
+      "BR": [
+        "BR-001",
+        "BR-003",
+        "BR-005"
+      ],
+      "FRDirect": [
+        "FR-001",
+        "FR-005",
+        "FR-007"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-002",
+      "given": "Thiết bị tin cậy đã đăng ký; passcode/FIDO khả dụng",
+      "when": "Xác thực bằng passcode/FIDO",
+      "expected": "Tạo session; sai vượt ngưỡng bị khóa theo BRL-003; fallback password hoạt động",
+      "sourceReferences": "FR-002, FR-003, FR-006",
+      "FR": [
+        "FR-002",
+        "FR-003",
+        "FR-006"
+      ],
+      "priorities": {
+        "FR-002": "Must",
+        "FR-003": "Must",
+        "FR-006": "Must"
+      },
+      "BR": [
+        "BR-001",
+        "BR-003"
+      ],
+      "FRDirect": [
+        "FR-002",
+        "FR-003",
+        "FR-006"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-003",
+      "given": "Khách hàng đăng nhập từ thiết bị mới",
+      "when": "Nhập đúng password và được yêu cầu OTP",
+      "expected": "OTP được gửi; OTP đúng tạo session; OTP sai/hết hạn bị từ chối; vượt 5 lần thử bị khóa",
+      "sourceReferences": "FR-004, FR-042, FR-043",
+      "FR": [
+        "FR-004",
+        "FR-026",
+        "FR-042",
+        "FR-043"
+      ],
+      "priorities": {
+        "FR-004": "Must",
+        "FR-026": "Must",
+        "FR-042": "Must",
+        "FR-043": "Must"
+      },
+      "BR": [
+        "BR-002",
+        "BR-034"
+      ],
+      "FRDirect": [
+        "FR-004",
+        "FR-042",
+        "FR-043"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-004",
+      "given": "Session đang active",
+      "when": "Không hoạt động 15 phút hoặc logout",
+      "expected": "Request tiếp theo trả `AUTH_SESSION_EXPIRED`; logout vô hiệu hóa session",
+      "sourceReferences": "FR-006",
+      "FR": [
+        "FR-006"
+      ],
+      "priorities": {
+        "FR-006": "Must"
+      },
+      "BR": [
+        "BR-003"
+      ],
+      "FRDirect": [
+        "FR-006"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-005",
+      "given": "Khách hàng đã đăng nhập",
+      "when": "Xem danh sách/chi tiết tài khoản",
+      "expected": "Chỉ thấy tài khoản của mình; số dư đúng; số tài khoản được mask",
+      "sourceReferences": "FR-008 – FR-010, FR-039",
+      "FR": [
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-039"
+      ],
+      "priorities": {
+        "FR-008": "Must",
+        "FR-009": "Must",
+        "FR-010": "Must",
+        "FR-039": "Must"
+      },
+      "BR": [
+        "BR-006",
+        "BR-030"
+      ],
+      "FRDirect": [
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-039"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-006",
+      "given": "Amount ≤ 0, sai decimals, source = destination, tài khoản inactive hoặc thiếu số dư đã phát hiện trước T1; hoặc trạng thái/số dư thay đổi sau T1",
+      "when": "Gửi yêu cầu và kiểm tra lại dưới lock",
+      "expected": "Lỗi trước T1 không tạo transfer/idempotency/ledger; account inactive/not-found trả 409/404 theo `07`. Nếu thay đổi sau T1: giữ intent đã audit, revalidate dưới lock và commit FAILED + response/idempotency/audit; account inactive/not-found terminal trả 422 `TRANSFER_FAILED` với `failureCode` tương ứng, insufficient balance trả 422 `INSUFFICIENT_BALANCE`. Không debit/credit/ledger/usage.",
+      "sourceReferences": "FR-012, FR-015",
+      "FR": [
+        "FR-012",
+        "FR-015"
+      ],
+      "priorities": {
+        "FR-012": "Must",
+        "FR-015": "Must"
+      },
+      "BR": [
+        "BR-008",
+        "BR-011"
+      ],
+      "FRDirect": [
+        "FR-012",
+        "FR-015"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-007",
+      "given": "Khách hàng có đủ số dư, tài khoản active",
+      "when": "Chuyển tiền giữa tài khoản của mình với idempotency key",
+      "expected": "Transfer PENDING → COMPLETED; debit/credit đúng; audit; response có reference",
+      "sourceReferences": "FR-013, FR-018 – FR-023",
+      "FR": [
+        "FR-013",
+        "FR-018",
+        "FR-019",
+        "FR-020",
+        "FR-021",
+        "FR-022",
+        "FR-023",
+        "FR-025"
+      ],
+      "priorities": {
+        "FR-013": "Must",
+        "FR-018": "Must",
+        "FR-019": "Must",
+        "FR-020": "Must",
+        "FR-021": "Must",
+        "FR-022": "Must",
+        "FR-023": "Must",
+        "FR-025": "Should"
+      },
+      "BR": [
+        "BR-009",
+        "BR-013",
+        "BR-014",
+        "BR-015",
+        "BR-016",
+        "BR-017"
+      ],
+      "FRDirect": [
+        "FR-013",
+        "FR-018",
+        "FR-019",
+        "FR-020",
+        "FR-021",
+        "FR-022",
+        "FR-023"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-008",
+      "given": "Tài khoản đích tồn tại và active",
+      "when": "Chuyển tiền đến khách hàng khác",
+      "expected": "Transfer COMPLETED; số dư nguồn giảm, đích tăng; audit",
+      "sourceReferences": "FR-014, FR-018 – FR-023",
+      "FR": [
+        "FR-014",
+        "FR-018",
+        "FR-019",
+        "FR-020",
+        "FR-021",
+        "FR-022",
+        "FR-023",
+        "FR-025"
+      ],
+      "priorities": {
+        "FR-014": "Must",
+        "FR-018": "Must",
+        "FR-019": "Must",
+        "FR-020": "Must",
+        "FR-021": "Must",
+        "FR-022": "Must",
+        "FR-023": "Must",
+        "FR-025": "Should"
+      },
+      "BR": [
+        "BR-010",
+        "BR-013",
+        "BR-014",
+        "BR-015",
+        "BR-016",
+        "BR-017"
+      ],
+      "FRDirect": [
+        "FR-014",
+        "FR-018",
+        "FR-019",
+        "FR-020",
+        "FR-021",
+        "FR-022",
+        "FR-023"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-009",
+      "given": "Amount vượt hạn mức giao dịch/ngày",
+      "when": "Gửi chuyển tiền",
+      "expected": "Trả `LIMIT_EXCEEDED`; không có tiền bị debit",
+      "sourceReferences": "FR-016",
+      "FR": [
+        "FR-016"
+      ],
+      "priorities": {
+        "FR-016": "Must"
+      },
+      "BR": [
+        "BR-012"
+      ],
+      "FRDirect": [
+        "FR-016"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-010",
+      "given": "Một transfer đã hoàn tất; client có cùng key/payload",
+      "when": "Retry cùng idempotency key",
+      "expected": "Trả lại cùng status/body; không tạo transfer hoặc debit mới",
+      "sourceReferences": "FR-017, FR-021",
+      "FR": [
+        "FR-017",
+        "FR-021"
+      ],
+      "priorities": {
+        "FR-017": "Must",
+        "FR-021": "Must"
+      },
+      "BR": [
+        "BR-013",
+        "BR-015"
+      ],
+      "FRDirect": [
+        "FR-017",
+        "FR-021"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-011",
+      "given": "Cùng idempotency key nhưng payload khác",
+      "when": "Retry",
+      "expected": "Trả `IDEMPOTENCY_CONFLICT`; không tạo transfer mới; audit",
+      "sourceReferences": "FR-017",
+      "FR": [
+        "FR-017"
+      ],
+      "priorities": {
+        "FR-017": "Must"
+      },
+      "BR": [
+        "BR-013"
+      ],
+      "FRDirect": [
+        "FR-017"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-012",
+      "given": "Debit đã chạy trong T2 nhưng credit thất bại được xác nhận",
+      "when": "Rollback money và finalize",
+      "expected": "Debit/credit/ledger/usage rollback; khi có thể finalize an toàn, transfer FAILED cùng idempotency response và audit. Nếu rollback/fencing hoặc commit outcome chưa xác minh được thì không tự ghi terminal, kiểm tra primary và alert/manual; không ghi nợ kép hay false success.",
+      "sourceReferences": "FR-019, FR-020",
+      "FR": [
+        "FR-019",
+        "FR-020"
+      ],
+      "priorities": {
+        "FR-019": "Must",
+        "FR-020": "Must"
+      },
+      "BR": [
+        "BR-014",
+        "BR-015"
+      ],
+      "FRDirect": [
+        "FR-019",
+        "FR-020"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-013",
+      "given": "Có transfer PENDING và service restart",
+      "when": "Reconciliation chạy",
+      "expected": "Transfer được xác định COMPLETED/FAILED hoặc flag cần vận hành rà soát; không mất tiền; audit/notification",
+      "sourceReferences": "FR-022",
+      "FR": [
+        "FR-022"
+      ],
+      "priorities": {
+        "FR-022": "Must"
+      },
+      "BR": [
+        "BR-015"
+      ],
+      "FRDirect": [
+        "FR-022"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-014",
+      "given": "Transfer có reference",
+      "when": "Khách hàng/vận hành query",
+      "expected": "Trả status, amount, reference, timestamp; receipt có thông tin mask",
+      "sourceReferences": "FR-023, FR-024",
+      "FR": [
+        "FR-023",
+        "FR-024"
+      ],
+      "priorities": {
+        "FR-023": "Must",
+        "FR-024": "Should"
+      },
+      "BR": [
+        "BR-014",
+        "BR-016"
+      ],
+      "FRDirect": [
+        "FR-023",
+        "FR-024"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-015",
+      "given": "Có nhiều giao dịch",
+      "when": "Xem/filter lịch sử và chi tiết",
+      "expected": "Kết quả đúng filter, phân trang; chi tiết có reference/status an toàn",
+      "sourceReferences": "FR-027 – FR-029",
+      "FR": [
+        "FR-027",
+        "FR-028",
+        "FR-029"
+      ],
+      "priorities": {
+        "FR-027": "Must",
+        "FR-028": "Must",
+        "FR-029": "Should"
+      },
+      "BR": [
+        "BR-018",
+        "BR-019",
+        "BR-020"
+      ],
+      "FRDirect": [
+        "FR-027",
+        "FR-028",
+        "FR-029"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-016",
+      "given": "Một giao dịch đã ghi nhận",
+      "when": "Thử update/delete qua API/UI",
+      "expected": "Không có chức năng hoặc bị từ chối; dữ liệu không đổi",
+      "sourceReferences": "FR-030",
+      "FR": [
+        "FR-030"
+      ],
+      "priorities": {
+        "FR-030": "Must"
+      },
+      "BR": [
+        "BR-021"
+      ],
+      "FRDirect": [
+        "FR-030"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-017",
+      "given": "Customer có hạn mức; Maker/Checker có quyền",
+      "when": "Xem/cấu hình hạn mức",
+      "expected": "Customer thấy current/remaining; thay đổi cần maker + checker; audit; cùng user không thể tự duyệt",
+      "sourceReferences": "FR-031 – FR-033, FR-051",
+      "FR": [
+        "FR-031",
+        "FR-032",
+        "FR-033",
+        "FR-051"
+      ],
+      "priorities": {
+        "FR-031": "Should",
+        "FR-032": "Should",
+        "FR-033": "Must",
+        "FR-051": "Must"
+      },
+      "BR": [
+        "BR-022",
+        "BR-023",
+        "BR-039"
+      ],
+      "FRDirect": [
+        "FR-031",
+        "FR-032",
+        "FR-033",
+        "FR-051"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-018",
+      "given": "Một transfer đạt COMPLETED/FAILED",
+      "when": "Kiểm tra audit",
+      "expected": "Có audit record đầy đủ trường + correlation ID",
+      "sourceReferences": "FR-034",
+      "FR": [
+        "FR-034"
+      ],
+      "priorities": {
+        "FR-034": "Must"
+      },
+      "BR": [
+        "BR-024"
+      ],
+      "FRDirect": [
+        "FR-034"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-019",
+      "given": "Login/lockout/đổi limit/đổi role/đổi account status",
+      "when": "Hành động xảy ra",
+      "expected": "Có audit record tương ứng",
+      "sourceReferences": "FR-035",
+      "FR": [
+        "FR-007",
+        "FR-035"
+      ],
+      "priorities": {
+        "FR-007": "Must",
+        "FR-035": "Must"
+      },
+      "BR": [
+        "BR-005",
+        "BR-025"
+      ],
+      "FRDirect": [
+        "FR-035"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-020",
+      "given": "Ops/Auditor có quyền",
+      "when": "Search audit theo correlation/reference/time",
+      "expected": "Trả kết quả đúng; truy cập trái phép bị 403 và audit",
+      "sourceReferences": "FR-036",
+      "FR": [
+        "FR-036"
+      ],
+      "priorities": {
+        "FR-036": "Must"
+      },
+      "BR": [
+        "BR-026"
+      ],
+      "FRDirect": [
+        "FR-036"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-021",
+      "given": "Audit record đã tồn tại",
+      "when": "Thử sửa/xóa",
+      "expected": "Bị từ chối; có bằng chứng tamper-evident",
+      "sourceReferences": "FR-037",
+      "FR": [
+        "FR-037"
+      ],
+      "priorities": {
+        "FR-037": "Must"
+      },
+      "BR": [
+        "BR-028"
+      ],
+      "FRDirect": [
+        "FR-037"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-022",
+      "given": "Request có/không có correlation ID",
+      "when": "Hệ thống xử lý",
+      "expected": "Correlation ID được dùng/sinh mới và propagate đến transfer, ledger, audit, notification; response chứa ID",
+      "sourceReferences": "FR-038",
+      "FR": [
+        "FR-038"
+      ],
+      "priorities": {
+        "FR-038": "Must"
+      },
+      "BR": [
+        "BR-027"
+      ],
+      "FRDirect": [
+        "FR-038"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-023",
+      "given": "Response/log/notification chứa PII",
+      "when": "Kiểm tra nội dung",
+      "expected": "PII được mask; không lộ full account/phone/email",
+      "sourceReferences": "FR-039, FR-043",
+      "FR": [
+        "FR-010",
+        "FR-039",
+        "FR-043"
+      ],
+      "priorities": {
+        "FR-010": "Must",
+        "FR-039": "Must",
+        "FR-043": "Must"
+      },
+      "BR": [
+        "BR-006",
+        "BR-030",
+        "BR-034"
+      ],
+      "FRDirect": [
+        "FR-039",
+        "FR-043"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-024",
+      "given": "Customer A truy cập dữ liệu Customer B",
+      "when": "Gửi request",
+      "expected": "Trả 403; audit security event; vai trò hợp lệ được phép theo matrix",
+      "sourceReferences": "FR-011, FR-040",
+      "FR": [
+        "FR-011",
+        "FR-040"
+      ],
+      "priorities": {
+        "FR-011": "Must",
+        "FR-040": "Must"
+      },
+      "BR": [
+        "BR-004",
+        "BR-007"
+      ],
+      "FRDirect": [
+        "FR-011",
+        "FR-040"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-025",
+      "given": "Transfer đạt COMPLETED/FAILED",
+      "when": "Notification service khả dụng",
+      "expected": "Gửi thông báo đã mask; nếu service lỗi, transfer không đổi và lỗi được log",
+      "sourceReferences": "FR-041 – FR-043",
+      "FR": [
+        "FR-041",
+        "FR-042",
+        "FR-043"
+      ],
+      "priorities": {
+        "FR-041": "Should",
+        "FR-042": "Must",
+        "FR-043": "Must"
+      },
+      "BR": [
+        "BR-033",
+        "BR-034"
+      ],
+      "FRDirect": [
+        "FR-041",
+        "FR-042",
+        "FR-043"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-026",
+      "given": "Transfer vượt ngưỡng large-value/high-frequency/unusual",
+      "when": "Tạo transfer",
+      "expected": "Tạo fraud flag tương ứng; ops xem được; mặc định không auto-block; audit",
+      "sourceReferences": "FR-044 – FR-048",
+      "FR": [
+        "FR-044",
+        "FR-045",
+        "FR-046",
+        "FR-047",
+        "FR-048"
+      ],
+      "priorities": {
+        "FR-044": "Must",
+        "FR-045": "Must",
+        "FR-046": "Must",
+        "FR-047": "Should",
+        "FR-048": "Must"
+      },
+      "BR": [
+        "BR-035",
+        "BR-036",
+        "BR-037",
+        "BR-038"
+      ],
+      "FRDirect": [
+        "FR-044",
+        "FR-045",
+        "FR-046",
+        "FR-047",
+        "FR-048"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-027",
+      "given": "Ops user có quyền",
+      "when": "Xem customer/account/transaction trong phạm vi",
+      "expected": "Cho phép; ngoài phạm vi bị 403",
+      "sourceReferences": "FR-049",
+      "FR": [
+        "FR-048",
+        "FR-049"
+      ],
+      "priorities": {
+        "FR-048": "Must",
+        "FR-049": "Must"
+      },
+      "BR": [
+        "BR-037",
+        "BR-038"
+      ],
+      "FRDirect": [
+        "FR-049"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-028",
+      "given": "Admin Maker tạo thay đổi role/limit",
+      "when": "Checker xử lý",
+      "expected": "Checker approve → áp dụng; reject → không áp dụng; maker = checker bị chặn; audit",
+      "sourceReferences": "FR-050, FR-051",
+      "FR": [
+        "FR-033",
+        "FR-050",
+        "FR-051"
+      ],
+      "priorities": {
+        "FR-033": "Must",
+        "FR-050": "Must",
+        "FR-051": "Must"
+      },
+      "BR": [
+        "BR-023",
+        "BR-039"
+      ],
+      "FRDirect": [
+        "FR-050",
+        "FR-051"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-029",
+      "given": "Dữ liệu PII/financial/audit",
+      "when": "Lưu trữ/truy cập/retention",
+      "expected": "Phân loại đúng; access theo quyền; retention/legal hold hoạt động; chỉ dữ liệu synthetic",
+      "sourceReferences": "FR-052, FR-053",
+      "FR": [
+        "FR-052",
+        "FR-053"
+      ],
+      "priorities": {
+        "FR-052": "Must",
+        "FR-053": "Must"
+      },
+      "BR": [
+        "BR-040",
+        "BR-041"
+      ],
+      "FRDirect": [
+        "FR-052",
+        "FR-053"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-030",
+      "given": "Security checklist được thực thi",
+      "when": "Review/scan hệ thống",
+      "expected": "TLS, encryption at rest, password/OTP hashing, secret management, OWASP protections đạt; không có Critical/High",
+      "sourceReferences": "NFR-013 – NFR-020",
+      "FR": [],
+      "priorities": {
+        "NFR-013": "Must",
+        "NFR-014": "Must",
+        "NFR-015": "Must",
+        "NFR-016": "Must",
+        "NFR-017": "Must",
+        "NFR-018": "Must",
+        "NFR-019": "Must",
+        "NFR-020": "Must"
+      },
+      "BR": [
+        "BR-029",
+        "BR-031",
+        "BR-032"
+      ],
+      "FRDirect": [],
+      "NFR": [
+        "NFR-013",
+        "NFR-014",
+        "NFR-015",
+        "NFR-016",
+        "NFR-017",
+        "NFR-018",
+        "NFR-019",
+        "NFR-020"
+      ],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-031",
+      "given": "Hệ thống có dữ liệu demo",
+      "when": "Chạy load test 20 RPS × 10 phút",
+      "expected": "p95 ≤ 2 giây; lỗi < 1%; không có ledger inconsistency",
+      "sourceReferences": "NFR-001 – NFR-004",
+      "FR": [],
+      "priorities": {
+        "NFR-001": "Must",
+        "NFR-002": "Should",
+        "NFR-003": "Should",
+        "NFR-004": "Must"
+      },
+      "BR": [
+        "BR-042"
+      ],
+      "FRDirect": [],
+      "NFR": [
+        "NFR-001",
+        "NFR-002",
+        "NFR-003",
+        "NFR-004"
+      ],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-032",
+      "given": "Các demo D1–D5 được thực thi",
+      "when": "Thu thập bằng chứng",
+      "expected": "Có test report/log/audit/load report; kết quả tái lập được",
+      "sourceReferences": "BR-042, NFR-025 – NFR-027",
+      "FR": [],
+      "priorities": {
+        "NFR-025": "Must",
+        "NFR-026": "Should",
+        "NFR-027": "Should"
+      },
+      "BR": [
+        "BR-042"
+      ],
+      "FRDirect": [],
+      "NFR": [
+        "NFR-025",
+        "NFR-026",
+        "NFR-027"
+      ],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-033",
+      "given": "Transfer vượt ngưỡng risk/step-up",
+      "when": "Gửi `POST /transfers`",
+      "expected": "Trả `428 STEP_UP_REQUIRED` + challenge; nhánh 428 không tạo transfer/idempotency/ledger; request khác cùng key có thể đồng thời tạo record. Sau OTP/FIDO thành công, retry cùng key kiểm idempotency và xử lý tối đa một lần; request xác thực thất bại/hết hạn không tạo transfer/debit; audit.",
+      "sourceReferences": "FR-004, FR-026, FR-042",
+      "FR": [
+        "FR-004",
+        "FR-026",
+        "FR-035",
+        "FR-042",
+        "FR-043"
+      ],
+      "priorities": {
+        "FR-004": "Must",
+        "FR-026": "Must",
+        "FR-035": "Must",
+        "FR-042": "Must",
+        "FR-043": "Must"
+      },
+      "BR": [
+        "BR-002",
+        "BR-025",
+        "BR-034"
+      ],
+      "FRDirect": [
+        "FR-004",
+        "FR-026",
+        "FR-042"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    },
+    {
+      "id": "AC-034",
+      "given": "Debit/credit đã thành công nhưng audit write thất bại",
+      "when": "Hệ thống xử lý",
+      "expected": "Không trả COMPLETED; transfer giữ PENDING/FAILED; cảnh báo audit gap; retry cùng idempotency key không double debit; sau khi audit bền vững, transfer có thể COMPLETED; không có audit gap",
+      "sourceReferences": "FR-019, FR-034, FR-037",
+      "FR": [
+        "FR-019",
+        "FR-034",
+        "FR-037"
+      ],
+      "priorities": {
+        "FR-019": "Must",
+        "FR-034": "Must",
+        "FR-037": "Must"
+      },
+      "BR": [
+        "BR-014",
+        "BR-015",
+        "BR-024",
+        "BR-028"
+      ],
+      "FRDirect": [
+        "FR-019",
+        "FR-034",
+        "FR-037"
+      ],
+      "NFR": [],
+      "secondaryMappingSource": "SRS§2 FR→UC/AC and §11.1 BR→FR/NFR→AC; direct refs retained separately"
+    }
+  ],
+  "sourceConflict": "Test plan §11.3 labels AC-002 as session; SRS §10.1 defines trusted device passcode/FIDO. Use SRS and retain AC-002 Blocked, do not substitute password OTP.",
+  "NFR": {
+    "NFR-001": {
+      "description": "Transfer API latency",
+      "expected": "p95 ≤ 2 giây; p99 ≤ 5 giây ở 20 RPS",
+      "priority": "Must",
+      "BR": [
+        "BR-042"
+      ]
+    },
+    "NFR-002": {
+      "description": "Truy vấn trạng thái/lịch sử",
+      "expected": "p95 ≤ 1 giây",
+      "priority": "Should",
+      "BR": [
+        "BR-018",
+        "BR-042"
+      ]
+    },
+    "NFR-003": {
+      "description": "Xác thực/OTP",
+      "expected": "p95 ≤ 1 giây",
+      "priority": "Should",
+      "BR": [
+        "BR-001",
+        "BR-002"
+      ]
+    },
+    "NFR-004": {
+      "description": "Load test",
+      "expected": "20 RPS trong 10 phút; lỗi < 1%",
+      "priority": "Must",
+      "BR": [
+        "BR-042"
+      ]
+    },
+    "NFR-005": {
+      "description": "Availability demo",
+      "expected": "99,9% trong thời gian demo",
+      "priority": "Should",
+      "BR": []
+    },
+    "NFR-006": {
+      "description": "Phục hồi sau crash",
+      "expected": "Không ledger inconsistency; bắt đầu đối soát PENDING trong 5 phút sau restart",
+      "priority": "Must",
+      "BR": [
+        "BR-015"
+      ]
+    },
+    "NFR-007": {
+      "description": "RTO/RPO",
+      "expected": "RTO ≤ 30 phút; RPO ≤ 5 phút",
+      "priority": "Should",
+      "BR": [
+        "BR-041"
+      ]
+    },
+    "NFR-008": {
+      "description": "Dịch vụ ngoài lỗi",
+      "expected": "Notification/fraud failure không chặn giao dịch; lỗi được log/flag",
+      "priority": "Must",
+      "BR": [
+        "BR-033",
+        "BR-037"
+      ]
+    },
+    "NFR-009": {
+      "description": "Atomicity/no negative balance",
+      "expected": "Debit/credit nguyên tử; không số dư âm; ledger cân bằng",
+      "priority": "Must",
+      "BR": [
+        "BR-015"
+      ]
+    },
+    "NFR-010": {
+      "description": "Concurrency safety",
+      "expected": "Không lost update/double debit khi giao dịch đồng thời",
+      "priority": "Must",
+      "BR": [
+        "BR-013",
+        "BR-015"
+      ]
+    },
+    "NFR-011": {
+      "description": "Idempotency retention",
+      "expected": "TTL cấu hình mặc định tối thiểu 24 giờ sau terminal; không purge PENDING",
+      "priority": "Must",
+      "BR": []
+    },
+    "NFR-012": {
+      "description": "Status integrity",
+      "expected": "Chỉ PENDING → COMPLETED/FAILED; terminal immutable",
+      "priority": "Must",
+      "BR": []
+    },
+    "NFR-013": {
+      "description": "TLS",
+      "expected": "TLS 1.2+ (ưu tiên 1.3) cho kết nối ngoài",
+      "priority": "Must",
+      "BR": [
+        "BR-029"
+      ]
+    },
+    "NFR-014": {
+      "description": "Encryption at rest",
+      "expected": "Mã hóa dữ liệu nhạy cảm bằng AES-256-GCM",
+      "priority": "Must",
+      "BR": [
+        "BR-030"
+      ]
+    },
+    "NFR-015": {
+      "description": "Password storage",
+      "expected": "Hash bằng Argon2id/bcrypt; không plaintext",
+      "priority": "Must",
+      "BR": [
+        "BR-001",
+        "BR-030"
+      ]
+    },
+    "NFR-016": {
+      "description": "OTP security",
+      "expected": "Hash OTP; TTL 5 phút; tối đa 5 lần thử; single-use",
+      "priority": "Must",
+      "BR": [
+        "BR-034"
+      ]
+    },
+    "NFR-017": {
+      "description": "RBAC",
+      "expected": "Enforce trên mọi endpoint; least privilege",
+      "priority": "Must",
+      "BR": [
+        "BR-004",
+        "BR-007"
+      ]
+    },
+    "NFR-018": {
+      "description": "Web security",
+      "expected": "Chống OWASP Top 10 cơ bản; input validation/output encoding/CSRF",
+      "priority": "Must",
+      "BR": [
+        "BR-032"
+      ]
+    },
+    "NFR-019": {
+      "description": "Secrets",
+      "expected": "Không hard-code; quản lý qua env/vault",
+      "priority": "Must",
+      "BR": [
+        "BR-031"
+      ]
+    },
+    "NFR-020": {
+      "description": "PII masking",
+      "expected": "Không lộ PII trong log/response/notification",
+      "priority": "Must",
+      "BR": [
+        "BR-030",
+        "BR-034"
+      ]
+    },
+    "NFR-021": {
+      "description": "Audit immutability",
+      "expected": "Append-only/tamper-evident",
+      "priority": "Must",
+      "BR": [
+        "BR-028"
+      ]
+    },
+    "NFR-022": {
+      "description": "Audit retention",
+      "expected": "≥ 5 năm; hỗ trợ legal hold",
+      "priority": "Must",
+      "BR": [
+        "BR-028",
+        "BR-041"
+      ]
+    },
+    "NFR-023": {
+      "description": "Audit coverage",
+      "expected": "100% money movement/sensitive action có audit + correlation ID",
+      "priority": "Must",
+      "BR": [
+        "BR-024",
+        "BR-025",
+        "BR-027"
+      ]
+    },
+    "NFR-024": {
+      "description": "Demo load",
+      "expected": "Đáp ứng 20 RPS; thiết kế có thể scale ngang ở mức cơ bản",
+      "priority": "Should",
+      "BR": [
+        "BR-042"
+      ]
+    },
+    "NFR-025": {
+      "description": "Logs/metrics/health",
+      "expected": "Structured log + correlation ID; metrics transfer success/failure/latency; health endpoint",
+      "priority": "Must",
+      "BR": [
+        "BR-027",
+        "BR-042"
+      ]
+    },
+    "NFR-026": {
+      "description": "API documentation",
+      "expected": "OpenAPI/Swagger; versioning",
+      "priority": "Should",
+      "BR": [
+        "BR-042"
+      ]
+    },
+    "NFR-027": {
+      "description": "Automated tests",
+      "expected": "Unit/integration cho critical paths; coverage ≥ 80%",
+      "priority": "Should",
+      "BR": [
+        "BR-042"
+      ]
+    },
+    "NFR-028": {
+      "description": "Error clarity",
+      "expected": "Thông báo lỗi rõ, có mã, không lộ dữ liệu nhạy cảm",
+      "priority": "Must",
+      "BR": [
+        "BR-016",
+        "BR-034"
+      ]
+    },
+    "NFR-029": {
+      "description": "Ngôn ngữ/format",
+      "expected": "UI tiếng Việt; VND; timezone cấu hình",
+      "priority": "Must",
+      "BR": []
+    },
+    "NFR-030": {
+      "description": "Data classification",
+      "expected": "Phân loại PII/financial/audit; access theo vai trò",
+      "priority": "Must",
+      "BR": [
+        "BR-040"
+      ]
+    },
+    "NFR-031": {
+      "description": "Retention/legal hold",
+      "expected": "Lưu trữ/archival theo chính sách; legal hold",
+      "priority": "Must",
+      "BR": [
+        "BR-041"
+      ]
+    },
+    "NFR-032": {
+      "description": "Synthetic data",
+      "expected": "Không dùng dữ liệu khách hàng thật trong demo",
+      "priority": "Must",
+      "BR": []
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "sourceSha": "07112fff9e87bf929bb7cc09fee6dd400fa910ee",
+  "startedAtUtc": "2026-12-04T18:31:10.766350+00:00",
+  "scenarios": [
+    {
+      "scenario": "responsive",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-04T18:31:10.767371+00:00",
+      "runner": "vp25/responsive.mjs",
+      "jarSha256": "b7716b3ca73b05e96966db08629e9fc8afdd963395cd2fdae48fa53cbb037e81",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp25/responsive.mjs",
+        "<private-state>",
+        "responsive/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-0fa0bbaa",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 30.88
+    }
+  ]
+}

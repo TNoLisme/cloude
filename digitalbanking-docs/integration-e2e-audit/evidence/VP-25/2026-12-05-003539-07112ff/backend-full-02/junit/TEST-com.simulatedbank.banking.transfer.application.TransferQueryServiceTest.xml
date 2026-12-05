@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.application.TransferQueryServiceTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:13:22.657Z" hostname="MacBook-Pro-3.local" time="0.003" originalXmlSha256="fbb010b86f2df9681fbde064060ee561e4702faffaf077cf35928c932a46fd49">
+  <testcase name="customerNonParticipantIsDeniedWithC3()" classname="com.simulatedbank.banking.transfer.application.TransferQueryServiceTest" time="0.001" />
+  <testcase name="actorWithoutReadPermissionIsDeniedWithC3()" classname="com.simulatedbank.banking.transfer.application.TransferQueryServiceTest" time="0.0" />
+  <testcase name="staffOutsideScopeIsDeniedBeforeFraudRead()" classname="com.simulatedbank.banking.transfer.application.TransferQueryServiceTest" time="0.001" />
+  <testcase name="staffWithTransactionReadButNoFraudPermissionGetsNoFlags()" classname="com.simulatedbank.banking.transfer.application.TransferQueryServiceTest" time="0.0" />
+  <testcase name="staffWithFraudReadReceivesFlags()" classname="com.simulatedbank.banking.transfer.application.TransferQueryServiceTest" time="0.001" />
+  <testcase name="staffWithFraudReviewReceivesFlags()" classname="com.simulatedbank.banking.transfer.application.TransferQueryServiceTest" time="0.0" />
+  <testcase name="customerOwningSourceReceivesMaskedReceiptWithoutFraudFlags()" classname="com.simulatedbank.banking.transfer.application.TransferQueryServiceTest" time="0.0" />
+  <testcase name="customerOwningDestinationIsAParticipant()" classname="com.simulatedbank.banking.transfer.application.TransferQueryServiceTest" time="0.0" />
+  <testcase name="absentReferenceIsNotFoundWithoutSecurityAudit()" classname="com.simulatedbank.banking.transfer.application.TransferQueryServiceTest" time="0.0" />
+  </testsuite>

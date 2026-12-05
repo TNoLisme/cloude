@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.ApprovalRequestV6MigrationPostgreSqlIntegrationTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:11:40.109Z" hostname="MacBook-Pro-3.local" time="0.148" originalXmlSha256="c82edb673abdb0c483c4ab53bb78144d2d6171a90f6df3ac448b9d171dd2e1fe">
+  <testcase name="canonicalTerminalStatesAndTimestampInvariantsAreAccepted()" classname="com.simulatedbank.banking.migration.ApprovalRequestV6MigrationPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="foreignKeysRestrictReferencedUserDeleteAndKeyUpdate()" classname="com.simulatedbank.banking.migration.ApprovalRequestV6MigrationPostgreSqlIntegrationTest" time="0.012" />
+  <testcase name="freshMigrationAppliesV6OnceAndRecordsSuccessfulHistory()" classname="com.simulatedbank.banking.migration.ApprovalRequestV6MigrationPostgreSqlIntegrationTest" time="0.052" />
+  <testcase name="primaryKeyForeignKeysAndCanonicalChecksMatch()" classname="com.simulatedbank.banking.migration.ApprovalRequestV6MigrationPostgreSqlIntegrationTest" time="0.012" />
+  <testcase name="canonicalIndexesExistInOrderWithoutPartialPredicates()" classname="com.simulatedbank.banking.migration.ApprovalRequestV6MigrationPostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="canonicalLengthBoundsAndCheckConstraintsAreEnforced()" classname="com.simulatedbank.banking.migration.ApprovalRequestV6MigrationPostgreSqlIntegrationTest" time="0.008" />
+  <testcase name="validInsertUsesCanonicalDefaultsAndTimestamptzSemantics()" classname="com.simulatedbank.banking.migration.ApprovalRequestV6MigrationPostgreSqlIntegrationTest" time="0.008" />
+  <testcase name="missingRequiredColumnsAndInvalidEnumerationsAreRejected()" classname="com.simulatedbank.banking.migration.ApprovalRequestV6MigrationPostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="columnsTypesLengthsNullabilityAndDefaultsMatchCanonicalSchema()" classname="com.simulatedbank.banking.migration.ApprovalRequestV6MigrationPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="invalidForeignKeysAndMakerCheckerRelationshipsAreRejected()" classname="com.simulatedbank.banking.migration.ApprovalRequestV6MigrationPostgreSqlIntegrationTest" time="0.01" />
+  </testsuite>

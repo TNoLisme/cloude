@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:51:11.661Z" hostname="MacBook-Pro-3.local" time="0.068" originalXmlSha256="73c56049efa02c27b6480d06ae45b3c382acb37781e4be9e7d64b0e0871d012b">
+  <testcase name="stepUpIs428WithChallengeAndCreatesNothing()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.009" />
+  <testcase name="malformedJsonIs400MalformedAndOversizeIs413()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.005" />
+  <testcase name="postT1FailedIs422WithReferenceStatusAndFailureCode()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.003" />
+  <testcase name="createCompletedReturns201LocationAndContractSchema()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.007" />
+  <testcase name="cookieSessionRequiresCsrfWhileBearerIsExempt()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.003" />
+  <testcase name="missingIdempotencyKeyIs400WithHeaderFieldAndCreatesNothing()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.003" />
+  <testcase name="staffCannotCreateAndAnonymousIs401()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.002" />
+  <testcase name="staffFraudFlagsAreGatedByPermission()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.004" />
+  <testcase name="terminalReplayKeepsOriginalBodyAndStatusWithReplayedHeaderAndCurrentCorrelation()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.002" />
+  <testcase name="getNonParticipantIs403WithAudit()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.002" />
+  <testcase name="conflictIs409WithSecurityAuditAndInProgressIs409WithRetryAfter()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.004" />
+  <testcase name="getParticipantReturnsMaskedDetailWithoutFraudFlagsAndNoStore()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.002" />
+  <testcase name="getInvalidReferenceIs400AndAbsentIs404()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.003" />
+  <testcase name="invalidAmountIs400WithRelativeFieldPath()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.002" />
+  <testcase name="postT1AccountInactiveMapsToTransferFailedWithFailureCode()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.003" />
+  <testcase name="staffOutsideServerSideScopeIsDeniedWithAudit()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.002" />
+  <testcase name="sourceNotOwnedIs403WithOwnershipAudit()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.002" />
+  <testcase name="wrongMediaTypeIs415()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.002" />
+  <testcase name="preT1AccountErrorsCarryNoReferenceOrTransferStatus()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferControllerHttpTest" time="0.004" />
+  </testsuite>

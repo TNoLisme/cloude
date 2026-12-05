@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.account.application.AccountBalanceServiceTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:36:50.009Z" hostname="MacBook-Pro-3.local" time="0.014" originalXmlSha256="eb345bb98759ff789acd1b1528013a1233bc06b2396c3ea3d4db9283ee779c1b">
+  <testcase name="technicalPersistenceFailuresPropagateUnchanged()" classname="com.simulatedbank.banking.account.application.AccountBalanceServiceTest" time="0.003" />
+  <testcase name="debitZeroRowOnMissingAccountFailsClosedWithAccountNotFound()" classname="com.simulatedbank.banking.account.application.AccountBalanceServiceTest" time="0.003" />
+  <testcase name="debitZeroRowOnActiveAccountIsInsufficientBalance()" classname="com.simulatedbank.banking.account.application.AccountBalanceServiceTest" time="0.001" />
+  <testcase name="invalidAccountIdentifiersAreRejectedBeforeAnyPersistenceCall()" classname="com.simulatedbank.banking.account.application.AccountBalanceServiceTest" time="0.001" />
+  <testcase name="invalidAmountsAreRejectedBeforeAnyPersistenceCall()" classname="com.simulatedbank.banking.account.application.AccountBalanceServiceTest" time="0.002" />
+  <testcase name="creditZeroRowIsSystemErrorBecauseTheDebitSideMayAlreadyBeApplied()" classname="com.simulatedbank.banking.account.application.AccountBalanceServiceTest" time="0.001" />
+  <testcase name="debitAppliedMapsReturningBalances()" classname="com.simulatedbank.banking.account.application.AccountBalanceServiceTest" time="0.0" />
+  <testcase name="debitZeroRowOnNonActiveAccountIsInactiveRegardlessOfBalance()" classname="com.simulatedbank.banking.account.application.AccountBalanceServiceTest" time="0.001" />
+  <testcase name="lockTransferAccountsDelegatesToTheSharedAscendingLockPrimitive()" classname="com.simulatedbank.banking.account.application.AccountBalanceServiceTest" time="0.0" />
+  <testcase name="creditMapsReturningBalances()" classname="com.simulatedbank.banking.account.application.AccountBalanceServiceTest" time="0.0" />
+  </testsuite>

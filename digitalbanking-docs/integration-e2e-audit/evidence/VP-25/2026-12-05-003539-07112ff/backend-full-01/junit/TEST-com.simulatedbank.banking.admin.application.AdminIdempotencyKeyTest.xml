@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.application.AdminIdempotencyKeyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:39:08.384Z" hostname="MacBook-Pro-3.local" time="0.001" originalXmlSha256="336abf3e63c46d874271b5ef6410fe7458cc242385939a9113d77c76b758fb23">
+  <testcase name="acceptsTheDocumentedKeyPattern()" classname="com.simulatedbank.banking.admin.application.AdminIdempotencyKeyTest" time="0.0" />
+  <testcase name="rejectsMissingMalformedAndOversizedKeys()" classname="com.simulatedbank.banking.admin.application.AdminIdempotencyKeyTest" time="0.0" />
+  </testsuite>

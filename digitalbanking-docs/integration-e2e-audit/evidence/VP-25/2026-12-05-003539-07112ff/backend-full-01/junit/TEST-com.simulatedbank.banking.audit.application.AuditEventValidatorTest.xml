@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:39:18.138Z" hostname="MacBook-Pro-3.local" time="0.015" originalXmlSha256="febc0446687735c936e618e07068a7c434822a4fae0e0d697f960016ec59b2f3">
+  <testcase name="the canonical payload of a fixed event matches the independently computed vector" classname="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" time="0.001" />
+  <testcase name="unknown entity type is rejected" classname="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" time="0.0" />
+  <testcase name="amount requires VND and a non-negative two-decimal value" classname="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" time="0.001" />
+  <testcase name="a valid approval event is accepted and carries the canonical payload" classname="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" time="0.001" />
+  <testcase name="free text longer than 512 characters is rejected" classname="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" time="0.0" />
+  <testcase name="USER actor without actorUserId is rejected" classname="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" time="0.001" />
+  <testcase name="account numbers, e-mail, phone and OTP values are rejected by the scanner" classname="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" time="0.0" />
+  <testcase name="SYSTEM actor carrying actorUserId is rejected" classname="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" time="0.0" />
+  <testcase name="bearer/JWT/password-style values are rejected" classname="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" time="0.001" />
+  <testcase name="a state key outside the per-entity allowlist is rejected" classname="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" time="0.0" />
+  <testcase name="a canonical payload larger than 32 KiB is rejected" classname="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" time="0.009" />
+  <testcase name="client_info_masked only accepts the documented masked keys" classname="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" time="0.0" />
+  <testcase name="float/dec float state values and numeric IDs are rejected" classname="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" time="0.0" />
+  <testcase name="null event is rejected with AUDIT_WRITE_FAILED" classname="com.simulatedbank.banking.audit.application.AuditEventValidatorTest" time="0.0" />
+  </testsuite>

@@ -1,0 +1,329 @@
+[
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-00/2026-11-29-2202-c1092cc/run.md",
+    "originalVector": "E2E-REL-01 A",
+    "originalStatus": "Fail gate hồi quy. FE lint, types, API generation, format đạt. Chạy mặc định 251/252, chạy tuần tự 252/252 và build đạt. BE 48/79 đạt, 31 dừng tại assertion V25. HTTP smoke đạt. 31/31 method/path v1 có ở runtime, nhưng metadata OpenAPI của runtime ghi `v0` và 29 operationId lệch YAML.",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-02/21/25",
+    "freshEvidence": [
+      "frontend-full-01/invocation.json",
+      "backend-full-02/summary.json",
+      "journeys-01/contract/result.json"
+    ],
+    "assessment": "Gate cuối2470BE/272FE;31operationsruntime v1; lỗi fixture full01 giữ nguyên.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-00/2026-11-29-2202-c1092cc/run.md",
+    "originalVector": "E2E-REL-01 B",
+    "originalStatus": "Pass smoke một tab, Fail FET-13 đa tab. Password → OTP → customer → lịch sử sau reload → xác minh người nhận → gửi 3.000 VND → COMPLETED → logout → đăng nhập Auditor → xem audit → URL sai quyền. Đúng hai bút toán, debit và credit cùng 3.000 VND. Tab từ username tới password, viewport 360/768/1440 không tràn ngang ở dashboard, zoom visual viewport 2×. Lượt hai tab trả logout 403 và session vẫn trả 200. Console có cảnh báo tương thích Ant Design/React và một phản hồi 404 tải tài nguyên chưa định danh.",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-05/25",
+    "freshEvidence": [
+      "journeys-04/auth/observations/result.json"
+    ],
+    "assessment": "Logout204 thực, hai phiên401, offline server200 có cảnh báo; CSS zoom không là native zoom.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-00/2026-11-29-2202-c1092cc/run.md",
+    "originalVector": "E2E-REL-02",
+    "originalStatus": "Blocked D5 / AC-031. Không tìm thấy k6 runner cho hai workload trong workspace và k6 chưa có trên PATH. Seed QA hiện chỉ có 2 CUSTOMER, trong khi Test plan §7.6 yêu cầu tập synthetic 50–100 khách hàng và giữ rate limit. Chưa chạy tải nên không có latency, error rate hay bất biến sau tải.",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-22/25",
+    "freshEvidence": [
+      "load-target-02/load.json",
+      "load-mixed-01/reconciliation.json"
+    ],
+    "assessment": "Target02 đủ12000response201/600s vàmixed200/200, reconcile0mismatch/chainPASS; lượt01hostsleepgiữFail. Node runner theoVP22, khônggiảk6.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-01/2026-11-29-2227-c1092cc/run.md",
+    "originalVector": "E2E-AUTH-01 C · Resend",
+    "originalStatus": "BE Pass, FE Fail",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-04/25",
+    "freshEvidence": [
+      "journeys-04/auth/observations/result.json"
+    ],
+    "assessment": "Cooldown429 và quota429 giữ verify; OTP cũ401, mới200.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-01/2026-11-29-2227-c1092cc/run.md",
+    "originalVector": "E2E-AUTH-02 C · Phiên và đổi actor",
+    "originalStatus": "Pass timeout BE, Fail FET-13 đa tab",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-05/25",
+    "freshEvidence": [
+      "journeys-04/auth/observations/result.json"
+    ],
+    "assessment": "CSRF rotation403→GETproof→204, hai session401.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-01/2026-11-29-2227-c1092cc/run.md",
+    "originalVector": "E2E-AUTH-03 A/C · Trusted-device dương tính",
+    "originalStatus": "Blocked GAP-04",
+    "retestStatus": "Blocked",
+    "fixTasks": "VP-23C",
+    "freshEvidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "assessment": "Thiếu enrollment/device proof/RP/origin/feature; giữ Must.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-02/2026-11-29-2249-c1092cc/run.md",
+    "originalVector": "E2E-CUST-03B · Mặc định, override và biên ngày",
+    "originalStatus": "Fail",
+    "retestStatus": "Blocked",
+    "fixTasks": "VP-11/12/23F",
+    "freshEvidence": [
+      "journeys-01/cutover/observations/result.json",
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "assessment": "Override/day/cutover đạt; default durable5M/20M/lifecycle/backfill chưa có, không dùng seed thay.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-03/2026-11-29-2310-c1092cc/run.md",
+    "originalVector": "E2E-TRF-02A · Chuyển cùng chủ",
+    "originalStatus": "Fail UI",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-06/25",
+    "freshEvidence": [
+      "journeys-04/auth/observations/result.json",
+      "journeys-04/auth/observations/own-transfer-after.json"
+    ],
+    "assessment": "Cùng chủ0011→0013,2000.50; receipt masks/time, provider snapshot.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-03/2026-11-29-2310-c1092cc/run.md",
+    "originalVector": "E2E-TRF-02B · Chuyển khác chủ",
+    "originalStatus": "Fail UI",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-06/25",
+    "freshEvidence": [
+      "journeys-01/smoke/observations/result.json"
+    ],
+    "assessment": "Khác chủ, receipt và đối soát đầy đủ.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-04/2026-11-29-2326-c1092cc/run.md",
+    "originalVector": "E2E-OPS-01A · Tra cứu theo ID/reference",
+    "originalStatus": "Fail FE",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-14/25",
+    "freshEvidence": [
+      "journeys-01/reads/observations/result.json"
+    ],
+    "assessment": "Ops exactID/reference có scope,404.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-04/2026-11-29-2326-c1092cc/run.md",
+    "originalVector": "E2E-OPS-01B · Ma trận role, 404, direct URL và audit",
+    "originalStatus": "Fail audit",
+    "retestStatus": "Blocked",
+    "fixTasks": "VP-14/18/23A",
+    "freshEvidence": [
+      "journeys-01/reads/observations/result.json",
+      "journeys-01/audit-denials/observations/result.json",
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "assessment": "Các role/directURL/404/C3 đã có đạt; Auditor profile/search scope chưa chốt.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-04/2026-11-29-2326-c1092cc/run.md",
+    "originalVector": "E2E-OPS-02A · Danh sách và hai loại chi tiết",
+    "originalStatus": "Fail FE",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-14/25",
+    "freshEvidence": [
+      "journeys-01/reads/observations/result.json"
+    ],
+    "assessment": "Hai loại chi tiết approval chỉ đọc, scope maker.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-05/2026-11-29-2338-c1092cc/run.md",
+    "originalVector": "E2E-ADM-01A · Maker đề xuất hạn mức",
+    "originalStatus": "Fail FE, API đạt",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-13/25",
+    "freshEvidence": [
+      "journeys-01/limits/observations/result.json"
+    ],
+    "assessment": "ExactID QA maker→OTP→PENDING; không nhận nguồn target production đã có.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-05/2026-11-29-2338-c1092cc/run.md",
+    "originalVector": "E2E-ADM-01B · Checker approve/reject hạn mức",
+    "originalStatus": "Fail FE, API đạt",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-13/25",
+    "freshEvidence": [
+      "journeys-01/limits/observations/result.json",
+      "journeys-05/admin-denials/observations/result.json"
+    ],
+    "assessment": "APPROVE/REJECT/self409/stale đạt; phát hiện thêm thiếu C3 ở filter403 ghi R25-01 riêng.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-05/2026-11-29-2338-c1092cc/run.md",
+    "originalVector": "E2E-ADM-02A · Maker tạo đề xuất role/privilege",
+    "originalStatus": "Fail FE, API đạt",
+    "retestStatus": "Blocked",
+    "fixTasks": "VP-15/23B",
+    "freshEvidence": [
+      "journeys-01/roles/observations/result.json",
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "assessment": "Bốn operation QA đạt, nguồn staff target production vẫn mở.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-05/2026-11-29-2338-c1092cc/run.md",
+    "originalVector": "E2E-ADM-02B · Checker approve/reject role/privilege",
+    "originalStatus": "Fail FE, API và phiên đạt",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-15/25",
+    "freshEvidence": [
+      "journeys-01/roles/observations/result.json"
+    ],
+    "assessment": "Approve/reject/revocation đạt trên QA; thiếuchecker403C3 theoR25-01 không được đóng tổng.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-06/2026-11-30-1022-c1092cc/run.md",
+    "originalVector": "E2E-FRD-02A · Bốn quyết định và reload",
+    "originalStatus": "Fail FE, API đạt",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-17/25",
+    "freshEvidence": [
+      "journeys-01/fraud-review/observations/result.json"
+    ],
+    "assessment": "Cả bốn quyết định và reload; review không đảo tiền.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-06/2026-11-30-1022-c1092cc/run.md",
+    "originalVector": "E2E-FRD-02B · Phân quyền, terminal, bất biến tiền",
+    "originalStatus": "Fail audit, quyền và tiền đạt",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-17/18/25",
+    "freshEvidence": [
+      "journeys-01/fraud-review/observations/result.json",
+      "journeys-01/audit-denials/observations/result.json"
+    ],
+    "assessment": "Fraud quyền/terminal/denyC3 và invariant được kiểm.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-06/2026-11-30-1022-c1092cc/run.md",
+    "originalVector": "E2E-FRD-02C · Đối chiếu phạm vi UI read-only",
+    "originalStatus": "Fail FE",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-17/25",
+    "freshEvidence": [
+      "journeys-01/fraud-review/observations/result.json"
+    ],
+    "assessment": "Ops write, Admin/Auditor readonly theo scope hiện có.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-07/2026-11-30-1036-c1092cc/run.md",
+    "originalVector": "E2E-AUD-01A · Danh sách, lọc, chi tiết",
+    "originalStatus": "Fail · FE",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-19/25",
+    "freshEvidence": [
+      "journeys-01/audit/observations/result.json"
+    ],
+    "assessment": "Filter/detail/cursor/exportCSVJSONL thật.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-07/2026-11-30-1036-c1092cc/run.md",
+    "originalVector": "E2E-AUD-01B · Theo dấu giao dịch và sự kiện nhạy cảm",
+    "originalStatus": "Fail · BE, đổi trạng thái account Blocked",
+    "retestStatus": "Fail",
+    "fixTasks": "VP-18/19/25",
+    "freshEvidence": [
+      "journeys-01/audit-denials/observations/result.json",
+      "journeys-05/admin-denials/observations/result.json"
+    ],
+    "assessment": "C1/C2/AUTH và readC3 đạt; bốn POSTAdmin403 thiếuC3, unknownusernameformat còncontract.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-07/2026-11-30-1036-c1092cc/run.md",
+    "originalVector": "E2E-AUD-01C · Rỗng, lỗi và phân quyền",
+    "originalStatus": "Fail · BE audit",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-19/25",
+    "freshEvidence": [
+      "journeys-01/audit/observations/result.json"
+    ],
+    "assessment": "Empty/error403/export413429; không suy mọi denialC3 đạt.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-07/2026-11-30-1036-c1092cc/run.md",
+    "originalVector": "E2E-AUD-03B · Phân loại, masking, retention",
+    "originalStatus": "Fail · thiếu chức năng BE, UI và fixture tuổi dữ liệu Blocked",
+    "retestStatus": "Fail",
+    "fixTasks": "VP-23E/24/25",
+    "freshEvidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md",
+      "https-dr-02/dr/restore.json"
+    ],
+    "assessment": "Mask/appendonly/chain đạt; retention/archive/legalhold chưa thực thi.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-07/2026-11-30-1036-c1092cc/run.md",
+    "originalVector": "E2E-AUD-03C · SEC-CHK-01–08",
+    "originalStatus": "Fail · BE coverage, bằng chứng môi trường Blocked",
+    "retestStatus": "Fail",
+    "fixTasks": "VP-18/24/25",
+    "freshEvidence": [
+      "journeys-05/admin-denials/observations/result.json",
+      "https-dr-02/d4/result.json"
+    ],
+    "assessment": "SEC05 thiếuC3; SEC06CCCD thiếu schema theoquyếtđịnhuser.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-08/2026-11-30-1055-c1092cc/run.md",
+    "originalVector": "E2E-NOT-01A · OTP đúng actor, TTL, số lần thử và single-use",
+    "originalStatus": "Fail · FE, kiểm soát BE đạt",
+    "retestStatus": "Pass",
+    "fixTasks": "VP-04/20/25",
+    "freshEvidence": [
+      "journeys-04/auth/observations/result.json",
+      "backend-full-02/summary.json"
+    ],
+    "assessment": "OTP đúngactor/TTL/attempt/singleuse; failclosed provider.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-08/2026-11-30-1055-c1092cc/run.md",
+    "originalVector": "E2E-NOT-01C · Lỗi kênh, retry và bất biến tiền",
+    "originalStatus": "Fail · BE quan sát lỗi, xử lý retry đạt",
+    "retestStatus": "Fail",
+    "fixTasks": "VP-20/25",
+    "freshEvidence": [
+      "journeys-01/notifications/observations/result.json",
+      "slow-notification-03/result.json"
+    ],
+    "assessment": "Timeout/restart/log không đảo tiền đạt; hồi quy10FAILED trước gateway dù gatewaykhỏe4s.",
+    "applicationRevision": "07112ff + test-only patch; see manifest"
+  }
+]

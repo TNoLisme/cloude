@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" tests="44" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:12:21.336Z" hostname="MacBook-Pro-3.local" time="0.017" originalXmlSha256="e777929ceae74f2a98f59c3f38366ec67e6b1fc419789806ba04f3d3d2de80d1">
+  <testcase name="rejectsSensitiveTopLevelTemplateCode()" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="Negative fee is rejected" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.001" />
+  <testcase name="Invalid types for specific fields (amount, currency) are rejected" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="Notice payloadMasked is unmodifiable and prevents direct modification" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="Nested structures (maps, lists) in payload values are rejected" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.001" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="Arbitrary unapproved free-text keys are rejected" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="Valid transfer notice with masked fields passes validation" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="Negative or zero amount is rejected" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.001" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="Email embedded with prefix or suffix in payload values is rejected" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.001" />
+  <testcase name="Invalid outcome, channel, or transferId in payload is rejected" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="Null or blank correlationId is rejected" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="Null channel or templateCode is rejected" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="rejectsAccountLikeValuesInReferenceAndTemplateFields()" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="rejectsNonVndNonFiniteAndInvalidTimeValues()" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="Phone embedded with prefix or suffix in payload values is rejected" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.001" />
+  <testcase name="Caller mutation of payload map after TransferNotice construction cannot alter enqueued notice" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="Zero or negative customerId is rejected" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  <testcase name="Null customerId is rejected" classname="com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest" time="0.0" />
+  </testsuite>

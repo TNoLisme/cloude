@@ -1,0 +1,191 @@
+[
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:13:50.659Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "bd9d2b14-c3fa-4b96-87d5-cdd63fca6af0",
+    "request_id": "2b6ccd01-05b4-45e6-893f-ee5c8ffcea63",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:13:50.898Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "b096d893-8107-4511-9b74-13d365e2b95a",
+    "request_id": "d794ec95-9aac-4eaf-98a3-7877d20c5877",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:13:51.907Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "0837a652-7631-4411-80d1-9fba57c2cde0",
+    "request_id": "68d270f0-c845-4dfc-b7c3-c6b0fb829a50",
+    "status": 202,
+    "method": "POST"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:13:52.242Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "5bfee4cd-ba28-421b-b25a-ddb39066fa1f",
+    "request_id": "70784c5f-eb9b-4e66-93f2-04152140675b",
+    "status": 200,
+    "method": "POST"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:13:52.270Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "e5d8ea69-25a5-4dce-a6a1-db851a919335",
+    "request_id": "4c292482-1e24-44d6-9f0d-b5c6288fb4f7",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:14:07.181Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "0cdb626f-98d2-47df-9b6d-4199ba9a829e",
+    "request_id": "cc57d0c3-df3a-47a6-bded-e9354f7f7e2c",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:14:08.575Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "5f6caf68-0a65-4d84-b939-4c3b67e06008",
+    "request_id": "d74d0d39-f055-45e5-80db-30090a2de615",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:14:18.647Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "d236f588-5e25-4ee5-8a6d-760d930d1e72",
+    "request_id": "12b3540e-d017-4ee6-a360-7f0af7d1904a",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:14:28.703Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "bc4e878c-5ee2-4659-93e8-dd0473ccbba8",
+    "request_id": "a91467a4-920e-412b-aee9-5773d27974fd",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:14:38.768Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "3346bd3a-f235-4726-89d6-c4fff24c632e",
+    "request_id": "fd429fe0-f6db-4827-acb1-3d478de51db6",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:14:48.821Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "c20e7bf0-537f-485a-a3fb-4e5a84c30696",
+    "request_id": "38b76623-6031-47e2-a340-86148c7ed46b",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:14:58.899Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "e6518401-2647-4487-84e5-d96ad5f2b8ca",
+    "request_id": "a07b6ec3-6707-4cb4-832c-7c423c6a0b44",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:15:08.950Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "e7546299-f8b6-44c6-aef0-95db346db22f",
+    "request_id": "f5fc2232-366d-4237-a33a-604dcea920ee",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:15:19.008Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "d73f4860-0a1e-45a5-9d5b-11719bce0ac0",
+    "request_id": "d325c1bd-931e-402e-b857-9857b4c1a2b8",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:15:29.074Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "e66856a2-e386-4ba6-8cf7-cc159f8c135b",
+    "request_id": "84e50942-fc1d-4d6c-83b9-c50f7039dd53",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:15:39.130Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "e7aab18b-3639-4342-a4e5-da4fa3dc1c42",
+    "request_id": "f1cfa930-8320-43cf-a52f-a0a3a0aa26ef",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:15:49.197Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "1207069a-7c08-4d6e-a061-90c69192a35e",
+    "request_id": "0d104a9e-374b-433c-b4fa-4c0fb65b2c76",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:15:59.264Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "879330c6-9f19-4f4f-a1d1-8b92802b1d5a",
+    "request_id": "36b9140c-f1f9-407c-9c98-ce65453bb589",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-1",
+    "timestamp": "2026-12-04T18:16:06.820Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "vp09-precommit-8ea78ec840",
+    "request_id": "5d9a1863-d8dc-4050-9847-175fe96f771d",
+    "status": 409,
+    "method": "POST"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-b",
+    "timestamp": "2026-12-04T18:14:06.599Z",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "84b1464c-1460-433c-8b15-f3efd3e3704e",
+    "request_id": "704f824f-60ab-49cf-915c-9c81fdf1a3b9",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "instance": "banking-qa-vp09-eb1fba36-backend-b",
+    "timestamp": "2026-12-04T18:16:06.443Z",
+    "event": "TRANSFER_RECOVERY_INCIDENT",
+    "reason": "FENCE_UNSAFE",
+    "transfer_id": "1",
+    "correlation_id": "vp09-precommit-8ea78ec840",
+    "request_id": "8c8e7485-655f-446e-b2ed-bd78a2387a92"
+  }
+]

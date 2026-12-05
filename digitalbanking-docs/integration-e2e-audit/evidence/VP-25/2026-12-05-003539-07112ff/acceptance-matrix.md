@@ -1,0 +1,115 @@
+# Ma trận nghiệm thu VP-25
+
+Nguồn chuẩn: SRS§2/§10.1, 53FR và34AC. Revision ứng dụng07112ff; 708input không đổi theo application-source-manifest. Test-only patch được full gate02 kiểm. Trạng thái theo từng lát, không suy một lát Pass thành toàn AC Pass. Không có quyết định Hoãn mới.
+
+Test plan§11.3 ghi AC-002 là session nhưng SRS AC-002 là trusted-device passcode/FIDO. Ma trận giữ SRS làm nguồn ID, session ở AC-004; không xóa blocker FR-002/003 Must.
+
+| AC / lát | BR / FR/NFR (ưu tiên SRS) | Task / ca | Kết quả | Evidence | Giới hạn |
+|---|---|---|---|---|---|
+| AC-001 · Password, khóa tạm và escalation | BR-001, BR-003, BR-005; FR-001 Must, FR-005 Must, FR-007 Must | VP-04/18/23/24; E2E-AUTH-01/02 | Pass | [journeys-01/lockout/result.json](<journeys-01/lockout/result.json>); [https-dr-02/d4/result.json](<https-dr-02/d4/result.json>) | Không thay AC-002 bằng password OTP. |
+| AC-002 · Trusted-device passcode/FIDO dương tính | BR-001, BR-003; FR-002 Must, FR-003 Must, FR-006 Must | VP-23C; E2E-AUTH-03 | Blocked | [../../../vu phuong/tasks/VP-23-followups.md](<../../../vu phuong/tasks/VP-23-followups.md>) | Thiếu enrollment/device proof/UI/RP/origin được giao; FR-002/003 Must. |
+| AC-003 · OTP login/resend/TTL/attempts | BR-002, BR-034; FR-004 Must, FR-026 Must, FR-042 Must, FR-043 Must | VP-04/18/20; E2E-AUTH-01;E2E-NOT-01A | Pass | [journeys-04/auth/observations/result.json](<journeys-04/auth/observations/result.json>); [backend-full-02/summary.json](<backend-full-02/summary.json>) | Browser kiểm cooldown/quota, OTP cũ và đúng; PG kiểm TTL/locked/single-use. |
+| AC-004 · Idle/absolute/logout và CSRF đa tab | BR-003; FR-006 Must | VP-05/18; E2E-AUTH-02C | Pass | [journeys-04/auth/observations/result.json](<journeys-04/auth/observations/result.json>); [backend-full-02/summary.json](<backend-full-02/summary.json>) | Đợi 204 thực trước kết luận thu hồi; offline vẫn cảnh báo chưa xác nhận. |
+| AC-005 · Profile/account/balance có scope | BR-006, BR-030; FR-008 Must, FR-009 Must, FR-010 Must, FR-039 Must | VP-14; E2E-CUST-01 | Pass | [journeys-01/reads/observations/result.json](<journeys-01/reads/observations/result.json>); [journeys-01/smoke/observations/result.json](<journeys-01/smoke/observations/result.json>) | Không suy ra policy hồ sơ Auditor đang mở. |
+| AC-006 · Validation trước/sauT1 | BR-008, BR-011; FR-012 Must, FR-015 Must | VP-06/08/10; E2E-TRF-01;T-CON-02 | Pass | [backend-full-02/summary.json](<backend-full-02/summary.json>) | Các lớp TransferT0T1/T2/PostgreSQL giữ không side effect trên từ chối. |
+| AC-007 · Chuyển cùng chủ và receipt | BR-009, BR-013, BR-014, BR-015, BR-016, BR-017; FR-013 Must, FR-018 Must, FR-019 Must, FR-020 Must, FR-021 Must, FR-022 Must, FR-023 Must | VP-06/08; E2E-TRF-02A | Pass | [journeys-04/auth/observations/result.json](<journeys-04/auth/observations/result.json>); [journeys-04/auth/observations/own-transfer-after.json](<journeys-04/auth/observations/own-transfer-after.json>) | Fixture account0013 là QA provisioning, không là lifecycle runtime. |
+| AC-008 · Chuyển khác chủ và receipt | BR-010, BR-013, BR-014, BR-015, BR-016, BR-017; FR-014 Must, FR-018 Must, FR-019 Must, FR-020 Must, FR-021 Must, FR-022 Must, FR-023 Must | VP-06/08; E2E-TRF-02B | Pass | [journeys-01/smoke/observations/result.json](<journeys-01/smoke/observations/result.json>) | Đối soát balance/ledger/movement/idem/reservation/usage/C1/outbox. |
+| AC-009 · Enforce hạn mức lệnh/ngày | BR-012; FR-016 Must | VP-10/12; E2E-CUST-03;T-LIM | Pass | [backend-full-02/summary.json](<backend-full-02/summary.json>); [journeys-01/cutover/observations/result.json](<journeys-01/cutover/observations/result.json>) | Trần50M/100M, thiếu policy failclosed; không tự cấp default. |
+| AC-010 · Replay byte-exact và một money effect | BR-013, BR-015; FR-017 Must, FR-021 Must | VP-07/08; E2E-TRF-03/04;D2 | Pass | [journeys-01/transfer/observations/result.json](<journeys-01/transfer/observations/result.json>); [backend-full-02/summary.json](<backend-full-02/summary.json>) | Same key/body sau bỏ response thật; PG race10request. |
+| AC-011 · Key conflict và audit | BR-013; FR-017 Must | VP-07/18; T-IDEM;E2E-TRF-05 | Pass | [backend-full-02/summary.json](<backend-full-02/summary.json>) | Không lộ kết quả actor khác; body/key chỉ ở memory. |
+| AC-012 · Credit failure/rollback/fence | BR-014, BR-015; FR-019 Must, FR-020 Must | VP-08/09; T-CREDIT-FENCE;D3 | Pass | [backend-full-02/summary.json](<backend-full-02/summary.json>) | Không kết luận terminal khi commit chưa rõ. |
+| AC-013 · Restart JVM/scheduler thật | BR-015; FR-022 Must | VP-09; E2E-TRF-04/05;D3 | Pass | [recovery-full-01/result.json](<recovery-full-01/result.json>); [recovery-full-01/snapshot-validation.json](<recovery-full-01/snapshot-validation.json>); [recovery-precommit-01/result.json](<recovery-precommit-01/result.json>); [recovery-precommit-01/snapshot-validation.json](<recovery-precommit-01/snapshot-validation.json>) | Hai JVM, lease120s/poll60s thật; SIGKILL trước commit và sau commit, startup/periodic, worker cũ fencing và browser Unknown/replay. |
+| AC-014 · Lookup/receipt masked time và reference | BR-014, BR-016; FR-023 Must, FR-024 Should | VP-06/14; E2E-TRF-02A/B;E2E-OPS-01A | Pass | [journeys-01/smoke/observations/result.json](<journeys-01/smoke/observations/result.json>); [journeys-04/auth/observations/result.json](<journeys-04/auth/observations/result.json>); [journeys-01/reads/observations/result.json](<journeys-01/reads/observations/result.json>) | Tách phần Must lookup và Should receipt; cả hai có dữ liệu. |
+| AC-015 · History filter/page/detail | BR-018, BR-019, BR-020; FR-027 Must, FR-028 Must, FR-029 Should | VP-14; E2E-CUST-02 | Pass | [journeys-01/reads/observations/result.json](<journeys-01/reads/observations/result.json>) | Fixture22history phục vụ đọc, không giả chứng cứ settling22transfer. |
+| AC-016 · Read-only history | BR-021; FR-030 Must | VP-14; E2E-CUST-02C | Pass | [journeys-01/reads/observations/result.json](<journeys-01/reads/observations/result.json>) | Digest business trước/sau và không có mutation UI/API. |
+| AC-017 · Current/remaining, cutover, maker/checker | BR-022, BR-023, BR-039; FR-031 Should, FR-032 Should, FR-033 Must, FR-051 Must | VP-12/13; FET-09;E2E-ADM-01 | Pass | [journeys-01/limits/observations/result.json](<journeys-01/limits/observations/result.json>); [journeys-01/cutover/observations/result.json](<journeys-01/cutover/observations/result.json>) | QA fixture có cấu hình; không suy thành cấp lần đầu. |
+| AC-017 · Default durable5M/20M/lifecycle/backfill | BR-022, BR-023, BR-039; FR-033 Must | VP-11/23F; E2E-CUST-03B | Blocked | [../../../vu phuong/tasks/VP-23-followups.md](<../../../vu phuong/tasks/VP-23-followups.md>) | Giữ thiếu caller/authority/provenance; seed20M/50M không đáp ứng default. |
+| AC-018 · C1 cho terminal và linkage | BR-024; FR-034 Must | VP-08/18; T-AUD;D1-D3 | Pass | [backend-full-02/summary.json](<backend-full-02/summary.json>); [journeys-01/smoke/observations/result.json](<journeys-01/smoke/observations/result.json>) | Không đồng nhất C1 money với C3 deny đang thiếu. |
+| AC-019 · AUTH/login/lockout/logout, Limit/Role C2 | BR-005, BR-025; FR-007 Must, FR-035 Must | VP-18; E2E-AUD-01B | Pass | [journeys-01/audit-denials/observations/result.json](<journeys-01/audit-denials/observations/result.json>); [journeys-01/roles/observations/result.json](<journeys-01/roles/observations/result.json>); [journeys-01/limits/observations/result.json](<journeys-01/limits/observations/result.json>) | Các hành động hiện có có durable audit; anonymous format giữ contract issue riêng. |
+| AC-019 · Account status transition + C2 | BR-005, BR-025; FR-007 Must, FR-035 Must | VP-23D; E2E-AUD-01B | Blocked | [../../../vu phuong/tasks/VP-23-followups.md](<../../../vu phuong/tasks/VP-23-followups.md>) | Thiếu transition/caller/authority; không dùng UPDATE fixture thay evidence. |
+| AC-020 · Audit filter/detail/export và deny hiện có | BR-026; FR-036 Must | VP-18/19; E2E-AUD-01/02 | Pass | [journeys-01/audit/observations/result.json](<journeys-01/audit/observations/result.json>); [journeys-01/audit-denials/observations/result.json](<journeys-01/audit-denials/observations/result.json>) | Actual query/export hiện hành; không giải quyết anon entityId contract. |
+| AC-020 · Unknown username entityId lookup format | BR-026; FR-036 Must | VP-18/25; R25-03 | Blocked | [independent-review.md](<independent-review.md>) | Người dùng giữ mở giaoBE/Security; không rewrite audit lịch sử. |
+| AC-021 · Append-only/chain/tamper | BR-028; FR-037 Must | VP-24; E2E-AUD-03A | Pass | [https-dr-02/dr/restore.json](<https-dr-02/dr/restore.json>) | Append-only role ứng dụng, canonical chain verifier và clone DB tamper; DR02 snapshot sạch bằng source backup. |
+| AC-022 · Correlation qua HTTP/providers và published API | BR-027; FR-038 Must | VP-18/21; CT-API;E2E-AUD-01B | Pass | [journeys-01/contract/result.json](<journeys-01/contract/result.json>); [journeys-01/audit-denials/observations/result.json](<journeys-01/audit-denials/observations/result.json>) | 31operation và một header; replay giữ correlation body cũ. |
+| AC-023 · PII hiện hữu API/log/DB/SMS/export | BR-006, BR-030, BR-034; FR-010 Must, FR-039 Must, FR-043 Must | VP-14/18/19/20/24; CT-API-017 | Pass | [journeys-01/audit/observations/result.json](<journeys-01/audit/observations/result.json>); [backend-full-02/summary.json](<backend-full-02/summary.json>) | Email PG riêng; CCCD không có schema và được giữ mở ở SEC-06. |
+| AC-024 · Customer ownership, read RBAC | BR-004, BR-007; FR-011 Must, FR-040 Must | VP-14/18; E2E-CUST-01;E2E-OPS-01B | Pass | [journeys-01/reads/observations/result.json](<journeys-01/reads/observations/result.json>); [journeys-01/audit-denials/observations/result.json](<journeys-01/audit-denials/observations/result.json>) | Các vector đã có C3 được tách khỏi POST Admin. |
+| AC-024 · POST Admin403 phải có C3 | BR-004, BR-007; FR-040 Must | VP-18/25; R25-01 | Fail | [journeys-05/admin-denials/observations/result.json](<journeys-05/admin-denials/observations/result.json>) | High:4endpoint0row; GET control1row chứng minh Audit khỏe. |
+| AC-024 · Quyền hồ sơ Auditor/search staff | BR-004, BR-007; FR-011 Must, FR-040 Must | VP-23A; E2E-OPS-01B | Blocked | [../../../vu phuong/tasks/VP-23-followups.md](<../../../vu phuong/tasks/VP-23-followups.md>) | SRS matrix và API/DEC-INT-008 chưa đồng bộ; không mở rộng quyền. |
+| AC-025 · Gateway lỗi/retry/restart không đảo tiền | BR-033, BR-034; FR-041 Should, FR-043 Must | VP-20; E2E-NOT-01C | Pass | [journeys-01/notifications/observations/result.json](<journeys-01/notifications/observations/result.json>) | OTP failclosed, notification bất đồng bộ và log từng lần lỗi. |
+| AC-025 · Queue khỏe nhưng chậm4s/50row | BR-033, BR-034; FR-041 Should | VP-20/25; R25-02 | Fail | [slow-notification-03/result.json](<slow-notification-03/result.json>) | Medium regression:10FAILED trước gateway; money path không bị ảnh hưởng. |
+| AC-025 · Inbox/email/channels ngoài SMS | BR-033, BR-034; FR-041 Should | VP-23G; E2E-SCOPE-01B | Blocked | [../../../vu phuong/tasks/VP-23-followups.md](<../../../vu phuong/tasks/VP-23-followups.md>) | FR-041 Should; chưa có quyết định defer toàn bộ. |
+| AC-026 · LargeValue50M/high-frequency/block/failopen | BR-035, BR-036, BR-037, BR-038; FR-044 Must, FR-045 Must, FR-046 Must | VP-16/08; E2E-FRD-01 | Pass | [journeys-01/fraud-boundary/observations/result.json](<journeys-01/fraud-boundary/observations/result.json>); [backend-full-02/summary.json](<backend-full-02/summary.json>) | 50M+0,01 chỉ evaluator vì vượt product ceiling; không chuyển vượt trần. |
+| AC-026 · Bốn quyết định review | BR-035, BR-036, BR-037, BR-038; FR-048 Must | VP-17/18; E2E-FRD-02 | Pass | [journeys-01/fraud-review/observations/result.json](<journeys-01/fraud-review/observations/result.json>) | Không đảo transfer/balance/ledger/usage khi BLOCK/review. |
+| AC-026 · Unusual device/time/recipient nâng cao | BR-035, BR-036, BR-037, BR-038; FR-047 Should | VP-23; FR-047 Should | Chưa chạy | [../../../vu phuong/tasks/VP-23-followups.md](<../../../vu phuong/tasks/VP-23-followups.md>) | Không coi hai rule mặc định là bằng chứng mọi unusual vector. |
+| AC-027 · Ops exact-ID/ref scoped read | BR-037, BR-038; FR-048 Must, FR-049 Must | VP-14; E2E-OPS-01 | Pass | [journeys-01/reads/observations/result.json](<journeys-01/reads/observations/result.json>) | Search phone/Auditor profile riêngVP23A. |
+| AC-028 · Limit/Role propose/approve/reject/revoke | BR-023, BR-039; FR-033 Must, FR-050 Must, FR-051 Must | VP-13/15; E2E-ADM-01/02 | Pass | [journeys-01/roles/observations/result.json](<journeys-01/roles/observations/result.json>); [journeys-01/limits/observations/result.json](<journeys-01/limits/observations/result.json>) | Bốn role/privilege operations, reject/stale, revocation trên QA. |
+| AC-028 · Nguồn target staff production | BR-023, BR-039; FR-050 Must | VP-23B; E2E-SCOPE-01B | Blocked | [../../../vu phuong/tasks/VP-23-followups.md](<../../../vu phuong/tasks/VP-23-followups.md>) | VITE_QA_ROLE_EXACT_ID là cờ dev; không xác nhận nguồn target production. |
+| AC-029 · Retention/archival/legal hold/checkpoint/anchor | BR-040, BR-041; FR-053 Must | VP-23E; E2E-AUD-03B | Fail | [../../../vu phuong/tasks/VP-23-followups.md](<../../../vu phuong/tasks/VP-23-followups.md>) | Feature runtime thiếu; phụ thuộc scope resolver/archive/secret/authority giữBlocked riêng. |
+| AC-030 · Security toàn bộ/không High | BR-029, BR-031, BR-032; NFR-013 Must, NFR-014 Must, NFR-015 Must, NFR-016 Must, NFR-017 Must, NFR-018 Must, NFR-019 Must, NFR-020 Must | VP-24/25; SEC-CHK-01–08;R25-01 | Fail | [independent-review.md](<independent-review.md>); [journeys-05/admin-denials/observations/result.json](<journeys-05/admin-denials/observations/result.json>) | High C3 mở; SEC-06 CCCD được user giữ mở không là nghiệm thu toàn bộ. |
+| AC-031 · D5 target20/s600s + mixed + invariant | BR-042; NFR-001 Must, NFR-002 Should, NFR-003 Should, NFR-004 Must | VP-22/25; E2E-REL-02;D5 | Pass | [load-target-02/load.json](<load-target-02/load.json>); [load-target-02/reconciliation.json](<load-target-02/reconciliation.json>); [load-mixed-01/load.json](<load-mixed-01/load.json>); [load-mixed-01/reconciliation.json](<load-mixed-01/reconciliation.json>) | Target02 đủ12000/12000 trong600s, p95=46.25ms/p99=141.18ms,0%error; mixed200/200; reconcile0mismatch vàchainPASS. Target01 bị host sleep được giữ Fail; Node runner theo taskVP22, không phải k6. |
+| AC-032 · Gói trace/evidence tái lập | BR-042; NFR-025 Must, NFR-026 Should, NFR-027 Should | VP-25; E2E-REL-03 | Pass | [run.md](<run.md>) | Có cả kết quả đỏ và hướng dẫn tái lập D1–D5. AC này đánh giá gói evidence; sign-off sản phẩm riêng tại SRS§10.4 vẫn chưa có. |
+| AC-033 · 428/OTP/continuation/replay binding | BR-002, BR-025, BR-034; FR-004 Must, FR-026 Must, FR-035 Must, FR-042 Must, FR-043 Must | VP-07/09; E2E-TRF-03;FET-05 | Pass | [journeys-01/transfer/observations/result.json](<journeys-01/transfer/observations/result.json>); [backend-full-02/summary.json](<backend-full-02/summary.json>) | No T1 ở428; retry cùng key/body, tối đa một money effect. |
+| AC-034 · C1/audit failure rollback/unknown | BR-014, BR-015, BR-024, BR-028; FR-019 Must, FR-034 Must, FR-037 Must | VP-08/09; T-AUD;D3 | Pass | [backend-full-02/summary.json](<backend-full-02/summary.json>) | Không trả COMPLETED giả và không money effect khi T2 rollback; manual khi evidence thiếu. |
+| AC-007 · Mô tả giao dịch và dữ liệu nhạy cảm | BR-017; FR-025 Should | VP-06/25; E2E-TRF-02 / US-007 | Chưa chạy | [backend-full-02/summary.json](<backend-full-02/summary.json>); [journeys-01/smoke/observations/result.json](<journeys-01/smoke/observations/result.json>) | Nhập mô tả smoke, normalization và length/control/unicode tests đạt. Chưa kiểm đầy đủ vế không lưu dữ liệu nhạy cảm trong mô tả; BE/Security/BA cần xác nhận cơ chế và kiểm tương ứng. |
+| AC-008 · Mô tả giao dịch và dữ liệu nhạy cảm | BR-017; FR-025 Should | VP-06/25; E2E-TRF-02 / US-007 | Chưa chạy | [backend-full-02/summary.json](<backend-full-02/summary.json>); [journeys-01/smoke/observations/result.json](<journeys-01/smoke/observations/result.json>) | Nhập mô tả smoke, normalization và length/control/unicode tests đạt. Chưa kiểm đầy đủ vế không lưu dữ liệu nhạy cảm trong mô tả; BE/Security/BA cần xác nhận cơ chế và kiểm tương ứng. |
+| AC-029 · Phân loại và quyền truy cập dữ liệu | BR-040; FR-052 Must | VP-23E; E2E-AUD-03B | Blocked | [../../../vu phuong/tasks/VP-23-followups.md](<../../../vu phuong/tasks/VP-23-followups.md>) | Dữ liệu synthetic và phân loại có thiết kế; chưa đủ policy quyền hồ sơ Auditor. Không suy Fail retention sang toàn FR-052. |
+
+## 53FR → AC/lát
+
+Ưu tiên FR lấy nguyên từ SRS, kể cả FR-033/048 Must có BR cấp trên Should. FR-024/031/032/041/047 Should không tự được Hoãn. Một FR ánh xạ nhiều lát phải đọc tất cả trạng thái.
+
+| FR | Ưu tiên | BR | AC / lát có liên quan |
+|---|---|---|---|
+| FR-001 | Must | BR-001 | AC-001 Password, khóa tạm và escalation: Pass |
+| FR-002 | Must | BR-001 | AC-002 Trusted-device passcode/FIDO dương tính: Blocked |
+| FR-003 | Must | BR-001 | AC-002 Trusted-device passcode/FIDO dương tính: Blocked |
+| FR-004 | Must | BR-002 | AC-003 OTP login/resend/TTL/attempts: Pass; AC-033 428/OTP/continuation/replay binding: Pass |
+| FR-005 | Must | BR-003 | AC-001 Password, khóa tạm và escalation: Pass |
+| FR-006 | Must | BR-003 | AC-002 Trusted-device passcode/FIDO dương tính: Blocked; AC-004 Idle/absolute/logout và CSRF đa tab: Pass |
+| FR-007 | Must | BR-005 | AC-001 Password, khóa tạm và escalation: Pass; AC-019 AUTH/login/lockout/logout, Limit/Role C2: Pass; AC-019 Account status transition + C2: Blocked |
+| FR-008 | Must | BR-006 | AC-005 Profile/account/balance có scope: Pass |
+| FR-009 | Must | BR-006 | AC-005 Profile/account/balance có scope: Pass |
+| FR-010 | Must | BR-006 | AC-005 Profile/account/balance có scope: Pass; AC-023 PII hiện hữu API/log/DB/SMS/export: Pass |
+| FR-011 | Must | BR-007 | AC-024 Customer ownership, read RBAC: Pass; AC-024 Quyền hồ sơ Auditor/search staff: Blocked |
+| FR-012 | Must | BR-008 | AC-006 Validation trước/sauT1: Pass |
+| FR-013 | Must | BR-009 | AC-007 Chuyển cùng chủ và receipt: Pass |
+| FR-014 | Must | BR-010 | AC-008 Chuyển khác chủ và receipt: Pass |
+| FR-015 | Must | BR-011 | AC-006 Validation trước/sauT1: Pass |
+| FR-016 | Must | BR-012 | AC-009 Enforce hạn mức lệnh/ngày: Pass |
+| FR-017 | Must | BR-013 | AC-010 Replay byte-exact và một money effect: Pass; AC-011 Key conflict và audit: Pass |
+| FR-018 | Must | BR-014 | AC-007 Chuyển cùng chủ và receipt: Pass; AC-008 Chuyển khác chủ và receipt: Pass |
+| FR-019 | Must | BR-014, BR-015 | AC-007 Chuyển cùng chủ và receipt: Pass; AC-008 Chuyển khác chủ và receipt: Pass; AC-012 Credit failure/rollback/fence: Pass; AC-034 C1/audit failure rollback/unknown: Pass |
+| FR-020 | Must | BR-015 | AC-007 Chuyển cùng chủ và receipt: Pass; AC-008 Chuyển khác chủ và receipt: Pass; AC-012 Credit failure/rollback/fence: Pass |
+| FR-021 | Must | BR-013, BR-015 | AC-007 Chuyển cùng chủ và receipt: Pass; AC-008 Chuyển khác chủ và receipt: Pass; AC-010 Replay byte-exact và một money effect: Pass |
+| FR-022 | Must | BR-015 | AC-007 Chuyển cùng chủ và receipt: Pass; AC-008 Chuyển khác chủ và receipt: Pass; AC-013 Restart JVM/scheduler thật: Pass |
+| FR-023 | Must | BR-014, BR-016 | AC-007 Chuyển cùng chủ và receipt: Pass; AC-008 Chuyển khác chủ và receipt: Pass; AC-014 Lookup/receipt masked time và reference: Pass |
+| FR-024 | Should | BR-016 | AC-014 Lookup/receipt masked time và reference: Pass |
+| FR-025 | Should | BR-017 | AC-007 Mô tả giao dịch và dữ liệu nhạy cảm: Chưa chạy; AC-008 Mô tả giao dịch và dữ liệu nhạy cảm: Chưa chạy |
+| FR-026 | Must | BR-002 | AC-003 OTP login/resend/TTL/attempts: Pass; AC-033 428/OTP/continuation/replay binding: Pass |
+| FR-027 | Must | BR-018 | AC-015 History filter/page/detail: Pass |
+| FR-028 | Must | BR-019 | AC-015 History filter/page/detail: Pass |
+| FR-029 | Should | BR-020 | AC-015 History filter/page/detail: Pass |
+| FR-030 | Must | BR-021 | AC-016 Read-only history: Pass |
+| FR-031 | Should | BR-022 | AC-017 Current/remaining, cutover, maker/checker: Pass |
+| FR-032 | Should | BR-023 | AC-017 Current/remaining, cutover, maker/checker: Pass |
+| FR-033 | Must | BR-023, BR-039 | AC-017 Current/remaining, cutover, maker/checker: Pass; AC-017 Default durable5M/20M/lifecycle/backfill: Blocked; AC-028 Limit/Role propose/approve/reject/revoke: Pass |
+| FR-034 | Must | BR-024 | AC-018 C1 cho terminal và linkage: Pass; AC-034 C1/audit failure rollback/unknown: Pass |
+| FR-035 | Must | BR-025 | AC-019 AUTH/login/lockout/logout, Limit/Role C2: Pass; AC-019 Account status transition + C2: Blocked; AC-033 428/OTP/continuation/replay binding: Pass |
+| FR-036 | Must | BR-026 | AC-020 Audit filter/detail/export và deny hiện có: Pass; AC-020 Unknown username entityId lookup format: Blocked |
+| FR-037 | Must | BR-028 | AC-021 Append-only/chain/tamper: Pass; AC-034 C1/audit failure rollback/unknown: Pass |
+| FR-038 | Must | BR-027 | AC-022 Correlation qua HTTP/providers và published API: Pass |
+| FR-039 | Must | BR-030 | AC-005 Profile/account/balance có scope: Pass; AC-023 PII hiện hữu API/log/DB/SMS/export: Pass |
+| FR-040 | Must | BR-004, BR-007 | AC-024 Customer ownership, read RBAC: Pass; AC-024 POST Admin403 phải có C3: Fail; AC-024 Quyền hồ sơ Auditor/search staff: Blocked |
+| FR-041 | Should | BR-033 | AC-025 Gateway lỗi/retry/restart không đảo tiền: Pass; AC-025 Queue khỏe nhưng chậm4s/50row: Fail; AC-025 Inbox/email/channels ngoài SMS: Blocked |
+| FR-042 | Must | BR-034 | AC-003 OTP login/resend/TTL/attempts: Pass; AC-033 428/OTP/continuation/replay binding: Pass |
+| FR-043 | Must | BR-034 | AC-003 OTP login/resend/TTL/attempts: Pass; AC-023 PII hiện hữu API/log/DB/SMS/export: Pass; AC-025 Gateway lỗi/retry/restart không đảo tiền: Pass; AC-033 428/OTP/continuation/replay binding: Pass |
+| FR-044 | Must | BR-035, BR-036, BR-037 | AC-026 LargeValue50M/high-frequency/block/failopen: Pass |
+| FR-045 | Must | BR-035 | AC-026 LargeValue50M/high-frequency/block/failopen: Pass |
+| FR-046 | Must | BR-036 | AC-026 LargeValue50M/high-frequency/block/failopen: Pass |
+| FR-047 | Should | BR-037 | AC-026 Unusual device/time/recipient nâng cao: Chưa chạy |
+| FR-048 | Must | BR-037, BR-038 | AC-026 Bốn quyết định review: Pass; AC-027 Ops exact-ID/ref scoped read: Pass |
+| FR-049 | Must | BR-038 | AC-027 Ops exact-ID/ref scoped read: Pass |
+| FR-050 | Must | BR-039 | AC-028 Limit/Role propose/approve/reject/revoke: Pass; AC-028 Nguồn target staff production: Blocked |
+| FR-051 | Must | BR-039 | AC-017 Current/remaining, cutover, maker/checker: Pass; AC-028 Limit/Role propose/approve/reject/revoke: Pass |
+| FR-052 | Must | BR-040 | AC-029 Phân loại và quyền truy cập dữ liệu: Blocked |
+| FR-053 | Must | BR-041 | AC-029 Retention/archival/legal hold/checkpoint/anchor: Fail |

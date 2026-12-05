@@ -1,0 +1,19 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "check",
+    "--console=plain",
+    "--rerun-tasks",
+    "--offline"
+  ],
+  "startedAtUtc": "2026-12-04T17:59:06.396676+00:00",
+  "baseline": "07112ff",
+  "testPatchSha256": "f3e606c5ed859bfaf5ac42224f2f05a7c35ff6b05862e4506381c70a76bfce34",
+  "productionBackendDiff": [],
+  "exitCode": 0,
+  "elapsedSeconds": 931.656,
+  "finishedAtUtc": "2026-12-04T18:14:38.075435+00:00"
+}

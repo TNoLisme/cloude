@@ -982,3 +982,8 @@ Kết quả của hai quyết định ở mục này được ghi tại DEC-INT-
 - Kết quả chỉ áp dụng demo local và đúng artifact/config của lượt chạy; không thay phê duyệt Security/DevOps, nghiệm thu AC-030 toàn bộ, retention/legal hold hoặc các quyết định VP-23A–G.
 
 - **Câu hỏi SEC-CHK-06 trong lượt VP-24:** Security §10.2 yêu cầu CCCD nhưng DB design/runtime không có `national_id_enc` (CUS-OI-01 đã có trong Customer design). Người dùng đã trả lời trong chat ngày05/12/2026: **“Giữ CCCD mở, không thêm trường trong VP-24”**. Giữ phần này bàn giao BA/DB/Security/Customer, không thay đổi schema/PII. Không suy từ ciphertext tên/phone/account hoặc fixture không có email thành đạt toàn bộ SEC-CHK-06. Email được kiểm riêng bằng CustomerPiiPostgreSqlIntegrationTest với provider thật; CCCD giữ mở theo quyết định trên.
+
+### VP-25 — Contract định danh audit anonymous (05/12/2026)
+
+- Reviewer độc lập phát hiện `OI-AUD-05/15` trong Audit design chốt `anon:` + 16 hex đầu nhưng phụ lục VP-18/runtime dùng Base64URL toàn SHA-256; bộ lọc entityId hiện so sánh bằng. Không tự chọn một định dạng khi lập báo cáo nghiệm thu.
+- Người điều hành trả lời trong chat: **“Giữ mở, giao BE/Security chốt”**. VP-25 ghi vấn đề contract và owner, không đổi định dạng hoặc sửa dữ liệu audit đã ghi.

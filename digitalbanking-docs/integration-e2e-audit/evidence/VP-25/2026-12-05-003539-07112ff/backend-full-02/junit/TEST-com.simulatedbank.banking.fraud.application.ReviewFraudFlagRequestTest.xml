@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.fraud.application.ReviewFraudFlagRequestTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:03:44.568Z" hostname="MacBook-Pro-3.local" time="0.015" originalXmlSha256="e1b7e3d473907af6b6f93e710de366be889d40fbbed743c668e47fea2bd8876b">
+  <testcase name="Security boundary: client DTO cannot specify or inject reviewerId" classname="com.simulatedbank.banking.fraud.application.ReviewFraudFlagRequestTest" time="0.001" />
+  <testcase name="Valid request passes bean validation" classname="com.simulatedbank.banking.fraud.application.ReviewFraudFlagRequestTest" time="0.01" />
+  <testcase name="Notes exceeding 500 characters fails bean validation" classname="com.simulatedbank.banking.fraud.application.ReviewFraudFlagRequestTest" time="0.001" />
+  <testcase name="Null decision fails bean validation" classname="com.simulatedbank.banking.fraud.application.ReviewFraudFlagRequestTest" time="0.001" />
+  <testcase name="FraudReviewService validates trusted reviewerId format (&gt; 0) when called with DTO (identity authentication &amp; RBAC remain blocked)" classname="com.simulatedbank.banking.fraud.application.ReviewFraudFlagRequestTest" time="0.001" />
+  </testsuite>

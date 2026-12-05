@@ -1,0 +1,24 @@
+{
+  "status": "FAIL",
+  "source": "banking-qa-vp24-050a9900",
+  "restore": "banking-qa-vp24-050a9900-restore",
+  "timeline": {
+    "backupStarted": "2026-12-04T17:51:00.019410+00:00",
+    "encryptedBackupCompleted": "2026-12-04T17:51:01.003566+00:00",
+    "faultInjected": "2026-12-04T17:51:04.776269+00:00"
+  },
+  "encryptedBackup": {
+    "bytes": 38294,
+    "format": "PG custom + GPG AES256",
+    "snapshotLowerBound": "2026-12-04 17:51:00.001204+00",
+    "sha256": "f28ca87a2f012393303343841d9e34cf8d727407bbf935856584f3be597df0f8"
+  },
+  "faultDbTime": "2026-12-04 17:51:04.759866+00",
+  "lostMarkerReference": "TXN8024660227N9C6V6MXQS",
+  "rpoUpperBoundSeconds": 4.759,
+  "sourceFault": {
+    "status": 503,
+    "code": "SERVICE_UNAVAILABLE",
+    "correlation": "a46b20e8-f38d-4d5d-91f1-3d64a1f0e11a"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "httpsDr01": "D4 PASS; restore blocked when Docker reported all predefined address pools fully subnetted while full tests and two other QA projects overlapped",
+  "slowNotification01": "Probe readiness observed temporary init Unix-socket server; schema connection then saw database shutting down. Fixed readiness to TCP, rerun fresh project02.",
+  "action": "No pruning or global Docker config change. Reduce QA overlap and rerun on fresh state; all failed outputs retained."
+}

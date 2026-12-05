@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "applicationInputs": 745,
+  "FR": 53,
+  "AC": 34,
+  "acceptanceParts": 47,
+  "qualityAxes": 70,
+  "originalVectors": 26,
+  "localLinksChecked": 343,
+  "testPatchMatchesFull02": true,
+  "backendTests": 2470,
+  "frontendTests": 272,
+  "scope": "artifact/source/link consistency; does not turn failed product gates into Pass"
+}
