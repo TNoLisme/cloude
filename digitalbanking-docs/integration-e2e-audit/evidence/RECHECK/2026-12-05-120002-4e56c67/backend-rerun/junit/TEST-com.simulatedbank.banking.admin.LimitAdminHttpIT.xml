@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.LimitAdminHttpIT" tests="28" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:19:37.095Z" hostname="MacBook-Pro-3.local" time="1.823" originalXmlSha256="a8716280212f0be4917153db3651d41226662f1f8baf825e7e7478e4ba6c264d">
+  <testcase name="approveProducesDetailAndActualLimitEnforcementUsesNewConfiguration()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.192" />
+  <testcase name="makerCreatesRealApprovalPendingConfigAndAuditFixtureWithoutChangingAllowance()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.054" />
+  <testcase name="futureEffectiveFromIsPreservedByCanonicalProposal()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.044" />
+  <testcase name="invalidProviderChallengePurposeIsNotPresentedAsSensitiveApprovalChallenge()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.033" />
+  <testcase name="makerBindingRejectsChangedPayloadWrongActorExpiryAndReplay()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.072" />
+  <testcase name="missingStepUpReturnsChallengeAndCreatesNoApprovalOrConfiguration()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.037" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.033" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.047" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.03" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.03" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.03" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.039" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.03" />
+  <testcase name="checkerBindingRejectsChangedDecisionAndUnknownApprovalIs404()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.102" />
+  <testcase name="databaseConstraintsAndApplicationPrivilegesProtectApprovalHistory()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.052" />
+  <testcase name="auditUnavailableDoesNotTurnSelfDenialIntoApproval()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.065" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.089" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.068" />
+  <testcase name="rejectKeepsCurrentConfigurationAndUsageAndCannotBeAppliedAgain()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.124" />
+  <testcase name="staleConfigurationRejectsApplicationAndRollsBackChallengeConsumption()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.104" />
+  <testcase name="numericInstantAndNumericDecisionDoNotCoerceIntoAcceptedWireValues()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.049" />
+  <testcase name="selfDecisionReturns409AndCallsStandaloneAuditFixture()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.056" />
+  <testcase name="newAccountScopeDoesNotResetCustomerUsage()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.111" />
+  <testcase name="missingCustomerAccountAndOwnershipAreDistinctAndDoNotCreateData()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.075" />
+  <testcase name="authenticationRolesCheckerPrivilegeAndCookieCsrfAreEnforced()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.068" />
+  <testcase name="twoCheckersCompeteAndOnlyOneDecisionConsumesItsChallenge()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.077" />
+  <testcase name="wrongPurposeAndUnknownChallengeAreRejectedWithoutBusinessChanges()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.043" />
+  <testcase name="policyAndOversizedNotesAreRejectedBeforeMutation()" classname="com.simulatedbank.banking.admin.LimitAdminHttpIT" time="0.043" />
+  </testsuite>

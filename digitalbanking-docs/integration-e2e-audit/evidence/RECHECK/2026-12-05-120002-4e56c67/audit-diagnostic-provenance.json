@@ -1,0 +1,7 @@
+{
+  "sourceSha256": "ab2700eaef52f434f9cf912a540dda38afba90fcec4307aac0aeb481dc8aa569",
+  "diagnosticSha256": "80a36b8b0af77bd7ef3e5274aff667b3d099fcdab551371fd72cfb436b78cda0",
+  "assertionsChanged": false,
+  "applicationSourceChanged": false,
+  "scope": "Temporary private QA copy; only add matched query, UI filter and read-only DB observations before original assertion."
+}

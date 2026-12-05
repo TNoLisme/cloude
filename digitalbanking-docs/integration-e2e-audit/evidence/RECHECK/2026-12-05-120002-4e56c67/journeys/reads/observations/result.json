@@ -1,0 +1,291 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-01fb2c91",
+    "sourceSha": "4e56c6790b5bbbcbb094f1214f13208bc7ceb1b5",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true
+  },
+  "chrome": "158.0.8127.108",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "checks": [
+    {
+      "label": "qa-receiver GET /accounts",
+      "status": 200,
+      "correlationId": "ef22a7d1-f168-4937-bce6-ed5f2e17083c"
+    },
+    {
+      "label": "qa-sender GET /customers/me",
+      "status": 200,
+      "correlationId": "31289c71-341f-4a43-b293-e74943dd953e"
+    },
+    {
+      "label": "qa-sender GET /accounts",
+      "status": 200,
+      "correlationId": "9274acdf-6c0b-4270-ac45-b24019e29cc6"
+    },
+    {
+      "label": "qa-sender GET /auth/session",
+      "status": 200,
+      "correlationId": "3a169109-daf3-43ff-be76-99943561fb61"
+    },
+    {
+      "label": "Create synthetic transfer fixture",
+      "status": 201,
+      "correlationId": "a77d9e65-1df1-4e8b-bef6-344904401841"
+    },
+    {
+      "label": "qa-sender browser /customer/profile",
+      "status": 200,
+      "correlationId": "9ca30d62-1d03-46f4-8a6b-d2a2046deb59"
+    },
+    {
+      "label": "qa-sender browser /customer",
+      "status": 200,
+      "correlationId": "9509075c-e689-469f-9524-ce5f68b35e3f"
+    },
+    {
+      "label": "qa-sender browser /customer/accounts/1",
+      "status": 200,
+      "correlationId": "c67db378-602f-4f5e-9218-af36ef576f35"
+    },
+    {
+      "label": "qa-sender browser /customer/accounts/2",
+      "status": 403,
+      "correlationId": "892e44c8-ae17-4c37-8627-0102a65cfcc9",
+      "code": "AUTH_FORBIDDEN"
+    },
+    {
+      "label": "qa-sender browser /customer/accounts/9000000000000999",
+      "status": 404,
+      "correlationId": "7ee9a773-81ff-410f-ac57-f6ee20b2f8a1",
+      "code": "ACCOUNT_NOT_FOUND"
+    },
+    {
+      "label": "qa-sender browser /customer/history",
+      "status": 200,
+      "correlationId": "4354c9d0-319c-4e26-8c75-a2d5d4f45a7c"
+    },
+    {
+      "label": "Customer A date filter / pagination",
+      "status": 200,
+      "correlationId": "62fc1a7a-b6af-4e61-9cdd-bd57d771f1e8",
+      "from": "2026-12-02T17:00:00.000Z",
+      "to": "2026-12-03T17:00:00.000Z",
+      "pageSizes": [
+        20,
+        2
+      ]
+    },
+    {
+      "label": "qa-sender browser /customer/history?from=2026-12-01T17%3A00%3A00.000Z&to=2026-12-02T17%3A00%3A00.000Z",
+      "status": 200,
+      "correlationId": "3bb2eacd-ff0d-47c3-8782-de3cd72ec6bb"
+    },
+    {
+      "label": "qa-sender browser /customer/history/TXN20261203VP14NONE",
+      "status": 404,
+      "correlationId": "c026fa25-bc1b-45b1-9415-acc28720b04f",
+      "code": "TRANSFER_NOT_FOUND"
+    },
+    {
+      "label": "qa-sender GET /transactions/TXN848487101BL0Q9XOYIM0",
+      "status": 200,
+      "correlationId": "eaa593d0-ab76-4e59-8c2e-3352326247bb"
+    },
+    {
+      "label": "qa-receiver browser /customer/history/TXN848487101BL0Q9XOYIM0",
+      "status": 200,
+      "correlationId": "4386bf60-2c57-498f-b90b-70d08d523fa3"
+    },
+    {
+      "label": "qa-receiver browser /customer/history/TXN20261203VP140001",
+      "status": 403,
+      "correlationId": "f84486a3-7e7d-4daf-a441-7e0a79fbd589",
+      "code": "AUTH_FORBIDDEN"
+    },
+    {
+      "label": "qa-receiver browser /customer/accounts/1",
+      "status": 403,
+      "correlationId": "180039ee-937f-4a52-a21d-40333c7f82bb",
+      "code": "AUTH_FORBIDDEN"
+    },
+    {
+      "label": "qa-receiver GET /transactions?accountId=1",
+      "status": 403,
+      "correlationId": "3d93cd4d-d207-407f-adf7-ba4b324ff183",
+      "code": "AUTH_FORBIDDEN"
+    },
+    {
+      "label": "qa-receiver GET /admin/customers/1",
+      "status": 403,
+      "correlationId": "654fe685-9525-4b0a-8f98-98bf496735ce",
+      "code": "AUTH_FORBIDDEN"
+    },
+    {
+      "label": "qa-maker GET /admin/customers/1",
+      "status": 200,
+      "correlationId": "a84bd7c2-a254-42fb-998b-f329c841c11e"
+    },
+    {
+      "label": "qa-maker browser /staff/customers/1",
+      "status": 200,
+      "correlationId": "3d0699a3-7874-4152-8ce6-e4c698bb99a9"
+    },
+    {
+      "label": "operations browser account and transfer",
+      "status": 200,
+      "correlationId": "3bee0927-9dec-4674-bd0e-0abdc84d7c26",
+      "reference": "TXN848487101BL0Q9XOYIM0",
+      "masked": true
+    },
+    {
+      "label": "qa-maker browser /staff/transactions/TXN20261203VP14NONE",
+      "status": 404,
+      "correlationId": "017e1fdc-a381-4f3b-bf81-1d7d87838b9d",
+      "code": "TRANSFER_NOT_FOUND"
+    },
+    {
+      "label": "qa-maker GET /transactions?customerId=1&size=20",
+      "status": 200,
+      "correlationId": "aec96494-09d9-4b33-8877-ef58ef1119cd"
+    },
+    {
+      "label": "qa-maker GET /transactions/TXN848487101BL0Q9XOYIM0",
+      "status": 200,
+      "correlationId": "d488cdbd-5065-4ab6-8a78-7e8f309cb4a7"
+    },
+    {
+      "label": "qa-admin GET /admin/customers/1",
+      "status": 200,
+      "correlationId": "59a3596f-72e6-44a9-ac6a-6de36c65d8e5"
+    },
+    {
+      "label": "qa-admin browser /staff/customers/1",
+      "status": 200,
+      "correlationId": "484c045f-0637-47bf-9b95-bed0e25b0085"
+    },
+    {
+      "label": "admin browser account and transfer",
+      "status": 200,
+      "correlationId": "77ce66d5-830e-48dc-9376-5ca60009262f",
+      "reference": "TXN848487101BL0Q9XOYIM0",
+      "masked": true
+    },
+    {
+      "label": "qa-admin browser /staff/transactions/TXN20261203VP14NONE",
+      "status": 404,
+      "correlationId": "29158565-35fb-4873-9710-876c3b19a548",
+      "code": "TRANSFER_NOT_FOUND"
+    },
+    {
+      "label": "qa-admin GET /transactions?customerId=1&size=20",
+      "status": 200,
+      "correlationId": "d60be30b-18f9-4620-ac63-df3cdf1656e0"
+    },
+    {
+      "label": "qa-admin GET /transactions/TXN848487101BL0Q9XOYIM0",
+      "status": 200,
+      "correlationId": "b89c7a99-4fe4-4c6a-901e-052989eb32c8"
+    },
+    {
+      "label": "qa-auditor GET /admin/customers/1",
+      "status": 403,
+      "correlationId": "b036da3c-bf77-4ed2-a647-09d4cfd462d7",
+      "code": "AUTH_FORBIDDEN"
+    },
+    {
+      "label": "qa-auditor browser /staff/customers/1",
+      "status": 200,
+      "correlationId": "ac9558de-4d22-49b5-96cd-17ecea1655cd"
+    },
+    {
+      "label": "auditor browser account and transfer",
+      "status": 200,
+      "correlationId": "539f70ce-7e02-4516-92a6-d37e6a717787",
+      "reference": "TXN848487101BL0Q9XOYIM0",
+      "masked": true
+    },
+    {
+      "label": "qa-auditor browser /staff/transactions/TXN20261203VP14NONE",
+      "status": 404,
+      "correlationId": "5d4e482d-f2fd-4db4-a7e7-fffb435755cf",
+      "code": "TRANSFER_NOT_FOUND"
+    },
+    {
+      "label": "qa-auditor GET /transactions?customerId=1&size=20",
+      "status": 200,
+      "correlationId": "3768f6b5-4b75-4b24-a483-4860a5b53534"
+    },
+    {
+      "label": "qa-auditor GET /transactions/TXN848487101BL0Q9XOYIM0",
+      "status": 200,
+      "correlationId": "9a4ec8ff-8397-4e2b-af52-a62b9c2f49c5"
+    },
+    {
+      "label": "qa-checker GET /admin/approvals?requestType=LIMIT_CHANGE",
+      "status": 200,
+      "correlationId": "3dcdae38-d297-44ff-99af-32e1117c4253"
+    },
+    {
+      "label": "qa-checker GET /admin/approvals?requestType=ROLE_CHANGE",
+      "status": 200,
+      "correlationId": "c32ff165-b2e8-4744-9d6a-248b8bf7f902"
+    },
+    {
+      "label": "qa-checker browser /staff/approvals/2",
+      "status": 200,
+      "correlationId": "07313955-47ac-4fa2-b584-324dce809f02"
+    },
+    {
+      "label": "qa-checker browser /staff/approvals/1",
+      "status": 200,
+      "correlationId": "a82fe614-e317-4360-8d53-52fffead3c36"
+    },
+    {
+      "label": "qa-maker GET /admin/approvals?requestType=ROLE_CHANGE",
+      "status": 200,
+      "correlationId": "709c38ac-8a80-4688-a97b-dd70f7305f23"
+    },
+    {
+      "label": "qa-maker browser /staff/approvals/1",
+      "status": 404,
+      "correlationId": "66765cc7-a265-4cdb-9764-ff3a37f8353a",
+      "code": "APPROVAL_NOT_FOUND"
+    },
+    {
+      "label": "qa-admin GET /admin/approvals/2",
+      "status": 404,
+      "correlationId": "b1e7aeb2-5d5f-41f7-8ae5-2d0d06806596",
+      "code": "APPROVAL_NOT_FOUND"
+    },
+    {
+      "label": "qa-auditor GET /admin/approvals",
+      "status": 403,
+      "correlationId": "539d8040-202e-4baa-ac57-e993662d4809",
+      "code": "AUTH_FORBIDDEN"
+    },
+    {
+      "label": "qa-auditor GET /admin/approvals/2",
+      "status": 403,
+      "correlationId": "f0df6fb4-710b-44be-bb71-2c98faaad2c3",
+      "code": "AUTH_FORBIDDEN"
+    }
+  ],
+  "status": "PASS",
+  "phase": "snapshot",
+  "fixture": {
+    "reference": "TXN848487101BL0Q9XOYIM0",
+    "amount": "2100.01",
+    "source": "1",
+    "destination": "2"
+  },
+  "staffSessionIsolated": true,
+  "snapshotUnchanged": true
+}

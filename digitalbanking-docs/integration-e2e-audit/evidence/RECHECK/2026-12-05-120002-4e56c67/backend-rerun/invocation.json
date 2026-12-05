@@ -1,0 +1,17 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "check",
+    "--console=plain",
+    "--rerun-tasks",
+    "--offline"
+  ],
+  "cwd": "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-backend",
+  "startedAtUtc": "2026-12-05T05:17:14.106251+00:00",
+  "finishedAtUtc": "2026-12-05T05:33:24.628780+00:00",
+  "exitCode": 0,
+  "logSha256": "c64b43653a89dc83a395128ed925e5fbcd017a00ee27ce84aae3b1de1cee2db4"
+}

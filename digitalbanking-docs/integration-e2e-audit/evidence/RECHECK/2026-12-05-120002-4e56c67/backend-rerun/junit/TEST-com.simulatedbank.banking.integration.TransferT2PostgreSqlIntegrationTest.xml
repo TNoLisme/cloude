@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" tests="70" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:28:48.988Z" hostname="MacBook-Pro-3.local" time="40.662" originalXmlSha256="c5c1f355739f24cd7be2da22f0f1bde81194a79ccd1bf246baf0f3788ab4baa7">
+  <testcase name="tRec01RestartsAfterT1AndProcessesOnlyAfterClaimCommit()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.424" />
+  <testcase name="committedTransferAndLedgerRejectDirectMutationAndKeepReplay()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.308" />
+  <testcase name="fraudIsMandatoryAndAuditLockIsTheFinalSqlPhase()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.491" />
+  <testcase name="tenConcurrentHttpRequestsKeepOneIntentAndReplayTheOriginalReceipt()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.438" />
+  <testcase name="readsExactDurableResponseAfterCommitAcknowledgementFails()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.266" />
+  <testcase name="oppositePairsAndIndependentTransfersSettleTogether()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.548" />
+  <testcase name="fraudRaceSerializesT1AndT2AndKeepsAuditGroupsContiguous()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.803" />
+  <testcase name="creditZeroRowsRollsBackMoneySavepointAndCommitsProcessingFailure()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.311" />
+  <testcase name="fraudCountAndT1UseTheSameCustomerGuardAcrossOverlappingTransactions()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.747" />
+  <testcase name="terminalUsesOneClockAcrossCutoverAndRejectsClockRegression()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.44" />
+  <testcase name="commitsMoneyLedgerBothScopesAuditAndOutboxThenReplaysExactBody()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.354" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.295" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.319" />
+  <testcase name="fraudBudgetExpirationRollsBackFlagsWhileT2StillHasTime()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="1.529" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.335" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.347" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.344" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.252" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.682" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.844" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.166" />
+  <testcase name="tRec03LogsOnlyAllowlistedIncidentDetails()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.181" />
+  <testcase name="differentSourceAccountsCompeteForSharedCustomerDailyBudget()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.425" />
+  <testcase name="fraudC3DenyAndConflictKeepResponseUnderAuditFailure()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.489" />
+  <testcase name="creditAbortMarkerSurvivesRestartBeforeTfailEvenForFreshIntent()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.309" />
+  <testcase name="fraudOverlapFailsClosedAndLeavesDurableIntentPending()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.224" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="2.467" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="2.665" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.286" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.244" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.434" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.481" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="2.296" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.232" />
+  <testcase name="refusesToClaimBusyTransferRow()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.271" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.283" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.302" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.311" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.298" />
+  <testcase name="retriesWholeTransactionOnlyAfterConfirmedDeadlockRollback()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.379" />
+  <testcase name="configuredDemoStaffCanCompleteLoginWithoutACustomerRow()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.894" />
+  <testcase name="loginResendUsesCurrentContactAndOnlyAcknowledgedCodeCanCreateSession()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="2.146" />
+  <testcase name="stepUpFailsClosedThenDeliversOutboxUsingContactAtSendTime()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="1.129" />
+  <testcase name="fraudRollbackOnlyCannotFailOpen()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.203" />
+  <testcase name="fraudExplicitBlockReleasesReservationAndReplays422()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.282" />
+  <testcase name="tRec04SkipsBusyGuardAndRowAndOnlyOneWorkerProcesses()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.332" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.304" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.309" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.378" />
+  <testcase name="fraudCutoverUsesRuleVersionAndWindowAcrossVietnamMidnight()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.316" />
+  <testcase name="tRec02RepairsFromCommittedProvidersAndOriginalReceiptWithoutReposting()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.381" />
+  <testcase name="staleFenceAndExpiredLeaseAreRejectedAndRecoveryJoinsCaller()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.316" />
+  <testcase name="tRec04RestartQuarantinesAnExpiredClaimAndRejectsTheOldWorker()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.227" />
+  <testcase name="duplicateExecutorAndHttpRetryNeverWriteTwice()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.379" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.229" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.262" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.269" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.271" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.245" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.252" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.245" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.25" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.245" />
+  <testcase name="[10] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.26" />
+  <testcase name="customerGuardTimeoutBeforeClaimRecoversOriginalIntent()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="2.383" />
+  <testcase name="invalidTerminalTtlRollsBackAndSmallerTtlRetainsInitialExpiry()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.29" />
+  <testcase name="connectionLostBeforeCommitLeavesNoOutcomeEvidenceAndDoesNotRetry()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.223" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.25" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.249" />
+  <testcase name="accountLockTimeoutIsBoundedAndLeavesNonterminalIntent()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="4.286" />
+  </testsuite>

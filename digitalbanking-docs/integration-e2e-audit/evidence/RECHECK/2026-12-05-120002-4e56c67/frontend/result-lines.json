@@ -1,0 +1,13 @@
+[
+  "> eslint . --max-warnings=0",
+  "   \u2713 shows customer limits, nullable empty state and service error from the mock  762ms",
+  "   \u2713 auth v2 UI wiring to real session primitives and MSW > keeps a network bootstrap error distinct from anonymous and supports explicit retry  423ms",
+  "   \u2713 shows empty and error states from explicit fixture scenarios  426ms",
+  "[MSW] Error: intercepted a request without a matching request handler:",
+  "[MSW] Error: intercepted a request without a matching request handler:",
+  " Test Files  45 passed (45)",
+  "      Tests  272 passed (272)",
+  "   Duration  42.36s (transform 2.35s, setup 0ms, collect 95.76s, tests 171.20s, environment 11.60s, prepare 3.62s)",
+  "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+  "\u2713 built in 5.01s"
+]

@@ -1,0 +1,21 @@
+{
+  "firstAttempt": {
+    "path": "journeys/transfer/observations/result.json",
+    "runner": "Failed",
+    "passedAssertions": 17,
+    "failure": {
+      "name": "TimeoutError",
+      "message": "locator.click: Timeout 15000ms exceeded."
+    }
+  },
+  "secondAttempt": {
+    "path": "journeys-rerun/transfer/observations/result.json",
+    "runner": "Completed",
+    "passedAssertions": 22,
+    "failure": null
+  },
+  "applicationCodeChangedBetweenRuns": false,
+  "runnerSourceSha256": "9c357abad9e2e5add71f1518e7c6fb9c6554c5d9cd3624729c44f4c088346eb7",
+  "oracleChanged": false,
+  "classification": "First attempt incomplete: locator click timeout after 17 assertions. Rerun 22/22 passes on fresh DB. Timeout root cause not established; do not claim a fixed product defect."
+}

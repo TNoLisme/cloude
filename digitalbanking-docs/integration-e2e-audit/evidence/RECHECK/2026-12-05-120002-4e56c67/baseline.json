@@ -1,0 +1,20 @@
+{
+  "sourceSha": "4e56c6790b5bbbcbb094f1214f13208bc7ceb1b5",
+  "branch": "audit-E2E",
+  "startedAt": "2026-12-05T12:00:02.796307+07:00",
+  "workingTreeBefore": "",
+  "scope": "Fresh local E2E recheck of audit-E2E; no application fixes; AI/cloud requires separate environment evidence",
+  "files": {
+    "digitalbanking-docs/openapi/digital-banking-v1.yaml": "ae2708afcde955d9970ea2b0176340a8b718eb5e1bd6e0f5290461a272945d67",
+    "digitalbanking-frontend/pnpm-lock.yaml": "d790e7358f1777c88ce2598ecb7565bd4fe79f273e309ccbfa134ba8a3857a6e"
+  },
+  "tools": {
+    "node": "v22.19.0",
+    "pnpm": "10.34.9",
+    "python": "Python 3.12.16",
+    "docker": "29.5.3",
+    "java21": "openjdk version \"21.0.1\" 2023-10-17 LTS\nOpenJDK Runtime Environment Temurin-21.0.1+12 (build 21.0.1+12-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.1+12 (build 21.0.1+12-LTS, mixed mode)"
+  },
+  "playwright": "1.62.1",
+  "runtime": "isolated local PostgreSQL 16 + packaged JAR + Vite API mode + installed Chrome; per-scenario private synthetic DB"
+}

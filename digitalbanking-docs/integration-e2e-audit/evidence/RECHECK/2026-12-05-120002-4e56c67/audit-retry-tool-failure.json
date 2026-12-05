@@ -1,0 +1,25 @@
+{
+  "status": "Blocked: browser tool",
+  "runnerStatus": "TimeoutExpired",
+  "timeoutSeconds": 480,
+  "lastRecordedApiEvent": "browser.newContext started",
+  "noBrowserJourneyCompleted": true,
+  "originalFailure": {
+    "evidence": "journeys-rerun/audit/observations/result.json",
+    "source": "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp19/browser.mjs:174",
+    "actualItems": 1,
+    "expectedItems": 2,
+    "scope": "after reload and clearing action filter; download stages were not reached",
+    "rootCause": "not established; response wait in runner matches path, not full filter query"
+  },
+  "alreadyExitedOwnedProcesses": [
+    84796
+  ],
+  "terminatedOwnedBrowserProcesses": [
+    84807,
+    84806,
+    84805,
+    84798
+  ],
+  "unrelatedProcessesTerminated": false
+}

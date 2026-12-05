@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:24:09.640Z" hostname="MacBook-Pro-3.local" time="0.553" originalXmlSha256="5e8ee76ceaebf51846568ee4ceec03f27a94b54ed9b0e589ed09cfdcb2530698">
+  <testcase name="invalidBodiesNeverReachBusinessServices()" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.341" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.013" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.011" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.006" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.011" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.007" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.01" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.009" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.015" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.049" />
+  <testcase name="[10] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.032" />
+  <testcase name="frameworkAuthenticationAndAuthorizationFailuresAreNotConvertedToBadRequest()" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.013" />
+  <testcase name="accountLockRetainsOnlyTheApprovedExtension()" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.014" />
+  <testcase name="unexpectedFailureIsInternalAndDoesNotExposeCauseOrCredential(CapturedOutput)" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.011" />
+  </testsuite>

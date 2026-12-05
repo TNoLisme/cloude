@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.application.stepup.ApprovalStepUpBindingTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:21:07.695Z" hostname="MacBook-Pro-3.local" time="0.007" originalXmlSha256="c2c072885695e08758e51ecc57c5b88c57d70ec03e25d2acc5f2defd4ef8e6dd">
+  <testcase name="bindingKeyIsThePersistedApprovalId()" classname="com.simulatedbank.banking.admin.application.stepup.ApprovalStepUpBindingTest" time="0.0" />
+  <testcase name="everySecurityRelevantFieldChangesTheHash()" classname="com.simulatedbank.banking.admin.application.stepup.ApprovalStepUpBindingTest" time="0.002" />
+  <testcase name="missingOrNonPositiveApprovalIdIsRejected()" classname="com.simulatedbank.banking.admin.application.stepup.ApprovalStepUpBindingTest" time="0.001" />
+  <testcase name="changedPayloadChangesTheHash()" classname="com.simulatedbank.banking.admin.application.stepup.ApprovalStepUpBindingTest" time="0.0" />
+  <testcase name="hashIsDeterministicLowercaseSha256()" classname="com.simulatedbank.banking.admin.application.stepup.ApprovalStepUpBindingTest" time="0.0" />
+  <testcase name="overlongDecisionNoteIsRejectedBeforeAnyChallengeExists()" classname="com.simulatedbank.banking.admin.application.stepup.ApprovalStepUpBindingTest" time="0.001" />
+  <testcase name="limitPayloadBoundThroughTheSameCanonicalForm()" classname="com.simulatedbank.banking.admin.application.stepup.ApprovalStepUpBindingTest" time="0.002" />
+  </testsuite>

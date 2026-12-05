@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.health.HealthEndpointTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:22:17.249Z" hostname="MacBook-Pro-3.local" time="0.048" originalXmlSha256="9f84736a5cee40a4643a3ca8a35d05506dd3e286573ac57d571d5fe1d70e03df">
+  <testcase name="protectedEndpointRejectsUnauthenticatedAccess()" classname="com.simulatedbank.banking.health.HealthEndpointTest" time="0.037" />
+  <testcase name="actuatorHealthReturnsUpWithSecurityHeaders()" classname="com.simulatedbank.banking.health.HealthEndpointTest" time="0.01" />
+  </testsuite>

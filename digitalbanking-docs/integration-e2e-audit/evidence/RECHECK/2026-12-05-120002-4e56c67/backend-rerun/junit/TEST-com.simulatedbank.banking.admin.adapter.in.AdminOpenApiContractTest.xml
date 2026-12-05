@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:19:59.251Z" hostname="MacBook-Pro-3.local" time="0.027" originalXmlSha256="be3eefae854f9d4130476d114c670c5caa610360850be6cf21c0a5dcd76b7a31">
+  <testcase name="requestSchemasMatchTheControllerDtosAndDomainEnums()" classname="com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest" time="0.002" />
+  <testcase name="documentedAdminOperationsMatchTheImplementedControllersExactly()" classname="com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest" time="0.003" />
+  <testcase name="documentEnvelopeAndPathParametersMatchEveryAdminOperation()" classname="com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest" time="0.002" />
+  <testcase name="documentedStatusSetsMatchTheApprovedContract()" classname="com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest" time="0.008" />
+  <testcase name="everyDocumentedReferenceResolvesToACompleteComponent()" classname="com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest" time="0.003" />
+  <testcase name="adminOperationsRequireAuthenticationAndTheDocumentedWriteHeaders()" classname="com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest" time="0.007" />
+  </testsuite>
