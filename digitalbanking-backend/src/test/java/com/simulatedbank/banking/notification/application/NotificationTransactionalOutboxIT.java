@@ -383,6 +383,43 @@ class NotificationTransactionalOutboxIT {
     }
 
     @Test
+    void waitingRowsDoNotSpendLeaseOrAttemptsWhileAnotherDeliveryIsBlocked() throws Exception {
+        for (int i = 1; i <= 5; i++) {
+            enqueueDue(createNotice(1001L, 9020L + i, "TXN-JIT-" + i));
+        }
+        var entered = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        fakeGateway.setOnSendListener(item -> {
+            entered.countDown();
+            try {
+                if (!release.await(10, TimeUnit.SECONDS)) throw new IllegalStateException("test delivery did not release");
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException(interrupted);
+            }
+        });
+        var pool = Executors.newSingleThreadExecutor();
+        var blocked = pool.submit(() -> worker.processBatch(3));
+        try {
+            assertThat(entered.await(10, TimeUnit.SECONDS)).isTrue();
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM banking.notification WHERE status='RETRYING'", Integer.class)).isEqualTo(1);
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM banking.notification WHERE status='PENDING' AND retry_count=0 AND locked_until IS NULL", Integer.class)).isEqualTo(4);
+            var secondGateway = new FakeSimulatedNotificationGateway();
+            var secondWorker = new NotificationOutboxWorker(repository, secondGateway, retryPolicy, transactions, Clock.systemUTC());
+            assertThat(secondWorker.processBatch(2)).isEqualTo(2);
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM banking.notification WHERE status='SENT'", Integer.class)).isEqualTo(2);
+            assertThat(jdbc.queryForObject("SELECT max(retry_count) FROM banking.notification", Integer.class)).isEqualTo(1);
+        } finally {
+            release.countDown();
+            pool.shutdown();
+            assertThat(pool.awaitTermination(15, TimeUnit.SECONDS)).isTrue();
+        }
+        assertThat(blocked.get()).isEqualTo(3);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM banking.notification WHERE status='SENT'", Integer.class)).isEqualTo(5);
+        assertThat(jdbc.queryForObject("SELECT sum(retry_count) FROM banking.notification", Integer.class)).isEqualTo(5);
+    }
+
+    @Test
     @DisplayName("10. No transfer or ledger mutation on T3 failure")
     void noTransferOrLedgerMutationOnT3Failure() {
         long probeId = System.nanoTime();

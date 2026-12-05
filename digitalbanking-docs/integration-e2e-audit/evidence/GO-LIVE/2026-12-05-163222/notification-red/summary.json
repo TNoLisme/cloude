@@ -1,0 +1,9 @@
+{
+  "exitCode": 1,
+  "tests": 1,
+  "failures": 1,
+  "logSha256": "8ec9347a2324e208085031947e4faa75d694170ce23cb078dca53ea77a59a27a",
+  "failureText": [
+    "org.opentest4j.AssertionFailedError: \nexpected: 1\n but was: 3\n\tat app//com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT.waitingRowsDoNotSpendLeaseOrAttemptsWhileAnotherDeliveryIsBlocked(NotificationTransactionalOutboxIT.java:405)\n\tat java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)\n"
+  ]
+}

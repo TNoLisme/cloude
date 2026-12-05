@@ -75,7 +75,7 @@ public class NotificationOutboxWorker {
     /**
      * Polls and processes one batch of notifications.
      *
-     * @param batchSize maximum number of records to claim
+     * @param batchSize maximum number of records to claim and attempt, from 1 to 50
      * @return number of records claimed and attempted
      */
     public int processBatch(int batchSize) {
@@ -83,25 +83,23 @@ public class NotificationOutboxWorker {
             throw new IllegalStateException("NotificationOutboxWorker must not run inside an active transaction");
         }
 
-        String claimToken = UUID.randomUUID().toString();
-
-        // Step 1: Claim batch in an isolated, immediately committed database transaction
-        List<NotificationItem> claimed = requiresNewTemplate.execute(status ->
-                repository.claimBatch(batchSize, retryPolicy.leaseDuration(), claimToken)
-        );
-
-        if (claimed == null || claimed.isEmpty()) {
-            return 0;
+        if (batchSize < 1 || batchSize > 50) {
+            throw new IllegalArgumentException("batchSize must be between 1 and 50");
         }
-
-        metrics.recordClaimed(claimed.size());
-
-        // Step 2 & 3: Deliver each notification outside DB transaction and update outcome conditionally
-        for (NotificationItem item : claimed) {
-            deliverItem(item, claimToken);
+        int attempted = 0;
+        while (attempted < batchSize) {
+            String claimToken = UUID.randomUUID().toString();
+            // Only the delivery about to start owns a lease/attempt. A slow provider must
+            // not spend the retry budget of rows waiting for their first dispatch.
+            List<NotificationItem> claimed = requiresNewTemplate.execute(status ->
+                    repository.claimBatch(1, retryPolicy.leaseDuration(), claimToken));
+            if (claimed == null || claimed.isEmpty()) break;
+            if (claimed.size() != 1) throw new IllegalStateException("Single delivery claim returned multiple rows");
+            metrics.recordClaimed(1);
+            deliverItem(claimed.getFirst(), claimToken);
+            attempted++;
         }
-
-        return claimed.size();
+        return attempted;
     }
 
     /**

@@ -74,8 +74,8 @@ Thực hiện các yêu cầu `FR-041..043`, `AC-025`, `NFR-008`:
 
 1. **Bảo vệ ranh giới giao dịch của Worker:**
    - `NotificationOutboxWorker.processBatch` và `deliverItem` kiểm tra đảm bảo luồng gọi hiện tại **không nằm trong bất kỳ giao dịch DB nào đang mở** (ném `IllegalStateException` fail-fast nếu bị gọi nhầm từ trong giao dịch đang giữ khóa).
-2. **Pha 1 — Chiếm lô thông báo (`claimBatch` — `Propagation.REQUIRES_NEW`):**
-   - Chọn tối đa `50` bản ghi đến hạn bằng `FOR UPDATE SKIP LOCKED`, tăng `retry_count`, gán `claim_token` mới cùng `locked_until = clock_timestamp() + 30s` và commit ngay.
+2. **Pha 1 — Claim ngay trước mỗi lần gửi (`claimBatch` — `Propagation.REQUIRES_NEW`, DEC-GOLIVE-005):**
+   - `processBatch` xử lý tối đa `50` bản ghi nhưng mỗi vòng chỉ claim `1` bản ghi đến hạn bằng `FOR UPDATE SKIP LOCKED`, tăng `retry_count`, gán `claim_token` mới cùng `locked_until = clock_timestamp() + 30s` và commit ngay. Không cấp lease/attempt cho các bản ghi đang chờ gateway của bản ghi trước; mỗi vòng có token riêng. Runtime worker dừng khi hết lô hoặc không còn row đến hạn. Bulk repository operation giữ cho contract tests/recovery, không dùng làm local delivery queue.
    - Nếu một bản ghi bị worker crash lặp lại nhiều lần khiến `retry_count > maxAttempts` (`5 lần`), worker chuyển ngay bản ghi đó sang trạng thái kết thúc `FAILED` (`failure_code = 'DELIVERY_EXHAUSTED'`) mà không gọi gateway, ngăn chặn vòng lặp độc hại (`poison pill`).
 3. **Pha 2 — Giải mã địa chỉ nhận & Gửi qua Gateway (`Propagation.NOT_SUPPORTED`):**
    - Ngay trước khi gọi gateway, worker gia hạn lease bằng transaction ngắn nếu `claim_token` còn khớp và lease còn hạn theo đồng hồ PostgreSQL. Worker bỏ qua item đã hết hạn hoặc đã bị worker khác claim. Nếu tiến trình gián đoạn sau khi bắt đầu gửi, SMS adapter dùng lại cùng khóa idempotency khi giao lại.

@@ -17,6 +17,8 @@ VP-02 (03/12/2026) sửa readiness của fixture outbox: cố định initial `n
 
 ## 1. Phạm vi và Trách nhiệm
 
+GO-LIVE05/12/2026 / DEC-GOLIVE-005: worker `processBatch(1..50)` claim từng1 ngay trước delivery, token riêng; không preclaim cả lô chờ tuần tự. Scheduled poll đã dùng cùng nguyên tắc. Giữ lease30s/max5/fencing, gateway ngoài transaction và provider idempotency. Regression PostgreSQL chặn gateway và chạy worker thứ hai chứng minh các row chưa gửi không tốn lease/attempt. Targeted100/100 đạt; probe50row/4s và full gate cuối được ghi riêng ở evidence GO-LIVE.
+
 Module `com.simulatedbank.banking.notification` quản lý hàng đợi thông báo theo mẫu **Transactional Outbox (`T2` enqueue $\rightarrow$ `T3` async worker delivery)** trên bảng `banking.notification` và cung cấp cổng gửi mã OTP đồng bộ sau khi commit (`OtpGateway`) cho module `identity`. Module đảm bảo mọi thông báo lưu trong cơ sở dữ liệu đều đã được che dấu PII (`payload_masked`), và mọi sự cố của cổng gửi bên ngoài ở pha `T3` không bao giờ làm rollback giao dịch chuyển tiền đã `COMPLETED` (`AC-025`).
 
 ---
