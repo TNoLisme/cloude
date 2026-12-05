@@ -140,7 +140,7 @@ function CustomerRead({
             Xem
           </Button>
         </div>
-        <p role="note">Tìm theo số điện thoại chờ contract BE/BA.</p>
+        <p role="note">Dùng mã khách hàng được cấp cho công việc tra soát.</p>
       </Panel>
       {customerId && !valid && (
         <Alert
@@ -1101,10 +1101,7 @@ export function V1StaffWorkspace({
       ["OPERATIONS", "ADMIN", "AUDITOR"].includes(role),
     );
   const mayAudit = mayFraud;
-  const mayProposeRole =
-    canManageRoles(user) &&
-    import.meta.env.DEV &&
-    import.meta.env.VITE_QA_ROLE_EXACT_ID === "true";
+  const mayProposeRole = canManageRoles(user);
   const section = location.pathname.startsWith("/staff/customers")
     ? "customers"
     : /^\/staff\/accounts(?:\/|$)/.test(location.pathname)

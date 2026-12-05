@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Alert, Button, Descriptions, Input } from "antd";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { Panel } from "../../../components/shared";
 import { isApiId } from "../../../shared/lib/id";
 import type { AuthResponse } from "../../../shared/auth/contracts";
 import type { components } from "../../../shared/api/generated/openapi";
+import { ApiError } from "../../../shared/api/client";
 import type { approvalApi } from "../v2/approval-api";
 import {
   ApprovalActionDialog,
@@ -33,6 +34,20 @@ const operationSchema = z.enum([
   "GRANT_PRIVILEGE",
   "REVOKE_PRIVILEGE",
 ]);
+const directorySchema = z.object({
+  items: z
+    .array(
+      z.object({
+        userId: z.string().refine(isApiId),
+        roleCodes: z.array(roleCodeSchema),
+        privilegeCodes: z.array(z.literal("CHECKER")),
+        version: z.number().int().nonnegative(),
+      }),
+    )
+    .max(50),
+  hasMore: z.boolean(),
+  nextAfter: z.string().refine(isApiId).nullable(),
+});
 const payloadSchema = z
   .object({
     targetUserId: z.string().refine(isApiId),
@@ -83,22 +98,55 @@ export function RoleProposal({
   user,
 }: ApprovalTransport & { user: User }) {
   const [target, setTarget] = useState("");
+  const [after, setAfter] = useState("0");
   const [operation, setOperation] = useState<Operation>("ASSIGN_ROLE");
   const [role, setRole] = useState<Role>("OPERATIONS");
   const [reason, setReason] = useState("");
   const [review, setReview] = useState<RoleRequest>();
   const navigate = useNavigate();
   const query = useQueryClient();
+  const directory = useQuery({
+    queryKey: ["staff-v1", user.userId, "role-targets", after],
+    queryFn: async ({ signal }) => {
+      const receipt = await client.request("/admin/users", {
+        signal,
+        query: new URLSearchParams({ after, size: "20" }),
+      });
+      const parsed = directorySchema.safeParse(receipt.data);
+      if (receipt.status !== 200 || !parsed.success)
+        throw new ApiError("INVALID_RESPONSE", receipt);
+      return parsed.data;
+    },
+    staleTime: 0,
+  });
   const roleChange = operation === "ASSIGN_ROLE" || operation === "REVOKE_ROLE";
   const targetId = target.trim();
-  const valid = isApiId(targetId) && targetId !== user.userId;
+  const targets =
+    directory.data?.items.filter(
+      (item) =>
+        item.userId !== user.userId && !item.roleCodes.includes("CUSTOMER"),
+    ) ?? [];
+  const valid =
+    isApiId(targetId) &&
+    targets.some((item) => item.userId === targetId) &&
+    directory.isSuccess &&
+    !directory.isFetching;
 
   return (
     <Panel title="Đề xuất thay đổi quyền">
       <Alert
         type="info"
-        message="Dùng mã người dùng từ dữ liệu QA của lượt kiểm."
+        message="Chọn nhân viên từ danh sách được phép quản lý. Thay đổi cần người duyệt độc lập."
       />
+      {directory.isError && (
+        <Alert
+          type="error"
+          message="Không tải được danh sách nhân viên."
+          action={
+            <Button onClick={() => void directory.refetch()}>Thử lại</Button>
+          }
+        />
+      )}
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -106,13 +154,59 @@ export function RoleProposal({
         }}
       >
         <label htmlFor="role-target">Mã người dùng</label>
-        <Input
+        <select
           id="role-target"
-          inputMode="numeric"
-          maxLength={19}
           value={target}
           onChange={(event) => setTarget(event.target.value)}
-        />
+          disabled={
+            directory.isFetching || directory.isError || Boolean(review)
+          }
+          aria-busy={directory.isFetching}
+        >
+          <option value="">
+            {directory.isFetching ? "Đang tải nhân viên…" : "Chọn nhân viên"}
+          </option>
+          {targets.map((item) => (
+            <option key={item.userId} value={item.userId}>
+              {item.userId} · {item.roleCodes.join(", ") || "Chưa gán vai trò"}
+              {item.privilegeCodes.length ? " · CHECKER" : ""}
+            </option>
+          ))}
+        </select>
+        <div>
+          <Button
+            disabled={
+              after === "0" ||
+              directory.isFetching ||
+              directory.isError ||
+              Boolean(review)
+            }
+            onClick={() => {
+              setTarget("");
+              setAfter("0");
+            }}
+          >
+            Về đầu danh sách
+          </Button>
+          <Button
+            disabled={
+              !directory.data?.hasMore ||
+              directory.isError ||
+              !directory.data.nextAfter ||
+              directory.isFetching ||
+              Boolean(review)
+            }
+            onClick={() => {
+              const next = directory.data?.nextAfter;
+              if (next) {
+                setTarget("");
+                setAfter(next);
+              }
+            }}
+          >
+            Nhân viên tiếp theo
+          </Button>
+        </div>
         <label htmlFor="role-operation">Thao tác</label>
         <select
           id="role-operation"
@@ -137,11 +231,13 @@ export function RoleProposal({
                 setRole(roleCodeSchema.parse(event.target.value))
               }
             >
-              {roleCodes.map((value) => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
+              {roleCodes
+                .filter((value) => value !== "CUSTOMER")
+                .map((value) => (
+                  <option key={value} value={value}>
+                    {value}
+                  </option>
+                ))}
             </select>
           </>
         )}

@@ -90,3 +90,8 @@ Source tham chiếu đã được khôi phục tại digitalbanking-frontend. M�
 ## VP-14 ngày 04/12/2026
 
 Danh sách account exact-ID mở chi tiết qua getAccount tại /staff/accounts/:accountId. Dùng chung AccountDetail với customer, chỉ hiển thị mã khách, số tài khoản đã che, tiền và trạng thái. Auditor mở account nhưng không gọi GET hồ sơ. [Phiếu VP-14](../../../integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).
+
+
+## GO-LIVE — 05/12/2026
+
+GO-LIVE / DEC-GOLIVE-002: workspace v1 cho Operations/Admin/Auditor cùng đọc hồ sơ masked và accounts theo customerId. Form exact-ID có label và lời trợ giúp dùng mã khách hàng được cấp; không còn nội dung chờ BE/BA trong UI. Lookup phone/name không nằm trong release đầu; không mở full PII. Nguồn: feature-policy.ts, V1StaffWorkspace.tsx và V31; FE-GOLIVE giữ evidence mới.

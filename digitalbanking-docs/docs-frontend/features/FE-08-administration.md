@@ -99,3 +99,8 @@ QA v1 dùng cờ VITE_QA_ROLE_EXACT_ID trên dev để nhập ID tổng hợp, x
 FINAL v1: Admin có Vận hành dữ liệu, đề nghị PLACE/RELEASE legal hold, reason/scope allowlist, shared idempotency/OTP dialog; checker khác maker duyệt ở detail. Hiển thị hold ACTIVE và chặn CTA archive, server recheck dưới lock. Policy giữ nguồn/không purge được hiển thị rõ; không có raw-PIN setup trong actual v1 route.
 
 Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].
+
+
+## GO-LIVE — 05/12/2026
+
+GO-LIVE / DEC-GOLIVE-002: /staff/roles mở ở production v1 cho Admin, không cần VITE_QA_ROLE_EXACT_ID. Target là native select từ GET /admin/users, không nhập tùy ý: keyset20, về đầu/tiếp theo, clear lựa chọn khi đổi trang, loading/error khóa submit, không self/CUSTOMER. Hiển thị ID/roles/CHECKER, không PII. Shared OTP/idempotency/maker-checker giữ nguyên; snapshot stale vẫn do server kiểm version. Không mở v2 preview writes.

@@ -37,7 +37,7 @@ describe("single-bank read display policy", () => {
   it.each([
     ["OPERATIONS", true, true],
     ["ADMIN", true, true],
-    ["AUDITOR", false, true],
+    ["AUDITOR", true, true],
   ] as const)(
     "maps %s to profile=%s and accounts=%s",
     (role, profile, accounts) => {
