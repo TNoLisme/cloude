@@ -64,6 +64,8 @@ public class SecurityAccessDeniedAuditor {
     private static final Pattern APPROVAL_DETAIL = Pattern.compile("/api/v1/admin/approvals/([^/]+)");
     private static final Pattern AUDIT_DETAIL = Pattern.compile("/api/v1/audit/([^/]+)");
     private static final Pattern FRAUD_REVIEW = Pattern.compile("/api/v1/fraud-flags/([^/]+)/review");
+    private static final Pattern ADMIN_WRITE = Pattern.compile(
+            "/api/v1/admin/(?:limits|roles)(?:/([^/]+)/approve)?");
 
     private final MeterRegistry meterRegistry;
     private final ApplicationEventPublisher events;
@@ -159,6 +161,10 @@ public class SecurityAccessDeniedAuditor {
 
     private static String[] durableTarget(String method, String path) {
         if ("POST".equals(method)) {
+            var adminWrite = ADMIN_WRITE.matcher(path);
+            if (adminWrite.matches()) {
+                return new String[] {"APPROVAL_REQUEST", safeId(adminWrite.group(1))};
+            }
             var fraudReview = FRAUD_REVIEW.matcher(path);
             return fraudReview.matches() ? new String[] {"FRAUD_FLAG", safeId(fraudReview.group(1))} : null;
         }
@@ -193,7 +199,7 @@ public class SecurityAccessDeniedAuditor {
     }
 
     private static String safeId(String segment) {
-        return segment.matches("[1-9][0-9]{0,18}") ? segment : null;
+        return segment != null && segment.matches("[1-9][0-9]{0,18}") ? segment : null;
     }
 
     private static String rolesOf(Set<String> authorities) {

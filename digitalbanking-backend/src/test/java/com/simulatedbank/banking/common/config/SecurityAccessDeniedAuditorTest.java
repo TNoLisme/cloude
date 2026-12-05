@@ -13,11 +13,14 @@ import com.simulatedbank.banking.common.context.RequestContext;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import java.util.Set;
 import java.util.Map;
+import java.util.ArrayList;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.slf4j.LoggerFactory;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -124,6 +127,35 @@ class SecurityAccessDeniedAuditorTest {
         });
         assertThat(registry.counter("security.audit.events", "action", "SECURITY_ACCESS_DENIED",
                 "outcome", "REJECTED", "entity_type", "APPROVAL_REQUEST").count()).isEqualTo(1.0);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/api/v1/admin/limits", "/api/v1/admin/roles",
+            "/api/v1/admin/limits/7001/approve", "/api/v1/admin/roles/7001/approve"})
+    void adminWriteDenialPublishesDurableC3Metadata(String path) {
+        var events = new ArrayList<Object>();
+        new SecurityAccessDeniedAuditor(registry, events::add).onAuthorizationDenied(
+                denial("POST", path, new SessionAuthenticator.Session("501", null,
+                        Set.of("ROLE_CUSTOMER"), "a".repeat(64))));
+
+        assertThat(events).singleElement().isInstanceOfSatisfying(ReadAccessDenied.class, event -> {
+            assertThat(event.actorUserId()).isEqualTo(501);
+            assertThat(event.entityType()).isEqualTo("APPROVAL_REQUEST");
+            assertThat(event.entityId()).isEqualTo(path.endsWith("/approve") ? "7001" : null);
+            assertThat(event.correlationId()).isEqualTo("adm-denied-correlation");
+        });
+    }
+
+    @Test
+    void adminWriteAuditPublisherFailureKeepsDenialAndRecordsFallback() {
+        var auditor = new SecurityAccessDeniedAuditor(registry, event -> {
+            throw new IllegalStateException("Synthetic audit provider failure");
+        });
+        assertThatCode(() -> auditor.onAuthorizationDenied(denial("POST", "/api/v1/admin/roles",
+                new SessionAuthenticator.Session("501", null, Set.of("ROLE_CUSTOMER"), "a".repeat(64)))))
+                .doesNotThrowAnyException();
+        assertThat(registry.counter("security.audit.failures", "action", "SECURITY_ACCESS_DENIED",
+                "outcome", "WRITE_FAILED").count()).isEqualTo(1);
     }
 
     @Test

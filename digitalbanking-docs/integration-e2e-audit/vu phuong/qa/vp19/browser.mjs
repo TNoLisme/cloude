@@ -148,7 +148,21 @@ try {
     ["Từ thời điểm (giờ Việt Nam)", from], ["Đến thời điểm (giờ Việt Nam, không bao gồm)", to]]) {
     await page.getByLabel(label, { exact: true }).fill(value);
   }
-  const search = () => Promise.all([wait(page, "/audit"), page.getByRole("button", { name: "Tra cứu", exact: true }).click()]);
+  const search = async () => {
+    const expected = {};
+    for (const [key, label] of [["reference", "Reference"], ["correlationId", "Correlation ID"],
+      ["actorUserId", "Mã người thực hiện"], ["action", "Hành động"]]) {
+      expected[key] = (await page.getByLabel(label, { exact: true }).inputValue()).trim();
+    }
+    return Promise.all([
+      page.waitForResponse(response => {
+        const url = new URL(response.url());
+        return url.pathname === prefix + "/audit" && response.request().method() === "GET"
+          && Object.entries(expected).every(([key, value]) => (url.searchParams.get(key) ?? "") === value);
+      }),
+      page.getByRole("button", { name: "Tra cứu", exact: true }).click()
+    ]);
+  };
   const [list] = await search();
   assert.equal(list.status(), 200);
   const record = (await list.json()).items[0];
