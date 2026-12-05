@@ -1059,3 +1059,11 @@ DEC-GOLIVE-009/native proof: Ant Design button selector .ant-btn:not(:disabled):
 
 
 DEC-GOLIVE-009/dialog lifecycle: shared ApprovalActionDialog restore opener sau conditional unmount (khi connected/enabled, không cạnh tranh với dialog mới/khác). Không dựa afterClose của Modal đã bị unmount; giữ AbortController cleanup và không đổi OTP/key/unknown-outcome guard. RTL phải chuyển focus vào Cancel trước đóng để tái hiện đúng native, không nhận trigger còn focus sẵn là proof.
+
+### DEC-GOLIVE-007 — bổ sung quyền push, 05/12/2026
+
+Người điều hành yêu cầu trong chat: “Chạy tiếp, chạy xong nhớ push lên remote bằng cái plugin tôi cài cho bạn, tôi có việc bận nên không thể nhập mật khẩu hay gì được đâu”. Sau khi mọi gate cuối đạt và tài liệu/evidence được commit, được push nhánh `audit-E2E` lên `TNoLisme/cloude`; không force-push, không merge/deploy hoặc thay nhánh `dev2`. Ưu tiên plugin đã kết nối; nếu phiên không có capability/plugin được kết nối, chỉ dùng credential sẵn có qua phương thức không tương tác khi hoạt động, báo rõ phương thức và kết quả thực tế. Không yêu cầu mật khẩu/OTP/token trong chat hoặc ghi chúng vào tài liệu/log. Nếu không có quyền xác thực sẵn, giữ commit local và báo phần push chưa thực hiện, không gọi đó là lỗi ứng dụng hoặc làm giả bằng chứng remote.
+
+### DEC-GOLIVE-007 — người điều hành tự push, 05/12/2026
+
+Người điều hành đổi chỉ đạo trong chat: “commit đi tôi tự push”. Codex hoàn tất gate/tài liệu và commit local nhánh `audit-E2E`; không push, merge hoặc deploy. Chỉ đạo này thay yêu cầu Codex push trước đó. Việc kiểm tra kết nối/plugin/GitHub Desktop trước đó chỉ là chuẩn bị; chưa có remote write. Giữ URL origin và nhánh/worktree dữ liệu của người dùng.

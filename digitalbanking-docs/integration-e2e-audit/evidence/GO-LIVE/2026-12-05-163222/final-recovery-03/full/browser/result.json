@@ -1,0 +1,142 @@
+{
+  "chrome": "158.0.8127.108",
+  "assertions": [
+    {
+      "id": "OTP challenge from real backend",
+      "status": "Pass"
+    },
+    {
+      "id": "Login session created",
+      "status": "Pass"
+    },
+    {
+      "id": "Recipient resolved",
+      "status": "Pass"
+    },
+    {
+      "id": "Unknown retains generic warning",
+      "status": "Pass"
+    },
+    {
+      "id": "Reload never resends original intent",
+      "status": "Pass"
+    },
+    {
+      "id": "Reload drops in-memory reference",
+      "status": "Pass"
+    },
+    {
+      "id": "Manual lookup after restart returns durable terminal",
+      "status": "Pass"
+    },
+    {
+      "id": "Lost binding cannot automatically clear generic flag",
+      "status": "Pass"
+    },
+    {
+      "id": "No automatic POST during reconciliation",
+      "status": "Pass"
+    },
+    {
+      "id": "MSW disabled",
+      "status": "Pass"
+    }
+  ],
+  "network": [
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlation": "33d844b5-09e9-4b0a-9d4d-1fe36e75d8bd",
+      "requestId": "e2329a29-b6d1-417c-9f18-b041c803ee61",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlation": "1c4fe49a-246a-4681-959f-6a51d8e5266e",
+      "requestId": "ace54ac1-cbdb-40d9-8971-f2bd6fc6fc82",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlation": "f19051b0-cf6a-4091-9eca-1700d7a1b5f2",
+      "requestId": "e6c30118-7884-43e5-a0d7-cfa503b884a6",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "7676ac61-0105-4735-893b-8df66c636983",
+      "requestId": "d9f63847-de97-4a97-847f-78554b4d7d65",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "c02b3a24-2d79-456a-ba2b-81ab3fb82c3b",
+      "requestId": "e1305592-d726-47de-8804-b546ec988e6d",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlation": "ad7412b0-476d-4746-a486-8c74e6ef551b",
+      "requestId": "9a47dff7-c660-4058-bb3e-25925c908ff5",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 200,
+      "correlation": "637795f7-22b0-4ec7-896d-87b4ed2c42f0",
+      "requestId": "1cdf58dc-b15d-44a4-b84f-b085d61d1fbd",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/transfers",
+      "status": 500,
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "9a3d3c9b-55ef-4cff-aa97-6739d2d8dc3d",
+      "requestId": "d04be844-b3e8-4856-9e42-cb0c58d0a4de",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "8cd69ba9-8533-4614-ba52-44836776920b",
+      "requestId": "daac6fa4-5fc4-4a20-8b9d-79760ad08482",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "6a342cab-9597-44f3-b515-230bf7d3b680",
+      "requestId": "731b2762-46ff-4068-8024-9225c7e98bf9",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/transfers/TXN95770156IZL4YMGZI8P2",
+      "status": 200,
+      "correlation": "0310f57d-bc4e-407b-9e0d-787c39859f7e",
+      "requestId": "e1bf3e14-d836-4349-8873-aa2aead20a6c",
+      "fromServiceWorker": false
+    }
+  ],
+  "status": "Completed"
+}

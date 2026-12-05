@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.AdminIdempotencyPostgreSqlIntegrationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:18:55.746Z" hostname="MacBook-Pro-3.local" time="0.355" originalXmlSha256="6f8c9b664685940a93674c45085e9671ab47e9f18464b031e46cf51521c5fd1b">
+  <testcase name="expiredInProgressRecordIsRetainedAndStillBlocksExecution()" classname="com.simulatedbank.banking.admin.AdminIdempotencyPostgreSqlIntegrationTest" time="0.025" />
+  <testcase name="responsePersistenceFailureRollsBackApprovalAndClaimThenSameKeyRetries()" classname="com.simulatedbank.banking.admin.AdminIdempotencyPostgreSqlIntegrationTest" time="0.028" />
+  <testcase name="claimCompleteThenReplayConflictAndInProgress()" classname="com.simulatedbank.banking.admin.AdminIdempotencyPostgreSqlIntegrationTest" time="0.019" />
+  <testcase name="concurrentClaimsHaveExactlyOneWinner()" classname="com.simulatedbank.banking.admin.AdminIdempotencyPostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="winnerRollbackReleasesTheKeyToTheBlockedConcurrentRequest()" classname="com.simulatedbank.banking.admin.AdminIdempotencyPostgreSqlIntegrationTest" time="0.218" />
+  <testcase name="databaseRejectsUnsafeIdempotencyStates()" classname="com.simulatedbank.banking.admin.AdminIdempotencyPostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="purgeDeletesOnlyTerminalExpiredRecords()" classname="com.simulatedbank.banking.admin.AdminIdempotencyPostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="sameKeyIsIsolatedByActorOperationAndResource()" classname="com.simulatedbank.banking.admin.AdminIdempotencyPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="completionExtendsExpiryFromCompletionTime()" classname="com.simulatedbank.banking.admin.AdminIdempotencyPostgreSqlIntegrationTest" time="0.014" />
+  </testsuite>

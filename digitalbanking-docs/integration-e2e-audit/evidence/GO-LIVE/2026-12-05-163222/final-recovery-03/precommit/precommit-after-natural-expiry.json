@@ -1,0 +1,94 @@
+{
+  "dbAt": "2026-12-05T14:36:36.282831+00:00",
+  "audit": [
+    {
+      "actor": "USER",
+      "action": "TRANSFER_CREATED",
+      "correlation": "vp09-precommit-0928bffc23"
+    }
+  ],
+  "trace": [
+    {
+      "at": "2026-12-05T14:34:24.546592+00:00",
+      "id": 1,
+      "pid": 79,
+      "count": 0,
+      "epoch": 0,
+      "owner": null,
+      "state": "IDLE",
+      "client": "192.168.192.4/32",
+      "status": "PENDING",
+      "correlation": "vp09-precommit-0928bffc23"
+    },
+    {
+      "at": "2026-12-05T14:34:24.550299+00:00",
+      "id": 1,
+      "pid": 79,
+      "count": 0,
+      "epoch": 0,
+      "owner": null,
+      "state": "IDLE",
+      "client": "192.168.192.4/32",
+      "status": "PENDING",
+      "correlation": "vp09-precommit-0928bffc23"
+    },
+    {
+      "at": "2026-12-05T14:34:24.561067+00:00",
+      "id": 1,
+      "pid": 79,
+      "count": 0,
+      "epoch": 1,
+      "owner": "HTTP",
+      "state": "CLAIMED",
+      "client": "192.168.192.4/32",
+      "status": "PENDING",
+      "correlation": "vp09-precommit-0928bffc23"
+    },
+    {
+      "at": "2026-12-05T14:36:36.164276+00:00",
+      "id": 1,
+      "pid": 116,
+      "count": 0,
+      "epoch": 1,
+      "owner": null,
+      "state": "MANUAL",
+      "client": "192.168.192.5/32",
+      "status": "PENDING",
+      "correlation": "vp09-precommit-0928bffc23"
+    }
+  ],
+  "usage": [],
+  "ledger": [],
+  "outbox": 0,
+  "accounts": [
+    {
+      "account_id": 1,
+      "ledger_balance": "50000000.00",
+      "available_balance": "50000000.00"
+    },
+    {
+      "account_id": 2,
+      "ledger_balance": "0.00",
+      "available_balance": "0.00"
+    }
+  ],
+  "movement": 0,
+  "transfer": {
+    "id": 1,
+    "count": 0,
+    "epoch": 1,
+    "owner": null,
+    "state": "MANUAL",
+    "status": "PENDING",
+    "reference": "TXN081845900IGW6K7UQ4ZA",
+    "leaseUntil": null
+  },
+  "idempotency": {
+    "http": null,
+    "status": "RECEIVED"
+  },
+  "reservation": {
+    "state": "PENDING",
+    "amount": "2000.00"
+  }
+}

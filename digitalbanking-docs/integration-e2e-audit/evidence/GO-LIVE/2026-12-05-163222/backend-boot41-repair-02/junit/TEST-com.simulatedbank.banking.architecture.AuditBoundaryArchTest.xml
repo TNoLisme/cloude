@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.architecture.AuditBoundaryArchTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:31:26.505Z" hostname="MacBook-Pro-3.local" time="2.664" originalXmlSha256="84bfe563d0623a5fdcb75ffdf20bceb9a83e7b8c4d45a283f06f9535cd560039">
+  <testcase name="applicationMustNotDependOnOutboundAdapters" classname="com.simulatedbank.banking.architecture.AuditBoundaryArchTest" time="2.465" />
+  <testcase name="domainMustRemainFrameworkFree" classname="com.simulatedbank.banking.architecture.AuditBoundaryArchTest" time="0.008" />
+  <testcase name="externalModulesMustNotImportAuditInternals" classname="com.simulatedbank.banking.architecture.AuditBoundaryArchTest" time="0.191" />
+  </testsuite>

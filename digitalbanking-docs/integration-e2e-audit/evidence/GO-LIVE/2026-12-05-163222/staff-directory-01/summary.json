@@ -1,0 +1,11 @@
+{
+  "exitCode": 1,
+  "total": 0,
+  "counts": {
+    "Pass": 0,
+    "Fail": 0,
+    "Skipped": 0
+  },
+  "phase": "compileTestJava failed: fixture called record-style accessor on OwnerCustomerPiiView class",
+  "collector": "Rejected stale JUnit from previous Notification run; no runtime result inferred"
+}

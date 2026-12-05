@@ -1,0 +1,20 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--tests",
+    "*GoLiveReadScopePostgreSqlIntegrationTest",
+    "--tests",
+    "*IdentitySecurityIntegrationTest",
+    "--offline",
+    "--console=plain"
+  ],
+  "startedAtUtc": "2026-12-05T09:44:00.283052+00:00",
+  "elapsedSeconds": 10.354,
+  "exitCode": 1,
+  "sourceBase": "f07f6d77606550d53eaf668e26538bc630c4924b",
+  "treeState": "dirty; this is an intermediate gate, not a release commit"
+}

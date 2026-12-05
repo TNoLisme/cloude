@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.architecture.TransferBoundaryTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:25:30.843Z" hostname="MacBook-Pro-3.local" time="1.746" originalXmlSha256="7a80cf1f39f32c4d9020a7d0cdb3bad37d51fe28e8facf1083196198c6c429b2">
+  <testcase name="ruleRejectsPrivateProviderTypesButAllowsPublicApi()" classname="com.simulatedbank.banking.transfer.architecture.TransferBoundaryTest" time="0.293" />
+  <testcase name="productionTransferDependsOnlyOnProviderPublicApis()" classname="com.simulatedbank.banking.transfer.architecture.TransferBoundaryTest" time="1.453" />
+  </testsuite>

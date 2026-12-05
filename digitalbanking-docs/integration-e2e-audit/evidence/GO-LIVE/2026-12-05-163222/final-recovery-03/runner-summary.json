@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "mode": "recovery",
+  "sourceSha": "46ec2559f8759b62b7a2f58f78bf27cde913edf5",
+  "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+  "startedAtUtc": "2026-12-05T14:27:15.367019+00:00",
+  "steps": [
+    {
+      "name": "full",
+      "command": [
+        "python3.12",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp09/run.py",
+        "/var/folders/pf/4bs1590j7w55klwx3kfg98ym0000gp/T/cloude-golive-recovery-3i2uy92x/full",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/final-recovery-03/full"
+      ],
+      "startedAtUtc": "2026-12-05T14:27:15.427689+00:00",
+      "exitCode": 0,
+      "finishedAtUtc": "2026-12-05T14:34:06.289807+00:00",
+      "rawLogSha256": "684cbbd868a90006eab3a32fe3f81c0fb8ee18ad2bea23c367bac3fda7701a9f"
+    },
+    {
+      "name": "full-cleanup",
+      "command": [
+        "python3.12",
+        "-c",
+        "import sys;sys.path.insert(0,sys.argv[1]);from stack import Stack;from pathlib import Path;Stack(Path(sys.argv[2])).down()",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp09",
+        "/var/folders/pf/4bs1590j7w55klwx3kfg98ym0000gp/T/cloude-golive-recovery-3i2uy92x/full"
+      ],
+      "startedAtUtc": "2026-12-05T14:34:06.352434+00:00",
+      "exitCode": 0,
+      "finishedAtUtc": "2026-12-05T14:34:06.670940+00:00",
+      "rawLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "full-validate",
+      "command": [
+        "python3.12",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp09/validate.py",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/final-recovery-03/full"
+      ],
+      "startedAtUtc": "2026-12-05T14:34:06.732337+00:00",
+      "exitCode": 0,
+      "finishedAtUtc": "2026-12-05T14:34:06.779331+00:00",
+      "rawLogSha256": "fb01c83efb30c3127977e4207e748a69bec90d121be9ca09938f91d712b69f49"
+    },
+    {
+      "name": "precommit",
+      "command": [
+        "python3.12",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp09/run.py",
+        "/var/folders/pf/4bs1590j7w55klwx3kfg98ym0000gp/T/cloude-golive-recovery-3i2uy92x/precommit",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/final-recovery-03/precommit",
+        "--crash-before-commit"
+      ],
+      "startedAtUtc": "2026-12-05T14:34:06.842356+00:00",
+      "exitCode": 0,
+      "finishedAtUtc": "2026-12-05T14:36:43.425274+00:00",
+      "rawLogSha256": "139f6ec59dbe312cffbaf950ecd71b67f6a5086fbcbe5788f75cbaee40515f00"
+    },
+    {
+      "name": "precommit-cleanup",
+      "command": [
+        "python3.12",
+        "-c",
+        "import sys;sys.path.insert(0,sys.argv[1]);from stack import Stack;from pathlib import Path;Stack(Path(sys.argv[2])).down()",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp09",
+        "/var/folders/pf/4bs1590j7w55klwx3kfg98ym0000gp/T/cloude-golive-recovery-3i2uy92x/precommit"
+      ],
+      "startedAtUtc": "2026-12-05T14:36:43.488876+00:00",
+      "exitCode": 0,
+      "finishedAtUtc": "2026-12-05T14:36:43.834752+00:00",
+      "rawLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "precommit-validate",
+      "command": [
+        "python3.12",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp09/validate.py",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/final-recovery-03/precommit"
+      ],
+      "startedAtUtc": "2026-12-05T14:36:43.895810+00:00",
+      "exitCode": 0,
+      "finishedAtUtc": "2026-12-05T14:36:43.936629+00:00",
+      "rawLogSha256": "d0d0b5a2aaa15c66b9f0d431442af34cb7a6e7b83a65465a1bbd352f35ae20eb"
+    }
+  ],
+  "finishedAtUtc": "2026-12-05T14:36:43.937156+00:00"
+}

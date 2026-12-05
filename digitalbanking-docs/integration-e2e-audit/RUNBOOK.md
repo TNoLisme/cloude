@@ -39,3 +39,17 @@ Kết luận theo kỳ vọng đã chốt. Ví dụ BE chạy qua HTTP nhưng UI
 - Khi chạy cả nhóm, lưu một phiếu ở `evidence/group-<số>/<RUN-ID>/run.md` với trạng thái từng task. Lượt giao riêng một task dùng `evidence/<TASK-ID>/<RUN-ID>/`. Dùng ngày giờ và SHA ngắn cho `RUN-ID`, thêm hậu tố agent khi cần tránh đè. Link từ phiếu tới ảnh, kết quả API và report đã lọc.
 - Kết thúc bằng link phiếu, các ca Pass/Fail/Blocked/Chưa chạy, phạm vi cần review và điều kiện mở lại. Agent có thể hoàn thành lượt audit sau khi lưu phát hiện và điều kiện chạy lại cho các ca bị chặn.
 - Đối chiếu mức độ theo [Test plan chung](<../docs-common/09. Test plan.md>) §9 và điều kiện [FE-TEST-03](../docs-frontend/standards/05-testing-and-acceptance.md) khi đánh giá nghiệm thu. Trạng thái review/duyệt có nguồn xác nhận thực tế.
+
+## GO-LIVE 05/12/2026 — môi trường runner và bằng chứng cuối
+
+Ứng dụng được ghim bằng application-source-manifest (bao gồm cả test/build/OpenAPI), QA bằng manifest riêng; mọi probe cuối phải dùng cùng JAR SHA256. Không lấy full gate cũ hoặc kết quả incremental làm bằng chứng release mới. Nếu chỉ sửa oracle/capture của QA sau freeze ứng dụng, giữ manifest QA cũ, commit thay đổi QA, ghi manifest mới và kiểm lại runner bị ảnh hưởng; không sửa application source/JAR rồi tiếp tục nhận các gate trước đó.
+
+VP-09 dùng Python3.12 và `requests`; tránh dùng Python hệ thống thiếu dependency hoặc cài vào môi trường global. Tạo venv ngoài repo, cài exact versions từ `evidence/GO-LIVE/2026-12-05-163222/qa-python-tools.txt`, đặt bin của venv trước Python hệ thống trong PATH của riêng lệnh chạy. Danh sách này là tooling QA, không phải dependency ứng dụng. JDK21, Node22/pnpm10, Docker và Playwright/axe theo README từng runner vẫn cần được cài sẵn.
+
+Trên macOS, có thể bọc pipeline dài bằng `caffeinate -i <lệnh QA>` để ngăn idle sleep trong vòng đời lệnh, không sửa power settings lâu dài. Nếu host ngủ làm session hết hạn/timers bị gián đoạn, giữ lượt Fail và power/HTTP timestamp đã sanitize, rồi chạy mới từ đầu với assertion/session/lease/scheduler cũ. Không nới TTL/timeout, tự login lại giữa replay hoặc patch dữ liệu để biến lỗi môi trường thành Pass.
+
+Chỉ chạy một stack dùng fixed ports tại một thời điểm; lượt20RPS600s chạy sau các workload kiểm thử khác. Giữ metric/counter, observed HTTP code và đối soát sau tải. Kiểm C1/C2/C3 tại Audit/DB và invariants tiền ở write-owner, không suy từ HTTP status đơn thuần. Mock provider thiếu chỉ ở kiểm thử module độc lập theo Modules contract; E2E dùng provider thật với dữ liệu synthetic.
+
+Native200% dùng Chrome tabs zoom API trên profile/tab QA riêng. Ảnh Playwright có thể bị cắt do clip CSSpx ở mức zoom này; kiểm media query/bounding box và dùng stable unclipped CDP surface để review ảnh. Chờ finite animation kết thúc/opacity1 trước capture/axe; không bỏ rule hoặc patch DOM. Incomplete phải được phân loại rõ, không gọi0violations là whole-WCAG/human sign-off.
+
+Raw log/config/OTP/cookie/key ở private state ngoài Git. Gói công khai chỉ chứa quan sát/ảnh synthetic, JUnit đã sanitize, manifest/hash, matrix và validator. Cleanup đúng project task; giữ volume QA và không prune tài nguyên khác. Chỉ commit/push theo quyền hiện hành trong chat; chỉ đạo mới “commit đi tôi tự push” có ưu tiên hơn yêu cầu push cũ.

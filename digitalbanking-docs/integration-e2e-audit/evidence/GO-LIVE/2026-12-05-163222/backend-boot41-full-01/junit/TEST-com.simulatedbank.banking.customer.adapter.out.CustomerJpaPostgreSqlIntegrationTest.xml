@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.customer.adapter.out.CustomerJpaPostgreSqlIntegrationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:14:08.323Z" hostname="MacBook-Pro-3.local" time="0.135" originalXmlSha256="cddd75962628a960fafac4b3b73a300890dcdddbda71085dcefb3f159c161f0c">
+  <testcase name="databaseAllowsOnlyOneOfTwoConcurrentCustomersForSameUser()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerJpaPostgreSqlIntegrationTest" time="0.049" />
+  <testcase name="duplicateUserFailsOnFlushAndRollsBackSecondInsert()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerJpaPostgreSqlIntegrationTest" time="0.028" />
+  <testcase name="returnsEmptyForMissingCustomerByIdAndUserId()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerJpaPostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="persistsAndRetrievesAllApprovedMappings()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerJpaPostgreSqlIntegrationTest" time="0.017" />
+  <testcase name="preservesInactiveStatusWithoutTreatingCustomerAsMissingOrActive()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerJpaPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="permitsNullableContactCiphertextAndRejectsMissingRequiredName()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerJpaPostgreSqlIntegrationTest" time="0.013" />
+  </testsuite>

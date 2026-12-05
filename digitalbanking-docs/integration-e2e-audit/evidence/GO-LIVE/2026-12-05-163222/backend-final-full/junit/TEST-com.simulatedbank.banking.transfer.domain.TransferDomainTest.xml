@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.domain.TransferDomainTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:31:42.393Z" hostname="MacBook-Pro-3.local" time="0.003" originalXmlSha256="ab1847b69d67b54941195b8247a040e026f16c5a80b32a756f3cd96d68bf499b">
+  <testcase name="onlyPendingCanReachTerminalAndTerminalContainsRequiredData()" classname="com.simulatedbank.banking.transfer.domain.TransferDomainTest" time="0.001" />
+  <testcase name="idempotencyCanReachTerminalWithOrWithoutTransientMarker()" classname="com.simulatedbank.banking.transfer.domain.TransferDomainTest" time="0.0" />
+  <testcase name="terminalDataAndPrimaryClockRegressionAreRejected()" classname="com.simulatedbank.banking.transfer.domain.TransferDomainTest" time="0.001" />
+  <testcase name="amountIsExactAndFitsDatabasePrecisionWithoutRounding()" classname="com.simulatedbank.banking.transfer.domain.TransferDomainTest" time="0.0" />
+  <testcase name="identityRequiresValidIdsReferenceAndDifferentAccounts()" classname="com.simulatedbank.banking.transfer.domain.TransferDomainTest" time="0.001" />
+  </testsuite>

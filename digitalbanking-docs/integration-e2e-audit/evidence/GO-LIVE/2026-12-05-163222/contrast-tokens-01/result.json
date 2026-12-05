@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "scope": "Static semantic token pairs, not whole-page WCAG conformance; computed/native browser evidence pending",
+  "formula": "WCAG relative sRGB luminance (L1+0.05)/(L2+0.05), compare unrounded",
+  "checks": [
+    {
+      "kind": "secondary text",
+      "background": "#FFFFFF",
+      "before": {
+        "color": "#65768A",
+        "ratio": 4.654555231731321
+      },
+      "after": {
+        "color": "#5C6C80",
+        "ratio": 5.368386848245948
+      },
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "kind": "secondary text/layout",
+      "background": "#F5F7FA",
+      "before": {
+        "color": "#65768A",
+        "ratio": 4.336987497280443
+      },
+      "after": {
+        "color": "#5C6C80",
+        "ratio": 5.002116310208049
+      },
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "kind": "table header",
+      "background": "#F7F9FC",
+      "before": {
+        "color": "#65768A",
+        "ratio": 4.41312989522413
+      },
+      "after": {
+        "color": "#5C6C80",
+        "ratio": 5.089936053956744
+      },
+      "minimum": 4.5,
+      "status": "PASS"
+    },
+    {
+      "kind": "focus outline",
+      "background": "#FFFFFF",
+      "before": {
+        "color": "#8CB4E4",
+        "ratio": 2.150784241228665
+      },
+      "after": {
+        "color": "#2868B2",
+        "ratio": 5.655469480453083
+      },
+      "minimum": 3,
+      "status": "PASS"
+    },
+    {
+      "kind": "focus outline/layout",
+      "background": "#F5F7FA",
+      "before": {
+        "color": "#8CB4E4",
+        "ratio": 2.0040420403577177
+      },
+      "after": {
+        "color": "#2868B2",
+        "ratio": 5.269612069648329
+      },
+      "minimum": 3,
+      "status": "PASS"
+    }
+  ]
+}

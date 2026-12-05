@@ -1,0 +1,7 @@
+{
+  "applicationFrozenRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+  "toolSha256": "235305e906b03b068f0c6aee2a6a8383b3dbd4c8408c561c74c77b2cf27f0dc7",
+  "base": "qa/vp30/browser.mjs",
+  "change": "Same business assertions plus native media-query and enabled-control horizontal bounds, screenshot diagnostics; surface variant adds unclipped CDP capture without viewport/DOM mutation",
+  "applicationChanged": false
+}

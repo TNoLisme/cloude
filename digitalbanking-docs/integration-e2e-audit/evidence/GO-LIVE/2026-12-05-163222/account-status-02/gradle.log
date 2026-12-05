@@ -1,0 +1,14 @@
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :resolveMainClassName
+> Task :bootJar
+> Task :compileTestJava
+> Task :processTestResources UP-TO-DATE
+> Task :testClasses
+> Task :test
+> Task :test
+> Task :test FAILED
+FAILURE: Build failed with an exception.
+Execution failed for task ':test'.
+BUILD FAILED in 44s

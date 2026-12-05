@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:14:25.581Z" hostname="MacBook-Pro-3.local" time="0.005" originalXmlSha256="85ec0ad742a456709224cfdffc1baaa6d794299f60cd3c0738b40bca0acf98f7">
+  <testcase name="Review notes with raw credentials or sensitive PII are rejected" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.001" />
+  <testcase name="Review notes longer than 500 characters are rejected" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  <testcase name="Reviewing terminal status &quot;ALLOWED&quot; throws 409 FRAUD_FLAG_ALREADY_CLOSED" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  <testcase name="Reviewing terminal status &quot;BLOCKED&quot; throws 409 FRAUD_FLAG_ALREADY_CLOSED" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  <testcase name="Reviewing terminal status &quot;CLOSED&quot; throws 409 FRAUD_FLAG_ALREADY_CLOSED" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  <testcase name="Reviewing OPEN or UNDER_REVIEW flag succeeds" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  <testcase name="Decision &quot;ALLOW&quot; maps to target FlagStatus &quot;ALLOWED&quot;" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  <testcase name="Decision &quot;BLOCK&quot; maps to target FlagStatus &quot;BLOCKED&quot;" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.001" />
+  <testcase name="Decision &quot;ESCALATE&quot; maps to target FlagStatus &quot;UNDER_REVIEW&quot;" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  <testcase name="Decision &quot;CLOSE&quot; maps to target FlagStatus &quot;CLOSED&quot;" classname="com.simulatedbank.banking.fraud.domain.ReviewStateTransitionTest" time="0.0" />
+  </testsuite>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.GoLiveReadScopePostgreSqlIntegrationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T10:02:08.844Z" hostname="MacBook-Pro-3.local" time="0.84" originalXmlSha256="4727e251e142dbc1172bab3900394047d47fb2e6cf642f9ecb2fa3ad4f9cd906">
+  <testcase name="unknownUsernameAuditUsesFullDigestAndCanBeLookedUpWithoutRawUsername()" classname="com.simulatedbank.banking.integration.GoLiveReadScopePostgreSqlIntegrationTest" time="0.303" />
+  <testcase name="auditorCanReadOnlyMaskedCustomerByExactIdWithRealAuthorityProvider()" classname="com.simulatedbank.banking.integration.GoLiveReadScopePostgreSqlIntegrationTest" time="0.094" />
+  <testcase name="directoryValidatesBoundsWithoutWideningScope()" classname="com.simulatedbank.banking.integration.GoLiveReadScopePostgreSqlIntegrationTest" time="0.086" />
+  <testcase name="directoryIsKeysetBoundedAndExcludesSelfCustomersDisabledAndMixedRoles()" classname="com.simulatedbank.banking.integration.GoLiveReadScopePostgreSqlIntegrationTest" time="0.199" />
+  <testcase name="directoryRejectsEveryNonAdminRoleAndPersistsDenial()" classname="com.simulatedbank.banking.integration.GoLiveReadScopePostgreSqlIntegrationTest" time="0.154" />
+  </testsuite>

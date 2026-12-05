@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:25:18.103Z" hostname="MacBook-Pro-3.local" time="0.077" originalXmlSha256="660aef751aed254f00f172491ee6ee8873674c4dff263d701a0c77c6c6020045">
+  <testcase name="disabledRoleHasNeitherRoleNorPermissionGrants()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.02" />
+  <testcase name="customerCannotAcquireStaffRolesPermissionsOrChecker()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="staffCannotAcquireCustomerRoleOrSelfServicePermissions()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.006" />
+  <testcase name="disabledPermissionIsExcludedWhileOtherActiveGrantsRemain()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.005" />
+  <testcase name="authenticatorUsesFreshDatabaseGrantsNotForgedSecurityContextClaims()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="revokedCheckerPrivilegeIsExcludedAndSnapshotRefreshes()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.006" />
+  <testcase name="crossTypePermissionMappingsDoNotBypassSegregation()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.006" />
+  <testcase name="missingUserAndUserWithoutRolesDefaultDeny()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.004" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.004" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.004" />
+  </testsuite>

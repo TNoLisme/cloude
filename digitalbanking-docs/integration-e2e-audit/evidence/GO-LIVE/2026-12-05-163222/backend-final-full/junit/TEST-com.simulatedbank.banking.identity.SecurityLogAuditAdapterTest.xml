@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.SecurityLogAuditAdapterTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:25:22.269Z" hostname="MacBook-Pro-3.local" time="0.009" originalXmlSha256="e7314c0a3f00085718a07b0883a6123028a563301e821d8062b611faabf25dbb">
+  <testcase name="sensitiveDetailIsRedactedBeforeLogging()" classname="com.simulatedbank.banking.identity.SecurityLogAuditAdapterTest" time="0.002" />
+  <testcase name="successfulEventEmitsSecurityLogAndSuccessMetric()" classname="com.simulatedbank.banking.identity.SecurityLogAuditAdapterTest" time="0.001" />
+  <testcase name="c2WriteFailurePropagatesSoTheCallerTransactionRollsBack()" classname="com.simulatedbank.banking.identity.SecurityLogAuditAdapterTest" time="0.001" />
+  <testcase name="c3FailureIsSwallowedWithFallbackLogAndFailureMetric()" classname="com.simulatedbank.banking.identity.SecurityLogAuditAdapterTest" time="0.001" />
+  <testcase name="metricsInfrastructureFailureDoesNotRemoveTheSecurityLogEvidence()" classname="com.simulatedbank.banking.identity.SecurityLogAuditAdapterTest" time="0.003" />
+  </testsuite>

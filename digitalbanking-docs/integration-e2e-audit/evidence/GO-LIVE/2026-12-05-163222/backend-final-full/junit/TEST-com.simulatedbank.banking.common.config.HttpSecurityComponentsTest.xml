@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:21:00.589Z" hostname="MacBook-Pro-3.local" time="0.174" originalXmlSha256="5c0e9b5590877118a0bb02cdf9a0c2c87765a2c178c86ebb44d96d78009ffc27">
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.026" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.008" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.007" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.007" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.008" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.009" />
+  <testcase name="sessionSnapshotIsImmutableAndRedactsSecurityState()" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.001" />
+  <testcase name="bodyLimitChecksUnknownAndMisreportedLengthWithoutPassingExcessiveDataDownstream()" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.007" />
+  <testcase name="rateLimiterMakesConcurrentQuotaAtomicAndReclaimsExpiredCapacity()" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.019" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.008" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.01" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.009" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.009" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.008" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.008" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.008" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.009" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.008" />
+  </testsuite>

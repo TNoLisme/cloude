@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest" tests="6" skipped="0" failures="6" errors="0" timestamp="2026-12-05T10:53:37.790Z" hostname="MacBook-Pro-3.local" time="4.546" originalXmlSha256="6c85ef7874644a004ee8d5671957dc8ec720ba186445b5209a84e4acd47ee044">
+  <testcase name="staleAndAbaSnapshotsCannotApply()" classname="com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest" time="1.538">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest.propose(AccountStatusLifecyclePostgreSqlIntegrationTest.java:201)
+	at app//com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest.staleAndAbaSnapshotsCannotApply(AccountStatusLifecyclePostgreSqlIntegrationTest.java:330)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="auditFailureRollsBackProofApprovalStatusAndIdempotencyThenSameProofRetries()" classname="com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest" time="0.635">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest.propose(AccountStatusLifecyclePostgreSqlIntegrationTest.java:201)
+	at app//com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest.auditFailureRollsBackProofApprovalStatusAndIdempotencyThenSameProofRetries(AccountStatusLifecyclePostgreSqlIntegrationTest.java:345)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="independentCheckerAppliesLockUnlockCloseWithExactlyOneC2PerChange()" classname="com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest" time="0.623">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest.propose(AccountStatusLifecyclePostgreSqlIntegrationTest.java:201)
+	at app//com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest.independentCheckerAppliesLockUnlockCloseWithExactlyOneC2PerChange(AccountStatusLifecyclePostgreSqlIntegrationTest.java:253)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="noOpAndFundedCloseRejectedButFundedLockPreservesMoney()" classname="com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest" time="0.566">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest.propose(AccountStatusLifecyclePostgreSqlIntegrationTest.java:201)
+	at app//com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest.noOpAndFundedCloseRejectedButFundedLockPreservesMoney(AccountStatusLifecyclePostgreSqlIntegrationTest.java:303)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="rejectionAndMakerCheckerRoleCsrfBoundaries()" classname="com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest" time="0.591">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest.propose(AccountStatusLifecyclePostgreSqlIntegrationTest.java:201)
+	at app//com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest.rejectionAndMakerCheckerRoleCsrfBoundaries(AccountStatusLifecyclePostgreSqlIntegrationTest.java:384)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="balanceChangeWhileDecisionWaitsOnSameMoneyRowPreventsClosure()" classname="com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest" time="0.588">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest.propose(AccountStatusLifecyclePostgreSqlIntegrationTest.java:201)
+	at app//com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest.balanceChangeWhileDecisionWaitsOnSameMoneyRowPreventsClosure(AccountStatusLifecyclePostgreSqlIntegrationTest.java:434)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  </testsuite>

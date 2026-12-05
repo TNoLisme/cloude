@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.adapter.inbound.TransferApiContractTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:25:30.094Z" hostname="MacBook-Pro-3.local" time="0.079" originalXmlSha256="5091c45feb5e7f690fc5d893109aa1f8cc9f4867e3a34b772d31be7d675ec111">
+  <testcase name="getDetailBodyMatchesTransferDetailSchemaIncludingFraudFlags()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferApiContractTest" time="0.023" />
+  <testcase name="transferResponseRequiredFieldsMatchContract()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferApiContractTest" time="0.012" />
+  <testcase name="postFailedBodyCarriesContractOutcomeExtensions()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferApiContractTest" time="0.016" />
+  <testcase name="validationProblemMatchesProblemSchemaAndCatalog()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferApiContractTest" time="0.014" />
+  <testcase name="postCompletedBodyMatchesTransferResponseSchema()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferApiContractTest" time="0.014" />
+  </testsuite>

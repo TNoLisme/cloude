@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.IdentityAuthPerformanceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:36:41.800Z" hostname="MacBook-Pro-3.local" time="67.354" originalXmlSha256="aff1fc85ff7af18350fc29dd342e736222d2ff7218bbe5cd8131c79b095c0087">
+  <testcase name="scenarioA_baselineSingleUserLoginFlow()" classname="com.simulatedbank.banking.identity.IdentityAuthPerformanceTest" time="33.078" />
+  <testcase name="scenarioB_repeatedTokenValidationSequential()" classname="com.simulatedbank.banking.identity.IdentityAuthPerformanceTest" time="5.001" />
+  <testcase name="scenarioC_tokenValidationConcurrent()" classname="com.simulatedbank.banking.identity.IdentityAuthPerformanceTest" time="4.799" />
+  <testcase name="scenarioD_moderateConcurrentLogin()" classname="com.simulatedbank.banking.identity.IdentityAuthPerformanceTest" time="10.659" />
+  <testcase name="scenarioE_mfaOtpVerificationControlledLoad()" classname="com.simulatedbank.banking.identity.IdentityAuthPerformanceTest" time="13.816" />
+  </testsuite>

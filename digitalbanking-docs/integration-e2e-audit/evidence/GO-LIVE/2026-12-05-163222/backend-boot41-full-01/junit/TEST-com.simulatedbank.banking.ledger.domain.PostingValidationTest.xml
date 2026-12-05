@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.ledger.domain.PostingValidationTest" tests="49" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:22:35.670Z" hostname="MacBook-Pro-3.local" time="0.022" originalXmlSha256="03e2ecc6935f2fa164dac3b36eab78ed136b5a7db06e40556cf01a28debdf90f">
+  <testcase name="buildsDebitAndCreditDraftsWithCorrectSidesAndSeq()" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="rejectsSameSourceAndDestination()" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.001" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.001" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.001" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="acceptsValidCommandAndNormalizesMoneyToScaleTwo()" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="comparesEqualMoneyByValueNotScale()" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  </testsuite>

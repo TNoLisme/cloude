@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "checkedAtUtc": "2026-12-05T14:51:37.044196+00:00",
+  "ownedContainersRemaining": [],
+  "ownedNetworksRemaining": [],
+  "ownedProjectsObserved": 51,
+  "retainedOwnVolumes": 44,
+  "policy": "Only owned containers/networks are removed by each runner. QA volumes/private state retained. Unrelated VP01 and user resources untouched; no global prune."
+}

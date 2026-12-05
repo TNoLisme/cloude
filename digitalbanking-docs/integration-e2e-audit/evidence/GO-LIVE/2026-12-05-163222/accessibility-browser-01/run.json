@@ -1,0 +1,24 @@
+{
+  "status": "FAIL",
+  "startedAtUtc": "2026-12-05T11:35:55.454575+00:00",
+  "sourceSha": "28582030fdcdfa51fb0d6d3d5e8bb7f424cd1403",
+  "jarSha256": "77bab545557304e69fdc4102497864e6d82f531bb6773113fb7df79d19cd863e",
+  "exitCode": 1,
+  "runtime": {
+    "project": "banking-qa-vp03-73b5ccd4",
+    "sourceSha": "28582030fdcdfa51fb0d6d3d5e8bb7f424cd1403",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "77bab545557304e69fdc4102497864e6d82f531bb6773113fb7df79d19cd863e",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true,
+    "trustedDevices": true
+  },
+  "cleanupExitCode": 0,
+  "finishedAtUtc": "2026-12-05T11:36:38.806902+00:00",
+  "privateLogSha256": "a79c44d6146eda6ec4946ee613b1e72e6fcf8f60ee97904a856c2c25d7a8514b"
+}

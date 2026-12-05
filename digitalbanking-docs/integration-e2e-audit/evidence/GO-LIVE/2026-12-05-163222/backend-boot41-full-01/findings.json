@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "Pass": 2508,
+    "Fail": 10,
+    "Skipped": 0
+  },
+  "classification": [
+    {
+      "tests": 3,
+      "kind": "test fixture",
+      "cause": "nested Mockito stubbing during HealthDescriptor construction",
+      "fix": "create/stub descriptor before stubbing endpoint via doReturn"
+    },
+    {
+      "tests": 1,
+      "kind": "product error path",
+      "cause": "resetBuffer retained Writer selection; later getOutputStream threw IllegalStateException",
+      "fix": "reset uncommitted response I/O mode, preserve headers; committed response unchanged",
+      "verification": "ErrorContractTest asserts security/CORS/cookie retention and UTF8/problem body"
+    },
+    {
+      "tests": 6,
+      "kind": "contract oracles",
+      "cause": "full-chain migration/RBAC expectations predated V31/V32/V33",
+      "fix": "exactly add Auditor CUSTOMER_READ, optional national_id_enc, status_version/constraint and canonical account approval/idempotency values; retain all older fields/constraints"
+    }
+  ],
+  "subsequent": "repair01 136pass1fail (optional CCCD nullable not excluded in old all-NOT-NULL assertion); repair02 100pass0fail; architecture-final22pass. Full frozen check still pending."
+}

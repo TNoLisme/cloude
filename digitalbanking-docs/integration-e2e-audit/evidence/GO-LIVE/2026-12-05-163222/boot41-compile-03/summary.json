@@ -1,0 +1,16 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "compileJava",
+    "compileTestJava",
+    "--console=plain"
+  ],
+  "startedAtUtc": "2026-12-05T11:07:36.837329+00:00",
+  "exitCode": 1,
+  "testsExecuted": 0,
+  "note": "Build/dependency resolution only; no test success claimed",
+  "rawLogSha256": "d2866f118a12d8f7a1a7e03779eb13a7df411db4f598d5f070b05df1f2efd959"
+}

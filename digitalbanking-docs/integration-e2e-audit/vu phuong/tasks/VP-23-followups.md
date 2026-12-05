@@ -56,3 +56,20 @@ Nguồn và phát hiện của lượt này nằm trong [phiếu VP-23](../../ev
 ## Cập nhật FINAL 05/12/2026
 
 Người điều hành ủy quyền chốt giải pháp cho VP-23C/E/F trong chat; quyết định DEC-FINAL-001–004, contract [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Đã triển khai native WebAuthn enrollment/login/revoke/expiry; durable SYSTEM default/create/activate/backfill; canonical OTP maker–checker hold và encrypted archive copy (không purge). Kết quả kỹ thuật revision mới tại [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]]; không sửa kết quả audit lịch sử hoặc suy ra human sign-off/cloud acceptance. A/B/D/G và các phạm vi khác không tự được đóng bởi thay đổi này.
+
+
+## GO-LIVE final — frozen application f06c50a
+
+Các checklist/đầu vào còn thiếu phía trên là snapshot lịch sử; trạng thái hiện hành dưới đây thay thế phần open của A–G theo quyền người điều hành05/12, giữ nguyên các báo cáo cũ. Không giả sign-off con người.
+
+| Mục | Kết quả hiện hành | Nguồn |
+|---|---|---|
+| A Auditor/staff scope | Đã chốt/sửa/kiểm masked exact-ID theo SRS | DEC-GOLIVE-002; final reads/RBAC |
+| B Staff target production | Directory thật, scoped Admin/ROLE_MANAGE, không self/customer/PII | final roles +PG directory tests |
+| C Trusted device/FIDO | Enrollment/signed login/revoke/owner/fallback thật | final-feature-lifecycle15checks +fullBE |
+| D Account lifecycle | Canonical approval/OTP/version/balance-lock/C2 rollback | final-customer-account9checks +fullBE |
+| E Retention/hold | Policy/schema/archive/checkpoint/anchor; OTP maker/checker place/release; không purge production | final-feature-lifecycle/fullBE/DR |
+| F Defaults/lifecycle | Durable5M/20M, activation/backfill/provenance/rollback | final-feature-lifecycle/fullBE |
+| G Kênh thông báo | SMS simulated được kiểm; inbox/email hoãn Should rõ ràng | DEC-GOLIVE-006; final notifications/slow probe |
+
+Báo cáo và toàn bộ matrix: [GO-LIVE](../../evidence/GO-LIVE/2026-12-05-163222/run.md). Không có Must còn chờ quyết định kỹ thuật ngoài cloud/AI trong các mục này.

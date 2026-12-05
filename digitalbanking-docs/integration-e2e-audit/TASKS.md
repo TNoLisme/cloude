@@ -57,3 +57,10 @@ E2E-AUD-01 có 3 Fail. E2E-AUD-02 có 3 Pass trong phạm vi v1. E2E-AUD-03 có 
 ## Kết quả nhóm 08 ngày 30/11/2026
 
 E2E-NOT-01 có 1 Pass và 2 Fail. SMS đã gửi đúng actor, retry giữ nguyên giao dịch và ledger. FE khóa verify khi resend nhận 429. BE thiếu log lần gửi lỗi theo AC-025. FET-02, AC-025 và scope inbox tại GAP-10 còn mở. [Báo cáo nhóm 08](evidence/group-08/2026-11-30-1055-c1092cc/run.md)
+
+
+## GO-LIVE final — frozen application f06c50a
+
+Gate kỹ thuật ngoài cloud/AI đạt trên frozen application f06c50a: backend2520/2520,line coverage90.35%/branch72.88%;frontend6gate286/286;16/16original journeys;FIDO/default/hold15checks,CCCD/Account9checks;axe15states0violations,native200%/keyboard/focus với bounds và stable CDP surfaces;slow Notification50SENT/0FAILED;recovery full+precommit,HTTPS/DR và20RPS600s+mixed/reconciliation đạt. All/prod FE audit0,127JAR libs0OSV advisory. Các Should hoãn chỉ theo DEC-GOLIVE-006; không giảm Must.
+
+Kết quả hiện hành: [digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/run.md](evidence/GO-LIVE/2026-12-05-163222/run.md). Đây là kết luận kỹ thuật Single-bank/Core Simulated/synthetic, không human sign-off, cloud/AI acceptance hoặc actual deployment. Các báo cáo NO-GO/Blocked cũ giữ nguyên theo revision và được thay bằng matrix/evidence mới trong phạm vi đã xử lý.

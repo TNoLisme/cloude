@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.HealthControllerTest" tests="3" skipped="0" failures="3" errors="0" timestamp="2026-12-05T11:13:33.378Z" hostname="MacBook-Pro-3.local" time="0.117" originalXmlSha256="24277aeb4eecd8ccfc70fb4f8f24c2b4c00dc82775fc52a56a90e4f4eeee4105">
+  <testcase name="brokenLivenessOverridesDatabaseUp()" classname="com.simulatedbank.banking.common.config.HealthControllerTest" time="0.115">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.mockito.exceptions.misusing.UnfinishedStubbingException">	at app//org.springframework.boot.health.actuate.endpoint.IndicatedHealthDescriptor.getStatus(IndicatedHealthDescriptor.java:36)
+	at app//com.simulatedbank.banking.common.config.HealthControllerTest.descriptor(HealthControllerTest.java:20)
+	at app//com.simulatedbank.banking.common.config.HealthControllerTest.brokenLivenessOverridesDatabaseUp(HealthControllerTest.java:52)</failure>
+  </testcase>
+  <testcase name="degradedIs200AndUnsafeContributorDetailsAreDiscarded()" classname="com.simulatedbank.banking.common.config.HealthControllerTest" time="0.001">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.mockito.exceptions.misusing.UnfinishedStubbingException">	at app//org.springframework.boot.health.actuate.endpoint.IndicatedHealthDescriptor.getStatus(IndicatedHealthDescriptor.java:36)
+	at app//com.simulatedbank.banking.common.config.HealthControllerTest.descriptor(HealthControllerTest.java:20)
+	at app//com.simulatedbank.banking.common.config.HealthControllerTest.degradedIs200AndUnsafeContributorDetailsAreDiscarded(HealthControllerTest.java:40)</failure>
+  </testcase>
+  <testcase name="missingDatabaseCannotClaimHealthyEvenIfOtherContributorsAreUp()" classname="com.simulatedbank.banking.common.config.HealthControllerTest" time="0.001">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.mockito.exceptions.misusing.UnfinishedStubbingException">	at app//org.springframework.boot.health.actuate.endpoint.IndicatedHealthDescriptor.getStatus(IndicatedHealthDescriptor.java:36)
+	at app//com.simulatedbank.banking.common.config.HealthControllerTest.descriptor(HealthControllerTest.java:20)
+	at app//com.simulatedbank.banking.common.config.HealthControllerTest.missingDatabaseCannotClaimHealthyEvenIfOtherContributorsAreUp(HealthControllerTest.java:32)</failure>
+  </testcase>
+  </testsuite>

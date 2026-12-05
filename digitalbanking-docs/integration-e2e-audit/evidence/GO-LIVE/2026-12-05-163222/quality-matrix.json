@@ -1,0 +1,883 @@
+[
+  {
+    "id": "FET-01",
+    "status": "Pass",
+    "part": "Login/session/reload/logout",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/auth/observations/result.json",
+      "final-https-dr/d4/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "FET-02",
+    "status": "Pass",
+    "part": "OTP, trusted-device passcode/FIDO và fallback",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-feature-lifecycle/observations/result.json",
+      "final-journeys/auth/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "FET-03",
+    "status": "Pass",
+    "part": "Profile/accounts masked ownership",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/reads/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "FET-04",
+    "status": "Pass",
+    "part": "Own/intrabank validation/limit/receipt",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/auth/observations/result.json",
+      "final-journeys/smoke/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "FET-05",
+    "status": "Pass",
+    "part": "Step-up428/binding/continuation",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/transfer/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "FET-06",
+    "status": "Pass",
+    "part": "Doubleclick/lostresponse/replay/conflict",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/transfer/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "FET-07",
+    "status": "Pass",
+    "part": "PENDING/Unknown/restart/reconcile",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-recovery-03/full/result.json",
+      "final-recovery-03/full/browser/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "FET-08",
+    "status": "Pass",
+    "part": "History filter/page/UTC/read-only/detail",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/reads/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "FET-09",
+    "status": "Pass",
+    "part": "Current/default durable/lifecycle/backfill/cutover/maker-checker",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-feature-lifecycle/observations/result.json",
+      "final-journeys/limits/observations/result.json",
+      "final-journeys/cutover/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "FET-10",
+    "status": "Pass",
+    "part": "Staff masked scoped reads/Auditor/fraud review",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/reads/observations/result.json",
+      "final-journeys/fraud-review/observations/result.json",
+      "final-customer-account/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "FET-11",
+    "status": "Pass",
+    "part": "Audit filter/detail/export/anonymous lookup",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/audit/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "FET-12",
+    "status": "Pass",
+    "part": "Role/privilege operations từ production staff directory",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/roles/observations/result.json",
+      "frontend-final-full/summary.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "FET-13",
+    "status": "Pass",
+    "part": "Cache/CSRF/directURL/logout đa tab",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/auth/observations/result.json",
+      "final-journeys/reads/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "FET-14",
+    "status": "Pass",
+    "part": "Native200%/keyboard/focus/reflow/axe critical views",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-accessibility/observations/result.json",
+      "final-native-zoom/observations/result.json",
+      "final-native-layout-surface-stable/observations/result.json",
+      "final-journeys/responsive/observations/result.json",
+      "frontend-final-full/summary.json",
+      "accessibility-review.md"
+    ],
+    "limitations": "15 axe states +5 native200% layouts/keyboard/modal focus; incomplete được review rõ trong accessibility-review. Không whole-WCAG certification/human acceptance.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "FET-15",
+    "status": "Pass",
+    "part": "Build/SPAdeeps/linkAPI/HTTPS/cookie",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "frontend-final-full/summary.json",
+      "final-https-dr/d4/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "SEC-CHK-01",
+    "status": "Pass",
+    "part": "Password/OTP Argon2id và lockout",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-journeys/lockout/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "SEC-CHK-02",
+    "status": "Pass",
+    "part": "Session flags/CSRF",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-https-dr/d4/result.json",
+      "final-journeys/auth/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "SEC-CHK-03",
+    "status": "Pass",
+    "part": "Stepup binding/singleuse/noT1",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/transfer/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "SEC-CHK-04",
+    "status": "Pass",
+    "part": "Ownership403 và durable C3",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/audit-denials/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "SEC-CHK-05",
+    "status": "Pass",
+    "part": "Admin RBAC/maker-checker/OTP và durable C3",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/admin-denials/observations/result.json",
+      "backend-final-full/summary.json",
+      "final-customer-account/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "SEC-CHK-06",
+    "status": "Pass",
+    "part": "PII encryption/masking/CCCD AAD owner/field",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-customer-account/observations/result.json",
+      "backend-final-full/summary.json",
+      "final-https-dr/d4/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "SEC-CHK-07",
+    "status": "Pass",
+    "part": "Log/response secret hygiene trong phạm vi đã chạy",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/audit-denials/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "SEC-CHK-08",
+    "status": "Pass",
+    "part": "Audit/ledger appendonly + canonicalchain",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-https-dr/dr/restore.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "MONEY-01",
+    "status": "Pass",
+    "part": "Không số dư âm",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "MONEY-02",
+    "status": "Pass",
+    "part": "Debit/credit nguyên tử",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "MONEY-03",
+    "status": "Pass",
+    "part": "Đúng hai ledger cân bằng",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "MONEY-04",
+    "status": "Pass",
+    "part": "FAILED/PENDING không money lệch",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-recovery-03/precommit/snapshot-validation.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "MONEY-05",
+    "status": "Pass",
+    "part": "Key/hash tối đa một effect",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-journeys/transfer/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "MONEY-06",
+    "status": "Pass",
+    "part": "Terminal immutable",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "MONEY-07",
+    "status": "Pass",
+    "part": "T1created/T2terminal C1 linkage",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-recovery-03/full/snapshot-validation.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "MONEY-08",
+    "status": "Pass",
+    "part": "Lostresponse retry không doubledebit",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-recovery-03/full/snapshot-validation.json",
+      "final-journeys/transfer/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "MONEY-09",
+    "status": "Pass",
+    "part": "Ownership isolation",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/audit-denials/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "MONEY-10",
+    "status": "Pass",
+    "part": "PII masking hiện hữu",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/audit/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "D1",
+    "status": "Pass",
+    "part": "Concurrent funded10/20, Postgres locks/rollback",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "D2",
+    "status": "Pass",
+    "part": "Samekey replay/10concurrent/byteexact",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/transfer/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "D3",
+    "status": "Pass",
+    "part": "Credit/auditfailure và JVMcrash/recovery",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-recovery-03/full/result.json",
+      "final-recovery-03/precommit/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "D4",
+    "status": "Pass",
+    "part": "HTTPS11groups + restore/tamper + POST Admin C3",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-https-dr/d4/result.json",
+      "final-https-dr/dr/restore.json",
+      "final-journeys/admin-denials/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "D5",
+    "status": "Pass",
+    "part": "Target20RPS600s + mixed + reconcile",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-load/target/load.json",
+      "final-load/target/reconciliation.json",
+      "final-load/mixed/load.json",
+      "final-load/mixed/reconciliation.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "id": "NFR-001",
+    "status": "Pass",
+    "part": "Transfer p95/p99",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-load/target/load.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-002",
+    "status": "Pass",
+    "part": "History/status p95",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-load/mixed/load.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Should"
+  },
+  {
+    "id": "NFR-003",
+    "status": "Pass",
+    "part": "Auth/OTP p95",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-load/mixed/load.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Should"
+  },
+  {
+    "id": "NFR-004",
+    "status": "Pass",
+    "part": "20RPS10min/error<1%",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-load/target/load.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-005",
+    "status": "Hoãn",
+    "part": "99.9%availability toàn demo",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "../../../../../DECISIONS.md"
+    ],
+    "limitations": "Should hoãn theo DEC-GOLIVE-006: availability99.9% cần observation window sau triển khai; smoke/DR không thay thế.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Should",
+    "deferredBy": "DEC-GOLIVE-006"
+  },
+  {
+    "id": "NFR-006",
+    "status": "Pass",
+    "part": "Recoverykhôngledgerinconsistency",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-recovery-03/full/result.json",
+      "final-recovery-03/precommit/snapshot-validation.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-007",
+    "status": "Pass",
+    "part": "RTO/RPO demo",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-https-dr/dr/restore.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Should"
+  },
+  {
+    "id": "NFR-008",
+    "status": "Pass",
+    "part": "External failure/slow healthy delivery không đảo tiền",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-slow-notification/probe/result.json",
+      "final-journeys/notifications/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-009",
+    "status": "Pass",
+    "part": "Atomicity/no-negative",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-010",
+    "status": "Pass",
+    "part": "Concurrency safety",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-011",
+    "status": "Pass",
+    "part": "TTL>=24h/noPendingpurge",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-012",
+    "status": "Pass",
+    "part": "Terminal immutable",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-013",
+    "status": "Pass",
+    "part": "TLS1.2/1.3",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-https-dr/d4/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-014",
+    "status": "Pass",
+    "part": "AES-GCM gồm CCCD với AAD",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-customer-account/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-015",
+    "status": "Pass",
+    "part": "Passwordstorage",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-016",
+    "status": "Pass",
+    "part": "OTPsecurity",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-journeys/auth/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-017",
+    "status": "Pass",
+    "part": "Least privilege và ma trận Auditor/staff",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-journeys/reads/observations/result.json",
+      "final-journeys/roles/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-018",
+    "status": "Pass",
+    "part": "Web validation/CSRF/headers/C3",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-https-dr/d4/result.json",
+      "final-journeys/admin-denials/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-019",
+    "status": "Pass",
+    "part": "Secret qua runtime config",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-https-dr/d4/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-020",
+    "status": "Pass",
+    "part": "Mask PIIhiệnhữu",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-journeys/audit/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-021",
+    "status": "Pass",
+    "part": "Appendonly/tamperevident",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-https-dr/dr/restore.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-022",
+    "status": "Pass",
+    "part": "Retention≥5năm/legal hold",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-feature-lifecycle/observations/result.json",
+      "final-https-dr/dr/restore.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-023",
+    "status": "Pass",
+    "part": "Sensitive/money C1/C2/C3 và correlation coverage",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/admin-denials/observations/result.json",
+      "final-journeys/audit-denials/observations/result.json",
+      "final-customer-account/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-024",
+    "status": "Pass",
+    "part": "Demo20RPS/scale cơbản",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-load/target/load.json",
+      "final-recovery-03/full/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Should"
+  },
+  {
+    "id": "NFR-025",
+    "status": "Pass",
+    "part": "Structuredlogs/metric/health",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-https-dr/d4/result.json",
+      "final-journeys/contract/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-026",
+    "status": "Pass",
+    "part": "OpenAPI/versioning",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/contract/result.json",
+      "frontend-final-full/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Should"
+  },
+  {
+    "id": "NFR-027",
+    "status": "Pass",
+    "part": "Critical automated tests/coverage",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json",
+      "backend-final-full/coverage.json",
+      "frontend-final-full/summary.json",
+      "backend-final-performance/summary.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Should"
+  },
+  {
+    "id": "NFR-028",
+    "status": "Pass",
+    "part": "Problem/errorsclarity",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/contract/result.json",
+      "final-journeys/auth/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-029",
+    "status": "Pass",
+    "part": "TiếngViệt/VND/timezone",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "final-journeys/auth/observations/result.json",
+      "final-journeys/reads/observations/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-030",
+    "status": "Pass",
+    "part": "Phân loại PII/financial/audit và scoped access",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "../../../../docs-common/design/05. Modules contract.md",
+      "backend-final-full/summary.json",
+      "final-customer-account/observations/result.json",
+      "final-journeys/reads/observations/result.json",
+      "final-https-dr/d4/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-031",
+    "status": "Pass",
+    "part": "Retention/archive/checkpoint/anchor/hold",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-feature-lifecycle/observations/result.json",
+      "final-https-dr/dr/restore.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-032",
+    "status": "Pass",
+    "part": "Synthetic demo seed",
+    "tasks": "GO-LIVE final frozen gates",
+    "evidence": [
+      "application-source-manifest.json",
+      "final-https-dr/d4/result.json"
+    ],
+    "limitations": "Phạm vi kỹ thuật tự động, synthetic Single-bank/Core Simulated; không claim cloud/AI hoặc sign-off con người.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "priority": "Must"
+  }
+]

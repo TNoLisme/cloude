@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.CustomerNationalIdPostgreSqlIntegrationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:20:54.540Z" hostname="MacBook-Pro-3.local" time="0.718" originalXmlSha256="9262cd8cf924065a0578015aaf5a7303f9b4c241c9a6a9b8e3bb64de1186ab86">
+  <testcase name="auditFailureRollsBackCiphertextAndRetryIsSafe()" classname="com.simulatedbank.banking.integration.CustomerNationalIdPostgreSqlIntegrationTest" time="0.122" />
+  <testcase name="ownerBindingAndRoleCsrfValidationCannotBeOverridden()" classname="com.simulatedbank.banking.integration.CustomerNationalIdPostgreSqlIntegrationTest" time="0.225" />
+  <testcase name="realAppRoleEncryptsBeforePersistenceAndOnlyReturnsMaskedId(CapturedOutput)" classname="com.simulatedbank.banking.integration.CustomerNationalIdPostgreSqlIntegrationTest" time="0.1" />
+  <testcase name="invalidInputAndExpiredRecentAuthenticationLeaveNoMutation()" classname="com.simulatedbank.banking.integration.CustomerNationalIdPostgreSqlIntegrationTest" time="0.087" />
+  <testcase name="authenticatedCiphertextFailureDoesNotReleasePlaintextOrAllowOverwrite()" classname="com.simulatedbank.banking.integration.CustomerNationalIdPostgreSqlIntegrationTest" time="0.08" />
+  <testcase name="swappingValidCiphertextBetweenOwnersIsRejected()" classname="com.simulatedbank.banking.integration.CustomerNationalIdPostgreSqlIntegrationTest" time="0.102" />
+  </testsuite>

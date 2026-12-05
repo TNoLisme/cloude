@@ -1,0 +1,16 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "check",
+    "--offline",
+    "--console=plain"
+  ],
+  "startedAtUtc": "2026-12-05T11:09:50.385401+00:00",
+  "elapsedSeconds": 988.691,
+  "exitCode": 1,
+  "sourceBase": "26a3d112ed7b0da0d2e00ff451d3d646030b0ff0",
+  "treeState": "dirty; this is an intermediate gate, not a release commit"
+}

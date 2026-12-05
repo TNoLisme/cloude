@@ -1,0 +1,18 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--tests",
+    "*ModuleBoundaryArchTest",
+    "--offline",
+    "--console=plain"
+  ],
+  "startedAtUtc": "2026-12-05T11:34:21.325788+00:00",
+  "elapsedSeconds": 25.631,
+  "exitCode": 0,
+  "sourceBase": "28582030fdcdfa51fb0d6d3d5e8bb7f424cd1403",
+  "treeState": "dirty; this is an intermediate gate, not a release commit"
+}

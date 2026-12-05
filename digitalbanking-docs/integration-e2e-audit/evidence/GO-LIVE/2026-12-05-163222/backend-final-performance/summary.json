@@ -1,0 +1,56 @@
+{
+  "name": "backend-final-performance",
+  "startedAtUtc": "2026-12-05T12:36:24.081877+00:00",
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "perfTest",
+    "--offline",
+    "--console=plain"
+  ],
+  "exitCode": 0,
+  "finishedAtUtc": "2026-12-05T12:37:49.941243+00:00",
+  "rawLogSha256": "a61e5a2772d965004e179bd8678b79802418c139db639532dc5f74ba055148f0",
+  "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+  "frozenRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+  "counts": {
+    "Pass": 5,
+    "Fail": 0,
+    "Skipped": 0
+  },
+  "total": 5,
+  "cases": [
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPerformanceTest",
+      "name": "scenarioA_baselineSingleUserLoginFlow()",
+      "seconds": 33.078,
+      "status": "Pass"
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPerformanceTest",
+      "name": "scenarioB_repeatedTokenValidationSequential()",
+      "seconds": 5.001,
+      "status": "Pass"
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPerformanceTest",
+      "name": "scenarioC_tokenValidationConcurrent()",
+      "seconds": 4.799,
+      "status": "Pass"
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPerformanceTest",
+      "name": "scenarioD_moderateConcurrentLogin()",
+      "seconds": 10.659,
+      "status": "Pass"
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPerformanceTest",
+      "name": "scenarioE_mfaOtpVerificationControlledLoad()",
+      "seconds": 13.816,
+      "status": "Pass"
+    }
+  ]
+}

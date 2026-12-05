@@ -1,0 +1,81 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "Actual browser200%: unchanged physical window and CSS zoom1; layout width halves and DPR doubles",
+      "status": "PASS"
+    },
+    {
+      "name": "Password and OTP login through Tab/type/Enter for customer",
+      "status": "PASS"
+    }
+  ],
+  "network": [],
+  "pageErrors": [],
+  "browser": "159.0.8154.6",
+  "layouts": [
+    {
+      "name": "login-native200",
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "innerHeight": 456,
+      "devicePixelRatio": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyZoom": "1",
+      "scrollWidth": 720,
+      "clientWidth": 720,
+      "nativeZoom": 2
+    },
+    {
+      "name": "customer-native200",
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "innerHeight": 456,
+      "devicePixelRatio": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyZoom": "1",
+      "scrollWidth": 720,
+      "clientWidth": 720,
+      "nativeZoom": 2
+    }
+  ],
+  "nativeZoomProof": {
+    "method": "chrome.tabs.setZoom/getZoom in owned temporary MV3 extension, viewport:null; no CSS/pinch/device-metrics zoom",
+    "before": {
+      "innerWidth": 1440,
+      "outerWidth": 1440,
+      "devicePixelRatio": 1,
+      "visualScale": 1,
+      "cssZoom": "1"
+    },
+    "after": {
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "innerHeight": 456,
+      "devicePixelRatio": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyZoom": "1",
+      "scrollWidth": 720,
+      "clientWidth": 720,
+      "nativeZoom": 2
+    }
+  },
+  "focus": [
+    {
+      "name": "login-username",
+      "tag": "INPUT",
+      "id": "v2-username",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(40, 104, 178)",
+      "focusVisible": true
+    }
+  ],
+  "failure": {
+    "stage": "native-zoom",
+    "type": "AssertionError"
+  }
+}

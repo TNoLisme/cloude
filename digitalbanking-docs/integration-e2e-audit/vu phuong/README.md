@@ -60,3 +60,10 @@ Theo DEC-AUDIT-001/002: CUSTOMER default **5M/lệnh, 20M/ngày** được lưu 
 ## Lịch khi chỉ có một người
 
 Làm VP-01/02, chuẩn bị VP-03/22/23; tập trung VP-06–12 và phối hợp sửa VP-04/05/18 vì ảnh hưởng an toàn luồng tiền. Sau đó kiểm phủ VP-14–21, dành ngày 6 cho VP-22/24 và ngày 7 cho VP-25. Các feature mới lớn chưa kịp làm giữ Fail/Blocked và giao lại có owner, không tự chuyển Must thành Hoãn.
+
+
+## GO-LIVE final — frozen application f06c50a
+
+Gate kỹ thuật ngoài cloud/AI đạt trên frozen application f06c50a: backend2520/2520,line coverage90.35%/branch72.88%;frontend6gate286/286;16/16original journeys;FIDO/default/hold15checks,CCCD/Account9checks;axe15states0violations,native200%/keyboard/focus với bounds và stable CDP surfaces;slow Notification50SENT/0FAILED;recovery full+precommit,HTTPS/DR và20RPS600s+mixed/reconciliation đạt. All/prod FE audit0,127JAR libs0OSV advisory. Các Should hoãn chỉ theo DEC-GOLIVE-006; không giảm Must.
+
+Kết quả hiện hành: [digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/run.md](../evidence/GO-LIVE/2026-12-05-163222/run.md). Đây là kết luận kỹ thuật Single-bank/Core Simulated/synthetic, không human sign-off, cloud/AI acceptance hoặc actual deployment. Các báo cáo NO-GO/Blocked cũ giữ nguyên theo revision và được thay bằng matrix/evidence mới trong phạm vi đã xử lý.

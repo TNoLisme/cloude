@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.ledger.application.LedgerPostingServiceTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:22:35.317Z" hostname="MacBook-Pro-3.local" time="0.014" originalXmlSha256="14b8b391ccac8ff6ce3878c43b6502287fa07d0f426de5ff9b01016977de7564">
+  <testcase name="propagatesFlushFailure()" classname="com.simulatedbank.banking.ledger.application.LedgerPostingServiceTest" time="0.001" />
+  <testcase name="rejectsCorruptedReadBackPair()" classname="com.simulatedbank.banking.ledger.application.LedgerPostingServiceTest" time="0.001" />
+  <testcase name="rejectsNullCommandWithoutTouchingStore()" classname="com.simulatedbank.banking.ledger.application.LedgerPostingServiceTest" time="0.001" />
+  <testcase name="appendsDebitThenCreditFlushesReadsAndReturnsGeneratedIds()" classname="com.simulatedbank.banking.ledger.application.LedgerPostingServiceTest" time="0.007" />
+  <testcase name="propagatesFirstAppendFailure()" classname="com.simulatedbank.banking.ledger.application.LedgerPostingServiceTest" time="0.001" />
+  <testcase name="propagatesReadBackFailure()" classname="com.simulatedbank.banking.ledger.application.LedgerPostingServiceTest" time="0.0" />
+  <testcase name="rejectsInvalidCommandBeforeAnyAppend()" classname="com.simulatedbank.banking.ledger.application.LedgerPostingServiceTest" time="0.001" />
+  <testcase name="propagatesSecondAppendFailure()" classname="com.simulatedbank.banking.ledger.application.LedgerPostingServiceTest" time="0.0" />
+  </testsuite>

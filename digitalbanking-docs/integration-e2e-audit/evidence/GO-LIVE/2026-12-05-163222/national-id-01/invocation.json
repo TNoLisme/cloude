@@ -1,0 +1,22 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--tests",
+    "*CustomerNationalIdPostgreSqlIntegrationTest",
+    "--tests",
+    "*AuditEventValidatorTest",
+    "--tests",
+    "*ModuleBoundaryArchTest",
+    "--offline",
+    "--console=plain"
+  ],
+  "startedAtUtc": "2026-12-05T10:25:32.213236+00:00",
+  "elapsedSeconds": 40.019,
+  "exitCode": 0,
+  "sourceBase": "29d1ba4240d7a8665010b1f999ef42cfe0b8d89d",
+  "treeState": "dirty; this is an intermediate gate, not a release commit"
+}

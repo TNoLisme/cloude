@@ -1,0 +1,341 @@
+[
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-00/2026-11-29-2202-c1092cc/run.md",
+    "originalVector": "E2E-REL-01 A",
+    "originalStatus": "Fail gate hồi quy. FE lint, types, API generation, format đạt. Chạy mặc định 251/252, chạy tuần tự 252/252 và build đạt. BE 48/79 đạt, 31 dừng tại assertion V25. HTTP smoke đạt. 31/31 method/path v1 có ở runtime, nhưng metadata OpenAPI của runtime ghi `v0` và 29 operationId lệch YAML.",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "frontend-final-full/summary.json",
+      "backend-final-full/summary.json",
+      "final-journeys/contract/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-00/2026-11-29-2202-c1092cc/run.md",
+    "originalVector": "E2E-REL-01 B",
+    "originalStatus": "Pass smoke một tab, Fail FET-13 đa tab. Password → OTP → customer → lịch sử sau reload → xác minh người nhận → gửi 3.000 VND → COMPLETED → logout → đăng nhập Auditor → xem audit → URL sai quyền. Đúng hai bút toán, debit và credit cùng 3.000 VND. Tab từ username tới password, viewport 360/768/1440 không tràn ngang ở dashboard, zoom visual viewport 2×. Lượt hai tab trả logout 403 và session vẫn trả 200. Console có cảnh báo tương thích Ant Design/React và một phản hồi 404 tải tài nguyên chưa định danh.",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/auth/observations/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-00/2026-11-29-2202-c1092cc/run.md",
+    "originalVector": "E2E-REL-02",
+    "originalStatus": "Blocked D5 / AC-031. Không tìm thấy k6 runner cho hai workload trong workspace và k6 chưa có trên PATH. Seed QA hiện chỉ có 2 CUSTOMER, trong khi Test plan §7.6 yêu cầu tập synthetic 50–100 khách hàng và giữ rate limit. Chưa chạy tải nên không có latency, error rate hay bất biến sau tải.",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-load/target/load.json",
+      "final-load/mixed/reconciliation.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-01/2026-11-29-2227-c1092cc/run.md",
+    "originalVector": "E2E-AUTH-01 C · Resend",
+    "originalStatus": "BE Pass, FE Fail",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/auth/observations/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-01/2026-11-29-2227-c1092cc/run.md",
+    "originalVector": "E2E-AUTH-02 C · Phiên và đổi actor",
+    "originalStatus": "Pass timeout BE, Fail FET-13 đa tab",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/auth/observations/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-01/2026-11-29-2227-c1092cc/run.md",
+    "originalVector": "E2E-AUTH-03 A/C · Trusted-device dương tính",
+    "originalStatus": "Blocked GAP-04",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-feature-lifecycle/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-02/2026-11-29-2249-c1092cc/run.md",
+    "originalVector": "E2E-CUST-03B · Mặc định, override và biên ngày",
+    "originalStatus": "Fail",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-feature-lifecycle/observations/result.json",
+      "final-journeys/cutover/observations/result.json",
+      "final-journeys/limits/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-03/2026-11-29-2310-c1092cc/run.md",
+    "originalVector": "E2E-TRF-02A · Chuyển cùng chủ",
+    "originalStatus": "Fail UI",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/auth/observations/result.json",
+      "final-journeys/auth/observations/own-transfer-after.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-03/2026-11-29-2310-c1092cc/run.md",
+    "originalVector": "E2E-TRF-02B · Chuyển khác chủ",
+    "originalStatus": "Fail UI",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/smoke/observations/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-04/2026-11-29-2326-c1092cc/run.md",
+    "originalVector": "E2E-OPS-01A · Tra cứu theo ID/reference",
+    "originalStatus": "Fail FE",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/reads/observations/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-04/2026-11-29-2326-c1092cc/run.md",
+    "originalVector": "E2E-OPS-01B · Ma trận role, 404, direct URL và audit",
+    "originalStatus": "Fail audit",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/reads/observations/result.json",
+      "final-journeys/audit-denials/observations/result.json",
+      "final-journeys/admin-denials/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-04/2026-11-29-2326-c1092cc/run.md",
+    "originalVector": "E2E-OPS-02A · Danh sách và hai loại chi tiết",
+    "originalStatus": "Fail FE",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/reads/observations/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-05/2026-11-29-2338-c1092cc/run.md",
+    "originalVector": "E2E-ADM-01A · Maker đề xuất hạn mức",
+    "originalStatus": "Fail FE, API đạt",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/limits/observations/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-05/2026-11-29-2338-c1092cc/run.md",
+    "originalVector": "E2E-ADM-01B · Checker approve/reject hạn mức",
+    "originalStatus": "Fail FE, API đạt",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/limits/observations/result.json",
+      "final-journeys/admin-denials/observations/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-05/2026-11-29-2338-c1092cc/run.md",
+    "originalVector": "E2E-ADM-02A · Maker tạo đề xuất role/privilege",
+    "originalStatus": "Fail FE, API đạt",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/roles/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-05/2026-11-29-2338-c1092cc/run.md",
+    "originalVector": "E2E-ADM-02B · Checker approve/reject role/privilege",
+    "originalStatus": "Fail FE, API và phiên đạt",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/roles/observations/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-06/2026-11-30-1022-c1092cc/run.md",
+    "originalVector": "E2E-FRD-02A · Bốn quyết định và reload",
+    "originalStatus": "Fail FE, API đạt",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/fraud-review/observations/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-06/2026-11-30-1022-c1092cc/run.md",
+    "originalVector": "E2E-FRD-02B · Phân quyền, terminal, bất biến tiền",
+    "originalStatus": "Fail audit, quyền và tiền đạt",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/fraud-review/observations/result.json",
+      "final-journeys/audit-denials/observations/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-06/2026-11-30-1022-c1092cc/run.md",
+    "originalVector": "E2E-FRD-02C · Đối chiếu phạm vi UI read-only",
+    "originalStatus": "Fail FE",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/fraud-review/observations/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-07/2026-11-30-1036-c1092cc/run.md",
+    "originalVector": "E2E-AUD-01A · Danh sách, lọc, chi tiết",
+    "originalStatus": "Fail · FE",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/audit/observations/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-07/2026-11-30-1036-c1092cc/run.md",
+    "originalVector": "E2E-AUD-01B · Theo dấu giao dịch và sự kiện nhạy cảm",
+    "originalStatus": "Fail · BE, đổi trạng thái account Blocked",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/audit-denials/observations/result.json",
+      "final-journeys/admin-denials/observations/result.json",
+      "final-customer-account/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-07/2026-11-30-1036-c1092cc/run.md",
+    "originalVector": "E2E-AUD-01C · Rỗng, lỗi và phân quyền",
+    "originalStatus": "Fail · BE audit",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/audit/observations/result.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-07/2026-11-30-1036-c1092cc/run.md",
+    "originalVector": "E2E-AUD-03B · Phân loại, masking, retention",
+    "originalStatus": "Fail · thiếu chức năng BE, UI và fixture tuổi dữ liệu Blocked",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-feature-lifecycle/observations/result.json",
+      "final-https-dr/dr/restore.json",
+      "final-customer-account/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-07/2026-11-30-1036-c1092cc/run.md",
+    "originalVector": "E2E-AUD-03C · SEC-CHK-01–08",
+    "originalStatus": "Fail · BE coverage, bằng chứng môi trường Blocked",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/admin-denials/observations/result.json",
+      "final-https-dr/d4/result.json",
+      "final-customer-account/observations/result.json",
+      "backend-final-full/summary.json",
+      "technical-review.md"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-08/2026-11-30-1055-c1092cc/run.md",
+    "originalVector": "E2E-NOT-01A · OTP đúng actor, TTL, số lần thử và single-use",
+    "originalStatus": "Fail · FE, kiểm soát BE đạt",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/auth/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  },
+  {
+    "originalReport": "digitalbanking-docs/integration-e2e-audit/evidence/group-08/2026-11-30-1055-c1092cc/run.md",
+    "originalVector": "E2E-NOT-01C · Lỗi kênh, retry và bất biến tiền",
+    "originalStatus": "Fail · BE quan sát lỗi, xử lý retry đạt",
+    "retestStatus": "Pass",
+    "fixTasks": "GO-LIVE frozen final",
+    "freshEvidence": [
+      "final-journeys/notifications/observations/result.json",
+      "final-slow-notification/probe/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "assessment": "Đối chiếu lại vector gốc bằng các gate mới cùng frozen source/JAR; báo cáo cũ chỉ xác định vector, không dùng làm bằng chứng Pass mới.",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38"
+  }
+]
