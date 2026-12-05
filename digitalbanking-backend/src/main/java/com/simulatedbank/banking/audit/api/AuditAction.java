@@ -31,6 +31,7 @@ public enum AuditAction {
     ROLE_CHANGE_REJECTED(AuditClass.C2),
     ACCOUNT_STATUS_CHANGED(AuditClass.C2),
     CUSTOMER_STATUS_CHANGED(AuditClass.C2),
+    CUSTOMER_NATIONAL_ID_CHANGED(AuditClass.C2),
     FRAUD_FLAG_CREATED(AuditClass.C2),
     FRAUD_FLAG_REVIEWED(AuditClass.C2),
     FRAUD_ENGINE_ERROR(AuditClass.C4),

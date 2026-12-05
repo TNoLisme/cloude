@@ -101,7 +101,7 @@ CustomerProfile: `customerId`, `userId`, `fullName`, `phoneMasked?`, `emailMaske
 
 | ID | Vấn đề | Quyết định/chủ sở hữu |
 |---|---|---|
-| CUS-OI-01 | Overview 02-customer mô tả national_id, CIF, KYC, `FROZEN/CLOSED`; `04` §4.2.2 chỉ có encrypted name/phone/email và `ACTIVE/INACTIVE` | BA/DB/API/Security chốt và sửa docs-common trước khi mở rộng DB |
+| CUS-OI-01 | DEC-GOLIVE-003/V32 đóng phần CCCD tùy chọn self masked/AAD/C2; Customer status vẫn ACTIVE/INACTIVE | CIF/KYC và các status ngoài SRS tiếp tục ngoài phạm vi; không suy CCCD thành KYC |
 | CUS-OI-02 | Staff view yêu cầu mask `fullName`, chưa rõ quy tắc mask chuẩn | API/BA/Security chốt oracle |
 | CUS-OI-03 | FE mô tả OPS-CREATE-CUSTOMER nhưng API chuẩn chưa có create; OI-API-08 search chưa chốt | Admin/BA/API chốt scope và contract |
 | CUS-OI-04 | Customer provisioning, migration FK, Identity session mapping chưa có implementation | Identity/DB owner chốt giao diện, thứ tự migration |

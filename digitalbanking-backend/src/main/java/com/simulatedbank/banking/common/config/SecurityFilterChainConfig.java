@@ -81,6 +81,12 @@ public class SecurityFilterChainConfig {
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login", "/api/v1/auth/passcode",
                                 "/api/v1/auth/fido/verify", "/api/v1/auth/passcode/verify", "/api/v1/auth/otp/verify",
                                 "/api/v1/auth/challenges/*/resend").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/customers/me/national-id")
+                                .access(AuthorizationManagers.allOf(AuthorityAuthorizationManager.hasRole("CUSTOMER"),
+                                        AuthorityAuthorizationManager.hasAuthority("ACCOUNT_READ_SELF")))
+                        .requestMatchers(HttpMethod.POST, "/api/v1/customers/me/national-id")
+                                .access(AuthorizationManagers.allOf(AuthorityAuthorizationManager.hasRole("CUSTOMER"),
+                                        AuthorityAuthorizationManager.hasAuthority("ACCOUNT_READ_SELF")))
                         .requestMatchers(HttpMethod.GET, "/api/v1/customers/me", "/api/v1/accounts")
                                 .hasAuthority("ACCOUNT_READ_SELF")
                         .requestMatchers(HttpMethod.GET, "/api/v1/accounts/*").hasAnyAuthority("ACCOUNT_READ_SELF", "ACCOUNT_READ")

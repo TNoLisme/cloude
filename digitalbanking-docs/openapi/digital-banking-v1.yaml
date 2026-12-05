@@ -2250,6 +2250,87 @@ paths:
         '503':
           $ref: '#/components/responses/ServiceUnavailable'
 
+  /customers/me/national-id:
+    get:
+      tags:
+        - Customer
+      operationId: getMyNationalId
+      summary: Read own masked national ID
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Own masked optional national ID; no full-ID disclosure
+          headers:
+            X-Correlation-ID:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NationalIdView'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    post:
+      tags:
+        - Customer
+      operationId: replaceMyNationalId
+      summary: Replace own encrypted national ID with recent MFA and atomic C2
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NationalIdRequest'
+      responses:
+        '200':
+          description: Own masked optional national ID; no full-ID disclosure
+          headers:
+            X-Correlation-ID:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NationalIdView'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
 components:
   securitySchemes:
     sessionCookie:
@@ -2746,6 +2827,30 @@ components:
           schema:
             $ref: '#/components/schemas/Problem'
   schemas:
+    NationalIdView:
+      type: object
+      additionalProperties: false
+      required:
+        - nationalIdMasked
+      properties:
+        nationalIdMasked:
+          type:
+            - string
+            - 'null'
+          pattern: ^\*{8}[0-9]{4}$
+    NationalIdRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - nationalId
+      properties:
+        nationalId:
+          type: string
+          pattern: ^[0-9]{12}$
+          minLength: 12
+          maxLength: 12
+          writeOnly: true
+
     StaffDirectoryEntry:
       type: object
       additionalProperties: false

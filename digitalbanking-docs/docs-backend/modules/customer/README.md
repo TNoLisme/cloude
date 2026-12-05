@@ -32,3 +32,8 @@ Hợp đồng/quyết định: [[digitalbanking-docs/docs-common/design/FINAL-20
 ## GO-LIVE — 05/12/2026
 
 GO-LIVE / DEC-GOLIVE-002: Auditor được CUSTOMER_READ cho masked exact-ID theo SRS; Operations/Admin/Auditor cùng single-bank read scope, không full PII. Khách hàng và snapshot trộn CUSTOMER/staff vẫn bị chặn. Search phone/name ngoài phạm vi release đầu, thay các open issue chờ quyền search; không tạo bulk lookup PII.
+
+
+## GO-LIVE extension — 05/12/2026
+
+DEC-GOLIVE-002/003 thay phần BLOCKED lịch sử liên quan Auditor/CCCD: Auditor CUSTOMER_READ chỉ masked exact-ID; V32 bổ sung national_id_enc tùy chọn, GET/POST self qua provider Common AES-GCM AAD owner/field và C2 nguyên tử. Không backfill giả/search/KYC/CIF. `CustomerNationalIdPostgreSqlIntegrationTest` dùng banking_app thật: owner/role/CSRF/fresh MFA, ciphertext/mask, audit rollback, corruption và row-swap. Gate national-id-02 đạt105/105 (gồm crypto/architecture); browser/full-release vẫn chờ gate cuối. Contract ở Modules contract và OpenAPI hiện hành.

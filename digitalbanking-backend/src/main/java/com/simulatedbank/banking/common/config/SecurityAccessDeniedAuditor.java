@@ -162,6 +162,8 @@ public class SecurityAccessDeniedAuditor {
     }
 
     private static String[] durableTarget(String method, String path) {
+        if ("/api/v1/customers/me/national-id".equals(path) && (method.equals("GET") || method.equals("POST")))
+            return new String[]{"CUSTOMER",null};
         if(path.startsWith("/api/v1/admin/retention/") && (method.equals("GET") || method.equals("POST"))) return new String[]{"LEGAL_HOLD",null};
         if ("POST".equals(method)) {
             if ("/api/v1/admin/limits/default-backfill".equals(path)) return new String[] {"LIMIT_CONFIG", null};
