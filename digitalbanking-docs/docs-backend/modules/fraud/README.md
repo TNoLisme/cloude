@@ -3,7 +3,7 @@
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-MOD-FRAUD-00`
 > **Phiên bản:** 1.0
-> **Ngày cập nhật:** 03/12/2026
+> **Ngày cập nhật:** 05/12/2026
 > **Trạng thái:** Bộ đánh giá Fraud đã ghép T2 theo BE-INT-07. REST tra cứu/thẩm định thuộc luồng tích hợp riêng.
 > **Owner:** Thịnh
 > **Phối hợp / Reviewer:** Vũ (`transfer`, `limit`), Đạt (`admin`, `identity`), Phương (`common`), Thắng (`FE`)
@@ -49,4 +49,7 @@ Fraud cung cấp `fraud.api.FraudEvaluation` cho Transfer. `JdbcFraudEvaluation`
 | [BE-FRD-01 — Bộ quy tắc Gian lận và Thẩm định Cờ cảnh báo](BE-FRD-01-rules-and-review.md) | Đặc tả chi tiết rule engine, cô lập lỗi savepoint trong `T2`, mô hình dữ liệu chuẩn `04` §4.7 và luồng thẩm định `API-FRD-01/02`. | Đã triển khai component |
 | [BE-FRD-01 — Báo cáo Kiểm chứng](BE-FRD-01-verification-report.md) | Kết quả kiểm chứng 45 tests (unit, MapStruct, Bean Validation, JPA CRUD và `FOR UPDATE NOWAIT` concurrency trên PostgreSQL 16 Testcontainers). | Component Verified |
 | [BE-AI-01 — Nghiên cứu Khả thi AI/ML Hỗ trợ Fraud](BE-AI-01-fraud-feasibility.md) | Khung đánh giá thử nghiệm offline trên dữ liệu synthetic (ngoài luồng hạch toán `T2` của MVP). | Hoàn thành thiết kế |
-| [BE-AI-01 — Báo cáo Kiểm chứng](BE-AI-01-verification-report.md) | Ma trận đánh giá nghiên cứu offline `BE-AI-01`. | Planned (Ngoài phạm vi MVP) |
+| [BE-AI-01 — Báo cáo Kiểm chứng](BE-AI-01-verification-report.md) | Ma trận đánh giá nghiên cứu offline `BE-AI-01`. | Lịch sử; xem BE-AI-03 |
+| [BE-AI-03 — Triển khai và review](BE-AI-03-implementation-and-review.md) | Hồ sơ hiện hành theo pha, kiến trúc, quyết định, tác động, AC và owner review | Implemented; review còn mở |
+| [BE-AI-03 — Verification](BE-AI-03-verification-report.md) | Kết quả chạy lại, evidence kế thừa, ma trận bảo vệ và finding PR | Chưa nghiệm thu toàn task |
+| [BE-AI-02 — Thử nghiệm tín hiệu](BE-AI-02-risk-signals-and-levels.md) | Số đo prompt/payload cũ và các đề xuất, xem BE-AI-03 để biết runtime | Lịch sử/tham khảo |

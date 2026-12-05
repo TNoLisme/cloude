@@ -21,6 +21,7 @@ Thư mục này chứa các thiết kế kỹ thuật chuyên sâu, nối yêu c
 | 03 | [[digitalbanking-docs/docs-common/design/03. fraud-detection-rules.md]] | `DESIGN-FRD-03` | Rule gian lận, ngưỡng, flag/auto-block, fail-open | Hoàn thành — v1.0 |
 | 04 | [[digitalbanking-docs/docs-common/design/04. security.md]] | `DESIGN-SEC-04` | Threat model, authn/authz, mã hóa, bảo mật dữ liệu | Hoàn thành — v1.0 |
 | 05 | [[digitalbanking-docs/docs-common/design/05. Modules contract.md]] | `DESIGN-MOD-05` | Hợp đồng nội bộ, ranh giới, tích hợp và kiểm thử 11 module | Hoàn thành — v1.0 |
+| 06 | [Cảnh báo trước chuyển tiền và truy vết](06.%20transfer-advisory.md) | DESIGN-ADV-06 | Rule + SystemOne, dữ liệu hai phía, purpose, latency, trace | Review Extension |
 
 ## 3. Thứ tự đọc và quan hệ
 

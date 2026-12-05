@@ -9,7 +9,7 @@
 
 ## 1. Mục đích
 
-`docs-common/` là nguồn sự thật chính thức (`Single Source of Truth`) cho toàn bộ các đặc tả dùng chung của dự án **Digital Banking MVP**: bối cảnh dự án, yêu cầu nghiệp vụ, đặc tả hệ thống, thiết kế cơ sở dữ liệu, ngăn xếp công nghệ, kiến trúc hệ thống, hợp đồng API, hạ tầng triển khai, kế hoạch kiểm thử và 5 tài liệu thiết kế kỹ thuật chuyên sâu.
+`docs-common/` là nguồn sự thật chính thức (`Single Source of Truth`) cho toàn bộ các đặc tả dùng chung của dự án **Digital Banking MVP**: bối cảnh dự án, yêu cầu nghiệp vụ, đặc tả hệ thống, thiết kế cơ sở dữ liệu, ngăn xếp công nghệ, kiến trúc hệ thống, hợp đồng API, hạ tầng triển khai, kế hoạch kiểm thử và bộ thiết kế chuyên sâu 01–05 cùng Extension advisory tại design/06.
 
 **Hướng dẫn đọc nhanh:**
 - Bắt đầu từ `01. Introduction.md` để nắm bối cảnh, phạm vi và quy ước định danh.
@@ -29,6 +29,7 @@
 | 03 | [[digitalbanking-docs/docs-common/03. SRS.md]] | Functional/non-functional requirements, use case, acceptance criteria | Nguồn hành vi hệ thống | Hoàn thành — v1.0 |
 | 04 | [[digitalbanking-docs/docs-common/04. Database design & analysis.md]] | ERD, schema 16 bảng, ràng buộc, indexing, phân quyền và vòng đời dữ liệu | Nguồn mô hình dữ liệu | Hoàn thành — v1.0 |
 | 05 | [[digitalbanking-docs/docs-common/05. Technical stack.md]] | Lựa chọn công nghệ, phiên bản baseline, cấu hình bảo mật và rủi ro | Nguồn công nghệ | Hoàn thành — v1.0 |
+| 06 | [Cảnh báo trước chuyển tiền và truy vết](design/06.%20transfer-advisory.md) | DESIGN-ADV-06 | Extension Rule + SystemOne, purpose, velocity, trace và giới hạn/review | Implemented; chưa nghiệm thu |
 | 06 | [[digitalbanking-docs/docs-common/06. System architecture.md]] | Sơ đồ C4, luồng runtime `T0–T3`, topology triển khai, ADR | Nguồn kiến trúc | Hoàn thành — v1.0 |
 | 07 | [[digitalbanking-docs/docs-common/07. API contracts.md]] | Ngữ nghĩa REST API, danh mục mã lỗi RFC 9457, idempotency, step-up | Nguồn hợp đồng API | Hoàn thành — v1.0 |
 | 08 | [[digitalbanking-docs/docs-common/08. Deployment infrastructure.md]] | Hạ tầng Docker/Nginx/PostgreSQL, CI/CD, backup/DR, runbook vận hành | Nguồn hạ tầng & vận hành | Hoàn thành — v1.0 |
@@ -38,7 +39,7 @@
 | 12 | [[digitalbanking-docs/docs-common/12. Cloud Deployment & Runbook.md]] | Hạ tầng Cloud, biến môi trường, quy trình deploy W7, smoke test, runbook restart/rollback và bàn giao W8 | Nguồn vận hành Cloud (W7–W8) | Bản nháp — v0.1 (chờ Cloud Owner chốt hạ tầng) |
 | — | [[digitalbanking-docs/docs-common/Requirement Common.md]] | Đề bài tóm tắt các yêu cầu trọng yếu ban đầu | Tham khảo gốc | Tham khảo |
 
-### 2.2. Bộ tài liệu thiết kế chuyên sâu (`design/01` – `05`)
+### 2.2. Bộ thiết kế chuyên sâu và Extension (`design/01` – `06`)
 
 | # | Tài liệu | Mã tài liệu | Phạm vi thiết kế | Trạng thái |
 |---|---|---|---|---|

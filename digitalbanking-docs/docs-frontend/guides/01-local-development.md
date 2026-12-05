@@ -184,6 +184,33 @@ Trong dev mock đã bật, mở `/staff/audit?auditPreview=v2`; bấm “Xem chi
 
 Trong dev mock đã bật, mở `/customer/transfers/new?transferPreview=v2`. Chọn tài khoản nguồn từ fixture, nhập số tài khoản nhận 6–20 chữ số và số tiền dạng `150000.00`, rồi bấm “Xem lại thông tin”. Cảnh báo người nhận chưa xác minh luôn hiển thị và nút Gửi lệnh bị khóa; không có request POST. Có kịch bản tài khoản rỗng/tải chậm/lỗi để xem UI. Đây là form demo, không tạo transfer hoặc xác nhận số dư/hạn mức. [[digitalbanking-docs/docs-frontend/evidence/FE-03-01-MOCK/2026-11-21-fb0db95/run-01.md]].
 
+## FE-REL-V1-AI-ADVISORY — xem cảnh báo v1
+
+Trong `digitalbanking-frontend`, chạy `pnpm dev:mock --port 5174`, mở `/customer/transfers/new?advisoryPreview=v1` trên origin Vite thông báo. Chọn **Số tiền cao, người nhận mới**, **Chưa đủ lịch sử** hoặc **Phản hồi chậm**. Kịch bản chậm trả mock sau 1.200 ms để thấy UI ngừng chờ sau 700 ms. **Xác nhận chuyển tiền** chỉ thay đổi UI bản xem thử và không gọi `POST /transfers`. Bản xem dùng MSW dev, không có route production riêng. [Phiếu run-04](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-04.md)
+
+## FE-REL-V1-AI-ADVISORY — QA API thật
+
+Stack riêng dùng `http://127.0.0.1:5184/login`, Vite API mode proxy Spring `28180`. Chế độ này dùng login/MFA, cookie và PostgreSQL thật với tài khoản tổng hợp. Sau khi đăng nhập `qa-sender`, mở **Chuyển tiền**, chọn nguồn đuôi **0011**, xác minh đích mới **000000000014**, nhập `350000.00` và bấm **Xem lại giao dịch**. Đổi nháp còn `150000.00` để so sánh. Dừng ở màn xem lại để giữ đích này là người nhận mới cho lượt demo tiếp theo. [Phiếu run-06](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-06.md)
+
+Backend QA dùng rule cho advisory. Tên thư mục fixture `build/advisory-llm` được giữ để dùng lại cấu hình và tài khoản QA hiện có. [Phiếu run-06](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-06.md)
+
+Để thao tác bằng trình duyệt, có thể sao chép mật khẩu QA từ file fixture gitignored vào clipboard mà không in ra terminal. Từ thư mục `digitalbanking-backend`, chạy hai phần ở đúng thời điểm sau đây. Ghi đè clipboard sau khi dán OTP.
+
+```powershell
+# Trước khi bấm Đăng nhập. Dán giá trị vừa sao chép vào trường Mật khẩu.
+$qaFixture = ConvertFrom-StringData (Get-Content -Raw -LiteralPath 'build/advisory-llm/local-qa/runtime.env')
+Set-Clipboard -Value $qaFixture.APP_QA_PASSWORD
+
+# Khi màn hình yêu cầu OTP. Dán giá trị mới vào trường Mã OTP.
+$headers = @{ 'X-QA-SMS-Token' = $qaFixture.QA_SMS_TOKEN }
+$messages = Invoke-RestMethod 'http://127.0.0.1:28181/messages?destination=0900000011' -Headers $headers
+$otp = $messages | Where-Object type -eq 'OTP' | Select-Object -First 1 -ExpandProperty otp
+if ($otp) { Set-Clipboard -Value $otp }
+Remove-Variable qaFixture,headers,messages,otp
+```
+
+Chạy `node scripts/qa-advisory-live.mjs` từ `digitalbanking-backend` để kiểm HTTP và seed/replay lịch sử QA bằng khoá idempotency ổn định. Chạy test FE `AuthApiApp.live-advisory.test.tsx` từ FE khi `RUN_LOCAL_ADVISORY_QA=1`, sau khi có dữ liệu seed. Vite và Spring phải là hai instance QA trên các cổng nêu trên.
+
 ## FE-08-01-MOCK — preview quản trị role/privilege
 
 Trong dev mock đã bật, mở `/admin/roles?rolePreview=v2`. Chọn một trong bốn thao tác role/privilege, đổi role hoặc xem đặc quyền CHECKER, nhập lý do và bấm “Kiểm tra yêu cầu”. `4002` là user ID tổng hợp cố định; nút “Tạo yêu cầu” bị khóa. Panel dưới dùng GET `listApprovals` lọc `ROLE_CHANGE` từ MSW, có chọn kịch bản dữ liệu mẫu/rỗng/chậm/lỗi và liên kết sang preview approval chỉ đọc. Không có POST role/approval hoặc fallback BE. Preview độc lập, không chứng minh quyền phiên hay step-up. [[digitalbanking-docs/docs-frontend/evidence/FE-08-01-MOCK/2026-11-21-cd07f27/run-01.md]].
@@ -219,3 +246,16 @@ Backend `.env` local/ignored của project banking-qa-m5 phải có `APP_CORS_AL
 2. Tra cứu một reference có dữ liệu tổng hợp. Chọn **Xuất nhật ký**, kiểm reference hiển thị trong hộp xác nhận, chọn CSV hoặc JSONL rồi bấm **Tải tệp**. Kiểm trình duyệt nhận attachment đúng phần mở rộng và file có bản ghi trong phạm vi.
 3. Đặt giới hạn 1 với bộ lọc khớp ít nhất hai bản ghi để kiểm hướng dẫn 413. Mở lại bằng `qa-admin` để kiểm nút xuất không xuất hiện. Nếu BE trả 429, chờ đến mốc hiển thị theo `Retry-After` rồi thử lại.
 4. Từ thư mục backend, `node scripts/qa-m6-audit-export.mjs <reference-QA>` kiểm CSV/JSONL, hash C2, 413/400 và Admin 403 qua API. Mỗi lần chạy dùng hạn mức xuất của user QA. [Phiếu M6 run-02](../evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md).
+
+## QA rule và SystemOne theo DEC-AI-03
+
+Mở http://127.0.0.1:5184/login, dùng qa-sender và fixture mật khẩu/OTP của môi trường local. Chọn tài khoản nguồn đuôi 0011, đích 000000000014, số tiền 350000.00 và mục đích tùy chọn. Review hiện cảnh báo rule trước lượt bổ sung SystemOne. Muốn xem bỏ cảnh báo, sửa amount thành 150000.00, quan sát kết quả rule và lượt SystemOne bổ sung. Chuyển hoàn tất tới đích này khiến nó thành đích quen cho lượt sau. Mục đích của giao dịch đã tạo được xem ở lịch sử/chi tiết.
+
+Stack run-08 dùng advisory-v2-postgres tại 25542, advisory-v2-sms tại 28181 và backend 28180. Config QA vẫn ở build/advisory-llm/local-qa để dùng lại fixture. Key SystemOne lấy từ backend/.env đã gitignore. Tên thư mục là dấu vết của lần thử trước. [Phiếu run-08](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md)
+
+### Truy vết Advisory cho Admin/Staff (`/staff/advisory`)
+
+1. Sau khi `qa-sender` mở màn xem lại giao dịch (hoặc xác nhận một giao dịch và bỏ dở/sửa một nháp khác), đăng xuất và đăng nhập `qa-admin` (OTP từ SMS QA `0900000021` hoặc user admin QA tương ứng).
+2. Mở `/staff/advisory` (menu **Truy vết advisory**, tách biệt với **Cờ rủi ro**).
+3. Lọc theo `assessmentId`, `draftId`, `customerId`, `status`, `classifierStatus`, `evaluationPhase`, `correlationId`, `transferReference` hoặc khoảng thời gian UTC.
+4. Chọn một bản ghi để đối chiếu hai lượt `RULE_ONLY` và `COMBINED` cùng `draftId`, snapshot ngưỡng/policy/model/prompt, mục đích tự khai (`SELF_DECLARED`), thời gian xử lý vs thời điểm đánh giá, lý do kết luận và liên kết giao dịch (nếu nháp đã xác nhận thành công).

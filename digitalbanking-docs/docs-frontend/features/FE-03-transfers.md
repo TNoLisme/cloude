@@ -118,4 +118,16 @@ DEC-INT-024 / management/18 là trạng thái mới hơn những ghi chú trư�
 
 Retry chỉ thủ công tối đa 3 lần/15 phút monotonic; OTP continuation không tính retry lỗi. Không thêm ngưỡng tiền FE; server quyết định eligibility/limit/fraud. Unknown/reload không tạo key mới, không persist PII/key/body/reference/OTP. `202` chỉ phòng vệ, runtime chưa phát. Tiêu chí đóng FE-03-01/02/M5 vẫn cần browser critical flow, invariant và review; không suy API hoặc component pass thành nghiệm thu. Kết quả/lệnh thực tế tại evidence FE-REL-V1-M5/2026-11-28-b368888/run-04.md.
 
+## Advisory trước xác nhận chuyển tiền · 05/12/2026
+
+**Trạng thái hiện hành theo DEC-AI-03 và OpenAPI 1.4.0.** Form có purposeCategory tùy chọn, mặc định UNKNOWN, hiển thị ở review và lưu cùng giao dịch/receipt/history. Mục đích khác UNKNOWN được bind với key/hash/OTP. FE gọi advisory hai lượt cùng nháp, includeClassifier=false trả rule trước, sau đó true bổ sung SystemOne. Nút xác nhận hoạt động trong cả hai lượt. Quá 2.500 ms dừng chờ, giữ cảnh báo rule của cùng nháp. Đổi mục đích cũng loại phản hồi cũ. Năm reason được allowlist. Hành vi này thay các đoạn mô tả runtime cũ trong mục này. [Phiếu run-08](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md)
+
+Trong review v1, panel gọi `assessTransferRisk` (`POST /api/v1/transfer-risk-assessment`) với nháp hiện tại, session/CSRF. Các tín hiệu hiện hành được backend tính theo rule từ lịch sử đã hoàn tất. Đổi nguồn, đích, số tiền hoặc currency thì yêu cầu đánh giá mới, kết quả cũ bị bỏ. UI phân biệt cảnh báo, thiếu lịch sử và không đánh giá được. Người dùng có thể sửa nháp hoặc xác nhận qua luồng transfer riêng. Endpoint mặc định tắt, chỉ kiểm chứng tại QA cô lập. Chưa có nghiệm thu UI/browser cho advisory và chưa có model trong runtime. [Phiếu kiểm chứng](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-02.md)
+
+Người điều hành duyệt ca giả danh ngân hàng ngày 05/12/2026. Kế hoạch demo đề xuất mở review ngay, gọi advisory trong nền, bỏ phản hồi sau khi xác nhận và đo ảnh hưởng của advisory lên latency transfer. Copy, thời hạn chờ và căn cứ phát hành ML vẫn chờ theo các mốc review. [Kế hoạch BE/FE](../../docs-backend/modules/fraud/BE-AI-01-advisory-implementation-status.md#8-kế-hoạch-be-fe-cho-ca-giả-danh-ngân-hàng)
+
+Lượt triển khai đã thêm cảnh báo xác minh qua kênh chính thức và deadline UI 700 ms cho advisory. Khi người dùng xác nhận, màn review rời phase `idle`, panel bị unmount và FE huỷ request đang chờ; `POST /transfers` dùng controller cũ. Có dev preview riêng cho warning, thiếu lịch sử và API chậm. Bản xem thử chỉ mô phỏng xác nhận tại FE. [Phiếu run-04](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-04.md)
+
+QA Vite API mode `5184` kết nối backend `28180` và PostgreSQL fixture. Test chạy FE `AuthApiApp` với API thật qua login/OTP, xác minh người nhận và hiển thị cảnh báo trong review. Rule BE cung cấp kết quả cho UI. Theo quyết định 05/12/2026, đã gỡ LLM cục bộ, SystemOne được kiểm chứng riêng trước khi nối vào API advisory. [Phiếu run-06](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-06.md)
+
 29/11/2026 — form v1 hướng dẫn định dạng Money tại ô số tiền và báo lỗi sau khi rời ô. FET-04 bao gồm thao tác nhập `20000`, thấy lỗi và nút xem lại khóa, sau đó sửa thành số tiền hợp lệ với hai chữ số thập phân. Evidence M5 `2026-11-29-b368888/run-06.md`.
