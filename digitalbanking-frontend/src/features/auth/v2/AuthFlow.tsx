@@ -25,6 +25,7 @@ export function V2AuthFlow({
   session,
   renderAuthenticated,
   renderFrame,
+  nativeLogin = false,
   customerDashboard = false,
   staffDashboard = false,
   pathFor = v2PreviewPath,
@@ -36,6 +37,7 @@ export function V2AuthFlow({
     busy: boolean,
   ) => ReactNode;
   renderFrame?: (content: ReactNode) => ReactNode;
+  nativeLogin?: boolean;
   customerDashboard?: boolean;
   staffDashboard?: boolean;
   pathFor?: (path: string) => string;
@@ -244,7 +246,7 @@ export function V2AuthFlow({
         <V2ChallengeForm session={session} response={state.challenge} />
       ) : (
         <>
-          <V2LoginForm session={session} />
+          <V2LoginForm session={session} nativeLogin={nativeLogin} />
           <Button
             className="spaced"
             type="link"

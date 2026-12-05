@@ -1,3 +1,5 @@
+import { RetentionDecision } from "../../approvals/v1/RetentionDecision";
+import type { ReactNode } from "react";
 import { useState } from "react";
 import { Alert, Button, Descriptions, Input, Select, Spin } from "antd";
 import { useQuery } from "@tanstack/react-query";
@@ -57,6 +59,7 @@ type Props = {
   client: ApiClient;
   logout: () => Promise<void>;
   ending: boolean;
+  securityTools?: ReactNode;
 };
 const staffKey = (user: User, ...parts: unknown[]) => [
   "staff-v1",
@@ -407,7 +410,7 @@ function ApprovalRead({
   )?.[1];
   const [page, setPage] = useState(0);
   const [requestType, setRequestType] = useState<
-    "LIMIT_CHANGE" | "ROLE_CHANGE" | undefined
+    "LIMIT_CHANGE" | "ROLE_CHANGE" | "RETENTION_HOLD" | undefined
   >();
   const list = useQuery({
     queryKey: staffKey(user, "approvals", page, requestType),
@@ -524,6 +527,17 @@ function ApprovalRead({
             )}
           {detail.data &&
             !detail.isError &&
+            detail.data.requestType === "RETENTION_HOLD" && (
+              <RetentionDecision
+                detail={detail.data}
+                user={user}
+                client={client}
+                csrf={csrf}
+                onRefresh={() => void detail.refetch()}
+              />
+            )}
+          {detail.data &&
+            !detail.isError &&
             detail.data.requestType === "ROLE_CHANGE" && (
               <RoleDecision
                 key={detail.data.approvalId}
@@ -543,7 +557,9 @@ function ApprovalRead({
             style={{ width: 200 }}
             onChange={(value) => {
               setRequestType(
-                value === "LIMIT_CHANGE" || value === "ROLE_CHANGE"
+                value === "LIMIT_CHANGE" ||
+                  value === "ROLE_CHANGE" ||
+                  value === "RETENTION_HOLD"
                   ? value
                   : undefined,
               );
@@ -553,6 +569,7 @@ function ApprovalRead({
               { value: "ALL", label: "Tất cả" },
               { value: "LIMIT_CHANGE", label: "Hạn mức" },
               { value: "ROLE_CHANGE", label: "Vai trò" },
+              { value: "RETENTION_HOLD", label: "Legal hold" },
             ]}
           />
           {list.isPending && <Spin />}
@@ -1064,7 +1081,13 @@ function AuditRead({
   );
 }
 
-export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
+export function V1StaffWorkspace({
+  auth,
+  client,
+  logout,
+  ending,
+  securityTools,
+}: Props) {
   const user = auth.user;
   const location = useLocation();
   const mayProfile = canReadStaffCustomerProfile(user);
@@ -1122,6 +1145,7 @@ export function V1StaffWorkspace({ auth, client, logout, ending }: Props) {
         <header className={styles.topbar}>
           <Brand compact />
           <span>{user.displayName}</span>
+          {securityTools}
           <Button onClick={() => void logout()} loading={ending}>
             Đăng xuất
           </Button>

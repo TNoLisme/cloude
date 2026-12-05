@@ -20,8 +20,13 @@ export type ApprovalAction =
       body: components["schemas"]["RoleChangeRequest"];
     }
   | {
+      kind: "create";
+      resource: "retention/holds";
+      body: components["schemas"]["RetentionHoldRequest"];
+    }
+  | {
       kind: "decide";
-      resource: "limits" | "roles";
+      resource: "limits" | "roles" | "retention/holds";
       approvalId: string;
       body: DecisionRequest;
     };
@@ -41,7 +46,7 @@ const verifiedSchema = z.object({
 });
 const receiptSchema = z.object({
   approvalId: z.string().refine(isApiId),
-  requestType: z.enum(["LIMIT_CHANGE", "ROLE_CHANGE"]),
+  requestType: z.enum(["LIMIT_CHANGE", "ROLE_CHANGE", "RETENTION_HOLD"]),
   status: z.enum(["PENDING", "APPLIED", "REJECTED"]),
 });
 export function ApprovalActionDialog({
@@ -133,7 +138,11 @@ export function ApprovalActionDialog({
         response.status !== (action.kind === "create" ? 201 : 200) ||
         !receipt.success ||
         receipt.data.requestType !==
-          (action.resource === "limits" ? "LIMIT_CHANGE" : "ROLE_CHANGE") ||
+          (action.resource === "limits"
+            ? "LIMIT_CHANGE"
+            : action.resource === "roles"
+              ? "ROLE_CHANGE"
+              : "RETENTION_HOLD") ||
         receipt.data.status !== expected ||
         (action.kind === "decide" &&
           receipt.data.approvalId !== action.approvalId)
@@ -228,7 +237,9 @@ export function ApprovalActionDialog({
         action.kind === "create"
           ? action.resource === "limits"
             ? "Xác nhận đề xuất hạn mức"
-            : "Xác nhận đề xuất phân quyền"
+            : action.resource === "roles"
+              ? "Xác nhận đề xuất phân quyền"
+              : "Xác nhận đề nghị legal hold"
           : "Xác nhận quyết định"
       }
       onCancel={busy || uncertain ? undefined : onClose}

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Alert, Button, Descriptions, Spin } from "antd";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useMatch, useNavigate } from "react-router-dom";
@@ -53,6 +54,7 @@ export function V1CustomerDashboard({
   limits,
   logout,
   ending,
+  securityTools,
 }: {
   auth: AuthResponse;
   reader: Reader;
@@ -60,6 +62,7 @@ export function V1CustomerDashboard({
   limits: ReturnType<typeof createV1LimitsReadApi>;
   logout: () => Promise<void>;
   ending: boolean;
+  securityTools?: ReactNode;
 }) {
   const location = useLocation();
   const navigate = useNavigate();
@@ -194,6 +197,7 @@ export function V1CustomerDashboard({
             <strong>{auth.user.displayName}</strong>
           </div>
           <div className={styles.topActions}>
+            {securityTools}
             <Button
               disabled={ending}
               loading={ending}

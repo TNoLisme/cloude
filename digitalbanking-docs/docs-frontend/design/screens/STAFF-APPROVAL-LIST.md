@@ -39,3 +39,10 @@ Mỗi item dẫn đến chi tiết qua `approvalId`; list loading/empty/error c�
 ## 9. Nhật ký
 
 19/11/2026: bản demo đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-05-02-MOCK/2026-11-19-65bd72f/run-01.md]].
+
+
+## Cập nhật FINAL — 05/12/2026
+
+FINAL thêm filter RETENTION_HOLD và target DATA_SCOPE; schema runtime/parser theo contract1.3.0. Không mở RETENTION_POLICY_CHANGE.
+
+Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].

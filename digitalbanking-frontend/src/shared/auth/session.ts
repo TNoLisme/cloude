@@ -1,3 +1,4 @@
+import { assertCredential, deviceHint, nativeAvailable } from "./webauthn";
 import { ApiError, createApiClient, type ApiResponse } from "../api/client";
 import {
   authSchema,
@@ -63,6 +64,7 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
   const loginChallengeSchema =
     version === "v1" ? v1ChallengeSchema : challengeSchema;
   let state: State = blank("idle");
+  let nativeAbort: AbortController | undefined;
   let generation = 0;
   let disposed = false;
   let publicAuthCsrf: string | undefined;
@@ -80,6 +82,7 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
     },
   });
   function clear(phase: State["phase"], broadcast = false) {
+    nativeAbort?.abort();
     generation++;
     client.invalidate();
     state = blank(phase);
@@ -156,6 +159,53 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
         emit(blank("error"));
       }
       throw error;
+    }
+  }
+  async function loginWithDevice(username: string) {
+    const ref = deviceHint();
+    if (
+      version !== "v1" ||
+      !nativeAvailable() ||
+      !ref ||
+      !/^[a-zA-Z0-9._@-]{1,64}$/.test(username)
+    )
+      throw new Error("WEBAUTHN_UNAVAILABLE");
+    const csrfToken = state.auth?.session.csrfToken;
+    const started = begin(true);
+    publicAuthCsrf = csrfToken;
+    const abort = new AbortController();
+    nativeAbort = abort;
+    try {
+      const options = {
+        method: "POST" as const,
+        csrf: "optional" as const,
+        csrfToken,
+      };
+      const begun = await client.request("/auth/fido/verify", {
+        ...options,
+        body: { username: username.toLowerCase(), deviceRef: ref },
+      });
+      assertCurrent(started);
+      if (begun.status !== 202) throw new ApiError("INVALID_RESPONSE", begun);
+      const proof = await assertCredential(begun.data, abort.signal);
+      assertCurrent(started);
+      const response = await client.request("/auth/fido/verify", {
+        ...options,
+        body: { username: username.toLowerCase(), deviceRef: ref, ...proof },
+      });
+      assertCurrent(started);
+      const data = accept(response);
+      config.sync?.publish();
+      return data;
+    } catch (error) {
+      if (started === generation) {
+        publicAuthCsrf = undefined;
+        emit(blank("error"));
+      }
+      throw error;
+    } finally {
+      abort.abort();
+      if (nativeAbort === abort) nativeAbort = undefined;
     }
   }
   async function verifyOtp(input: OtpVerifyRequest) {
@@ -255,6 +305,7 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
   return {
     client,
     login,
+    loginWithDevice,
     verifyOtp,
     resendChallenge,
     restartLogin: () => {

@@ -33,3 +33,10 @@ V1 dùng hồ sơ exact-ID và danh sách tài khoản do API kiểm scope. Tạ
 ## 9. Nhật ký
 
 - 04/12/2026. [FET-09 maker–checker hạn mức](../../../integration-e2e-audit/evidence/VP-13/2026-12-04-212756-4dd6c11/run.md).
+
+
+## Cập nhật FINAL — 05/12/2026
+
+FINAL Admin có Vận hành dữ liệu: preview tối đa100 missing customer, apply explicit batch, kích hoạt customer kèm default nguyên tử. Quyền recentMFA do server kiểm; policy baseline5M/20M hiển thị tách discretionary maker–checker.
+
+Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].

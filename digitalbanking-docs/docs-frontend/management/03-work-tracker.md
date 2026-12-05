@@ -362,3 +362,10 @@ FE-REL-01/03, FET-01/13/15 có evidence mới trên SPA đóng gói, Nginx TLS v
 Full FE `corepack pnpm check` đạt272/272; full BE đạt2470/2470 sau ba sửa fixture/expectation test, không sửa application source. Critical browser chạy API/SMS/PG QA thật: own/intrabank receipt, OTP cooldown/quota, CSRF/logout đa tab, step-up/replay, staff reads, Limit/Role, Fraud và Audit export. Có ảnh dashboard đã load ở360/768/1440; CSS200% chỉ là smoke, native browser zoom/focus review vẫn mở. HTTPS/DR demo đạt RTO29,867s/RPO cận trên2,621s.
 
 Kết luận sản phẩm NO-GO: R25-01 High thiếu durable C3 cho bốn POST Admin403; R25-02 Notification đánh dấu10 row FAILED trước gửi gateway; anon format và VP23A–G/CCCD giữ mở. Không tự đóng M5, user UI approval hoặc sign-off. [Report, ma trận và hướng dẫn tái lập](../../integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/run.md).
+
+
+## Cập nhật FINAL — 05/12/2026
+
+FINAL-FIX đạt kiểm chứng kỹ thuật: FE-01 native credentials, FE-05 durable default lifecycle, FE-08 hold/retention theo ủy quyền chat05/12. Full FE đủ6 gate, 275/275 test; browser tính năng mới15/15 và hồi quy16/16 luồng (14 Pass lượt chính,2 Pass kiểm lại, giữ bằng chứng Fail ban đầu). UI review/human sign-off và cloud/AI acceptance chưa được tự đóng. Phiếu FE-FINAL-CREDENTIALS và báo cáo FINAL-FIX là nguồn kết quả revision mới, giữ nguyên lịch sử VP23/24/25.
+
+Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].

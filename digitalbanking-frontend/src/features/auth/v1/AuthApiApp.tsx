@@ -1,3 +1,5 @@
+import { MaintenancePanel } from "../../staff/v1/MaintenancePanel";
+import { TrustedDevicePanel } from "./TrustedDevicePanel";
 import { useEffect, useState } from "react";
 import { BrowserRouter } from "react-router-dom";
 import { queryClient } from "../../../app/query";
@@ -77,6 +79,7 @@ export function AuthApiApp() {
     <BrowserRouter>
       <V2AuthFlow
         session={controller}
+        nativeLogin
         customerDashboard
         staffDashboard
         pathFor={v1Path}
@@ -84,6 +87,13 @@ export function AuthApiApp() {
         renderAuthenticated={(auth, logout, ending) =>
           canOpenCustomerDashboard(auth.user) ? (
             <V1CustomerDashboard
+              securityTools={
+                <TrustedDevicePanel
+                  key={`${auth.user.userId}:${auth.session.absoluteExpiresAt}`}
+                  client={controller.client}
+                  auth={auth}
+                />
+              }
               auth={auth}
               reader={reader}
               history={history}
@@ -93,6 +103,20 @@ export function AuthApiApp() {
             />
           ) : canOpenStaffWorkspace(auth.user) ? (
             <V1StaffWorkspace
+              securityTools={
+                <>
+                  <MaintenancePanel
+                    key={`${auth.user.userId}:${auth.session.absoluteExpiresAt}`}
+                    client={staff}
+                    auth={auth}
+                  />
+                  <TrustedDevicePanel
+                    key={`${auth.user.userId}:${auth.session.absoluteExpiresAt}`}
+                    client={controller.client}
+                    auth={auth}
+                  />
+                </>
+              }
               auth={auth}
               client={staff}
               logout={logout}

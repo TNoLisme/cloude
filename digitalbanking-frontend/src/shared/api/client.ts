@@ -32,6 +32,10 @@ export type ApiResponse<T> = ResponseMeta & { data: T };
 
 // Public messages are independent of untrusted/raw server detail or HTML.
 const messages: Record<string, string> = {
+  AUTH_REAUTH_REQUIRED:
+    "Vui lòng đăng nhập lại bằng mật khẩu và OTP để xác thực thao tác này.",
+  AUTH_DEVICE_NOT_TRUSTED:
+    "Thiết bị chưa được đăng ký hoặc đã hết hạn. Vui lòng dùng mật khẩu và OTP.",
   AUTH_SESSION_EXPIRED: "Phiên đã hết hiệu lực. Vui lòng đăng nhập lại.",
   AUTH_INVALID_CREDENTIALS: "Thông tin đăng nhập không hợp lệ.",
   AUTH_OTP_INVALID: "Mã xác thực không hợp lệ.",

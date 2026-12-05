@@ -140,3 +140,15 @@ Người phụ trách FE chốt trong chat: “tôi muốn sau khi đăng nhập
 ## VP-24 · Kiểm chứng trên demo HTTPS (05/12/2026)
 
 SPA đóng gói đã kiểm Chrome với API thật qua Nginx TLS: username/password → OTP → cookie `DB_SESSION` đủ flags/Max-Age → session reload/account deep link → logout và 401 sau thu hồi. CSRF sai/vắng bị chặn, không phát sinh transfer. Auth flow dùng CSP nonce cho CSS Ant Design và Zod `jitless`; không đổi contract auth v1. Gate review Security và phạm vi còn mở được tách trong [phiếu VP-24](../../integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md).
+
+
+## FINAL-2026-12-05 — Trusted credential (thiết kế đã chốt, kiểm chứng riêng)
+
+DEC-FINAL-002 mở enrollment/list/revoke và login native PIN/sinh trắc bằng WebAuthn UV. User vừa hoàn tất MFA (≤5 phút) chọn đăng ký, xác nhận bằng authenticator, nhận trust 30 ngày. Danh sách chỉ credential của actor; revoke thu hồi session gắn credential. Password+OTP giữ fallback. Legacy raw-PIN request không thể bypass proof. Hợp đồng API/OpenAPI v1 và FET-02/13 được mở rộng cùng implementation; không coi phần mô tả này là evidence PASS. Phiếu: `evidence/FE-FINAL-CREDENTIALS/2026-12-05-af35c5d/run-01.md`.
+
+
+## Cập nhật FINAL — 05/12/2026
+
+FINAL v1: nút native login và TrustedDevicePanel dùng WebAuthn browser thật, owner list/enroll/revoke, hủy ceremony khi đổi phiên, fallback password+OTP. Không truyền raw PIN. Public UUID hint được phép theo DEC-FINAL-002; xem source shared/auth/webauthn.ts và evidence FE-FINAL-CREDENTIALS.
+
+Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].

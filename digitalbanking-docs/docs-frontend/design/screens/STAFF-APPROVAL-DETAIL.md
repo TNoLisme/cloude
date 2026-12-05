@@ -51,3 +51,10 @@ VP-14 kiểm lại metadata cho LIMIT_CHANGE và ROLE_CHANGE theo scope đọc. 
 ## VP-15 ngày 04/12/2026
 
 ROLE_CHANGE v1 thêm allowlist target/operation/role hoặc CHECKER. Checker hợp lệ có thể duyệt/từ chối khi PENDING; modal OTP giữ cùng ý định và tải trạng thái từ server sau khi ghi. [Phiếu VP-15](../../../integration-e2e-audit/evidence/VP-15/2026-12-04-220832-4a52adf/run.md).
+
+
+## Cập nhật FINAL — 05/12/2026
+
+FINAL thêm RETENTION_HOLD, hiển thị operation/holdId/scope/reasonCode, Admin+CHECKER khác maker mới có nút duyệt/từ chối. Shared ApprovalActionDialog ràng buộc OTP và idempotency; server403/409 vẫn là nguồn quyết định.
+
+Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].

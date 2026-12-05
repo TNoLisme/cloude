@@ -7,8 +7,8 @@ const instant = z.iso.datetime({ offset: true });
 const actor = z.object({ userId: id, displayName: z.string() });
 const summary = z.object({
   approvalId: id,
-  requestType: z.enum(["LIMIT_CHANGE", "ROLE_CHANGE"]),
-  targetType: z.enum(["CUSTOMER", "ACCOUNT", "APP_USER"]),
+  requestType: z.enum(["LIMIT_CHANGE", "ROLE_CHANGE", "RETENTION_HOLD"]),
+  targetType: z.enum(["CUSTOMER", "ACCOUNT", "APP_USER", "DATA_SCOPE"]),
   targetId: z.string(),
   status: z.enum(["PENDING", "APPROVED", "REJECTED", "APPLIED", "CANCELLED"]),
   maker: actor,
@@ -54,7 +54,7 @@ export const approvalApi = {
     filters: {
       page: number;
       size?: number;
-      requestType?: "LIMIT_CHANGE" | "ROLE_CHANGE";
+      requestType?: "LIMIT_CHANGE" | "ROLE_CHANGE" | "RETENTION_HOLD";
       status?: z.infer<typeof summary>["status"];
     },
     signal: AbortSignal,
