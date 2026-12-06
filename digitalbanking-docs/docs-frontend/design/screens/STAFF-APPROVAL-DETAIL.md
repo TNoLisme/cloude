@@ -1,6 +1,6 @@
 # STAFF-APPROVAL-DETAIL — Chi tiết và quyết định phê duyệt
 
-> FE-REL-V1-AUDIT-14: loại mới hiển thị metadata; thao tác duyệt Limit/Role dùng OTP và giữ đối chiếu/guard hiện có.
+> Trong bản FE-REL-V1-AUDIT-14, loại mới hiển thị metadata. Thao tác duyệt Limit/Role dùng OTP và giữ đối chiếu/guard hiện có.
 
 > M4 v1 ngày 27/11/2026: route `/staff/approvals/{approvalId}` đã nối GET v1 và chỉ hiển thị metadata có schema; `payload/result` không render, nút quyết định khóa. Browser/detail có dữ liệu đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
 

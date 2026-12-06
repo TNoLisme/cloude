@@ -1,6 +1,6 @@
 # FE-06 — Tra soát vận hành và cảnh báo rủi ro
 
-> Baseline FE-REL-V1-AUDIT-14: Auditor đọc customer masked theo exact ID, BE quyết định quyền trên từng request. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
+> Trong bản FE-REL-V1-AUDIT-14, Auditor đọc customer masked theo exact ID, BE quyết định quyền trên từng request. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
 
 > M4 v1 ngày 27/11/2026: khu vực staff đã nối GET customer/accounts exact ID và GET fraud list; Auditor chỉ đọc account, fraud detail lấy item list, phone search/review mutation khóa. QA browser và dữ liệu có flag đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
 

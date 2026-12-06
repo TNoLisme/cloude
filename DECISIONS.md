@@ -988,4 +988,4 @@ Người dùng yêu cầu trong chat05/12/2026: “giờ hãy thiết kế UI d�
 
 ## FE-REL-V1-AUDIT-14 — 06–07/12/2026
 
-Nguồn chat: “thực hiện fe cho phù hợp với BE mới nhất, sau đó push lên nhánh fe và nhớ ghi lại đầy đủ tài liệu thay đổi những gì và đã làm được những gì và kết quả ra sao”. Đích cho lát tương thích là nhánh frontend với source BE audit. DEC-ID-PASSCODE-20261130 ghi lịch sử nhánh passcode; lát này đối chiếu DEC-FINAL-002 và OpenAPI v1.4.0 để chạy WebAuthn/OTP theo provider BE audit. Giữ mở review owner và phạm vi release. [Bàn giao](digitalbanking-docs/docs-frontend/management/26-audit-be-v14-compatibility.md).
+Nguồn chat: “thực hiện fe cho phù hợp với BE mới nhất, sau đó push lên nhánh fe và nhớ ghi lại đầy đủ tài liệu thay đổi những gì và đã làm được những gì và kết quả ra sao”. Đích cho lát tương thích là nhánh frontend với source BE audit. DEC-ID-PASSCODE-20261130 ghi lịch sử nhánh passcode. Bản tương thích này đối chiếu DEC-FINAL-002 và OpenAPI v1.4.0 để chạy WebAuthn/OTP theo provider BE audit. Giữ mở review owner và phạm vi release. [Bàn giao](digitalbanking-docs/docs-frontend/management/26-audit-be-v14-compatibility.md).

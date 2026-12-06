@@ -6,8 +6,8 @@
 |---|---|
 | Ngày / người thực hiện | 06–07/12/2026, Asia/Bangkok, Codex |
 | Task / GAP | FE-01-02 / GAP-04/05, FE-03/05 / GAP-08, FE-06/08 / GAP-03/07, FE-REL-V1-M7 |
-| FE nền | `frontend@a463b7170c1ef83f4a7ffd81816b290708bd2994`, worktree FE có file untracked từ trước và không có tracked diff lúc bắt đầu. |
-| BE và contract | `audit-E2E@b6f220f2143a3c71d77ad8ed4799d453b389eadd`, OpenAPI 1.4.0 trên HTTP `/api/v1`. Local QA build từ `18f7d8fc`; diff đến `b6f220f2` gồm ba file workflow, mã FE/BE và OpenAPI giống nhau. |
+| FE nền và bản kiểm | `frontend@a463b7170c1ef83f4a7ffd81816b290708bd2994`. Worktree FE có file untracked từ trước và không có tracked diff lúc bắt đầu. Source đã kiểm được ghi trong commit `f1f027809959581c8147b0aca203fc962a75d968`. |
+| BE và contract | `audit-E2E@b6f220f2143a3c71d77ad8ed4799d453b389eadd`, OpenAPI 1.4.0 trên HTTP `/api/v1`. Local QA build từ `18f7d8fc`. Diff đến `b6f220f2` gồm ba file workflow, mã FE/BE và OpenAPI giống nhau. |
 | Quyết định trong chat | Người dùng 06/12/2026 “thực hiện fe cho phù hợp với BE mới nhất, sau đó push lên nhánh fe và nhớ ghi lại đầy đủ tài liệu thay đổi những gì và đã làm được những gì và kết quả ra sao”. Hiểu nhánh FE là `frontend`, BE là audit-E2E theo lượt đối chiếu liền trước. |
 | Nguồn | [Run-02](run-02.md), FE README, tracker, mock-first roadmap, lifecycle, FE-01/03/05/06/08, API/security/testing standards, thiết kế auth/staff, common API/Security/Modules, OpenAPI và quyết định trên audit. |
 
@@ -17,14 +17,14 @@
 |---|---|---|
 | Auth, transfer, approval | Audit dùng credential WebAuthn cho đăng nhập thiết bị và OTP cho step-up. API v1 cũ xóa 5 operation passcode. | Đồng bộ runtime FE v1, giữ luồng cache và điều phối phiên, kiểm fallback mật khẩu + OTP. |
 | Staff, customer, approval read | Directory staff và đọc exact-ID masked, loại approval mới, lỗi hạn mức. | Nối contract vào màn hiện có, giữ quyết định của BE cho quyền và validation. |
-| UI | Thuộc baseline Banking Essential đang được publish. | Nối feature theo các luồng đã có căn cứ; không coi UI hay quyền mới đã được owner nghiệm thu. |
+| UI | Thuộc baseline Banking Essential đang được publish. | Nối feature theo các luồng đã có căn cứ. Review UI và quyền vẫn là gate riêng. |
 
 ## 3. Thay đổi và kịch bản
 
 - Đồng bộ YAML v1 từ BE audit, sinh lại DTO bằng `pnpm api:generate:v1` và cập nhật test contract. Giữ YAML và types của preview v2.
 - Đăng nhập OTP và phiên hiện hành giữ cookie/CSRF/điều phối liên tab. Chuyển passcode UI sang WebAuthn theo capability, đổi route sang `/security/devices` kèm chuyển hướng từ liên kết cũ. Nối CCCD self đã che và xử lý yêu cầu MFA gần đây. Hai panel tải theo route để giảm tải lúc đăng nhập.
 - Dùng OTP trong transfer và approval, xóa fallback sang API method không có trên BE đích. Tái sử dụng guard/key hiện hành và hai ca retry từ `e1251f6a`.
-- Approval v1 đọc thêm hai loại mới và `DATA_SCOPE`, giữ read-only cho các loại đó. Staff role form chọn target từ directory theo cursor; bổ sung route `/staff/maker-checker` vào guard của phiên v1 sau khi browser phát hiện chuyển ngược về danh sách.
+- Approval v1 đọc thêm hai loại mới và `DATA_SCOPE`, giữ read-only cho các loại đó. Staff role form chọn target từ directory theo cursor. Bổ sung route `/staff/maker-checker` vào guard của phiên v1 sau khi browser phát hiện chuyển ngược về danh sách.
 - Cho Auditor tra cứu hồ sơ masked theo exact ID. Hạn mức account lỗi 404 chuyển về hạn mức chung khi người dùng chọn. Hỗ trợ nonce Ant Design/Zod với cấu hình ingress phù hợp.
 - Tài liệu feature, màn hình, standards, tracker, quyết định và local guide đồng bộ theo [bàn giao 26](../../../management/26-audit-be-v14-compatibility.md).
 
@@ -35,22 +35,25 @@ QA thực thi source BE từ Git archive, Docker Compose riêng `banking-fe-audi
 | Đầu ra | Kết quả kiểm | Lệnh hoặc bằng chứng |
 |---|---|---|
 | Build BE QA | Image mới build được, BE và PostgreSQL healthy. Health HTTP 200, capability WebAuthn HTTP 200. | `docker compose -p banking-fe-audit-1206 ... up -d --build --wait --wait-timeout 180`. Dockerfile chạy `bootJar --no-daemon -x test`. |
-| Contract | YAML khớp ref BE audit; generated code v1 và v2 khớp YAML, exit 0. | `git diff --quiet origin/audit-E2E -- digitalbanking-docs/openapi/digital-banking-v1.yaml` và `corepack pnpm@10.34.9 run api:check`. |
+| Contract | YAML khớp ref BE audit. Generated code v1 và v2 khớp YAML, exit 0. | `git diff --quiet origin/audit-E2E -- digitalbanking-docs/openapi/digital-banking-v1.yaml` và `corepack pnpm@10.34.9 run api:check`. |
 | Lint, typecheck, format | Cả ba exit 0 trên bản cuối. | `corepack pnpm@10.34.9 run lint`, `typecheck`, `format:check`. |
 | Production build | Exit 0, 3.546 module. Chunk AuthApiApp 576,66 kB với CCCD và TrustedDevicePanel ở chunk riêng. Rollup còn cảnh báo annotation dependency Zod và ngưỡng 500 kB. | `corepack pnpm@10.34.9 run build`. |
 | Test tập trung | 19/19 qua trên 4 file cho OTP, WebAuthn session, approval loại mới, transfer/retry. | `pnpm test --maxWorkers=1 --reporter=verbose` với bốn file liên quan. |
-| Test toàn FE | Đang chạy lại trên bản cuối. Lần đầu quan sát timeout ở staff component test với ngưỡng 20 giây và dừng sau khi sửa kỳ vọng Auditor. | `corepack pnpm@10.34.9 run test --maxWorkers=2 --testTimeout=60000 --reporter=default`. Cấu hình timeout của repo giữ 20 giây. |
+| Test toàn FE | 382/383 ca và 55/56 file đạt trong một lượt. Ca dọn object URL tải audit bị timeout khi môi trường gián đoạn khoảng 45 phút. Vitest cũng báo worker timeout `onTaskUpdate`. Lượt mặc định 20 giây trước đó dừng khi đang sửa kỳ vọng Auditor và xác minh timeout trên Windows. | `corepack pnpm@10.34.9 run test --maxWorkers=2 --testTimeout=60000 --reporter=default` exit 1. Cấu hình timeout của repo vẫn là 20 giây. |
+| Test chạy lại sau gián đoạn | Ca dọn object URL sau khi tải audit đạt khi chạy riêng trong 12,49 giây. Tổng 383/383 ca có kết quả Pass qua hai lượt trên cùng source, với giới hạn của lượt full ghi ở trên. | `pnpm test --maxWorkers=1 --testTimeout=60000 --reporter=verbose src/features/staff/v1/V1StaffWorkspace.test.tsx -t 'hands a successful export'` exit 0. |
 | Browser auth/limits | OTP 202/200, cookie DB_SESSION HttpOnly/Strict/Path=/, xem hạn mức, reload và logout 204 với session sau đó 401. | Chrome 158.0.8127.89, chạy `node qa-audit-browser.mjs` với QA env ngoài repo. |
 | Browser transfer | Submit đầu 428, xác minh OTP, gửi lại cùng idempotency key và body, nhận 201. | `PASS transfer step-up and same-intent completion`. |
-| Browser CCCD / WebAuthn | CCCD tổng hợp lưu 200 với chuỗi đã che. Thiết bị ảo đăng ký 200, đăng nhập bằng assertion 202/200 và thu hồi 204. | `PASS masked CCCD read and authenticated update`; `PASS virtual WebAuthn registration, signed login and revocation`. |
-| Browser staff | Admin mở URL maker–checker, chọn target từ directory và xem review. Auditor vào exact-ID với GET 200, tải CSV, logout. | `PASS staff directory selection and role proposal review`; `PASS auditor exact-ID route, audit CSV and logout`. |
+| Browser CCCD / WebAuthn | CCCD tổng hợp lưu 200 với chuỗi đã che. Thiết bị ảo đăng ký 200, đăng nhập bằng assertion 202/200 và thu hồi 204. | `PASS masked CCCD read and authenticated update` và `PASS virtual WebAuthn registration, signed login and revocation`. |
+| Browser staff | Admin mở URL maker–checker, chọn target từ directory và xem review. Auditor vào exact-ID với GET 200, tải CSV, logout. | `PASS staff directory selection and role proposal review` và `PASS auditor exact-ID route, audit CSV and logout`. |
 
 Các lượt browser sớm ghi nhận selector dashboard cũ và selector click Ant Design sai, sau đó chạy lại bằng heading hiện hành và bàn phím. Harness chờ POST logout trả 204 trước khi kiểm session để tránh GET kiểm chứng xoay CSRF trong lúc logout. Lượt kiểm staff phát hiện và sửa guard deep link của FE v1.
 
+Lượt browser cuối exit 0. Đã tắt preview và dọn container, network, volume của Compose project QA này. Tệp seed bí mật cục bộ đã được xóa.
+
 ## 5. Tài liệu và review
 
-Đã đồng bộ tài liệu nguồn contract, design/feature FE, guide, tracker và quyết định chat. Kết quả Browser/API giới hạn ở local QA với dữ liệu tổng hợp. Review owner, Cloud HTTPS/CSP và nghiệm thu các luồng mở rộng vẫn theo FE-TEST-03/04. Tài liệu ghi kết quả triển khai rồi mới ghi biên nhận xác minh ref sau push.
+Đã đồng bộ tài liệu nguồn contract, design/feature FE, guide, tracker và quyết định chat. Kết quả Browser/API giới hạn ở local QA với dữ liệu tổng hợp. Review owner, Cloud HTTPS/CSP và nghiệm thu các luồng mở rộng vẫn theo FE-TEST-03/04. Nhánh công bố theo chat là `frontend`.
 
 ## 6. Kết quả lần chạy
 
-Bản tương thích đã qua browser QA trong các ca trên. Phạm vi mới cho account status, legal hold, backfill và archive dừng ở khả năng đọc approval đúng contract hoặc API đã mô tả trong BE. Các thao tác ghi mới đó giữ ngoài bản giao FE này.
+Bản tương thích đã qua sáu nhóm kiểm tra browser QA và hồi quy cục bộ qua hai lượt như bảng trên. Công bố source và kết quả trên nhánh `frontend` theo chỉ đạo chat. Approval account status và legal hold hỗ trợ đọc metadata. Thao tác ghi account status, legal hold, backfill và archive giữ ngoài bản giao FE này.

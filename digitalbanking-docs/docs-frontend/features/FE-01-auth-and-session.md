@@ -1,6 +1,6 @@
 # FE-01 — Xác thực và phiên
 
-> Baseline FE-REL-V1-AUDIT-14: mật khẩu → OTP, đăng nhập thiết bị tin cậy bằng WebAuthn theo capability, quản lý tại /security/devices. Step-up chuyển tiền/phê duyệt dùng OTP. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
+> Trong bản FE-REL-V1-AUDIT-14, mật khẩu → OTP, đăng nhập thiết bị tin cậy bằng WebAuthn theo capability, quản lý tại /security/devices. Step-up chuyển tiền/phê duyệt dùng OTP. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
 
 > M4 v1 ngày 27/11/2026: phiên staff Operations/Admin/Auditor được điều hướng vào khu vực staff chỉ đọc; role ở FE chỉ quyết định menu/route, GET vẫn do BE gate. 403 từ BE loại cache staff, 401 quay lại đăng nhập; logout/đổi phiên xóa cache và hủy request. Browser M4 đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
 

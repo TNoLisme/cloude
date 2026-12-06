@@ -1,6 +1,6 @@
 # CUST-LIMITS — Hạn mức khách hàng
 
-> FE-REL-V1-AUDIT-14: nếu API báo tài khoản lọc không còn khả dụng, thông báo ngay tại bộ lọc và cho chọn hạn mức chung.
+> Trong bản FE-REL-V1-AUDIT-14, nếu API báo tài khoản lọc không còn khả dụng, thông báo ngay tại bộ lọc và cho chọn hạn mức chung.
 
 > 26/11/2026: người phụ trách FE duyệt bố cục mock hiện tại cho lát M3; bản customer v1 dùng lại `LimitsView`, GET `/api/v1/limits` với `accountId` tùy chọn, route `/customer/limits`. Không nối maker/checker. Thiết kế cuối vẫn có thể chỉnh. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M3/2026-11-26-edd5889/run-01.md]]
 

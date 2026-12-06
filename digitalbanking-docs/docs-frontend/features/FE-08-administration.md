@@ -1,6 +1,6 @@
 # FE-08 — Quản trị vai trò và đặc quyền
 
-> Baseline FE-REL-V1-AUDIT-14: maker chọn nhân viên đích từ staff directory phân trang theo cursor, theo quyền BE và luồng review hiện có. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
+> Trong bản FE-REL-V1-AUDIT-14, maker chọn nhân viên đích từ staff directory phân trang theo cursor, theo quyền BE và luồng review hiện có. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
 
 | Thuộc tính | Giá trị |
 |---|---|

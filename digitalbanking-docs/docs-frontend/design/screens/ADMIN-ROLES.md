@@ -1,6 +1,6 @@
 # ADMIN-ROLES — Quản trị role và privilege
 
-> FE-REL-V1-AUDIT-14: combobox nhân viên đích lấy staff directory phân trang; khóa khi BE từ chối và loại actor hiện tại khỏi danh sách.
+> Trong bản FE-REL-V1-AUDIT-14, combobox nhân viên đích lấy staff directory phân trang. FE khóa lựa chọn khi BE từ chối và loại actor hiện tại khỏi danh sách.
 
 | Thuộc tính | Giá trị |
 |---|---|

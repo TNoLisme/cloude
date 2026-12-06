@@ -1,6 +1,6 @@
 # FE-05 — Hạn mức và quy trình phê duyệt
 
-> Baseline FE-REL-V1-AUDIT-14: xử lý account đã chọn không còn hợp lệ khi đọc hạn mức; approval v1 đọc thêm metadata Account Status và Retention Hold. Form ghi hiện có hỗ trợ Limit/Role qua OTP. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
+> Trong bản FE-REL-V1-AUDIT-14, xử lý account đã chọn không còn hợp lệ khi đọc hạn mức. Approval v1 đọc thêm metadata Account Status và Retention Hold. Form ghi hiện có hỗ trợ Limit/Role qua OTP. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
 
 > M4 v1 ngày 27/11/2026: staff Operations/Admin đã có route list/detail approval chỉ đọc qua GET v1; UI chỉ render metadata có schema, không render payload/result và không gửi quyết định. Browser/detail có dữ liệu còn đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
 

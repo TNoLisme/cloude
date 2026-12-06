@@ -1,6 +1,6 @@
 # CUST-TRANSFER — Chuyển tiền theo từng bước
 
-> FE-REL-V1-AUDIT-14: xác minh chuyển tiền dùng mã OTP, giữ intent và key trong bước review/submit.
+> Trong bản FE-REL-V1-AUDIT-14, xác minh chuyển tiền dùng mã OTP, giữ intent và key trong bước review/submit.
 
 > Concept05/12/2026: review bỏ box Kiểm tra trước khi gửi và câu Nếu được yêu cầu..., căn giữa card; OTP bỏ3 câu nhắc được yêu cầu, giữ expiry/countdown và điều kiện action. Box người nhận trên form giữ nguyên. Không thay code/flow/retry. [Thiết kế](../proposals/2026-12-04-banking-refresh/README.md), [evidence](../../evidence/FE-FND-03-VISUAL-CONCEPT/2026-12-05-c1092cc/run-01.md).
 
