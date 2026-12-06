@@ -531,8 +531,22 @@ it("hands a successful export to the browser once and releases its object URL", 
   );
 });
 
-it("reads only masked accounts for an auditor's exact-ID customer URL", async () => {
+it("reads only masked profile and accounts for an auditor's exact-ID customer URL", async () => {
   const request = vi.fn(async (path: string) => {
+    if (path === "/admin/customers/1")
+      return {
+        status: 200,
+        data: {
+          customerId: "1",
+          userId: "3",
+          fullName: "Q*** S***",
+          phoneMasked: "******1234",
+          emailMasked: "q***@example.test",
+          status: "ACTIVE",
+          createdAt: "2026-11-28T00:00:00Z",
+          updatedAt: "2026-11-28T00:00:00Z",
+        },
+      };
     if (path !== "/admin/customers/1/accounts")
       throw new Error(`Unexpected staff read: ${path}`);
     return {
@@ -556,6 +570,9 @@ it("reads only masked accounts for an auditor's exact-ID customer URL", async ()
   });
   mount("/staff/customers/1", { request } as unknown as ApiClient);
   await screen.findByText(/\*\*\*\* \*\*\*\* 0011/);
-  expect(screen.queryByRole("heading", { name: "Hồ sơ" })).toBeNull();
-  await waitFor(() => expect(request).toHaveBeenCalledTimes(1));
+  await screen.findByText("Q*** S***");
+  expect(request.mock.calls.map(([path]) => path).sort()).toEqual([
+    "/admin/customers/1",
+    "/admin/customers/1/accounts",
+  ]);
 });

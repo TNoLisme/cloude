@@ -62,89 +62,6 @@ afterEach(() => {
   for (const dispose of disposables.splice(0)) dispose();
 });
 
-it("verifies PASSCODE then submits the identical intent/key without storing its secret", async () => {
-  const fetcher = vi
-    .fn<typeof fetch>()
-    .mockResolvedValueOnce(
-      problem("STEP_UP_REQUIRED", 428, {
-        challenge: { ...challenge, methods: ["PASSCODE"] },
-      }),
-    )
-    .mockResolvedValueOnce(
-      Response.json({
-        challengeId,
-        status: "VERIFIED",
-        purpose: "TRANSFER_STEP_UP",
-        verifiedAt: "2026-11-30T00:00:00Z",
-        expiresAt: challenge.expiresAt,
-        correlationId: "fixture",
-      }),
-    )
-    .mockResolvedValueOnce(Response.json(receipt, { status: 201 }));
-  const { controller, keys, recovery } = setup(fetcher);
-  controller.start(payload);
-  await vi.waitFor(() =>
-    expect(controller.getSnapshot().phase).toBe("challenge"),
-  );
-  expect(controller.canVerify()).toBe(true);
-  expect(controller.canResend()).toBe(false);
-  await controller.verify("001234");
-  expect(controller.getSnapshot().phase).toBe("completed");
-  expect(keys).toHaveBeenCalledTimes(1);
-  expect(JSON.parse(String(fetcher.mock.calls[1][1]?.body))).toEqual({
-    challengeId,
-    method: "PASSCODE",
-    passcode: "001234",
-  });
-  expect(fetcher.mock.calls[0][1]?.body).toBe(fetcher.mock.calls[2][1]?.body);
-  expect(
-    new Headers(fetcher.mock.calls[0][1]?.headers).get("Idempotency-Key"),
-  ).toBe(new Headers(fetcher.mock.calls[2][1]?.headers).get("Idempotency-Key"));
-  expect(JSON.stringify(controller.getSnapshot())).not.toContain("001234");
-  expect(recovery.read()).toBe("clear");
-});
-it("switches a passcode challenge to OTP without creating another intent or sending before verification", async () => {
-  const fetcher = vi
-    .fn<typeof fetch>()
-    .mockResolvedValueOnce(
-      problem("STEP_UP_REQUIRED", 428, {
-        challenge: { ...challenge, methods: ["PASSCODE"] },
-      }),
-    )
-    .mockResolvedValueOnce(
-      Response.json(
-        { challenge: { ...challenge, remainingAttempts: 3 } },
-        { status: 202 },
-      ),
-    )
-    .mockResolvedValueOnce(
-      Response.json({
-        challengeId,
-        status: "VERIFIED",
-        purpose: "TRANSFER_STEP_UP",
-        verifiedAt: "2026-11-30T00:00:00Z",
-        expiresAt: challenge.expiresAt,
-        correlationId: "fixture",
-      }),
-    )
-    .mockResolvedValueOnce(Response.json(receipt, { status: 201 }));
-  const { controller, keys } = setup(fetcher);
-  controller.start(payload);
-  await vi.waitFor(() => expect(controller.canFallback()).toBe(true));
-  await controller.fallbackToOtp();
-  expect(controller.getSnapshot().challenge?.remainingAttempts).toBe(3);
-  expect(controller.canFallback()).toBe(false);
-  expect(
-    fetcher.mock.calls.filter(([url]) => String(url) === "/api/v1/transfers"),
-  ).toHaveLength(1);
-  expect(fetcher.mock.calls[1][0]).toBe(
-    `/api/v1/auth/challenges/${challengeId}/method`,
-  );
-  await controller.verify("654321");
-  expect(controller.getSnapshot().phase).toBe("completed");
-  expect(keys).toHaveBeenCalledTimes(1);
-  expect(fetcher.mock.calls[0][1]?.body).toBe(fetcher.mock.calls[3][1]?.body);
-});
 function setup(fetcher: typeof fetch) {
   const storage = new Map<string, string>();
   let mono = 0;
@@ -333,6 +250,68 @@ it("limits manual retries by injected monotonic policy without generating a repl
   expect(keys).toHaveBeenCalledTimes(1);
   advance(16 * 60_000);
   expect(controller.canRetry()).toBe(false);
+});
+it("expires the monotonic retry window even when manual retries remain", async () => {
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockRejectedValue(new TypeError("network"));
+  const { controller, keys, advance, recovery } = setup(fetcher);
+  controller.start(payload);
+  await vi.waitFor(() =>
+    expect(controller.getSnapshot().phase).toBe("unknown"),
+  );
+  advance(15 * 60_000 - 1);
+  expect(controller.canRetry()).toBe(true);
+  advance(1);
+  expect(controller.canRetry()).toBe(false);
+  await controller.retry();
+  expect(fetcher).toHaveBeenCalledTimes(1);
+  expect(keys).toHaveBeenCalledTimes(1);
+  expect(recovery.read()).toBe("review-required");
+});
+it("OTP continuation leaves the three manual error retries available", async () => {
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(problem("STEP_UP_REQUIRED", 428, { challenge }))
+    .mockResolvedValueOnce(
+      Response.json({
+        challengeId,
+        status: "VERIFIED",
+        purpose: "TRANSFER_STEP_UP",
+        verifiedAt: "2026-11-28T00:00:00Z",
+        expiresAt: "2099-01-01T00:05:00Z",
+        correlationId: "verify",
+      }),
+    )
+    .mockRejectedValue(new TypeError("network"));
+  const { controller, keys, recovery } = setup(fetcher);
+  controller.start(payload);
+  await vi.waitFor(() =>
+    expect(controller.getSnapshot().phase).toBe("challenge"),
+  );
+  await controller.verify("123456");
+  expect(controller.getSnapshot().phase).toBe("unknown");
+  for (let n = 0; n < 3; n++) {
+    expect(controller.canRetry()).toBe(true);
+    await controller.retry();
+  }
+  expect(controller.canRetry()).toBe(false);
+  await controller.retry();
+  expect(fetcher).toHaveBeenCalledTimes(6);
+  const posts = fetcher.mock.calls.filter(([url]) =>
+    String(url).endsWith("/transfers"),
+  );
+  expect(posts).toHaveLength(5);
+  expect(new Set(posts.map(([, init]) => init?.body)).size).toBe(1);
+  expect(
+    new Set(
+      posts.map(([, init]) =>
+        new Headers(init?.headers).get("Idempotency-Key"),
+      ),
+    ).size,
+  ).toBe(1);
+  expect(keys).toHaveBeenCalledTimes(1);
+  expect(recovery.read()).toBe("review-required");
 });
 it("never treats a defensive 202 PENDING as completed; GET terminal ends the attempt", async () => {
   const fetcher = vi

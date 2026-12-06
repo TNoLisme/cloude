@@ -67,6 +67,9 @@ export const decisionSchema = z.strictObject({
 });
 export type RequestType = "ROLE_CHANGE" | "LIMIT_CHANGE";
 export type Actor = AuthResponse["user"];
+export function isSupportedApproval(type: string): type is RequestType {
+  return type === "LIMIT_CHANGE" || type === "ROLE_CHANGE";
+}
 export function canMake(actor: Actor, type: RequestType) {
   return (
     actor.userType === "STAFF" &&
@@ -77,13 +80,14 @@ export function canMake(actor: Actor, type: RequestType) {
 export function canDecide(
   actor: Actor,
   approval: {
-    requestType: RequestType;
+    requestType: string;
     status: string;
     maker: { userId: string };
     targetId: string;
   },
 ) {
   return (
+    isSupportedApproval(approval.requestType) &&
     canMake(actor, approval.requestType) &&
     actor.privileges.includes("CHECKER") &&
     approval.status === "PENDING" &&
@@ -117,11 +121,12 @@ export function reviewPayload(type: RequestType, payload: unknown) {
   return result.success ? result.data : null;
 }
 export function reviewApproval(approval: {
-  requestType: RequestType;
+  requestType: string;
   targetType: string;
   targetId: string;
   payload: unknown;
 }) {
+  if (!isSupportedApproval(approval.requestType)) return null;
   const value = reviewPayload(approval.requestType, approval.payload);
   if (!value) return null;
   const fields = value as Record<string, unknown>;

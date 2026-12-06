@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Alert, Button, Descriptions, Spin, Tag } from "antd";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation, useMatch, useNavigate } from "react-router-dom";
@@ -96,6 +96,7 @@ export function V1CustomerDashboard({
   logout,
   ending,
   securitySettings = false,
+  profileActions,
 }: {
   auth: AuthResponse;
   reader: Reader;
@@ -104,6 +105,7 @@ export function V1CustomerDashboard({
   logout: () => Promise<void>;
   ending: boolean;
   securitySettings?: boolean;
+  profileActions?: ReactNode;
 }) {
   const location = useLocation();
   const [openMenuPath, setOpenMenuPath] = useState<string | null>(null);
@@ -242,7 +244,7 @@ export function V1CustomerDashboard({
             <Icon name="limits" /> <span>Hạn mức</span>
           </Link>
           {securitySettings && (
-            <Link to="/security/passcode" className={homeStyles.navItem}>
+            <Link to="/security/devices" className={homeStyles.navItem}>
               <Icon name="shield" />
               <span>Bảo mật</span>
             </Link>
@@ -261,10 +263,7 @@ export function V1CustomerDashboard({
           </div>
           <div className={styles.topActions}>
             {securitySettings && (
-              <Button
-                disabled={ending}
-                onClick={() => go("/security/passcode")}
-              >
+              <Button disabled={ending} onClick={() => go("/security/devices")}>
                 Bảo mật
               </Button>
             )}
@@ -372,6 +371,10 @@ export function V1CustomerDashboard({
                 retry={() => void current.refetch()}
               />
             )}
+          {view === "profile" &&
+            profile.data &&
+            !profile.isError &&
+            profileActions}
           {view === "profile" && !profile.isError && profile.data && (
             <CustomerProfilePanel profile={profile.data} />
           )}

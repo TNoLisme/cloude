@@ -1,5 +1,7 @@
 # Frontend Documentation
 
+> Đồng bộ với BE audit OpenAPI v1.4.0 ngày 06–07/12/2026. Xem phạm vi, phiên bản và kết quả theo từng luồng ở [bàn giao tương thích](management/26-audit-be-v14-compatibility.md).
+
 > Triển khai UI05/12: [Banking Essential trong ứng dụng](management/25-banking-ui-refresh.md), giữ màn đăng nhập hiện hành để người dùng chốt sau. Kết quả checks và blocker browser ghi trong [phiếu thực thi](evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md); không suy ra nghiệm thu từ ảnh concept.
 
 > Đề xuất giao diện04/12/2026: [Banking Essential — brief, hình minh họa và kế hoạch Figma](management/24-banking-visual-concept.md). Đây là visual concept chờ review, không thay nghiệm thu UI/runtime.

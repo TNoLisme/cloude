@@ -1,3 +1,4 @@
+import { styleCsp } from "./app/csp";
 import { createRoot } from "react-dom/client";
 import { ConfigProvider } from "antd";
 import viVN from "antd/locale/vi_VN";
@@ -131,7 +132,7 @@ async function mount() {
     <AuthApiApp />
   ) : null;
   createRoot(document.getElementById("root")!).render(
-    <ConfigProvider locale={viVN} theme={bankingTheme}>
+    <ConfigProvider csp={styleCsp} locale={viVN} theme={bankingTheme}>
       <QueryClientProvider client={queryClient}>{app}</QueryClientProvider>
     </ConfigProvider>,
   );

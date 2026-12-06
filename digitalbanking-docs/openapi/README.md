@@ -2,11 +2,13 @@
 
 > **Dự án:** Digital Banking MVP
 > **Tệp:** `digital-banking-v1.yaml`
-> **Phiên bản:** 1.3.0 — bổ sung passcode có device proof trên /api/v1
+> **Phiên bản:** 1.4.0 — baseline ứng dụng BE audit trên /api/v1
 > **Trạng thái:** Baseline backend bàn giao QA theo DEC-INT-020. Điều kiện cấu hình của từng phương thức Auth ghi bên dưới.
-> **Cập nhật:** 30/11/2026
+> **Cập nhật:** 07/12/2026
 
 ## 1. Mục đích
+
+**FE-REL-V1-AUDIT-14 / 07/12/2026:** YAML v1 khớp BE audit tại b6f220f2; endpoint tiếp tục dưới /api/v1. WebAuthn cho thiết bị tin cậy, OTP cho step-up; v2 preview giữ YAML riêng. Mô tả kể từ v1.3.0 bên dưới là lịch sử nhánh passcode cũ. [Đối chiếu và kiểm chứng](../docs-frontend/management/26-audit-be-v14-compatibility.md).
 
 **Cập nhật 30/11/2026 / DEC-ID-PASSCODE-20261130:** thêm5 operations quản lý device proof/passcode và đổi challenge sang OTP, tổng36 operations. PC-D01/02/03 được người điều hành chốt; feature mặc định tắt, chỉ enabled mới có positive passcode với cookie DB_DEVICE. Không đổi password login OTP, business DTO/threshold hoặc FIDO enrollment. [Handoff BE](../docs-backend/workofteam/passcode-2026-11-30-handoff.md), [Security](../docs-common/design/passcode-security-2026-11-30-handoff.md), [kết quả kiểm chứng](../docs-frontend/evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/run-01.md). Các mô tả v1.1.0 bên dưới giữ lịch sử bàn giao; chi tiết method runtime được thay bởi bổ sung mới khi feature bật.
 

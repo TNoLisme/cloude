@@ -1,5 +1,7 @@
 # AUTH-CHALLENGE — Challenge xác thực dùng chung
 
+> FE-REL-V1-AUDIT-14: chuyển tiền và phê duyệt hiển thị xác minh OTP theo challenge runtime của BE, giữ timeout và resend theo từng thao tác được hỗ trợ.
+
 > Concept05/12/2026: frame OTP chuyển tiền bỏ3 câu nhắc mở xác minh/chờ gửi lại/không chia sẻ theo yêu cầu; giữ hạn mã và countdown. Không thay runtime login/challenge. Bản bảo mật/passcode trong cùng concept bỏ riêng câu thao tác phụ thuộc trong box lưu ý. [Phạm vi](../proposals/2026-12-04-banking-refresh/README.md), [evidence](../../evidence/FE-FND-03-VISUAL-CONCEPT/2026-12-05-c1092cc/run-01.md).
 
 | Thuộc tính | Giá trị |

@@ -1,5 +1,7 @@
 # FE-02 — Khách hàng và tài khoản
 
+> Baseline FE-REL-V1-AUDIT-14: hồ sơ self có panel CCCD tùy chọn, hiển thị giá trị masked do BE trả; ghi cần recent MFA và CSRF. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
+
 > 23/11/2026: có adapter GET v1 độc lập cho profile, account list/detail theo YAML v1.1.0, kiểm fixture và owner chỉ `customerId/status`. Adapter chưa nối UI/session hoặc gọi BE thật; GAP-05/ownership API test còn mở. [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-V1-READ/2026-11-23-9832fa7/run-01.md]].
 
 > 24/11/2026: FE-02-01-V1-API nối adapter vào dashboard customer sau auth v1. Ba GET self đã đạt HTTP QA với BE `740ab5f`, gồm foreign account 403; browser sau OTP còn bị chặn bởi sai lệch `AuthResponse.user.privileges` INT-10, nên chưa nghiệm thu UI/API end-to-end. [[digitalbanking-docs/docs-frontend/evidence/FE-02-01-V1-API/2026-11-24-eb4e2e7/run-01.md]].

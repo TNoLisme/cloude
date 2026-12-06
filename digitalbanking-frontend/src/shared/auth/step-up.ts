@@ -29,8 +29,7 @@ export async function verifyStepUp(
   code: string,
   signal: AbortSignal,
 ) {
-  const method = challenge.methods.includes("PASSCODE") ? "PASSCODE" : "OTP";
-  if (!/^[0-9]{6,8}$/.test(code) || !challenge.methods.includes(method))
+  if (!/^[0-9]{6,8}$/.test(code) || !challenge.methods.includes("OTP"))
     throw new TypeError("Invalid step-up credential");
   const response = await client.request("/auth/step-up/verify", {
     method: "POST",
@@ -38,8 +37,8 @@ export async function verifyStepUp(
     signal,
     body: {
       challengeId: challenge.challengeId,
-      method,
-      ...(method === "PASSCODE" ? { passcode: code } : { otp: code }),
+      method: "OTP",
+      otp: code,
     },
   });
   const parsed = verified.safeParse(response.data);
@@ -51,27 +50,4 @@ export async function verifyStepUp(
   )
     throw new ApiError("INVALID_RESPONSE", response);
   return parsed.data;
-}
-export async function fallbackStepUp(
-  client: ApiClient,
-  csrfToken: string | undefined,
-  challenge: StepUpChallenge,
-  signal: AbortSignal,
-) {
-  const response = await client.request(
-    `/auth/challenges/${challenge.challengeId}/method`,
-    { method: "POST", csrfToken, signal, body: { method: "OTP" } },
-  );
-  const parsed = z
-    .object({ challenge: stepUpChallengeSchema })
-    .safeParse(response.data);
-  if (
-    response.status !== 202 ||
-    !parsed.success ||
-    parsed.data.challenge.challengeId !== challenge.challengeId ||
-    parsed.data.challenge.purpose !== challenge.purpose ||
-    !parsed.data.challenge.methods.includes("OTP")
-  )
-    throw new ApiError("INVALID_RESPONSE", response);
-  return parsed.data.challenge;
 }

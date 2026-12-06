@@ -1,5 +1,7 @@
 # API, dữ liệu và xử lý lỗi
 
+> FE-REL-V1-AUDIT-14 ghim YAML v1 từ nhánh BE audit và sinh lại types. Preview v2 tiếp tục dùng YAML và parser v2. [Bàn giao](../management/26-audit-be-v14-compatibility.md).
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-API |

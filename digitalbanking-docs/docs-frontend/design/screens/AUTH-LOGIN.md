@@ -1,5 +1,7 @@
 # AUTH-LOGIN — Đăng nhập
 
+> FE-REL-V1-AUDIT-14: form mật khẩu/OTP hiện có kèm hành động đăng nhập thiết bị tin cậy khi BE capability và browser hỗ trợ. PIN/sinh trắc do hệ điều hành xử lý.
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Phiên bản / ngày | 1.0 / 09/11/2026 |

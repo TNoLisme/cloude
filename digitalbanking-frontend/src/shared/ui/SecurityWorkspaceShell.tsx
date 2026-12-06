@@ -66,7 +66,7 @@ export function SecurityWorkspaceShell({
               {label}
             </Link>
           ))}
-          <Link to="/security/passcode" aria-current="page">
+          <Link to="/security/devices" aria-current="page">
             <Icon name="shield" />
             Bảo mật
           </Link>

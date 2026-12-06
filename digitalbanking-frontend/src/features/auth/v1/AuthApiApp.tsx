@@ -8,7 +8,7 @@ import { createV1Session } from "../../../shared/auth/session";
 import { browserSessionSync } from "../../../shared/auth/session-sync";
 import { AuthSplitLayout } from "../v2/AuthSplitLayout";
 import { V2AuthFlow } from "../v2/AuthFlow";
-import { V2SessionSummary } from "../v2/AuthScreens";
+import { V2LoginForm, V2SessionSummary } from "../v2/AuthScreens";
 import { canOpenCustomerDashboard } from "../../../shared/auth/feature-policy";
 import { createV1CustomerReadApi } from "../../accounts/v1/customer-read-api";
 import { createV1HistoryReadApi } from "../../history/v1/history-read-api";
@@ -16,9 +16,7 @@ import { createV1LimitsReadApi } from "../../limits/v1/limits-read-api";
 import { createApiClient } from "../../../shared/api/client";
 import { canOpenStaffWorkspace } from "../../../shared/auth/feature-policy";
 import { transferRecovery } from "../../transfers/v1/transfer-recovery";
-import { PasscodeLogin } from "./PasscodeLogin";
-import { PasscodeWorkspace } from "./PasscodeWorkspace";
-import { passcodeApi } from "./passcode-api";
+import { DeviceWorkspace } from "./DeviceWorkspace";
 import { BankingAppearance } from "../../../shared/ui/BankingAppearance";
 import { FeatureBoundary } from "../../../shared/ui/FeatureBoundary";
 
@@ -32,12 +30,17 @@ const V1StaffWorkspace = lazy(() =>
     default: module.V1StaffWorkspace,
   })),
 );
+const NationalIdPanel = lazy(() =>
+  import("./NationalIdPanel").then((module) => ({
+    default: module.NationalIdPanel,
+  })),
+);
 
 const v1Path = (path: string) => path;
 
 /** Real v1 auth entry. No MSW, fixture state, bearer or refresh endpoint. */
 export function AuthApiApp() {
-  const [passcodeAvailable, setPasscodeAvailable] = useState(false);
+  const [nativeLogin, setNativeLogin] = useState(false);
   const [{ controller, reader, history, limits, staff }] = useState(() => {
     const baseUrl = import.meta.env.VITE_API_BASE_URL || "/api/v1";
     const reader = createV1CustomerReadApi({
@@ -80,12 +83,14 @@ export function AuthApiApp() {
   });
   useEffect(() => {
     const request = new AbortController();
-    void passcodeApi(controller.client)
-      .context(request.signal)
-      .then((value) => setPasscodeAvailable(value.available))
-      .catch(() => {
-        if (!request.signal.aborted) setPasscodeAvailable(false);
-      });
+    void controller.client
+      .request<{ webauthn: boolean }>("/auth/capabilities", {
+        signal: request.signal,
+      })
+      .then(({ data }) => {
+        if (!request.signal.aborted) setNativeLogin(data?.webauthn === true);
+      })
+      .catch(() => {});
     return () => request.abort();
   }, [controller]);
   useEffect(
@@ -105,17 +110,14 @@ export function AuthApiApp() {
         customerDashboard
         staffDashboard
         securitySettings
-        renderLogin={(session) => <PasscodeLogin session={session} />}
+        renderLogin={(session) => (
+          <V2LoginForm session={session} nativeLogin={nativeLogin} />
+        )}
         pathFor={v1Path}
         renderFrame={(content) => <AuthSplitLayout>{content}</AuthSplitLayout>}
         renderAuthenticated={(auth, logout, ending) => (
           <BankingAppearance>
-            <PasscodeWorkspace
-              session={controller}
-              auth={auth}
-              logout={logout}
-              onAvailability={setPasscodeAvailable}
-            >
+            <DeviceWorkspace auth={auth} client={controller.client}>
               <FeatureBoundary key={auth.user.userId + auth.user.userType}>
                 <Suspense
                   fallback={<p role="status">Đang tải khu vực làm việc.</p>}
@@ -128,7 +130,13 @@ export function AuthApiApp() {
                       limits={limits}
                       logout={logout}
                       ending={ending}
-                      securitySettings={passcodeAvailable}
+                      securitySettings
+                      profileActions={
+                        <NationalIdPanel
+                          client={controller.client}
+                          auth={auth}
+                        />
+                      }
                     />
                   ) : canOpenStaffWorkspace(auth.user) ? (
                     <V1StaffWorkspace
@@ -136,7 +144,7 @@ export function AuthApiApp() {
                       client={staff}
                       logout={logout}
                       ending={ending}
-                      securitySettings={passcodeAvailable}
+                      securitySettings
                     />
                   ) : (
                     <V2SessionSummary
@@ -147,7 +155,7 @@ export function AuthApiApp() {
                   )}
                 </Suspense>
               </FeatureBoundary>
-            </PasscodeWorkspace>
+            </DeviceWorkspace>
           </BankingAppearance>
         )}
       />

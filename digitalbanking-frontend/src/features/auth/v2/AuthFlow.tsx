@@ -130,7 +130,8 @@ export function V2AuthFlow({
       /^\/customer\/history\/[^/]+$/.test(location.pathname);
     const staffLookupPath =
       pathFor("/staff/customers") === "/staff/customers" &&
-      (location.pathname === "/staff/transactions" ||
+      (location.pathname === "/staff/maker-checker" ||
+        location.pathname === "/staff/transactions" ||
         /^\/staff\/transactions\/[^/]+$/.test(location.pathname) ||
         location.pathname === "/staff/accounts" ||
         /^\/staff\/accounts\/[^/]+$/.test(location.pathname));
@@ -150,7 +151,7 @@ export function V2AuthFlow({
       !(
         state.phase === "authenticated" &&
         securitySettings &&
-        location.pathname === "/security/passcode"
+        ["/security/devices", "/security/passcode"].includes(location.pathname)
       )
     ) {
       if (location.pathname === "/auth/challenge" && target === "/login")

@@ -1,5 +1,7 @@
 # CUST-PROFILE — Hồ sơ cá nhân
 
+> FE-REL-V1-AUDIT-14: panel CCCD self chỉ hiển thị trạng thái chưa lưu hoặc giá trị masked; form nhập thay thế cần recent MFA và xóa giá trị khỏi form trước khi gửi.
+
 > Cập nhật FE-02-01 18/11: preview riêng `/customer/profile?customerPreview=v2` gọi mock getMyProfile; `CustomerProfilePanel` dùng fullName, phoneMasked/emailMasked, status, createdAt; null/thiếu hiển thị “Chưa có thông tin”. Loading/error/retry có trong preview; không suy ra PIN. [[digitalbanking-docs/docs-frontend/evidence/FE-02-01/2026-11-18-b9ba604/run-02.md]].
 
 | Thuộc tính | Giá trị |

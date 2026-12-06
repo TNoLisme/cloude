@@ -3,6 +3,7 @@ import { approvalSummarySchema } from "../features/approvals/v2/approval-api";
 import {
   canMake,
   canDecide,
+  isSupportedApproval,
   roleProposalSchema,
   limitProposalSchema,
   decisionSchema,
@@ -127,6 +128,7 @@ function problem(
 }
 function visible(item: Approval) {
   return (
+    isSupportedApproval(item.requestType) &&
     canMake(actor, item.requestType) &&
     (item.maker.userId === actor.userId || actor.privileges.includes("CHECKER"))
   );
@@ -273,6 +275,21 @@ async function write(request: Request, type: RequestType, approvalId?: string) {
   return HttpResponse.json(data, { status });
 }
 export const makerCheckerHandlers = [
+  http.get("*/api/v1/admin/users", () => {
+    if (!actor.roles.includes("ADMIN"))
+      return new HttpResponse(null, { status: 403 });
+    return HttpResponse.json({
+      items: p2Actors
+        .filter((staff) => staff.userId !== actor.userId)
+        .map((staff) => ({
+          userId: staff.userId,
+          roleCodes: staff.roles,
+          privilegeCodes: staff.privileges,
+        })),
+      hasMore: false,
+      nextAfter: null,
+    });
+  }),
   http.get("*/api/v1/admin/approvals", ({ request }) => {
     if (!enabled) return;
     if (!canMake(actor, "LIMIT_CHANGE")) return problem(403, "AUTH_FORBIDDEN");

@@ -118,7 +118,6 @@ export function M5TransferPage({
     !quota.isError &&
     !!quota.data;
   const challenge = state.phase === "challenge" || state.phase === "verifying";
-  const passcodeChallenge = !!state.challenge?.methods.includes("PASSCODE");
   const page = useRef<HTMLDivElement>(null);
   const previousStep = useRef<string | null>(null);
   const step = challenge
@@ -424,21 +423,16 @@ export function M5TransferPage({
         <div data-transfer-step="challenge">
           <Panel narrow title="Xác thực chuyển tiền">
             <p>
-              {passcodeChallenge
-                ? "Nhập passcode đã đăng ký trên thiết bị này để xác nhận chuyển tiền."
-                : "Nhập mã OTP để xác nhận chuyển tiền."}
+              Nhập mã OTP để xác nhận chuyển tiền.
               {state.challenge?.expiresAt &&
                 ` Mã có hiệu lực đến ${date(state.challenge.expiresAt)}.`}
             </p>
-            <label htmlFor="transfer-otp">
-              {passcodeChallenge ? "Passcode" : "Mã OTP"}
-            </label>
+            <label htmlFor="transfer-otp">Mã OTP</label>
             <Input
               id="transfer-otp"
-              type={passcodeChallenge ? "password" : "text"}
               maxLength={8}
               value={otp}
-              autoComplete={passcodeChallenge ? "off" : "one-time-code"}
+              autoComplete="one-time-code"
               inputMode="numeric"
               disabled={!controller.canVerify()}
               onChange={(e) => setOtp(e.target.value)}
@@ -451,30 +445,17 @@ export function M5TransferPage({
                 void controller.verify(value);
               }}
             >
-              {passcodeChallenge ? "Xác nhận passcode" : "Xác minh OTP"}
+              Xác minh OTP
             </Button>
-            {!passcodeChallenge && (
-              <Button
-                disabled={!controller.canResend()}
-                onClick={() => {
-                  setOtp("");
-                  void controller.resend();
-                }}
-              >
-                Gửi lại OTP
-              </Button>
-            )}
-            {passcodeChallenge && (
-              <Button
-                disabled={!controller.canFallback()}
-                onClick={() => {
-                  setOtp("");
-                  void controller.fallbackToOtp();
-                }}
-              >
-                Dùng mã OTP
-              </Button>
-            )}
+            <Button
+              disabled={!controller.canResend()}
+              onClick={() => {
+                setOtp("");
+                void controller.resend();
+              }}
+            >
+              Gửi lại OTP
+            </Button>
             <Button
               disabled={controller.isBusy()}
               onClick={() => {

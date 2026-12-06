@@ -1,5 +1,7 @@
 # FE-03 — Chuyển tiền và phục hồi kết quả
 
+> Baseline FE-REL-V1-AUDIT-14: challenge chuyển tiền dùng OTP, giữ intent/key khi gửi tiếp. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-03 |

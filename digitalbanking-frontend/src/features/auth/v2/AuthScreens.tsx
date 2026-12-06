@@ -1,3 +1,4 @@
+import { deviceHint, nativeAvailable } from "../../../shared/auth/webauthn";
 import { useEffect, useRef, useState } from "react";
 import { Alert, Button, Descriptions, Form, Input } from "antd";
 import { ClockCircleOutlined, MobileOutlined } from "@ant-design/icons";
@@ -172,9 +173,16 @@ function waitUntil(error: unknown) {
   return Number.isFinite(date) ? date : 0;
 }
 
-export function V2LoginForm({ session }: { session: V2Session }) {
+export function V2LoginForm({
+  session,
+  nativeLogin = false,
+}: {
+  session: V2Session;
+  nativeLogin?: boolean;
+}) {
   const {
     control,
+    getValues,
     handleSubmit,
     resetField,
     setError,
@@ -291,6 +299,36 @@ export function V2LoginForm({ session }: { session: V2Session }) {
             : "Đăng nhập"}
         </Button>
       </form>
+      {nativeLogin && nativeAvailable() && deviceHint() && (
+        <Button
+          block
+          disabled={busy || now < retryAt}
+          onClick={() => {
+            if (locked.current) return;
+            const username = getValues("username").trim();
+            if (!username) {
+              setError("username", { message: "Vui lòng nhập tên đăng nhập." });
+              return;
+            }
+            locked.current = true;
+            setBusy(true);
+            setFailure(null);
+            resetField("password");
+            void session
+              .loginWithDevice(username)
+              .catch((failure) => {
+                setFailure(failure);
+                setRetryAt(waitUntil(failure));
+              })
+              .finally(() => {
+                locked.current = false;
+                setBusy(false);
+              });
+          }}
+        >
+          Đăng nhập bằng PIN / sinh trắc / FIDO
+        </Button>
+      )}
     </>
   );
 }

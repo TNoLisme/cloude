@@ -2,11 +2,10 @@ import { ApiError, type ApiClient } from "../../../shared/api/client";
 import {
   stepUpChallengeSchema,
   verifyStepUp,
-  fallbackStepUp,
   type StepUpChallenge,
 } from "../../../shared/auth/step-up";
 import {
-  approvalApi,
+  v1ApprovalApi,
   approvalSummarySchema,
   approvalDetailSchema,
 } from "../v2/approval-api";
@@ -21,7 +20,7 @@ import {
   type RequestType,
 } from "./model";
 import type { ApprovalGuard } from "./guard";
-export type Approval = Awaited<ReturnType<typeof approvalApi.detail>>;
+export type Approval = Awaited<ReturnType<typeof v1ApprovalApi.detail>>;
 type Summary = Omit<Approval, "payload" | "result">;
 export type AdminIntent = {
   type: RequestType;
@@ -128,9 +127,7 @@ export function createApprovalController(o: {
         if (
           c.success &&
           c.data.purpose === "SENSITIVE_ACTION" &&
-          c.data.methods.some(
-            (method) => method === "OTP" || method === "PASSCODE",
-          )
+          c.data.methods.includes("OTP")
         ) {
           proof = undefined;
           emit({
@@ -321,46 +318,6 @@ export function createApprovalController(o: {
             message:
               "Không xác thực được. Kiểm tra mã và thời hạn; chưa gửi lại nghiệp vụ.",
           });
-      } finally {
-        busy = false;
-      }
-    },
-    async fallback() {
-      if (busy || disposed || state.phase !== "challenge" || !state.challenge)
-        return;
-      busy = true;
-      if (now() < waitUntil) {
-        busy = false;
-        emit({
-          message: "Hãy chờ hết Retry-After trước khi chuyển phương thức.",
-        });
-        return;
-      }
-      try {
-        const c = await fallbackStepUp(
-          o.client,
-          o.csrfToken,
-          state.challenge,
-          abort.signal,
-        );
-        emit({ challenge: c, message: "Đã chuyển sang OTP." });
-      } catch (e) {
-        if (
-          e instanceof ApiError &&
-          (e.meta.status === 403 || e.code === "AUTH_SESSION_EXPIRED")
-        ) {
-          o.guard.dispose();
-          o.onDenied();
-          emit({
-            phase: "blocked",
-            challenge: undefined,
-            message: "Phiên hoặc quyền đã thay đổi.",
-          });
-        } else {
-          if (e instanceof ApiError && e.meta.status === 429)
-            waitUntil = now() + retryDelay(e.meta.retryAfter);
-          emit({ message: "Chưa chuyển được sang OTP." });
-        }
       } finally {
         busy = false;
       }

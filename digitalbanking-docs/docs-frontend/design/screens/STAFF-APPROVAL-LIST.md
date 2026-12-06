@@ -1,5 +1,7 @@
 # STAFF-APPROVAL-LIST — Danh sách yêu cầu phê duyệt
 
+> FE-REL-V1-AUDIT-14: danh sách v1 đọc thêm metadata ACCOUNT_STATUS_CHANGE và RETENTION_HOLD.
+
 > M4 v1 ngày 27/11/2026: shell staff Operations/Admin đã nối GET `/api/v1/admin/approvals`, lọc requestType và phân trang; không có thao tác duyệt/từ chối. Browser và dữ liệu approval có item đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
 
 | Thuộc tính | Giá trị |

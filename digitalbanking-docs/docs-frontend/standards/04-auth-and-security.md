@@ -1,5 +1,7 @@
 # Auth, quyền và bảo mật FE
 
+> FE-REL-V1-AUDIT-14 giữ điều phối DB_SESSION/CSRF và chuyển thiết bị tin cậy sang WebAuthn. Step-up nghiệp vụ dùng OTP; AUTH_REAUTH_REQUIRED được xử lý riêng với hết phiên. [Bàn giao](../management/26-audit-be-v14-compatibility.md).
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-AUTH |

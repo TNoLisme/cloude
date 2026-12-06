@@ -1,5 +1,7 @@
 # AUTH-WORKSPACE — Chọn khu vực làm việc
 
+> FE-REL-V1-AUDIT-14: Bảo mật mở /security/devices. Thiết bị tin cậy có danh sách, đăng ký và thu hồi theo session; liên kết cũ /security/passcode chuyển hướng.
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Phiên bản / ngày | 1.0 / 09/11/2026 |

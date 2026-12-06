@@ -6,7 +6,7 @@ import {
   type ResponseMeta,
 } from "../../../shared/api/client";
 import { isApiId } from "../../../shared/lib/id";
-import { verifyStepUp, fallbackStepUp } from "../../../shared/auth/step-up";
+import { verifyStepUp } from "../../../shared/auth/step-up";
 import { isMoney, moneyToMinorUnits } from "../../../shared/lib/money";
 import {
   isTransferReference,
@@ -147,12 +147,6 @@ export function createTransferApi(client: ApiClient, csrf: () => string) {
       signal: AbortSignal,
     ) {
       await verifyStepUp(client, csrf(), challenge, otp, signal);
-    },
-    async fallback(challenge: TransferChallenge, signal: AbortSignal) {
-      const value = await fallbackStepUp(client, csrf(), challenge, signal);
-      if (value.purpose !== "TRANSFER_STEP_UP")
-        throw new TypeError("Transfer purpose mismatch");
-      return { ...value, purpose: value.purpose };
     },
     async resend(challenge: TransferChallenge, signal: AbortSignal) {
       const response = await client.request(

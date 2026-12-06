@@ -14,7 +14,7 @@ import { isApiId } from "../../../shared/lib/id";
 import { formatMoney } from "../../../shared/lib/money";
 import { Brand, Heading, Panel, date } from "../../../components/shared";
 import { staffCustomerApi } from "../v2/staff-customer-api";
-import { approvalApi } from "../../approvals/v2/approval-api";
+import { v1ApprovalApi } from "../../approvals/v2/approval-api";
 import { fraudSeverities, fraudStatuses } from "../../fraud/v2/fraud-api";
 import {
   FraudReviewAction,
@@ -198,14 +198,14 @@ function ApprovalRead({ user, client }: { user: User; client: ApiClient }) {
   const list = useQuery({
     queryKey: staffKey(user, "approvals", page, requestType),
     queryFn: ({ signal }) =>
-      approvalApi.list(client, { page, requestType }, signal),
+      v1ApprovalApi.list(client, { page, requestType }, signal),
     enabled: !approvalId,
     ...queryOptions,
   });
   const detail = useQuery({
     queryKey: staffKey(user, "approval", approvalId),
     queryFn: ({ signal }) =>
-      approvalApi.detail(client, approvalId ?? "", signal),
+      v1ApprovalApi.detail(client, approvalId ?? "", signal),
     enabled: !!approvalId && isApiId(approvalId),
     ...queryOptions,
   });
@@ -643,7 +643,7 @@ export function V1StaffWorkspace({
         <header className={styles.topbar}>
           <Brand compact />
           <span>{user.displayName}</span>
-          {securitySettings && <Link to="/security/passcode">Bảo mật</Link>}
+          {securitySettings && <Link to="/security/devices">Bảo mật</Link>}
           <Button onClick={() => void logout()} loading={ending}>
             Đăng xuất
           </Button>

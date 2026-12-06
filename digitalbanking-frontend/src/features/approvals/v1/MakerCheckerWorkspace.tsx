@@ -11,7 +11,7 @@ import {
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Heading, Panel, date } from "../../../components/shared";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
-import { approvalApi } from "../v2/approval-api";
+import { v1ApprovalApi } from "../v2/approval-api";
 import { browserApprovalGuard, type ApprovalGuard } from "./guard";
 import {
   createApprovalController,
@@ -21,6 +21,7 @@ import {
 import {
   canMake,
   canDecide,
+  isSupportedApproval,
   reviewApproval,
   roleProposalSchema,
   limitProposalSchema,
@@ -29,6 +30,7 @@ import {
   type Actor,
   type RequestType,
 } from "./model";
+import { StaffTargetPicker, useStaffDirectory } from "./StaffTargetPicker";
 import styles from "./MakerCheckerWorkspace.module.css";
 const labels: Record<string, string> = {
   targetUserId: "User ID đích",
@@ -99,6 +101,7 @@ export function MakerCheckerWorkspace({
   useEffect(() => () => controller.dispose(), [controller]);
   const [type, setType] = useState<RequestType>("LIMIT_CHANGE");
   const [target, setTarget] = useState("");
+  const [cursors, setCursors] = useState(["0"]);
   const [customer, setCustomer] = useState("");
   const [account, setAccount] = useState("");
   const [per, setPer] = useState("");
@@ -120,10 +123,16 @@ export function MakerCheckerWorkspace({
   const [readCompleted, setReadCompleted] = useState(false);
   const [ack, setAck] = useState(false);
   const allowed = canMake(actor, "LIMIT_CHANGE") && !denied;
+  const targets = useStaffDirectory(
+    client,
+    actor.userId,
+    cursors.at(-1)!,
+    allowed && type === "ROLE_CHANGE" && canMake(actor, type),
+  );
   const list = useQuery({
     queryKey: ["p2", actor.userId, "list", page, filter, statusFilter],
     queryFn: ({ signal }) =>
-      approvalApi.list(
+      v1ApprovalApi.list(
         client,
         { page, requestType: filter, status: statusFilter },
         signal,
@@ -134,7 +143,7 @@ export function MakerCheckerWorkspace({
   });
   const detail = useQuery({
     queryKey: ["p2", actor.userId, "detail", selected],
-    queryFn: ({ signal }) => approvalApi.detail(client, selected!, signal),
+    queryFn: ({ signal }) => v1ApprovalApi.detail(client, selected!, signal),
     enabled: allowed && !!selected,
     retry: false,
     gcTime: 0,
@@ -155,6 +164,10 @@ export function MakerCheckerWorkspace({
     }
   }, [list.error, detail.error, controller, query]);
   const payload = item ? reviewApproval(item) : null;
+  const decisionType =
+    item && isSupportedApproval(item.requestType)
+      ? item.requestType
+      : undefined;
   const busy = state.phase === "sending";
   const locked = state.phase !== "idle" || !!review;
   useEffect(() => {
@@ -228,7 +241,8 @@ export function MakerCheckerWorkspace({
               if (
                 !parsed.success ||
                 !canMake(actor, type) ||
-                (type === "ROLE_CHANGE" && target === actor.userId)
+                (type === "ROLE_CHANGE" &&
+                  !targets.options.some((option) => option.value === target))
               ) {
                 setError(
                   "Kiểm tra ID, hạn mức, thời điểm ISO và quan hệ giá trị. Không thể đề xuất thay quyền chính mình.",
@@ -244,7 +258,11 @@ export function MakerCheckerWorkspace({
                 aria-label="Loại thay đổi"
                 disabled={locked}
                 value={type}
-                onChange={setType}
+                onChange={(next) => {
+                  setTarget("");
+                  setCursors(["0"]);
+                  setType(next);
+                }}
                 options={[
                   { value: "LIMIT_CHANGE", label: "Hạn mức" },
                   ...(canMake(actor, "ROLE_CHANGE")
@@ -255,18 +273,14 @@ export function MakerCheckerWorkspace({
             </label>
             {type === "ROLE_CHANGE" ? (
               <>
-                <label className={styles.field}>
-                  User ID đích
-                  <Input
-                    value={target}
-                    disabled={locked}
-                    onChange={(e) => setTarget(e.target.value)}
-                  />
-                </label>
-                <p>
-                  Nhập exact ID từ danh sách QA được cấp. ID không xác nhận danh
-                  tính hoặc quyền của user.
-                </p>
+                <StaffTargetPicker
+                  {...targets}
+                  cursors={cursors}
+                  move={setCursors}
+                  value={target}
+                  onChange={setTarget}
+                  disabled={locked}
+                />
                 <label className={styles.field}>
                   Thao tác
                   <Select
@@ -519,7 +533,7 @@ export function MakerCheckerWorkspace({
                   message="Chưa đủ nội dung thay đổi theo schema. Không thể quyết định."
                 />
               )}
-              {canDecide(actor, item) && payload ? (
+              {decisionType && canDecide(actor, item) && payload ? (
                 <div className={styles.form}>
                   <label>
                     Quyết định
@@ -547,7 +561,7 @@ export function MakerCheckerWorkspace({
                     disabled={locked}
                     onClick={() =>
                       setReview({
-                        type: item.requestType,
+                        type: decisionType,
                         approval: structuredClone(item),
                         body: { decision, ...(note && { decisionNote: note }) },
                       })
@@ -629,11 +643,13 @@ export function MakerCheckerWorkspace({
             {state.challenge.maskedDestination}
           </p>
           <label>
-            Mã xác thực
+            Mã OTP
             <Input.Password
-              aria-label="Mã xác thực"
+              aria-label="Mã OTP"
               className={styles.code}
-              autoComplete="off"
+              autoComplete="one-time-code"
+              inputMode="numeric"
+              maxLength={8}
               value={code}
               onChange={(e) => setCode(e.target.value)}
             />
@@ -648,16 +664,6 @@ export function MakerCheckerWorkspace({
           >
             Xác thực và tiếp tục
           </Button>
-          {state.challenge.methods.includes("PASSCODE") && (
-            <Button
-              onClick={() => {
-                setCode("");
-                void controller.fallback();
-              }}
-            >
-              Dùng mã OTP
-            </Button>
-          )}
         </Panel>
       )}
       {state.phase === "unknown" && (

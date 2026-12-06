@@ -117,9 +117,7 @@ export function createTransferController(config: {
     !busy &&
     !!state.challenge &&
     state.challengeUsable !== false &&
-    state.challenge.methods.some(
-      (method) => method === "OTP" || method === "PASSCODE",
-    ) &&
+    state.challenge.methods.includes("OTP") &&
     state.challenge.remainingAttempts > 0 &&
     wallNow() < Date.parse(state.challenge.expiresAt) &&
     windowOpen() &&
@@ -132,8 +130,6 @@ export function createTransferController(config: {
     state.code !== "AUTH_CHALLENGE_LOCKED" &&
     windowOpen() &&
     waitSeconds() === 0;
-  const canFallback = () =>
-    canVerify() && state.challenge?.methods.includes("PASSCODE") === true;
   function cooldown(failure: ApiError) {
     const value = failure.meta.retryAfter;
     if (!value) return;
@@ -315,7 +311,6 @@ export function createTransferController(config: {
     canRetry,
     canVerify,
     canResend,
-    canFallback,
     isBusy: () => busy,
     start(input: TransferInput) {
       if (disposed || state.phase !== "idle" || intent) return;
@@ -401,37 +396,6 @@ export function createTransferController(config: {
             error instanceof ApiError
               ? error.message
               : "Chưa xác minh được mã OTP.",
-        });
-      } finally {
-        done(request);
-        busy = false;
-        if (started === generation) emit({ ...state });
-      }
-    },
-    async fallbackToOtp() {
-      if (!canFallback() || !state.challenge) return;
-      const old = state.challenge,
-        started = generation,
-        request = signal();
-      busy = true;
-      emit({ ...state, message: undefined });
-      try {
-        const challenge = await api.fallback(old, request.signal);
-        if (!disposed && started === generation)
-          emit({ phase: "challenge", challenge, challengeUsable: true });
-      } catch (error) {
-        if (disposed || started !== generation) return;
-        if (error instanceof ApiError) cooldown(error);
-        emit({
-          phase: "challenge",
-          challenge: old,
-          challengeUsable:
-            error instanceof ApiError && error.code === "RATE_LIMITED",
-          code: error instanceof ApiError ? error.code : undefined,
-          message:
-            error instanceof ApiError
-              ? error.message
-              : "Chưa thể chuyển sang xác thực OTP. Vui lòng bắt đầu lại xác minh.",
         });
       } finally {
         done(request);

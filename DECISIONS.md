@@ -984,3 +984,8 @@ Nguồn chat người dùng: “tiếp tục đến thay đổi về giao diện
 ## FE-FND-03-UI-REFRESH — 05/12/2026
 
 Người dùng yêu cầu trong chat05/12/2026: “giờ hãy thiết kế UI dự án theo figma đã chỉnh sửa và giữ nguyên màn đăng nhập tôi sẽ chốt sau”. Cho triển khai visual Banking Essential sau đăng nhập theo bộ SVG/PNG đã chỉnh trong chat; không ghi native Figma đã có. Thay phạm vi chỉ thiết kế của các lượt trước. Login/password/passcode login và login OTP giữ nguyên, chờ chốt riêng. Chỉ đạo triển khai không là nghiệm thu UI cuối, sign-off BE/BA/Security hoặc cho phép merge/push. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].
+
+
+## FE-REL-V1-AUDIT-14 — 06–07/12/2026
+
+Nguồn chat: “thực hiện fe cho phù hợp với BE mới nhất, sau đó push lên nhánh fe và nhớ ghi lại đầy đủ tài liệu thay đổi những gì và đã làm được những gì và kết quả ra sao”. Đích cho lát tương thích là nhánh frontend với source BE audit. DEC-ID-PASSCODE-20261130 ghi lịch sử nhánh passcode; lát này đối chiếu DEC-FINAL-002 và OpenAPI v1.4.0 để chạy WebAuthn/OTP theo provider BE audit. Giữ mở review owner và phạm vi release. [Bàn giao](digitalbanking-docs/docs-frontend/management/26-audit-be-v14-compatibility.md).

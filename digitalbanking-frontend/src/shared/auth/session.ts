@@ -12,11 +12,10 @@ import {
 import {
   v1AuthSchema,
   v1ChallengeSchema,
-  passcodeLoginSchema,
-  type PasscodeLoginInput,
   type V1ChallengeResponse,
 } from "./v1-contracts";
 import type { SessionSync } from "./session-sync";
+import { assertCredential, deviceHint, nativeAvailable } from "./webauthn";
 import { browserSessionCoordinator } from "./session-coordination";
 
 export type SessionChallenge = ChallengeResponse | V1ChallengeResponse;
@@ -66,6 +65,7 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
   let state: State = blank("idle");
   let generation = 0;
   let disposed = false;
+  let nativeAbort: AbortController | undefined;
   let publicAuthCsrf: string | undefined;
   const listeners = new Set<() => void>();
   const emit = (next: State) => {
@@ -82,6 +82,7 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
   });
   function clear(phase: State["phase"], broadcast = false) {
     generation++;
+    nativeAbort?.abort();
     client.invalidate();
     state = blank(phase);
     publicAuthCsrf = undefined;
@@ -190,31 +191,52 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
     config.sync?.publish();
     return data;
   }
-  async function loginPasscode(input: PasscodeLoginInput) {
-    if (version !== "v1")
-      throw new TypeError(
-        "Passcode requires the approved v1 device-proof contract",
-      );
-    const body = passcodeLoginSchema.parse({
-      ...input,
-      username: input.username.toLowerCase(),
-    });
+  async function loginWithDevice(username: string) {
+    const ref = deviceHint();
+    if (
+      version !== "v1" ||
+      !nativeAvailable() ||
+      !ref ||
+      !/^[a-zA-Z0-9._@-]{1,64}$/.test(username)
+    )
+      throw new Error("WEBAUTHN_UNAVAILABLE");
     const csrfToken = state.auth?.session.csrfToken;
     const started = begin(true);
+    publicAuthCsrf = csrfToken;
+    const abort = new AbortController();
+    nativeAbort = abort;
     try {
-      const response = await lifecycleRequest(started, "/auth/passcode", {
-        method: "POST",
-        csrf: "optional",
+      const options = {
+        method: "POST" as const,
+        csrf: "optional" as const,
         csrfToken,
-        body,
+        signal: abort.signal,
+      };
+      const begun = await lifecycleRequest(started, "/auth/fido/verify", {
+        ...options,
+        body: { username: username.toLowerCase(), deviceRef: ref },
+      });
+      assertCurrent(started);
+      if (begun.status !== 202) throw new ApiError("INVALID_RESPONSE", begun);
+      const proof = await assertCredential(begun.data, abort.signal);
+      assertCurrent(started);
+      const response = await lifecycleRequest(started, "/auth/fido/verify", {
+        ...options,
+        body: { username: username.toLowerCase(), deviceRef: ref, ...proof },
       });
       assertCurrent(started);
       const data = accept(response);
       config.sync?.publish();
       return data;
     } catch (error) {
-      if (started === generation) emit(blank("error"));
+      if (started === generation) {
+        publicAuthCsrf = undefined;
+        emit(blank("error"));
+      }
       throw error;
+    } finally {
+      abort.abort();
+      if (nativeAbort === abort) nativeAbort = undefined;
     }
   }
   async function resendChallenge() {
@@ -300,7 +322,7 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
   return {
     client,
     login,
-    loginPasscode,
+    loginWithDevice,
     verifyOtp,
     resendChallenge,
     restartLogin: () => {

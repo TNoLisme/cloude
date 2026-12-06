@@ -85,7 +85,7 @@ it("reviews a limit, locks fields during step-up, then shows server PENDING", as
     (screen.getByRole("textbox", { name: "Customer ID" }) as HTMLInputElement)
       .disabled,
   ).toBe(true);
-  fireEvent.change(screen.getByLabelText("Mã xác thực"), {
+  fireEvent.change(screen.getByLabelText("Mã OTP"), {
     target: { value: "123456" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Xác thực và tiếp tục" }));
@@ -95,7 +95,7 @@ it("reviews a limit, locks fields during step-up, then shows server PENDING", as
     screen.queryByRole("button", { name: "Kiểm tra quyết định" }),
   ).toBeNull();
   expect(
-    screen.queryByLabelText("Mã xác thực") as HTMLInputElement | null,
+    screen.queryByLabelText("Mã OTP") as HTMLInputElement | null,
   ).toBeNull();
 });
 it("requires a fresh successful read and explicit confirmation to acknowledge", async () => {
