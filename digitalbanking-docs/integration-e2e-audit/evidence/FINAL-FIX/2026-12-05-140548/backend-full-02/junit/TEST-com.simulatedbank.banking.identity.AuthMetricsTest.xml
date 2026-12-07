@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.AuthMetricsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:28:43.648Z" hostname="MacBook-Pro-3.local" time="0.244" originalXmlSha256="2334e399c2a56685a8e8056a6a7c393a643b940c64cee0f628e5feaf6c1eeaf5">
+  <testcase name="reasonLabelsStayWithinTheClosedErrorCodeCatalog()" classname="com.simulatedbank.banking.identity.AuthMetricsTest" time="0.0" />
+  <testcase name="loginAttemptsUseBoundedLabelsAndNeverSecrets()" classname="com.simulatedbank.banking.identity.AuthMetricsTest" time="0.001" />
+  <testcase name="metricsInfrastructureFailureNeverPropagates()" classname="com.simulatedbank.banking.identity.AuthMetricsTest" time="0.243" />
+  </testsuite>

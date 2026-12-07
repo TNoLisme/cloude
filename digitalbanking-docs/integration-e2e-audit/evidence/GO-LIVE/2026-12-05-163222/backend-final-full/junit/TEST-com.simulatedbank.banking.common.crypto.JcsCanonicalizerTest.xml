@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" tests="44" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:21:12.561Z" hostname="MacBook-Pro-3.local" time="0.019" originalXmlSha256="ed38925b27bd1b606f161ff287f6f797ca890c771eccc1aaa3f84facd15de658">
+  <testcase name="rfcUtf16KeyOrderIncludesSupplementaryCodePoints()" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.001" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.001" />
+  <testcase name="[10] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[11] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[12] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.001" />
+  <testcase name="[13] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[14] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[15] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[16] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.001" />
+  <testcase name="[17] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.001" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[10] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[11] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.002" />
+  <testcase name="[12] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[13] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[14] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[15] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[16] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[17] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[18] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.001" />
+  <testcase name="[19] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[20] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[21] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.001" />
+  <testcase name="[22] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[23] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="[24] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.0" />
+  <testcase name="callerOwnedTransferAndAuditPayloadsMatchIndependentHashes()" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.002" />
+  <testcase name="numbersEscapingNullArrayOrderAndNestedKeysFollowJcs()" classname="com.simulatedbank.banking.common.crypto.JcsCanonicalizerTest" time="0.001" />
+  </testsuite>

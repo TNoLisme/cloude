@@ -75,7 +75,7 @@ public class NotificationOutboxWorker {
     /**
      * Polls and processes one batch of notifications.
      *
-     * @param batchSize maximum number of records to claim
+     * @param batchSize maximum number of records to claim and attempt, from 1 to 50
      * @return number of records claimed and attempted
      */
     public int processBatch(int batchSize) {
@@ -83,25 +83,23 @@ public class NotificationOutboxWorker {
             throw new IllegalStateException("NotificationOutboxWorker must not run inside an active transaction");
         }
 
-        String claimToken = UUID.randomUUID().toString();
-
-        // Step 1: Claim batch in an isolated, immediately committed database transaction
-        List<NotificationItem> claimed = requiresNewTemplate.execute(status ->
-                repository.claimBatch(batchSize, retryPolicy.leaseDuration(), claimToken)
-        );
-
-        if (claimed == null || claimed.isEmpty()) {
-            return 0;
+        if (batchSize < 1 || batchSize > 50) {
+            throw new IllegalArgumentException("batchSize must be between 1 and 50");
         }
-
-        metrics.recordClaimed(claimed.size());
-
-        // Step 2 & 3: Deliver each notification outside DB transaction and update outcome conditionally
-        for (NotificationItem item : claimed) {
-            deliverItem(item, claimToken);
+        int attempted = 0;
+        while (attempted < batchSize) {
+            String claimToken = UUID.randomUUID().toString();
+            // Only the delivery about to start owns a lease/attempt. A slow provider must
+            // not spend the retry budget of rows waiting for their first dispatch.
+            List<NotificationItem> claimed = requiresNewTemplate.execute(status ->
+                    repository.claimBatch(1, retryPolicy.leaseDuration(), claimToken));
+            if (claimed == null || claimed.isEmpty()) break;
+            if (claimed.size() != 1) throw new IllegalStateException("Single delivery claim returned multiple rows");
+            metrics.recordClaimed(1);
+            deliverItem(claimed.getFirst(), claimToken);
+            attempted++;
         }
-
-        return claimed.size();
+        return attempted;
     }
 
     /**
@@ -136,26 +134,21 @@ public class NotificationOutboxWorker {
             return false;
         }
 
+        // A queued item may have lost its lease while earlier items in the batch were being sent.
+        boolean active = Boolean.TRUE.equals(requiresNewTemplate.execute(status ->
+                repository.renewActiveClaim(item.notificationId(), claimToken, retryPolicy.leaseDuration())
+        ));
+        if (!active) {
+            metrics.recordDelivery("stale");
+            return false;
+        }
+
         try {
             if (gateway.isSimulator()) {
                 log.info("Dispatching notificationId={} via SIMULATOR gateway (simulated dispatch)", item.notificationId());
             }
             // Network dispatch guaranteed outside database transaction (suspends active transaction if caller is transactional)
             notSupportedTemplate.executeWithoutResult(status -> gateway.send(item));
-
-            // Conditional update on success in an isolated new transaction
-            Instant now = clock.instant();
-            boolean updated = Boolean.TRUE.equals(requiresNewTemplate.execute(status ->
-                    repository.markSent(item.notificationId(), claimToken, now)
-            ));
-
-            if (!updated) {
-                log.warn("Stale worker completion rejected for notificationId={}", item.notificationId());
-                metrics.recordDelivery("stale");
-            } else {
-                metrics.recordDelivery("sent");
-            }
-            return updated;
         } catch (Exception ex) {
             // If simulating sudden worker/process crash, do not perform any DB update
             if (ex instanceof RuntimeException re && (ex.getClass().getSimpleName().contains("Crash")
@@ -163,24 +156,39 @@ public class NotificationOutboxWorker {
                 throw re;
             }
 
-            String safeCode = retryPolicy.toSafeFailureCode(ex);
+            String reasonCode = ex instanceof NotificationDeliveryPort.PermanentFailure permanent
+                    ? ("DESTINATION_UNAVAILABLE".equals(permanent.getMessage())
+                            ? "DESTINATION_UNAVAILABLE" : "PROVIDER_REJECTED")
+                    : retryPolicy.toSafeFailureCode(ex);
             int newRetryCount = item.retryCount();
             NotificationStatus nextStatus = ex instanceof NotificationDeliveryPort.PermanentFailure
                     ? NotificationStatus.FAILED : retryPolicy.determineNextStatus(newRetryCount);
-            if (ex instanceof NotificationDeliveryPort.PermanentFailure permanent) {
-                safeCode = permanent.getMessage();
-            } else if (nextStatus == NotificationStatus.FAILED) {
-                safeCode = retryPolicy.exhaustedFailureCode();
-            }
+            String failureCode = nextStatus == NotificationStatus.FAILED
+                    && !(ex instanceof NotificationDeliveryPort.PermanentFailure)
+                    ? retryPolicy.exhaustedFailureCode() : reasonCode;
             Instant nextRetryAt = nextStatus == NotificationStatus.RETRYING
                     ? retryPolicy.calculateNextRetry(clock.instant(), newRetryCount)
                             .plusMillis(java.util.concurrent.ThreadLocalRandom.current().nextLong(1000))
                     : null;
 
-            final String finalFailureCode = safeCode;
-            boolean updated = Boolean.TRUE.equals(requiresNewTemplate.execute(status ->
-                    repository.markRetryOrFailed(item.notificationId(), claimToken, nextStatus, nextRetryAt, finalFailureCode)
-            ));
+            String outcome = "UNRECORDED";
+            boolean updated;
+            try {
+                updated = Boolean.TRUE.equals(requiresNewTemplate.execute(status ->
+                        repository.markRetryOrFailed(item.notificationId(), claimToken, nextStatus, nextRetryAt, failureCode)
+                ));
+                outcome = updated ? nextStatus.name() : "STALE";
+            } finally {
+                log.atWarn()
+                        .addKeyValue("notification_id", item.notificationId())
+                        .addKeyValue("attempt", newRetryCount)
+                        .addKeyValue("channel", item.channel().name())
+                        .addKeyValue("reason_code", reasonCode)
+                        .addKeyValue("failure_code", failureCode)
+                        .addKeyValue("outcome", outcome)
+                        .addKeyValue("correlation_id", item.correlationId())
+                        .log("NOTIFICATION_DELIVERY_FAILED");
+            }
 
             if (!updated) {
                 log.warn("Stale worker failure update rejected for notificationId={}", item.notificationId());
@@ -191,11 +199,23 @@ public class NotificationOutboxWorker {
                     if (!(ex instanceof NotificationDeliveryPort.PermanentFailure)) {
                         metrics.recordTerminalFailure();
                     }
-                    log.warn("Notification delivery terminal failure notificationId={} failureCode={}",
-                            item.notificationId(), finalFailureCode);
                 }
             }
             return false;
         }
+
+        // Conditional update on success in an isolated new transaction
+        Instant now = clock.instant();
+        boolean updated = Boolean.TRUE.equals(requiresNewTemplate.execute(status ->
+                repository.markSent(item.notificationId(), claimToken, now)
+        ));
+
+        if (!updated) {
+            log.warn("Stale worker completion rejected for notificationId={}", item.notificationId());
+            metrics.recordDelivery("stale");
+        } else {
+            metrics.recordDelivery("sent");
+        }
+        return updated;
     }
 }

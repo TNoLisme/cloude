@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.adapter.in.AuthHttpSupportTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:56:40.254Z" hostname="MacBook-Pro-3.local" time="0.0" originalXmlSha256="fa6a657d541545d16a853aac414eb66a5de8b478955b1fb5f88a92c2f9e89a2d">
+  <testcase name="publicV1PrivilegesExposesOnlyChecker()" classname="com.simulatedbank.banking.identity.adapter.in.AuthHttpSupportTest" time="0.0" />
+  </testsuite>

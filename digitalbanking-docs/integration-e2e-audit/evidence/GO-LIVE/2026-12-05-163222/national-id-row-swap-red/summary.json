@@ -1,0 +1,191 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--tests",
+    "*CustomerNationalIdPostgreSqlIntegrationTest.swappingValidCiphertextBetweenOwnersIsRejected",
+    "--offline",
+    "--console=plain"
+  ],
+  "startedAtUtc": "2026-12-05T10:31:31.973967+00:00",
+  "elapsedSeconds": 39.091,
+  "exitCode": 1,
+  "sourceBase": "185cedf800471ac6d194c1a6b17e100360c695af",
+  "treeState": "dirty; this is an intermediate gate, not a release commit",
+  "rawLogSha256": "b37467de918ea02b6e6ae1a746dc629a85d9f9619447b1b422109e692b3a9814",
+  "counts": {
+    "Pass": 22,
+    "Fail": 1,
+    "Skipped": 0
+  },
+  "total": 23,
+  "suites": 3,
+  "cases": [
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "applicationMustNotDependOnOutboundAdapters",
+      "seconds": 2.438,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "domainMustRemainFrameworkFree",
+      "seconds": 0.009,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "externalModulesMustNotImportAuditInternals",
+      "seconds": 0.232,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "commonMustNotDependOnBusinessModules",
+      "seconds": 0.037,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "domainMustRemainFrameworkFree",
+      "seconds": 0.006,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+      "seconds": 0.009,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "modulesMustBeFreeOfCycles",
+      "seconds": 0.241,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerApiMustNotExposeEntitiesOrInternals",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.068,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerMustNotReachCrossModuleInternals",
+      "seconds": 0.011,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountApiMustDependOnJdkOrCommonOnly",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.065,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+      "seconds": 0.012,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerApiMustNotCarryTextualPiiFields",
+      "seconds": 0.006,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+      "seconds": 0.011,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.066,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.CustomerNationalIdPostgreSqlIntegrationTest",
+      "name": "swappingValidCiphertextBetweenOwnersIsRejected()",
+      "seconds": 2.223,
+      "status": "Fail",
+      "failureTypes": [
+        "org.opentest4j.AssertionFailedError"
+      ]
+    }
+  ]
+}

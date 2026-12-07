@@ -259,3 +259,16 @@ Stack run-08 dùng advisory-v2-postgres tại 25542, advisory-v2-sms tại 28181
 2. Mở `/staff/advisory` (menu **Truy vết advisory**, tách biệt với **Cờ rủi ro**).
 3. Lọc theo `assessmentId`, `draftId`, `customerId`, `status`, `classifierStatus`, `evaluationPhase`, `correlationId`, `transferReference` hoặc khoảng thời gian UTC.
 4. Chọn một bản ghi để đối chiếu hai lượt `RULE_ONLY` và `COMBINED` cùng `draftId`, snapshot ngưỡng/policy/model/prompt, mục đích tự khai (`SELF_DECLARED`), thời gian xử lý vs thời điểm đánh giá, lý do kết luận và liên kết giao dịch (nếu nháp đã xác nhận thành công).
+
+## GO-LIVE security dependencies — 05/12/2026
+
+React Router DOM7.18.5 là pin runtime hiện hành thay7.6.2, cùng React Router7.18.5; Node22/pnpm10 giữ nguyên. Native production audit và full frontend6 gate279/279 đạt sau cập nhật. Nguồn upstream: [release notes](https://github.com/remix-run/react-router/releases/tag/react-router%407.18.5). Lockfile được pnpm sinh, không sửa tay; full browser/contract trên bản cuối ở evidence GO-LIVE. Các cập nhật toolchain khác được ghi trong commit/evidence tương ứng, không coi production audit là audit toàn dev graph.
+
+Vitest4.1.12 thay3.2.4 để vá runner/mocker và loại bỏ Tinypool khỏi graph test. Đã đọc [migration v4](https://v4.vitest.dev/guide/migration): Node22/Vite7 đáp ứng điều kiện, cấu hình hiện tại không dùng poolOptions/custom reporters, không cần nới assertion/mock behavior;6 gate và279 test giữ nguyên sau upgrade. Dùng runner CLI, không bật public Vitest UI server. Các advisory dev còn lại được xử lý riêng trước audit cuối.
+
+ESLint10.16.0 thay10.14.0; cập nhật trong dải tương thích các dependency Cross-spawn7.1.1 và Minimatch11.0.10 của graph ESLint bằng pnpm, không override major hoặc sửa lockfile tay. [Release notes](https://github.com/eslint/eslint/releases/tag/v10.16.0); Node22 giữ nguyên.6 gate/279 test đạt, Critical trong graph dev đã hết ở bước này; parser TypeScript còn2 Moderate và jsdom/ws còn1 High được xử lý riêng.
+
+TypeScript-ESLint8.74.0 thay8.72.2, giữ TypeScript5.8/Node22/ESLint10 trong peer ranges được công bố và đưa Minimatch lên dải11.x có bản vá. [Release notes](https://github.com/typescript-eslint/typescript-eslint/releases/tag/v8.74.0).6 gate/279 test đạt, không đổi rule để bỏ qua lỗi; không override major dependency của parser.
+
+
+ws8.23.0 thay8.22.2 trong dải dependency jsdom; pnpm cập nhật lockfile, không thêm ws trực tiếp hoặc override. Native audit toàn graph442 dependency đạt0 advisory; full6 gate282/282 sau bổ sung CCCD (frontend-national-id-01). Production audit trước đó0 được kiểm lại trên bản freeze cuối.

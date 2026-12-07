@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.account.adapter.out.AccountSecurityLogAuditAdapterTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:18:20.552Z" hostname="MacBook-Pro-3.local" time="0.33" originalXmlSha256="c9f32c15e6f9487cf054f3bf363ef0a0baf7658b9c941f1ae2c8f8f251785f82">
+  <testcase name="accessDeniedEmitsPiiSafeEvidenceAndMetric()" classname="com.simulatedbank.banking.account.adapter.out.AccountSecurityLogAuditAdapterTest" time="0.319" />
+  <testcase name="auditProviderFailureDoesNotChangeTheDeniedOutcomeAndEmitsFallbackEvidence()" classname="com.simulatedbank.banking.account.adapter.out.AccountSecurityLogAuditAdapterTest" time="0.005" />
+  <testcase name="metricsInfrastructureFailureDoesNotRemoveTheSecurityLogEvidence()" classname="com.simulatedbank.banking.account.adapter.out.AccountSecurityLogAuditAdapterTest" time="0.005" />
+  </testsuite>

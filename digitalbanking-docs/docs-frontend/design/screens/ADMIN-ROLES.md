@@ -47,3 +47,12 @@ FE-08-01-MOCK chỉ bổ sung preview. Phần chọn target từ user search, ca
 ## 9. Nhật ký
 
 - 21/11/2026: tạo preview theo yêu cầu người phụ trách FE trong chat; [[digitalbanking-docs/docs-frontend/evidence/FE-08-01-MOCK/2026-11-21-cd07f27/run-01.md]]. Chờ review UI.
+
+## VP-15 ngày 04/12/2026
+
+Route QA /staff/roles dùng workspace v1, panel exact-ID, operation selector và vai trò khi phù hợp. Hộp review/OTP dùng chung với maker–checker hạn mức. Cờ QA chỉ có tác dụng ở dev; nguồn chọn production thuộc VP-23. [Phiếu VP-15](../../../integration-e2e-audit/evidence/VP-15/2026-12-04-220832-4a52adf/run.md).
+
+
+## GO-LIVE — 05/12/2026
+
+GO-LIVE / DEC-GOLIVE-002: RoleProposal dùng select Mã người dùng từ directory backend thật; option có ID/role/CHECKER, không username/contact. Trang20 nhân viên, nút về đầu/tiếp theo, lựa chọn clear khi chuyển trang. Loading/error và target ngoài trang khóa review. Option role chỉ STAFF roles; server vẫn authoritative. Bỏ cờ QA ở route production; giữ OTP/maker-checker, pending/idempotency và result như VP-15. FET-12/13 theo FE-GOLIVE.

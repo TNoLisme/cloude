@@ -36,6 +36,8 @@ dependencies {
     implementation(libs.spring.boot.starter.validation)
     implementation(libs.spring.boot.starter.actuator)
 
+    implementation(libs.spring.boot.starter.flyway)
+    implementation(libs.spring.boot.jackson2)
     implementation(libs.flyway.core)
     implementation(libs.flyway.database.postgresql)
     runtimeOnly(libs.postgresql)
@@ -58,6 +60,10 @@ dependencies {
     testAnnotationProcessor(libs.lombok.mapstruct.binding)
     testAnnotationProcessor(libs.mapstruct.processor)
 
+    testImplementation(libs.spring.boot.starter.micrometer.metrics.test)
+    testImplementation(libs.spring.boot.starter.webmvc.test)
+    testImplementation(libs.spring.boot.starter.data.jpa.test)
+    testImplementation(libs.spring.boot.starter.security.test)
     testImplementation(libs.spring.boot.starter.test)
     testImplementation(libs.spring.boot.testcontainers)
     testImplementation(libs.spring.security.test)
@@ -77,6 +83,12 @@ tasks.withType<JavaCompile> {
             "-Amapstruct.unmappedTargetPolicy=ERROR"
         )
     )
+}
+
+tasks.processResources {
+    val contract = layout.projectDirectory.file("../digitalbanking-docs/openapi/digital-banking-v1.yaml")
+    from(contract) { into("contracts") }
+    doFirst { check(contract.asFile.isFile) { "Missing canonical OpenAPI: ${contract.asFile}" } }
 }
 
 tasks.withType<Test> {

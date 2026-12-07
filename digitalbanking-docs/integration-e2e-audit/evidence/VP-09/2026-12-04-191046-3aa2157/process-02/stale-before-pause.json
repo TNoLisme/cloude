@@ -1,0 +1,82 @@
+{
+  "dbAt": "2026-12-04T12:26:10.36041+00:00",
+  "audit": [
+    {
+      "actor": "USER",
+      "action": "TRANSFER_CREATED",
+      "correlation": "vp09-stale-a0857234ca"
+    }
+  ],
+  "trace": [
+    {
+      "at": "2026-12-04T12:26:09.989025+00:00",
+      "id": 3,
+      "pid": 526,
+      "count": 0,
+      "epoch": 0,
+      "owner": null,
+      "state": "IDLE",
+      "client": "192.168.192.5/32",
+      "status": "PENDING",
+      "correlation": "vp09-stale-a0857234ca"
+    },
+    {
+      "at": "2026-12-04T12:26:09.993843+00:00",
+      "id": 3,
+      "pid": 526,
+      "count": 0,
+      "epoch": 0,
+      "owner": null,
+      "state": "IDLE",
+      "client": "192.168.192.5/32",
+      "status": "PENDING",
+      "correlation": "vp09-stale-a0857234ca"
+    },
+    {
+      "at": "2026-12-04T12:26:10.01104+00:00",
+      "id": 3,
+      "pid": 526,
+      "count": 0,
+      "epoch": 1,
+      "owner": "HTTP",
+      "state": "CLAIMED",
+      "client": "192.168.192.5/32",
+      "status": "PENDING",
+      "correlation": "vp09-stale-a0857234ca"
+    }
+  ],
+  "usage": [],
+  "ledger": [],
+  "outbox": 0,
+  "accounts": [
+    {
+      "account_id": 1,
+      "ledger_balance": "49996000.00",
+      "available_balance": "49996000.00"
+    },
+    {
+      "account_id": 2,
+      "ledger_balance": "4000.00",
+      "available_balance": "4000.00"
+    }
+  ],
+  "movement": 0,
+  "transfer": {
+    "id": 3,
+    "count": 0,
+    "epoch": 1,
+    "owner": "HTTP",
+    "state": "CLAIMED",
+    "status": "PENDING",
+    "reference": "TXN587656224LR2NR7I61V6",
+    "leaseUntil": "2026-12-04T12:28:10.010281+00:00"
+  },
+  "idempotency": {
+    "http": null,
+    "status": "RECEIVED"
+  },
+  "reservation": {
+    "state": "PENDING",
+    "amount": "2000.00"
+  }
+}

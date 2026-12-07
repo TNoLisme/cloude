@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.audit.domain.AuditQueryContractTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:50:05.109Z" hostname="MacBook-Pro-3.local" time="0.003" originalXmlSha256="23c0023ea387f7316f0bcea840f0ef230e7d0d716c63ca7d3903cfb44c9aa357">
+  <testcase name="calculatesLargeOffsetWithoutIntegerOverflow()" classname="com.simulatedbank.banking.audit.domain.AuditQueryContractTest" time="0.0" />
+  <testcase name="rejectsUnknownActorTypeAndOutcome()" classname="com.simulatedbank.banking.audit.domain.AuditQueryContractTest" time="0.001" />
+  <testcase name="defaultsWindowAndPaginationFromOneRequestTime()" classname="com.simulatedbank.banking.audit.domain.AuditQueryContractTest" time="0.0" />
+  <testcase name="rejectsInvalidBoundsSortAndPage()" classname="com.simulatedbank.banking.audit.domain.AuditQueryContractTest" time="0.001" />
+  <testcase name="auditRecordRefPreservesUncheckedConstructorForLegacyCompatibility()" classname="com.simulatedbank.banking.audit.domain.AuditQueryContractTest" time="0.001" />
+  <testcase name="appliesEachMissingTimeBoundIndependently()" classname="com.simulatedbank.banking.audit.domain.AuditQueryContractTest" time="0.0" />
+  </testsuite>

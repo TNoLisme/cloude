@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.LimitChangesIT" tests="33" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:59:08.226Z" hostname="MacBook-Pro-3.local" time="1.754" originalXmlSha256="1de170976336491802bb34610ea7740f2b29e0a0b5e034a9742454bf490b538d">
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.16" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.058" />
+  <testcase name="validProposalIsPending()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.031" />
+  <testcase name="auditFixtureCommitAndSqlFailureParticipateInCallerTransaction()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.07" />
+  <testcase name="transactionStartedBeforeActivationCannotSkipNewAccountScope()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.091" />
+  <testcase name="lifecycleGrantsDoNotAllowChangingImmutableVersionOrDeletingHistory()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.037" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.054" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.048" />
+  <testcase name="accountOnlyFirstConfigurationAppliesAndStoredScopeCannotBeReassigned()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.052" />
+  <testcase name="futurePendingVersionCannotBeApprovedEvenIfSeededOutsideProvider()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.038" />
+  <testcase name="approvalSupersedesOldVersionAndLoweringPreservesUsageAndBlocksNextSpend()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.059" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.031" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.036" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.036" />
+  <testcase name="outOfPolicyRejectedAtPreparationAndPolicyIsRecheckedBeforeApproval()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.053" />
+  <testcase name="historicalExpiredAccountTrackingDoesNotBypassUsedDayGuard()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.068" />
+  <testcase name="completingEnforcementBlocksFirstAccountActivationAndGuardSeesCommittedUsage()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.167" />
+  <testcase name="invalidIdsCurrencyNullAndFutureAreRejected()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.038" />
+  <testcase name="missingReadOnlyAndCompletedCallerTransactionsCannotMutate()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.028" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.027" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.025" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.025" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.027" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.024" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.025" />
+  <testcase name="duplicateApprovalCannotCreateAnotherProposalEvenInDifferentScope()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.036" />
+  <testcase name="alreadyTrackedAccountCanLowerItsLimitWithoutResettingCounters()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.068" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.062" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.064" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.055" />
+  <testcase name="concurrentPreparationsAndDecisionsPreserveVersionsAndOneActiveScope()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.046" />
+  <testcase name="concurrentFirstApprovalsForDifferentProposalsLeaveOneActiveAndHistory()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.044" />
+  <testcase name="pendingDoesNotChangeActiveOrUsageAndRejectKeepsHistory()" classname="com.simulatedbank.banking.limit.LimitChangesIT" time="0.057" />
+  </testsuite>

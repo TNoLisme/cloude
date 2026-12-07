@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.AdminPersistencePostgreSqlIntegrationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:00:41.407Z" hostname="MacBook-Pro-3.local" time="0.516" originalXmlSha256="9723f6d66c95d488bbafc24695221f5108246dca38c60657d99306f4bfbe6ec8">
+  <testcase name="canonicalSchemaAllowsTwoPendingTargetsButTheIdempotencyScopeIsUnique()" classname="com.simulatedbank.banking.admin.AdminPersistencePostgreSqlIntegrationTest" time="0.027" />
+  <testcase name="c2AuditFailureRollsBackApprovalClaimAndChallengeConsumption()" classname="com.simulatedbank.banking.admin.AdminPersistencePostgreSqlIntegrationTest" time="0.425" />
+  <testcase name="checkViolationsNeverMutateTheExistingValidRow()" classname="com.simulatedbank.banking.admin.AdminPersistencePostgreSqlIntegrationTest" time="0.017" />
+  <testcase name="duplicateCompletedClaimKeepsTheOriginalReplayResponse()" classname="com.simulatedbank.banking.admin.AdminPersistencePostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="failedForeignKeyInsideATransactionRollsBackEveryEarlierWrite()" classname="com.simulatedbank.banking.admin.AdminPersistencePostgreSqlIntegrationTest" time="0.018" />
+  <testcase name="foreignKeyRestrictLeavesTheCommittedApprovalIntact()" classname="com.simulatedbank.banking.admin.AdminPersistencePostgreSqlIntegrationTest" time="0.013" />
+  </testsuite>

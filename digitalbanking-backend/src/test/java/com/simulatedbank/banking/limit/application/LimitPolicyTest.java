@@ -7,62 +7,39 @@ import com.simulatedbank.banking.common.error.BankingBusinessException;
 import com.simulatedbank.banking.common.error.ErrorCode;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
-/** OI-API-05: optional policy bounds must be optional and never silently invented. */
 class LimitPolicyTest {
-
     @Test
     void acceptsValuesAtOrBelowConfiguredBounds() {
-        LimitPolicy policy = new LimitPolicy(properties("1000", "5000"));
+        var policy = new LimitPolicy(new LimitPolicyProperties("50000000.00", "100000000.00"));
 
-        policy.requireWithinPolicy(money("1000"), money("5000"));
-        policy.requireWithinPolicy(money("1"), money("1000"));
+        policy.requireWithinPolicy(new BigDecimal("50000000.00"), new BigDecimal("100000000.00"));
+        policy.requireWithinPolicy(new BigDecimal("1.00"), new BigDecimal("1.00"));
     }
 
-    @Test
-    void rejectsPerTransactionAboveTheConfiguredBound() {
-        LimitPolicy policy = new LimitPolicy(properties("1000", "5000"));
+    @ParameterizedTest
+    @CsvSource({"1000.01,5000", "1000,5000.01"})
+    void rejectsEitherConfiguredBound(String perTransaction, String daily) {
+        var policy = new LimitPolicy(new LimitPolicyProperties("1000", "5000"));
 
-        assertOutOfPolicy(() -> policy.requireWithinPolicy(money("1000.01"), money("5000")));
-    }
-
-    @Test
-    void rejectsDailyAboveTheConfiguredBound() {
-        LimitPolicy policy = new LimitPolicy(properties("1000", "5000"));
-
-        assertOutOfPolicy(() -> policy.requireWithinPolicy(money("1000"), money("5000.01")));
-    }
-
-    @Test
-    void absentBoundsImposeNoLimit() {
-        LimitPolicy policy = new LimitPolicy(new LimitPolicyProperties(null, null));
-
-        policy.requireWithinPolicy(money("99999999999999999.99"), money("99999999999999999.99"));
-    }
-
-    @Test
-    void invalidConfiguredBoundsFailFastInsteadOfWeakeningThePolicy() {
-        assertThatThrownBy(() -> properties("0", "5000")).isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> properties("-1", "5000")).isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> properties("1000", "999")).isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> properties("1000", "0")).isInstanceOf(IllegalArgumentException.class);
-    }
-
-    private static LimitPolicyProperties properties(String maxPerTransaction, String maxDaily) {
-        return new LimitPolicyProperties(optionalMoney(maxPerTransaction), optionalMoney(maxDaily));
-    }
-
-    private static BigDecimal money(String value) {
-        return new BigDecimal(value);
-    }
-
-    private static BigDecimal optionalMoney(String value) {
-        return value == null ? null : money(value);
-    }
-
-    private static void assertOutOfPolicy(Runnable operation) {
-        assertThatThrownBy(operation::run)
+        assertThatThrownBy(() -> policy.requireWithinPolicy(new BigDecimal(perTransaction), new BigDecimal(daily)))
                 .isInstanceOfSatisfying(BankingBusinessException.class,
                         failure -> assertThat(failure.code()).isEqualTo(ErrorCode.LIMIT_OUT_OF_POLICY));
+    }
+
+    @ParameterizedTest
+    @CsvSource(value = {
+        "NULL,5000", "1000,NULL", "NULL,NULL", "'',5000", "' ',5000", "0,5000", "-1,5000",
+        "1000,0", "1000,999", "abc,5000", "1000,9e3", "1000.001,5000",
+        "50000000.01,100000000.00", "50000000.00,100000000.01"
+    }, nullValues = "NULL")
+    void missingOrInvalidPolicyFailsClosed(String maxPerTransaction, String maxDaily) {
+        var policy = new LimitPolicy(new LimitPolicyProperties(maxPerTransaction, maxDaily));
+
+        assertThatThrownBy(() -> policy.requireWithinPolicy(new BigDecimal("1.00"), new BigDecimal("2.00")))
+                .isInstanceOfSatisfying(BankingBusinessException.class,
+                        failure -> assertThat(failure.code()).isEqualTo(ErrorCode.SERVICE_UNAVAILABLE));
     }
 }

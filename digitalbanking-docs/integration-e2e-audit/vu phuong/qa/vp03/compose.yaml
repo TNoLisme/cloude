@@ -1,0 +1,15 @@
+services:
+  backend:
+    image: ${VP03_JAVA_IMAGE:?Set a local Java 21 image with wget}
+    environment:
+      APP_FIDO_ENABLED: ${VP03_FIDO_ENABLED:-false}
+      APP_FIDO_RP_ID: localhost
+      APP_FIDO_ALLOWED_ORIGINS: http://localhost:5189
+    entrypoint: ["java", "-jar", "/vp03/app.jar"]
+    volumes:
+      - type: bind
+        source: ${VP03_JAR:?Build the QA backend JAR first}
+        target: /vp03/app.jar
+        read_only: true
+    labels:
+      qa.task: VP-03

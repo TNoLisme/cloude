@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.ops.AdminApprovalRecoveryServicePostgreSqlIntegrationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:20:52.015Z" hostname="MacBook-Pro-3.local" time="0.098" originalXmlSha256="0277ae84942d0748855a1a674c65e946686b05dd5c184d2942fa3b0c72b5acde">
+  <testcase name="scan and recordSuccessfulDecision never mutate approval or provider state" classname="com.simulatedbank.banking.admin.ops.AdminApprovalRecoveryServicePostgreSqlIntegrationTest" time="0.063" />
+  <testcase name="scan classifies old PENDING approvals and their exhausted subset" classname="com.simulatedbank.banking.admin.ops.AdminApprovalRecoveryServicePostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="a second scan is idempotent for classification and gauge values" classname="com.simulatedbank.banking.admin.ops.AdminApprovalRecoveryServicePostgreSqlIntegrationTest" time="0.016" />
+  <testcase name="scan updates only bounded gauges and the exhaustion counter" classname="com.simulatedbank.banking.admin.ops.AdminApprovalRecoveryServicePostgreSqlIntegrationTest" time="0.009" />
+  </testsuite>

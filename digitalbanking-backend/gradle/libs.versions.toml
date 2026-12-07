@@ -1,12 +1,12 @@
 [versions]
 java = "21"
-spring-boot = "3.5.7"
+spring-boot = "4.1.3"
 spring-dependency-management = "1.1.7"
 mapstruct = "1.6.3"
 lombok = "1.18.36"
 lombok-mapstruct-binding = "0.2.0"
-springdoc-openapi = "2.8.6"
-bouncycastle = "1.80"
+springdoc-openapi = "3.1.1"
+bouncycastle = "1.87"
 archunit = "1.4.0"
 wiremock = "3.12.1"
 jacoco = "0.8.12"
@@ -14,7 +14,13 @@ jcs = "1.1"
 yubico-webauthn = "2.10.1"
 
 [libraries]
-spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web" }
+spring-boot-starter-flyway = { module = "org.springframework.boot:spring-boot-starter-flyway" }
+spring-boot-jackson2 = { module = "org.springframework.boot:spring-boot-jackson2" }
+spring-boot-starter-webmvc-test = { module = "org.springframework.boot:spring-boot-starter-webmvc-test" }
+spring-boot-starter-data-jpa-test = { module = "org.springframework.boot:spring-boot-starter-data-jpa-test" }
+spring-boot-starter-security-test = { module = "org.springframework.boot:spring-boot-starter-security-test" }
+spring-boot-starter-micrometer-metrics-test = { module = "org.springframework.boot:spring-boot-starter-micrometer-metrics-test" }
+spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-webmvc" }
 spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
 spring-boot-starter-security = { module = "org.springframework.boot:spring-boot-starter-security" }
 spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
@@ -39,8 +45,8 @@ lombok-mapstruct-binding = { module = "org.projectlombok:lombok-mapstruct-bindin
 spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
 spring-boot-testcontainers = { module = "org.springframework.boot:spring-boot-testcontainers" }
 spring-security-test = { module = "org.springframework.security:spring-security-test" }
-testcontainers-junit-jupiter = { module = "org.testcontainers:junit-jupiter" }
-testcontainers-postgresql = { module = "org.testcontainers:postgresql" }
+testcontainers-junit-jupiter = { module = "org.testcontainers:testcontainers-junit-jupiter" }
+testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql" }
 awaitility = { module = "org.awaitility:awaitility" }
 archunit-junit5 = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
 wiremock-standalone = { module = "org.wiremock:wiremock-standalone", version.ref = "wiremock" }

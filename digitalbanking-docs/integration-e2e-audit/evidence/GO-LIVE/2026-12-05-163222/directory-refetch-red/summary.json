@@ -1,0 +1,9 @@
+{
+  "exitCode": 1,
+  "tests": 4,
+  "passed": 0,
+  "failed": 1,
+  "failures": [
+    "locks a previously selected target after a failed background refresh"
+  ]
+}

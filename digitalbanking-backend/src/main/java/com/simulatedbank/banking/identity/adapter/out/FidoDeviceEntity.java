@@ -34,7 +34,7 @@ public class FidoDeviceEntity {
     @Column(name = "fido_sign_count", nullable = false)
     private long signCount;
 
-    @Column(name = "trusted", updatable = false)
+    @org.hibernate.annotations.Formula("trusted AND trusted_until > clock_timestamp()")
     private boolean trusted;
 
     @Column(name = "status", length = 16, updatable = false)

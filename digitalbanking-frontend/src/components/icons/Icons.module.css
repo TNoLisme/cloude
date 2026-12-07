@@ -8,13 +8,13 @@
   vertical-align: middle;
 }
 .inactive {
-  color: #65768a;
+  color: #5c6c80;
 }
 .active {
   color: #2868b2;
 }
 .disabled {
-  color: #65768a;
+  color: #5c6c80;
   opacity: 0.45;
 }
 .feature {

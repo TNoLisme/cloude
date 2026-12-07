@@ -1,0 +1,66 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-4f67dcdc",
+    "sourceSha": "4dd6c118ba7fb92cec6c484c684d714a92186089",
+    "image": "banking-audit-group00-backend:c1092cc",
+    "jarSha256": "4da420d05c2a232945f8d9849d016296193bee8369ff4b904d573732c3b9c5af",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezoneId": "Asia/Ho_Chi_Minh",
+  "browser": "152.0.7977.82",
+  "status": "FAIL",
+  "phase": "approved",
+  "actions": [
+    {
+      "actor": "qa-maker",
+      "path": "/admin/limits",
+      "status": 201,
+      "correlationId": "d33f9cb2-98e9-4514-8248-869e07d58974"
+    },
+    {
+      "path": "/admin/approvals/1",
+      "status": 200,
+      "approvalStatus": "PENDING",
+      "correlationId": "6a9edb81-a5ea-42d7-a8f9-a7ce79b81bdc",
+      "payloadKeys": [
+        "accountId",
+        "currency",
+        "customerId",
+        "dailyLimit",
+        "effectiveFrom",
+        "perTransactionLimit",
+        "reason"
+      ],
+      "resultPresent": false,
+      "checkerPresent": false,
+      "decidedAt": null,
+      "appliedAt": null
+    }
+  ],
+  "sessionMetadata": {
+    "roles": [
+      "ADMIN"
+    ],
+    "privileges": [
+      "CHECKER"
+    ],
+    "userKeys": [
+      "customerId",
+      "displayName",
+      "privileges",
+      "roles",
+      "userId",
+      "userType"
+    ]
+  }
+}

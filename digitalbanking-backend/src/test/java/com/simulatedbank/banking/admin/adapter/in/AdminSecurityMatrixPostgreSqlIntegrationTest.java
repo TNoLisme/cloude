@@ -228,12 +228,13 @@ class AdminSecurityMatrixPostgreSqlIntegrationTest {
         Principal target = customer();
         Principal auditor = staff("sec-auditor", "AUDITOR", false);
 
-        // AUDITOR holds ACCOUNT_READ (07 §3.4) but not CUSTOMER_READ and not the approval roles.
+        // DEC-GOLIVE-002: Auditor reads masked profile/accounts but cannot open approvals.
         HttpResponse<String> accounts = get(
                 "/api/v1/admin/customers/" + target.customerId() + "/accounts", auditor.token(), "sec-aud-acc");
         assertThat(accounts.statusCode()).isEqualTo(200);
-        assertProblem(get("/api/v1/admin/customers/" + target.customerId(), auditor.token(), "sec-aud-cus"),
-                403, "AUTH_FORBIDDEN", "sec-aud-cus");
+        var masked = get("/api/v1/admin/customers/" + target.customerId(), auditor.token(), "sec-aud-cus");
+        assertThat(masked.statusCode()).isEqualTo(200);
+        assertThat(masked.body()).doesNotContain("_enc", "password");
         assertProblem(get("/api/v1/admin/approvals", auditor.token(), "sec-aud-appr"), 403,
                 "AUTH_FORBIDDEN", "sec-aud-appr");
         assertProblem(post("/api/v1/admin/roles", auditor.token(), "sec-aud-write", roleBody(1), "sec-aud-key",
@@ -334,9 +335,12 @@ class AdminSecurityMatrixPostgreSqlIntegrationTest {
         long customerId = tx.execute(ignored -> jdbc.queryForObject(
                 "INSERT INTO banking.customer (user_id, full_name_enc, status) VALUES (?, ?, 'ACTIVE') "
                         + "RETURNING customer_id",
-                Long.class, userId, new byte[] {1, 2, 3}));
+                Long.class, userId, pii.encrypt("Synthetic Customer")));
         return new Principal(userId, customerId, session(userId));
     }
+
+    @Autowired
+    com.simulatedbank.banking.common.crypto.PiiCryptoService pii;
 
     private Principal staff(String prefix, String roleCode, boolean checkerPrivilege) {
         String suffix = unique();

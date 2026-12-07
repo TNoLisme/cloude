@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:24:38.090Z" hostname="MacBook-Pro-3.local" time="0.871" originalXmlSha256="26517c326a7d48571ae76c28bdec24217f972731a26fe36d4fe739ae214750d4">
+  <testcase name="customerWithSelfReadButNoStaffPermissionStillCannotReadForeignAccounts()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.105" />
+  <testcase name="ownerDetailIsReadableForLockedAndClosedAccountsWithoutChangingState()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.054" />
+  <testcase name="missingAuthenticationFailsClosedOnBothEndpoints()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.024" />
+  <testcase name="crossCustomerDetailIsForbiddenAuditedAndLeaksNoAccountData()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.036" />
+  <testcase name="invalidAccountIdIsRejectedWithValidationErrorBeforePersistence()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.11" />
+  <testcase name="staffWithoutSelfReadAuthorityCannotListOwnAccounts()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.024" />
+  <testcase name="ownerDetailReturnsTheExactMaskedDetailContract()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.035" />
+  <testcase name="anonymousWriteVerbsAreRejectedBeforeReachingAnyHandler()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.029" />
+  <testcase name="malformedCredentialIsRejectedWithoutLeakingRequestData()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="ownerWithoutAccountsReceivesAnEmptyListWithSnapshotTime()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.03" />
+  <testcase name="unknownAccountIsNotFoundAndIsNotAuditedAsASecurityDenial()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.023" />
+  <testcase name="ownerListReturnsOnlyOwnAccountsWithExactSummaryContractAndMaskedNumbers()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.034" />
+  <testcase name="writeVerbsCannotModifyAccountDataBecauseAccountExposesReadOnlyRoutes()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.171" />
+  <testcase name="ownerListRejectsAnUnknownStatusFilterBeforePersistence()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.044" />
+  <testcase name="staffWithAccountReadMayReadAnyAccountDetailUnderDocumentedScopeGap()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.026" />
+  <testcase name="authenticatedIdentityWithoutCustomerMappingIsCustomerNotFound()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.019" />
+  <testcase name="staffWithoutAccountReadAuthorityCannotReadAnyDetail()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.021" />
+  <testcase name="ownerListAppliesTheOptionalStatusFilter()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.042" />
+  <testcase name="invalidAndExpiredSessionsFailClosedWithoutDisclosure()" classname="com.simulatedbank.banking.account.adapter.in.AccountControllerPostgreSqlIntegrationTest" time="0.025" />
+  </testsuite>

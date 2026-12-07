@@ -1,0 +1,191 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "Chrome WebAuthn UV enrollment -> durable credential and owner list",
+      "status": "PASS"
+    },
+    {
+      "name": "Focus returns inside the dialog after native enrollment",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape closes the device dialog",
+      "status": "PASS"
+    },
+    {
+      "name": "Enrolled credential performs genuine signed WebAuthn login",
+      "status": "PASS"
+    },
+    {
+      "name": "Cross-owner revocation denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Revocation invalidates the bound native session and persists C2",
+      "status": "PASS"
+    },
+    {
+      "name": "Password plus OTP fallback still works",
+      "status": "PASS"
+    }
+  ],
+  "network": [
+    {
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices/registration/options",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices/registration/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/logout",
+      "status": 204,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/fido/verify",
+      "status": 202,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/fido/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices/e368eb46-375a-4f6e-b1a9-9081dca738b4/revoke",
+      "status": 403,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices/e368eb46-375a-4f6e-b1a9-9081dca738b4/revoke",
+      "status": 204,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices",
+      "status": 401,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/approvals",
+      "status": 200,
+      "fromServiceWorker": false
+    }
+  ],
+  "pageErrors": [],
+  "browser": "158.0.8127.108",
+  "failure": {
+    "stage": "admin-defaults-and-holds",
+    "type": "TimeoutError"
+  }
+}

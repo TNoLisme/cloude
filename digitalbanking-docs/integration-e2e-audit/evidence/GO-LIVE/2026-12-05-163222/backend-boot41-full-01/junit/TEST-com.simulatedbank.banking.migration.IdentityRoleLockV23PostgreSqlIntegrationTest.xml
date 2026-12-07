@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.IdentityRoleLockV23PostgreSqlIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:23:44.145Z" hostname="MacBook-Pro-3.local" time="0.797" originalXmlSha256="88fee4859c27a7f3a2d6403253565a137ff1e58e4152d0e30231f004ada9d2af">
+  <testcase name="upgradePreservesHistoryAndAllowsOnlyTheCatalogueReadLock()" classname="com.simulatedbank.banking.migration.IdentityRoleLockV23PostgreSqlIntegrationTest" time="0.797" />
+  </testsuite>

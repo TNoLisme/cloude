@@ -1,0 +1,16 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "check"
+  ],
+  "exitCode": 0,
+  "startedAtUtc": "2026-12-05T10:56:24.852535+00:00",
+  "testsLine": [
+    "      Tests  285 passed (285)"
+  ],
+  "filesLine": [
+    "\n\n Test Files  49 passed (49)"
+  ],
+  "rawLogSha256": "35fe28ed40d170ef05cb7b950bae61e2b937a7ae0aac578082526d1cdeaa4e57"
+}

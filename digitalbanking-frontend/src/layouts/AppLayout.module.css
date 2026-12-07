@@ -90,7 +90,7 @@
 }
 .person small {
   display: block;
-  color: #65768a;
+  color: #5c6c80;
   font-size: 10px;
 }
 .topActions {
@@ -211,7 +211,7 @@
     align-items: center;
     gap: 5px;
     padding: 6px 8px;
-    color: #65768a;
+    color: #5c6c80;
     border-radius: 7px;
     font-size: 10px;
   }

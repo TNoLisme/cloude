@@ -3,18 +3,26 @@ package com.simulatedbank.banking.identity;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
 import com.simulatedbank.banking.identity.adapter.out.SecurityLogAuditAdapter;
 import com.simulatedbank.banking.identity.application.AuthAuditPort;
+import com.simulatedbank.banking.audit.api.AuditModuleApi;
+import com.simulatedbank.banking.audit.api.AuditRecordRef;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import java.util.List;
+import java.util.Optional;
+import java.time.Clock;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
 
 /**
  * BE-ID-IMP-13 — adapter audit theo hợp đồng `AuthAuditPort` (design/01 §5.2):
@@ -50,7 +58,7 @@ class SecurityLogAuditAdapterTest {
     @BeforeEach
     void setUp() {
         registry = new SimpleMeterRegistry();
-        adapter = new SecurityLogAuditAdapter(registry);
+        adapter = new SecurityLogAuditAdapter(registry, provider(), Clock.systemUTC());
         logEvents.start();
         AUDIT_LOGGER.addAppender(logEvents);
     }
@@ -77,9 +85,20 @@ class SecurityLogAuditAdapterTest {
                 "class", "C3").count()).isZero();
     }
 
-    /** Persist thật của module audit (design/01 §6.1) chưa có — test double mô phỏng lỗi write. */
+    @SuppressWarnings("unchecked")
+    static ObjectProvider<AuditModuleApi> provider() {
+        ObjectProvider<AuditModuleApi> provider = mock(ObjectProvider.class);
+        AuditModuleApi module = mock(AuditModuleApi.class);
+        when(provider.getIfAvailable()).thenReturn(module);
+        when(module.recordStandalone(any())).thenReturn(Optional.of(mock(AuditRecordRef.class)));
+        return provider;
+    }
+
+    /** Test telemetry failures after the Audit provider acknowledges the write. */
     private static final class FailingEmitAdapter extends SecurityLogAuditAdapter {
-        FailingEmitAdapter(io.micrometer.core.instrument.MeterRegistry registry) { super(registry); }
+        FailingEmitAdapter(io.micrometer.core.instrument.MeterRegistry registry) {
+            super(registry, provider(), Clock.systemUTC());
+        }
         @Override protected void emit(AuthAuditEvent event, String correlationId, String mode) {
             throw new IllegalStateException("audit persistence unavailable");
         }
@@ -118,7 +137,7 @@ class SecurityLogAuditAdapterTest {
                 throw new IllegalStateException("metrics down");
             }
         };
-        var failingAdapter = new SecurityLogAuditAdapter(broken);
+        var failingAdapter = new SecurityLogAuditAdapter(broken, provider(), Clock.systemUTC());
 
         assertThatCode(() -> failingAdapter.recordStandalone(C3_EVENT, "corr-4")).doesNotThrowAnyException();
 

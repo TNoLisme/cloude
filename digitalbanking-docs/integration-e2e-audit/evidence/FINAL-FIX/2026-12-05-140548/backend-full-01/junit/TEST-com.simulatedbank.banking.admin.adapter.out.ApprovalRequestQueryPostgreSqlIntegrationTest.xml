@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestQueryPostgreSqlIntegrationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:03:50.227Z" hostname="MacBook-Pro-3.local" time="0.209" originalXmlSha256="f931ed50941003db8b84907ad09f157d875589469fe03eb3524f3727bea9edbd">
+  <testcase name="detailReturnsApprovedSummaryAndMaskedTypedPayload()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestQueryPostgreSqlIntegrationTest" time="0.024" />
+  <testcase name="emptyResultSetReturnsZeroedPageMetadata()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestQueryPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="actorScopeIsAppliedToRowsCountsAndDetailReads()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestQueryPostgreSqlIntegrationTest" time="0.046" />
+  <testcase name="listAndDetailRunInsideAnActiveReadOnlyTransaction()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestQueryPostgreSqlIntegrationTest" time="0.016" />
+  <testcase name="paginationUsesStableCreatedAtThenApprovalIdOrderingAndEmptyPastLastPage()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestQueryPostgreSqlIntegrationTest" time="0.026" />
+  <testcase name="detailIncludesDecisionFactsForDecidedApproval()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestQueryPostgreSqlIntegrationTest" time="0.016" />
+  <testcase name="listDoesNotReadOrDecodeJsonbPayload()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestQueryPostgreSqlIntegrationTest" time="0.02" />
+  <testcase name="documentedFiltersAndHalfOpenWindowSelectExpectedRows()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestQueryPostgreSqlIntegrationTest" time="0.032" />
+  <testcase name="invalidSortIsRejectedBeforePersistence()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestQueryPostgreSqlIntegrationTest" time="0.009" />
+  </testsuite>

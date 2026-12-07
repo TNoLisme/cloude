@@ -158,6 +158,16 @@ class JdbcLimitConfigStore implements LimitConfigStore {
     }
 
     private LimitConfig map(ResultSet rs, int rowNum) throws SQLException {
+        if (rs.getObject("created_by", Long.class) == null) {
+            if (rs.getObject("account_id") != null || rs.getObject("approved_by") != null
+                    || rs.getObject("approval_id") != null) {
+                throw new IllegalStateException("Invalid default limit provenance");
+            }
+            return LimitConfig.restoreDefault(rs.getLong("limit_id"), rs.getLong("customer_id"),
+                    rs.getBigDecimal("per_transaction_limit"), rs.getBigDecimal("daily_limit"),
+                    rs.getString("currency"), instant(rs, "effective_from"),
+                    LimitConfigStatus.valueOf(rs.getString("status")), rs.getInt("version"));
+        }
         return LimitConfig.restore(
                 rs.getLong("limit_id"),
                 rs.getLong("customer_id"),

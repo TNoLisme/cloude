@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.account.application.AccountQueryServiceTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:18:35.291Z" hostname="MacBook-Pro-3.local" time="0.016" originalXmlSha256="e7f82f54c9583e36ac8f3d2da4498e74bbd467160a010e03e8de5f6deca802ca">
+  <testcase name="resolveDestinationRejectsEveryInvalidFormatBeforeHashing()" classname="com.simulatedbank.banking.account.application.AccountQueryServiceTest" time="0.001" />
+  <testcase name="getAccountViewReturnsMaskedOwnerViewWithSingleAsOf()" classname="com.simulatedbank.banking.account.application.AccountQueryServiceTest" time="0.001" />
+  <testcase name="findAccountReturnsEmptyWhenAccountDoesNotExist()" classname="com.simulatedbank.banking.account.application.AccountQueryServiceTest" time="0.0" />
+  <testcase name="resolveDestinationUsesTheHmacBlindIndexOfTheNormalizedNumber()" classname="com.simulatedbank.banking.account.application.AccountQueryServiceTest" time="0.001" />
+  <testcase name="findAccountRejectsNonPositiveIdWithoutTouchingPersistence()" classname="com.simulatedbank.banking.account.application.AccountQueryServiceTest" time="0.001" />
+  <testcase name="assertOwnershipRejectsInvalidArgumentsBeforePersistence()" classname="com.simulatedbank.banking.account.application.AccountQueryServiceTest" time="0.001" />
+  <testcase name="blindIndexFailureFailsClosedAsInternalError()" classname="com.simulatedbank.banking.account.application.AccountQueryServiceTest" time="0.001" />
+  <testcase name="findAccountReturnsMaskedSnapshotWithoutCiphertextOrBlindIndex()" classname="com.simulatedbank.banking.account.application.AccountQueryServiceTest" time="0.004" />
+  <testcase name="getAccountViewStaffScopeDoesNotApplyOwnerComparison()" classname="com.simulatedbank.banking.account.application.AccountQueryServiceTest" time="0.0" />
+  <testcase name="ownerMismatchIsForbiddenAuditedAndLeaksNoAccountData()" classname="com.simulatedbank.banking.account.application.AccountQueryServiceTest" time="0.001" />
+  <testcase name="technicalPersistenceFailurePropagatesInsteadOfBecomingEmptyOrNotFound()" classname="com.simulatedbank.banking.account.application.AccountQueryServiceTest" time="0.001" />
+  <testcase name="assertOwnershipAcceptsOwnerAndRejectsMismatchWithAuditAndMissingAsNotFound()" classname="com.simulatedbank.banking.account.application.AccountQueryServiceTest" time="0.001" />
+  <testcase name="missingAccountIsNotFoundWithoutAudit()" classname="com.simulatedbank.banking.account.application.AccountQueryServiceTest" time="0.001" />
+  <testcase name="auditFailureNeverChangesTheForbiddenDecision()" classname="com.simulatedbank.banking.account.application.AccountQueryServiceTest" time="0.001" />
+  </testsuite>

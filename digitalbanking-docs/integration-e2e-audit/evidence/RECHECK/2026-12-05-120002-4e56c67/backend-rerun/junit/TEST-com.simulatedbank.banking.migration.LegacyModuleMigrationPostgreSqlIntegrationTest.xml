@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.LegacyModuleMigrationPostgreSqlIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:30:54.091Z" hostname="MacBook-Pro-3.local" time="1.493" originalXmlSha256="a44035ea3b251b0ab73d624a5cac340a463681eef0c2b7cfbd65bdc2221a66f6">
+  <testcase name="everyLegacyPrefixIsRejectedWithoutChangingHistoryOrBusinessRows()" classname="com.simulatedbank.banking.migration.LegacyModuleMigrationPostgreSqlIntegrationTest" time="1.493" />
+  </testsuite>

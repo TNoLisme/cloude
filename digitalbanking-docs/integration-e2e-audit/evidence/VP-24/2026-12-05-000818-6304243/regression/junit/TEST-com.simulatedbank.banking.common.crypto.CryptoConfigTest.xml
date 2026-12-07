@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.crypto.CryptoConfigTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:09:47.008Z" hostname="MacBook-Pro-3.local" time="0.514" originalXmlSha256="5041817abc17576a43666895e974c3a8914631159568d4daf0b0bbabe1e4a7f5">
+  <testcase name="[1] profile=local" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.036" />
+  <testcase name="[2] profile=test" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.023" />
+  <testcase name="[3] profile=demo" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.02" />
+  <testcase name="[4] profile=prod" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.017" />
+  <testcase name="[5] profile=cloud" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.017" />
+  <testcase name="[6] profile=local,demo" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.019" />
+  <testcase name="[1] profile=local" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.017" />
+  <testcase name="[2] profile=test" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.017" />
+  <testcase name="bothKeySlotsRejectInvalidLengthsEncodingAndMissingValuesWithoutLeaking(CapturedOutput)" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.126" />
+  <testcase name="equalKeysPlaceholderAndUnsupportedRotationFailFast()" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.05" />
+  <testcase name="[1] profile=demo" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.033" />
+  <testcase name="[2] profile=prod" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.04" />
+  <testcase name="[3] profile=cloud" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.03" />
+  <testcase name="[4] profile=local,demo" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.031" />
+  <testcase name="[5] profile=test,prod" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.033" />
+  </testsuite>

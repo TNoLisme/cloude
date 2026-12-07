@@ -1,0 +1,371 @@
+{
+  "sourceSha": "4e56c6790b5bbbcbb094f1214f13208bc7ceb1b5",
+  "completedAt": "2026-12-05T12:41:22.468141+07:00",
+  "frontend": {
+    "exitCode": 0,
+    "tests": 272,
+    "evidence": "frontend/invocation.json"
+  },
+  "backend": {
+    "exitCode": 0,
+    "total": 2470,
+    "counts": {
+      "Pass": 2470,
+      "Fail": 0,
+      "Skipped": 0
+    },
+    "suites": 217,
+    "evidence": "backend-rerun/summary.json"
+  },
+  "scenarios": {
+    "smoke": {
+      "scenario": "smoke",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:01:12.005649+00:00",
+      "runner": "vp03/browser.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp03/browser.mjs",
+        "<private-state>",
+        "smoke/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-c8559b20",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 48.655,
+      "manifest": "journeys/journeys.json",
+      "evidenceRoot": "journeys/smoke"
+    },
+    "auth": {
+      "scenario": "auth",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:02:00.780598+00:00",
+      "runner": "vp25/auth.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp25/auth.mjs",
+        "<private-state>",
+        "auth/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-3e2f5abe",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 237.779,
+      "manifest": "journeys/journeys.json",
+      "evidenceRoot": "journeys/auth"
+    },
+    "responsive": {
+      "scenario": "responsive",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:05:58.620839+00:00",
+      "runner": "vp25/responsive.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp25/responsive.mjs",
+        "<private-state>",
+        "responsive/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-b16ee4dd",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 35.504,
+      "manifest": "journeys/journeys.json",
+      "evidenceRoot": "journeys/responsive"
+    },
+    "transfer": {
+      "scenario": "transfer",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:17:48.883662+00:00",
+      "runner": "vp07/browser.mjs",
+      "jarSha256": "0d78353970ae3c99ae349ed3a120e4bacd34ca1361c105c29ff396bea2a233e2",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp07/browser.mjs",
+        "<private-state>",
+        "transfer/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-7a42fd1e",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 46.831,
+      "manifest": "journeys-rerun/journeys.json",
+      "evidenceRoot": "journeys-rerun/transfer"
+    },
+    "cutover": {
+      "scenario": "cutover",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:07:29.407811+00:00",
+      "runner": "vp12/browser-cutover.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp12/browser-cutover.mjs",
+        "<private-state>",
+        "cutover/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-d8c4d452",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 84.117,
+      "manifest": "journeys/journeys.json",
+      "evidenceRoot": "journeys/cutover"
+    },
+    "limits": {
+      "scenario": "limits",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:08:53.587887+00:00",
+      "runner": "vp13/browser-fet09.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp13/browser-fet09.mjs",
+        "<private-state>",
+        "limits/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-2e4805de",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 92.118,
+      "manifest": "journeys/journeys.json",
+      "evidenceRoot": "journeys/limits"
+    },
+    "reads": {
+      "scenario": "reads",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:10:25.796281+00:00",
+      "runner": "vp14/browser.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp14/browser.mjs",
+        "<private-state>",
+        "reads/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-01fb2c91",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 54.56,
+      "manifest": "journeys/journeys.json",
+      "evidenceRoot": "journeys/reads"
+    },
+    "roles": {
+      "scenario": "roles",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:18:35.784259+00:00",
+      "runner": "vp15/browser.mjs",
+      "jarSha256": "0d78353970ae3c99ae349ed3a120e4bacd34ca1361c105c29ff396bea2a233e2",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp15/browser.mjs",
+        "<private-state>",
+        "roles/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-db086af0",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 67.336,
+      "manifest": "journeys-rerun/journeys.json",
+      "evidenceRoot": "journeys-rerun/roles"
+    },
+    "fraud-boundary": {
+      "scenario": "fraud-boundary",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:19:43.206280+00:00",
+      "runner": "vp16/browser.mjs",
+      "jarSha256": "0d78353970ae3c99ae349ed3a120e4bacd34ca1361c105c29ff396bea2a233e2",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp16/browser.mjs",
+        "<private-state>",
+        "fraud-boundary/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-6189c979",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 41.978,
+      "manifest": "journeys-rerun/journeys.json",
+      "evidenceRoot": "journeys-rerun/fraud-boundary"
+    },
+    "fraud-review": {
+      "scenario": "fraud-review",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:20:25.297205+00:00",
+      "runner": "vp17/browser.mjs",
+      "jarSha256": "0d78353970ae3c99ae349ed3a120e4bacd34ca1361c105c29ff396bea2a233e2",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp17/browser.mjs",
+        "<private-state>",
+        "fraud-review/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-37be6ce2",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 47.975,
+      "manifest": "journeys-rerun/journeys.json",
+      "evidenceRoot": "journeys-rerun/fraud-review"
+    },
+    "audit-denials": {
+      "scenario": "audit-denials",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:21:13.378476+00:00",
+      "runner": "vp18/http-audit.mjs",
+      "jarSha256": "0d78353970ae3c99ae349ed3a120e4bacd34ca1361c105c29ff396bea2a233e2",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp18/http-audit.mjs",
+        "<private-state>",
+        "audit-denials/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-ed62b6b4",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 40.1,
+      "manifest": "journeys-rerun/journeys.json",
+      "evidenceRoot": "journeys-rerun/audit-denials"
+    },
+    "audit": {
+      "scenario": "audit",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:38:34.804481+00:00",
+      "runner": "/var/folders/pf/4bs1590j7w55klwx3kfg98ym0000gp/T/cloude-recheck-6jrphgju/audit-diagnostic.mjs",
+      "jarSha256": "0d78353970ae3c99ae349ed3a120e4bacd34ca1361c105c29ff396bea2a233e2",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "/var/folders/pf/4bs1590j7w55klwx3kfg98ym0000gp/T/cloude-recheck-6jrphgju/audit-diagnostic.mjs",
+        "<private-state>",
+        "audit/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-a289f170",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 35.65,
+      "manifest": "audit-synchronized/journeys.json",
+      "evidenceRoot": "audit-synchronized/audit"
+    },
+    "notifications": {
+      "scenario": "notifications",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:22:32.314761+00:00",
+      "runner": "vp20/browser.mjs",
+      "jarSha256": "0d78353970ae3c99ae349ed3a120e4bacd34ca1361c105c29ff396bea2a233e2",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp20/browser.mjs",
+        "<private-state>",
+        "notifications/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-d8d52352",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 58.823,
+      "manifest": "journeys-rerun/journeys.json",
+      "evidenceRoot": "journeys-rerun/notifications"
+    },
+    "contract": {
+      "scenario": "contract",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:23:31.214604+00:00",
+      "runner": "vp21/http-contract.mjs",
+      "jarSha256": "0d78353970ae3c99ae349ed3a120e4bacd34ca1361c105c29ff396bea2a233e2",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp21/http-contract.mjs",
+        "after",
+        "<private-state>",
+        "contract/result.json"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-613da08c",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 37.672,
+      "manifest": "journeys-rerun/journeys.json",
+      "evidenceRoot": "journeys-rerun/contract"
+    },
+    "lockout": {
+      "scenario": "lockout",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:24:08.946344+00:00",
+      "runner": "vp23/lockout.mjs",
+      "jarSha256": "0d78353970ae3c99ae349ed3a120e4bacd34ca1361c105c29ff396bea2a233e2",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp23/lockout.mjs",
+        "<private-state>",
+        "lockout/result.json"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-bc6ff3fe",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 34.317,
+      "manifest": "journeys-rerun/journeys.json",
+      "evidenceRoot": "journeys-rerun/lockout"
+    },
+    "admin-denials": {
+      "scenario": "admin-denials",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-05T05:17:14.164893+00:00",
+      "runner": "vp25/admin-denials.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp25/admin-denials.mjs",
+        "<private-state>",
+        "admin-denials/observations"
+      ],
+      "exitCode": 1,
+      "project": "banking-qa-vp03-2416a85b",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 34.661,
+      "manifest": "journeys-rerun/journeys.json",
+      "evidenceRoot": "journeys-rerun/admin-denials"
+    }
+  },
+  "scenarioCounts": {
+    "PASS": 15,
+    "FAIL": 1
+  },
+  "auditRunnerNote": "Audit PASS uses private copy with response query synchronization; application and repository runner unchanged; original assertions preserved. See patch and provenance.",
+  "productAcceptance": "NO-GO",
+  "highDefect": "4 forbidden Admin POSTs produce zero durable C3 rows; healthy GET control produces one",
+  "historicalEvidenceOnly": [
+    "external JVM SIGKILL recovery",
+    "HTTPS/DR",
+    "D5 load; not rerun in RECHECK"
+  ]
+}

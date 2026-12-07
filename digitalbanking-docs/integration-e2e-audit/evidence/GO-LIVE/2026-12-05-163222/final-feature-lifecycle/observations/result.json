@@ -1,0 +1,364 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Chrome WebAuthn UV enrollment -> durable credential and owner list",
+      "status": "PASS"
+    },
+    {
+      "name": "Focus returns inside the dialog after native enrollment",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape closes the device dialog",
+      "status": "PASS"
+    },
+    {
+      "name": "Enrolled credential performs genuine signed WebAuthn login",
+      "status": "PASS"
+    },
+    {
+      "name": "Cross-owner revocation denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Revocation invalidates the bound native session and persists C2",
+      "status": "PASS"
+    },
+    {
+      "name": "Password plus OTP fallback still works",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin default backfill preview reaches real API",
+      "status": "PASS"
+    },
+    {
+      "name": "Restricted runtime role applies default backfill with SYSTEM provenance",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin activation atomically provisions the durable default",
+      "status": "PASS"
+    },
+    {
+      "name": "Maintenance dialog restores focus and Escape after async work",
+      "status": "PASS"
+    },
+    {
+      "name": "Hold proposal via real OTP; maker cannot approve",
+      "status": "PASS"
+    },
+    {
+      "name": "Independent checker approves hold with real OTP and durable C2",
+      "status": "PASS"
+    },
+    {
+      "name": "ACTIVE legal hold disables archive in UI",
+      "status": "PASS"
+    },
+    {
+      "name": "Legal hold release also requires independent checker and real OTP",
+      "status": "PASS"
+    }
+  ],
+  "network": [
+    {
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices/registration/options",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices/registration/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/logout",
+      "status": 204,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/fido/verify",
+      "status": 202,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/fido/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices/37d49ba2-9f9e-4259-93b9-84b619ef7a14/revoke",
+      "status": 403,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices/37d49ba2-9f9e-4259-93b9-84b619ef7a14/revoke",
+      "status": 204,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/devices",
+      "status": 401,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/approvals",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/retention/holds",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/limits/default-backfill",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/limits/default-backfill",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/customers/3/activate",
+      "status": 204,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/retention/holds",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/retention/holds",
+      "status": 428,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/retention/holds",
+      "status": 201,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/approvals/1",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/approvals/1",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/retention/holds/1/approve",
+      "status": 428,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/retention/holds/1/approve",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/approvals/1",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/retention/holds",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/retention/holds",
+      "status": 428,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/retention/holds",
+      "status": 201,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/approvals/2",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/approvals/2",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/retention/holds/2/approve",
+      "status": 428,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/retention/holds/2/approve",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/admin/approvals/2",
+      "status": 200,
+      "fromServiceWorker": false
+    }
+  ],
+  "pageErrors": [],
+  "browser": "158.0.8127.108"
+}

@@ -1,0 +1,8 @@
+{
+  "roleVisibility": [
+    "test:true",
+    "SET",
+    "banking_migrator:false"
+  ],
+  "readOnlyDiagnostic": true
+}

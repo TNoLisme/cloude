@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" tests="28" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:55:22.631Z" hostname="MacBook-Pro-3.local" time="9.851" originalXmlSha256="5e836e1c484db3785e6fdf45e637f16aa1552ca0881e03cdcd9af8af6aa1e6a6">
+  <testcase name="manipulatedFieldsAndNonStringPasscodesAreRejectedByHttpContract()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.067" />
+  <testcase name="unknownUsernameAndWrongPasscodeReceiveSameUnprovenDeviceDenial()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.02" />
+  <testcase name="fourthPreviousPasswordIsOutsideWindowAndHistoryIsNotPurged()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="1.065" />
+  <testcase name="callerRollbackRestoresCredentialAndHistoryTogether()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.423" />
+  <testcase name="revokedOrExpiredSessionCannotSupplyDeviceProof()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.361" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.537" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.712" />
+  <testcase name="concurrentSamePasswordWaitsForUserLockThenRejectsReuse()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.809" />
+  <testcase name="passcodeRequestNeverSerializesOrPrintsTheCredential()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.006" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.019" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.015" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.015" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="successiveChangesRecordEveryPreviousCredentialAndRejectEarlierReuse()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="1.764" />
+  <testcase name="rejectsCurrentPasswordEvenWithoutHistory()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.187" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.364" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.344" />
+  <testcase name="historyAndCredentialAreScopedToServerSuppliedUser()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.333" />
+  <testcase name="freshPasswordArchivesOnlyOldHashAndUpdatesCredentialAndTimestamp()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.66" />
+  <testcase name="nonexistentUserAndMissingCallerTransactionCannotWriteHistory()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.007" />
+  <testcase name="staleCallerPersistenceContextCannotAuthorizePasswordReuse()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.675" />
+  <testcase name="multipleChangesInOneCallerTransactionArchiveEachManagedCredential()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="1.179" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.031" />
+  <testcase name="malformedHistoricalHashFailsClosedWithoutChangingAnything()" classname="com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest" time="0.178" />
+  </testsuite>

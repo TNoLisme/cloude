@@ -3,6 +3,8 @@ package com.simulatedbank.banking.limit;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.awaitility.Awaitility.await;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doReturn;
 
 import com.simulatedbank.banking.audit.api.AuditModuleApi;
@@ -13,6 +15,8 @@ import org.springframework.context.annotation.Import;
 import com.simulatedbank.banking.common.error.BankingBusinessException;
 import com.simulatedbank.banking.common.error.ErrorCode;
 import com.simulatedbank.banking.limit.adapter.out.LimitJpaAdapter;
+import com.simulatedbank.banking.limit.application.LimitPolicy;
+import com.simulatedbank.banking.limit.application.LimitPolicyProperties;
 import com.simulatedbank.banking.limit.api.LimitEnforcement;
 import com.simulatedbank.banking.limit.api.LimitRules;
 import com.simulatedbank.banking.limit.api.LimitChanges;
@@ -68,8 +72,8 @@ class LimitChangesIT {
         registry.add("spring.flyway.url", postgres::getJdbcUrl);
         registry.add("spring.flyway.user", () -> "banking_migrator");
         registry.add("spring.flyway.password", () -> "test_migrator");
-        registry.add("app.limit.policy.max-per-transaction-vnd", () -> "1000");
-        registry.add("app.limit.policy.max-daily-vnd", () -> "2000");
+        registry.add("app.limit.policy.max-per-transaction", () -> "1000");
+        registry.add("app.limit.policy.max-daily", () -> "2000");
     }
 
     @Autowired LimitChanges changes;
@@ -80,6 +84,7 @@ class LimitChangesIT {
     @Autowired AuditModuleApi audit;
     @Autowired ZoneId businessZoneId;
     @MockitoSpyBean LimitJpaAdapter repository;
+    @MockitoSpyBean LimitPolicy policy;
 
     @BeforeEach
     void reset() throws Exception {
@@ -199,25 +204,23 @@ class LimitChangesIT {
         failure(() -> prepare(81, null, "1000.01", "2000"), ErrorCode.LIMIT_OUT_OF_POLICY);
         failure(() -> prepare(81, null, "1000", "2000.01"), ErrorCode.LIMIT_OUT_OF_POLICY);
         var pending = prepare(81, null, "1000", "2000");
-        var source = new java.util.HashMap<String, Object>();
-        source.put("app.limit.policy.max-per-transaction-vnd", "500");
-        var environment = (org.springframework.core.env.ConfigurableEnvironment) contextEnvironment;
-        var name = "changed-limit-policy";
-        environment.getPropertySources().addFirst(new org.springframework.core.env.MapPropertySource(name, source));
-        try {
-            failure(() -> decide(81, 2, true), ErrorCode.LIMIT_OUT_OF_POLICY);
-            assertThat(repository.findConfiguration(pending.limitId())).contains(pending);
-            source.put("app.limit.policy.max-per-transaction-vnd", "");
-            failure(() -> decide(81, 2, true), ErrorCode.SERVICE_UNAVAILABLE);
-            failure(() -> prepare(82, null, "1", "2"), ErrorCode.SERVICE_UNAVAILABLE);
-            decide(81, 2, false);
-        } finally {
-            environment.getPropertySources().remove(name);
-        }
+        usePolicyRevision("500");
+        failure(() -> decide(81, 2, true), ErrorCode.LIMIT_OUT_OF_POLICY);
+        assertThat(repository.findConfiguration(pending.limitId())).contains(pending);
+        usePolicyRevision("");
+        failure(() -> decide(81, 2, true), ErrorCode.SERVICE_UNAVAILABLE);
+        failure(() -> prepare(82, null, "1", "2"), ErrorCode.SERVICE_UNAVAILABLE);
+        decide(81, 2, false);
         assertThat(usage()).isEmpty();
     }
 
-    @Autowired org.springframework.core.env.Environment contextEnvironment;
+    private void usePolicyRevision(String maxPerTransaction) {
+        var revision = new LimitPolicy(new LimitPolicyProperties(maxPerTransaction, "2000"));
+        doAnswer(call -> {
+            revision.requireWithinPolicy(call.getArgument(0), call.getArgument(1));
+            return null;
+        }).when(policy).requireWithinPolicy(any(), any());
+    }
 
     @Test
     void futurePendingVersionCannotBeApprovedEvenIfSeededOutsideProvider() {

@@ -1,0 +1,478 @@
+{
+  "counts": {
+    "tests": 108,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "INT-01: a second approved change supersedes version 1 with version 2",
+          "seconds": 3.679
+        },
+        {
+          "name": "INT-01: a durable audit C2 failure rolls back the limit change and retries once",
+          "seconds": 1.156
+        },
+        {
+          "name": "INT-01: proposal persists approval + PENDING_APPROVAL limit and one C2 audit row",
+          "seconds": 0.55
+        },
+        {
+          "name": "earlierPolicyDoesNotAuthorizeApprovalAfterCeilingIsLowered(JdbcTemplate)",
+          "seconds": 3.145
+        },
+        {
+          "name": "INT-01: rejection marks the pending configuration REJECTED and keeps the effective limit",
+          "seconds": 2.009
+        },
+        {
+          "name": "INT-01: approval activates the pending version once and records C2 evidence",
+          "seconds": 1.084
+        },
+        {
+          "name": "INT-01: a stale expected version is 409 ROLE_CONFLICT and never applies",
+          "seconds": 2.519
+        },
+        {
+          "name": "[1] perTransaction=50000000.01, daily=100000000.00",
+          "seconds": 0.473
+        },
+        {
+          "name": "[2] perTransaction=50000000.00, daily=100000000.01",
+          "seconds": 0.463
+        },
+        {
+          "name": "INT-01: a checker without the Limit permission is denied before any state change",
+          "seconds": 0.446
+        },
+        {
+          "name": "policyCeilingsAreInclusiveAtProposalAndApproval(JdbcTemplate)",
+          "seconds": 0.818
+        },
+        {
+          "name": "[1] maxPer=, maxDaily=100000000.00",
+          "seconds": 3.788
+        },
+        {
+          "name": "[2] maxPer=50000000.00, maxDaily=",
+          "seconds": 3.742
+        },
+        {
+          "name": "[3] maxPer=, maxDaily=",
+          "seconds": 3.51
+        },
+        {
+          "name": "[4] maxPer=invalid, maxDaily=100000000.00",
+          "seconds": 3.48
+        },
+        {
+          "name": "[5] maxPer=50000000.00, maxDaily=49999999.99",
+          "seconds": 3.588
+        },
+        {
+          "name": "scheduledApprovalKeepsPreviousLimitEffectiveAndReplaysTheCutover(JdbcTemplate, TransferLimits)",
+          "seconds": 1.655
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "applicationMustNotDependOnOutboundAdapters",
+          "seconds": 4.549
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.021
+        },
+        {
+          "name": "externalModulesMustNotImportAuditInternals",
+          "seconds": 0.367
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "commonMustNotDependOnBusinessModules",
+          "seconds": 0.065
+        },
+        {
+          "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+          "seconds": 0.011
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.01
+        },
+        {
+          "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+          "seconds": 0.012
+        },
+        {
+          "name": "modulesMustBeFreeOfCycles",
+          "seconds": 0.373
+        },
+        {
+          "name": "customerApiMustNotExposeEntitiesOrInternals",
+          "seconds": 0.003
+        },
+        {
+          "name": "customerInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.074
+        },
+        {
+          "name": "customerMustNotReachCrossModuleInternals",
+          "seconds": 0.008
+        },
+        {
+          "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.005
+        },
+        {
+          "name": "accountApiMustDependOnJdkOrCommonOnly",
+          "seconds": 0.002
+        },
+        {
+          "name": "accountInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.065
+        },
+        {
+          "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.002
+        },
+        {
+          "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+          "seconds": 0.013
+        },
+        {
+          "name": "customerApiMustNotCarryTextualPiiFields",
+          "seconds": 0.007
+        },
+        {
+          "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+          "seconds": 0.014
+        },
+        {
+          "name": "adminInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.067
+        },
+        {
+          "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+          "seconds": 0.002
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "tests": 69,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "tRec01RestartsAfterT1AndProcessesOnlyAfterClaimCommit()",
+          "seconds": 1.349
+        },
+        {
+          "name": "committedTransferAndLedgerRejectDirectMutationAndKeepReplay()",
+          "seconds": 0.564
+        },
+        {
+          "name": "fraudIsMandatoryAndAuditLockIsTheFinalSqlPhase()",
+          "seconds": 0.776
+        },
+        {
+          "name": "tenConcurrentHttpRequestsKeepOneIntentAndReplayTheOriginalReceipt()",
+          "seconds": 0.652
+        },
+        {
+          "name": "readsExactDurableResponseAfterCommitAcknowledgementFails()",
+          "seconds": 0.37
+        },
+        {
+          "name": "oppositePairsAndIndependentTransfersSettleTogether()",
+          "seconds": 0.902
+        },
+        {
+          "name": "fraudRaceSerializesT1AndT2AndKeepsAuditGroupsContiguous()",
+          "seconds": 1.144
+        },
+        {
+          "name": "creditZeroRowsRollsBackMoneySavepointAndCommitsProcessingFailure()",
+          "seconds": 0.446
+        },
+        {
+          "name": "fraudCountAndT1UseTheSameCustomerGuardAcrossOverlappingTransactions()",
+          "seconds": 0.823
+        },
+        {
+          "name": "terminalUsesOneClockAcrossCutoverAndRejectsClockRegression()",
+          "seconds": 0.592
+        },
+        {
+          "name": "commitsMoneyLedgerBothScopesAuditAndOutboxThenReplaysExactBody()",
+          "seconds": 0.527
+        },
+        {
+          "name": "[1] metricsFail=false",
+          "seconds": 0.468
+        },
+        {
+          "name": "[2] metricsFail=true",
+          "seconds": 0.411
+        },
+        {
+          "name": "fraudBudgetExpirationRollsBackFlagsWhileT2StillHasTime()",
+          "seconds": 1.561
+        },
+        {
+          "name": "[1] phase=C2",
+          "seconds": 0.445
+        },
+        {
+          "name": "[2] phase=C1",
+          "seconds": 0.437
+        },
+        {
+          "name": "[3] phase=BLOCK",
+          "seconds": 0.461
+        },
+        {
+          "name": "[1] amount=9999999.99",
+          "seconds": 0.324
+        },
+        {
+          "name": "[2] amount=10000000.00",
+          "seconds": 0.34
+        },
+        {
+          "name": "[3] amount=10000000.01",
+          "seconds": 0.334
+        },
+        {
+          "name": "tRec03LogsOnlyAllowlistedIncidentDetails()",
+          "seconds": 0.274
+        },
+        {
+          "name": "differentSourceAccountsCompeteForSharedCustomerDailyBudget()",
+          "seconds": 0.483
+        },
+        {
+          "name": "fraudC3DenyAndConflictKeepResponseUnderAuditFailure()",
+          "seconds": 0.657
+        },
+        {
+          "name": "creditAbortMarkerSurvivesRestartBeforeTfailEvenForFreshIntent()",
+          "seconds": 0.39
+        },
+        {
+          "name": "fraudOverlapFailsClosedAndLeavesDurableIntentPending()",
+          "seconds": 0.299
+        },
+        {
+          "name": "[1] funded=10",
+          "seconds": 3.073
+        },
+        {
+          "name": "[2] funded=20",
+          "seconds": 3.018
+        },
+        {
+          "name": "[1] defect=partial-ledger",
+          "seconds": 0.329
+        },
+        {
+          "name": "[2] defect=mismatch-limit",
+          "seconds": 0.301
+        },
+        {
+          "name": "[3] defect=missing-audit",
+          "seconds": 0.515
+        },
+        {
+          "name": "[4] defect=unsafe-response",
+          "seconds": 0.395
+        },
+        {
+          "name": "[5] defect=db-read",
+          "seconds": 2.319
+        },
+        {
+          "name": "[6] defect=unknown-mode",
+          "seconds": 0.292
+        },
+        {
+          "name": "refusesToClaimBusyTransferRow()",
+          "seconds": 0.319
+        },
+        {
+          "name": "[1] failure=ACCOUNT_INACTIVE",
+          "seconds": 0.331
+        },
+        {
+          "name": "[2] failure=ACCOUNT_NOT_FOUND",
+          "seconds": 0.368
+        },
+        {
+          "name": "[3] failure=INSUFFICIENT_BALANCE",
+          "seconds": 0.342
+        },
+        {
+          "name": "[4] failure=LIMIT_EXCEEDED",
+          "seconds": 0.357
+        },
+        {
+          "name": "retriesWholeTransactionOnlyAfterConfirmedDeadlockRollback()",
+          "seconds": 0.386
+        },
+        {
+          "name": "configuredDemoStaffCanCompleteLoginWithoutACustomerRow()",
+          "seconds": 0.995
+        },
+        {
+          "name": "loginResendUsesCurrentContactAndOnlyAcknowledgedCodeCanCreateSession()",
+          "seconds": 2.178
+        },
+        {
+          "name": "stepUpFailsClosedThenDeliversOutboxUsingContactAtSendTime()",
+          "seconds": 1.17
+        },
+        {
+          "name": "fraudRollbackOnlyCannotFailOpen()",
+          "seconds": 0.252
+        },
+        {
+          "name": "fraudExplicitBlockReleasesReservationAndReplays422()",
+          "seconds": 0.385
+        },
+        {
+          "name": "tRec04SkipsBusyGuardAndRowAndOnlyOneWorkerProcesses()",
+          "seconds": 0.384
+        },
+        {
+          "name": "[1] observed=4",
+          "seconds": 0.407
+        },
+        {
+          "name": "[2] observed=5",
+          "seconds": 0.427
+        },
+        {
+          "name": "[3] observed=6",
+          "seconds": 0.467
+        },
+        {
+          "name": "fraudCutoverUsesRuleVersionAndWindowAcrossVietnamMidnight()",
+          "seconds": 0.427
+        },
+        {
+          "name": "tRec02RepairsFromCommittedProvidersAndOriginalReceiptWithoutReposting()",
+          "seconds": 0.47
+        },
+        {
+          "name": "staleFenceAndExpiredLeaseAreRejectedAndRecoveryJoinsCaller()",
+          "seconds": 0.378
+        },
+        {
+          "name": "tRec04RestartQuarantinesAnExpiredClaimAndRejectsTheOldWorker()",
+          "seconds": 0.315
+        },
+        {
+          "name": "duplicateExecutorAndHttpRetryNeverWriteTwice()",
+          "seconds": 0.402
+        },
+        {
+          "name": "[1] phase=debit",
+          "seconds": 0.334
+        },
+        {
+          "name": "[2] phase=credit",
+          "seconds": 0.334
+        },
+        {
+          "name": "[3] phase=ledgerFirst",
+          "seconds": 0.318
+        },
+        {
+          "name": "[4] phase=ledgerSecond",
+          "seconds": 0.316
+        },
+        {
+          "name": "[5] phase=ledgerDuplicate",
+          "seconds": 0.336
+        },
+        {
+          "name": "[6] phase=ledgerReadback",
+          "seconds": 0.316
+        },
+        {
+          "name": "[7] phase=usage",
+          "seconds": 0.332
+        },
+        {
+          "name": "[8] phase=terminal",
+          "seconds": 0.341
+        },
+        {
+          "name": "[9] phase=outbox",
+          "seconds": 0.351
+        },
+        {
+          "name": "[10] phase=audit",
+          "seconds": 0.331
+        },
+        {
+          "name": "customerGuardTimeoutBeforeClaimRecoversOriginalIntent()",
+          "seconds": 2.518
+        },
+        {
+          "name": "invalidTerminalTtlRollsBackAndSmallerTtlRetainsInitialExpiry()",
+          "seconds": 0.376
+        },
+        {
+          "name": "connectionLostBeforeCommitLeavesNoOutcomeEvidenceAndDoesNotRetry()",
+          "seconds": 0.286
+        },
+        {
+          "name": "[1] rejectTfailAudit=false",
+          "seconds": 0.301
+        },
+        {
+          "name": "[2] rejectTfailAudit=true",
+          "seconds": 0.319
+        },
+        {
+          "name": "accountLockTimeoutIsBoundedAndLeavesNonterminalIntent()",
+          "seconds": 4.349
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" tests="29" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:36:01.959Z" hostname="MacBook-Pro-3.local" time="1.525" originalXmlSha256="8674e1f66f0dd9173d0f712648cec99dad8afa11c35414a03d1073d8c8a504fd">
+  <testcase name="failsWithoutTransactionAndLeavesNoEntry()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.016" />
+  <testcase name="hibernateValidatedRealLedgerMappingOnCandidateSchema()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.001" />
+  <testcase name="consumerFixtureMapsIntentAndAccountFactsThenAuditFailureRollsBack()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.069" />
+  <testcase name="schemaBlockedCorruptionsAreRejectedViaMockedProjectionAndRollBackRealInserts()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.172" />
+  <testcase name="repostOverExistingPairFailsAndPreservesCommittedRows()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.032" />
+  <testcase name="readOnlyCallerTransactionDoesNotCommitEntries()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.019" />
+  <testcase name="currencyAndCorrelationBoundaries()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.171" />
+  <testcase name="invalidIdsRejectBeforeInsertAndLeaveNoEntry()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.025" />
+  <testcase name="wrongTransactionManagerIsNotAValidPostingContext()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.016" />
+  <testcase name="winner commits=true" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.159" />
+  <testcase name="winner commits=false" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.2" />
+  <testcase name="repostOverPartialSeqOneOrSeqTwoFailsWithoutRepair()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.087" />
+  <testcase name="creditForeignKeyViolationPropagatesAndDebitIsNotCommitted()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.031" />
+  <testcase name="readBackAmountMismatchIsDetectedAndRealInsertsRollBack()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.028" />
+  <testcase name="failureAfterSecondInsertRollsBackBoth()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.022" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.021" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.017" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.016" />
+  <testcase name="flushAndReadBackFailuresPropagateWithoutPostingRef()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.043" />
+  <testcase name="failureAfterFirstInsertRollsBackDebit()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.019" />
+  <testcase name="runtimeCanInsertSelectButNotMutateLedger()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.062" />
+  <testcase name="rejectsBalanceScaleAboveTwo()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.025" />
+  <testcase name="validCommandCommitsFullPairWithGeneratedIdsAndRoundTrip()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.028" />
+  <testcase name="correlationMismatchWithValidCountAndSumRollsBackEvenIfCallerSwallowsAndCommits()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.025" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.031" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.03" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.029" />
+  <testcase name="amountAndBalanceBoundariesRejectOrCommit()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.099" />
+  <testcase name="callerFailureAfterPostingRollsBackBothEntries()" classname="com.simulatedbank.banking.ledger.persistence.LedgerPostingPostgresTest" time="0.027" />
+  </testsuite>

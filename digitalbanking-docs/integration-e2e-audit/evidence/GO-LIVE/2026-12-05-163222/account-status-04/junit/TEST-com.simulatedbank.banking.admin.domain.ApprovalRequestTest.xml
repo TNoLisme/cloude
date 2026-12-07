@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:00:10.698Z" hostname="MacBook-Pro-3.local" time="0.012" originalXmlSha256="9b6766992f6081a2edbd7682d0c779b5de8d5bc423a00bf23882cd4a23ab028d">
+  <testcase name="proposesRoleChangeCapturedWithProviderVersion()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="roleOperationControlsConditionalFields()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001" />
+  <testcase name="unsupportedCurrencyAndInvalidIdentifierAreRejected()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001" />
+  <testcase name="approveAppliesTheChangeAndRecordsChecker()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001" />
+  <testcase name="makerCannotTargetSelfForRoleEscalation()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001" />
+  <testcase name="restoreRejectsRowsThatViolateTimestampAndActorInvariants()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001" />
+  <testcase name="limitMoneyMustBePositiveWithAtMostTwoNonZeroDecimals()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="moneyIsNormalizedToTwoDecimals()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001" />
+  <testcase name="retentionTypesRemainSchemaReservedAndUnsupported()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="roleTargetCannotBeMakerOrChecker()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="correlationAndReasonAreBounded()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001" />
+  <testcase name="cancelIsOnlyAllowedWhilePending()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001" />
+  <testcase name="checkerMustDifferFromMakerForAllRequestTypes()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="accountScopedLimitTargetsTheAccount()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="rejectDoesNotApplyAndCannotBeRepeated()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001" />
+  <testcase name="perTransactionLimitCannotExceedDailyLimit()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="proposesCustomerLimitAsPending()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  </testsuite>

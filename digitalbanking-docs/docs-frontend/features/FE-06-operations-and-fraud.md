@@ -102,3 +102,15 @@ Người phụ trách FE yêu cầu ưu tiên `docs-common` và kết quả `dev
 - Route `/staff/advisory` trong `V1StaffWorkspace` hiển thị màn **Truy vết advisory Rule + SystemOne** (`AdvisoryAssessmentTracePanel`), tách biệt hoàn toàn với màn **Cờ rủi ro** (`GET /fraud-flags`) của luồng fraud giao dịch.
 - Chỉ đọc (`read-only`): gọi `GET /api/v1/admin/advisory-assessments` (`listAdvisoryAssessments`) và `GET /api/v1/admin/advisory-assessments/{id}` (`getAdvisoryAssessment`). Backend enforce quyền `FRAUD_READ` (`ADMIN`, `AUDITOR`) và `FRAUD_REVIEW` (`OPERATIONS`); `CUSTOMER` bị `403`.
 - Hiển thị hai lượt `RULE_ONLY` và `COMBINED` liên kết theo `draftId`, phân biệt thời điểm đánh giá với thời gian xử lý rule/classifier/toàn lượt, hiển thị version policy/model/prompt, trạng thái classifier (`DISABLED`, `SKIPPED`, `SUCCESS`, `TIMEOUT`, `HTTP_ERROR`, `INVALID_RESPONSE`), giải thích có cấu trúc, dữ liệu đã mask theo quyền và liên kết giao dịch khi đã gán xác định. Chưa có thao tác sửa điểm hay chặn giao dịch.
+## VP-14 ngày 04/12/2026
+
+VP-14 nối hai điểm tra cứu chỉ đọc: chi tiết account từ danh sách exact-ID và giao dịch theo reference từ menu staff. Auditor có quyền account và transfer, giữ giới hạn profile theo DEC-INT-008. GAP-03 và quyền profile còn theo VP-23. [Phiếu VP-14](../../integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).
+
+## VP-17 ngày 04/12/2026
+
+VP-17 nối Operations review ALLOW/BLOCK/ESCALATE/CLOSE qua API v1. Admin/Auditor đọc. Khi 409 hoặc mất response, đọc lại theo reference/rule trước khi tiếp tục. BLOCK chỉ áp lên cờ và không đảo giao dịch. Modal giữ notes trong bộ nhớ, API không hiển thị notes. [Phiếu VP-17](../../integration-e2e-audit/evidence/VP-17/2026-12-04-222346-470e62a/run.md).
+
+
+## GO-LIVE — 05/12/2026
+
+GO-LIVE / DEC-GOLIVE-002: v1 staff profile exact-ID đã mở cho AUDITOR theo SRS và V31; account read giữ nguyên. FE không suy authority từ dữ liệu nhập. Single-bank masked scope, không full PII; phone/name search không nằm trong release đầu. Đây là policy hiện hành thay các đoạn lịch sử chờ GAP-03/07; kết quả browser/API mới ở FE-GOLIVE.

@@ -1,0 +1,418 @@
+{
+  "before" : {
+    "accounts" : [ {
+      "account_id" : 3,
+      "ledger_balance" : "90000000.00",
+      "available_balance" : "90000000.00"
+    }, {
+      "account_id" : 4,
+      "ledger_balance" : "90000000.00",
+      "available_balance" : "90000000.00"
+    }, {
+      "account_id" : 5,
+      "ledger_balance" : "90000000.00",
+      "available_balance" : "90000000.00"
+    }, {
+      "account_id" : 6,
+      "ledger_balance" : "90000000.00",
+      "available_balance" : "90000000.00"
+    } ],
+    "transfers" : [ {
+      "id" : 2,
+      "amount" : "2000.00",
+      "ledger" : null,
+      "outbox" : 0,
+      "status" : "PENDING",
+      "currency" : "VND",
+      "sourceId" : 3,
+      "failureCode" : null,
+      "idempotency" : "RECEIVED",
+      "reservation" : "PENDING",
+      "attemptState" : "IDLE",
+      "auditActions" : [ "TRANSFER_CREATED" ],
+      "usageEffects" : 0,
+      "destinationId" : 4
+    }, {
+      "id" : 3,
+      "amount" : "3000.00",
+      "ledger" : null,
+      "outbox" : 0,
+      "status" : "PENDING",
+      "currency" : "VND",
+      "sourceId" : 4,
+      "failureCode" : null,
+      "idempotency" : "RECEIVED",
+      "reservation" : "PENDING",
+      "attemptState" : "IDLE",
+      "auditActions" : [ "TRANSFER_CREATED" ],
+      "usageEffects" : 0,
+      "destinationId" : 3
+    }, {
+      "id" : 4,
+      "amount" : "4000.00",
+      "ledger" : null,
+      "outbox" : 0,
+      "status" : "PENDING",
+      "currency" : "VND",
+      "sourceId" : 5,
+      "failureCode" : null,
+      "idempotency" : "RECEIVED",
+      "reservation" : "PENDING",
+      "attemptState" : "IDLE",
+      "auditActions" : [ "TRANSFER_CREATED" ],
+      "usageEffects" : 0,
+      "destinationId" : 6
+    } ]
+  },
+  "maximumPoolSize" : 24,
+  "after" : {
+    "accounts" : [ {
+      "account_id" : 3,
+      "ledger_balance" : "90001000.00",
+      "available_balance" : "90001000.00"
+    }, {
+      "account_id" : 4,
+      "ledger_balance" : "89999000.00",
+      "available_balance" : "89999000.00"
+    }, {
+      "account_id" : 5,
+      "ledger_balance" : "89996000.00",
+      "available_balance" : "89996000.00"
+    }, {
+      "account_id" : 6,
+      "ledger_balance" : "90004000.00",
+      "available_balance" : "90004000.00"
+    } ],
+    "transfers" : [ {
+      "id" : 2,
+      "amount" : "2000.00",
+      "ledger" : [ {
+        "seq" : 1,
+        "side" : "DEBIT",
+        "amount" : "2000.00",
+        "currency" : "VND",
+        "accountId" : 3,
+        "balanceAfter" : "90001000.00"
+      }, {
+        "seq" : 2,
+        "side" : "CREDIT",
+        "amount" : "2000.00",
+        "currency" : "VND",
+        "accountId" : 4,
+        "balanceAfter" : "89999000.00"
+      } ],
+      "outbox" : 1,
+      "status" : "COMPLETED",
+      "currency" : "VND",
+      "sourceId" : 3,
+      "failureCode" : null,
+      "idempotency" : "COMPLETED",
+      "reservation" : "SETTLED",
+      "attemptState" : "DONE",
+      "auditActions" : [ "TRANSFER_CREATED", "TRANSFER_COMPLETED" ],
+      "usageEffects" : 1,
+      "destinationId" : 4
+    }, {
+      "id" : 3,
+      "amount" : "3000.00",
+      "ledger" : [ {
+        "seq" : 1,
+        "side" : "DEBIT",
+        "amount" : "3000.00",
+        "currency" : "VND",
+        "accountId" : 4,
+        "balanceAfter" : "89997000.00"
+      }, {
+        "seq" : 2,
+        "side" : "CREDIT",
+        "amount" : "3000.00",
+        "currency" : "VND",
+        "accountId" : 3,
+        "balanceAfter" : "90003000.00"
+      } ],
+      "outbox" : 1,
+      "status" : "COMPLETED",
+      "currency" : "VND",
+      "sourceId" : 4,
+      "failureCode" : null,
+      "idempotency" : "COMPLETED",
+      "reservation" : "SETTLED",
+      "attemptState" : "DONE",
+      "auditActions" : [ "TRANSFER_CREATED", "TRANSFER_COMPLETED" ],
+      "usageEffects" : 1,
+      "destinationId" : 3
+    }, {
+      "id" : 4,
+      "amount" : "4000.00",
+      "ledger" : [ {
+        "seq" : 1,
+        "side" : "DEBIT",
+        "amount" : "4000.00",
+        "currency" : "VND",
+        "accountId" : 5,
+        "balanceAfter" : "89996000.00"
+      }, {
+        "seq" : 2,
+        "side" : "CREDIT",
+        "amount" : "4000.00",
+        "currency" : "VND",
+        "accountId" : 6,
+        "balanceAfter" : "90004000.00"
+      } ],
+      "outbox" : 1,
+      "status" : "COMPLETED",
+      "currency" : "VND",
+      "sourceId" : 5,
+      "failureCode" : null,
+      "idempotency" : "COMPLETED",
+      "reservation" : "SETTLED",
+      "attemptState" : "DONE",
+      "auditActions" : [ "TRANSFER_CREATED", "TRANSFER_COMPLETED" ],
+      "usageEffects" : 1,
+      "destinationId" : 6
+    } ]
+  },
+  "samples" : [ {
+    "connections" : [ {
+      "pid" : 66,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 81,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 82,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 83,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 84,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 85,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 86,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 87,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 88,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 89,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    } ],
+    "sample" : 1
+  }, {
+    "connections" : [ {
+      "pid" : 66,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 81,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 1,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 82,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 83,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 84,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 85,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 86,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 87,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 88,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 89,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    } ],
+    "sample" : 2
+  }, {
+    "connections" : [ {
+      "pid" : 66,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 81,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 82,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 83,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 84,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 85,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 86,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 87,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 88,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    }, {
+      "pid" : 89,
+      "state" : null,
+      "wait_event_type" : null,
+      "wait_event" : null,
+      "blockers" : 0,
+      "transaction_age_ms" : 0
+    } ],
+    "sample" : 3
+  } ],
+  "sampleCount" : 3,
+  "maxActiveConnections" : 3,
+  "maxPoolWaiters" : 0,
+  "outcomes" : [ {
+    "transferId" : 3,
+    "elapsedMs" : 75,
+    "httpStatus" : 201,
+    "sqlStates" : [ ],
+    "failureType" : null
+  }, {
+    "transferId" : 4,
+    "elapsedMs" : 79,
+    "httpStatus" : 201,
+    "sqlStates" : [ ],
+    "failureType" : null
+  }, {
+    "transferId" : 2,
+    "elapsedMs" : 133,
+    "httpStatus" : 201,
+    "sqlStates" : [ ],
+    "failureType" : null
+  } ],
+  "observationFailure" : null
+}

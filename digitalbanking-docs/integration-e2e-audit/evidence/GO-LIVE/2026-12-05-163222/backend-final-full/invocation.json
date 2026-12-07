@@ -1,0 +1,18 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "check",
+    "--rerun-tasks",
+    "--offline",
+    "--console=plain"
+  ],
+  "startedAtUtc": "2026-12-05T12:17:11.045286+00:00",
+  "elapsedSeconds": 916.892,
+  "exitCode": 0,
+  "sourceBase": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+  "treeState": "all application inputs match the committed frozen manifest; evidence paths may be dirty",
+  "applicationManifestSha256": "9bb5910abb63f159357a848419e6c5302bad24c9d3801c96b5edc08e8d6cc2a3"
+}

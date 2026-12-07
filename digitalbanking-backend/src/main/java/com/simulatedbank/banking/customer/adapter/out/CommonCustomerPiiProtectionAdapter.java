@@ -3,6 +3,7 @@ package com.simulatedbank.banking.customer.adapter.out;
 import com.simulatedbank.banking.common.crypto.PiiCryptoService;
 import com.simulatedbank.banking.common.crypto.PiiMaskingUtils;
 import com.simulatedbank.banking.customer.application.CustomerPiiProtection;
+
 import org.springframework.stereotype.Component;
 
 /** Customer adapter delegating cryptography and masking exclusively to Common primitives. */
@@ -22,6 +23,16 @@ public class CommonCustomerPiiProtectionAdapter implements CustomerPiiProtection
     @Override
     public String decrypt(byte[] ciphertext) {
         return crypto.decrypt(ciphertext);
+    }
+
+    @Override
+    public byte[] encrypt(String plaintext, byte[] associatedData) {
+        return crypto.encrypt(plaintext, associatedData);
+    }
+
+    @Override
+    public String decrypt(byte[] ciphertext, byte[] associatedData) {
+        return crypto.decrypt(ciphertext, associatedData);
     }
 
     @Override

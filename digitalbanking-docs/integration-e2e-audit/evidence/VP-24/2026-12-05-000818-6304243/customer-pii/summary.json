@@ -1,0 +1,80 @@
+{
+  "command": [
+    "./gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--rerun-tasks",
+    "--tests",
+    "*CustomerPiiPostgreSqlIntegrationTest"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 41,
+  "rawLogSha256": "279df54e01cee712e0a5b0fa70c9a67273057c4b1935f23a71fd1a8f9074bdd1",
+  "sqlStatesObserved": [],
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "total": 8
+  },
+  "cases": [
+    {
+      "suite": "com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest",
+      "name": "ownerRetrievalMasksContactsAndUnauthorizedActorCannotTriggerDecryption()",
+      "seconds": 0.557,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest",
+      "name": "identicalPiiAcrossCustomersUsesDifferentIvForEveryField()",
+      "seconds": 0.031,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest",
+      "name": "duplicateUserCreationIsRejectedWithoutReplacingExistingEncryptedProfile()",
+      "seconds": 0.029,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest",
+      "name": "BE-CUS-IMP-08 database: FK failure rolls back the encrypted Customer create atomically",
+      "seconds": 0.012,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest",
+      "name": "authenticatedDecryptionFailureLeavesExistingCiphertextUntouched()",
+      "seconds": 0.017,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest",
+      "name": "updateUsesFreshIvAndPreservesUnchangedCiphertext()",
+      "seconds": 0.025,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest",
+      "name": "validationFailureCannotPersistPartialCustomer()",
+      "seconds": 0.009,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest",
+      "name": "AC-023 database: protected Customer columns contain ciphertext, never plaintext",
+      "seconds": 0.016,
+      "status": "Pass",
+      "failureTypes": []
+    }
+  ]
+}

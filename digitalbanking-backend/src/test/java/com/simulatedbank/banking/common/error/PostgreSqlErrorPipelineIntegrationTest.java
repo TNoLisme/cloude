@@ -117,7 +117,7 @@ class PostgreSqlErrorPipelineIntegrationTest {
         assertThat(json.path("detail").asText()).isEqualTo(expected.detail());
         assertThat(json.path("timestamp").asText()).endsWith("Z");
         Instant.parse(json.path("timestamp").asText());
-        assertThat(response.headers().firstValue("X-Correlation-ID")).contains(json.path("correlationId").asText());
+        assertThat(response.headers().allValues("X-Correlation-ID")).containsExactly(json.path("correlationId").asText());
         assertThat(json.has("data")).isFalse();
         assertThat(response.body()).doesNotContain("quality_gate", "SELECT ", "INSERT ", "UPDATE ",
                 "SQLException", "synthetic-only", "jdbc:postgresql", "stackTrace");

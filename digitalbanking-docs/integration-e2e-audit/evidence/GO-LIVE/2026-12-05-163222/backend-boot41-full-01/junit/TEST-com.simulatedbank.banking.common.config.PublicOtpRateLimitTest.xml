@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.PublicOtpRateLimitTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:13:45.172Z" hostname="MacBook-Pro-3.local" time="0.048" originalXmlSha256="22c592aea6502d1bd9710b567286858d9f6dfe4bd28a91bff8a4cdb0038e38e5">
+  <testcase name="publicOtpProofsAreLimitedBeforeOwnerExecutionWithoutReadingOrEchoingCredentials()" classname="com.simulatedbank.banking.common.config.PublicOtpRateLimitTest" time="0.027" />
+  <testcase name="authenticatedQuotaRemainsScopedToUserRatherThanAnExhaustedAnonymousIp()" classname="com.simulatedbank.banking.common.config.PublicOtpRateLimitTest" time="0.02" />
+  </testsuite>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.IdentityOpenApiContractTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:06:55.333Z" hostname="MacBook-Pro-3.local" time="0.007" originalXmlSha256="20683f51fefbf392b0a5c059ea4887db85b808e163f0df910c8afd69e857d456">
+  <testcase name="fidoOptionsRequireUserVerificationNotTheRetiredExample()" classname="com.simulatedbank.banking.identity.IdentityOpenApiContractTest" time="0.001" />
+  <testcase name="securitySemanticsMatchTheApprovedContract()" classname="com.simulatedbank.banking.identity.IdentityOpenApiContractTest" time="0.002" />
+  <testcase name="runtimeStatusIsHonestAboutApprovedBlockers()" classname="com.simulatedbank.banking.identity.IdentityOpenApiContractTest" time="0.0" />
+  <testcase name="successSchemasNeverExposeCredentialOrSecretFields()" classname="com.simulatedbank.banking.identity.IdentityOpenApiContractTest" time="0.001" />
+  <testcase name="allEightAuthOperationsExistWithExactMethodsAndPaths()" classname="com.simulatedbank.banking.identity.IdentityOpenApiContractTest" time="0.0" />
+  <testcase name="everyLocalRefTargetResolvesInsideTheDocument()" classname="com.simulatedbank.banking.identity.IdentityOpenApiContractTest" time="0.003" />
+  </testsuite>

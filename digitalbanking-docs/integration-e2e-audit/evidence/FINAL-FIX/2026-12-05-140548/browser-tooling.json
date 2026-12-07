@@ -1,0 +1,15 @@
+{
+  "driver": "Playwright 1.62.1",
+  "systemChrome": "158.0.8127.108",
+  "retryExecutable": "Chrome Headless Shell 151.0.7922.34",
+  "revision": "1234",
+  "binarySha256": "7687bff7cb2db075f250e6d5848bbc8838cac3802ac3952a899c574f8eccab45",
+  "installationCommand": [
+    "node",
+    "<pinned-playwright>/cli.js",
+    "install",
+    "chromium",
+    "--only-shell"
+  ],
+  "reason": "System Chrome had repeated context initialization hangs before API activity; retry executable is explicit and business assertions/timeouts remain unchanged."
+}

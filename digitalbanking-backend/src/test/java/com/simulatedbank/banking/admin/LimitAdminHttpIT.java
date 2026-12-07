@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
@@ -106,7 +106,12 @@ class LimitAdminHttpIT {
                     """);
             statement.execute("GRANT USAGE ON SCHEMA e4_test TO banking_app");
             statement.execute("GRANT SELECT,INSERT,UPDATE ON e4_test.challenge TO banking_app");
-            statement.execute("TRUNCATE e4_test.challenge, banking.approval_request, banking.limit_config, banking.limit_usage RESTART IDENTITY CASCADE");
+            // Do not cascade TRUNCATE into immutable legal-hold history introduced by V30.
+            statement.execute("TRUNCATE e4_test.challenge, banking.limit_config, banking.limit_usage RESTART IDENTITY CASCADE");
+            statement.execute("DELETE FROM banking.admin_approval_attempt");
+            statement.execute("DELETE FROM banking.admin_idempotency_record");
+            statement.execute("DELETE FROM banking.approval_request");
+            statement.execute("ALTER TABLE banking.approval_request ALTER COLUMN approval_id RESTART WITH 1");
             IntegratedLimitReferences.seed(connection, false);
             // V21 owns the bootstrap user at ID 1; the test maker must be a separate actor.
             try (var insert = connection.prepareStatement("INSERT INTO banking.app_user"

@@ -1,0 +1,290 @@
+[
+  {
+    "task": "VP-01",
+    "title": "VP-01 Ghim baseline và chuẩn bị QA",
+    "currentTaskState": "**Trạng thái:** Hoàn thành phạm vi QA local (03/12/2026). **Ngày:** 1. **Chủ trì dự kiến:** bạn, phối hợp QA/DevOps.",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-01/2026-12-03-184921-bdee2c9/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-03-184921-bdee2c9"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-01.md"
+  },
+  {
+    "task": "VP-02",
+    "title": "VP-02 Gỡ lỗi fixture migration và chạy lại gate BE",
+    "currentTaskState": "**Trạng thái:** Hoàn thành gate BE — 2.439/2.439 Pass,0 Fail/Error/Skip; [kết quả](../VP-02-RESULT.md). **Ngày:** 1. **Chủ trì dự kiến:** BE.",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-02/2026-12-03-195549-vp02-repair-bdee2c9/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-03-195549-vp02-repair-bdee2c9"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-02.md"
+  },
+  {
+    "task": "VP-03",
+    "title": "VP-03 Lưu runner browser và thủ tục đối soát tái lập",
+    "currentTaskState": "**Trạng thái:** Runner ban đầu đã kiểm chứng, chờ review. **Ngày:** 1, mở rộng trong tuần. **Chủ trì dự kiến:** QA/FE, phối hợp bạn cho DB.",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-03/2026-12-04-145514-952044a/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-145514-952044a"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-03.md"
+  },
+  {
+    "task": "VP-04",
+    "title": "VP-04 — Giữ xác minh OTP hoạt động khi gửi lại bị giới hạn",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-04/2026-12-04-151122-952044a/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-151122-952044a"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-04.md"
+  },
+  {
+    "task": "VP-05",
+    "title": "VP-05 — Thu hồi phiên đúng khi logout và CSRF thay đổi giữa các tab",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-05/2026-12-04-152109-952044a/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-152109-952044a"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-05.md"
+  },
+  {
+    "task": "VP-06",
+    "title": "VP-06 — Hoàn thiện validation và biên nhận chuyển tiền",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-06/2026-12-04-153010-952044a/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-153010-952044a"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-06.md"
+  },
+  {
+    "task": "VP-07",
+    "title": "VP-07 — Kiểm chứng step-up, idempotency và mất phản hồi",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-07/2026-12-04-182900-0a41ee5/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-182900-0a41ee5"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-07.md"
+  },
+  {
+    "task": "VP-08",
+    "title": "VP-08 — Chứng minh đồng thời và tính nguyên tử Transfer Ledger",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-08/2026-12-04-184503-e1251f6/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-184503-e1251f6"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-08.md"
+  },
+  {
+    "task": "VP-09",
+    "title": "VP-09 — Kiểm recovery sau restart tiến trình và fencing đa instance",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-09/2026-12-04-191046-3aa2157/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-191046-3aa2157"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-09.md"
+  },
+  {
+    "task": "VP-10",
+    "title": "VP-10 — Thực thi trần Limit và chặn thay đổi khi thiếu policy",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-10/2026-12-04-200928-276cdf1/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-200928-276cdf1"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-10.md"
+  },
+  {
+    "task": "VP-11",
+    "title": "VP-11 — Chốt contract và cấp CUSTOMER default bền vững",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-11/2026-12-04-202715-b0ed564/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-202715-b0ed564"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-11.md"
+  },
+  {
+    "task": "VP-12",
+    "title": "VP-12 — Kiểm usage, ngày nghiệp vụ và cutover Limit dưới tranh chấp",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-12/2026-12-04-203933-3e3a349/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-203933-3e3a349"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-12.md"
+  },
+  {
+    "task": "VP-13",
+    "title": "VP-13 — Hoàn thiện FE maker checker cho hạn mức",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-13/2026-12-04-212756-4dd6c11/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-212756-4dd6c11"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-13.md"
+  },
+  {
+    "task": "VP-14",
+    "title": "VP-14 — Hoàn thiện các luồng đọc khách hàng, lịch sử và tra cứu staff",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-215431-428562b"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-14.md"
+  },
+  {
+    "task": "VP-15",
+    "title": "VP-15 — Nối FE tạo và quyết định thay đổi role hoặc CHECKER",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-15/2026-12-04-220832-4a52adf/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-220832-4a52adf"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-15.md"
+  },
+  {
+    "task": "VP-16",
+    "title": "VP-16 — Áp dụng mặc định Fraud LARGE_VALUE 50 triệu bằng rule version mới",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-16/2026-12-04-221521-1dd27fa/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-221521-1dd27fa"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-16.md"
+  },
+  {
+    "task": "VP-17",
+    "title": "VP-17 — Cho Operations review cờ gian lận trên FE thật",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-17/2026-12-04-222346-470e62a/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-222346-470e62a"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-17.md"
+  },
+  {
+    "task": "VP-18",
+    "title": "VP-18 Hoàn thiện audit bền cho AUTH và C1 C2 C3",
+    "currentTaskState": "**Trạng thái:** AUTH/C1/C2/C3 và chain đạt ở PostgreSQL/HTTP QA. [Evidence](../../evidence/VP-18/2026-12-04-223333-f698ddc/run.md). **Ngày:** khởi động 1, tích hợp đến 5. **Chủ trì dự kiến:** BE Identity/Common/Audit; bạn phối hợp Limit.",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-18/2026-12-04-223333-f698ddc/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-223333-f698ddc"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-18.md"
+  },
+  {
+    "task": "VP-19",
+    "title": "VP-19 — Hoàn thiện tra cứu audit và xuất bằng chứng từ browser",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-19/2026-12-04-224530-99077fb/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-224530-99077fb"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-19.md"
+  },
+  {
+    "task": "VP-20",
+    "title": "VP-20 — Ghi nhận lỗi gửi thông báo và kiểm retry không đổi tiền",
+    "currentTaskState": "See task index",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-20/2026-12-04-225433-205aa95/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-225433-205aa95"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-20.md"
+  },
+  {
+    "task": "VP-21",
+    "title": "VP-21 Đồng bộ hợp đồng runtime và correlation header",
+    "currentTaskState": "**Trạng thái:** QA HTTP, OpenAPI, FE 272/272 và BE 54/54 đạt. [Evidence](../../evidence/VP-21/2026-12-04-230910-c741a88/run.md). **Ngày:** 1 rà, hoàn tất trước hồi quy ngày 5–7. **Chủ trì dự kiến:** BE Common/API, phối hợp FE.",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-21/2026-12-04-230910-c741a88/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-230910-c741a88"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-21.md"
+  },
+  {
+    "task": "VP-22",
+    "title": "VP-22 Chuẩn bị và chạy D5 Transfer",
+    "currentTaskState": "**Trạng thái:** Hai workload đạt trên QA local và đối soát D5 đạt. [Evidence](../../evidence/VP-22/2026-12-04-231922-0b4c1dd/run.md). **Ngày:** chuẩn bị từ 1, chạy tải ngày 6. **Chủ trì dự kiến:** QA/BE/DevOps, bạn review bất biến.",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-22/2026-12-04-231922-0b4c1dd/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-231922-0b4c1dd"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-22.md"
+  },
+  {
+    "task": "VP-23",
+    "title": "VP-23 Chốt phạm vi còn mở và tách việc sau quyết định",
+    "currentTaskState": "**Trạng thái:** BRL-003 đạt HTTP/BE. Đã tách phần còn phụ thuộc thành VP-23A–G. [Evidence](../../evidence/VP-23/2026-12-04-233459-bfbaae3/run.md). **Ngày:** mở từ 1, theo dõi xuyên tuần. **Chủ trì dự kiến:** bạn điều phối BA/Security và owner module.",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-23/2026-12-04-233459-bfbaae3/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-04-233459-bfbaae3"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-23.md"
+  },
+  {
+    "task": "VP-24",
+    "title": "VP-24 Kiểm D4 và môi trường triển khai HTTPS DR",
+    "currentTaskState": "**Trạng thái:** Chờ review demo; SEC-CHK-06 còn phần chưa chứng minh, retention/hold theo VP-23E. **Ngày:** chuẩn bị từ 1, kiểm ngày 6. **Chủ trì dự kiến:** DevOps/Security/QA, phối hợp BE/FE.",
+    "historicalEvidence": [
+      "digitalbanking-docs/integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md"
+    ],
+    "historicalRevisionHint": [
+      "2026-12-05-000818-6304243"
+    ],
+    "taskFile": "digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-24.md"
+  }
+]

@@ -1,0 +1,143 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp24-44441348",
+    "sourceSha": "46ec2559f8759b62b7a2f58f78bf27cde913edf5",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "sourceDirty": true,
+    "javaImageId": "sha256:fe91b490ea17ac22e8126c1d6b5a94a836431c8dfdc71cae3840f879523f9d64",
+    "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+    "spa": "/private/var/folders/pf/4bs1590j7w55klwx3kfg98ym0000gp/T/cloude-golive-https-b1ydden6/spa",
+    "spaSha256": "42811d9522573b11cc2b25b46197d6cb6a3bdd452d811d61f73e514a55598b7f",
+    "origin": "https://localhost:18443"
+  },
+  "mode": "exercise",
+  "browser": "158.0.8127.108",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "HTTPS ingress",
+      "protocols": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "redirectStatus": 308,
+      "privatePorts": true,
+      "proxyOverwritesForwarded": true,
+      "appForwardingDisabled": true,
+      "cors": [
+        200,
+        403
+      ],
+      "leafFingerprint": "5E:8B:A2:16:A7:D2:6C:A7:3F:68:03:66:4E:EA:90:F0:FE:35:B8:95:A2:64:43:7F:83:74:CE:08:97:AA:25:21",
+      "rejectedProtocols": [
+        "TLSv1",
+        "TLSv1.1"
+      ],
+      "rejectedCipher": "ECDHE-RSA-AES128-SHA256",
+      "securityHeaders": true
+    },
+    {
+      "name": "CSP style nonce",
+      "styles": 22,
+      "violations": 0,
+      "evalEnabled": false
+    },
+    {
+      "name": "01 credential hashing and temporary lock",
+      "hashes": {
+        "otpArgon2": true,
+        "blindIndex": true,
+        "piiCiphertext": true,
+        "passwordArgon2": true,
+        "phoneEncrypted": true,
+        "accountEncrypted": true,
+        "fullNameEncrypted": true
+      },
+      "lockStatuses": [
+        401,
+        401,
+        401,
+        401,
+        423
+      ]
+    },
+    {
+      "name": "02 cookie and CSRF",
+      "flags": [
+        "HttpOnly",
+        "Secure",
+        "SameSite=Strict",
+        "Path=/",
+        "Max-Age=28800"
+      ],
+      "statusWithoutToken": 403,
+      "statusWithWrongToken": 403,
+      "apiTransfersBeforeStepUp": 0
+    },
+    {
+      "name": "03 step-up and exact replay",
+      "status": [
+        428,
+        200,
+        201,
+        201,
+        428
+      ],
+      "consumed": true,
+      "transferCount": 1
+    },
+    {
+      "name": "04 ownership denial",
+      "status": 403,
+      "correlation": "e5e20999-aafb-4a20-97a0-d781817c86c0"
+    },
+    {
+      "name": "05 staff boundary",
+      "status": 403,
+      "correlation": "6b2f97a7-ddc1-4f8d-969e-b17aad0b3711"
+    },
+    {
+      "name": "05 same actor cannot approve",
+      "status": 409,
+      "approvalStatus": "PENDING",
+      "correlation": "468035e7-2518-4552-b36b-eea18ef9d58c"
+    },
+    {
+      "name": "06 masked API and CSV",
+      "otpArgon2": true,
+      "blindIndex": true,
+      "piiCiphertext": true,
+      "passwordArgon2": true,
+      "phoneEncrypted": true,
+      "accountEncrypted": true,
+      "fullNameEncrypted": true,
+      "csvSha256": "768762006ac08152a97069c79cd1eae24e186621e9c4f63a39ea18ada68144e5"
+    },
+    {
+      "name": "rate limit and forwarded-header spoof",
+      "status": 429,
+      "retryAfter": 5
+    },
+    {
+      "name": "07 secret and log scan",
+      "application": true,
+      "ingress": true,
+      "problems": true
+    }
+  ],
+  "database": {
+    "flyway": 33,
+    "primary": true,
+    "version": "16.15",
+    "timezone": "UTC",
+    "emailFixtures": 0,
+    "successfulMigrations": 33,
+    "nationalIdColumnPresent": true,
+    "accountStatusVersionColumnPresent": true
+  },
+  "transfer": {
+    "reference": "TXN23356080BIDCD476LCUO",
+    "correlation": "ac3b7d03-839d-470e-94a0-0c760f9fdc30"
+  },
+  "finishedAt": "2026-12-05T14:37:27.348Z"
+}

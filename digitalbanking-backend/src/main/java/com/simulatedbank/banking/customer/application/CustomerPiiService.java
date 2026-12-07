@@ -3,6 +3,8 @@ package com.simulatedbank.banking.customer.application;
 import com.simulatedbank.banking.common.error.BankingBusinessException;
 import com.simulatedbank.banking.common.error.ErrorCode;
 import com.simulatedbank.banking.customer.domain.CustomerStatus;
+import com.simulatedbank.banking.customer.api.CustomerActivationPolicy;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,10 +15,13 @@ import org.springframework.transaction.annotation.Transactional;
 public class CustomerPiiService {
     private final CustomerProfileStore store;
     private final CustomerPiiProtection protection;
+    private final ObjectProvider<CustomerActivationPolicy> activationPolicies;
 
-    public CustomerPiiService(CustomerProfileStore store, CustomerPiiProtection protection) {
+    public CustomerPiiService(CustomerProfileStore store, CustomerPiiProtection protection,
+            ObjectProvider<CustomerActivationPolicy> activationPolicies) {
         this.store = store;
         this.protection = protection;
+        this.activationPolicies = activationPolicies;
     }
 
     @Transactional
@@ -40,7 +45,18 @@ public class CustomerPiiService {
 
         CustomerProfileStore.StoredCustomer stored = store.create(
                 userId, fullNameEncrypted, phoneEncrypted, emailEncrypted, status);
+        if (status == CustomerStatus.ACTIVE) {
+            CustomerActivationPolicy policy = activationPolicy();
+            policy.lock(stored.customerId());
+            policy.ensureDefaults(stored.customerId());
+        }
         return view(stored, fullName, phoneMasked, emailMasked);
+    }
+
+    private CustomerActivationPolicy activationPolicy() {
+        CustomerActivationPolicy policy = activationPolicies.getIfUnique();
+        if (policy == null) throw new BankingBusinessException(ErrorCode.SERVICE_UNAVAILABLE);
+        return policy;
     }
 
     @Transactional(readOnly = true)

@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.notification.application.NotificationContextHandoffTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:31:09.565Z" hostname="MacBook-Pro-3.local" time="0.001" originalXmlSha256="ebad69f071ca6da5fd8e9b3255cf3842d7a4b18299daa0674d5ee3a21062ef25">
+  <testcase name="explicitHandoffBindsAndClearsContextOnWorkerThread()" classname="com.simulatedbank.banking.notification.application.NotificationContextHandoffTest" time="0.001" />
+  </testsuite>

@@ -257,10 +257,17 @@ class OtpDispatchServiceTest {
         try {
             assertDispatchFailure(this::deliver);
             assertThat(events.list).hasSize(1);
-            assertThat(events.list.getFirst().getFormattedMessage())
-                    .contains(outcome.name(), failure.name(), REF, "corr-dispatch")
+            var event = events.list.getFirst();
+            assertThat(event.getFormattedMessage()).isEqualTo("OTP_DELIVERY_FAILED");
+            var fields = event.getKeyValuePairs().stream().collect(java.util.stream.Collectors.toMap(
+                    pair -> pair.key, pair -> pair.value));
+            assertThat(fields).containsEntry("outcome", outcome.name())
+                    .containsEntry("reason_code", failure.name()).containsEntry("challenge_id", 7L)
+                    .containsEntry("correlation_id", "corr-dispatch").containsEntry("attempt", 1)
+                    .containsEntry("channel", "SMS");
+            assertThat(event.getFormattedMessage() + fields)
                     .doesNotContain(PROVIDER_SECRET, "123456", VERIFIER, "recipient@example.invalid");
-            assertThat(events.list.getFirst().getThrowableProxy()).isNull();
+            assertThat(event.getThrowableProxy()).isNull();
         } finally {
             logger.detachAppender(events);
             events.stop();

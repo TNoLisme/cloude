@@ -80,3 +80,7 @@ Route demo `/staff/risk?fraudPreview=v2` là preview staff độc lập với d�
 ## Bổ sung preview ngày 13/11/2026 — được duyệt UI/mock ngày 14/11/2026
 
 Source tham chiếu đã được khôi phục tại digitalbanking-frontend. Màn này có thể mở qua thanh Preview UI; APP-BOOTSTRAP dùng trạng thái Khôi phục phiên. Khung preview tại src/mocks/PreviewShell.tsx, adapter tại src/mocks/legacy-preview.ts. Đây là fixture chỉ xem được người phụ trách FE cho phép ngày 13/11/2026; thao tác thiếu contract bị khóa, không thay đặc tả nghiệp vụ đích. Các trạng thái sâu của form register/recovery/PIN chưa được mô phỏng. Task FE-FND-02-MOCK được người phụ trách FE duyệt UI/mock trong chat ngày 14/11/2026; nhiệm vụ đồng bộ contract và tích hợp vẫn mở; bằng chứng và giới hạn ở [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-MOCK/2026-11-13-c1760f1/run-01.md]].
+
+## VP-17 ngày 04/12/2026
+
+VP-17 dùng panel cờ v1 và dialog xác nhận. Operations có quyền thấy hành động với OPEN hoặc UNDER_REVIEW. Hiển thị reviewer, thời điểm và quyết định khi server có dữ liệu. Dialog giữ filter và bắt đọc lại khi 409/unknown; trạng thái terminal khóa hành động. BLOCK chỉ đổi cờ. [Phiếu VP-17](../../../integration-e2e-audit/evidence/VP-17/2026-12-04-222346-470e62a/run.md).

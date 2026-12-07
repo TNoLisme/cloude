@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:20:56.560Z" hostname="MacBook-Pro-3.local" time="0.311" originalXmlSha256="6e314b88f56a7c9d8669cbe2be52a0e7467c7881e8bf68caed5c4656ce047332">
+  <testcase name="filtersReferenceAndCorrelationTogether()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.036" />
+  <testcase name="verifiesChainAcrossBatchBoundariesWithSmallBatchSize()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.017" />
+  <testcase name="batchSizeBoundsEnforced()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.008" />
+  <testcase name="verifiesChainWithNonMonotonicOccurredAt()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.016" />
+  <testcase name="readsWriterSnapshotDespiteJsonbWhitespaceExpansion()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.025" />
+  <testcase name="auditQueryServiceAndPortAreBoundInSpringContext()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.008" />
+  <testcase name="detailProjectionReturnsRequestAndStatesWithoutChangingAuditCount()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.014" />
+  <testcase name="roundTripSnapshotNear32KiBBoundIsPreservedAndProjectable()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.019" />
+  <testcase name="searchOrdersTiesByIdAndDoesNotWriteAudit()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.016" />
+  <testcase name="findDetailReturnsEmptyForNonExistentOrNegativeAuditId()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.009" />
+  <testcase name="allTypedFiltersRestrictResultsAndConflictingEntityFiltersReturnEmpty()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.014" />
+  <testcase name="verifiesPersistedChainAndDetectsColumnTampering()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.039" />
+  <testcase name="verifiesChainAcrossRollbackSequenceGaps()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.023" />
+  <testcase name="detectsMissingMiddleRowWhenRowIsDeleted()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.034" />
+  <testcase name="roundTripAppUserRoleCodesUpTo512ElementsIsPreservedAndProjectable()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.015" />
+  <testcase name="deterministicAsOfCanBeSuppliedViaClockOrParameter()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQueryJdbcStoreIT" time="0.012" />
+  </testsuite>

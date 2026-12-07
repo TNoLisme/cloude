@@ -44,6 +44,14 @@ public final class SafeJsonLogEncoder extends EncoderBase<ILoggingEvent> {
             "LT_5M", "5M_30M", "30M_1H", "1H_6H", "6H_24H", "GT_24H");
     private static final Set<String> RECOVERY_REASONS = Set.of("CONTEXT_INVALID", "CLAIM_UNCERTAIN", "FENCE_UNSAFE",
             "EVIDENCE_UNSAFE", "OUTCOME_UNCERTAIN", "RETRY_EXHAUSTED");
+    private static final Set<String> NOTIFICATION_REASONS = Set.of("UNKNOWN_ERROR", "GATEWAY_TIMEOUT",
+            "PROVIDER_UNAVAILABLE", "PROVIDER_TEMPORARY_ERROR", "DESTINATION_UNAVAILABLE", "PROVIDER_REJECTED",
+            "DELIVERY_EXHAUSTED");
+    private static final Set<String> OTP_REASONS = Set.of("TIMEOUT", "UNAVAILABLE", "THROTTLED", "REJECTED",
+            "INVALID_RESPONSE", "UNCONFIGURED", "AMBIGUOUS");
+    private static final Set<String> DELIVERY_OUTCOMES = Set.of("RETRYING", "FAILED", "STALE", "UNRECORDED");
+    private static final Set<String> OTP_OUTCOMES = Set.of("RETRYABLE", "FAILED");
+    private static final Set<String> CHANNELS = Set.of("SMS", "EMAIL", "IN_APP");
     private String environment = "local";
 
     public void setService(String service) { this.service = service; }
@@ -80,12 +88,16 @@ public final class SafeJsonLogEncoder extends EncoderBase<ILoggingEvent> {
                 .equals(event.getLoggerName()) && "TRANSFER_RECOVERY_INCIDENT".equals(event.getMessage());
         boolean recoveryScanFailed = "com.simulatedbank.transfercandidate.recovery.TransferRecoveryJob"
                 .equals(event.getLoggerName()) && "TRANSFER_RECOVERY_SCAN_FAILED".equals(event.getMessage());
+        boolean notificationFailure = "com.simulatedbank.banking.notification.application.NotificationOutboxWorker"
+                .equals(event.getLoggerName()) && "NOTIFICATION_DELIVERY_FAILED".equals(event.getMessage());
+        boolean otpFailure = "com.simulatedbank.banking.identity.application.OtpDispatchService"
+                .equals(event.getLoggerName()) && "OTP_DELIVERY_FAILED".equals(event.getMessage());
         fields.put("event", completion ? "HTTP_REQUEST_COMPLETED"
                 : securityGap ? "SECURITY_AUDIT_GAP"
                 : securityFallback ? SecurityAuditFallbackLog.EVENT
                 : securityAudit ? event.getMessage()
                 : workflow ? WORKFLOW_EVENT
-                : recoveryIncident || recoveryScanFailed ? event.getMessage()
+                : recoveryIncident || recoveryScanFailed || notificationFailure || otpFailure ? event.getMessage()
                 : fraudEngineError ? "FRAUD_ENGINE_ERROR" : "APPLICATION_LOG");
         if (recoveryIncident && event.getKeyValuePairs() != null) {
             for (KeyValuePair pair : event.getKeyValuePairs()) {
@@ -134,7 +146,10 @@ public final class SafeJsonLogEncoder extends EncoderBase<ILoggingEvent> {
         } else if (workflow) {
             addWorkflowFields(fields, event);
         }
-        if (event.getThrowableProxy() != null && !workflow) {
+        if (notificationFailure || otpFailure) {
+            addDeliveryFields(fields, event, otpFailure);
+        }
+        if (event.getThrowableProxy() != null && !workflow && !notificationFailure && !otpFailure) {
             fields.put("exception_type", event.getThrowableProxy().getClassName());
         }
         try {
@@ -142,6 +157,25 @@ public final class SafeJsonLogEncoder extends EncoderBase<ILoggingEvent> {
         } catch (Exception failure) {
             // No fallback to raw data, even if encoding fails.
             return "{\"event\":\"LOG_ENCODING_FAILED\"}\n".getBytes(StandardCharsets.UTF_8);
+        }
+    }
+
+    private static void addDeliveryFields(Map<String, Object> fields, ILoggingEvent event, boolean otp) {
+        if (event.getKeyValuePairs() == null) return;
+        for (KeyValuePair pair : event.getKeyValuePairs()) {
+            Object value = pair.value;
+            boolean allowed = switch (pair.key) {
+                case "notification_id" -> !otp && value instanceof Long id && id > 0;
+                case "challenge_id" -> otp && value instanceof Long id && id > 0;
+                case "attempt" -> value instanceof Integer count && count > 0;
+                case "channel" -> value instanceof String s && CHANNELS.contains(s);
+                case "reason_code" -> value instanceof String s && (otp ? OTP_REASONS : NOTIFICATION_REASONS).contains(s);
+                case "failure_code" -> !otp && value instanceof String s && NOTIFICATION_REASONS.contains(s);
+                case "outcome" -> value instanceof String s && (otp ? OTP_OUTCOMES : DELIVERY_OUTCOMES).contains(s);
+                case "correlation_id" -> value instanceof String s && RequestContext.isValidCorrelationId(s);
+                default -> false;
+            };
+            if (allowed) fields.put(pair.key, value);
         }
     }
 

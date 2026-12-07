@@ -1,0 +1,17 @@
+{
+  "userApproval": "Cho phép dọn build cache không dùng",
+  "atUtc": "2026-12-05T05:17:13.958315+00:00",
+  "command": [
+    "docker",
+    "builder",
+    "prune",
+    "--all",
+    "--force",
+    "--filter",
+    "until=24h"
+  ],
+  "exitCode": 0,
+  "dockerReportedReclaimed": "17.1GB",
+  "diskAfter": "Filesystem                Size      Used Available Use% Mounted on\noverlay                  58.4G     45.7G      9.7G  83% /\n",
+  "scope": "unused build cache older than 24 hours; no image/container/volume prune"
+}

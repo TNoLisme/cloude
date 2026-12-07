@@ -1,0 +1,15 @@
+{
+  "classification": "ENVIRONMENT_FAILURE_HOST_IDLE_SLEEP",
+  "productGateStill": "FAIL; retained, not converted to Pass",
+  "evidence": {
+    "sleepEnteredLocal": "2026-12-05 19:49:04 +0700",
+    "wakeLocal": "2026-12-05 20:04:22 +0700",
+    "sleepSeconds": 918,
+    "source": "pmset -g log, filtered own exercise window",
+    "replayObserved": 401,
+    "replayExpected": 409,
+    "httpEvent": "full/backend-events.json:2026-12-05T13:04:43.867Z"
+  },
+  "analysis": "Host sleep exceeded session idle window; security correctly returned401. Money/quarantine assertions before this failed replay passed. Fresh end-to-end retry required; no auth/session/lease/timing threshold changed.",
+  "mitigation": "caffeinate -i wraps only the owned final QA pipeline and exits with it; no permanent power setting changes"
+}

@@ -1,0 +1,31 @@
+{
+  "audit": [],
+  "flyway": 26,
+  "ledger": [],
+  "outbox": [],
+  "accounts": [
+    {
+      "id": "1",
+      "last4": "0011",
+      "ledger": "40000000.00",
+      "status": "ACTIVE",
+      "currency": "VND",
+      "available": "40000000.00"
+    },
+    {
+      "id": "2",
+      "last4": "0012",
+      "ledger": "10000000.00",
+      "status": "ACTIVE",
+      "currency": "VND",
+      "available": "10000000.00"
+    }
+  ],
+  "movement": null,
+  "transfer": null,
+  "capturedAt": "2026-12-04T11:36:17.630922+00:00",
+  "idempotency": null,
+  "reservation": null,
+  "usageEffects": [],
+  "pairTransferCount": 1
+}

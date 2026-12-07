@@ -1,0 +1,280 @@
+{
+  "fe": {
+    "suites": [
+      {
+        "class": "src/features/accounts/v1/V1CustomerDashboard.test.tsx",
+        "cases": [
+          {
+            "name": "submits once and shows a receipt with 'Thời điểm hoàn tất'",
+            "status": "Pass"
+          },
+          {
+            "name": "submits once and shows a receipt with 'Thời điểm tạo'",
+            "status": "Pass"
+          },
+          {
+            "name": "opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation",
+            "status": "Pass"
+          },
+          {
+            "name": "opens approved M3 history and limits screens through v1 reads",
+            "status": "Pass"
+          },
+          {
+            "name": "reads masked v1 accounts, opens detail without inventing owner name, and reads profile",
+            "status": "Pass"
+          },
+          {
+            "name": "does not show another account when v1 rejects a direct URL",
+            "status": "Pass"
+          }
+        ]
+      },
+      {
+        "class": "src/features/transfers/v1/RecipientResolvePanel.test.tsx",
+        "cases": [
+          {
+            "name": "resolves exact input with cookie/CSRF and only permits recipient review; never sends a transfer",
+            "status": "Pass"
+          },
+          {
+            "name": "ignores an old response after destination changes",
+            "status": "Pass"
+          },
+          {
+            "name": "does not reveal a name on generic unavailable and honors Retry-After for quota errors",
+            "status": "Pass"
+          },
+          {
+            "name": "rejects a response that includes unexpected fields instead of caching or rendering it",
+            "status": "Pass"
+          }
+        ]
+      },
+      {
+        "class": "src/features/transfers/v1/TransferRecoveryView.test.tsx",
+        "cases": [
+          {
+            "name": "respects a valid Retry-After across reference edits without retrying automatically",
+            "status": "Pass"
+          },
+          {
+            "name": "queries only existing GET by reference; PENDING keeps the warning and blocks acknowledgement",
+            "status": "Pass"
+          },
+          {
+            "name": "does not infer an old attempt from an arbitrary terminal lookup after reload; manual acknowledgement is explicit",
+            "status": "Pass"
+          },
+          {
+            "name": "keeps a missing transfer uncertain rather than interpreting 404 as a failed submission",
+            "status": "Pass"
+          },
+          {
+            "name": "ignores stale terminal GET when the reference input changes",
+            "status": "Pass"
+          }
+        ]
+      },
+      {
+        "class": "src/features/transfers/v1/transfer-controller.test.ts",
+        "cases": [
+          {
+            "name": "blocks double submit and sends one immutable payload/key with CSRF after 428/OTP verification",
+            "status": "Pass"
+          },
+          {
+            "name": "retains unknown and replays the same key/body after a lost response",
+            "status": "Pass"
+          },
+          {
+            "name": "keeps 422 terminal replay FAILED and never turns it into a success toast",
+            "status": "Pass"
+          },
+          {
+            "name": "separates pre-T1 rejection from unknown, and refuses a malformed terminal proof",
+            "status": "Pass"
+          },
+          {
+            "name": "honors in-progress Retry-After and stops retrying a conflict",
+            "status": "Pass"
+          },
+          {
+            "name": "limits manual retries by injected monotonic policy without generating a replacement key",
+            "status": "Pass"
+          },
+          {
+            "name": "never treats a defensive 202 PENDING as completed; GET terminal ends the attempt",
+            "status": "Pass"
+          },
+          {
+            "name": "disposal preserves the guard and never schedules an automatic retry",
+            "status": "Pass"
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "Pass": 23,
+      "Fail": 0,
+      "Error": 0,
+      "Skip": 0
+    }
+  },
+  "beTargeted": {
+    "suites": [
+      {
+        "class": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+        "cases": [
+          {
+            "name": "creditZeroRowsRollsBackMoneySavepointAndCommitsProcessingFailure()",
+            "status": "Pass"
+          },
+          {
+            "name": "[1] failure=ACCOUNT_INACTIVE",
+            "status": "Pass"
+          },
+          {
+            "name": "[2] failure=ACCOUNT_NOT_FOUND",
+            "status": "Pass"
+          },
+          {
+            "name": "[3] failure=INSUFFICIENT_BALANCE",
+            "status": "Pass"
+          },
+          {
+            "name": "[4] failure=LIMIT_EXCEEDED",
+            "status": "Pass"
+          }
+        ]
+      },
+      {
+        "class": "com.simulatedbank.banking.recipient.RecipientResolvePostgreSqlIntegrationTest",
+        "cases": [
+          {
+            "name": "missingLockedAndInactiveOwnerShareOnePublicError()",
+            "status": "Pass"
+          },
+          {
+            "name": "userLimitIncludesUnsuccessfulLookupAndDoesNotTrustForwardedIp()",
+            "status": "Pass"
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "Pass": 7,
+      "Fail": 0,
+      "Error": 0,
+      "Skip": 0
+    }
+  },
+  "beArchitectureAddedByGradle": {
+    "suites": [
+      {
+        "class": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+        "cases": [
+          {
+            "name": "applicationMustNotDependOnOutboundAdapters",
+            "status": "Pass"
+          },
+          {
+            "name": "domainMustRemainFrameworkFree",
+            "status": "Pass"
+          },
+          {
+            "name": "externalModulesMustNotImportAuditInternals",
+            "status": "Pass"
+          }
+        ]
+      },
+      {
+        "class": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+        "cases": [
+          {
+            "name": "commonMustNotDependOnBusinessModules",
+            "status": "Pass"
+          },
+          {
+            "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+            "status": "Pass"
+          },
+          {
+            "name": "domainMustRemainFrameworkFree",
+            "status": "Pass"
+          },
+          {
+            "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+            "status": "Pass"
+          },
+          {
+            "name": "modulesMustBeFreeOfCycles",
+            "status": "Pass"
+          },
+          {
+            "name": "customerApiMustNotExposeEntitiesOrInternals",
+            "status": "Pass"
+          },
+          {
+            "name": "customerInternalsMustNotBeConsumedByOtherModules",
+            "status": "Pass"
+          },
+          {
+            "name": "customerMustNotReachCrossModuleInternals",
+            "status": "Pass"
+          },
+          {
+            "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+            "status": "Pass"
+          },
+          {
+            "name": "accountApiMustDependOnJdkOrCommonOnly",
+            "status": "Pass"
+          },
+          {
+            "name": "accountInternalsMustNotBeConsumedByOtherModules",
+            "status": "Pass"
+          },
+          {
+            "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+            "status": "Pass"
+          },
+          {
+            "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+            "status": "Pass"
+          },
+          {
+            "name": "customerApiMustNotCarryTextualPiiFields",
+            "status": "Pass"
+          },
+          {
+            "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+            "status": "Pass"
+          },
+          {
+            "name": "adminInternalsMustNotBeConsumedByOtherModules",
+            "status": "Pass"
+          },
+          {
+            "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+            "status": "Pass"
+          },
+          {
+            "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+            "status": "Pass"
+          },
+          {
+            "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+            "status": "Pass"
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "Pass": 22,
+      "Fail": 0,
+      "Error": 0,
+      "Skip": 0
+    }
+  }
+}

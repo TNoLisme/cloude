@@ -7,20 +7,23 @@ import com.simulatedbank.banking.audit.api.AuditModuleApi;
 import com.simulatedbank.banking.audit.api.AuditOutcome;
 import com.simulatedbank.banking.common.context.RequestContext;
 import com.simulatedbank.banking.common.context.RequestContextHolder;
+import com.simulatedbank.banking.common.config.SessionAuthenticator;
 import com.simulatedbank.banking.common.error.BankingBusinessException;
 import com.simulatedbank.banking.common.error.ErrorCode;
 import com.simulatedbank.banking.common.logging.LogRedaction;
 import com.simulatedbank.banking.identity.application.AuthAuditPort;
 import io.micrometer.core.instrument.MeterRegistry;
 import java.time.Clock;
+import java.util.Base64;
+import java.util.HexFormat;
 import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
-/** Durable Audit for Transfer OTP lifecycle, with security-log telemetry and C3 fallback. */
+/** Durable Audit for Identity, with security-log telemetry and C3 fallback. */
 @Component
 public class SecurityLogAuditAdapter implements AuthAuditPort {
 
@@ -31,21 +34,16 @@ public class SecurityLogAuditAdapter implements AuthAuditPort {
     private final ObjectProvider<AuditModuleApi> audit;
     private final Clock clock;
 
-    @Autowired
     public SecurityLogAuditAdapter(MeterRegistry meterRegistry, ObjectProvider<AuditModuleApi> audit, Clock clock) {
         this.meterRegistry = meterRegistry;
         this.audit = audit;
         this.clock = clock;
     }
 
-    public SecurityLogAuditAdapter(MeterRegistry meterRegistry) {
-        this(meterRegistry, null, Clock.systemUTC());
-    }
-
     @Override
     public void recordInTransaction(AuthAuditEvent event, String correlationId) {
-        if (isTransferChallenge(event) || event.action() == AuthAction.AUTH_CHALLENGE_RESENT) {
-            auditProvider().recordInTransaction(challengeEvent(event, correlationId));
+        if (event.action() == AuthAction.AUTH_LOGIN_SUCCESS || event.challenge() != null) {
+            auditProvider().recordInTransaction(toAuditEvent(event, correlationId));
         }
         emit(event, correlationId, "STANDALONE_TX");
     }
@@ -53,7 +51,7 @@ public class SecurityLogAuditAdapter implements AuthAuditPort {
     @Override
     public void recordStandalone(AuthAuditEvent event, String correlationId) {
         try {
-            if (isTransferChallenge(event) && auditProvider().recordStandalone(challengeEvent(event, correlationId)).isEmpty()) {
+            if (auditProvider().recordStandalone(toAuditEvent(event, correlationId)).isEmpty()) {
                 throw new BankingBusinessException(ErrorCode.AUDIT_WRITE_FAILED);
             }
             emit(event, correlationId, "BEST_EFFORT");
@@ -65,16 +63,57 @@ public class SecurityLogAuditAdapter implements AuthAuditPort {
         }
     }
 
-    private static boolean isTransferChallenge(AuthAuditEvent event) {
-        return event.challenge() != null && "TRANSFER_STEP_UP".equals(event.challenge().purpose());
-    }
-
     private AuditModuleApi auditProvider() {
-        AuditModuleApi provider = audit == null ? null : audit.getIfAvailable();
+        AuditModuleApi provider = audit.getIfAvailable();
         if (provider == null) {
             throw new BankingBusinessException(ErrorCode.AUDIT_WRITE_FAILED);
         }
         return provider;
+    }
+
+    private AuditEvent toAuditEvent(AuthAuditEvent event, String correlationId) {
+        if (event.challenge() != null) {
+            return challengeEvent(event, correlationId);
+        }
+        boolean anonymous = event.actorUserId() == null;
+        boolean locked = event.action() == AuthAction.AUTH_ACCOUNT_LOCKED;
+        boolean login = event.action() == AuthAction.AUTH_LOGIN_SUCCESS;
+        boolean logout = event.action() == AuthAction.AUTH_SESSION_LOGOUT;
+        var context = RequestContextHolder.current();
+        String role = locked ? "SYSTEM" : anonymous ? "ANONYMOUS"
+                : event.actorRole() != null ? event.actorRole() : authenticatedRole(event.actorUserId());
+        String entityId = anonymous ? anonymousEntity(event.anonymousRef()) : logout
+                ? event.entityId() : Long.toString(event.actorUserId());
+        Map<String, Object> clientInfo = login
+                ? context.flatMap(value -> java.util.Optional.ofNullable(value.clientIp()))
+                        .<Map<String, Object>>map(ip -> Map.of("ipMasked", ip)).orElseGet(Map::of)
+                : null;
+        String reason = login ? "AUTHENTICATED" : event.reasonCode();
+        return new AuditEvent(AuditAction.valueOf(event.action().name()),
+                locked || anonymous ? AuditActorType.SYSTEM : AuditActorType.USER,
+                locked || anonymous ? null : event.actorUserId(), role, logout ? "SESSION" : "APP_USER",
+                entityId, null, reason == null ? null : Map.of("reasonCode", reason), null, null,
+                login || logout || locked ? AuditOutcome.SUCCESS : AuditOutcome.FAILURE,
+                correlationId, context.map(RequestContext::requestId).orElse(null), clientInfo, clock.instant());
+    }
+
+    private static String anonymousEntity(String reference) {
+        if (reference == null || !reference.matches("anon:[0-9a-f]{64}")) {
+            return "anon:unknown";
+        }
+        // Fit the whole existing SHA-256 in the published 64-character audit ID column.
+        return "anon:" + Base64.getUrlEncoder().withoutPadding()
+                .encodeToString(HexFormat.of().parseHex(reference.substring(5)));
+    }
+
+    private static String authenticatedRole(long userId) {
+        var authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.getPrincipal() instanceof SessionAuthenticator.Session session
+                && session.userId().equals(Long.toString(userId))) {
+            return session.authorities().stream().filter(value -> value.startsWith("ROLE_"))
+                    .map(value -> value.substring(5)).sorted().findFirst().orElse("UNKNOWN");
+        }
+        return "PRE_AUTH";
     }
 
     private AuditEvent challengeEvent(AuthAuditEvent event, String correlationId) {
@@ -90,7 +129,7 @@ public class SecurityLogAuditAdapter implements AuthAuditPort {
                 locked ? AuditActorType.SYSTEM : AuditActorType.USER, locked ? null : event.actorUserId(),
                 locked ? "SYSTEM" : challengeRole(challenge.purpose()), "AUTH_CHALLENGE", challenge.ref(), null, state,
                 null, null,
-                success ? AuditOutcome.SUCCESS : AuditOutcome.FAILURE, correlationId,
+                success || locked ? AuditOutcome.SUCCESS : AuditOutcome.FAILURE, correlationId,
                 RequestContextHolder.current().map(RequestContext::requestId).orElse(null), null, clock.instant());
     }
 

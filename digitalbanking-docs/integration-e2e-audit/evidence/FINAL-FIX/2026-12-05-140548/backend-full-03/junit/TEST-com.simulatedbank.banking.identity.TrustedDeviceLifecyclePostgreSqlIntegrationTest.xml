@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:46:43.991Z" hostname="MacBook-Pro-3.local" time="2.935" originalXmlSha256="6e9bcb737a5ee2415691bbd7cbc32dff8397e0d272d847b8c65eb4dac8ff9dee">
+  <testcase name="activeTrustedCredentialsRemainVisibleBeyondHistoricalPage()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="1.843" />
+  <testcase name="recentMfaIsRequiredAndAuditFailureRollsBackCredentialAndConsumption()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="0.243" />
+  <testcase name="wrongOwnerOriginMissingUvAndExpiredCeremoniesFailClosed()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="0.25" />
+  <testcase name="realAttestationEnrollsOnceAndOwnerRevocationInvalidatesBoundSessions()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="0.215" />
+  <testcase name="anotherOwnerCannotReuseAnExistingCredentialId()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="0.187" />
+  <testcase name="trustExpiryBlocksNewNativeLoginWithoutRevokingTheIndependentSession()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="0.192" />
+  </testsuite>

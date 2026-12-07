@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:40:00.467Z" hostname="MacBook-Pro-3.local" time="0.096" originalXmlSha256="e4bad164c563ff0526b579a1d66733532d3e7577bf1def747078d8ecf6501b9a">
+  <testcase name="corruptBindingOwnershipMismatchStaysForbiddenAndNeverDecryptsForeignPii()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.093" />
+  <testcase name="cryptoFailureFailsClosedWithInternalErrorAndNoPiiDetails()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.001" />
+  <testcase name="nullableContactsStayAbsentInOwnerProjection()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.0" />
+  <testcase name="inactiveCustomerStillReturnsItsOwnProfileWithRealStatus()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.0" />
+  <testcase name="invalidPrincipalIsRejectedBeforeAnyLookup()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.0" />
+  <testcase name="missingCustomerMappingReturnsCustomerNotFoundWithoutTouchingPii()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.001" />
+  <testcase name="retrievalIsStrictlyReadOnly()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.0" />
+  <testcase name="resolvesProfileThroughTheApprovedUserIdBindingExactlyOnce()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.0" />
+  <testcase name="persistenceFailurePropagatesUnchangedInsteadOfBeingReclassifiedAs404()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.001" />
+  <testcase name="ownerSeesFullNameInFullAndContactsAlwaysMasked()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.0" />
+  </testsuite>

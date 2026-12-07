@@ -1,0 +1,11 @@
+{
+  "mode": "mixed",
+  "startedAtUtc": "2026-12-04T18:30:15.592215+00:00",
+  "status": "PASS",
+  "runner": "vp22 Node arrival-rate + real HTTP + PostgreSQL verifier; not k6",
+  "stackExit": 0,
+  "loadExit": 0,
+  "verifyExit": 0,
+  "cleanupExit": 0,
+  "finishedAtUtc": "2026-12-04T18:31:09.967689+00:00"
+}

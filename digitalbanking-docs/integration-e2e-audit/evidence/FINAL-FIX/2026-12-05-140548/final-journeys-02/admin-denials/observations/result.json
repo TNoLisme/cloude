@@ -1,0 +1,92 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-77534d08",
+    "sourceSha": "af35c5d3deac7036e04ffb38d149b8197a689e1c",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "7dc502d3fbc5dc288385acac875abaef3dfceb06032b8d1acc362d900ef2e52e",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true,
+    "trustedDevices": false
+  },
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "healthy C3 control",
+      "method": "GET",
+      "path": "/admin/approvals",
+      "status": 403,
+      "correlationId": "4c267b75-2965-448b-9ae7-bffb92498fe4",
+      "audit": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "outcome": "REJECTED",
+          "entityType": "APPROVAL_REQUEST"
+        }
+      ],
+      "durableC3": true
+    }
+  ],
+  "vectors": [
+    {
+      "method": "POST",
+      "path": "/admin/limits",
+      "status": 403,
+      "correlationId": "754117ba-3a11-4939-8c0b-bb432e261882",
+      "audit": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "outcome": "REJECTED",
+          "entityType": "APPROVAL_REQUEST"
+        }
+      ],
+      "durableC3": true
+    },
+    {
+      "method": "POST",
+      "path": "/admin/roles",
+      "status": 403,
+      "correlationId": "b607e1e9-189a-4c8b-9d65-f7c34e67a9a1",
+      "audit": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "outcome": "REJECTED",
+          "entityType": "APPROVAL_REQUEST"
+        }
+      ],
+      "durableC3": true
+    },
+    {
+      "method": "POST",
+      "path": "/admin/limits/999999999/approve",
+      "status": 403,
+      "correlationId": "459c27f4-0700-4116-9596-7918454a2d32",
+      "audit": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "outcome": "REJECTED",
+          "entityType": "APPROVAL_REQUEST"
+        }
+      ],
+      "durableC3": true
+    },
+    {
+      "method": "POST",
+      "path": "/admin/roles/999999999/approve",
+      "status": 403,
+      "correlationId": "5e64037c-b9a9-48bb-8c35-52c65f1a6b7c",
+      "audit": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "outcome": "REJECTED",
+          "entityType": "APPROVAL_REQUEST"
+        }
+      ],
+      "durableC3": true
+    }
+  ]
+}

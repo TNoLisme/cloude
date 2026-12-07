@@ -74,14 +74,21 @@ Thực hiện các yêu cầu `FR-041..043`, `AC-025`, `NFR-008`:
 
 1. **Bảo vệ ranh giới giao dịch của Worker:**
    - `NotificationOutboxWorker.processBatch` và `deliverItem` kiểm tra đảm bảo luồng gọi hiện tại **không nằm trong bất kỳ giao dịch DB nào đang mở** (ném `IllegalStateException` fail-fast nếu bị gọi nhầm từ trong giao dịch đang giữ khóa).
-2. **Pha 1 — Chiếm lô thông báo (`claimBatch` — `Propagation.REQUIRES_NEW`):**
-   - Chọn tối đa `50` bản ghi đến hạn bằng `FOR UPDATE SKIP LOCKED`, tăng `retry_count`, gán `claim_token` mới cùng `locked_until = clock_timestamp() + 30s` và commit ngay.
+2. **Pha 1 — Claim ngay trước mỗi lần gửi (`claimBatch` — `Propagation.REQUIRES_NEW`, DEC-GOLIVE-005):**
+   - `processBatch` xử lý tối đa `50` bản ghi nhưng mỗi vòng chỉ claim `1` bản ghi đến hạn bằng `FOR UPDATE SKIP LOCKED`, tăng `retry_count`, gán `claim_token` mới cùng `locked_until = clock_timestamp() + 30s` và commit ngay. Không cấp lease/attempt cho các bản ghi đang chờ gateway của bản ghi trước; mỗi vòng có token riêng. Runtime worker dừng khi hết lô hoặc không còn row đến hạn. Bulk repository operation giữ cho contract tests/recovery, không dùng làm local delivery queue.
    - Nếu một bản ghi bị worker crash lặp lại nhiều lần khiến `retry_count > maxAttempts` (`5 lần`), worker chuyển ngay bản ghi đó sang trạng thái kết thúc `FAILED` (`failure_code = 'DELIVERY_EXHAUSTED'`) mà không gọi gateway, ngăn chặn vòng lặp độc hại (`poison pill`).
 3. **Pha 2 — Giải mã địa chỉ nhận & Gửi qua Gateway (`Propagation.NOT_SUPPORTED`):**
+   - Ngay trước khi gọi gateway, worker gia hạn lease bằng transaction ngắn nếu `claim_token` còn khớp và lease còn hạn theo đồng hồ PostgreSQL. Worker bỏ qua item đã hết hạn hoặc đã bị worker khác claim. Nếu tiến trình gián đoạn sau khi bắt đầu gửi, SMS adapter dùng lại cùng khóa idempotency khi giao lại.
    - Giải mã số điện thoại/email thực tế trong bộ nhớ tạm thời qua `CustomerQuery.resolveNotificationDestination` (`DEC-TRF-011`) và gọi `NotificationDeliveryPort.send` bên ngoài giao dịch DB (không giữ kết nối hay khóa DB trong suốt cuộc gọi mạng).
 4. **Pha 3 — Cập nhật kết quả có điều kiện theo `claim_token` (`Propagation.REQUIRES_NEW`):**
    - Câu lệnh `markSent` và `markRetryOrFailed` luôn kèm điều kiện `WHERE notification_id = ? AND claim_token = ?`. Nếu một worker cũ bị treo quá 30 giây và bản ghi đã được worker khác thu hồi lease (`reclaim`), kết quả trễ của worker cũ sẽ cập nhật `0` dòng và không thể ghi đè trạng thái mới.
-   - Khi gửi thất bại và chưa chạm ngưỡng tối đa, `NotificationRetryPolicy` tính thời gian chờ tiếp theo theo công thức hàm mũ tất định $2^{\min(\max(0, \text{retryCount}-1), 6)} \times \text{baseBackoff}$ và đặt `status = 'RETRYING'`.
+   - Khi gửi thất bại và chưa chạm ngưỡng tối đa, `NotificationRetryPolicy` tính backoff hàm mũ $2^{\min(\max(0, \text{retryCount}-1), 6)} \times \text{baseBackoff}$; worker cộng jitter 0–999 ms và đặt `status = 'RETRYING'`. Sau khi giao thành công, worker xóa `failure_code` và `next_retry_at` cùng lần cập nhật `SENT`.
+
+### Quan sát lỗi gửi
+
+- `NOTIFICATION_DELIVERY_FAILED` ghi theo từng lần gửi lỗi. Tra `notification_id`, `attempt` và `correlation_id` theo dòng outbox. `reason_code` cho biết loại lỗi kênh; `failure_code` là mã đề nghị lưu, ví dụ `DELIVERY_EXHAUSTED` ở lần cuối. `outcome` là `RETRYING` hoặc `FAILED` khi ghi thành công, `STALE` nếu claim mất quyền cập nhật, `UNRECORDED` nếu chưa xác nhận được cập nhật. Với `STALE` và `UNRECORDED`, đọc lại outbox để xác định trạng thái hiện tại.
+- `OTP_DELIVERY_FAILED` ghi một lần gửi đồng bộ thất bại với ID nội bộ `challenge_id`, `attempt=1` cho thế hệ dispatch hiện tại, `channel`, `reason_code`, `outcome` và trace. `RETRYABLE` phân loại lỗi của cổng gửi. Identity vẫn kiểm lifecycle và fencing khi người dùng yêu cầu gửi lại.
+- Đối chiếu `banking_notification_outbox_delivery_total`, `banking_notification_outbox_claimed_total` và `auth_otp_delivery_total`. Counter bắt đầu lại khi tiến trình restart. Khi phân tích một lần gửi cụ thể, dùng event và trạng thái outbox đã lưu. Encoder chỉ cho qua tên event, logger và các trường được liệt kê cùng metadata chuẩn. OTP, contact đầy đủ, payload và nội dung exception bị loại.
 
 ---
 

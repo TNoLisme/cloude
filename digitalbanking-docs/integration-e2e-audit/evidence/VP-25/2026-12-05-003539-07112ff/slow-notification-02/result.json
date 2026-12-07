@@ -1,0 +1,72 @@
+{
+  "project": "banking-qa-vp25-notification-16df7b12",
+  "status": "FAIL",
+  "cleanup": true,
+  "jarSha256": "841ba8a464c02b21c7afe2857fc4bfe8acb6e70b9ebaf6851788d4e595f7b9ad",
+  "rows": 50,
+  "batchSize": 50,
+  "leaseSeconds": 30,
+  "maxAttempts": 5,
+  "gatewayDelaySeconds": 4,
+  "gatewayErrors": 0,
+  "scope": "real PostgreSQL and production worker/repository; healthy delivery port double",
+  "rounds": [
+    {
+      "round": 1,
+      "claimed": 50,
+      "sent": 8,
+      "failed": 0,
+      "distinctGatewayCalls": 8
+    },
+    {
+      "round": 2,
+      "claimed": 42,
+      "sent": 16,
+      "failed": 0,
+      "distinctGatewayCalls": 16
+    },
+    {
+      "round": 3,
+      "claimed": 34,
+      "sent": 24,
+      "failed": 0,
+      "distinctGatewayCalls": 24
+    },
+    {
+      "round": 4,
+      "claimed": 26,
+      "sent": 32,
+      "failed": 0,
+      "distinctGatewayCalls": 32
+    },
+    {
+      "round": 5,
+      "claimed": 18,
+      "sent": 40,
+      "failed": 0,
+      "distinctGatewayCalls": 40
+    },
+    {
+      "round": 6,
+      "claimed": 10,
+      "sent": 40,
+      "failed": 10,
+      "distinctGatewayCalls": 40
+    }
+  ],
+  "gatewayCalls": 40,
+  "failed": 10,
+  "failedWithoutGatewayCall": [
+    1,
+    2,
+    5,
+    11,
+    13,
+    16,
+    18,
+    23,
+    27,
+    44
+  ],
+  "exitCode": 1
+}

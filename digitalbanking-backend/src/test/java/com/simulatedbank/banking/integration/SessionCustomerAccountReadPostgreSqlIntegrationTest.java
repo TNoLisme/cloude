@@ -357,7 +357,7 @@ class SessionCustomerAccountReadPostgreSqlIntegrationTest {
         String self = session(owner.userId());
         Map<String, Object> before = businessSnapshot();
 
-        for (String roleToken : List.of(ops, admin)) {
+        for (String roleToken : List.of(ops, admin, audit)) {
             JsonNode staffProfile = get(target, roleToken, "int03-t01-staff").ok();
             assertThat(staffProfile.path("fullName").asText()).isEqualTo("L*** E***");
             assertThat(staffProfile.path("phoneMasked").asText()).isEqualTo("********123");
@@ -373,9 +373,9 @@ class SessionCustomerAccountReadPostgreSqlIntegrationTest {
             assertMaskedAccount(result.path("items").get(0), locked, "4321", "LOCKED");
         }
 
-        Reply deniedAudit = get(target, audit, "int03-t01-auditor");
-        deniedAudit.problem(403, "AUTH_FORBIDDEN");
-        assertDeny(deniedAudit, auditor, "AUDITOR", "CUSTOMER", owner.customerId());
+        JsonNode auditorProfile = get(target, audit, "int03-t01-auditor").ok();
+        assertThat(auditorProfile.path("customerId").asText()).isEqualTo(Long.toString(owner.customerId()));
+        assertThat(auditorProfile.toString()).doesNotContain("_enc", "password");
         get(target, self, "int03-t01-self-to-staff").problem(403, "AUTH_FORBIDDEN");
         get(target, noRole, "int03-t01-no-permission").problem(403, "AUTH_FORBIDDEN");
         get("/admin/customers/" + MISSING_ID, noRole, "int03-t01-no-enumeration").problem(403, "AUTH_FORBIDDEN");
@@ -441,6 +441,44 @@ class SessionCustomerAccountReadPostgreSqlIntegrationTest {
         Reply recovered = get("/accounts/" + foreign, token, "int03-a01-recovered");
         recovered.problem(403, "AUTH_FORBIDDEN");
         assertDeny(recovered, owner.userId(), "CUSTOMER", "ACCOUNT", foreign);
+    }
+
+    @Test
+    void adminWriteDenialsPersistC3AndKeep403WhenAuditFails(CapturedOutput output) throws Exception {
+        long customer = user("final-c3-customer", "CUSTOMER", false, "CUSTOMER");
+        long operations = user("final-c3-operations", "STAFF", false, "OPERATIONS");
+        String customerToken = session(customer);
+        String operationsToken = session(operations);
+        String[] paths = {"/admin/limits", "/admin/roles",
+                "/admin/limits/7001/approve", "/admin/roles/7001/approve"};
+        for (int index = 0; index < paths.length; index++) {
+            String trace = "final-c3-admin-" + index;
+            long actor = index < 2 ? customer : operations;
+            String token = index < 2 ? customerToken : operationsToken;
+            Reply reply = send("POST", paths[index], trace, "{}", Map.of("Authorization", "Bearer " + token));
+            reply.problem(403, "AUTH_FORBIDDEN");
+            var rows = jdbc.queryForList("""
+                    SELECT actor_user_id, entity_type, entity_id, outcome
+                    FROM banking.audit_log WHERE correlation_id = ? AND action = 'SECURITY_ACCESS_DENIED'
+                    """, trace);
+            int vector = index;
+            assertThat(rows).singleElement().satisfies(row -> assertThat(row)
+                    .containsEntry("actor_user_id", actor)
+                    .containsEntry("entity_type", "APPROVAL_REQUEST")
+                    .containsEntry("entity_id", vector < 2 ? "UNKNOWN" : "7001")
+                    .containsEntry("outcome", "REJECTED"));
+        }
+        double failures = auditFailures();
+        jdbc.execute("ALTER TABLE banking.audit_log ADD CONSTRAINT final_c3_failure "
+                + "CHECK (correlation_id <> 'final-c3-provider-failure')");
+        try {
+            send("POST", "/admin/roles", "final-c3-provider-failure", "{}",
+                    Map.of("Authorization", "Bearer " + customerToken)).problem(403, "AUTH_FORBIDDEN");
+        } finally {
+            jdbc.execute("ALTER TABLE banking.audit_log DROP CONSTRAINT final_c3_failure");
+        }
+        assertThat(auditFailures()).isEqualTo(failures + 1);
+        assertThat(output.getAll()).doesNotContain(customerToken, operationsToken);
     }
 
     private Customer customer(String username, CustomerStatus status, boolean mfa) {

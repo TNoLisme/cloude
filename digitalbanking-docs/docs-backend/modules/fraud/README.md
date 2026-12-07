@@ -36,7 +36,7 @@ Fraud cung cấp `fraud.api.FraudEvaluation` cho Transfer. `JdbcFraudEvaluation`
   - `HIGH_FREQUENCY`: số lượng lệnh chuyển tiền của cùng khách hàng trong cửa sổ trượt `600 giây` (10 phút) `> 5` (tức từ lệnh thứ 6 trở đi).
   - `UNUSUAL_PATTERN`: tắt mặc định trong phạm vi MVP.
 - **Kiểm chứng** · [BE-INT-07 trên PostgreSQL 16](../../workofteam/integration%20modules/BE-INT-07-verification.md).
-- **Việc còn mở sau DEC-AUDIT-001:** runtime/seed V21 ở `audit-E2E@bdee2c9` và evidence 29–30/11 dùng 10 triệu. Cần phiên bản rule/migration tiến có kiểm soát để áp dụng mặc định 50 triệu; không sửa V21 đã phát hành hoặc ngưỡng lưu trên cờ lịch sử. Kiểm lại evaluator tại `49.999.999,99`/`50.000.000,00`/`50.000.000,01`; E2E tại ngưỡng phải có số dư, hạn mức được duyệt và Step-up hợp lệ. Với trần sản phẩm 50 triệu/lệnh, điểm `+0,01` bị Limit từ chối nên không dùng để kỳ vọng cờ E2E. Chưa coi báo cáo cũ là nghiệm thu mặc định mới.
+- **VP-16:** migration V27 áp dụng 50M cho seed V21 chưa được sửa, giữ rule quản lý và lịch sử flag. Threshold inclusivity, rule effective window, transfer có Limit 50M đã duyệt và staff đọc cờ được kiểm theo [phiếu VP-16](../../../integration-e2e-audit/evidence/VP-16/2026-12-04-221521-1dd27fa/run.md).
 - **Thứ tự ghi kiểm toán `C2` (`DEC-TRF-007`):** Các cờ gian lận hợp lệ được giữ lại sau savepoint sẽ được ghi nhận kiểm toán `FRAUD_FLAG_CREATED` (`C2`) tuần tự theo `flag_id ASC` ở pha kiểm toán cuối của `T2` trước sự kiện `C1` (`TRANSFER_COMPLETED`/`FAILED`).
 
 ---
@@ -53,3 +53,5 @@ Fraud cung cấp `fraud.api.FraudEvaluation` cho Transfer. `JdbcFraudEvaluation`
 | [BE-AI-03 — Triển khai và review](BE-AI-03-implementation-and-review.md) | Hồ sơ hiện hành theo pha, kiến trúc, quyết định, tác động, AC và owner review | Implemented; review còn mở |
 | [BE-AI-03 — Verification](BE-AI-03-verification-report.md) | Kết quả chạy lại, evidence kế thừa, ma trận bảo vệ và finding PR | Chưa nghiệm thu toàn task |
 | [BE-AI-02 — Thử nghiệm tín hiệu](BE-AI-02-risk-signals-and-levels.md) | Số đo prompt/payload cũ và các đề xuất, xem BE-AI-03 để biết runtime | Lịch sử/tham khảo |
+
+VP-17 sửa mapper của đường khóa review để đọc được `matched_value` SQL NULL trên cờ hợp lệ. Giữ khóa NOWAIT, giải quyết xung đột terminal và audit cùng transaction. [Phiếu VP-17](../../../integration-e2e-audit/evidence/VP-17/2026-12-04-222346-470e62a/run.md).

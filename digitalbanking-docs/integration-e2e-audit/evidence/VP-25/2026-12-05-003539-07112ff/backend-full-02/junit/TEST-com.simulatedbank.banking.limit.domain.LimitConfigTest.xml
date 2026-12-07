@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.domain.LimitConfigTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:11:32.404Z" hostname="MacBook-Pro-3.local" time="0.003" originalXmlSha256="0add7fea04a74e7c26aa677a54e7dadf3567cd44dd819e2c06e55f79e2242cfd">
+  <testcase name="requirePendingVersionRejectsEveryStaleOrFutureExpectation()" classname="com.simulatedbank.banking.limit.domain.LimitConfigTest" time="0.001" />
+  <testcase name="pendingNormalizesMoneyAndUsesTheNextVersion()" classname="com.simulatedbank.banking.limit.domain.LimitConfigTest" time="0.0" />
+  <testcase name="supersedeIsOnlyLegalFromActiveAndKeepsTheDecisionFields()" classname="com.simulatedbank.banking.limit.domain.LimitConfigTest" time="0.0" />
+  <testcase name="pendingRejectsInvalidExpectedVersionAndIdentifiers()" classname="com.simulatedbank.banking.limit.domain.LimitConfigTest" time="0.001" />
+  <testcase name="pendingRejectsUnsupportedCurrencyAndMissingEffectiveFrom()" classname="com.simulatedbank.banking.limit.domain.LimitConfigTest" time="0.0" />
+  <testcase name="matchesActiveVersionOnlyForTheExpectedActiveVersion()" classname="com.simulatedbank.banking.limit.domain.LimitConfigTest" time="0.0" />
+  <testcase name="activateIsOnlyLegalFromPendingApproval()" classname="com.simulatedbank.banking.limit.domain.LimitConfigTest" time="0.0" />
+  <testcase name="pendingRejectsNonPositiveOrNotRepresentableMoney()" classname="com.simulatedbank.banking.limit.domain.LimitConfigTest" time="0.001" />
+  <testcase name="activateRecordsTheCheckerAndEnforcesMakerCheckerSeparation()" classname="com.simulatedbank.banking.limit.domain.LimitConfigTest" time="0.0" />
+  <testcase name="rejectIsOnlyLegalFromPendingApprovalAndClearsDecisionFields()" classname="com.simulatedbank.banking.limit.domain.LimitConfigTest" time="0.0" />
+  </testsuite>

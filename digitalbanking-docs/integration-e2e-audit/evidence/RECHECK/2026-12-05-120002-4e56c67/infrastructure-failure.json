@@ -1,0 +1,87 @@
+{
+  "dockerFilesystem": "Filesystem           1K-blocks      Used Available Use% Mounted on\noverlay               61202244  58040364     20556 100% /\n",
+  "dockerSpaceAccounting": "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE\nImages          130       49        27.97GB   9.662GB (34%)\nContainers      72        15        664MB     7.578MB (1%)\nLocal Volumes   164       46        11.54GB   7.735GB (67%)\nBuild Cache     414       0         22.37GB   13.48GB\n",
+  "e2eInfrastructureFailures": [
+    {
+      "scenario": "roles",
+      "project": "banking-qa-vp03-8946abc5",
+      "observation": [
+        " Container banking-qa-vp03-8946abc5-postgres-1 Error dependency postgres failed to start",
+        "dependency failed to start: container banking-qa-vp03-8946abc5-postgres-1 is unhealthy"
+      ],
+      "status": "Blocked: PostgreSQL startup failed on full Docker VM"
+    },
+    {
+      "scenario": "fraud-boundary",
+      "project": "banking-qa-vp03-11722034",
+      "observation": [
+        " Container banking-qa-vp03-11722034-postgres-1 Error dependency postgres failed to start",
+        "dependency failed to start: container banking-qa-vp03-11722034-postgres-1 is unhealthy"
+      ],
+      "status": "Blocked: PostgreSQL startup failed on full Docker VM"
+    },
+    {
+      "scenario": "fraud-review",
+      "project": "banking-qa-vp03-faa259ee",
+      "observation": [
+        " Container banking-qa-vp03-faa259ee-postgres-1 Error dependency postgres failed to start",
+        "dependency failed to start: container banking-qa-vp03-faa259ee-postgres-1 is unhealthy"
+      ],
+      "status": "Blocked: PostgreSQL startup failed on full Docker VM"
+    },
+    {
+      "scenario": "audit-denials",
+      "project": "banking-qa-vp03-6a28f19e",
+      "observation": [
+        " Container banking-qa-vp03-6a28f19e-postgres-1 Error dependency postgres failed to start",
+        "dependency failed to start: container banking-qa-vp03-6a28f19e-postgres-1 is unhealthy"
+      ],
+      "status": "Blocked: PostgreSQL startup failed on full Docker VM"
+    },
+    {
+      "scenario": "audit",
+      "project": "banking-qa-vp03-48e1d361",
+      "observation": [
+        " Container banking-qa-vp03-48e1d361-postgres-1 Error dependency postgres failed to start",
+        "dependency failed to start: container banking-qa-vp03-48e1d361-postgres-1 is unhealthy"
+      ],
+      "status": "Blocked: PostgreSQL startup failed on full Docker VM"
+    },
+    {
+      "scenario": "notifications",
+      "project": "banking-qa-vp03-0ff6a446",
+      "observation": [
+        " Container banking-qa-vp03-0ff6a446-postgres-1 Error dependency postgres failed to start",
+        "dependency failed to start: container banking-qa-vp03-0ff6a446-postgres-1 is unhealthy"
+      ],
+      "status": "Blocked: PostgreSQL startup failed on full Docker VM"
+    },
+    {
+      "scenario": "contract",
+      "project": "banking-qa-vp03-c77902d3",
+      "observation": [
+        " Container banking-qa-vp03-c77902d3-postgres-1 Error dependency postgres failed to start",
+        "dependency failed to start: container banking-qa-vp03-c77902d3-postgres-1 is unhealthy"
+      ],
+      "status": "Blocked: PostgreSQL startup failed on full Docker VM"
+    },
+    {
+      "scenario": "lockout",
+      "project": "banking-qa-vp03-3b35df62",
+      "observation": [
+        " Container banking-qa-vp03-3b35df62-postgres-1 Error dependency postgres failed to start",
+        "dependency failed to start: container banking-qa-vp03-3b35df62-postgres-1 is unhealthy"
+      ],
+      "status": "Blocked: PostgreSQL startup failed on full Docker VM"
+    },
+    {
+      "scenario": "admin-denials",
+      "project": "banking-qa-vp03-ee015772",
+      "observation": [
+        " Container banking-qa-vp03-ee015772-postgres-1 Error dependency postgres failed to start",
+        "dependency failed to start: container banking-qa-vp03-ee015772-postgres-1 is unhealthy"
+      ],
+      "status": "Blocked: PostgreSQL startup failed on full Docker VM"
+    }
+  ]
+}

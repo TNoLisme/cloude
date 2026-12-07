@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.LogoutServiceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:24:04.663Z" hostname="MacBook-Pro-3.local" time="0.001" originalXmlSha256="ef52e08c68ebda1c1b04b67dd8c0cdf28e86ddd5fcabd24b26d79bb05bc01644">
+  <testcase name="t15_validLogoutRevokesSessionByTokenHash()" classname="com.simulatedbank.banking.identity.LogoutServiceTest" time="0.0" />
+  <testcase name="t16_repeatedLogoutIsIdempotent()" classname="com.simulatedbank.banking.identity.LogoutServiceTest" time="0.001" />
+  </testsuite>

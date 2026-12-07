@@ -34,7 +34,7 @@ class StaffCustomerDetailServiceTest {
         store = new RecordingStore();
         protection = new CountingProtection(new CommonCustomerPiiProtectionAdapter(new PiiCryptoService(KEY)));
         audit = new RecordingAuditPort();
-        service = new StaffCustomerDetailService(new CustomerPiiService(store, protection), audit);
+        service = new StaffCustomerDetailService(new CustomerPiiService(store, protection, CustomerActivationFixture.provider()), audit);
     }
 
     @Test
@@ -189,12 +189,13 @@ class StaffCustomerDetailServiceTest {
     }
 
     private long seed(String fullName, String phone, String email, CustomerStatus status) {
-        CustomerPiiService created = new CustomerPiiService(store, protection);
+        CustomerPiiService created = new CustomerPiiService(store, protection, CustomerActivationFixture.provider());
         return created.create(601L + store.rows.size() + 1, fullName, phone, email, status).getCustomerId();
     }
 
     /** Ghi nhớ số lần lookup; ghi là lỗi chết (chỉ đọc). */
     private static final class RecordingStore implements CustomerProfileStore {
+        @Override public boolean activate(long id) { throw new AssertionError("Read-only PII fixture"); }
         private final java.util.Map<Long, StoredCustomer> rows = new java.util.LinkedHashMap<>();
         private int findByIdCalls;
 

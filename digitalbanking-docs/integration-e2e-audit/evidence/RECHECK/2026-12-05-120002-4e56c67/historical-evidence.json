@@ -1,0 +1,65 @@
+{
+  "scope": "Historical evidence only. 745 current production/build inputs match the VP-25 baseline. Environment outcomes are limited to the original run.",
+  "files": [
+    {
+      "path": "digitalbanking-docs/integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/backend-full-02/summary.json",
+      "sha256": "dc2dd9d0f7a71a8dcc0256f36ce11892ca6cec6dd652b370401bf923fb2731c9",
+      "evidenceKind": "prior VP-25; not a fresh rerun in RECHECK"
+    },
+    {
+      "path": "digitalbanking-docs/integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/backend-full-02/coverage.json",
+      "sha256": "9e5cd806bc9066b61eef7ee4a233d3cd86d1628db7463195939173bbcb984cdc",
+      "evidenceKind": "prior VP-25; not a fresh rerun in RECHECK"
+    },
+    {
+      "path": "digitalbanking-docs/integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/recovery-full-01/result.json",
+      "sha256": "3428bce4e0d998138e8ce9e45520efcd068ec14c058e08a8e99462af9a9a3d84",
+      "evidenceKind": "prior VP-25; not a fresh rerun in RECHECK"
+    },
+    {
+      "path": "digitalbanking-docs/integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/recovery-precommit-01/result.json",
+      "sha256": "e4c25734722df416b2de6465c31759669d919d604473d2789b4c050175bbc382",
+      "evidenceKind": "prior VP-25; not a fresh rerun in RECHECK"
+    },
+    {
+      "path": "digitalbanking-docs/integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/https-dr-02/summary.json",
+      "sha256": "1be258f7478637d6af2a032978fb2f823328dd368c40a929cd29c9fc3cc59286",
+      "evidenceKind": "prior VP-25; not a fresh rerun in RECHECK"
+    },
+    {
+      "path": "digitalbanking-docs/integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/https-dr-02/dr/restore.json",
+      "sha256": "8d27d2f884091dc3b516bf55a795387deabf3d958073947f76d954b6980c2994",
+      "evidenceKind": "prior VP-25; not a fresh rerun in RECHECK"
+    },
+    {
+      "path": "digitalbanking-docs/integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/load-target-02/load.json",
+      "sha256": "6ae7a94b29e6f88c377c6fc7f812fb39ba48b11bb167d51ad98bb8d0c7f76b4f",
+      "evidenceKind": "prior VP-25; not a fresh rerun in RECHECK"
+    },
+    {
+      "path": "digitalbanking-docs/integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/load-target-02/reconciliation.json",
+      "sha256": "96ceb0b55f2bbe99ef85b1af51661d8aeab609cb36255332291f75450fe88418",
+      "evidenceKind": "prior VP-25; not a fresh rerun in RECHECK"
+    },
+    {
+      "path": "digitalbanking-docs/integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/load-mixed-01/load.json",
+      "sha256": "5c006c80cfdc7de9101845bc4fa961e0d93ecc7bf860865ca7b59859cd366c3e",
+      "evidenceKind": "prior VP-25; not a fresh rerun in RECHECK"
+    },
+    {
+      "path": "digitalbanking-docs/integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/load-independent-recount.json",
+      "sha256": "608cba4bfcac755e685e089b82a0e1f48b3fa1bdd515d40c7634c9e327620ee8",
+      "evidenceKind": "prior VP-25; not a fresh rerun in RECHECK"
+    },
+    {
+      "path": "digitalbanking-docs/integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/acceptance-matrix.json",
+      "sha256": "1ea81e64fe3052b6de023aaec5513afb8df61ddced67f03c6597b726fcc92489",
+      "evidenceKind": "prior VP-25; not a fresh rerun in RECHECK"
+    },
+    {
+      "path": "digitalbanking-docs/integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/quality-matrix.json",
+      "sha256": "e5b45a15c0da2ca3c26fd11d58a6e6fcb170212615f663c5b4ff4cff16371750",
+      "evidenceKind": "prior VP-25; not a fresh rerun in RECHECK"
+    }
+  ]
+}

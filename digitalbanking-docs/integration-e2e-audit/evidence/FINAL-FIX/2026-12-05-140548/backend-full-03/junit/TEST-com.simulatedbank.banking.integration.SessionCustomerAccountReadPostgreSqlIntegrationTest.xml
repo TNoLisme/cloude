@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:57:37.485Z" hostname="MacBook-Pro-3.local" time="7.519" originalXmlSha256="868dfdb8e95932fbcc364aa716732a48e779dc68abff39a18153a233cd98d3dc">
+  <testcase name="t01ThroughT03StaffRoleMatrixAndValidationUseProviderState()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.392" />
+  <testcase name="s02InactiveAndMissingMappingsAndStaffHaveDifferentSessionSemantics()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="2.671" />
+  <testcase name="adminWriteDenialsPersistC3AndKeep403WhenAuditFails(CapturedOutput)" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.148" />
+  <testcase name="c02AndC03OwnershipAndTrustedPrincipalCannotBeChangedByRequest(CapturedOutput)" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.146" />
+  <testcase name="s02AndT03CustomerDatabaseFailureFailsClosedAndMfaCanRetry()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="1.173" />
+  <testcase name="c03SyntheticMixedSnapshotIsDeniedByRealServicesBeforeMissingTargetLookup()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.054" />
+  <testcase name="s01AndC01MfaBindsCustomerAndAllSelfReadsUseThatOwner()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="1.528" />
+  <testcase name="a01PostgresAuditAppendFailureKeeps403AndEmitsSafeFallback(CapturedOutput)" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.226" />
+  <testcase name="s03InvalidSessionRoleRevocationAndCsrfRotationTakeEffectOnNextRequest()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="1.178" />
+  </testsuite>

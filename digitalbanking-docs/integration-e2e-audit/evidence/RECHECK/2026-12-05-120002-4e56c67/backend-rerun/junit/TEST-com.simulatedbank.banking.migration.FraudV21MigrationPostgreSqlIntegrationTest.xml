@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.FraudV21MigrationPostgreSqlIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:30:40.891Z" hostname="MacBook-Pro-3.local" time="0.627" originalXmlSha256="4757244556467fb37a7a806d8308e43364bdbff1b9ff1e300a8cbd7068b8df0d">
+  <testcase name="reconcilesDuplicateActiveVersionsAndUpgradesWithoutReplacingManagedRules()" classname="com.simulatedbank.banking.migration.FraudV21MigrationPostgreSqlIntegrationTest" time="0.627" />
+  </testsuite>

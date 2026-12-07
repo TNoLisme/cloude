@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:26:33.583Z" hostname="MacBook-Pro-3.local" time="0.102" originalXmlSha256="28434767f2908bbe9ced286c38f233171a4fb087c879fe7c286d1ee55c525c02">
+  <testcase name="disabledRoleHasNeitherRoleNorPermissionGrants()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.028" />
+  <testcase name="customerCannotAcquireStaffRolesPermissionsOrChecker()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="staffCannotAcquireCustomerRoleOrSelfServicePermissions()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.008" />
+  <testcase name="disabledPermissionIsExcludedWhileOtherActiveGrantsRemain()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.007" />
+  <testcase name="authenticatorUsesFreshDatabaseGrantsNotForgedSecurityContextClaims()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.012" />
+  <testcase name="revokedCheckerPrivilegeIsExcludedAndSnapshotRefreshes()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.007" />
+  <testcase name="crossTypePermissionMappingsDoNotBypassSegregation()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.008" />
+  <testcase name="missingUserAndUserWithoutRolesDefaultDeny()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.006" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.007" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.006" />
+  </testsuite>

@@ -1,0 +1,229 @@
+{
+  "sourceSha": "4e56c6790b5bbbcbb094f1214f13208bc7ceb1b5",
+  "startedAtUtc": "2026-12-05T05:01:11.999528+00:00",
+  "scenarios": [
+    {
+      "scenario": "smoke",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:01:12.005649+00:00",
+      "runner": "vp03/browser.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp03/browser.mjs",
+        "<private-state>",
+        "smoke/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-c8559b20",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 48.655
+    },
+    {
+      "scenario": "auth",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:02:00.780598+00:00",
+      "runner": "vp25/auth.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp25/auth.mjs",
+        "<private-state>",
+        "auth/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-3e2f5abe",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 237.779
+    },
+    {
+      "scenario": "responsive",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:05:58.620839+00:00",
+      "runner": "vp25/responsive.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp25/responsive.mjs",
+        "<private-state>",
+        "responsive/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-b16ee4dd",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 35.504
+    },
+    {
+      "scenario": "transfer",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-05T05:06:34.194524+00:00",
+      "runner": "vp07/browser.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp07/browser.mjs",
+        "<private-state>",
+        "transfer/observations"
+      ],
+      "exitCode": 1,
+      "project": "banking-qa-vp03-d49c4cd1",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 55.113
+    },
+    {
+      "scenario": "cutover",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:07:29.407811+00:00",
+      "runner": "vp12/browser-cutover.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp12/browser-cutover.mjs",
+        "<private-state>",
+        "cutover/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-d8c4d452",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 84.117
+    },
+    {
+      "scenario": "limits",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:08:53.587887+00:00",
+      "runner": "vp13/browser-fet09.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp13/browser-fet09.mjs",
+        "<private-state>",
+        "limits/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-2e4805de",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 92.118
+    },
+    {
+      "scenario": "reads",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T05:10:25.796281+00:00",
+      "runner": "vp14/browser.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp14/browser.mjs",
+        "<private-state>",
+        "reads/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-01fb2c91",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 54.56
+    },
+    {
+      "scenario": "roles",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-05T05:11:20.416286+00:00",
+      "runner": "vp15/browser.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "errorType": "CalledProcessError",
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 10.878
+    },
+    {
+      "scenario": "fraud-boundary",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-05T05:11:31.352706+00:00",
+      "runner": "vp16/browser.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "errorType": "CalledProcessError",
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 10.911
+    },
+    {
+      "scenario": "fraud-review",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-05T05:11:42.327464+00:00",
+      "runner": "vp17/browser.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "errorType": "CalledProcessError",
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 10.807
+    },
+    {
+      "scenario": "audit-denials",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-05T05:11:53.193593+00:00",
+      "runner": "vp18/http-audit.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "errorType": "CalledProcessError",
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 11.108
+    },
+    {
+      "scenario": "audit",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-05T05:12:04.380356+00:00",
+      "runner": "vp19/browser.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "errorType": "CalledProcessError",
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 10.192
+    },
+    {
+      "scenario": "notifications",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-05T05:12:14.641272+00:00",
+      "runner": "vp20/browser.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "errorType": "CalledProcessError",
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 10.865
+    },
+    {
+      "scenario": "contract",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-05T05:12:25.575436+00:00",
+      "runner": "vp21/http-contract.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "errorType": "CalledProcessError",
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 11.236
+    },
+    {
+      "scenario": "lockout",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-05T05:12:36.876410+00:00",
+      "runner": "vp23/lockout.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "errorType": "CalledProcessError",
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 10.749
+    },
+    {
+      "scenario": "admin-denials",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-05T05:12:47.681384+00:00",
+      "runner": "vp25/admin-denials.mjs",
+      "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+      "errorType": "CalledProcessError",
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 10.841
+    }
+  ]
+}

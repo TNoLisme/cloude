@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.out.DurableAdminAuditAdapterTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:27:35.631Z" hostname="MacBook-Pro-3.local" time="0.003" originalXmlSha256="1aea3e358f9b1f95fba0e136b42e814af71e5d443828aebf631993e75b45ac42">
+  <testcase name="c3AbsentWriteIsCountedAsFailureAndNeverThrows()" classname="com.simulatedbank.banking.admin.adapter.out.DurableAdminAuditAdapterTest" time="0.001" />
+  <testcase name="c3FailureIsContainedAndCounted()" classname="com.simulatedbank.banking.admin.adapter.out.DurableAdminAuditAdapterTest" time="0.0" />
+  <testcase name="c2FailurePropagatesSoTheApprovalTransactionRollsBack()" classname="com.simulatedbank.banking.admin.adapter.out.DurableAdminAuditAdapterTest" time="0.001" />
+  <testcase name="c2MapsTheAllowlistedFactIntoTheDurableEvent()" classname="com.simulatedbank.banking.admin.adapter.out.DurableAdminAuditAdapterTest" time="0.001" />
+  <testcase name="c3SuccessRecordsOneBoundedEvent()" classname="com.simulatedbank.banking.admin.adapter.out.DurableAdminAuditAdapterTest" time="0.0" />
+  </testsuite>

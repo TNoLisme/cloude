@@ -1,3 +1,4 @@
+import { assertCredential, deviceHint, nativeAvailable } from "./webauthn";
 import { ApiError, createApiClient, type ApiResponse } from "../api/client";
 import {
   authSchema,
@@ -35,6 +36,11 @@ const blank = (phase: State["phase"]): State => ({
   challenge: null,
 });
 
+function expiryMicros(instant: string) {
+  const microseconds = instant.match(/\.\d{3}(\d{1,3})/)?.[1] ?? "";
+  return Date.parse(instant) * 1_000 + Number(microseconds.padEnd(3, "0"));
+}
+
 /** Memory session primitives; the preview host owns query/router integration. */
 type SessionConfig = {
   baseUrl: string;
@@ -58,6 +64,7 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
   const loginChallengeSchema =
     version === "v1" ? v1ChallengeSchema : challengeSchema;
   let state: State = blank("idle");
+  let nativeAbort: AbortController | undefined;
   let generation = 0;
   let disposed = false;
   let publicAuthCsrf: string | undefined;
@@ -75,6 +82,7 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
     },
   });
   function clear(phase: State["phase"], broadcast = false) {
+    nativeAbort?.abort();
     generation++;
     client.invalidate();
     state = blank(phase);
@@ -153,6 +161,53 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
       throw error;
     }
   }
+  async function loginWithDevice(username: string) {
+    const ref = deviceHint();
+    if (
+      version !== "v1" ||
+      !nativeAvailable() ||
+      !ref ||
+      !/^[a-zA-Z0-9._@-]{1,64}$/.test(username)
+    )
+      throw new Error("WEBAUTHN_UNAVAILABLE");
+    const csrfToken = state.auth?.session.csrfToken;
+    const started = begin(true);
+    publicAuthCsrf = csrfToken;
+    const abort = new AbortController();
+    nativeAbort = abort;
+    try {
+      const options = {
+        method: "POST" as const,
+        csrf: "optional" as const,
+        csrfToken,
+      };
+      const begun = await client.request("/auth/fido/verify", {
+        ...options,
+        body: { username: username.toLowerCase(), deviceRef: ref },
+      });
+      assertCurrent(started);
+      if (begun.status !== 202) throw new ApiError("INVALID_RESPONSE", begun);
+      const proof = await assertCredential(begun.data, abort.signal);
+      assertCurrent(started);
+      const response = await client.request("/auth/fido/verify", {
+        ...options,
+        body: { username: username.toLowerCase(), deviceRef: ref, ...proof },
+      });
+      assertCurrent(started);
+      const data = accept(response);
+      config.sync?.publish();
+      return data;
+    } catch (error) {
+      if (started === generation) {
+        publicAuthCsrf = undefined;
+        emit(blank("error"));
+      }
+      throw error;
+    } finally {
+      abort.abort();
+      if (nativeAbort === abort) nativeAbort = undefined;
+    }
+  }
   async function verifyOtp(input: OtpVerifyRequest) {
     const body = otpSchema.parse(input);
     if (
@@ -193,14 +248,49 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
   }
   async function logout() {
     if (disposed) throw new Error("Session controller has been disposed");
-    const token = state.auth?.session.csrfToken;
+    const auth = state.auth;
     clear("anonymous", true);
     const started = generation;
+    const requestLogout = (csrfToken?: string) =>
+      client.request("/auth/logout", { method: "POST", csrfToken });
+
     try {
-      const response = await client.request("/auth/logout", {
-        method: "POST",
-        csrfToken: token,
-      });
+      let response: ApiResponse<unknown>;
+      try {
+        response = await requestLogout(auth?.session.csrfToken);
+      } catch (error) {
+        assertCurrent(started);
+        if (
+          version !== "v1" ||
+          !auth?.session.csrfToken ||
+          !(error instanceof ApiError) ||
+          error.meta.status !== 403 ||
+          error.code !== "AUTH_FORBIDDEN"
+        )
+          throw error;
+
+        const refreshed = await client.request("/auth/session");
+        assertCurrent(started);
+        const current = sessionSchema.safeParse(refreshed.data);
+        // A second tab may have logged in again. Absolute expiry is immutable
+        // for a session; PostgreSQL can round the login timestamp by 1 µs.
+        if (
+          refreshed.status !== 200 ||
+          !current.success ||
+          current.data.user.userId !== auth.user.userId ||
+          !(
+            Math.abs(
+              expiryMicros(current.data.session.absoluteExpiresAt) -
+                expiryMicros(auth.session.absoluteExpiresAt),
+            ) <= 1
+          ) ||
+          !current.data.session.csrfToken
+        )
+          throw error;
+
+        // Keep the refreshed proof local to this explicit logout.
+        response = await requestLogout(current.data.session.csrfToken);
+      }
       assertCurrent(started);
       if (response.status !== 204)
         throw new ApiError("INVALID_RESPONSE", response);
@@ -215,6 +305,7 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
   return {
     client,
     login,
+    loginWithDevice,
     verifyOtp,
     resendChallenge,
     restartLogin: () => {

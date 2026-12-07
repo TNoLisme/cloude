@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.AdminRateLimitHttpPostgreSqlIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:48:38.713Z" hostname="MacBook-Pro-3.local" time="0.413" originalXmlSha256="57a9184a5d93a238a38519b4fd4b92c6c51b9a6774e3705b0fccf9f3ed05e76a">
+  <testcase name="thirdAdminWriteWithinTheWindowIs429WithRetryAfter(CapturedOutput, JdbcTemplate)" classname="com.simulatedbank.banking.admin.adapter.in.AdminRateLimitHttpPostgreSqlIntegrationTest" time="0.413" />
+  </testsuite>

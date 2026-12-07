@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.LimitCustomerHttpIT" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:11:00.290Z" hostname="MacBook-Pro-3.local" time="0.365" originalXmlSha256="a8d44b2a205d11b179f7c2ece2f461450f3def83716e39a6f87609c2f5d6df8f">
+  <testcase name="readsCommittedUsageWithoutChangingIt()" classname="com.simulatedbank.banking.limit.LimitCustomerHttpIT" time="0.089" />
+  <testcase name="deniesForeignAccountAndInvalidCredentialsOrInput()" classname="com.simulatedbank.banking.limit.LimitCustomerHttpIT" time="0.053" />
+  <testcase name="noAccountOnlyReturnsCustomerScopeAndBusinessDate()" classname="com.simulatedbank.banking.limit.LimitCustomerHttpIT" time="0.025" />
+  <testcase name="pendingAndFutureConfigurationsAreExcludedAndAccountOnlyWorks()" classname="com.simulatedbank.banking.limit.LimitCustomerHttpIT" time="0.034" />
+  <testcase name="emptyConfigReturnsNullEffectiveFieldsWithoutCreatingCounters()" classname="com.simulatedbank.banking.limit.LimitCustomerHttpIT" time="0.042" />
+  <testcase name="effectiveFromInclusiveAndEffectiveToExclusive()" classname="com.simulatedbank.banking.limit.LimitCustomerHttpIT" time="0.032" />
+  <testcase name="selectedAccountUsesEachScopeRemaining()" classname="com.simulatedbank.banking.limit.LimitCustomerHttpIT" time="0.02" />
+  <testcase name="readDoesNotWaitForAnUncommittedUsageRowUpdate()" classname="com.simulatedbank.banking.limit.LimitCustomerHttpIT" time="0.031" />
+  <testcase name="clipsRemainingAndUsesZeroWhenNoAccountCounter()" classname="com.simulatedbank.banking.limit.LimitCustomerHttpIT" time="0.037" />
+  </testsuite>

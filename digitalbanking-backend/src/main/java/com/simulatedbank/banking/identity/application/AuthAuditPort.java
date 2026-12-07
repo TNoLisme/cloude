@@ -7,8 +7,7 @@ import org.springframework.lang.Nullable;
  * C2 (`recordInTransaction`, cùng TX nghiệp vụ, fail-closed) và C3 (`recordStandalone`, best-effort).
  *
  * <p>Tên action khớp catalog: `AUTH_LOGIN_SUCCESS`, `AUTH_LOGIN_FAILED`, `AUTH_ACCOUNT_LOCKED`,
- * `AUTH_SESSION_LOGOUT`. BE-INT-05 ghi Audit bền vững cho challenge Transfer.
- * Các action Identity còn lại dùng security log và metric theo BE-ID-IMP-13.</p>
+ * `AUTH_SESSION_LOGOUT`. Sự kiện dùng schema Audit v1 và fallback C3 của BE-ID-IMP-13.</p>
  */
 public interface AuthAuditPort {
 
@@ -35,16 +34,27 @@ public interface AuthAuditPort {
     /** Sự kiện audit auth; mọi field phải an toàn khi log (không password/hash/token). */
     record AuthAuditEvent(AuthAction action, AuditClass auditClass, @Nullable Long actorUserId,
             @Nullable String anonymousRef, @Nullable String entityId, @Nullable String reasonCode,
-            @Nullable String detail, @Nullable ChallengeStateEvidence challenge) {
+            @Nullable String detail, @Nullable ChallengeStateEvidence challenge, @Nullable String actorRole) {
 
         public AuthAuditEvent(AuthAction action, AuditClass auditClass, Long actorUserId, String anonymousRef,
                 String entityId, String reasonCode, String detail) {
-            this(action, auditClass, actorUserId, anonymousRef, entityId, reasonCode, detail, null);
+            this(action, auditClass, actorUserId, anonymousRef, entityId, reasonCode, detail, null, null);
         }
 
         public AuthAuditEvent withChallenge(ChallengeRepository.ChallengeSnapshot snapshot, String status, int attempts) {
             return new AuthAuditEvent(action, auditClass, actorUserId, anonymousRef, entityId, reasonCode, detail,
-                    new ChallengeStateEvidence(snapshot.challengeRef(), snapshot.purpose(), snapshot.method(), status, attempts));
+                    new ChallengeStateEvidence(snapshot.challengeRef(), snapshot.purpose(), snapshot.method(), status, attempts),
+                    actorRole);
+        }
+
+        public AuthAuditEvent withActorRole(String role) {
+            return new AuthAuditEvent(action, auditClass, actorUserId, anonymousRef, entityId, reasonCode, detail,
+                    challenge, role);
+        }
+
+        public static AuthAuditEvent logout(long userId, long sessionId) {
+            return new AuthAuditEvent(AuthAction.AUTH_SESSION_LOGOUT, AuditClass.C3, userId, null,
+                    Long.toString(sessionId), "SESSION_REVOKED", null);
         }
 
         public static AuthAuditEvent c2(AuthAction action, long actorUserId, @Nullable String reasonCode,

@@ -20,6 +20,8 @@ Bootstrap phân biệt anonymous/session expired với network error. Lỗi AUTH
 
 POST /auth/logout mang CSRF. Khi server xác nhận, clear cache/intent và về login. Nếu mất mạng khi logout, clear local, thông báo server logout chưa được xác nhận và cho thử lại. Lần bootstrap kế tiếp đối chiếu server. Session expiry dùng metadata idle/absolute, server quyết định hiệu lực.
 
+VP-05 xử lý riêng logout v1 khi BE trả `403 AUTH_FORBIDDEN` dù tab đã gửi CSRF của phiên. Controller đọc lại session một lần và thử lại logout nếu actor, thời điểm hết hạn tuyệt đối và context local vẫn khớp phiên cần thu hồi. CSRF mới giữ trong bộ nhớ của lượt logout. UI chỉ báo đã đăng xuất khi nhận 204. Mutation khác vẫn dùng proof hiện hành theo API-CLIENT-01.
+
 Đồng bộ logout/session invalidation đa tab qua event/BroadcastChannel chỉ mang tín hiệu, mỗi tab xóa dữ liệu và kiểm tra session phù hợp. Secret không truyền qua kênh này.
 
 ## FE-AUTH-02 — CSRF và quyền
@@ -99,3 +101,13 @@ Cập nhật18/11/2026: browser17/11 đã hiển thị login và màn phiên chu
 ## M5 / v1 — wiring ngày 28/11/2026
 
 Transfer POST/OTP/resend dùng session cookie do BE quản lý và CSRF hiện hành; 428 TRANSFER_STEP_UP kiểm metadata/schema, OTP verify rồi tiếp tục cùng intent/key/body. Không thêm Bearer, không threshold/rule FE, chưa FIDO/PASSCODE. Key/body/OTP chỉ memory; Web Lock+cờ không dữ liệu trước submit theo GAP-09, dispose giữ cờ đối chiếu khi chưa rõ. DEC-INT-024, management/18; Security handoff riêng docs-common/design/GAP-08-M5-security-review.md, không giả owner ký.
+
+
+## FINAL-2026-12-05 — Native PIN/FIDO và storage exception
+
+Theo DEC-FINAL-001/002, PIN/sinh trắc là user verification của WebAuthn authenticator; FE không tự so PIN và không gửi PIN của OS lên BE. Private key thuộc authenticator, không lưu trong JS/IndexedDB/localStorage. Có thể giữ duy nhất public opaque `deviceRef` UUID ở `db.trusted-credential.v1` để chọn credential trên màn login; không kèm username/userId và không coi đây là proof. Logout không xóa gợi ý public này. Các lệnh enrollment/revoke cần session gần đây ≤5 phút và CSRF; request/attestation/assertion chỉ sống trong memory, hủy/đổi actor/đóng modal phải abort và loại response cũ. Reauth-required 401 đưa về password+OTP; cancel/capability denial giữ fallback, không tự báo thành công.
+
+
+## GO-LIVE — 05/12/2026
+
+GO-LIVE / DEC-GOLIVE-002: policy display v1 cho AUDITOR đọc masked customer exact-ID theo SRS + V31; vẫn STAFF-only và fail-closed với CUSTOMER trộn role. Directory target chỉ Admin, server permission ROLE_MANAGE; query cache keyed actor/cursor và bị xóa khi đổi phiên. Directory metadata không là authority và không persist vào browser storage. Các mô tả Auditor bị chặn profile ở lịch sử trước đây được thay bởi policy này.

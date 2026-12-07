@@ -1,0 +1,24 @@
+{
+  "sourceSha": "07112fff9e87bf929bb7cc09fee6dd400fa910ee",
+  "startedAtUtc": "2026-12-04T18:16:20.585742+00:00",
+  "scenarios": [
+    {
+      "scenario": "admin-denials",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-04T18:16:20.586511+00:00",
+      "runner": "vp25/admin-denials.mjs",
+      "jarSha256": "b7716b3ca73b05e96966db08629e9fc8afdd963395cd2fdae48fa53cbb037e81",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp25/admin-denials.mjs",
+        "<private-state>",
+        "admin-denials/observations"
+      ],
+      "exitCode": 1,
+      "project": "banking-qa-vp03-9d25028d",
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 28.36
+    }
+  ]
+}

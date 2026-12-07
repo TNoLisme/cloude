@@ -55,3 +55,10 @@ Có thể giao nhóm theo mẫu sau.
 Gate BE đã phục hồi **2.439/2.439 Pass**,0 Fail/Error/Skip; FE check252/252 Pass.
 [Kết quả trong folder được giao](<vu phuong/VP-02-RESULT.md>) giữ cả các lượt Fail trước đó và giới hạn điều tra Admin.
 Đây là kết quả task VP-02, không thay trạng thái nghiệm thu các nhóm E2E/VP còn lại.
+
+
+## GO-LIVE final — frozen application f06c50a
+
+Gate kỹ thuật ngoài cloud/AI đạt trên frozen application f06c50a: backend2520/2520,line coverage90.35%/branch72.88%;frontend6gate286/286;16/16original journeys;FIDO/default/hold15checks,CCCD/Account9checks;axe15states0violations,native200%/keyboard/focus với bounds và stable CDP surfaces;slow Notification50SENT/0FAILED;recovery full+precommit,HTTPS/DR và20RPS600s+mixed/reconciliation đạt. All/prod FE audit0,127JAR libs0OSV advisory. Các Should hoãn chỉ theo DEC-GOLIVE-006; không giảm Must.
+
+Kết quả hiện hành: [digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/run.md](evidence/GO-LIVE/2026-12-05-163222/run.md). Đây là kết luận kỹ thuật Single-bank/Core Simulated/synthetic, không human sign-off, cloud/AI acceptance hoặc actual deployment. Các báo cáo NO-GO/Blocked cũ giữ nguyên theo revision và được thay bằng matrix/evidence mới trong phạm vi đã xử lý.

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.account.adapter.in.AdminCustomerAccountsControllerPostgreSqlIntegrationTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:10:26.638Z" hostname="MacBook-Pro-3.local" time="0.455" originalXmlSha256="9e578fa439f05e92492491ebce108b056cf53b23769e3da31891d47a8118f86b">
+  <testcase name="staffListReturnsOnlyTheTargetCustomerAccountsWithTheExactMaskedContract()" classname="com.simulatedbank.banking.account.adapter.in.AdminCustomerAccountsControllerPostgreSqlIntegrationTest" time="0.067" />
+  <testcase name="theEndpointIsReadOnly()" classname="com.simulatedbank.banking.account.adapter.in.AdminCustomerAccountsControllerPostgreSqlIntegrationTest" time="0.035" />
+  <testcase name="anonymousCallerIsRejected()" classname="com.simulatedbank.banking.account.adapter.in.AdminCustomerAccountsControllerPostgreSqlIntegrationTest" time="0.015" />
+  <testcase name="unknownCustomerIsNotFoundInsteadOfAnEmptyPage()" classname="com.simulatedbank.banking.account.adapter.in.AdminCustomerAccountsControllerPostgreSqlIntegrationTest" time="0.019" />
+  <testcase name="auditorMayReadUnderTheApprovedAccountReadPermission()" classname="com.simulatedbank.banking.account.adapter.in.AdminCustomerAccountsControllerPostgreSqlIntegrationTest" time="0.026" />
+  <testcase name="staffListAppliesTheOptionalStatusFilter()" classname="com.simulatedbank.banking.account.adapter.in.AdminCustomerAccountsControllerPostgreSqlIntegrationTest" time="0.032" />
+  <testcase name="staffWithoutAccountReadIsForbidden()" classname="com.simulatedbank.banking.account.adapter.in.AdminCustomerAccountsControllerPostgreSqlIntegrationTest" time="0.03" />
+  <testcase name="targetCustomerIdIsBoundByThePathAndNeverFallsBackToTheActorIdentity()" classname="com.simulatedbank.banking.account.adapter.in.AdminCustomerAccountsControllerPostgreSqlIntegrationTest" time="0.043" />
+  <testcase name="customerWithOnlySelfReadIsForbidden()" classname="com.simulatedbank.banking.account.adapter.in.AdminCustomerAccountsControllerPostgreSqlIntegrationTest" time="0.029" />
+  <testcase name="unknownStatusFilterIsValidationErrorBeforePersistence()" classname="com.simulatedbank.banking.account.adapter.in.AdminCustomerAccountsControllerPostgreSqlIntegrationTest" time="0.042" />
+  <testcase name="knownCustomerWithoutAccountsYieldsAnEmptyPage()" classname="com.simulatedbank.banking.account.adapter.in.AdminCustomerAccountsControllerPostgreSqlIntegrationTest" time="0.036" />
+  <testcase name="invalidCustomerIdIsValidationErrorBeforePersistence()" classname="com.simulatedbank.banking.account.adapter.in.AdminCustomerAccountsControllerPostgreSqlIntegrationTest" time="0.073" />
+  </testsuite>

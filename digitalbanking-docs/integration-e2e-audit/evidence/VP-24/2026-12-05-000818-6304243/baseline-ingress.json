@@ -1,0 +1,47 @@
+{
+  "/login": {
+    "status": 200,
+    "headers": {
+      "Server": "nginx/1.28.3",
+      "Date": "Fri, 04 Dec 2026 17:09:36 GMT",
+      "Content-Type": "text/html",
+      "Content-Length": "460",
+      "Last-Modified": "Fri, 04 Dec 2026 17:08:22 GMT",
+      "Connection": "close",
+      "ETag": "\"6b12f386-1cc\"",
+      "Strict-Transport-Security": "max-age=31536000",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  "/api/v1/auth/session": {
+    "status": 401,
+    "headers": {
+      "Server": "nginx/1.28.3",
+      "Date": "Fri, 04 Dec 2026 17:09:36 GMT",
+      "Content-Type": "application/problem+json;charset=UTF-8",
+      "Content-Length": "363",
+      "Connection": "close",
+      "Cache-Control": "no-store",
+      "Pragma": "no-cache",
+      "Expires": "0",
+      "Content-Security-Policy": "frame-ancestors 'none'",
+      "X-Correlation-ID": "789108a2-976c-4ef8-bd36-d94d1ebef51d",
+      "X-Request-ID": "0c20afcc-5fdd-4436-80e1-c4c323abaa26",
+      "Vary": "Origin",
+      "WWW-Authenticate": "Bearer realm=\"digital-banking\"",
+      "X-XSS-Protection": "0",
+      "Strict-Transport-Security": "max-age=31536000",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer"
+    }
+  },
+  "cbcAccepted": [
+    "ECDHE-RSA-AES128-SHA256",
+    "TLSv1.2",
+    128
+  ]
+}

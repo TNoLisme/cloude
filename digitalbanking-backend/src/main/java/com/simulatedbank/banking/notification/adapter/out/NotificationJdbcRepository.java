@@ -112,11 +112,24 @@ public class NotificationJdbcRepository implements NotificationPersistencePort {
         return jdbc.query(sql, new NotificationRowMapper(), leaseSeconds, leaseSeconds, claimToken, batchSize);
     }
 
+    @Override
+    public boolean renewActiveClaim(long notificationId, String claimToken, Duration leaseDuration) {
+        return jdbc.update("""
+                UPDATE banking.notification
+                SET locked_until = clock_timestamp() + (? * interval '1 second'),
+                    updated_at = clock_timestamp()
+                WHERE notification_id = ? AND status = 'RETRYING'
+                    AND claim_token = ? AND locked_until > clock_timestamp()
+                """, leaseDuration.toSeconds(), notificationId, claimToken) == 1;
+    }
+
     public boolean markSent(long notificationId, String claimToken, Instant sentAt) {
         String sql = """
                 UPDATE banking.notification
                 SET status = 'SENT',
                     sent_at = ?,
+                    next_retry_at = NULL,
+                    failure_code = NULL,
                     claim_token = NULL,
                     locked_until = NULL,
                     updated_at = clock_timestamp()

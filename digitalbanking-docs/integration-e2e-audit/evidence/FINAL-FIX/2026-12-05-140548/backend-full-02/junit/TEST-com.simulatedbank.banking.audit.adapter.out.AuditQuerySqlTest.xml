@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.audit.adapter.out.AuditQuerySqlTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:27:45.736Z" hostname="MacBook-Pro-3.local" time="0.003" originalXmlSha256="03fe304f8b038514ac9d1162aabcbda21d38215bd5397aa471225d12d700cdaa">
+  <testcase name="buildsAscendingOrderWithoutAcceptingRawSortText()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQuerySqlTest" time="0.002" />
+  <testcase name="validateHashRejectsAbnormalOrCorruptedHashWithoutSilentNormalization()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQuerySqlTest" time="0.001" />
+  <testcase name="validateHashReturnsExactValidLowercaseHashWithoutMutation()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQuerySqlTest" time="0.0" />
+  <testcase name="buildsDescendingOrderWithIdTieBreakAndBoundedLimit()" classname="com.simulatedbank.banking.audit.adapter.out.AuditQuerySqlTest" time="0.0" />
+  </testsuite>

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-05T07:45:22.292Z" hostname="MacBook-Pro-3.local" time="10.238" originalXmlSha256="4f09974f9f0f92784c3daa0a974ecb919f582daeaf319f72d5ec6f1d889bb2da">
+  <testcase name="mapsProvisionedMaterialAndLifecycleWithoutTreatingMetadataAsProof()" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.026" />
+  <testcase name="allAdapterMethodsRequireCallerTransaction()" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="concurrentFailuresNeverExceedMaximumAttempts()" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.038" />
+  <testcase name="rowLocksRefreshStaleManagedDeviceCeremonyAndUserProjections()" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.043" />
+  <testcase name="unsignedCounterBoundsAreEnforcedByDatabaseAndZeroRemainsValid()" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.043" />
+  <testcase name="consumptionRemainsExistingRepositoryConcernAndCannotBeExpiredOrReverified()" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.033" />
+  <testcase name="legacyDeviceWithCredentialIdentifierDoesNotGainVerificationMaterial()" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.031" />
+  <testcase name="forwardMigrationPreservesV2RowsWithoutInventingVerificationMaterial()" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.397" />
+  <testcase name="separateCeremoniesSerializeOnDeviceCounterAcrossInstances()" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.092" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.02" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.018" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.022" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.019" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.023" />
+  <testcase name="concurrentIndependentAdaptersVerifySameCeremonyOnlyOnce()" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.061" />
+  <testcase name="maxAttemptsAtomicallyLocksWithoutOverflowOrLaterVerification()" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.027" />
+  <testcase name="verificationAndCounterAreDurableAcrossIndependentAdaptersAndRollBackTogether()" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.04" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="3.107" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="3.086" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="3.058" />
+  <testcase name="createsRandomBoundLoginCeremoniesWithNullableLegacyNonce()" classname="com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest" time="0.027" />
+  </testsuite>

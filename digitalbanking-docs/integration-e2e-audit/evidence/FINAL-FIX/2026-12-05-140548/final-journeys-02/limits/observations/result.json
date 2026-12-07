@@ -1,0 +1,138 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-a8ba907c",
+    "sourceSha": "af35c5d3deac7036e04ffb38d149b8197a689e1c",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "1473bda6bd05fb67d2e228f42d6be91f427f5806d295d191a0b2aa09efe8ab50",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true,
+    "trustedDevices": false
+  },
+  "chrome": "158.0.8127.108",
+  "checks": [
+    {
+      "actor": "qa-maker",
+      "path": "/admin/limits",
+      "status": 201,
+      "approvalId": "1",
+      "approvalStatus": "PENDING",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "bcde2d11-1300-403e-a4b7-26faad323819"
+    },
+    {
+      "actor": "qa-auditor",
+      "blockedAction": "approve",
+      "status": 403
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/admin/limits/1/approve",
+      "status": 200,
+      "approvalId": "1",
+      "approvalStatus": "APPLIED",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "22172a13-69a2-4d29-ae63-6e8b5caf6586"
+    },
+    {
+      "actor": "qa-maker",
+      "path": "/admin/limits",
+      "status": 201,
+      "approvalId": "2",
+      "approvalStatus": "PENDING",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "e2a65f0f-352b-4e07-a70d-e21bf69e57f7"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/admin/limits/2/approve",
+      "status": 200,
+      "approvalId": "2",
+      "approvalStatus": "REJECTED",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "d2537fe4-a751-48e7-855c-37dbf17bb839"
+    }
+  ],
+  "status": "PASS",
+  "phase": "checker reject",
+  "limits": {
+    "initial": [
+      {
+        "limitId": "1",
+        "scope": "CUSTOMER",
+        "accountId": null,
+        "perTransactionLimit": "20000000.00",
+        "dailyLimit": "50000000.00",
+        "currency": "VND",
+        "usedToday": "0.00",
+        "remainingDaily": "50000000.00",
+        "effectiveFrom": "2026-12-05T08:10:30.926995Z",
+        "effectiveTo": null,
+        "version": 1
+      }
+    ],
+    "before": [
+      {
+        "limitId": "1",
+        "scope": "CUSTOMER",
+        "accountId": null,
+        "perTransactionLimit": "20000000.00",
+        "dailyLimit": "50000000.00",
+        "currency": "VND",
+        "usedToday": "0.00",
+        "remainingDaily": "50000000.00",
+        "effectiveFrom": "2026-12-05T08:10:30.926995Z",
+        "effectiveTo": "2026-12-05T08:11:24.004Z",
+        "version": 1
+      }
+    ],
+    "after": [
+      {
+        "limitId": "3",
+        "scope": "CUSTOMER",
+        "accountId": null,
+        "perTransactionLimit": "5000000.00",
+        "dailyLimit": "20000000.00",
+        "currency": "VND",
+        "usedToday": "0.00",
+        "remainingDaily": "20000000.00",
+        "effectiveFrom": "2026-12-05T08:11:24.004Z",
+        "effectiveTo": null,
+        "version": 2
+      }
+    ],
+    "final": [
+      {
+        "limitId": "3",
+        "scope": "CUSTOMER",
+        "accountId": null,
+        "perTransactionLimit": "5000000.00",
+        "dailyLimit": "20000000.00",
+        "currency": "VND",
+        "usedToday": "0.00",
+        "remainingDaily": "20000000.00",
+        "effectiveFrom": "2026-12-05T08:11:24.004Z",
+        "effectiveTo": null,
+        "version": 2
+      }
+    ]
+  },
+  "cutover": {
+    "requested": "2026-12-05T08:11:24.004Z",
+    "approved": "2026-12-05T08:11:24.004Z",
+    "beforeRead": "2026-12-05T08:10:43.145495211Z",
+    "afterRead": "2026-12-05T08:11:25.471171259Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "probeEvidence": "slow-notification/result.json",
+  "observed": "Direct worker.processBatch(50): 40 SENT, 10 FAILED, 10 never called the healthy slow delivery port",
+  "productionCaller": "NotificationConfiguration.OutboxPoller.poll iterates worker.processBatch(1), up to configured batchSize per poll",
+  "scopeConclusion": "Confirmed defect in worker batch API. Existing scheduled production caller avoids multi-row claims. This reproduction does not establish 10/50 lost messages through the default scheduled HTTP SMS path. Keep separate from canonical browser/API notification results.",
+  "owner": "Notification/VP-20 review of worker batch API and caller scope",
+  "files": {
+    "worker": {
+      "path": "digitalbanking-backend/src/main/java/com/simulatedbank/banking/notification/application/NotificationOutboxWorker.java",
+      "sha256": "6d7b019ad8cd2437a93e295742ad41a97934c13264bdc2ff60ec852ad32d0853"
+    },
+    "repository": {
+      "path": "digitalbanking-backend/src/main/java/com/simulatedbank/banking/notification/adapter/out/NotificationJdbcRepository.java",
+      "sha256": "49afb96f7c5f98a4653624cb0317d2d27eb8cb2e77af5f12b829bf2b30f88ae3"
+    },
+    "poller": {
+      "path": "digitalbanking-backend/src/main/java/com/simulatedbank/banking/notification/configuration/NotificationConfiguration.java",
+      "sha256": "8357b35f0e556fb824e869cc6f3186a46bdb0302ec2113c87c09a1e701e4a7fd"
+    }
+  }
+}

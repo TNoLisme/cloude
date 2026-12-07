@@ -1,0 +1,11 @@
+{
+  "base": "4e56c6790b5bbbcbb094f1214f13208bc7ceb1b5",
+  "packagedScope": "Base application plus Admin C3 patch; later default/credential/retention sources are not part of this packaged run",
+  "files": {
+    "digitalbanking-backend/src/main/java/com/simulatedbank/banking/common/config/SecurityAccessDeniedAuditor.java": "dd6a8a6c546d05961a24239114da6aa968870eddad19d991fafe5af03164c914",
+    "digitalbanking-backend/src/test/java/com/simulatedbank/banking/common/config/SecurityAccessDeniedAuditorTest.java": "d2fc1ac90fa4aca75e556b7430e0da8a9bc7f93e7e3a96fe874b837584dd341b",
+    "digitalbanking-backend/src/test/java/com/simulatedbank/banking/integration/SessionCustomerAccountReadPostgreSqlIntegrationTest.java": "3d5729a16c062f2f7a0fff8de78c05cacad9a341ec3c4c2c4863aa6bb6ed3e2e",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp19/browser.mjs": "91b81dc10152bd5d73ac7f96a8e582519d1d6e2d7584e91ff4448001c2d519fe"
+  },
+  "review": "Correctness/RBAC/transaction boundary/privacy/complexity reviewed; unit red-green, PostgreSQL writer fault and packaged HTTP/browser checks passed"
+}

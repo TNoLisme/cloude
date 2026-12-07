@@ -1,0 +1,256 @@
+{
+  "startedAt": "2026-12-05T14:27:15.612190+00:00",
+  "assertions": [
+    {
+      "id": "Durable T1 before JVM kill startup",
+      "status": "Pass"
+    },
+    {
+      "id": "One balanced pair 1",
+      "status": "Pass"
+    },
+    {
+      "id": "Conserved available_balance 1",
+      "status": "Pass"
+    },
+    {
+      "id": "Conserved ledger_balance 1",
+      "status": "Pass"
+    },
+    {
+      "id": "C1 exactly once 1",
+      "status": "Pass"
+    },
+    {
+      "id": "One recovery claim across two processes",
+      "status": "Pass"
+    },
+    {
+      "id": "Replay startup",
+      "status": "Pass"
+    },
+    {
+      "id": "Durable T1 before JVM kill periodic",
+      "status": "Pass"
+    },
+    {
+      "id": "One balanced pair 2",
+      "status": "Pass"
+    },
+    {
+      "id": "Conserved available_balance 2",
+      "status": "Pass"
+    },
+    {
+      "id": "Conserved ledger_balance 2",
+      "status": "Pass"
+    },
+    {
+      "id": "C1 exactly once 2",
+      "status": "Pass"
+    },
+    {
+      "id": "Periodic scheduler claimed once",
+      "status": "Pass"
+    },
+    {
+      "id": "Replay periodic",
+      "status": "Pass"
+    },
+    {
+      "id": "Claim committed before uncommitted T2",
+      "status": "Pass"
+    },
+    {
+      "id": "No partial money or ledger 3",
+      "status": "Pass"
+    },
+    {
+      "id": "No partial money or ledger 3",
+      "status": "Pass"
+    },
+    {
+      "id": "Stale process cannot terminalize",
+      "status": "Pass"
+    },
+    {
+      "id": "Replay stale",
+      "status": "Pass"
+    },
+    {
+      "id": "Fixture durable T1 missing",
+      "status": "Pass"
+    },
+    {
+      "id": "Fixture durable T1 mismatch",
+      "status": "Pass"
+    },
+    {
+      "id": "No partial money or ledger 4",
+      "status": "Pass"
+    },
+    {
+      "id": "Replay missing",
+      "status": "Pass"
+    },
+    {
+      "id": "No partial money or ledger 5",
+      "status": "Pass"
+    },
+    {
+      "id": "Replay mismatch",
+      "status": "Pass"
+    },
+    {
+      "id": "Fixture durable T1 readerror",
+      "status": "Pass"
+    },
+    {
+      "id": "No partial money or ledger 6",
+      "status": "Pass"
+    },
+    {
+      "id": "Replay readerror",
+      "status": "Pass"
+    },
+    {
+      "id": "Lost response exact terminal replay after process restart",
+      "status": "Pass"
+    },
+    {
+      "id": "Browser post-restart recovery flow",
+      "status": "Pass"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-05T14:27:32.472443+00:00",
+      "event": "QA_A_HEALTHY",
+      "runtime": {
+        "project": "banking-qa-vp09-ee8a5f1e",
+        "sourceSha": "46ec2559f8759b62b7a2f58f78bf27cde913edf5",
+        "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+        "ports": {
+          "backendA": 18190,
+          "backendB": 18192,
+          "postgres": 15534,
+          "sms": 18191,
+          "proxy": 18193,
+          "frontend": 5189
+        },
+        "imageId": "sha256:fe91b490ea17ac22e8126c1d6b5a94a836431c8dfdc71cae3840f879523f9d64"
+      }
+    },
+    {
+      "at": "2026-12-05T14:27:33.548509+00:00",
+      "event": "KILL_AFTER_T1",
+      "case": "startup",
+      "container": "banking-qa-vp09-ee8a5f1e-backend-1",
+      "transfer": 1
+    },
+    {
+      "at": "2026-12-05T14:27:33.892341+00:00",
+      "event": "BOOT_TWO_JVMS",
+      "containers": [
+        "banking-qa-vp09-ee8a5f1e-backend-1",
+        "banking-qa-vp09-ee8a5f1e-backend-b"
+      ]
+    },
+    {
+      "at": "2026-12-05T14:27:45.725283+00:00",
+      "event": "SCHEDULER_TERMINAL",
+      "correlation": "vp09-startup-dbdd409f3a",
+      "status": "COMPLETED"
+    },
+    {
+      "at": "2026-12-05T14:27:46.171034+00:00",
+      "event": "KILL_AFTER_T1",
+      "case": "periodic",
+      "container": "banking-qa-vp09-ee8a5f1e-backend-1",
+      "transfer": 2
+    },
+    {
+      "at": "2026-12-05T14:27:46.540561+00:00",
+      "event": "WAIT_REAL_PERIODIC_SCAN",
+      "container": "banking-qa-vp09-ee8a5f1e-backend-b"
+    },
+    {
+      "at": "2026-12-05T14:28:45.291458+00:00",
+      "event": "SCHEDULER_TERMINAL",
+      "correlation": "vp09-periodic-48fe07c1d0",
+      "status": "COMPLETED"
+    },
+    {
+      "at": "2026-12-05T14:28:53.458580+00:00",
+      "event": "JVM_PAUSED_BEFORE_T2_COMMIT",
+      "backendPid": 528
+    },
+    {
+      "at": "2026-12-05T14:28:53.494265+00:00",
+      "event": "T2_CONNECTION_TERMINATED_WHILE_JVM_PAUSED"
+    },
+    {
+      "at": "2026-12-05T14:31:45.359096+00:00",
+      "event": "B_QUARANTINED_EXPIRED_LEASE",
+      "transfer": 3
+    },
+    {
+      "at": "2026-12-05T14:31:45.486197+00:00",
+      "event": "STALE_JVM_RESUMED"
+    },
+    {
+      "at": "2026-12-05T14:32:45.447692+00:00",
+      "event": "UNSAFE_EVIDENCE_QUARANTINED",
+      "case": "missing"
+    },
+    {
+      "at": "2026-12-05T14:32:45.556557+00:00",
+      "event": "UNSAFE_EVIDENCE_QUARANTINED",
+      "case": "mismatch"
+    },
+    {
+      "at": "2026-12-05T14:33:45.418660+00:00",
+      "event": "READ_ERROR_FAIL_CLOSED"
+    },
+    {
+      "at": "2026-12-05T14:33:49.264282+00:00",
+      "event": "201_COMMITTED_BEFORE_RESPONSE_DROP",
+      "reference": "TXN95770156IZL4YMGZI8P2"
+    },
+    {
+      "at": "2026-12-05T14:33:49.597568+00:00",
+      "event": "JVM_KILLED_AFTER_COMMIT_BEFORE_PROXY_RESPONSE"
+    },
+    {
+      "at": "2026-12-05T14:33:58.475203+00:00",
+      "event": "RESTARTED_AND_REPLAYED_ORIGINAL_INTENT"
+    },
+    {
+      "at": "2026-12-05T14:33:59.383580+00:00",
+      "event": "BROWSER_RECOVERY_COMPLETE"
+    }
+  ],
+  "status": "Completed",
+  "mode": "full",
+  "fixtureResponses": [
+    {
+      "correlation": "vp09-missing-d19976e361",
+      "http": 503,
+      "code": "SERVICE_UNAVAILABLE",
+      "durableT1": true
+    },
+    {
+      "correlation": "vp09-mismatch-bbb97c6ce1",
+      "http": 503,
+      "code": "SERVICE_UNAVAILABLE",
+      "durableT1": true
+    },
+    {
+      "correlation": "vp09-readerror-e00a38ba6d",
+      "http": 503,
+      "code": "SERVICE_UNAVAILABLE",
+      "durableT1": true
+    }
+  ],
+  "cleanup": "Task containers stopped; private volume retained"
+}

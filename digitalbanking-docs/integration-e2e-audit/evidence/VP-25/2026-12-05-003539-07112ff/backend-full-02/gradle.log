@@ -1,0 +1,12 @@
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :resolveMainClassName
+> Task :bootJar
+> Task :compileTestJava
+> Task :processTestResources
+> Task :testClasses
+> Task :test
+> Task :jacocoTestReport
+> Task :check
+BUILD SUCCESSFUL in 15m 31s

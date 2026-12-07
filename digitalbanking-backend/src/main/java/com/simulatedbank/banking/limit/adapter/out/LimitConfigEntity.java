@@ -24,7 +24,7 @@ class LimitConfigEntity {
     @Column(name = "effective_to") private Instant effectiveTo;
     @Enumerated(EnumType.STRING) @Column(nullable = false) private Status status;
     @Column(nullable = false) private int version;
-    @Column(name = "created_by", nullable = false) private long createdBy;
+    @Column(name = "created_by") private Long createdBy;
     @Column(name = "approved_by") private Long approvedBy;
     @Column(name = "approval_id") private Long approvalId;
     @Column(name = "created_at") private Instant createdAt;

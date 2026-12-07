@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.application.StepUpAmountPolicyTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:13:22.606Z" hostname="MacBook-Pro-3.local" time="0.001" originalXmlSha256="875c39aa11b2d2a2d66dc65b0102d053b8f0095305e66f2f8d6431d59b45a1ec">
+  <testcase name="invalidSnapshotsOrMissingConfigurationFailClosed()" classname="com.simulatedbank.banking.transfer.application.StepUpAmountPolicyTest" time="0.001" />
+  <testcase name="projectedDailyBoundaryIsExclusiveAndIncludesPendingAndCurrent()" classname="com.simulatedbank.banking.transfer.application.StepUpAmountPolicyTest" time="0.0" />
+  <testcase name="singleAmountBoundaryIsInclusive()" classname="com.simulatedbank.banking.transfer.application.StepUpAmountPolicyTest" time="0.0" />
+  <testcase name="exactDecimalArithmeticAndConfiguredThresholdsAreUsed()" classname="com.simulatedbank.banking.transfer.application.StepUpAmountPolicyTest" time="0.0" />
+  </testsuite>

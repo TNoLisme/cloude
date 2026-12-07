@@ -1,5 +1,6 @@
 import { ApiError, type ApiClient } from "../../../shared/api/client";
 import type { operations } from "../../../shared/api/generated/openapi";
+import { auditFilterKeys, type AppliedAuditFilters } from "./audit-filters";
 
 type ExportQuery = NonNullable<
   operations["exportAudit"]["parameters"]["query"]
@@ -16,6 +17,7 @@ export async function exportAudit(
   client: ApiClient,
   options: {
     reference: string;
+    filters?: AppliedAuditFilters;
     format: AuditExportFormat;
     maxRows: number;
     signal: AbortSignal;
@@ -31,6 +33,10 @@ export async function exportAudit(
 
   const query = new URLSearchParams({ format, maxRows: String(maxRows) });
   if (reference) query.set("reference", reference);
+  for (const key of auditFilterKeys) {
+    const value = options.filters?.[key];
+    if (value) query.set(key, value);
+  }
   const { contentType, extension } = formats[format];
   const response = await client.download("/audit/export", {
     query,

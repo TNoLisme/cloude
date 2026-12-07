@@ -1,0 +1,427 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-690af74e",
+    "sourceSha": "f698ddcc72a1eeb652fca51ab5ece52fea61bdb9",
+    "image": "banking-audit-group00-backend:c1092cc",
+    "jarSha256": "496bd99a5cfebdd2079e0d338c8ff4319e960b044b5b5efa25b5bf84fd23f615",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true
+  },
+  "phase": "audit writer faults",
+  "status": "PASS",
+  "checks": [
+    {
+      "label": "login qa-sender",
+      "correlation": "9aae81a3-9bfe-4884-b840-808caefc020d",
+      "status": 200,
+      "events": [
+        {
+          "action": "AUTH_LOGIN_SUCCESS",
+          "reason": "AUTHENTICATED",
+          "auditId": "2",
+          "outcome": "SUCCESS",
+          "entityId": "9000000000000011",
+          "actorRole": "CUSTOMER",
+          "actorType": "USER",
+          "entityType": "APP_USER"
+        }
+      ]
+    },
+    {
+      "label": "login qa-maker",
+      "correlation": "cbb158d2-3f39-441b-a6dc-54f0b9aca1be",
+      "status": 200,
+      "events": [
+        {
+          "action": "AUTH_LOGIN_SUCCESS",
+          "reason": "AUTHENTICATED",
+          "auditId": "4",
+          "outcome": "SUCCESS",
+          "entityId": "9000000000000021",
+          "actorRole": "OPERATIONS",
+          "actorType": "USER",
+          "entityType": "APP_USER"
+        }
+      ]
+    },
+    {
+      "label": "login qa-admin",
+      "correlation": "5f620ac7-0147-4f97-ac03-9989566407c2",
+      "status": 200,
+      "events": [
+        {
+          "action": "AUTH_LOGIN_SUCCESS",
+          "reason": "AUTHENTICATED",
+          "auditId": "6",
+          "outcome": "SUCCESS",
+          "entityId": "9000000000000022",
+          "actorRole": "ADMIN",
+          "actorType": "USER",
+          "entityType": "APP_USER"
+        }
+      ]
+    },
+    {
+      "label": "login qa-auditor",
+      "correlation": "bc5086d5-1168-4cdf-a41e-08c13bce154d",
+      "status": 200,
+      "events": [
+        {
+          "action": "AUTH_LOGIN_SUCCESS",
+          "reason": "AUTHENTICATED",
+          "auditId": "8",
+          "outcome": "SUCCESS",
+          "entityId": "9000000000000024",
+          "actorRole": "AUDITOR",
+          "actorType": "USER",
+          "entityType": "APP_USER"
+        }
+      ]
+    },
+    {
+      "label": "/limits",
+      "correlation": "9689f5c4-f254-4f3e-9f21-7fe486ffdddc",
+      "status": 403,
+      "events": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "reason": "AUTH_FORBIDDEN",
+          "auditId": "9",
+          "outcome": "REJECTED",
+          "entityId": "UNKNOWN",
+          "actorRole": "OPERATIONS",
+          "actorType": "USER",
+          "entityType": "LIMIT_CONFIG"
+        }
+      ]
+    },
+    {
+      "label": "/limits?accountId=2",
+      "correlation": "96604f6f-69f1-4609-858c-c96cc30d58fa",
+      "status": 403,
+      "events": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "reason": "ACCOUNT_SCOPE",
+          "auditId": "10",
+          "outcome": "REJECTED",
+          "entityId": "2",
+          "actorRole": "CUSTOMER",
+          "actorType": "USER",
+          "entityType": "ACCOUNT"
+        }
+      ]
+    },
+    {
+      "label": "/admin/approvals",
+      "correlation": "2692acc0-26b4-4efa-8a10-22d47ef01582",
+      "status": 403,
+      "events": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "reason": "AUTH_FORBIDDEN",
+          "auditId": "11",
+          "outcome": "REJECTED",
+          "entityId": "UNKNOWN",
+          "actorRole": "AUDITOR",
+          "actorType": "USER",
+          "entityType": "APPROVAL_REQUEST"
+        }
+      ]
+    },
+    {
+      "label": "/admin/approvals/99999",
+      "correlation": "817646e1-13ca-411e-8893-e5b0c9bbeac4",
+      "status": 403,
+      "events": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "reason": "AUTH_FORBIDDEN",
+          "auditId": "12",
+          "outcome": "REJECTED",
+          "entityId": "99999",
+          "actorRole": "AUDITOR",
+          "actorType": "USER",
+          "entityType": "APPROVAL_REQUEST"
+        }
+      ]
+    },
+    {
+      "label": "/fraud-flags",
+      "correlation": "0b474786-7dd1-4d1d-998c-546cf2dd1e2e",
+      "status": 403,
+      "events": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "reason": "AUTH_FORBIDDEN",
+          "auditId": "13",
+          "outcome": "REJECTED",
+          "entityId": "UNKNOWN",
+          "actorRole": "CUSTOMER",
+          "actorType": "USER",
+          "entityType": "FRAUD_FLAG"
+        }
+      ]
+    },
+    {
+      "label": "/fraud-flags/99999/review",
+      "correlation": "f6f1de0f-0c1e-4bf2-8545-1de317786866",
+      "status": 403,
+      "events": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "reason": "AUTH_FORBIDDEN",
+          "auditId": "14",
+          "outcome": "REJECTED",
+          "entityId": "99999",
+          "actorRole": "AUDITOR",
+          "actorType": "USER",
+          "entityType": "FRAUD_FLAG"
+        }
+      ]
+    },
+    {
+      "label": "/fraud-flags/99999/review",
+      "correlation": "bcdb471b-d55b-4e89-843c-adda12e0bca2",
+      "status": 403,
+      "events": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "reason": "AUTH_FORBIDDEN",
+          "auditId": "15",
+          "outcome": "REJECTED",
+          "entityId": "99999",
+          "actorRole": "ADMIN",
+          "actorType": "USER",
+          "entityType": "FRAUD_FLAG"
+        }
+      ]
+    },
+    {
+      "label": "/audit",
+      "correlation": "a5a7b91d-db40-49d4-86b4-72a81fd925ec",
+      "status": 403,
+      "events": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "reason": "AUTH_FORBIDDEN",
+          "auditId": "16",
+          "outcome": "REJECTED",
+          "entityId": "UNKNOWN",
+          "actorRole": "CUSTOMER",
+          "actorType": "USER",
+          "entityType": "AUDIT_LOG"
+        }
+      ]
+    },
+    {
+      "label": "/audit/99999",
+      "correlation": "4a7fd4c1-f996-4dea-bb78-c5979e38ca33",
+      "status": 403,
+      "events": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "reason": "AUTH_FORBIDDEN",
+          "auditId": "17",
+          "outcome": "REJECTED",
+          "entityId": "99999",
+          "actorRole": "CUSTOMER",
+          "actorType": "USER",
+          "entityType": "AUDIT_LOG"
+        }
+      ]
+    },
+    {
+      "label": "/audit/export?format=CSV",
+      "correlation": "d705be30-d319-4022-89a7-2b96d9d291a3",
+      "status": 403,
+      "events": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "reason": "AUTH_FORBIDDEN",
+          "auditId": "18",
+          "outcome": "REJECTED",
+          "entityId": "UNKNOWN",
+          "actorRole": "OPERATIONS",
+          "actorType": "USER",
+          "entityType": "AUDIT_LOG"
+        }
+      ]
+    },
+    {
+      "label": "logout",
+      "correlation": "b0f2cda0-92a1-4c82-920d-b1c03ba91a97",
+      "status": 204,
+      "events": [
+        {
+          "action": "AUTH_SESSION_LOGOUT",
+          "reason": "SESSION_REVOKED",
+          "auditId": "19",
+          "outcome": "SUCCESS",
+          "entityId": "1",
+          "actorRole": "CUSTOMER",
+          "actorType": "USER",
+          "entityType": "SESSION"
+        }
+      ]
+    },
+    {
+      "label": "unknown password login",
+      "correlation": "31d61117-dd84-433e-b85a-7b98ec30bb43",
+      "status": 401,
+      "events": [
+        {
+          "action": "AUTH_LOGIN_FAILED",
+          "reason": "UNKNOWN_USER",
+          "auditId": "20",
+          "outcome": "FAILURE",
+          "entityId": "anon:WNbdB--PmJ7q9e22n9_jyNTFqwz-YO4CFaEQd1hsPAU",
+          "actorRole": "ANONYMOUS",
+          "actorType": "SYSTEM",
+          "entityType": "APP_USER"
+        }
+      ]
+    },
+    {
+      "label": "known wrong password #1",
+      "correlation": "813c0df0-4d5a-4cca-8ac8-2e7fc49169c6",
+      "status": 401,
+      "events": [
+        {
+          "action": "AUTH_LOGIN_FAILED",
+          "reason": "WRONG_PASSWORD",
+          "auditId": "21",
+          "outcome": "FAILURE",
+          "entityId": "9000000000000012",
+          "actorRole": "PRE_AUTH",
+          "actorType": "USER",
+          "entityType": "APP_USER"
+        }
+      ]
+    },
+    {
+      "label": "known wrong password #2",
+      "correlation": "c418c220-cf97-4db7-a4bf-bdf2ca4bf3e8",
+      "status": 401,
+      "events": [
+        {
+          "action": "AUTH_LOGIN_FAILED",
+          "reason": "WRONG_PASSWORD",
+          "auditId": "22",
+          "outcome": "FAILURE",
+          "entityId": "9000000000000012",
+          "actorRole": "PRE_AUTH",
+          "actorType": "USER",
+          "entityType": "APP_USER"
+        }
+      ]
+    },
+    {
+      "label": "known wrong password #3",
+      "correlation": "55628e8d-a174-493f-ac87-3280a38a9579",
+      "status": 401,
+      "events": [
+        {
+          "action": "AUTH_LOGIN_FAILED",
+          "reason": "WRONG_PASSWORD",
+          "auditId": "23",
+          "outcome": "FAILURE",
+          "entityId": "9000000000000012",
+          "actorRole": "PRE_AUTH",
+          "actorType": "USER",
+          "entityType": "APP_USER"
+        }
+      ]
+    },
+    {
+      "label": "known wrong password #4",
+      "correlation": "9cb4c5cd-18d6-4b58-b3fd-05c2400b52e5",
+      "status": 401,
+      "events": [
+        {
+          "action": "AUTH_LOGIN_FAILED",
+          "reason": "WRONG_PASSWORD",
+          "auditId": "24",
+          "outcome": "FAILURE",
+          "entityId": "9000000000000012",
+          "actorRole": "PRE_AUTH",
+          "actorType": "USER",
+          "entityType": "APP_USER"
+        }
+      ]
+    },
+    {
+      "label": "known wrong password #5",
+      "correlation": "1c60f844-34f6-4e10-a0e3-67d564498405",
+      "status": 423,
+      "events": [
+        {
+          "action": "AUTH_LOGIN_FAILED",
+          "reason": "WRONG_PASSWORD",
+          "auditId": "25",
+          "outcome": "FAILURE",
+          "entityId": "9000000000000012",
+          "actorRole": "PRE_AUTH",
+          "actorType": "USER",
+          "entityType": "APP_USER"
+        },
+        {
+          "action": "AUTH_ACCOUNT_LOCKED",
+          "reason": "WRONG_PASSWORD",
+          "auditId": "26",
+          "outcome": "SUCCESS",
+          "entityId": "9000000000000012",
+          "actorRole": "SYSTEM",
+          "actorType": "SYSTEM",
+          "entityType": "APP_USER"
+        }
+      ]
+    },
+    {
+      "label": "C2 failure: session rollback",
+      "correlation": "468bfe1b-10f0-4b70-abd2-ad20801cc56f",
+      "status": 500,
+      "events": [
+        {
+          "action": "AUTH_LOGIN_FAILED",
+          "reason": "AUDIT_WRITE_FAILED",
+          "auditId": "29",
+          "outcome": "FAILURE",
+          "entityId": "9000000000000023",
+          "actorRole": "PRE_AUTH",
+          "actorType": "USER",
+          "entityType": "APP_USER"
+        }
+      ]
+    },
+    {
+      "label": "C2 restored: same OTP completes",
+      "correlation": "faea92ff-7b38-4769-8ac9-8f3cb7dca541",
+      "status": 200,
+      "events": [
+        {
+          "action": "AUTH_LOGIN_SUCCESS",
+          "reason": "AUTHENTICATED",
+          "auditId": "30",
+          "outcome": "SUCCESS",
+          "entityId": "9000000000000023",
+          "actorRole": "ADMIN",
+          "actorType": "USER",
+          "entityType": "APP_USER"
+        }
+      ]
+    },
+    {
+      "label": "C3 fault: denial remains 403",
+      "correlation": "5136cadf-ed0e-4721-823b-e92c7ad3df0c",
+      "status": 403,
+      "events": []
+    }
+  ],
+  "directLinkageAndAppendOnly": true
+}

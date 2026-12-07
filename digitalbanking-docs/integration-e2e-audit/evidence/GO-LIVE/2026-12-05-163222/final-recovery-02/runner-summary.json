@@ -1,0 +1,39 @@
+{
+  "status": "FAIL",
+  "mode": "recovery",
+  "sourceSha": "e4cb175e03d7844f7c4fd0c2cea42281661e2ddf",
+  "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+  "startedAtUtc": "2026-12-05T12:43:59.998925+00:00",
+  "steps": [
+    {
+      "name": "full",
+      "command": [
+        "python3.12",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp09/run.py",
+        "/var/folders/pf/4bs1590j7w55klwx3kfg98ym0000gp/T/cloude-golive-recovery-em3gxzs4/full",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/final-recovery-02/full"
+      ],
+      "startedAtUtc": "2026-12-05T12:44:00.060688+00:00",
+      "exitCode": 1,
+      "finishedAtUtc": "2026-12-05T13:04:50.730928+00:00",
+      "rawLogSha256": "67cb5be972de104ae0ade4c6873ce2a2e0a1ee4d84d48a98088a313c13a0ec0b"
+    },
+    {
+      "name": "full-cleanup",
+      "command": [
+        "python3.12",
+        "-c",
+        "import sys;sys.path.insert(0,sys.argv[1]);from stack import Stack;from pathlib import Path;Stack(Path(sys.argv[2])).down()",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp09",
+        "/var/folders/pf/4bs1590j7w55klwx3kfg98ym0000gp/T/cloude-golive-recovery-em3gxzs4/full"
+      ],
+      "startedAtUtc": "2026-12-05T13:04:50.800189+00:00",
+      "exitCode": 0,
+      "finishedAtUtc": "2026-12-05T13:04:51.155268+00:00",
+      "rawLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "errorType": "RuntimeError",
+  "error": "full failed",
+  "finishedAtUtc": "2026-12-05T13:04:51.155932+00:00"
+}

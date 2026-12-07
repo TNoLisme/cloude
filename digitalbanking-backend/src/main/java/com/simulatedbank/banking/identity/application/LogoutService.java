@@ -31,10 +31,10 @@ public class LogoutService {
     public boolean logout(String sessionToken, long actorUserId, String correlationId) {
         try {
             String tokenHash = com.simulatedbank.banking.common.crypto.HmacService.sha256Hex(sessionToken);
-            boolean revoked = sessions.revokeByTokenHash(tokenHash);
-            audit.recordStandalone(AuthAuditPort.AuthAuditEvent
-                    .c3User(AuthAuditPort.AuthAction.AUTH_SESSION_LOGOUT, actorUserId, null,
-                            revoked ? "SESSION_REVOKED" : "ALREADY_INACTIVE"), correlationId);
+            var sessionId = sessions.revokeByTokenHash(tokenHash);
+            sessionId.ifPresent(id -> audit.recordStandalone(AuthAuditPort.AuthAuditEvent.logout(actorUserId, id),
+                    correlationId));
+            boolean revoked = sessionId.isPresent();
             // BE-ID-IMP-13: metric phiên kết thúc — outcome bounded, không token/userId.
             metrics.sessionTerminated(revoked ? "REVOKED" : "IDEMPOTENT");
             return revoked;

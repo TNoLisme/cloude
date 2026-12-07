@@ -1,0 +1,52 @@
+{
+    "audit": [
+        {
+            "action": "LIMIT_CHANGE_REQUESTED",
+            "correlationId": "59cf631d-439d-4393-948f-6aba04fc9481"
+        },
+        {
+            "action": "LIMIT_CHANGE_APPROVED",
+            "correlationId": "736fe323-6ccf-4805-ba03-6b330249a896"
+        }
+    ],
+    "usage": [],
+    "configs": [
+        {
+            "status": "SUPERSEDED",
+            "limitId": "1",
+            "version": 1,
+            "approvalId": null,
+            "dailyLimit": "50000000.00",
+            "effectiveTo": "2026-12-04T14:45:43.75+00:00",
+            "effectiveFrom": "2026-12-04T14:44:36.659632+00:00",
+            "perTransactionLimit": "20000000.00"
+        },
+        {
+            "status": "ACTIVE",
+            "limitId": "3",
+            "version": 2,
+            "approvalId": "1",
+            "dailyLimit": "20000000.00",
+            "effectiveTo": null,
+            "effectiveFrom": "2026-12-04T14:45:43.75+00:00",
+            "perTransactionLimit": "5000000.00"
+        },
+        {
+            "status": "REJECTED",
+            "limitId": "4",
+            "version": 3,
+            "approvalId": "2",
+            "dailyLimit": "18000000.00",
+            "effectiveTo": null,
+            "effectiveFrom": "2026-12-04T14:45:50.657387+00:00",
+            "perTransactionLimit": "4500000.00"
+        }
+    ],
+    "approval": {
+        "id": "1",
+        "status": "APPLIED",
+        "appliedAt": "2026-12-04T14:45:03.137927+00:00",
+        "separateActors": true
+    },
+    "observedAt": "2026-12-04T14:46:34.563825+00:00"
+}

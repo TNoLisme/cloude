@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.CustomerNationalIdPostgreSqlIntegrationTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-05T10:32:06.995Z" hostname="MacBook-Pro-3.local" time="2.223" originalXmlSha256="d44ef82ecd6a1682128eec5d9d3986e64884bb289ab1a47c8ce7a99065e70969">
+  <testcase name="swappingValidCiphertextBetweenOwnersIsRejected()" classname="com.simulatedbank.banking.integration.CustomerNationalIdPostgreSqlIntegrationTest" time="2.223">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.integration.CustomerNationalIdPostgreSqlIntegrationTest.swappingValidCiphertextBetweenOwnersIsRejected(CustomerNationalIdPostgreSqlIntegrationTest.java:278)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  </testsuite>

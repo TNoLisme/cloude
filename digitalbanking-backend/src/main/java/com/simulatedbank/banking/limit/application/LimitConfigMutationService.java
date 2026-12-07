@@ -49,7 +49,7 @@ import org.springframework.transaction.annotation.Transactional;
  * <h2>Policy (OI-API-05)</h2>
  * <p>07 requires new limits to be "within policy" but leaves the numeric bounds unresolved.
  * They are configuration ({@code app.limit.policy.max-per-transaction} /
- * {@code max-daily}); when unset the provider adds no bound. Policy is validated on proposal
+ * {@code max-daily}); missing or invalid bounds disable proposal and approval. Policy is validated on proposal
  * and re-validated from the persisted pending values on approval, so a bound tightened while
  * the approval is pending still blocks the stale change.</p>
  */

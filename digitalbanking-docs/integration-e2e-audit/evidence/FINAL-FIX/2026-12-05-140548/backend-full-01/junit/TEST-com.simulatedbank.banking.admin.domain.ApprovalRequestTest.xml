@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" tests="17" skipped="0" failures="1" errors="0" timestamp="2026-12-05T08:03:52.074Z" hostname="MacBook-Pro-3.local" time="0.012" originalXmlSha256="7426986bcb89e8b0064199994e25369fdc13f3b8709015c40b308c55536b9d9b">
+  <testcase name="proposesRoleChangeCapturedWithProviderVersion()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="roleOperationControlsConditionalFields()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.002" />
+  <testcase name="unsupportedCurrencyAndInvalidIdentifierAreRejected()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="approveAppliesTheChangeAndRecordsChecker()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001" />
+  <testcase name="makerCannotTargetSelfForRoleEscalation()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="restoreRejectsRowsThatViolateTimestampAndActorInvariants()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001" />
+  <testcase name="limitMoneyMustBePositiveWithAtMostTwoNonZeroDecimals()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001" />
+  <testcase name="moneyIsNormalizedToTwoDecimals()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="retentionTypesRemainSchemaReservedAndUnsupported()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.admin.domain.ApprovalRequestTest.retentionTypesRemainSchemaReservedAndUnsupported(ApprovalRequestTest.java:205)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="roleTargetCannotBeMakerOrChecker()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="correlationAndReasonAreBounded()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001" />
+  <testcase name="cancelIsOnlyAllowedWhilePending()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="checkerMustDifferFromMakerForAllRequestTypes()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="accountScopedLimitTargetsTheAccount()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.001" />
+  <testcase name="rejectDoesNotApplyAndCannotBeRepeated()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="perTransactionLimitCannotExceedDailyLimit()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  <testcase name="proposesCustomerLimitAsPending()" classname="com.simulatedbank.banking.admin.domain.ApprovalRequestTest" time="0.0" />
+  </testsuite>

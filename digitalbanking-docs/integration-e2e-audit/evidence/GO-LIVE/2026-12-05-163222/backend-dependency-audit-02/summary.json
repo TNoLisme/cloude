@@ -1,0 +1,9 @@
+{
+  "status": "NO_ADVISORIES",
+  "packages": 127,
+  "advisoryIds": [],
+  "uniqueAdvisories": 0,
+  "scope": "Actual packaged Java runtime; not host JDK/OS/container image, frontend, build plugins or test-only dependency graph",
+  "source": "https://api.osv.dev",
+  "inventorySha256": "dcf197d081d0e925efad0a790dc516a363b4611dfad74c9d5bbe19d81402a21d"
+}

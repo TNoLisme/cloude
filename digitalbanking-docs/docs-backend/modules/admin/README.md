@@ -67,3 +67,15 @@
 `design.md` giữ thiết kế/khảo sát ban đầu. `BE-ADM-CON-01.md` chốt scope, actor/scope matrix, payload schema, state machine, DB, transaction/failure, dependency và test evidence. `BE-ADM-CON-02.md` chốt canonical request hash, binding key, 428 flow, decision gate, failure/concurrency và ma trận 16 kịch bản. `BE-ADM-CON-03.md` chốt idempotency scope/hash/TTL/replay/conflict/in-progress, Maker step-up và evidence 40 test mới. `BE-ADM-CON-04.md` rà soát và giải quyết xung đột schema (BIGINT/UUID, APPROVED/APPLIED, expiration, challenge columns, migration compatibility), cập nhật `_overview/10-admin.md` và `design/04. security.md` cho khớp canonical `04` §4.5.3/§4.5.4. `BE-ADM-DB-01/02/03.md` là evidence persistence: schema `approval_request`, read model list/detail, và idempotency record/unique race/replay/retention. `BE-ADM-APP-04.md` chốt audit C2/C3 (transaction semantics, catalog, structured-log allowlist, C3 403/metric) và `BE-ADM-API-01.md` chốt DTO/controller/status/security/OpenAPI của `POST /admin/limits` và `/admin/roles` (Limit proposal vẫn fail-closed do `ADM-OI-05`). `tasks/README.md` là checklist triển khai theo dependency.
 
 Các quyết định chưa được phân xử trong `docs-common` được giữ là **BLOCKED/OPEN**, không được biến thành hành vi production bằng cách suy diễn trong tài liệu module. Khi provider chưa có, chỉ dùng fixture/fake ở test theo `Modules contract §13.1`; không đưa fake thành production bean.
+
+
+## FINAL 05/12/2026
+
+RETENTION_HOLD mở qua canonical approval/idempotency/OTP; RETENTION_POLICY_CHANGE vẫn đóng. Admin maker/checker không tự duyệt, provider Audit xác minh locked approval/payload/version và ghi C2 cuối. Staff UI có MaintenancePanel/RetentionDecision; C3 ở mọi gate mới.
+
+Hợp đồng/quyết định: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Evidence: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]]. Không có human sign-off hoặc merge/publish.
+
+
+## GO-LIVE / DEC-GOLIVE-001, V33
+
+Status transition+C2 đã được hiện thực bằng AccountStatusCommand (JDK-only API), AccountStatusService/JdbcAccountStatusStore và canonical Admin AccountStatusProposalService/ApprovalDecisionService. Operations/Admin+ACCOUNT_MANAGE, checker độc lập+CHECKER, OTP proposal/decision, idempotency. ACTIVE↔LOCKED; closure chỉ hai balances0, CLOSED terminal; status_version riêng chống stale/ABA. Row lock serialize với T2; rollback proof/approval/account/idempotency khi C2 lỗi. Contract hiện hành ở Modules contract/OpenAPI; các BLOCKED lịch sử về status transition được thay bằng implementation này, opening/provisioning ngoài phạm vi vẫn không được tự mở. Gate account-status-04:70/70 (lifecycle/architecture/migration/domain/OpenAPI), full release/browser còn chờ gate cuối. Admin failure attempts/recovery read-only/metric allowlist gồm RETENTION_HOLD và ACCOUNT_STATUS_CHANGE, không tự apply pending request.

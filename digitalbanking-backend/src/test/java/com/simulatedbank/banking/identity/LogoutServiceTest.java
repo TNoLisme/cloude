@@ -1,17 +1,17 @@
 package com.simulatedbank.banking.identity;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.simulatedbank.banking.identity.application.AuthAuditPort;
 import com.simulatedbank.banking.identity.application.LogoutService;
 import com.simulatedbank.banking.identity.application.SessionRepository;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
@@ -27,7 +27,7 @@ class LogoutServiceTest {
     // T15: logout hợp lệ → revoke theo hash token, audit AUTH_SESSION_LOGOUT C3.
     @Test
     void t15_validLogoutRevokesSessionByTokenHash() {
-        when(sessions.revokeByTokenHash(anyString())).thenReturn(true);
+        when(sessions.revokeByTokenHash(anyString())).thenReturn(Optional.of(123L));
 
         boolean revoked = service.logout("raw-token", 101L, "corr-9");
 
@@ -39,17 +39,18 @@ class LogoutServiceTest {
         verify(audit).recordStandalone(event.capture(), eq("corr-9"));
         assertThat(event.getValue().action()).isEqualTo(AuthAuditPort.AuthAction.AUTH_SESSION_LOGOUT);
         assertThat(event.getValue().auditClass()).isEqualTo(AuthAuditPort.AuditClass.C3);
+        assertThat(event.getValue().entityId()).isEqualTo("123");
     }
 
     // T16: logout lặp lại → idempotent (không còn ACTIVE), vẫn 200-đường nghiệp vụ, không lỗi.
     @Test
     void t16_repeatedLogoutIsIdempotent() {
-        when(sessions.revokeByTokenHash(anyString())).thenReturn(false);
+        when(sessions.revokeByTokenHash(anyString())).thenReturn(Optional.empty());
 
         boolean revoked = service.logout("raw-token", 101L, "corr-9");
 
         assertThat(revoked).isFalse();
         verify(sessions).revokeByTokenHash(anyString());
-        verify(audit).recordStandalone(any(), eq("corr-9"));
+        verifyNoInteractions(audit);
     }
 }

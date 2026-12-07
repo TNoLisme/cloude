@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.BackendApplicationContextTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T07:59:44.963Z" hostname="MacBook-Pro-3.local" time="0.019" originalXmlSha256="07b3fe3dd3dfd759091c88376965eeebe5a1754d40c3e6d3cfd416b50995656c">
+  <testcase name="contextLoadsWithFoundationBeans()" classname="com.simulatedbank.banking.BackendApplicationContextTest" time="0.019" />
+  </testsuite>

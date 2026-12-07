@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.RoleAdminControllerTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:02:24.592Z" hostname="MacBook-Pro-3.local" time="0.052" originalXmlSha256="096f8a0045f001c7f904cbe79ab3c9efbb32dc1848a27af7656431b0e56cc701">
+  <testcase name="targetUserIdOverBigintIs400WithoutCallingTheService()" classname="com.simulatedbank.banking.admin.adapter.in.RoleAdminControllerTest" time="0.01" />
+  <testcase name="missingKeyIs400WithHeaderField()" classname="com.simulatedbank.banking.admin.adapter.in.RoleAdminControllerTest" time="0.007" />
+  <testcase name="decisionReturns200AndNoStore()" classname="com.simulatedbank.banking.admin.adapter.in.RoleAdminControllerTest" time="0.005" />
+  <testcase name="createReturns201LocationAndNoStore()" classname="com.simulatedbank.banking.admin.adapter.in.RoleAdminControllerTest" time="0.005" />
+  <testcase name="clientSuppliedExpectedVersionIsRejectedBeforeTheService()" classname="com.simulatedbank.banking.admin.adapter.in.RoleAdminControllerTest" time="0.006" />
+  <testcase name="stepUpRequiredIsMappedWithPublicChallenge()" classname="com.simulatedbank.banking.admin.adapter.in.RoleAdminControllerTest" time="0.006" />
+  <testcase name="replayAddsIdempotentReplayedHeader()" classname="com.simulatedbank.banking.admin.adapter.in.RoleAdminControllerTest" time="0.005" />
+  <testcase name="invalidDecisionIs400BeforeTheService()" classname="com.simulatedbank.banking.admin.adapter.in.RoleAdminControllerTest" time="0.005" />
+  </testsuite>

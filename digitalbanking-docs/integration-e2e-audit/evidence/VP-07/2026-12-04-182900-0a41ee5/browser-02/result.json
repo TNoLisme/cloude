@@ -1,0 +1,34 @@
+{
+  "startedAt": "2026-12-04T11:35:00.907Z",
+  "runtime": {
+    "project": "banking-qa-vp03-5f8132c9",
+    "sourceSha": "0a41ee545ad5defa80949572ff83f2c8e06b7366",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "68a6d9c2b49c57b6311a8db9d0794075a6cc46b9fed02a4beab7d78a6028a837",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    }
+  },
+  "assertions": [],
+  "network": [
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 500,
+      "replayed": false,
+      "fromServiceWorker": false
+    }
+  ],
+  "bindings": [],
+  "runner": "Failed",
+  "chrome": "158.0.8127.108",
+  "node": "v22.19.0",
+  "failure": {
+    "name": "TimeoutError",
+    "message": "locator.fill: Timeout 15000ms exceeded."
+  },
+  "finishedAt": "2026-12-04T11:35:19.120Z"
+}

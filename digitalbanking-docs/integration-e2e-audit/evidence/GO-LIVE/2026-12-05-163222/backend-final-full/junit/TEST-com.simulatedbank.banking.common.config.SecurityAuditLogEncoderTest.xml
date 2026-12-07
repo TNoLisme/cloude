@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.SecurityAuditLogEncoderTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:21:11.202Z" hostname="MacBook-Pro-3.local" time="0.089" originalXmlSha256="0e27e3f7d1fe6ce562c8b4dc9c7cf4e33526f95574c12d17955d296fd26f667b">
+  <testcase name="securityGapCarriesSafeStructuredAuditFieldsWithoutRawMessage()" classname="com.simulatedbank.banking.common.config.SecurityAuditLogEncoderTest" time="0.089" />
+  </testsuite>

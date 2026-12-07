@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.TransferRecoveryV24PostgreSqlIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:31:03.806Z" hostname="MacBook-Pro-3.local" time="0.542" originalXmlSha256="d9e12833c24a121c614a99f79b7988666127c208b12fead8e7b5b5f743014477">
+  <testcase name="upgradesV23WithoutInventingHistoryAndRestrictsRuntimePurge()" classname="com.simulatedbank.banking.migration.TransferRecoveryV24PostgreSqlIntegrationTest" time="0.542" />
+  </testsuite>

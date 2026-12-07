@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.AdminConcurrencyPostgreSqlIntegrationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:47:19.014Z" hostname="MacBook-Pro-3.local" time="3.547" originalXmlSha256="09c1145bb6918dde41aaa49d78508ee05491c0f2fabc16aad824e698307480dc">
+  <testcase name="oneVerifiedChallengeCanBeConsumedByOnlyOneIndependentTransaction()" classname="com.simulatedbank.banking.admin.AdminConcurrencyPostgreSqlIntegrationTest" time="0.709" />
+  <testcase name="twoPendingApprovalsForTheSameTargetApplyOnlyOnce()" classname="com.simulatedbank.banking.admin.AdminConcurrencyPostgreSqlIntegrationTest" time="1.21" />
+  <testcase name="twoConcurrentProposalsForTheSameTargetPersistTwoPendingRowsPerCanonicalSchema()" classname="com.simulatedbank.banking.admin.AdminConcurrencyPostgreSqlIntegrationTest" time="0.84" />
+  <testcase name="concurrentSameProposalKeyWithDifferentHashHasOneWinnerAndOneConflict()" classname="com.simulatedbank.banking.admin.AdminConcurrencyPostgreSqlIntegrationTest" time="0.787" />
+  </testsuite>

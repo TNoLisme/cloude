@@ -61,6 +61,8 @@ class AdminAc028AcceptancePostgreSqlIntegrationTest {
 
     @DynamicPropertySource
     static void properties(DynamicPropertyRegistry registry) {
+        registry.add("app.limit.policy.max-per-transaction", () -> "50000000.00");
+        registry.add("app.limit.policy.max-daily", () -> "100000000.00");
         PostgreSqlIntegrationTestSupport.registerSpringProperties(registry, postgres);
         registry.add("spring.datasource.hikari.maximum-pool-size", () -> "6");
         registry.add("spring.datasource.hikari.minimum-idle", () -> "1");

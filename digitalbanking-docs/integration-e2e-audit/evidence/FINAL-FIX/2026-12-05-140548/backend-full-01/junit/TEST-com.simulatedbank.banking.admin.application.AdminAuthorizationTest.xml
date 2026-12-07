@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.application.AdminAuthorizationTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:03:50.771Z" hostname="MacBook-Pro-3.local" time="0.011" originalXmlSha256="5272b93b894de20f32be97850ba144a3af3b64c2fcea6d89329b3571f3ec5c74">
+  <testcase name="forgedRolesOnANonSessionPrincipalNeverAuthorize()" classname="com.simulatedbank.banking.admin.application.AdminAuthorizationTest" time="0.003" />
+  <testcase name="aCheckerOnlyReviewsTheRequestTypesTheyHoldThePermissionFor()" classname="com.simulatedbank.banking.admin.application.AdminAuthorizationTest" time="0.001" />
+  <testcase name="aCheckerPrivilegeWithoutAPermissionIsNotAReviewer()" classname="com.simulatedbank.banking.admin.application.AdminAuthorizationTest" time="0.0" />
+  <testcase name="customerAuthoritiesNeverReachAnAdminOperation()" classname="com.simulatedbank.banking.admin.application.AdminAuthorizationTest" time="0.0" />
+  <testcase name="missingAuthenticationIsAlwaysAnAuthenticationFailure()" classname="com.simulatedbank.banking.admin.application.AdminAuthorizationTest" time="0.002" />
+  <testcase name="anEmptyAuthorityRequestIsAProgrammingError()" classname="com.simulatedbank.banking.admin.application.AdminAuthorizationTest" time="0.001" />
+  <testcase name="unauthenticatedSessionPrincipalFailsClosed()" classname="com.simulatedbank.banking.admin.application.AdminAuthorizationTest" time="0.0" />
+  <testcase name="anOverflowingTrustedUserIdIsRejectedAsAnAuthenticationFailure()" classname="com.simulatedbank.banking.admin.application.AdminAuthorizationTest" time="0.001" />
+  </testsuite>

@@ -17,6 +17,9 @@ public interface CustomerProfileStore {
 
     Optional<StoredCustomer> findById(long customerId);
 
+    /** Caller holds the lifecycle guard; refresh authoritative state before applying ACTIVE. */
+    boolean activate(long customerId);
+
     StoredCustomer replaceEncryptedPii(
             long customerId,
             byte[] fullNameEncrypted,

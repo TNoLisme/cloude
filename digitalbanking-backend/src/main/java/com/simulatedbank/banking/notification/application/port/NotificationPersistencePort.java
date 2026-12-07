@@ -17,6 +17,8 @@ public interface NotificationPersistencePort {
 
     List<NotificationItem> claimBatch(int batchSize, Duration leaseDuration, String workerId);
 
+    boolean renewActiveClaim(long notificationId, String claimToken, Duration leaseDuration);
+
     boolean markSent(long notificationId, String claimToken, Instant sentAt);
 
     boolean markRetryOrFailed(long notificationId, String claimToken, NotificationStatus status, Instant nextRetryAt, String lastFailureCode);

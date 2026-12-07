@@ -1,0 +1,21 @@
+{
+  "source": "pmset -g log filtered to Sleep/Wake inside run local Asia/Ho_Chi_Minh",
+  "events": [
+    {
+      "localTime": "2026-12-05 01:22:36 +0700",
+      "event": "Sleep",
+      "detail": "Entering Sleep state due to 'Idle Sleep':TCPKeepAlive=active Using AC (Charge:100%) 31 secs"
+    },
+    {
+      "localTime": "2026-12-05 01:23:52 +0700",
+      "event": "Sleep",
+      "detail": "Entering Sleep state due to 'Maintenance Sleep':TCPKeepAlive=active Using AC (Charge:100%) 315 secs"
+    },
+    {
+      "localTime": "2026-12-05 01:29:07 +0700",
+      "event": "Wake",
+      "detail": "Wake from Deep Idle [CDNVA] : due to ATC0.USBWakeup/HID Activity Using AC (Charge:100%)"
+    }
+  ],
+  "assessment": "Load arrival window interrupted by host sleep; target gate FAILED; no application latency acceptance inferred."
+}

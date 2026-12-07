@@ -1,0 +1,4 @@
+VP12_APPROVAL customerGuard blocker=65 waiter=115
+VP12_CENTS terminalAt=2026-12-04T13:47:42.509273Z businessDate=2026-12-04 scopes=[ScopeUsage[accountId=null, configId=15, configVersion=1, perTransactionLimit=100.00, dailyLimit=300.00, used=250.00, remaining=50.00], ScopeUsage[accountId=21, configId=16, configVersion=1, perTransactionLimit=200.00, dailyLimit=250.00, used=250.00, remaining=0.00]] effects=[{scope=ACCOUNT, effects=4, amount=250.00, transfers=4}, {scope=CUSTOMER, effects=4, amount=250.00, transfers=4}]
+VP12_CLOCK before=2026-12-04T16:59:59.999999Z date=2026-12-04 after=2026-12-04T17:00:00Z date=2026-12-05 amountPerScopePerDay=100.00
+VP12_GATE customerGuard blocker=65 waiter=115 pendingFromPreviousDay=true

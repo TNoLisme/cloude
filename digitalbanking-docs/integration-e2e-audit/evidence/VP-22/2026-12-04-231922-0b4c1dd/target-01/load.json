@@ -1,0 +1,93 @@
+{
+  "mode": "target",
+  "runtime": {
+    "project": "banking-qa-vp03-37e3f9ef",
+    "sourceSha": "0b4c1ddddcac6f2b845eaa27f2e10f9de60eb1e4",
+    "image": "banking-audit-vp21:c741a88",
+    "jarSha256": "c8d13818fe35d976362ad405a87b78e1650423ba8959fb30b8dc2b60f29c45ed",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true
+  },
+  "node": "v22.14.0",
+  "config": {
+    "agentCount": 100,
+    "providerSmsConsent": 20,
+    "maxInFlight": 80,
+    "timeoutMs": 10000,
+    "amount": "2000.01",
+    "openingBalance": "50000000.00",
+    "warmupCount": 100,
+    "rps": 20,
+    "seconds": 600
+  },
+  "status": "PASS",
+  "stages": {
+    "warmup": {
+      "requests": 100,
+      "passed": 100,
+      "codes": {
+        "201": 100
+      },
+      "p50Ms": 46.34,
+      "p95Ms": 79.03,
+      "p99Ms": 293.79
+    },
+    "target": {
+      "requests": 12000,
+      "passed": 12000,
+      "codes": {
+        "201": 12000
+      },
+      "p50Ms": 29.77,
+      "p95Ms": 37.67,
+      "p99Ms": 46.3,
+      "maxActive": 7,
+      "dispatchSpanMs": 599950,
+      "durationMs": 599979,
+      "requestedRps": 20,
+      "unexpectedRate": 0,
+      "maxStartDelayMs": 4,
+      "sampleCount": 291,
+      "sampleErrors": 0,
+      "atEnd": {
+        "outbox": 516,
+        "pending": 0,
+        "lockWaiters": 0,
+        "pendingOldestMs": null,
+        "auditLockWaiters": 0,
+        "lockMaxObservedMs": 0,
+        "auditLockMaxObservedMs": 0
+      }
+    }
+  },
+  "environment": {
+    "zone": "UTC",
+    "flyway": 27,
+    "version": "16.15",
+    "fraudRules": [
+      {
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "amount": null,
+        "window": 600,
+        "version": 1,
+        "autoBlock": false,
+        "frequency": 5
+      },
+      {
+        "rule": "LARGE_VALUE_TRANSFER",
+        "amount": 50000000,
+        "window": null,
+        "version": 2,
+        "autoBlock": false,
+        "frequency": null
+      }
+    ],
+    "sharedBuffers": "128MB",
+    "maxConnections": "100"
+  }
+}

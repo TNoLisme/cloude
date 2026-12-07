@@ -1,0 +1,8 @@
+{
+  "implementationCommit": "f4fa13700860789eecaa7888ba657c2ba4ef3a86",
+  "apiCommit": "7cfcd1c31fdc9ff4629a58c8312076c7812a846d",
+  "checkedAtUtc": "2026-12-05T09:24:59.739400+00:00",
+  "inputCount": 1001,
+  "mismatchedCommittedInputs": [],
+  "note": "Runtime sourceSha remains af35c5d plus the frozen input hashes; this commit was created after the gates and contains equivalent inputs."
+}

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.account.application.AccountAccessServiceTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:24:47.246Z" hostname="MacBook-Pro-3.local" time="0.218" originalXmlSha256="dabfc06f4851ed6320cb371aa82f392dbbac8c4cb92559037f545efeaa3bbe0d">
+  <testcase name="staffListReturnsOnlyTheRequestedCustomerAccountsMaskedAndOrdered()" classname="com.simulatedbank.banking.account.application.AccountAccessServiceTest" time="0.163" />
+  <testcase name="invalidUserIdOrCorrelationIsRejectedBeforeCustomerLookup()" classname="com.simulatedbank.banking.account.application.AccountAccessServiceTest" time="0.004" />
+  <testcase name="listsOnlyAccountsOfTheResolvedCustomerWithStableOrderAndOneAsOf()" classname="com.simulatedbank.banking.account.application.AccountAccessServiceTest" time="0.014" />
+  <testcase name="unknownAccountIsNotFoundForAnAuthenticatedOwner()" classname="com.simulatedbank.banking.account.application.AccountAccessServiceTest" time="0.002" />
+  <testcase name="staffListRejectsACallerWithoutAccountReadBeforePersistence()" classname="com.simulatedbank.banking.account.application.AccountAccessServiceTest" time="0.008" />
+  <testcase name="missingCustomerMappingIsNotFoundAndNeverQueriesAccounts()" classname="com.simulatedbank.banking.account.application.AccountAccessServiceTest" time="0.004" />
+  <testcase name="getOwnAccountReturnsOwnerViewForTheAuthenticatedCustomer()" classname="com.simulatedbank.banking.account.application.AccountAccessServiceTest" time="0.001" />
+  <testcase name="forwardsTheOptionalStatusFilterToPersistence()" classname="com.simulatedbank.banking.account.application.AccountAccessServiceTest" time="0.002" />
+  <testcase name="staffListUnknownCustomerIsNotFoundBeforeAnyAccountRead()" classname="com.simulatedbank.banking.account.application.AccountAccessServiceTest" time="0.002" />
+  <testcase name="staffListAppliesTheOptionalStatusFilter()" classname="com.simulatedbank.banking.account.application.AccountAccessServiceTest" time="0.002" />
+  <testcase name="crossCustomerAccessIsRejectedAsForbiddenWithoutLeakingAccountData()" classname="com.simulatedbank.banking.account.application.AccountAccessServiceTest" time="0.003" />
+  <testcase name="staffListNeverHidesCustomerProviderFailuresAsNotFoundOrEmpty()" classname="com.simulatedbank.banking.account.application.AccountAccessServiceTest" time="0.001" />
+  <testcase name="staffListRejectsInvalidCustomerOrCorrelationBeforePersistence()" classname="com.simulatedbank.banking.account.application.AccountAccessServiceTest" time="0.001" />
+  <testcase name="inactiveCustomerKeepsReadingItsAccountsBecauseEligibilityIsUnapproved()" classname="com.simulatedbank.banking.account.application.AccountAccessServiceTest" time="0.002" />
+  </testsuite>

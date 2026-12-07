@@ -1,5 +1,9 @@
 # Quyết định dự án
 
+## Hợp nhất audit-E2E ngày 08/12/2026
+
+User yêu cầu “thực hiện merge đi”, sau đó xác nhận giữ stash AI, xử lý merge hiện tại để user commit trước rồi mới pop stash. Lượt này không apply/pop/drop stash, không tự commit/push. Audit V1–V33 giữ nguyên; migration advisory baseline chuyển V34–V38 để tránh trùng version. DB advisory cũ không áp chuỗi mới trực tiếp; kiểm bằng DB test cô lập. Mapping và giới hạn tại [hồ sơ merge](digitalbanking-docs/docs-backend/modules/fraud/advisory-audit-merge-2026-12-08.md). Những mốc migration trong evidence lịch sử không bị viết lại thành kết quả mới.
+
 ## DEC-AI-03 — Rule và SystemOne, dữ liệu hai phía và mục đích chuyển tiền
 
 - Ngày 05/12/2026, người điều hành chốt trong chat “t kh muốn dùng ml nữa mà chỉ cần rule base và sys1”, cho phép dùng dữ liệu user. Phạm vi triển khai dùng đặc trưng tổng hợp tối thiểu của người gửi/người nhận qua backend và SystemOne. Quyền dùng dữ liệu được ghi theo người điều hành, không ghi thay chữ ký Security/Privacy.
@@ -1050,3 +1054,117 @@ Kết quả của hai quyết định ở mục này được ghi tại DEC-INT-
 ## Hồ sơ nghiệp vụ và review trước PR — 05/12/2026
 
 Theo yêu cầu người điều hành trong chat, bổ sung DESIGN-ADV-06 và BE-AI-03 implementation/verification làm chỉ dẫn hiện hành cho Extension Rule + SystemOne. Bảo toàn các quyết định user trước đó; không thêm thuật toán/ngưỡng mới, không tự ký nghiệm thu owner. Các số đo/payload ML hoặc prompt cũ giữ lịch sử và được đánh dấu không dùng làm mô tả runtime. Inspection phát hiện link trace đồng bộ có wait150 ms, race với insert muộn, early returns thiếu trace và giới hạn unique interval; ghi finding mở thay vì coi đã đạt. Lượt này không commit/push/merge.
+- **Cập nhật VP-10 ngày 04/12/2026:** Người dùng xác nhận trong chat “à tôi prompt nhầm. Vp07 xong rồi,. Giờ chỉ chạy vp10 thôi”. VP-10 dùng một policy startup cho các đường ghi Limit; chạy lại trên PostgreSQL đã đạt và đang chờ review. Phạm vi provisioning/backfill theo VP-11. [Phiếu VP-10](digitalbanking-docs/integration-e2e-audit/evidence/VP-10/2026-12-04-200928-276cdf1/run.md).
+
+### VP-11 — Lần cấp hạn mức CUSTOMER đầu tiên
+
+- **04/12/2026:** Người dùng yêu cầu “Commit rồi chạy tiếp!”. VP-10 đã commit tại `b0ed564`; bắt đầu VP-11 với proposal contract và fixture QA.
+- **Phản hồi người dùng ngày 04/12/2026:** “tuân theo SRS, BRD” và “tuân theo SRS BRD”. Dùng BRD §6.7/BP-005 và SRS UC-011 để kiểm workflow maker–checker cấp CUSTOMER default 5M/20M trong QA. Modules §6.5 chưa có caller/sự kiện Customer activation. Authority backfill và điều kiện chỉ cấp lần đầu dưới guard còn mở. Schema §4.5.1 yêu cầu người tạo khác người duyệt cho row ACTIVE. [Phiếu VP-11](digitalbanking-docs/integration-e2e-audit/evidence/VP-11/2026-12-04-202715-b0ed564/run.md). Quyền backfill và C2 trước khi mở money path cần xác nhận. [Đề xuất VP-11](digitalbanking-docs/integration-e2e-audit/evidence/VP-11/2026-12-04-202715-b0ed564/contract-proposal.md).
+
+### VP-13 — Metadata và quyền ghi của FE maker–checker hạn mức
+
+- **04/12/2026:** Người dùng yêu cầu “Tuân thủ BRD/SRD”. Áp dụng BRD BP-005/BR-039/BRL-008/032 và SRS UC-011/FR-033/051 cho quy trình. Bổ sung metadata đọc theo phạm vi M4 đã chốt.
+- **Còn mở:** Owner BE xác nhận projection checker theo request type, FE/Security xác nhận quyền ghi và nguồn target có scope. Tài liệu nguồn yêu cầu checker đối chiếu current/proposed; GET v1 hiện trả payload phẳng. Session không công bố quyền ghi. [Phiếu VP-13](digitalbanking-docs/integration-e2e-audit/evidence/VP-13/2026-12-04-210822-4dd6c11/run.md).
+
+- **Tiếp tục VP-13 theo chỉ đạo 04/12/2026:** Người dùng yêu cầu “xử lý hết trong phạm vi có thể làm, nếu việc đó là của task khác thì thôi còn không thì phải xử lý hết”. Dùng nguồn read exact-ID hiện có và ma trận role MVP cho entry, scoped approval + CHECKER khác maker cho hiển thị quyết định; BE giữ gate authority. Hiện thực current/proposed theo hợp đồng v1 qua public module Limit và giữ payload phẳng tương thích. FET-09 đã kiểm QA; provisioning/backfill và scope khác vẫn theo task sở hữu. [Phiếu FET-09](digitalbanking-docs/integration-e2e-audit/evidence/VP-13/2026-12-04-212756-4dd6c11/run.md).
+
+### VP-14 — Phạm vi tra cứu v1 (04/12/2026)
+
+- Người dùng yêu cầu audit E2E, sửa hết lỗi thuộc task và ghi phát hiện ngoài phạm vi đúng task. Dùng DEC-INT-008 và API §3.5–3.6 cho các điểm đọc exact-ID/reference. Giữ phạm vi read hiện hành của Auditor. Mâu thuẫn quyền hồ sơ và nguồn search được bàn giao VP-23; durable C3 thuộc VP-18. [Phiếu VP-14](digitalbanking-docs/integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).
+
+### VP-23 — Kiểm BRL-003 và phản hồi còn chờ (04/12/2026)
+
+- Áp dụng BRD BRL-003 và SRS FR-005/AUTH-03. Khóa thứ ba trong cửa sổ lăn 24 giờ giữ trạng thái LOCKED với locked_until vắng mặt. Lịch sử lấy từ transition account lock có thật trong auth_attempt và ghi cùng transaction với counter. API trả 423 cho khóa tạm hoặc khóa không tự hết hạn. C3 tiếp tục dùng catalog hiện hành. Đây là triển khai yêu cầu đã có.
+- Đã hỏi người điều hành về mâu thuẫn quyền đọc hồ sơ Auditor, nguồn target staff và cơ chế đăng ký thiết bị. Chưa nhận lựa chọn tại mốc bàn giao. Các quyết định scope/lifecycle khác và điều kiện kiểm được ghi ở VP-23A–G. [Phiếu kiểm](digitalbanking-docs/integration-e2e-audit/evidence/VP-23/2026-12-04-233459-bfbaae3/run.md) · [Checklist theo phạm vi](<digitalbanking-docs/integration-e2e-audit/vu phuong/tasks/VP-23-followups.md>).
+
+### VP-24 — Môi trường diễn tập được giao (05/12/2026)
+
+- Khi tiếp tục commit dở `63042437`, người dùng chọn trong chat: **“Dùng demo Docker cô lập hiện có”**. Dùng topology Nginx HTTPS/SPA/Spring demo/PostgreSQL synthetic riêng của VP-24 để kiểm D4 và backup/restore thật. Không cần endpoint QA/cloud khác cho lượt này.
+- Kết quả chỉ áp dụng demo local và đúng artifact/config của lượt chạy; không thay phê duyệt Security/DevOps, nghiệm thu AC-030 toàn bộ, retention/legal hold hoặc các quyết định VP-23A–G.
+
+- **Câu hỏi SEC-CHK-06 trong lượt VP-24:** Security §10.2 yêu cầu CCCD nhưng DB design/runtime không có `national_id_enc` (CUS-OI-01 đã có trong Customer design). Người dùng đã trả lời trong chat ngày05/12/2026: **“Giữ CCCD mở, không thêm trường trong VP-24”**. Giữ phần này bàn giao BA/DB/Security/Customer, không thay đổi schema/PII. Không suy từ ciphertext tên/phone/account hoặc fixture không có email thành đạt toàn bộ SEC-CHK-06. Email được kiểm riêng bằng CustomerPiiPostgreSqlIntegrationTest với provider thật; CCCD giữ mở theo quyết định trên.
+
+### VP-25 — Contract định danh audit anonymous (05/12/2026)
+
+- Reviewer độc lập phát hiện `OI-AUD-05/15` trong Audit design chốt `anon:` + 16 hex đầu nhưng phụ lục VP-18/runtime dùng Base64URL toàn SHA-256; bộ lọc entityId hiện so sánh bằng. Không tự chọn một định dạng khi lập báo cáo nghiệm thu.
+- Người điều hành trả lời trong chat: **“Giữ mở, giao BE/Security chốt”**. VP-25 ghi vấn đề contract và owner, không đổi định dạng hoặc sửa dữ liệu audit đã ghi.
+
+
+### Kiểm tra lại E2E — nguồn chạy được người dùng xác nhận (05/12/2026)
+
+- Trong chat yêu cầu kiểm tra toàn bộ chức năng giai đoạn final, người dùng làm rõ: “nhánh audit e2e”. Dùng worktree `cloude-audit-E2E`, nhánh `audit-E2E` tại `4e56c6790b5bbbcbb094f1214f13208bc7ceb1b5` cho lượt kiểm mới; giữ nguyên worktree `cloude`/`dev2`.
+- Phạm vi lượt này là audit và ghi nhận hiện trạng theo RUNBOOK: chạy gate FE/BE, browser/API thật trên DB synthetic cô lập, tái lập R25-01/R25-02. Không có chỉ đạo sửa nghiệp vụ, đổi contract hoặc phát hành trong yêu cầu này. AI/cloud chưa có runtime/endpoint được giao trong lượt kiểm; không suy kết quả QA local thành đạt AI/cloud.
+- Bằng chứng lượt mới: [RECHECK 05/12](digitalbanking-docs/integration-e2e-audit/evidence/RECHECK/2026-12-05-120002-4e56c67/run.md). Các quyết định còn mở của VP-23/25 tiếp tục giữ trạng thái hiện có; không ghi chúng là đã duyệt.
+
+- **Dung lượng Docker trong lượt RECHECK:** VM đầy 100% làm PostgreSQL mới không khởi động. Người dùng trả lời “Cho phép dọn build cache không dùng”. Đã chạy `docker builder prune --all --force --filter until=24h`, Docker báo thu hồi 17,1 GB. Không prune image/container/volume; giữ lượt đỏ và chạy lại trên database mới.
+
+
+## DEC-FINAL-001 — Quyền chốt phương án hoàn thiện sau audit (05/12/2026)
+
+Người dùng yêu cầu: “Fix nốt kịch bản 16 và các lỗi high luôn giúp tôi” và giao quyền điều chỉnh Trusted-device/FIDO, retention/legal hold, lifecycle hạn mức mặc định “sao cho tốt nhất cho dự án”, đồng thời sửa tài liệu liên quan. Quyền này thay việc chờ chốt thiết kế ở các lát được nêu; không tự coi là human sign-off, merge hoặc phát hành. Triển khai trên audit-E2E, giữ worktree dev2 và evidence cũ. Mỗi quyết định cụ thể, contract, migration và kết quả kiểm chứng được ghi cùng thay đổi.
+
+
+## DEC-FINAL-002 — Trusted credentials và passcode (05/12/2026)
+
+Theo quyền DEC-FINAL-001, chọn WebAuthn chuẩn với user verification bắt buộc cho cả PIN/khóa thiết bị và sinh trắc học. Không triển khai PIN ứng dụng 6 chữ số làm bằng chứng sở hữu, không lưu private key/OTP/PIN trong browser storage hoặc gửi PIN của authenticator tới server. Password + OTP vẫn là fallback. Enrollment chỉ từ phiên MFA không quá 5 phút, có CSRF; nonce 2 phút gắn user/phiên, dùng một lần; tối đa 8 credential/user, trust 30 ngày, revoke thu hồi các phiên gắn credential. RP/origin phải cấu hình tường minh. API passcode nhận WebAuthn proof theo flow FIDO; request legacy chỉ có PIN/metadata tiếp tục fail-closed. FE dùng lời nhắc PIN/sinh trắc của hệ điều hành, không giả xác nhận WebAuthn.
+
+## DEC-FINAL-003 — Default limit là policy bootstrap, không giả maker/checker (05/12/2026)
+
+Theo quyền DEC-FINAL-001, cho phép SYSTEM cấp duy nhất baseline CUSTOMER 5.000.000,00/lệnh và 20.000.000,00/ngày từ policy immutable version 1 trong transaction tạo/kích hoạt Customer. Đây là ngoại lệ bootstrap có provenance và Audit C2 `LIMIT_DEFAULT_PROVISIONED`; mọi thay đổi tùy nghi/nâng hạn mức tiếp tục maker–checker và trần 50M/100M. Không tạo user/approval giả. Schema phân biệt default-policy row với approval row; default có creator/checker null và policy version thật. Limit giữ write-owner và customer guard; Customer dùng lifecycle SPI sở hữu bởi Customer do Limit implement, tránh vòng Java dependencies. Thiếu provider chặn tạo/kích hoạt ACTIVE. Backfill là job opt-in có preview, chỉ ACTIVE chưa từng có CUSTOMER config, lock/recheck từng customer, không ghi đè history/pending/config hoặc usage; C2 lỗi rollback. Các row cố ý không có limit vẫn fail-closed trên money path.
+
+- **Storage của credential UI:** cho phép duy nhất public opaque deviceRef (UUID) như gợi ý chọn credential ở browser; không lưu username/userId, PIN, OTP, private key, session/CSRF hoặc assertion. deviceRef bị sao chép không có quyền đăng nhập. Logout giữ gợi ý public để người dùng dùng credential lần sau; quyền chỉ có sau WebAuthn UV/signature/owner/RP/origin server kiểm. Đây là ngoại lệ tường minh của FE-SEC-03 theo DEC-FINAL-001, không mở storage cho dữ liệu khác.
+
+## DEC-FINAL-004 — Retention bảo toàn dữ liệu và legal hold có maker–checker
+
+- Ngày 05/12/2026; nguồn là ủy quyền của người điều hành trong yêu cầu sửa final. Chọn triển khai retention MVP **không xóa dữ liệu gốc**: minimum 5 năm theo lịch, archive audit sau 4 năm theo lịch, không tự động purge ở bất kỳ môi trường nào. Không coi 1.825 ngày là đủ cho mọi khoảng 5 năm có năm nhuận. Việc lưu lâu hơn tối thiểu là có chủ đích; đây là chính sách kỹ thuật của dự án mô phỏng, không phải tư vấn pháp lý.
+- Audit sở hữu policy, hold và manifest/checkpoint archive. Admin tái sử dụng `approval_request`, idempotency, OTP SENSITIVE_ACTION, maker–checker cho đặt/gỡ hold. Quyền `RETENTION_MANAGE` và ADMIN; checker thêm CHECKER. Payload/version hold được khóa và ràng buộc vào proof. Không hard-delete hold hoặc sửa manifest/checkpoint.
+- Hold có scope CUSTOMER/ACCOUNT/TRANSFER/AUDIT_LOG/DATA_SCOPE. Để không bỏ sót quan hệ dữ liệu khi chưa có provider phân giải toàn bộ graph, **bất kỳ hold ACTIVE nào chặn toàn bộ archive** (bảo toàn dư, không lọt dữ liệu). Không cần module khác ghi bảng Audit hoặc Audit đọc trực tiếp bảng nghiệp vụ. Gỡ hold phải là approval riêng, không cho maker tự duyệt.
+- Archive audit là bản sao mã hóa AES-256-GCM vào volume ngoài DB, manifest ký HMAC-SHA256 bằng khóa riêng; kiểm lại bản sao trước checkpoint và audit. DB gốc/chuỗi genesis giữ nguyên, truy vấn hiện tại không mất dữ liệu. Job chỉ bật khi khai báo đường dẫn và các khóa độc lập; không suy khóa archive từ khóa PII hoặc dùng khóa fallback.
+- Runbook purge tiền tố cũ được giữ như thiết kế tương lai, chưa được triển khai/bật bằng quyết định này. Không tuyên bố đã chứng minh DR/cloud/KMS từ bài kiểm thử filesystem local.
+# DEC-GOLIVE-001–007 — đóng gate kỹ thuật ngoài cloud/AI, 05/12/2026
+
+- **Nguồn/quyền:** người điều hành yêu cầu trong chat: “Fix hết các mục còn chặn go-live ngoài cloud và AI giúp tôi. Bạn có quyền chốt phương án phù hợp nhất, cập nhật tài liệu và chạy lại đầy đủ kiểm thử trên bản cuối.” Quyền này thay các quyết định tạm giữ mở ở VP-23/24/25 trong phạm vi dưới đây. Không giả chữ ký BA/Security/DevOps hoặc phép triển khai, merge/push. Sản phẩm vẫn Single-bank/Core Simulated, dữ liệu synthetic theo NFR-032.
+- **001 / Account:** dùng canonical `approval_request`, không tạo workflow approval riêng. Operations/Admin có `ACCOUNT_MANAGE` đề xuất; checker độc lập có cùng quyền + `CHECKER`, OTP binding cho cả proposal/decision. ACTIVE↔LOCKED; ACTIVE/LOCKED→CLOSED chỉ khi cả hai balance bằng0. CLOSED terminal, không reopen; cùng trạng thái không là mutation. `status_version` tăng riêng cho lifecycle, expectedVersion chống stale/ABA. Row lock Account chung với T2, không network trong transaction. Provider Account sở hữu mutation; Admin điều phối; C2 cuối transaction rollback cả proof/approval/status khi lỗi. Không tự thêm lifecycle mở tài khoản/tiền đầu vào ngoài phạm vi sản phẩm.
+- **002 / Staff scope:** single-bank, staff read masked exact-ID; Auditor được `CUSTOMER_READ` theo SRS matrix, không có quyền write/full PII. Admin/Operations/Auditor giữ scope theo permission server, không branch/tenant giả. Search phone/name không cần cho exact-ID MVP và không mở bulk PII: đóng OI-API-08 bằng phạm vi exact-ID đã có, xem lại khi có requirement nghiệp vụ mới. Identity cung cấp staff directory tối thiểu cho Admin+ROLE_MANAGE; chỉ staff hợp lệ, không PII/contact/customer, không self target. FE chọn từ directory thật, bỏ phụ thuộc cờ QA exact-ID cho luồng production.
+- **003 / CCCD:** thêm trường national ID tùy chọn trong Customer, chỉ12 chữ số, AES-256-GCM bằng provider Common hiện có trước persistence, AAD UTF-8 `CUSTOMER_NATIONAL_ID:v1:<customerId>` lấy từ owner row server để chống tráo ciphertext giữa customer/trường; public chỉ masked last4, không plain ID/cipher/hash/log/audit payload. Self write cần session owner, CSRF, recent MFA và C2 nguyên tử; dùng dữ liệu tổng hợp trong QA. Không thêm CIF/KYC, không tự backfill giả ID cho hồ sơ cũ, không bắt buộc thu CCCD khi chưa có dữ liệu.
+- **004 / Audit anonymous:** giữ canonical runtime `anon:` + Base64URL không padding của SHA-256 username đã normalize (đủ digest) để tránh đổi identifier/hashes lịch sử. Đồng bộ OI-AUD-05/15, API/filter/example và kiểm lookup unknown-user thật. Không rewrite append-only audit để chạy theo draft16hex. Historical16hex, nếu tồn tại, vẫn tra exact entityId đã lưu; không hứa chuyển prefix thành digest đầy đủ.
+- **005 / Notification:** processBatch tối đa50 nhưng claim từng1 ngay trước send; retry/lease30s/fencing/idempotency/max5 giữ nguyên. Không giữ hàng chờ local đã tiêu attempt/lease khi chưa đến lượt gửi; gateway ngoài transaction. Scheduled poll giữ bound và chặn transaction caller; thêm regression gateway chậm, hai worker, crash/reclaim, timeout/fencing và probe gốc50row/4s.
+- **006 / Should:** release đầu dùng SMS simulated adapter cho FR-041 và OTP, không inbox/email; unusual recipient/time/device nâng cao FR-047 hoãn tới khi có baseline/consent/tuning; DLP toàn văn description FR-025 hoãn, giữ length/control validation, cảnh báo không nhập bí mật và không log nội dung. NFR-005 availability99.9% là mục tiêu quan sát sau triển khai, không suy từ smoke/DR. Đây là quyết định phạm vi cho Should được ủy quyền; không giảm bất kỳ Must hoặc invariant tiền/audit/security. Các Should hiện đã có (receipt/history/limits/configuration) tiếp tục kiểm.
+- **007 / Gate cuối:** cùng frozen source/build inputs và JAR cho full BE check/coverage, FE6 gate và native dependency audit, browser cũ+mới, concurrency/money, SIGKILL/recovery, HTTPS/DR,20RPS600s+mixed/reconciliation. Kiểm UI keyboard/focus/zoom đúng mức; không gọi CSS zoom là native zoom. Chỉ kết luận kỹ thuật theo evidence, không tự ghi human sign-off hoặc GO khi gate chưa đạt. Cloud/AI và hạ tầng production nằm ngoài yêu cầu này.
+
+
+## DEC-GOLIVE-008 — Backend security baseline, 05/12/2026
+
+Người điều hành đã ủy quyền chốt mọi blocker ngoài cloud/AI. Inventory JAR baseline107libs,106 mapped phát hiện82 OSV advisory IDs (chưa đồng nghĩa82 exploit reachable); Spring Boot3.5.7/Spring6.2 và các dependency cũ cần nâng. Chọn Spring Boot4.1.3 (Spring7.0.11/Security7.1.3/Tomcat11.0.27/pgjdbc42.7.14/HttpClient5.6.5 theo BOM), Springdoc3.1.1 tương thích4.1 và BouncyCastle1.87. Không ghép Spring7 vào Boot3.5 đã hết OSS support. Java21/Gradle8.14.3 và public API giữ nguyên.
+
+Dùng module chính thức spring-boot-jackson2, cấu hình spring.jackson2 và HTTP preferred-json-mapper=jackson2 để giữ strict unknown-field validation, Money/string/Instant, custom deserializer và RFC8785/audit chain; Jackson3 của Springdoc không tự thay HTTP contract. Đây là bước chuyển có giới hạn vào Boot4.1; trước lần nâng major tiếp theo phải migrate Jackson3 bằng contract/golden-chain tests và bỏ compatibility module, không giữ shim ngoài thời gian upstream hỗ trợ. New technology starters/test imports theo migration guide, không disable security/test assertions hoặc giảm coverage. Native inventory/OSV lại trên JAR cuối, xử lý advisory còn lại theo nguồn upstream/reachability, không tuyên bố0 khi scanner còn báo.
+
+Nguồn: [Boot3.5 end OSS](https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/), [Boot4 migration](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide), [Boot4.1 release notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes), [4.1.3 release](https://spring.io/blog/2026/11/20/spring-boot-4-1-3-available-now/), [JSON compatibility](https://docs.spring.io/spring-boot/4.1/reference/features/json.html), [Springdoc compatibility](https://springdoc.org/#what-is-the-compatibility-matrix-of-springdoc-openapi-with-spring-boot). Kết quả build/full test là gate bắt buộc, không suy từ version hoặc BOM.
+
+
+## DEC-GOLIVE-009 — Accessible contrast và review dialog,05/12/2026
+
+Trong quyền chốt blocker đã được ủy quyền: giữ palette hiện hành, secondary text #5C6C80 thay #65768A để đạt≥4.5 trên trắng/layout#F5F7FA/tableheader#F7F9FC; focus outline3px #2868B2 thay #8CB4E4 để đạt≥3, giữ offset3px và override interactive focus của Ant Design. Không đổi luồng/branding hoặc coi static contrast là toàn bộ WCAG. Account review dialog phải gọi đúng “Xác nhận đề xuất trạng thái”, không rơi vào title legal hold; RTL đã bắt đỏ nhánh mới. Native zoom/keyboard/computed style vẫn phải có evidence trên bản freeze. Nguồn tiêu chí: [WCAG contrast minimum](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html), [non-text contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html).
+
+
+DEC-GOLIVE-009 bổ sung sau axe browser thực: Ant Design link dùng colorLink độc lập (#1677FF,4.1:1), Descriptions/help dùng colorTextTertiary mặc định (#8C8C8C,3.36:1). Chốt explicit colorLink/primary base#2868B2, hover#1E548F, active#173B5E và Tertiary/Description/Placeholder#5C6C80, không chỉ đổi Secondary. Đánh giá trạng thái sau khi CSS transition finite kết thúc; không bỏ qua lỗi contrast ổn định. Combobox lazy aria-controls phải được kiểm khi expanded; incomplete không tự coi là pass.
+
+
+DEC-GOLIVE-009/Select: axe khi mở dropdown phát hiện aria-selected trên visible option div thiếu role do virtualization rc-select. Tắt virtual ở ConfigProvider cho các list UI bounded để render options có role/ARIA thật, theo [Ant Design accessibility FAQ](https://ant.design/components/select#faq); không suppress rule hoặc patch DOM. Kiểm closed→expanded→Escape và actual aria-controls/listbox trong browser. Logo DIGITAL BANKING nằm trong artwork aria-hidden, không là nội dung nghiệp vụ; incomplete contrast pseudo-element được phân loại decorative/logotype, không gọi kiểm tự động là whole-WCAG sign-off.
+
+
+DEC-GOLIVE-009/control boundaries: Input/InputNumber/Select/DatePicker/Checkbox/Radio dùng border#7B899B (≥3:1 trên các surface hiện hành), giữ decorative separators. Select arrow dùng Quaternary#5C6C80. Native keyboard gate đo trực tiếp boundary khi input không focus và focus outline3px riêng, không dựa border focus để che boundary thiếu tương phản. Các trạng thái disabled được nhận diện riêng theo ngoại lệ WCAG.
+
+
+DEC-GOLIVE-009/native proof: Ant Design button selector .ant-btn:not(:disabled):focus-visible mạnh hơn generic interactive selector và vẫn cho ring#98BDD9 thiếu contrast. Thêm :root .ant-btn:not(:disabled):focus-visible để áp ring3px#2868B2/offset3px đúng trên nút; không dùng !important hoặc bỏ kiểm native. Native username focus đã đạt, customer button đã bắt đỏ và được sửa selector theo computed style/source genFocusStyle.
+
+
+DEC-GOLIVE-009/dialog lifecycle: shared ApprovalActionDialog restore opener sau conditional unmount (khi connected/enabled, không cạnh tranh với dialog mới/khác). Không dựa afterClose của Modal đã bị unmount; giữ AbortController cleanup và không đổi OTP/key/unknown-outcome guard. RTL phải chuyển focus vào Cancel trước đóng để tái hiện đúng native, không nhận trigger còn focus sẵn là proof.
+
+### DEC-GOLIVE-007 — bổ sung quyền push, 05/12/2026
+
+Người điều hành yêu cầu trong chat: “Chạy tiếp, chạy xong nhớ push lên remote bằng cái plugin tôi cài cho bạn, tôi có việc bận nên không thể nhập mật khẩu hay gì được đâu”. Sau khi mọi gate cuối đạt và tài liệu/evidence được commit, được push nhánh `audit-E2E` lên `TNoLisme/cloude`; không force-push, không merge/deploy hoặc thay nhánh `dev2`. Ưu tiên plugin đã kết nối; nếu phiên không có capability/plugin được kết nối, chỉ dùng credential sẵn có qua phương thức không tương tác khi hoạt động, báo rõ phương thức và kết quả thực tế. Không yêu cầu mật khẩu/OTP/token trong chat hoặc ghi chúng vào tài liệu/log. Nếu không có quyền xác thực sẵn, giữ commit local và báo phần push chưa thực hiện, không gọi đó là lỗi ứng dụng hoặc làm giả bằng chứng remote.
+
+### DEC-GOLIVE-007 — người điều hành tự push, 05/12/2026
+
+Người điều hành đổi chỉ đạo trong chat: “commit đi tôi tự push”. Codex hoàn tất gate/tài liệu và commit local nhánh `audit-E2E`; không push, merge hoặc deploy. Chỉ đạo này thay yêu cầu Codex push trước đó. Việc kiểm tra kết nối/plugin/GitHub Desktop trước đó chỉ là chuẩn bị; chưa có remote write. Giữ URL origin và nhánh/worktree dữ liệu của người dùng.

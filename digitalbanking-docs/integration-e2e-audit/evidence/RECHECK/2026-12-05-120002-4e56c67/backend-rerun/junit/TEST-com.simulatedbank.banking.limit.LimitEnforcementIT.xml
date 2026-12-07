@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.LimitEnforcementIT" tests="34" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:30:02.778Z" hostname="MacBook-Pro-3.local" time="2.105" originalXmlSha256="39d2dd8a8cb2b7c505159f7a6eb52d8d5c856f23f6a0d4a35696cda9ab372cf9">
+  <testcase name="requiresCallerTransactionAndRejectsReadOnlyTransaction()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.086" />
+  <testcase name="unusedHandleIsRejectedFromAfterCommitBeforeSpringCleansTransactionContext()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.052" />
+  <testcase name="handleCannotBeRepeatedOrReusedInAnotherTransaction()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.052" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.035" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.036" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.029" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.035" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.035" />
+  <testcase name="checkHoldsCustomerLockUntilCallerCommitAfterIncrement()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.169" />
+  <testcase name="expiredUnrecordedForeignAndSuspendedTransactionHandlesAreRejected()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.158" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.043" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.04" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.042" />
+  <testcase name="businessRejectionAfterCheckDoesNotIncrement()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.043" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.053" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.047" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.043" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.048" />
+  <testcase name="notConfiguredNeverAuthorizesIncrement()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.04" />
+  <testcase name="firstProviderCallFromAfterCommitRequiresPhysicalCallerTransaction()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.034" />
+  <testcase name="auditFixtureSqlFailureRollsBackPreviouslyExistingUsage()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.056" />
+  <testcase name="accountCounterFromAnotherCustomerFailsClosedWithoutAccounting()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.039" />
+  <testcase name="rejectsSnapshotIsolationThatCouldReadStaleUsageAfterWaiting()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.03" />
+  <testcase name="finalCheckRefreshesConfigurationAfterEarlyPerTransactionPass()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.045" />
+  <testcase name="resolvesConfigurationAgainInsteadOfTrustingEarlyCheck()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.044" />
+  <testcase name="multipleChecksCannotOverspendWithinOneCallerTransaction()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.05" />
+  <testcase name="callerFailureAfterIncrementRollsBackBothScopesAndBusinessWork()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.046" />
+  <testcase name="auditContractDoubleFailureEvenWhenCaughtRollsBackUsageAndBusinessWork()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.04" />
+  <testcase name="configSnapshotRemainsStableBetweenCheckAndCompletion()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.045" />
+  <testcase name="appRoleCanOnlyUpdateUsageCountersNotScopeOrConfiguration()" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.031" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.176" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.121" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.119" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitEnforcementIT" time="0.125" />
+  </testsuite>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.application.LimitPolicyTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:11:32.388Z" hostname="MacBook-Pro-3.local" time="0.016" originalXmlSha256="03cf63f726881d351373fd02606981e7553804d5bb263c6146f0f84d48da547d">
+  <testcase name="acceptsValuesAtOrBelowConfiguredBounds()" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.001" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.001" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="[10] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="[11] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="[12] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="[13] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  <testcase name="[14] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.application.LimitPolicyTest" time="0.0" />
+  </testsuite>

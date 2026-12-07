@@ -1,0 +1,52 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-1846027b",
+    "sourceSha": "428562b187558d4c0d1e131424a3e4c83d0e527b",
+    "image": "banking-audit-group00-backend:c1092cc",
+    "jarSha256": "0c433ce6b4eb5e8b276ddfe488cff15f288264e8edca91be72a59d606e635b18",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true
+  },
+  "chrome": "152.0.7977.82",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "checks": [
+    {
+      "label": "qa-receiver GET /accounts",
+      "status": 200,
+      "correlationId": "947000bc-4955-47f7-a498-d54f15a1e548"
+    },
+    {
+      "label": "qa-sender GET /customers/me",
+      "status": 200,
+      "correlationId": "5d003f1e-5fe0-44eb-bf28-aadb0db924dd"
+    },
+    {
+      "label": "qa-sender GET /accounts",
+      "status": 200,
+      "correlationId": "88e69d27-2786-4845-adad-0c622761f263"
+    },
+    {
+      "label": "qa-sender GET /transfers/TXN15331146SUQUY4WBG4LS",
+      "status": 200,
+      "correlationId": "0e1707bb-e46b-472e-a405-f75af62d9839"
+    },
+    {
+      "label": "qa-sender browser /customer/profile",
+      "status": 200,
+      "correlationId": "7e09c5ec-288d-4599-8bfc-8653e3d7af39"
+    }
+  ],
+  "status": "FAIL",
+  "phase": "customer A",
+  "fixture": {
+    "reference": "TXN15331146SUQUY4WBG4LS",
+    "amount": "2100.01",
+    "source": "1",
+    "destination": "2"
+  }
+}

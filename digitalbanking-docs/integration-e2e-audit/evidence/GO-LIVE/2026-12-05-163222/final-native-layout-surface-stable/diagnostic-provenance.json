@@ -1,0 +1,8 @@
+{
+  "applicationFrozenRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+  "toolSha256": "21263eb7bc4d19a5b4a4e802ef3126570a90f57006433a46a4f3828ead05d9d6",
+  "canonicalQaRevision": "46ec255",
+  "canonicalSourceBytesEqual": true,
+  "applicationChanged": false,
+  "scope": "Same complete native business assertions; additionally responsive media-query/control bounds and stable unclipped native CDP surfaces"
+}

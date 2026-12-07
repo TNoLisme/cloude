@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:02:31.104Z" hostname="MacBook-Pro-3.local" time="0.113" originalXmlSha256="11a2dfdd757211634f65c47408710a201699854a7cfd4e34cf490b73f16ab44d">
+  <testcase name="missingApprovalIdIsRejectedBeforeAnyChallengeOrLookup()" classname="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" time="0.083" />
+  <testcase name="approvedDecisionWritesOnlyTheCatalogC2FactWithTheTrustedChecker()" classname="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" time="0.004" />
+  <testcase name="rejectedDecisionWritesTheC2RejectedFactWithoutCallingTheProvider()" classname="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" time="0.002" />
+  <testcase name="missingChallengePermissionFailsClosed()" classname="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" time="0.001" />
+  <testcase name="terminalApprovalIsRejectedBeforeTheChallengeIsConsumed()" classname="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" time="0.001" />
+  <testcase name="staleProviderVersionIsAConflictAndNeverPersistsApplied()" classname="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" time="0.002" />
+  <testcase name="bindingMismatchRejectsAndAuditsWithoutProviderOrTransition()" classname="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" time="0.001" />
+  <testcase name="wrongEndpointTypeIsNotFoundBeforeAChallengeIsIssued()" classname="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" time="0.001" />
+  <testcase name="replayedDecisionDoesNotWriteAnotherAuditFact()" classname="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" time="0.0" />
+  <testcase name="stepUpOutageFailsClosedAndKeepsTheApprovalPending()" classname="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" time="0.002" />
+  <testcase name="makerCannotDecideOwnRequestEvenWithACheckedChallenge()" classname="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" time="0.002" />
+  <testcase name="providerTechnicalFailureKeepsTheApprovalPendingWithoutAuditOrProviderRetry()" classname="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" time="0.001" />
+  <testcase name="missingChallengeRaises428WithoutLockingOrTransitioning()" classname="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" time="0.001" />
+  <testcase name="checkerWithoutTheTypePermissionIsDeniedBeforePrecheckOrLock()" classname="com.simulatedbank.banking.admin.application.ApprovalDecisionServiceTest" time="0.001" />
+  </testsuite>

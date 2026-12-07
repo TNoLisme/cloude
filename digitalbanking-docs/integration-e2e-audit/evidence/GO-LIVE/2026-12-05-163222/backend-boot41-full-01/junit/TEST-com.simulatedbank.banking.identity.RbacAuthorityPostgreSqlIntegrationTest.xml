@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" tests="10" skipped="0" failures="1" errors="0" timestamp="2026-12-05T11:18:33.365Z" hostname="MacBook-Pro-3.local" time="0.322" originalXmlSha256="ba3226989158a9e48e895104813ee92f92bbdfa1665dfe22ce91d2e8d950c86b">
+  <testcase name="disabledRoleHasNeitherRoleNorPermissionGrants()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.059" />
+  <testcase name="customerCannotAcquireStaffRolesPermissionsOrChecker()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.054" />
+  <testcase name="staffCannotAcquireCustomerRoleOrSelfServicePermissions()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.057">
+    <failure message="Redacted; see private Gradle diagnostic log" type="java.lang.AssertionError">	at com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest.staffCannotAcquireCustomerRoleOrSelfServicePermissions(RbacAuthorityPostgreSqlIntegrationTest.java:108)</failure>
+  </testcase>
+  <testcase name="disabledPermissionIsExcludedWhileOtherActiveGrantsRemain()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="authenticatorUsesFreshDatabaseGrantsNotForgedSecurityContextClaims()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.032" />
+  <testcase name="revokedCheckerPrivilegeIsExcludedAndSnapshotRefreshes()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.021" />
+  <testcase name="crossTypePermissionMappingsDoNotBypassSegregation()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.028" />
+  <testcase name="missingUserAndUserWithoutRolesDefaultDeny()" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.018" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest" time="0.013" />
+  </testsuite>

@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" tests="40" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:13:32.695Z" hostname="MacBook-Pro-3.local" time="0.011" originalXmlSha256="2ccef5fa264a2555cc951641800291b5f96dd29edb131b9eb3ec9dddbc3c8004">
+  <testcase name="acceptsTransferCreationWithoutBeforeState()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="acceptsNullAmountOnlyWhenCurrencyIsAlsoNull()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.001" />
+  <testcase name="acceptsAccountStatusChangedCatalogAction()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsEmailInSnapshotValue()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsPhoneLikeValueInSnapshot()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.001" />
+  <testcase name="rejectsNegativeAmount()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsNestedSnapshotOverByteLimit()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsNullActorTypeWithValidationError()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="allowsKnownCatalogAction()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.001" />
+  <testcase name="rejectsTransferOnlyFieldInAccountSnapshot()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsTransferCompletionWithoutRequiredBeforeStatus()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsMissingCatalogRequiredReasonCode()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsActorTypeOutsideCatalog()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsEntityFieldOutsideAllowlist()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.001" />
+  <testcase name="acceptsAccountSpecificAllowlistedFields()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsUnmaskedIpInClientInfo()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.001" />
+  <testcase name="rejectsUserActorWithoutUserId()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsAmountWithMoreThanTwoFractionDigits()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsSystemActorWithUserId()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsLongNumericSensitiveValueInSnapshot()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.001" />
+  <testcase name="rejectsFullAccountNumberInLast4()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsTransferEventMissingRequiredStateFields()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsCyclicSnapshotBeforeRecursiveCopyOverflows()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.001" />
+  <testcase name="rejectsNonVndCurrency()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsTransferCompletionWithoutAmountEvenWhenCurrencyIsNull()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsWrongTypeForAllowlistedStatusField()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsUnknownCatalogAction()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsTransferCompletionWithoutRequiredAmount()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.001" />
+  <testcase name="returnsCatalogMetadataForTransferCompletion()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsCurrencyWhenAmountIsNull()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsNullOrBlankRequiredStatus()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="acceptsSourceBackedActionsWithCriticalityAndActorRules()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsNullOutcomeWithValidationError()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsDeepListBeforeRecursiveCopy()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="eventCopiesMutableStateMapsOnConstruction()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.001" />
+  <testcase name="catalogDeclaresSourceRequiredFieldsForNonTransferActions()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsOutcomeOutsideCatalog()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.001" />
+  <testcase name="acceptsSystemActorWithoutUserId()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="acceptsNonNegativeVndAmountWithAtMostTwoFractionDigits()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  <testcase name="rejectsCorrelationIdWithNewline()" classname="com.simulatedbank.banking.audit.domain.AuditEventValidatorTest" time="0.0" />
+  </testsuite>

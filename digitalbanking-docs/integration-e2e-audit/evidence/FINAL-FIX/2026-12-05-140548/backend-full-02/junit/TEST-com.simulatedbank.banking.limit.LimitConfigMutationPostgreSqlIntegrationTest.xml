@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:36:15.894Z" hostname="MacBook-Pro-3.local" time="0.357" originalXmlSha256="ebbcc71bc7d757497b100a70b95466bf94aeb11d2fa0c120e088036acb8eb955">
+  <testcase name="unknownCustomerIsRejectedWithCustomerNotFoundAndNoRow()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.023" />
+  <testcase name="applyActivatesPendingAndSupersedesPreviousWithAuditVisiblePreviousValues()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.052" />
+  <testcase name="concurrentAppliesForAnExistingVersionProduceExactlyOneNextVersion()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.044" />
+  <testcase name="concurrentAppliesForTheFirstVersionProduceExactlyOneActiveWinner()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.028" />
+  <testcase name="currentVersionIsZeroWithoutActiveConfigurationAndTracksTheAppliedVersion()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.017" />
+  <testcase name="duplicateReserveForTheSameApprovalIsAnInvalidStateTransition()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.015" />
+  <testcase name="secondApplyOfTheSameApprovalIsAnInvalidStateTransition()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.02" />
+  <testcase name="reserveWithStaleExpectedVersionConflictsWithoutWriting()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.02" />
+  <testcase name="applyWithStaleExpectedVersionConflictsAndLeavesBothRowsUnchanged()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.024" />
+  <testcase name="configuredPolicyBoundsRejectImpossibleProposalsWithoutWriting()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.012" />
+  <testcase name="accountScopeIsIndependentFromTheCustomerScope()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.029" />
+  <testcase name="reserveCreatesPendingApprovalWithNextVersionAndAuditActor()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="rejectedPendingCannotBeApprovedLater()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.021" />
+  <testcase name="missingAccountIsRejectedWithAccountNotFoundAndNoRow()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.012" />
+  <testcase name="foreignAccountIsRejectedWithAuthForbiddenAndNoRow()" classname="com.simulatedbank.banking.limit.LimitConfigMutationPostgreSqlIntegrationTest" time="0.02" />
+  </testsuite>

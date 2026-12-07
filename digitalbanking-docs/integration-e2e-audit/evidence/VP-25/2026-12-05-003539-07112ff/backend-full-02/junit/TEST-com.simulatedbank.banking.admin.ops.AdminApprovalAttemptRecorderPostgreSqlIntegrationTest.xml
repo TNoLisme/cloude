@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.ops.AdminApprovalAttemptRecorderPostgreSqlIntegrationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:02:32.923Z" hostname="MacBook-Pro-3.local" time="0.177" originalXmlSha256="3f2f84763846a1e75b81a907094a6a055501d0f244a6e894f806789613519a58">
+  <testcase name="REQUIRES_NEW keeps the attempt when the surrounding business transaction rolls back" classname="com.simulatedbank.banking.admin.ops.AdminApprovalAttemptRecorderPostgreSqlIntegrationTest" time="0.03" />
+  <testcase name="invalid identifiers are ignored and an invalid request id is stored as null" classname="com.simulatedbank.banking.admin.ops.AdminApprovalAttemptRecorderPostgreSqlIntegrationTest" time="0.026" />
+  <testcase name="failedAttempts counts only rows inside the requested window" classname="com.simulatedbank.banking.admin.ops.AdminApprovalAttemptRecorderPostgreSqlIntegrationTest" time="0.034" />
+  <testcase name="a persistence failure is swallowed and counted without leaking SQL text" classname="com.simulatedbank.banking.admin.ops.AdminApprovalAttemptRecorderPostgreSqlIntegrationTest" time="0.023" />
+  <testcase name="repeated attempts for the same approval are all preserved" classname="com.simulatedbank.banking.admin.ops.AdminApprovalAttemptRecorderPostgreSqlIntegrationTest" time="0.028" />
+  <testcase name="an attempt row stores only bounded codes and the table has no PII columns" classname="com.simulatedbank.banking.admin.ops.AdminApprovalAttemptRecorderPostgreSqlIntegrationTest" time="0.035" />
+  </testsuite>

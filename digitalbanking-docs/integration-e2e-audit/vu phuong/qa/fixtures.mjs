@@ -52,7 +52,7 @@ const fixture = JSON.parse(sql(`SELECT json_build_object(
  'transferCount',(SELECT count(*) FROM banking.transfer));`));
 assert.equal(fixture.actors.length, 6);
 assert.equal(fixture.accounts.length, 4);
-assert.equal(fixture.migrations.at(-1).version, "26");
+assert.equal(fixture.migrations.at(-1).version, "27");
 assert(fixture.migrations.every(x => x.success));
 assert.equal(fixture.transferCount, 0, "VP-01 seed must precede business writes");
 assert.equal(fixture.actors.find(x => x.username === "qa-checker").privileges[0], "CHECKER");
@@ -60,4 +60,4 @@ assert.notEqual(fixture.actors.find(x => x.username === "qa-checker").user_id, f
 assert.equal(fixture.accounts.filter(x => x.username === "qa-sender").length, 2);
 assert.equal(fixture.accounts.filter(x => x.status === "LOCKED").length, 1);
 writeFileSync(process.argv[2], JSON.stringify(fixture, null, 2) + "\n");
-console.log("PASS: 6 actors; 2 customers; 4 accounts including same-owner/other-owner/LOCKED; maker != checker; Flyway V1–V26; no transfers.");
+console.log("PASS: 6 actors; 2 customers; 4 accounts including same-owner/other-owner/LOCKED; maker != checker; Flyway V1–V27; no transfers.");

@@ -78,7 +78,7 @@ public class FidoController {
         @Override public String toString() { return "FidoAssertion[redacted]"; }
     }
 
-    @PostMapping("/api/v1/auth/fido/verify")
+    @PostMapping({"/api/v1/auth/fido/verify", "/api/v1/auth/passcode/verify"})
     public ResponseEntity<?> verify(@Valid @RequestBody Request body, HttpServletRequest request,
             HttpServletResponse response) throws IOException {
         if ((body.fido() == null) != (body.challengeId() == null)) {

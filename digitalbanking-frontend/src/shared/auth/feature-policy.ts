@@ -20,7 +20,9 @@ export function canReadStaffCustomerProfile(user: User): boolean {
   return (
     user.userType === "STAFF" &&
     !user.roles.includes("CUSTOMER") &&
-    (user.roles.includes("OPERATIONS") || user.roles.includes("ADMIN"))
+    (user.roles.includes("OPERATIONS") ||
+      user.roles.includes("ADMIN") ||
+      user.roles.includes("AUDITOR"))
   );
 }
 

@@ -250,6 +250,68 @@ it("limits manual retries by injected monotonic policy without generating a repl
   advance(16 * 60_000);
   expect(controller.canRetry()).toBe(false);
 });
+it("expires the monotonic retry window even when manual retries remain", async () => {
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockRejectedValue(new TypeError("network"));
+  const { controller, keys, advance, recovery } = setup(fetcher);
+  controller.start(payload);
+  await vi.waitFor(() =>
+    expect(controller.getSnapshot().phase).toBe("unknown"),
+  );
+  advance(15 * 60_000 - 1);
+  expect(controller.canRetry()).toBe(true);
+  advance(1);
+  expect(controller.canRetry()).toBe(false);
+  await controller.retry();
+  expect(fetcher).toHaveBeenCalledTimes(1);
+  expect(keys).toHaveBeenCalledTimes(1);
+  expect(recovery.read()).toBe("review-required");
+});
+it("OTP continuation leaves the three manual error retries available", async () => {
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(problem("STEP_UP_REQUIRED", 428, { challenge }))
+    .mockResolvedValueOnce(
+      Response.json({
+        challengeId,
+        status: "VERIFIED",
+        purpose: "TRANSFER_STEP_UP",
+        verifiedAt: "2026-11-28T00:00:00Z",
+        expiresAt: "2099-01-01T00:05:00Z",
+        correlationId: "verify",
+      }),
+    )
+    .mockRejectedValue(new TypeError("network"));
+  const { controller, keys, recovery } = setup(fetcher);
+  controller.start(payload);
+  await vi.waitFor(() =>
+    expect(controller.getSnapshot().phase).toBe("challenge"),
+  );
+  await controller.verify("123456");
+  expect(controller.getSnapshot().phase).toBe("unknown");
+  for (let n = 0; n < 3; n++) {
+    expect(controller.canRetry()).toBe(true);
+    await controller.retry();
+  }
+  expect(controller.canRetry()).toBe(false);
+  await controller.retry();
+  expect(fetcher).toHaveBeenCalledTimes(6);
+  const posts = fetcher.mock.calls.filter(([url]) =>
+    String(url).endsWith("/transfers"),
+  );
+  expect(posts).toHaveLength(5);
+  expect(new Set(posts.map(([, init]) => init?.body)).size).toBe(1);
+  expect(
+    new Set(
+      posts.map(([, init]) =>
+        new Headers(init?.headers).get("Idempotency-Key"),
+      ),
+    ).size,
+  ).toBe(1);
+  expect(keys).toHaveBeenCalledTimes(1);
+  expect(recovery.read()).toBe("review-required");
+});
 it("never treats a defensive 202 PENDING as completed; GET terminal ends the attempt", async () => {
   const fetcher = vi
     .fn<typeof fetch>()

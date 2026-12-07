@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.application.TransferRequestHashTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:25:30.659Z" hostname="MacBook-Pro-3.local" time="0.003" originalXmlSha256="607d44858472cb6a24249082bdf36d337ea861ec9c02193f7d002c53e31777d9">
+  <testcase name="normalizesAmountAndDescriptionButPreservesDestinationTypeAndValue()" classname="com.simulatedbank.banking.transfer.application.TransferRequestHashTest" time="0.002" />
+  <testcase name="rejectsInvalidInputsWithoutEmbeddingDestinationInErrors()" classname="com.simulatedbank.banking.transfer.application.TransferRequestHashTest" time="0.0" />
+  <testcase name="matchesPublishedPayloadAndIndependentSha256Vector()" classname="com.simulatedbank.banking.transfer.application.TransferRequestHashTest" time="0.001" />
+  <testcase name="rejectsInvalidUnicodeWithoutLeakingRequestData()" classname="com.simulatedbank.banking.transfer.application.TransferRequestHashTest" time="0.0" />
+  </testsuite>

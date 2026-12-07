@@ -158,10 +158,9 @@ public class FidoLoginService {
     private Outcome failed(long userId, long challengeId, String reason, ClientContext client) {
         // Return the denial, do not throw inside TX: failed attempts must commit.
         store.failCeremony(challengeId);
-        var failure = users.recordFailedAttempt(userId, lockout.maxFailedAttempts(), lockout.lockDurationMinutes());
+        var failure = users.recordFailedAttempt(new UserAccountRepository.AuthAttemptRecord(userId, "FAILURE",
+                reason, client.correlationId(), client.clientInfoJson(), "FIDO"), lockout);
         boolean locked = failure.isPresent() && failure.get().lockedNow();
-        users.recordAuthAttempt(new UserAccountRepository.AuthAttemptRecord(userId, locked ? "LOCKED" : "FAILURE",
-                reason, client.correlationId(), client.clientInfoJson(), "FIDO"));
         return Outcome.denied(userId, locked ? ErrorCode.AUTH_ACCOUNT_LOCKED : ErrorCode.AUTH_INVALID_CREDENTIALS, reason);
     }
 
