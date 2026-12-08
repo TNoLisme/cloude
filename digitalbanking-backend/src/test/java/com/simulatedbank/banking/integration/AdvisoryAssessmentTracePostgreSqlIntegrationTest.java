@@ -47,7 +47,7 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
 
     @Container
     static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:16-alpine")
-            .withInitScript("limit/init-roles.sql");
+            .withInitScript("audit/init-roles.sql");
 
     @DynamicPropertySource
     static void properties(DynamicPropertyRegistry registry) {
@@ -93,6 +93,18 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
                 "Customer Two");
         sourceAccountId = ensureAccount(customerId, "000000009001", "9001");
         destAccountId = ensureAccount(otherCustomerId, "000000009002", "9002");
+    }
+
+    @Test
+    void transferProjectionAllowsReadOnlyDespiteDefaultTableGrants() {
+        assertThat(superDb.queryForObject("""
+                SELECT has_table_privilege('banking_app', 'banking.transfer_advisory_reference', 'SELECT')
+                """, Boolean.class)).isTrue();
+        for (String permission : List.of("INSERT", "UPDATE", "DELETE")) {
+            assertThat(superDb.queryForObject("""
+                    SELECT has_table_privilege('banking_app', 'banking.transfer_advisory_reference', ?)
+                    """, Boolean.class, permission)).isFalse();
+        }
     }
 
     @Test

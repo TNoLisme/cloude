@@ -15,6 +15,8 @@ CREATE VIEW banking.transfer_advisory_reference AS
 DO $$
 BEGIN
     IF EXISTS (SELECT FROM pg_roles WHERE rolname = 'banking_app') THEN
+        -- Compose's default table grants also apply to views.
+        REVOKE INSERT, UPDATE, DELETE ON banking.transfer_advisory_reference FROM banking_app;
         GRANT SELECT ON banking.transfer_advisory_reference TO banking_app;
     END IF;
 END;
