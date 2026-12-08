@@ -1,3 +1,4 @@
+import { formatMoney } from "../../../shared/lib/money";
 import { useState } from "react";
 import { Alert, Button, Descriptions, Spin } from "antd";
 import { useQuery } from "@tanstack/react-query";
@@ -168,6 +169,24 @@ export function AuditRead({
                 column={1}
                 items={[
                   { key: "id", label: "Audit ID", children: record.auditId },
+                  ...(record.amount
+                    ? [
+                        {
+                          key: "amount",
+                          label: "Số tiền",
+                          children: formatMoney(record.amount),
+                        },
+                      ]
+                    : []),
+                  ...(record.afterState?.reasonCode
+                    ? [
+                        {
+                          key: "reason",
+                          label: "Mã lý do",
+                          children: record.afterState.reasonCode,
+                        },
+                      ]
+                    : []),
                   {
                     key: "occurred",
                     label: "Thời gian",

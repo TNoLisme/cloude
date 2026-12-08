@@ -163,9 +163,9 @@ it.each([
     expect(await screen.findByText("Chuyển tiền thành công")).toBeTruthy();
     expect(advisory?.[1]?.signal?.aborted).toBe(true);
     const timestamp = screen.getByText(new RegExp(timeLabel));
-    expect(timestamp.querySelector("time")?.getAttribute("datetime")).toBe(
-      completedAt ?? account.createdAt,
-    );
+    expect(
+      timestamp.closest("tr")?.querySelector("time")?.getAttribute("datetime"),
+    ).toBe(completedAt ?? account.createdAt);
     const posts = fetcher.mock.calls.filter(
       ([url]) => String(url) === "/api/v1/transfers",
     );

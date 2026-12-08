@@ -1,3 +1,4 @@
+import { AccountStatusProposal } from "../../approvals/v1/AccountStatusActions";
 import { useState } from "react";
 import { Alert, Button, Descriptions, Spin } from "antd";
 import { useQuery } from "@tanstack/react-query";
@@ -67,7 +68,12 @@ function ReadError({
     />
   );
 }
-export function StaffAccountRead({ user, client, ending }: Props) {
+export function StaffAccountRead({
+  user,
+  client,
+  ending,
+  csrf,
+}: Props & { csrf?: string }) {
   const location = useLocation();
   const navigate = useNavigate();
   const id = location.pathname.match(/^\/staff\/accounts\/([^/]+)$/)?.[1] ?? "";
@@ -168,6 +174,14 @@ export function StaffAccountRead({ user, client, ending }: Props) {
               },
             ]}
           />
+          {csrf && !ending && (
+            <AccountStatusProposal
+              account={data}
+              user={user}
+              client={client}
+              csrf={csrf}
+            />
+          )}
           <Link to={`/staff/transactions?accountId=${data.accountId}`}>
             Lịch sử tài khoản
           </Link>
