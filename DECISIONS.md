@@ -1257,3 +1257,5 @@ Nguồn chat: “thực hiện fe cho phù hợp với BE mới nhất, sau đó
 ## FE-REL-V1-M7 — thực hiện merge nhánh tích hợp ngày 08/12/2026
 
 Chat người dùng ngày 08/12/2026: “thực hiện merge vào nhánh tích hợp giúp tôi, có vấn đề gì cần chốt thì đưa câu hỏi tôi trả lơid”. Cho thực hiện mốc tích hợp FE frontend và BE audit-E2E theo kế hoạch. Bản ghép giữ luồng audit và đưa giao diện FE đã công bố vào nhánh tích hợp. Các kết quả, SHA và phần kiểm chứng còn mở ghi trong [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].
+
+Kết quả thực thi mốc tích hợp trong cùng chat08/12/2026 — PR22 merged tại320af77775365928943f9d3e27e6b7401989593e sau CI15 FE/BE/Docker đạt và16/16 browser/API synthetic. Nhánh codex/fe-be-v1-integration nhận cả FE và BE đã chốt; QA/evidence bổ sung theo cây ứng dụng đã kiểm. Chưa có chỉ đạo merge main hoặc human UI/UAT/Cloud sign-off mới. Phiếu FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md ghi phạm vi và receipt.

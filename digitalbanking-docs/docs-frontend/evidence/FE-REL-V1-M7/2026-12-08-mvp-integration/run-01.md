@@ -39,7 +39,7 @@ Toolchain local Node22.14.0, pnpm10.34.9, Python3.12 và Playwright1.62.1. Brows
 
 ## 6. Kết quả lần chạy
 
-Gate kỹ thuật trước merge đạt. BE đã fast-forward lên nhánh tích hợp tại e2aa6219d91bb7aebd33fa333562f996b9175a99. PR22 ghép FE trên baseline này, head24fe59b2bd07e4fb26b65a0c09e97d3a905fd134. Chờ ghi receipt sau thao tác merge thực tế. FE-REL-V1-M7/FE-REL-03 và mốc main tiếp tục theo điều kiện nghiệm thu và Cloud riêng.
+Gate kỹ thuật trước merge đạt. BE đã fast-forward lên nhánh tích hợp tại e2aa6219d91bb7aebd33fa333562f996b9175a99. PR22 ghép FE trên baseline này, head24fe59b2bd07e4fb26b65a0c09e97d3a905fd134. PR22 đã merge thành công bằng merge commit320af77775365928943f9d3e27e6b7401989593e. API GitHub trả merged=true; remote được fetch và ghép bình thường vào nhánh chứa QA/evidence, không force. FE-REL-V1-M7/FE-REL-03 và mốc main tiếp tục theo điều kiện nghiệm thu và Cloud riêng.
 
 ## 7. Định danh kiểm chứng cuối và phạm vi
 
@@ -50,3 +50,9 @@ Frontend tree2b397ccb889ef22c2dcaaafc706469d13168df90, backend treec46fc2b695dd5
 Browser chạy Vite API mode qua local HTTP, dữ liệu tổng hợp và CSS zoom200% smoke. Production build đạt riêng; native browser zoom, HTTPS/Cloud, SystemOne hosted, review UI tổng thể và UAT còn mở cho mốc release/main. Cảnh báo bundle AuthApiApp trên500kB được ghi trong summary. Auth kiểm thứ tự GET refresh200 rồi một POST logout204, hai tab401 và offline logout giữ cảnh báo đúng phiên server còn200.
 
 Lệnh thu artifact thực tế `wsl -d Ubuntu -- python3 /mnt/c/project/cloude/.tmp/collect-mvp-evidence.py` trả16 journeys,397 test passed,1 skipped và đúng JAR hash. File JSON/JSONL/CSV và ảnh chọn từ lượt thực chạy nằm trong e2e/. Không tự đóng task cha, GAP hoặc ghi human/BE/BA/Security sign-off.
+
+## 8. Receipt merge ngày08/12/2026
+
+PR22 chuyển ready rồi merge với expected head24fe59b2bd07e4fb26b65a0c09e97d3a905fd134. Kết quả GitHub `Pull Request successfully merged`, SHA320af77775365928943f9d3e27e6b7401989593e. Sau fetch, ghép origin/codex/fe-be-v1-integration vào branch chuẩn bị để giữ QA runner và hồ sơ16/16. Git diff --exit-code theo FE/BE/OpenAPI giữa PR head và cây cuối đạt, các nguồn FE/audit/main là tổ tiên. Push kế tiếp công bố cây đã có PR merge, runner QA và evidence lên cùng nhánh tích hợp.
+
+Working tree gốc C:/project/cloude giữ nguyên các thay đổi có sẵn và local branchc1092cc9; không checkout/reset ở đó. Cây kiểm chứng và merge ở C:/Users/ADMIN/.codex/worktrees/fe-be-mvp-merge/cloude. Main remote khi merge vẫna13155ee13a03f1d1f997a42b5499b56bb47fbb2. CI15 trước merge đạt toàn bộ; CI push sau merge nếu đang chạy là lượt tự động mới, không ghi là đã đạt.
