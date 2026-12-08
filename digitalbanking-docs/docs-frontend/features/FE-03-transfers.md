@@ -120,7 +120,13 @@ Retry chỉ thủ công tối đa 3 lần/15 phút monotonic; OTP continuation k
 
 ## Advisory trước xác nhận chuyển tiền · 05/12/2026
 
-**Trạng thái hiện hành theo DEC-AI-03 và OpenAPI 1.4.0.** Form có purposeCategory tùy chọn, mặc định UNKNOWN, hiển thị ở review và lưu cùng giao dịch/receipt/history. Mục đích khác UNKNOWN được bind với key/hash/OTP. FE gọi advisory hai lượt cùng nháp, includeClassifier=false trả rule trước, sau đó true bổ sung SystemOne. Nút xác nhận hoạt động trong cả hai lượt. Quá 2.500 ms dừng chờ, giữ cảnh báo rule của cùng nháp. Đổi mục đích cũng loại phản hồi cũ. Năm reason được allowlist. Hành vi này thay các đoạn mô tả runtime cũ trong mục này. [Phiếu run-08](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md)
+**Bản hiện hành theo source run-08:** review advisory gửi một request `includeClassifier=true` với `X-Advisory-Capability: scenarios-v3`. Giữ case C1–C5, thêm burst customer-wide `UNUSUAL_TRANSFER_BURST` thành warning riêng không hỏi; SystemOne chỉ bổ sung lời nhắc xác minh cho warning rule khi SUCCESS đạt threshold DB. Confirm không chờ assessment và response cũ bị bỏ khi draft đổi. Contract OpenAPI1.8.0 draft. JSDOM/full FE gates chưa đồng nghĩa browser; runtime image QA mới chưa xác minh. [run-08](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-08.md).
+
+**Lịch sử run-04:** một request scenarios-v2; chi tiết runtime/provider tại [run-04](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-04.md).
+
+**Trạng thái05/12 theo DEC-AI-03, đã được thay bởi quyết định07/12 dưới đây.** Form có purposeCategory tùy chọn, mặc định UNKNOWN, hiển thị ở review và lưu cùng giao dịch/receipt/history. Mục đích khác UNKNOWN được bind với key/hash/OTP. Hai lượt rule/SystemOne là hành vi lịch sử của [run-08](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md), không phải flow FE hiện hành.
+
+**Lịch sử run-03 (đã superseded bởi run-04):** theo DEC-ADV-20261207-C, FE gọi RULE_ONLY và SystemOne QA OFF trong mốc browser C3/C4. Đây không còn là flow hiện hành. Run-04 dùng một request scenarios-v2/includeClassifier=true, OpenAPI1.7.0 draft; xem phần hiện hành ngay phía trên và [evidence run-04](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-04.md).
 
 Trong review v1, panel gọi `assessTransferRisk` (`POST /api/v1/transfer-risk-assessment`) với nháp hiện tại, session/CSRF. Các tín hiệu hiện hành được backend tính theo rule từ lịch sử đã hoàn tất. Đổi nguồn, đích, số tiền hoặc currency thì yêu cầu đánh giá mới, kết quả cũ bị bỏ. UI phân biệt cảnh báo, thiếu lịch sử và không đánh giá được. Người dùng có thể sửa nháp hoặc xác nhận qua luồng transfer riêng. Endpoint mặc định tắt, chỉ kiểm chứng tại QA cô lập. Chưa có nghiệm thu UI/browser cho advisory và chưa có model trong runtime. [Phiếu kiểm chứng](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-02.md)
 

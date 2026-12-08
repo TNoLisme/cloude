@@ -15,11 +15,13 @@ Audit V1–V33 giữ nguyên. Các migration AI dùng version mới, giữ thứ
 | V29 | V36 | Transfer purpose |
 | V30 | V37 | Advisory rule policy |
 | V31 | V38 | Advisory assessment trace |
-| V32 | V39 dự kiến, chưa áp | Trace-transfer binding còn trong stash, xử lý sau khi user commit merge |
+| V32 | V39 | Trace-transfer binding, sau V38 |
 
 Đây là chuỗi tích hợp dành cho DB mới hoặc DB đã đi đúng chuỗi audit. DB QA advisory cũ đã áp version AI cũ không được dùng chuỗi mới trực tiếp. Không sửa Flyway history, không repair hoặc reset DB/volume. Các mốc V27–V32 trong evidence cũ vẫn mô tả đúng lịch sử của lượt kiểm đó; mapping bảng này không sửa lại kết quả cũ.
 
-## Trạng thái
+## Trạng thái lịch sử trước stash pop
+
+Phần dưới mô tả lượt merge trước khi tích hợp stash, không phải trạng thái hiện hành. Sau stash pop, các thay đổi AI đang được hợp nhất trên HEAD `a79025eb`; V39 thay V32 binding cũ. Kết quả checks bản mới sẽ được ghi tại evidence tiếp nối; không kế thừa kết quả cũ làm bằng chứng mới.
 
 Đã resolve và stage để user commit, không còn conflict index/marker source hoặc trùng version migration. Giữ code/test/evidence audit; ghép security routes và staff advisory baseline của HEAD, bảo toàn appendix nghiệp vụ hai nhánh. Regenerate types từ contract1.5.0 đã hợp nhất, không apply stash1.8.0.
 

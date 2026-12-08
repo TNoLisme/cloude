@@ -97,11 +97,12 @@ Người phụ trách FE chốt preview staff fraud độc lập, chỉ đọc d
 
 Người phụ trách FE yêu cầu ưu tiên `docs-common` và kết quả `dev2`, rồi thực hiện phần GAP-07 đã rõ. Theo `07` §3.4–3.6/DEC-INT-008/BE-INT-03, `OPERATIONS` và `ADMIN` có `CUSTOMER_READ`/`ACCOUNT_READ`; `AUDITOR` chỉ có `ACCOUNT_READ`, nên hồ sơ customer bị từ chối còn danh sách/chi tiết tài khoản được đọc trong phạm vi single-bank MVP. Policy FE cho lát đọc nằm ở `src/shared/auth/feature-policy.ts`; preview staff vẫn độc lập với auth, chưa thể hiện quyền động của session thật. Tìm theo điện thoại tiếp tục chờ GAP-03; fraud decision/GAP-11 và quyền đầy đủ/GAP-07 tiếp tục mở. Bằng chứng [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-GAP07/2026-11-21-b0d695e/run-01.md]].
 
-### Truy vết Advisory Rule + SystemOne (OpenAPI 1.5.0)
+### Truy vết Advisory Rule + SystemOne (OpenAPI 1.8.0 draft)
 
 - Route `/staff/advisory` trong `V1StaffWorkspace` hiển thị màn **Truy vết advisory Rule + SystemOne** (`AdvisoryAssessmentTracePanel`), tách biệt hoàn toàn với màn **Cờ rủi ro** (`GET /fraud-flags`) của luồng fraud giao dịch.
 - Chỉ đọc (`read-only`): gọi `GET /api/v1/admin/advisory-assessments` (`listAdvisoryAssessments`) và `GET /api/v1/admin/advisory-assessments/{id}` (`getAdvisoryAssessment`). Backend enforce quyền `FRAUD_READ` (`ADMIN`, `AUDITOR`) và `FRAUD_REVIEW` (`OPERATIONS`); `CUSTOMER` bị `403`.
-- Hiển thị hai lượt `RULE_ONLY` và `COMBINED` liên kết theo `draftId`, phân biệt thời điểm đánh giá với thời gian xử lý rule/classifier/toàn lượt, hiển thị version policy/model/prompt, trạng thái classifier (`DISABLED`, `SKIPPED`, `SUCCESS`, `TIMEOUT`, `HTTP_ERROR`, `INVALID_RESPONSE`), giải thích có cấu trúc, dữ liệu đã mask theo quyền và liên kết giao dịch khi đã gán xác định. Chưa có thao tác sửa điểm hay chặn giao dịch.
+- FE scenarios-v3 gọi một lượt `COMBINED`; `RULE_ONLY` vẫn tồn tại cho các client/lượt cũ, không mặc định mỗi nháp có hai lượt. Trace theo `draftId` là best-effort, có thể thiếu hoặc liên kết đang ghi/mất. Detail hiển thị phiên bản, snapshot aggregate cặp/incoming/customer-wide, classifier, giải thích và liên kết giao dịch khi có; không sửa điểm hay chặn giao dịch. Burst `UNUSUAL_TRANSFER_BURST` là warning không case/question.
+
 ## VP-14 ngày 04/12/2026
 
 VP-14 nối hai điểm tra cứu chỉ đọc: chi tiết account từ danh sách exact-ID và giao dịch theo reference từ menu staff. Auditor có quyền account và transfer, giữ giới hạn profile theo DEC-INT-008. GAP-03 và quyền profile còn theo VP-23. [Phiếu VP-14](../../integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).
