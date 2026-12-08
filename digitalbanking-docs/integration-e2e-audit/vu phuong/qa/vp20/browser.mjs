@@ -78,8 +78,13 @@ async function payForm(page, amount) {
   await page.locator(".ant-select-dropdown:visible .ant-select-item-option-content").filter({ hasText: "0011" }).click();
   await page.getByLabel("Số tiền (VND)", { exact: true }).fill(amount);
   await page.getByLabel("Số tài khoản người nhận", { exact: true }).fill("000000000012");
-  await post(page, "/transfer-recipients/resolve", "Xác minh người nhận", 200);
-  await page.getByRole("button", { name: "Xem lại giao dịch", exact: true }).click();
+  const [resolved] = await Promise.all([
+    page.waitForResponse(res => new URL(res.url()).pathname === "/api/v1/transfer-recipients/resolve" && res.request().method() === "POST"),
+    page.getByLabel("Số tài khoản người nhận", { exact: true }).blur(),
+  ]);
+  assert.equal(resolved.status(), 200);
+  assert.equal(resolved.fromServiceWorker(), false);
+  await page.getByRole("button", { name: "Tiếp tục", exact: true }).click();
 }
 async function apiPost(context, path, data, status) {
   const res = await context.request.post(origin + "/api/v1" + path, {
