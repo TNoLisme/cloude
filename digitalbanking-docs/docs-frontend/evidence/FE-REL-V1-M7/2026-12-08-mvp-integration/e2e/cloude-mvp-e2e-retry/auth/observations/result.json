@@ -1,0 +1,194 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-388f6897",
+    "sourceSha": "3b3a82b00f823f9c2ccf1ae10adaa0470a36492c",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true,
+    "trustedDevices": false,
+    "advisory": true
+  },
+  "browser": "158.0.8127.107",
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "VP04 cooldown429 permits current OTP",
+      "status": [
+        202,
+        429,
+        200
+      ]
+    },
+    {
+      "name": "responsive 360",
+      "viewport": 360,
+      "content": 360
+    },
+    {
+      "name": "responsive 768",
+      "viewport": 768,
+      "content": 768
+    },
+    {
+      "name": "responsive 1440",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "name": "keyboard and zoom smoke",
+      "tabToPassword": true,
+      "cssZoom": 200,
+      "browserNativeZoomTested": false
+    },
+    {
+      "name": "VP06 same-owner receipt and money",
+      "reference": "TXN49949257ANM0Y79XNAL4",
+      "correlationId": "5b7fc0c1-05ab-46e0-9900-81263148ed92",
+      "amount": "2000.50",
+      "maskedAccountsAndTime": true
+    }
+  ],
+  "network": [
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "correlationId": "e6d6a695-c893-44cb-a349-d7273007302e",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlationId": "f3ad57ed-f6ef-4670-b6a5-03a8157465ce",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlationId": "2924e852-6293-47d8-95cd-ec921718d123",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/challenges/{id}/resend",
+      "status": 429,
+      "correlationId": "48e6c4c9-1e50-41ba-b284-2c3f20fa9b0a",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlationId": "a26e9f57-fe92-4b73-9c85-ced2227fe298",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlationId": "23aa3ca3-77c7-46ae-b6ba-16d6f1c6d43d",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "status": 200,
+      "correlationId": "8fafa230-cf65-423f-a3d0-acb9e8c3edf5",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "9257eea4-3d5c-4bd4-8598-73b577953c86",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "correlationId": "4fd982a5-66b9-44f1-94f9-a538df4579b1",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "754946e3-2468-4ccb-921f-bea911cc3159",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlationId": "0164d47f-63cb-4f76-b6ff-c263aab25481",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "aaeca476-cd93-4795-8515-4f7602b88ba0",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/transfers",
+      "status": 201,
+      "correlationId": "5b7fc0c1-05ab-46e0-9900-81263148ed92",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlationId": "19b3618e-28bc-4272-84b0-f9d887f98873",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "9cc38c72-7553-44ff-a533-0f426068651b",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "correlationId": "f0250aee-da8a-4522-81ed-f91532df7c43",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "0b6ec1c9-6b3d-4cc2-ad2d-e649c1fd9e92",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlationId": "18483898-5cf7-434b-be02-3aeeb5c63c30",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 204,
+      "correlationId": "54b8bfca-d43c-4ba6-94dd-864488106a60",
+      "fromServiceWorker": false
+    }
+  ],
+  "pageErrors": [],
+  "finishedAt": "2026-12-08T16:13:13.161Z"
+}

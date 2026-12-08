@@ -1,0 +1,130 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-094426bc",
+    "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true,
+    "trustedDevices": false,
+    "advisory": true
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezoneId": "Asia/Ho_Chi_Minh",
+  "steps": [
+    {
+      "name": "01-initial",
+      "correlationId": "eb497b1a-df6d-4410-a6ca-465364d35ab1",
+      "body": {
+        "customerId": "1",
+        "currency": "VND",
+        "usageDate": "2026-12-08",
+        "effectivePerTransactionLimit": "20000000.00",
+        "effectiveRemainingDaily": "50000000.00",
+        "items": [
+          {
+            "limitId": "1",
+            "scope": "CUSTOMER",
+            "accountId": null,
+            "perTransactionLimit": "20000000.00",
+            "dailyLimit": "50000000.00",
+            "currency": "VND",
+            "usedToday": "0.00",
+            "remainingDaily": "50000000.00",
+            "effectiveFrom": "2026-12-08T15:58:56.615477Z",
+            "effectiveTo": null,
+            "version": 1
+          }
+        ],
+        "asOf": "2026-12-08T15:59:05.512984284Z"
+      }
+    },
+    {
+      "actor": "qa-maker",
+      "path": "/admin/limits",
+      "correlationId": "a5f4fc2c-4fe5-4668-bdc2-0054a709403d",
+      "status": 201
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/admin/limits/1/approve",
+      "correlationId": "80027028-4b36-4845-a7dc-95097825e3b3",
+      "status": 200
+    },
+    {
+      "name": "02-approved-before-cutover",
+      "correlationId": "749515ce-1845-4cdb-9c07-2478832d205f",
+      "body": {
+        "customerId": "1",
+        "currency": "VND",
+        "usageDate": "2026-12-08",
+        "effectivePerTransactionLimit": "20000000.00",
+        "effectiveRemainingDaily": "50000000.00",
+        "items": [
+          {
+            "limitId": "1",
+            "scope": "CUSTOMER",
+            "accountId": null,
+            "perTransactionLimit": "20000000.00",
+            "dailyLimit": "50000000.00",
+            "currency": "VND",
+            "usedToday": "0.00",
+            "remainingDaily": "50000000.00",
+            "effectiveFrom": "2026-12-08T15:58:56.615477Z",
+            "effectiveTo": "2026-12-08T15:59:50.512Z",
+            "version": 1
+          }
+        ],
+        "asOf": "2026-12-08T15:59:07.403120680Z"
+      }
+    },
+    {
+      "name": "03-after-cutover",
+      "correlationId": "99ad1edf-888d-4e09-a868-8943c3bf4aa5",
+      "body": {
+        "customerId": "1",
+        "currency": "VND",
+        "usageDate": "2026-12-08",
+        "effectivePerTransactionLimit": "5000000.00",
+        "effectiveRemainingDaily": "20000000.00",
+        "items": [
+          {
+            "limitId": "3",
+            "scope": "CUSTOMER",
+            "accountId": null,
+            "perTransactionLimit": "5000000.00",
+            "dailyLimit": "20000000.00",
+            "currency": "VND",
+            "usedToday": "0.00",
+            "remainingDaily": "20000000.00",
+            "effectiveFrom": "2026-12-08T15:59:50.512Z",
+            "effectiveTo": null,
+            "version": 2
+          }
+        ],
+        "asOf": "2026-12-08T15:59:54.671120957Z"
+      }
+    }
+  ],
+  "status": "PASS",
+  "phase": "after cutover",
+  "browser": "158.0.8127.107",
+  "serviceWorker": {
+    "controlled": false,
+    "registrations": 0
+  },
+  "approval": {
+    "id": "1",
+    "effectiveFrom": "2026-12-08T15:59:50.512Z",
+    "version": 2,
+    "status": "APPLIED"
+  }
+}

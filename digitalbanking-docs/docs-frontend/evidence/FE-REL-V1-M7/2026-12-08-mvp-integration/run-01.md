@@ -27,9 +27,9 @@ Chat người dùng ngày08/12/2026 yêu cầu “thực hiện merge vào nhán
 | BE full gate | Gradle clean check bằng JDK21 và Docker build đạt trên686b97fd. BUILD SUCCESSFUL sau20m5s, build Docker hoàn tất. BE source giữ cùng tree ở các revision sau. | [CI11 backend](https://github.com/TNoLisme/cloude/actions/runs/48092559745/job/147570051480) |
 | FE sau sửa route/audit | pnpm check đạt397 test,1 opt-in skip, đủ lint/typecheck/API/format/build trên92790219. FE src/BE/YAML giữ nguyên từ92790219 tới1d978995. | [CI12](https://github.com/TNoLisme/cloude/actions/runs/48097400366), so sánh Git theo scope |
 | Hồi quy local |57/57 trong5 suite bị ảnh hưởng. Auth flow16/16 sau sửa roles. Audit search19/19 sau sửa URL. | frontend-regression-03.log, role-route-regression.log và audit-navigation-regression-02.log trong worktree |
-| Browser QA trước lượt cuối | Limit maker–checker và fraud review đạt ở lượt01. Roles và audit search/detail/export/URL/reload đạt ở lượt02. Transfer đã đạt201 COMPLETED,428/OTP cùng key/body và ledger balance trước khi runner dừng ở selector cũ. Các lượt đỏ giữ trạng thái riêng. | /tmp/cloude-mvp-e2e-01 và02 trên WSL, sẽ thu artifacts sau lượt cuối |
-| Full FE Linux cuối | Chạy lint, typecheck, api:check, format:check, test --maxWorkers=2 và build trên1d978995. Đang thu kết quả cuối. | /tmp/cloude-mvp-frontend-final.log |
-|16 browser/API journeys cuối | Đang chạy trên1d978995, cùng JAR SHA25682277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f. Rule advisory bật, SystemOne tắt, seed synthetic, MSW tắt. | /tmp/cloude-mvp-e2e-final |
+| Full FE Linux cuối | Trên1d978995 đạt397 test,1 opt-in skip; lint, typecheck, api:check, format:check, test --maxWorkers=2 và build đều đạt. | [frontend-final-summary.json](frontend-final-summary.json) |
+|16 browser/API journeys cuối |16/16 PASS, cleanup0; cùng FE/BE/OpenAPI tree và JAR SHA25682277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f. Rule advisory bật, SystemOne tắt, synthetic, MSW tắt. | [e2e-matrix.json](e2e-matrix.json) và artifacts từng scenario |
+| PR gate cuối | CI15 trên PR head24fe59b2 hoàn tất success ở changes, frontend và backend, gồm pnpm check, backend checks và Docker build. | [CI15](https://github.com/TNoLisme/cloude/actions/runs/48099714666) |
 
 Toolchain local Node22.14.0, pnpm10.34.9, Python3.12 và Playwright1.62.1. Browser Chrome thực trên WSL ghi version trong từng report. Cài pnpm mặc định đầu tiên dùng Node24/pnpm11 gặp EPERM symlink, đã chuyển sang toolchain repo và linker hoisted trên Windows, pnpm mặc định trên Linux. Full BE Windows có lỗi PostgreSQL Testcontainers ở LimitAdminHttpIT và được dừng để dùng full gate Linux đạt ở CI11.
 
@@ -39,4 +39,14 @@ Toolchain local Node22.14.0, pnpm10.34.9, Python3.12 và Playwright1.62.1. Brows
 
 ## 6. Kết quả lần chạy
 
-Đang kiểm chứng lượt cuối trước merge. Kết quả CI, browser, SHA merge và xác minh nhánh đích sẽ được bổ sung theo thao tác thực tế. FE-REL-V1-M7/FE-REL-03 và mốc main tiếp tục theo điều kiện nghiệm thu và Cloud riêng.
+Gate kỹ thuật trước merge đạt. BE đã fast-forward lên nhánh tích hợp tại e2aa6219d91bb7aebd33fa333562f996b9175a99. PR22 ghép FE trên baseline này, head24fe59b2bd07e4fb26b65a0c09e97d3a905fd134. Chờ ghi receipt sau thao tác merge thực tế. FE-REL-V1-M7/FE-REL-03 và mốc main tiếp tục theo điều kiện nghiệm thu và Cloud riêng.
+
+## 7. Định danh kiểm chứng cuối và phạm vi
+
+Frontend tree2b397ccb889ef22c2dcaaafc706469d13168df90, backend treec46fc2b695dd5a97a199fea2608353da6524c0c6 và OpenAPI blob7e701e3dedb4e373ec225ab23d121554d00a98f0 bằng nhau giữa PR head24fe59b2, full FE1d978995 và các lượt browser đạt. Các commit7197c990,3b3a82b0,992538cd và43479275 chỉ sửa runner QA theo workspace tải xong, blur xác minh, CSRF preflight/logout và dropdown aria-controls.
+
+16 scenario đạt gồm smoke, auth, responsive, transfer, cutover, limits, reads, roles, fraud-boundary, fraud-review, audit-denials, audit, notifications, contract, lockout và admin-denials. Ma trận ghi source SHA thực từng lượt, các lần fail cũ và mapping FET theo phạm vi. Không đổi kết quả fail thành pass. Collector kiểm cùng tree/JAR, cleanup0 và rà secret từ config QA riêng trước khi sao chép artifact. Không lưu config/secrets QA vào repo.
+
+Browser chạy Vite API mode qua local HTTP, dữ liệu tổng hợp và CSS zoom200% smoke. Production build đạt riêng; native browser zoom, HTTPS/Cloud, SystemOne hosted, review UI tổng thể và UAT còn mở cho mốc release/main. Cảnh báo bundle AuthApiApp trên500kB được ghi trong summary. Auth kiểm thứ tự GET refresh200 rồi một POST logout204, hai tab401 và offline logout giữ cảnh báo đúng phiên server còn200.
+
+Lệnh thu artifact thực tế `wsl -d Ubuntu -- python3 /mnt/c/project/cloude/.tmp/collect-mvp-evidence.py` trả16 journeys,397 test passed,1 skipped và đúng JAR hash. File JSON/JSONL/CSV và ảnh chọn từ lượt thực chạy nằm trong e2e/. Không tự đóng task cha, GAP hoặc ghi human/BE/BA/Security sign-off.
