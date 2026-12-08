@@ -16,6 +16,35 @@ import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
 class SystemOneAdvisoryClientTest {
     @Test
+    void serializationDoesNotRenewTheHttpDeadline() throws Exception {
+        var requests = new java.util.concurrent.atomic.AtomicInteger();
+        var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/systemone", exchange -> {
+            requests.incrementAndGet();
+            exchange.sendResponseHeaders(500, -1);
+            exchange.close();
+        });
+        server.start();
+        try {
+            var slowMapper = new ObjectMapper() {
+                @Override
+                public String writeValueAsString(Object value) throws com.fasterxml.jackson.core.JsonProcessingException {
+                    java.util.concurrent.locks.LockSupport.parkNanos(Duration.ofMillis(160).toNanos());
+                    return super.writeValueAsString(value);
+                }
+            };
+            var client = new SystemOneAdvisoryClient(slowMapper,
+                    URI.create("http://127.0.0.1:" + server.getAddress().getPort()), "synthetic-key",
+                    "test-model", Duration.ofSeconds(1));
+            var outcome = client.scoreWithOutcome(FEATURES, null, Duration.ofMillis(80));
+            assertThat(outcome.status()).isEqualTo(AdvisoryClassifier.ClassifierStatus.TIMEOUT);
+            assertThat(requests.get()).isZero();
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
     @EnabledIfEnvironmentVariable(named = "RUN_ADVISORY_HOSTED_QA", matches = "1")
     void hostedSystemOneAcceptsEnrichedSyntheticContext() {
         var client = new SystemOneAdvisoryClient(MAPPER,
@@ -93,11 +122,30 @@ class SystemOneAdvisoryClientTest {
             assertThat(tree.path("type").asText()).isEqualTo("noul");
             assertThat(tree.path("instructions").asText()).isNotBlank();
             var state = MAPPER.readTree(body.get()).path("state");
+            assertThat(state.path("feature_version").asText()).isEqualTo("internal-advisory-v3");
+            assertThat(state.path("prompt_version").asText()).isEqualTo("internal-advisory-v4");
             assertThat(state.path("destination_is_same_customer").booleanValue()).isFalse();
             assertThat(state.path("recipient_distinct_senders_24h").intValue()).isEqualTo(2);
             assertThat(state.path("purpose_category").asText()).isEqualTo("INVOICE");
             assertThat(state.path("rule_status").asText()).isEqualTo("WARNING");
             assertThat(state.path("rule_reasons").isArray()).isTrue();
+            var scenarioClient = client(server, "unit-test-key", Duration.ofSeconds(3));
+            var scenario = new AdvisoryClassifier.ScenarioContext("scenarios-qa-v1", "C5", 1,
+                    new BigDecimal("100000"), 120L, new BigDecimal("100000"), 3, 3,
+                    new BigDecimal("100000"), 86400L, 0, BigDecimal.ZERO,
+                    false, true, 1, true, false);
+            var noRuleReason = new PreTransferRuleScorer.Result(PreTransferRuleScorer.Status.WARNING, java.util.List.of());
+            assertThat(scenarioClient.scoreWithOutcome(enriched, noRuleReason, scenario, Duration.ofSeconds(3)).score())
+                    .hasValue(0.82);
+            var scenarioState = MAPPER.readTree(body.get()).path("state");
+            assertThat(scenarioState.path("selected_case").asText()).isEqualTo("C5");
+            assertThat(scenarioState.path("rule_policy_version").asText()).isEqualTo("scenarios-qa-v1");
+            assertThat(scenarioState.path("scenario_facts_version").asText()).isEqualTo("scenario-facts-v2");
+            assertThat(scenarioState.path("rule_reasons").isEmpty()).isTrue();
+            assertThat(scenarioState.path("scenario_facts").path("pair_complete").booleanValue()).isFalse();
+            assertThat(scenarioState.path("scenario_facts").path("incoming_complete").booleanValue()).isTrue();
+            assertThat(scenarioState.path("scenario_facts").path("incoming_matching_count").intValue()).isEqualTo(1);
+            assertThat(body.get()).doesNotContain("customerId", "accountNumber", "description", "otp");
         } finally {
             server.stop(0);
         }
@@ -213,6 +261,43 @@ class SystemOneAdvisoryClientTest {
                     "unit-test-key", java.util.List.of("primary-model", "fallback-model"), Duration.ofSeconds(3));
             assertThat(client.score(FEATURES, Duration.ofSeconds(3))).hasValue(0.91);
             assertThat(requested).containsExactly("primary-model", "fallback-model");
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
+    void sendsScenarioContextWithoutPiiAndUsesV3Version() throws Exception {
+        var body = new AtomicReference<String>();
+        var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/systemone", exchange -> {
+            body.set(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+            byte[] payload = "{\"answers\":{\"suspicious_transfer\":{\"type\":\"noul\",\"noul\":0.65}}}"
+                    .getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(200, payload.length);
+            exchange.getResponseBody().write(payload);
+            exchange.close();
+        });
+        server.start();
+        try {
+            var scenario = new AdvisoryClassifier.ScenarioContext(
+                    "scenarios-qa-v1", "C5", 0, BigDecimal.ZERO, null, null, 0, 0, null, null, 0, BigDecimal.ZERO,
+                    false, true, 1, Boolean.TRUE, Boolean.FALSE);
+            var rule = new PreTransferRuleScorer.Result(PreTransferRuleScorer.Status.WARNING,
+                    java.util.List.of(PreTransferRuleScorer.Reason.UNUSUAL_TRANSFER_BURST));
+            var client = new SystemOneAdvisoryClient(MAPPER,
+                    URI.create("http://127.0.0.1:" + server.getAddress().getPort()), "unit-test-key",
+                    "test-model", Duration.ofSeconds(3));
+            var outcome = client.scoreWithOutcome(FEATURES, rule, scenario, Duration.ofSeconds(3));
+            assertThat(outcome.status()).isEqualTo(AdvisoryClassifier.ClassifierStatus.SUCCESS);
+            var state = MAPPER.readTree(body.get()).path("state");
+            assertThat(state.path("rule_policy_version").asText()).isEqualTo("scenarios-qa-v1");
+            assertThat(state.path("selected_case").asText()).isEqualTo("C5");
+            assertThat(state.path("scenario_facts_version").asText()).isEqualTo("scenario-facts-v2");
+            assertThat(state.path("scenario_facts").path("incoming_matching_count").intValue()).isEqualTo(1);
+            assertThat(state.path("scenario_facts").path("incoming_distinct_counterparty").booleanValue()).isTrue();
+            assertThat(state.path("rule_reasons").get(0).asText()).isEqualTo("UNUSUAL_TRANSFER_BURST");
+            assertThat(body.get()).doesNotContain("accountNumber", "customerId", "unit-test-key", "description");
         } finally {
             server.stop(0);
         }

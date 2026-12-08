@@ -43,6 +43,30 @@ public interface TransactionHistory {
         }
     }
 
+    /** Isolated shadow projection. Empty means not provided, not zero activity. */
+    default java.util.Optional<PairShadowFeatures> advisoryPairShadow(long customerId, long sourceAccountId,
+            long destinationAccountId, Instant from, Instant to, Duration budget) {
+        return java.util.Optional.empty();
+    }
+
+    record PairShadowFeatures(int priorCount24h, BigDecimal priorSum24h, double weightedCount24h,
+                              BigDecimal weightedSum24h, Long latestAgeSeconds, BigDecimal latestAmount,
+                              int baselineCount, int baselineDays, BigDecimal baselineMedian) { }
+
+    /** Candidate scenario projection: each bounded input records its own completeness. */
+    default java.util.Optional<ScenarioFacts> advisoryScenarioFacts(long customerId, long sourceAccountId,
+            long destinationAccountId, BigDecimal amount, Instant from, Instant to, Duration budget,
+            Duration incomingWindow, Duration burstWindow, BigDecimal incomingTolerance) {
+        return java.util.Optional.empty();
+    }
+
+    record ScenarioFacts(int sourceCount, int recipientCount, BigDecimal sourceMedian,
+            boolean pairComplete, int pairRecentCount, BigDecimal pairRecentSum, Long latestAgeSeconds,
+            BigDecimal latestAmount, int pairBaselineCount, int pairBaselineDays, BigDecimal pairMedian,
+            Long pairMedianGapSeconds, int burstCount, BigDecimal burstSum,
+            boolean incomingComplete, int incomingMatches, Boolean incomingSameCustomer,
+            Boolean distinctCounterparty) { }
+
     enum Direction { DEBIT, CREDIT, INTERNAL }
 
     record Counterparty(String displayName, String accountNumberMasked) {

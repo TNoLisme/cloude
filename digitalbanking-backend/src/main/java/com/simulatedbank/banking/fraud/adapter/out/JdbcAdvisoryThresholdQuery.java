@@ -51,7 +51,7 @@ public class JdbcAdvisoryThresholdQuery implements AdvisoryThresholdQuery {
     public OptionalDouble activeThreshold(String configCode, Instant at) {
         if (configCode == null || configCode.isBlank() || at == null) return OptionalDouble.empty();
         var rows = configurations.findActive(configCode, at);
-        if (rows.isEmpty()) return OptionalDouble.empty();
+        if (rows.size() != 1) return OptionalDouble.empty();
         return toScore(rows.get(0));
     }
 
@@ -59,7 +59,7 @@ public class JdbcAdvisoryThresholdQuery implements AdvisoryThresholdQuery {
     public java.util.Optional<ClassifierConfig> activeClassifierConfig(String configCode, Instant at) {
         if (configCode == null || configCode.isBlank() || at == null) return java.util.Optional.empty();
         var rows = configurations.findActive(configCode, at);
-        if (rows.isEmpty()) return java.util.Optional.empty();
+        if (rows.size() != 1) return java.util.Optional.empty();
         var row = rows.get(0);
         var score = toScore(row);
         if (score.isEmpty()) return java.util.Optional.empty();

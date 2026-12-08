@@ -143,7 +143,7 @@ class TransferT0T1PostgreSqlIntegrationTest {
     @Test
     void httpAuthorizationOwnershipAndTtlBeforeHandoff() throws Exception {
         flyway.validate();
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("33");
+        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("39");
         Actor owner = actor();
         Actor other = actor();
         String key = key();

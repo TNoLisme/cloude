@@ -12,6 +12,28 @@ import org.junit.jupiter.api.Test;
 class PreTransferAdvisoryServiceTest {
     private final PreTransferRuleScorer rules = new PreTransferRuleScorer(new BigDecimal("3"), 5);
 
+    @Test
+    void configurationLookupCannotRenewTheClassifierBudget() {
+        for (boolean scenario : new boolean[]{false, true}) {
+            var calls = new java.util.concurrent.atomic.AtomicInteger();
+            AdvisoryClassifier classifier = (features, remaining) -> {
+                calls.incrementAndGet();
+                return OptionalDouble.of(0.9);
+            };
+            var service = new PreTransferAdvisoryService(rules, classifier, () -> {
+                java.util.concurrent.locks.LockSupport.parkNanos(Duration.ofMillis(120).toNanos());
+                return 0.4;
+            });
+            var features = new PreTransferAdvisoryService.Features(new BigDecimal("900"), new BigDecimal("200"), 6, 0);
+            var result = scenario
+                    ? service.crossCheck(features, PreTransferAdvisoryService.Status.WARNING, Duration.ofMillis(80))
+                    : service.assessDetailed(features, Duration.ofMillis(80), true);
+            assertThat(calls.get()).isZero();
+            assertThat(result.result().status()).isEqualTo(PreTransferAdvisoryService.Status.WARNING);
+            assertThat(result.trace().classifierStatus()).isEqualTo(AdvisoryClassifier.ClassifierStatus.SKIPPED);
+        }
+    }
+
     private PreTransferAdvisoryService service(AdvisoryClassifier classifier) {
         return new PreTransferAdvisoryService(rules, classifier, 0.6);
     }
@@ -102,7 +124,7 @@ class PreTransferAdvisoryServiceTest {
 
         service.assess(new PreTransferAdvisoryService.Features(
                 new BigDecimal("200"), new BigDecimal("200"), 6, 2), Duration.ofMillis(120));
-        assertThat(seen.get()).isEqualTo(Duration.ofMillis(120));
+        assertThat(seen.get()).isGreaterThan(Duration.ZERO).isLessThanOrEqualTo(Duration.ofMillis(120));
 
         seen.set(null);
         var expired = service.assess(new PreTransferAdvisoryService.Features(

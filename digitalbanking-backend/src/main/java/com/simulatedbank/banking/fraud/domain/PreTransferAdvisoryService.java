@@ -115,7 +115,8 @@ public final class PreTransferAdvisoryService {
                     AdvisoryClassifier.ClassifierStatus.SKIPPED, OptionalDouble.empty(), null, null, null);
         } else {
             long clsStart = System.nanoTime();
-            outcome = safeScoreWithOutcome(features, rule, remaining, sources);
+            outcome = safeScoreWithOutcome(features, rule,
+                    remaining.minusNanos(System.nanoTime() - totalStart), sources);
             classifierMs = elapsedMs(clsStart);
         }
 
@@ -148,6 +149,38 @@ public final class PreTransferAdvisoryService {
         return new DetailedResult(result, trace);
     }
 
+    /** Cross-checks an already selected scenario; the classifier cannot invent or suppress a case. */
+    public DetailedResult crossCheck(Features features, Status ruleStatus, java.time.Duration remaining) {
+        return crossCheck(features, ruleStatus, List.of(), null, remaining);
+    }
+
+    public DetailedResult crossCheck(Features features, Status ruleStatus, List<PreTransferRuleScorer.Reason> ruleReasons,
+            AdvisoryClassifier.ScenarioContext scenario, java.time.Duration remaining) {
+        long start = System.nanoTime();
+        var config = resolveClassifierConfig();
+        var sources = new ArrayList<String>();
+        sources.add("RULE");
+        AdvisoryClassifier.ClassifierOutcome outcome;
+        if (config.isEmpty()) {
+            outcome = new AdvisoryClassifier.ClassifierOutcome(AdvisoryClassifier.ClassifierStatus.DISABLED,
+                    OptionalDouble.empty(), null, null, null);
+        } else if (features.medianAmount() == null || ruleStatus == Status.UNAVAILABLE
+                || ruleStatus == Status.INSUFFICIENT_HISTORY) {
+            outcome = new AdvisoryClassifier.ClassifierOutcome(AdvisoryClassifier.ClassifierStatus.SKIPPED,
+                    OptionalDouble.empty(), null, null, null);
+        } else {
+            outcome = safeScoreWithOutcome(features,
+                    new PreTransferRuleScorer.Result(PreTransferRuleScorer.Status.valueOf(ruleStatus.name()), ruleReasons),
+                    scenario, remaining.minusNanos(System.nanoTime() - start), sources);
+        }
+        int elapsed = elapsedMs(start);
+        return new DetailedResult(new Result(ruleStatus, outcome.score(), List.copyOf(sources), ruleReasons),
+                new TraceDetails(ruleStatus, ruleReasons, null, outcome.status(), outcome.model(), outcome.promptVersion(),
+                        config.map(com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.ClassifierConfig::version).orElse(null),
+                        config.map(com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.ClassifierConfig::threshold).orElse(null),
+                        outcome.httpStatus(), 0, elapsed, elapsed));
+    }
+
     private java.util.Optional<com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.ClassifierConfig> resolveClassifierConfig() {
         try {
             var config = systemOneConfig.get();
@@ -160,12 +193,20 @@ public final class PreTransferAdvisoryService {
     /** An absent, failed or out-of-range classifier contributes no signal; it never scores zero. */
     private AdvisoryClassifier.ClassifierOutcome safeScoreWithOutcome(
             Features features, PreTransferRuleScorer.Result rule, java.time.Duration remaining, List<String> sources) {
+        return safeScoreWithOutcome(features, rule, null, remaining, sources);
+    }
+
+    private AdvisoryClassifier.ClassifierOutcome safeScoreWithOutcome(
+            Features features, PreTransferRuleScorer.Result rule, AdvisoryClassifier.ScenarioContext scenario,
+            java.time.Duration remaining, List<String> sources) {
         if (remaining.isZero() || remaining.isNegative()) {
             return new AdvisoryClassifier.ClassifierOutcome(
                     AdvisoryClassifier.ClassifierStatus.SKIPPED, OptionalDouble.empty(), null, null, null);
         }
         try {
-            var outcome = Objects.requireNonNull(classifier.scoreWithOutcome(features, rule, remaining));
+            var outcome = Objects.requireNonNull(scenario == null
+                    ? classifier.scoreWithOutcome(features, rule, remaining)
+                    : classifier.scoreWithOutcome(features, rule, scenario, remaining));
             if (outcome.status() == AdvisoryClassifier.ClassifierStatus.SUCCESS) {
                 OptionalDouble score = outcome.score();
                 if (score.isEmpty() || !Double.isFinite(score.getAsDouble())

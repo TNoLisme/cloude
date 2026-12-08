@@ -108,6 +108,7 @@ public class JdbcAdvisoryAssessmentRepository
         if (txManager != null) {
             var template = new TransactionTemplate(txManager);
             template.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+            template.setTimeout(2);
             this.writeTx = template;
         } else {
             this.writeTx = null;
@@ -133,19 +134,23 @@ public class JdbcAdvisoryAssessmentRepository
     @Override
     public void recordAsync(TraceRecord record) {
         if (record == null) return;
+        enqueue(record.evaluationPhase(), record.correlationId(), () -> insertRecord(record));
+    }
+
+    private void enqueue(String phase, String correlation, Runnable operation) {
         try {
             inFlight.incrementAndGet();
             writerPool.execute(() -> {
                 try {
                     if (writeTx != null) {
-                        writeTx.executeWithoutResult(status -> insertRecord(record));
+                        writeTx.executeWithoutResult(status -> operation.run());
                     } else {
-                        insertRecord(record);
+                        operation.run();
                     }
                 } catch (RuntimeException ex) {
                     failedCounter.increment();
                     LOG.warn("ADVISORY_TRACE_WRITE_FAILED phase={} correlationId={} reason={}",
-                            record.evaluationPhase(), record.correlationId(), ex.getClass().getSimpleName());
+                            phase, correlation, ex.getClass().getSimpleName());
                 } finally {
                     inFlight.decrementAndGet();
                 }
@@ -154,11 +159,12 @@ public class JdbcAdvisoryAssessmentRepository
             inFlight.decrementAndGet();
             droppedCounter.increment();
             LOG.warn("ADVISORY_TRACE_DROPPED phase={} correlationId={}",
-                    record.evaluationPhase(), record.correlationId());
+                    phase, correlation);
         }
     }
 
     void insertRecord(TraceRecord record) {
+        lockDraft(record.customerId(), record.draftId());
         String featureJson = writeJson(record.featureSnapshot());
         String reasonsJson = writeJson(record.ruleReasons());
         String policyJson = record.rulePolicySnapshot() == null ? null : writeJson(record.rulePolicySnapshot());
@@ -219,25 +225,26 @@ public class JdbcAdvisoryAssessmentRepository
                     :finalStatus, CAST(:contributingSources AS jsonb), :correlationId, :requestId, :assessedAt
                 )
                 """, params);
+        applyStoredLink(record.customerId(), record.draftId());
     }
 
     @Override
     public void linkTransfer(TransferLinkCommand command) {
         if (command == null || command.draftId() == null || command.draftId().isBlank()) return;
-        try {
-            awaitDraftWrites(command.customerId(), command.draftId(), Duration.ofMillis(150));
-            Runnable doLink = () -> jdbc.update("""
-                    UPDATE banking.advisory_assessment
-                       SET transfer_id = :transferId,
-                           transfer_reference = :transferReference
-                     WHERE customer_id = :customerId
-                       AND draft_id = :draftId
-                       AND source_account_id = :sourceAccountId
-                       AND destination_account_id = :destinationAccountId
-                       AND amount = :amount
-                       AND currency = :currency
-                       AND purpose_category = :purposeCategory
-                       AND transfer_id IS NULL
+        enqueue("TRANSFER_LINK", command.transferReference(), () -> {
+            lockDraft(command.customerId(), command.draftId());
+            jdbc.update("""
+                    INSERT INTO banking.advisory_transfer_link
+                        (customer_id, draft_id, source_account_id, destination_account_id, amount,
+                         currency, purpose_category, transfer_id, transfer_reference)
+                    SELECT :customerId, :draftId, :sourceAccountId, :destinationAccountId, :amount,
+                           :currency, :purposeCategory, :transferId, :transferReference
+                    FROM banking.transfer_advisory_link_context t
+                    WHERE t.transfer_id = :transferId AND t.reference_no = :transferReference
+                      AND t.customer_id = :customerId AND t.source_account_id = :sourceAccountId
+                      AND t.destination_account_id = :destinationAccountId AND t.amount = :amount
+                      AND t.currency = :currency AND t.purpose_category = :purposeCategory
+                    ON CONFLICT DO NOTHING
                     """, new MapSqlParameterSource()
                     .addValue("transferId", command.transferId())
                     .addValue("transferReference", command.transferReference())
@@ -248,29 +255,30 @@ public class JdbcAdvisoryAssessmentRepository
                     .addValue("amount", command.amount())
                     .addValue("currency", command.currency())
                     .addValue("purposeCategory", command.purposeCategory()));
-            if (writeTx != null) {
-                writeTx.executeWithoutResult(status -> doLink.run());
-            } else {
-                doLink.run();
-            }
-        } catch (RuntimeException ex) {
-            failedCounter.increment();
-            LOG.warn("ADVISORY_TRACE_LINK_FAILED transferRef={} reason={}",
-                    command.transferReference(), ex.getClass().getSimpleName());
-        }
+            applyStoredLink(command.customerId(), command.draftId());
+        });
     }
 
-    /** Best-effort wait so immediate transfer confirmation can link an in-flight async trace. */
-    private void awaitDraftWrites(long customerId, String draftId, Duration maxWait) {
-        long deadline = System.nanoTime() + maxWait.toNanos();
-        while (inFlight.get() > 0 && System.nanoTime() < deadline) {
-            try {
-                Thread.sleep(10);
-            } catch (InterruptedException interrupted) {
-                Thread.currentThread().interrupt();
-                return;
-            }
-        }
+    private void lockDraft(long customerId, String draftId) {
+        if (writeTx == null) return;
+        jdbc.getJdbcTemplate().execute("SET LOCAL statement_timeout = '1500ms'");
+        jdbc.getJdbcTemplate().execute("SET LOCAL lock_timeout = '250ms'");
+        jdbc.queryForObject("SELECT pg_advisory_xact_lock(hashtextextended(:binding, 0))",
+                Map.of("binding", customerId + ":" + draftId), Object.class);
+    }
+
+    private void applyStoredLink(long customerId, String draftId) {
+        jdbc.update("""
+                UPDATE banking.advisory_assessment a
+                SET transfer_id = l.transfer_id, transfer_reference = l.transfer_reference
+                FROM banking.advisory_transfer_link l
+                WHERE a.customer_id = :customerId AND a.draft_id = :draftId
+                  AND l.customer_id = a.customer_id AND l.draft_id = a.draft_id
+                  AND l.source_account_id = a.source_account_id
+                  AND l.destination_account_id = a.destination_account_id
+                  AND l.amount = a.amount AND l.currency = a.currency
+                  AND l.purpose_category = a.purpose_category AND a.transfer_id IS NULL
+                """, Map.of("customerId", customerId, "draftId", draftId));
     }
 
     public boolean awaitIdle(Duration timeout) {
@@ -393,7 +401,8 @@ public class JdbcAdvisoryAssessmentRepository
     private Detail mapDetail(ResultSet row, int index) throws SQLException {
         Summary summary = mapSummary(row, index);
         Double threshold = toDouble(row.getBigDecimal("classifier_threshold"));
-        var explanation = buildExplanation(summary, threshold);
+        var explanation = buildExplanation(summary, threshold, row.getString("feature_version"),
+                readNullableMap(row.getString("rule_policy_snapshot")));
         return new Detail(
                 summary.assessmentId(), summary.draftId(), summary.evaluationPhase(), summary.customerId(),
                 summary.sourceAccountId(), summary.sourceAccountMasked(),
@@ -420,7 +429,11 @@ public class JdbcAdvisoryAssessmentRepository
                 List.of());
     }
 
-    static Explanation buildExplanation(Summary summary, Double threshold) {
+    static Explanation buildExplanation(Summary summary, Double threshold, String featureVersion,
+            Map<String, Object> policySnapshot) {
+        boolean v2 = "COMBINED".equals(summary.evaluationPhase())
+                && ("scenarios-qa-v1".equals(featureVersion)
+                || (policySnapshot != null && "scenarios-qa-v1".equals(policySnapshot.get("policyVersion"))));
         boolean ruleEvaluated = !"UNAVAILABLE".equals(summary.ruleStatus());
         boolean classifierParticipated = "SUCCESS".equals(summary.classifierStatus());
         boolean classifierTriggered = classifierParticipated
@@ -436,14 +449,22 @@ public class JdbcAdvisoryAssessmentRepository
                 if (ruleWarn) yield "RULE_WARNING_PRESERVED";
                 yield "CLASSIFIER_WARNING";
             }
-            default -> classifierParticipated ? "RULE_AND_CLASSIFIER_NO_WARNING" : "RULE_NO_WARNING";
+            default -> v2 ? classifierParticipated ? "SCENARIO_RULE_AND_SYSTEMONE_NO_CASE"
+                    : "SCENARIO_RULE_NO_CASE" : classifierParticipated
+                    ? "RULE_AND_CLASSIFIER_NO_WARNING" : "RULE_NO_WARNING";
         };
         String basis = switch (summaryCode) {
             case "RULE_INSUFFICIENT_HISTORY" -> "SENDER_HISTORY_BELOW_MINIMUM";
             case "ASSESSMENT_UNAVAILABLE" -> "POLICY_OR_BUDGET_UNAVAILABLE";
-            case "RULE_AND_CLASSIFIER_WARNING" -> "OR_BOTH_RULE_AND_SYSTEMONE_TRIGGERED";
-            case "RULE_WARNING_PRESERVED" -> "OR_RULE_TRIGGERED_KEPT_INDEPENDENTLY";
+            case "RULE_AND_CLASSIFIER_WARNING" -> v2 ? "SCENARIO_RULE_WARNING_SYSTEMONE_CROSS_CHECKED"
+                    : "OR_BOTH_RULE_AND_SYSTEMONE_TRIGGERED";
+            case "RULE_WARNING_PRESERVED" -> v2 ? "SCENARIO_RULE_WARNING_SYSTEMONE_NOT_TRIGGERED"
+                    : "OR_RULE_TRIGGERED_KEPT_INDEPENDENTLY";
             case "CLASSIFIER_WARNING" -> "OR_SYSTEMONE_SCORE_EXCEEDED_THRESHOLD";
+            case "SCENARIO_RULE_AND_SYSTEMONE_NO_CASE" -> classifierTriggered
+                    ? "SCENARIO_RULE_NO_CASE_SYSTEMONE_SCORE_ABOVE_THRESHOLD_NON_CONTRIBUTING"
+                    : "SCENARIO_RULE_NO_CASE_SYSTEMONE_BELOW_THRESHOLD";
+            case "SCENARIO_RULE_NO_CASE" -> "SCENARIO_RULE_NO_CASE_SYSTEMONE_" + summary.classifierStatus();
             case "RULE_AND_CLASSIFIER_NO_WARNING" -> "NEITHER_RULE_NOR_SYSTEMONE_TRIGGERED";
             default -> "RULE_CLEAR_CLASSIFIER_" + summary.classifierStatus();
         };

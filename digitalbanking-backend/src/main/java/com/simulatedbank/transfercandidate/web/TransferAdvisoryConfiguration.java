@@ -110,8 +110,18 @@ public class TransferAdvisoryConfiguration {
 
     @Bean
     TransferRiskAssessmentController transferRiskAssessmentController(TransferRiskAssessment assessment,
-            AppProperties properties) {
-        return new TransferRiskAssessmentController(assessment,
+            AppProperties properties,
+            @org.springframework.beans.factory.annotation.Value("${app.transfer.advisory.scenarios.enabled:false}") boolean enabled,
+            @org.springframework.beans.factory.annotation.Value("${app.transfer.advisory.scenarios.minimum-amount:1000000}") BigDecimal floor,
+            @org.springframework.beans.factory.annotation.Value("${app.transfer.advisory.scenarios.minimum-jump:500000}") BigDecimal jump,
+            @org.springframework.beans.factory.annotation.Value("${app.transfer.advisory.scenarios.burst-sum:3000000}") BigDecimal burstSum) {
+        var controller = new TransferRiskAssessmentController(assessment,
                 properties.security().http().maxRequestBodyBytes());
+        controller.setScenarioEnabled(enabled);
+        if (enabled) controller.setScenarioConfig(new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(
+                5, new BigDecimal("3"), floor, new BigDecimal("3"),
+                jump, Duration.ofHours(2), 3, burstSum,
+                Duration.ofMinutes(30), 3, 3, new BigDecimal("3"), new BigDecimal("2")));
+        return controller;
     }
 }

@@ -52,8 +52,11 @@ public final class SystemOneAdvisoryClient implements AdvisoryClassifier {
      * decision stays with {@link PreTransferAdvisoryService}.
      */
     static final String QUESTION = "Assess whether this planned internal bank transfer warrants a scam warning. "
-            + "Consider the amount relative to the sender baseline, recent transfers to this recipient, "
-            + "recipient account age and incoming activity from distinct senders. Null means unknown. "
+            + "Consider the amount relative to the sender baseline and recipient account age. "
+            + "The selected_case and scenario_facts describe deterministic rule evidence; null means unknown. "
+            + "pair_* fields describe prior transfers from this sender to this recipient. "
+            + "incoming_* fields describe transfers into the sender's source account from distinct counterparties. "
+            + "customer_*_10m fields describe the sender's activity across all recipients. "
             + "destination_is_same_customer means both accounts belong to the same customer, not merely the same bank. "
             + "Rule findings are deterministic context, not independent evidence or confirmed fraud. "
             + "purpose_category is declared by the sender and may be false or coerced. "
@@ -113,8 +116,9 @@ public final class SystemOneAdvisoryClient implements AdvisoryClassifier {
         return score(features, null, remaining);
     }
 
-    static final String PROMPT_VERSION = "internal-advisory-v2";
-    static final String FEATURE_VERSION = "internal-advisory-v2";
+    public static final String PROMPT_VERSION = "internal-advisory-v4";
+    public static final String FEATURE_VERSION = "internal-advisory-v3";
+    public static final String SCENARIO_FACTS_VERSION = "scenario-facts-v2";
 
     @Override
     public OptionalDouble score(PreTransferAdvisoryService.Features features, PreTransferRuleScorer.Result rule,
@@ -125,6 +129,13 @@ public final class SystemOneAdvisoryClient implements AdvisoryClassifier {
     @Override
     public ClassifierOutcome scoreWithOutcome(PreTransferAdvisoryService.Features features,
                                               PreTransferRuleScorer.Result rule, Duration remaining) {
+        return scoreWithOutcome(features, rule, null, remaining);
+    }
+
+    @Override
+    public ClassifierOutcome scoreWithOutcome(PreTransferAdvisoryService.Features features,
+                                              PreTransferRuleScorer.Result rule, ScenarioContext scenario,
+                                              Duration remaining) {
         Objects.requireNonNull(features);
         if (remaining == null || features.medianAmount() == null) {
             return new ClassifierOutcome(ClassifierStatus.SKIPPED, OptionalDouble.empty(),
@@ -146,8 +157,9 @@ public final class SystemOneAdvisoryClient implements AdvisoryClassifier {
             long reserved = Math.min(FALLBACK_RESERVE.toNanos() * untried, left / 2);
             Duration share = Duration.ofNanos(Math.max(0, left - reserved));
             if (share.compareTo(MINIMUM_ATTEMPT) < 0) return lastOutcome;
+            long attemptDeadline = System.nanoTime() + share.toNanos();
             try {
-                lastOutcome = sendWithOutcome(bodyFor(features, rule, model), share, model);
+                lastOutcome = sendWithOutcome(bodyFor(features, rule, scenario, model), attemptDeadline, model);
             } catch (IOException | IllegalArgumentException failure) {
                 return new ClassifierOutcome(ClassifierStatus.HTTP_ERROR, OptionalDouble.empty(),
                         model, PROMPT_VERSION, null);
@@ -159,12 +171,12 @@ public final class SystemOneAdvisoryClient implements AdvisoryClassifier {
 
     /** Fixed schema; nothing identifying and no free-text field is included. */
     private String bodyFor(PreTransferAdvisoryService.Features features, PreTransferRuleScorer.Result rule,
-                           String model) throws IOException {
+                           ScenarioContext scenario, String model) throws IOException {
         var context = features.context();
         var state = new java.util.LinkedHashMap<String, Object>();
         state.put("data_origin", "MINIMIZED_TRANSFER_FEATURES");
-        state.put("feature_version", "internal-advisory-v2");
-        state.put("prompt_version", "internal-advisory-v2");
+        state.put("feature_version", FEATURE_VERSION);
+        state.put("prompt_version", PROMPT_VERSION);
         state.put("currency", "VND");
         state.put("amount", features.amount());
         state.put("purpose_category", features.purposeCategory());
@@ -187,12 +199,38 @@ public final class SystemOneAdvisoryClient implements AdvisoryClassifier {
             state.put("rule_status", rule.status().name());
             state.put("rule_reasons", rule.reasons().stream().map(Enum::name).toList());
         }
+        if (scenario != null) {
+            state.put("rule_policy_version", scenario.policyVersion());
+            state.put("selected_case", scenario.caseCode());
+            state.put("scenario_facts_version", SCENARIO_FACTS_VERSION);
+            var facts = new java.util.LinkedHashMap<String, Object>();
+            facts.put("pair_complete", scenario.pairComplete());
+            facts.put("incoming_complete", scenario.incomingComplete());
+            facts.put("pair_recent_count", scenario.pairRecentCount());
+            facts.put("pair_recent_sum", scenario.pairRecentSum());
+            facts.put("pair_latest_age_seconds", scenario.pairLatestAgeSeconds());
+            facts.put("pair_latest_amount", scenario.pairLatestAmount());
+            facts.put("pair_baseline_count", scenario.pairBaselineCount());
+            facts.put("pair_baseline_days", scenario.pairBaselineDays());
+            facts.put("pair_baseline_median", scenario.pairBaselineMedian());
+            facts.put("pair_baseline_median_gap_seconds", scenario.pairBaselineMedianGapSeconds());
+            facts.put("pair_burst_prior_count", scenario.pairBurstPriorCount());
+            facts.put("pair_burst_prior_sum", scenario.pairBurstPriorSum());
+            facts.put("incoming_matching_count", scenario.incomingMatchingCount());
+            facts.put("incoming_distinct_counterparty", scenario.incomingDistinctCounterparty());
+            facts.put("incoming_sender_same_customer", scenario.incomingSenderSameCustomer());
+            state.put("scenario_facts", facts);
+        }
         return mapper.writeValueAsString(Map.of("model", model, "state", state,
                 "questions", Map.of("suspicious_transfer", Map.of("type", "noul", "instructions", QUESTION))));
     }
 
-    private ClassifierOutcome sendWithOutcome(String body, Duration budget, String model) {
+    private ClassifierOutcome sendWithOutcome(String body, long deadline, String model) {
         try {
+            long left = deadline - System.nanoTime();
+            if (left <= 0) return new ClassifierOutcome(ClassifierStatus.TIMEOUT, OptionalDouble.empty(),
+                    model, PROMPT_VERSION, null);
+            Duration budget = Duration.ofNanos(left);
             HttpRequest request = HttpRequest.newBuilder(endpoint).timeout(budget)
                     .header("Content-Type", "application/json")
                     .header("Authorization", "Bearer " + apiKey)
@@ -201,7 +239,7 @@ public final class SystemOneAdvisoryClient implements AdvisoryClassifier {
             var future = client.sendAsync(request, info -> boundedBody());
             HttpResponse<byte[]> response;
             try {
-                response = future.get(budget.toNanos(), TimeUnit.NANOSECONDS);
+                response = future.get(Math.max(0, deadline - System.nanoTime()), TimeUnit.NANOSECONDS);
             } catch (TimeoutException timeoutEx) {
                 future.cancel(true);
                 return new ClassifierOutcome(ClassifierStatus.TIMEOUT, OptionalDouble.empty(),
