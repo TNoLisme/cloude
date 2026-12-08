@@ -114,16 +114,16 @@ it("loads customer data under StrictMode effect replay", async () => {
 });
 it("opens customer history and a masked transaction detail without transfer actions", async () => {
   mount();
-  await screen.findByRole("heading", { name: "Tổng quan" });
+  await screen.findByText("Tổng quan", { selector: "h1" });
   fireEvent.click(screen.getByRole("button", { name: "Lịch sử giao dịch" }));
   expect(
-    await screen.findByRole("heading", { name: "Lịch sử giao dịch" }),
+    await screen.findByText("Lịch sử giao dịch", { selector: "h1" }),
   ).toBeTruthy();
   expect(await screen.findByText("Nguyễn Thị B")).toBeTruthy();
   expect(screen.getByText("**** **** 4821", { exact: false })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: /Nguyễn Thị B/ }));
   expect(
-    await screen.findByRole("heading", { name: "Chi tiết giao dịch" }),
+    await screen.findByText("Chi tiết giao dịch", { selector: "h1" }),
   ).toBeTruthy();
   expect(await screen.findByText("TXN20261113A1B2C3D4")).toBeTruthy();
   expect(

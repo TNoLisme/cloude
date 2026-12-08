@@ -15,7 +15,7 @@ import {
 } from "./AccountStatusActions";
 import { createApiClient } from "../../../shared/api/client";
 import type { AuthResponse } from "../../../shared/auth/contracts";
-import type { approvalApi } from "../v2/approval-api";
+import type { v1ApprovalApi as approvalApi } from "../v2/approval-api";
 const user: AuthResponse["user"] = {
   userId: "10",
   displayName: "Synthetic Admin",

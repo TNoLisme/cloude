@@ -53,3 +53,15 @@ export function canReadAdvisoryAssessments(user: User): boolean {
     user.roles.some((role) => ["ADMIN", "OPERATIONS", "AUDITOR"].includes(role))
   );
 }
+
+export function canReadStaffTransactions(user: User): boolean {
+  return canOpenStaffWorkspace(user);
+}
+
+export function canReviewFraud(user: User): boolean {
+  return (
+    user.userType === "STAFF" &&
+    !user.roles.includes("CUSTOMER") &&
+    user.roles.includes("OPERATIONS")
+  );
+}

@@ -27,7 +27,7 @@ Mô tả cấu hình hiện diện trong source tham chiếu dùng cho task FE-F
 | Font mặc định / line-height CSS | 14 px / 1.5 |
 | Primary | #2868B2 |
 | Heading navy | #173B5E |
-| Text / secondary | #223449 / #5C6C80 |
+| Text / secondary | #223449 / #65768A |
 | Layout / surface | #F5F7FA / white |
 | Border | #E1E7EF |
 | Success / warning / error | #237A52 / #9C5B0A / #B53A3A |
@@ -35,10 +35,10 @@ Mô tả cấu hình hiện diện trong source tham chiếu dùng cho task FE-F
 | ControlHeight token | 44 px |
 | Card borderRadiusLG | 12 px |
 | Button fontWeight | 600 |
-| Table header background / text | #F7F9FC / #5C6C80 |
+| Table header background / text | #F7F9FC / #65768A |
 | Table cellPaddingBlock | 17 px |
 | Locale Ant Design | vi_VN |
-| Focus visible global | Outline 3 px #2868B2, offset 3 px |
+| Focus visible global | Outline 3 px #8CB4E4, offset 3 px |
 
 Global .ant-btn đặt height auto, min-height 40 px và white-space normal. Vì vậy controlHeight 44 là theme token, chiều cao render cuối còn phụ thuộc variant/nội dung/CSS. Hover/focus/disabled của Input/Button/Table dùng theme Ant Design tại phiên bản source, các giá trị chưa override cần kiểm tra computed style khi thực thi UI.
 
@@ -116,15 +116,11 @@ PreviewShell bổ sung thanh chọn màn/trạng thái bằng AntD Select/Button
 
 Bộ Icon/FeatureIcon/Illustration trong `src/components/icons` và SVG tại `src/assets/icons` được mô tả ở [[digitalbanking-docs/docs-frontend/design/shared/03-iconography.md]]. Đã chốt và áp dụng trên customer mock hiện tại; màu và kích thước theo FE-UI-01/04.
 
-## VP-24 · CSS runtime với CSP
+## FE-FND-03-UIUX — 04/12/2026
 
-Entry `src/main.tsx` truyền `csp.nonce` từ meta HTML do ingress cung cấp vào Ant Design `ConfigProvider`. CSS component chỉ được chèn khi nonce khớp header, giữ bố cục/theme hiện hành. Browser demo kiểm các style tag có đúng nonce và không có CSP violation; xem [VP-24](../../../integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md). Không đổi nội dung hay thao tác màn hình.
-
-
-GO-LIVE05/12: secondary text #5C6C80 thay #65768A vì contrast trên layout/table header cũ chỉ4.337/4.413 (<4.5); focus ring #2868B2 thay #8CB4E4 (2.151:1 trên trắng). Selector interactive focus có specificity cao hơn Ant Design để theme không ghi đè outline. Ratio tính theo WCAG relative luminance; native browser/computed-style evidence thu trên bản cuối, không coi static token check là chứng nhận toàn WCAG.
+Phần cập nhật này thay mô tả theme/focus tương ứng của source snapshot cũ: `src/shared/ui/theme.ts` là nguồn token chung; ConfigProvider dùng `bankingTheme`, CSS lấy custom properties được gắn lên documentElement đầu mount. Primary/focus #2868b2, heading/navy #173b5e, text #223449, secondary #65768a, background #f5f7fa, border #e1e7ef, surface trắng. Spacing4/8/12/16/20/24/32; radius8/12/14 được đặt tên. Giữ override riêng và geometry có sẵn; chưa loại mọi raw hex. Heading focus khi mount/title đổi, Panel h2 có tabIndex=-1; FieldFeedback và CooldownNotice ở shared/ui. h2 chỉ nhận focus chương trình, không thêm vào chuỗi Tab. Input mobile16px/button44px; reduced-motion tắt Skeleton shimmer. Error catalog legacy không được dùng thay error v1. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
 
 
-GO-LIVE browser follow-up: explicit Link/hover/active và Tertiary/Description/Placeholder tokens theo DEC-GOLIVE-009. Ant Design Select virtualization tắt qua ConfigProvider virtual=false để options thật có role/aria-selected và screen reader truy cập đủ; enum/directory UI hiện hữu bounded, không đổi API. Không bỏ axe rules hoặc sửa DOM để làm pass. Kiểm visual sau network idle và finite CSS transitions; vẫn kiểm contrast của trạng thái enabled ổn định.
+## FE-FND-03-UI-REFRESH — 05/12/2026
 
-
-Native follow-up: focus rule có thêm :root .ant-btn:not(:disabled):focus-visible để thắng Ant Design selector có :not(:disabled); generic interactive specificity trước đó chưa đủ cho Button. Input/control borders#7B899B, Select arrow#5C6C80; text/hover/active tokens giữ palette hiện hành. Native gate đo unfocused boundary≥3 và focus ring riêng.
+Sau login dùng BankingAppearance và banking-appearance.css; không ghi đè global root tokens/login. Native table có header/scope và region cuộn; AccountSummary navy và recipient box thêm. Frame login01 không được triển khai. Các màn không có frame riêng kế thừa cùng hệ visual; giữ states/error/pending/forbidden. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].

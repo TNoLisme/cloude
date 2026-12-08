@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1048" viewBox="0 0 1440 1048" role="img" aria-label="Nhân viên — nhật ký kiểm toán"><title>Nhân viên — nhật ký kiểm toán — đề xuất chưa duyệt</title><rect x="0" y="0" width="1440" height="48" rx="0" fill="#E5EBF2"/>
+<text x="20" y="24.560000000000002" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#173B5E" text-anchor="start">07 / NHÂN VIÊN — NHẬT KÝ KIỂM TOÁN · CONCEPT 01 · DỮ LIỆU TỔNG HỢP</text>
+<rect x="0" y="48" width="1440" height="1000" rx="0" fill="#F5F7FB"/>
+<rect x="0" y="48" width="240" height="1000" rx="0" fill="#FFFFFF"/>
+<line x1="240" y1="48" x2="240" y2="1048" stroke="#DCE5EE" stroke-width="1"/>
+<rect x="28" y="78" width="40" height="40" rx="11" fill="#173B5E"/>
+<text x="48" y="102.08" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">DB</text>
+<text x="80" y="94.96000000000001" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#173B5E" text-anchor="start">Digital Banking</text>
+<text x="80" y="115.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#53667E" text-anchor="start">NGÂN HÀNG MÔ PHỎNG</text>
+<text x="28" y="170.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#53667E" text-anchor="start">KHU VỰC NHÂN VIÊN</text>
+<circle cx="40.5" cy="208" r="3.5" fill="none" stroke="#53667E" stroke-width="1.8"/>
+<polyline points="33.5,220.25 33.5,218.5 36.125,215 44.875,215 47.5,218.5 47.5,220.25" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="214.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#223449" text-anchor="start">Khách hàng / tài khoản</text>
+<rect x="32.625" y="261.375" width="15.75" height="12.25" rx="3" fill="none" stroke="#53667E"/>
+<polyline points="32.625,265.75 48.375,265.75" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="36.125,270.125 39.625,270.125" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="270.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#223449" text-anchor="start">Tra cứu tài khoản</text>
+<circle cx="40.5" cy="323.5" r="7.875" fill="none" stroke="#53667E" stroke-width="1.8"/>
+<polyline points="40.5,318.25 40.5,323.5 44,325.25" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="326.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#223449" text-anchor="start">Tra soát giao dịch</text>
+<polyline points="40.5,370.75 48.375,374.25 47.5,382.125 44,386.5 40.5,389.125 37,386.5 33.5,382.125 32.625,374.25 40.5,370.75" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="37,379.5 39.625,382.125 44.875,376.875" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="382.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#223449" text-anchor="start">Cờ rủi ro</text>
+<rect x="16" y="412" width="208" height="48" rx="9" fill="#EAF2FC"/>
+<rect x="34.375" y="427.625" width="12.25" height="16.625" rx="3" fill="none" stroke="#2868B2"/>
+<polyline points="37.875,432 43.125,432" fill="none" stroke="#2868B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="37.875,435.5 43.125,435.5" fill="none" stroke="#2868B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="37.875,439 41.375,439" fill="none" stroke="#2868B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="438.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#2868B2" text-anchor="start">Nhật ký kiểm toán</text>
+<line x1="24" y1="924" x2="216" y2="924" stroke="#DCE5EE" stroke-width="1"/>
+<circle cx="44" cy="966" r="20" fill="#EAF2FC"/>
+<text x="44" y="967.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#2868B2" text-anchor="middle">QA</text>
+<text x="76" y="958.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#173B5E" text-anchor="start">QA Auditor</text>
+<text x="76" y="979.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#53667E" text-anchor="start">Auditor</text>
+<polyline points="204.33333333333334,957.5 199.33333333333334,957.5 199.33333333333334,972.5 204.33333333333334,972.5" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="204.33333333333334,965 214.33333333333334,965 210.16666666666666,960.8333333333334" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="214.33333333333334,965 210.16666666666666,969.1666666666666" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="241" y="48" width="1199" height="80" rx="0" fill="#FFFFFF"/>
+<line x1="240" y1="128" x2="1440" y2="128" stroke="#DCE5EE" stroke-width="1"/>
+<text x="288" y="88.32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#53667E" text-anchor="start">Nhân viên / Nhật ký kiểm toán</text>
+<polyline points="1180.5,76.75 1188.375,80.25 1187.5,88.125 1184,92.5 1180.5,95.125 1177,92.5 1173.5,88.125 1172.625,80.25 1180.5,76.75" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1177,85.5 1179.625,88.125 1184.875,82.875" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1203" y="88.32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#223449" text-anchor="start">Bảo mật</text>
+<circle cx="1372" cy="87" r="18" fill="#EAF2FC"/>
+<text x="1372" y="88.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#2868B2" text-anchor="middle">QA</text>
+<text x="288" y="193.4" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#173B5E" text-anchor="start">Nhật ký kiểm toán</text>
+<text x="288" y="225.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="400" fill="#53667E" text-anchor="start">Tra cứu sự kiện và đọc chi tiết trong phạm vi được cấp quyền.</text>
+<rect x="1208" y="166" width="184" height="48" rx="10" fill="#FFFFFF" stroke="#DCE5EE"/>
+<polyline points="1236,182.5 1236,193.33333333333334 1231,188.33333333333334" fill="none" stroke="#2868B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1236,193.33333333333334 1241,188.33333333333334" fill="none" stroke="#2868B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1229.3333333333333,194.16666666666666 1229.3333333333333,197.5 1242.6666666666667,197.5 1242.6666666666667,194.16666666666666" fill="none" stroke="#2868B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1256" y="193.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#2868B2" text-anchor="start">Xuất dữ liệu</text>
+<rect x="288" y="272" width="1104" height="196" rx="16" fill="#FFFFFF" stroke="#DCE5EE"/>
+<text x="312" y="308.32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#223449" text-anchor="start">Reference</text>
+<rect x="312" y="322" width="270" height="50" rx="9" fill="#FFFFFF" stroke="#8294A8"/>
+<text x="328" y="351.08" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#53667E" text-anchor="start">Nhập mã giao dịch</text>
+<text x="604" y="308.32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#223449" text-anchor="start">Correlation ID</text>
+<rect x="604" y="322" width="270" height="50" rx="9" fill="#FFFFFF" stroke="#8294A8"/>
+<text x="620" y="351.08" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#53667E" text-anchor="start">Nhập correlation ID</text>
+<text x="896" y="308.32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#223449" text-anchor="start">Action</text>
+<rect x="896" y="322" width="224" height="50" rx="9" fill="#FFFFFF" stroke="#8294A8"/>
+<text x="912" y="351.08" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#223449" text-anchor="start">Tất cả action</text>
+<polyline points="1088.5,343.75 1093,348.25 1097.5,343.75" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1144" y="322" width="224" height="48" rx="10" fill="#2868B2"/>
+<circle cx="1170.3333333333333" cy="344.3333333333333" r="5.833333333333333" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+<polyline points="1174.5,348.5 1179.5,353.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1192" y="349.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="start">Tìm kiếm</text>
+<text x="312" y="420.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#53667E" text-anchor="start">Thời gian (UTC)</text>
+<text x="456" y="421.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#223449" text-anchor="start">01/12/2026 00:00 → 04/12/2026 23:59</text>
+<text x="1368" y="421.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#2868B2" text-anchor="end">Bộ lọc khác</text>
+<rect x="288" y="492" width="716" height="435" rx="16" fill="#FFFFFF" stroke="#DCE5EE"/>
+<text x="312" y="533.72" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" font-weight="600" fill="#173B5E" text-anchor="start">Kết quả tra cứu</text>
+<rect x="289" y="564" width="714" height="44" rx="0" fill="#F8FAFC"/>
+<text x="312" y="589.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#53667E" text-anchor="start">Thời gian (UTC)</text>
+<text x="471" y="589.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#53667E" text-anchor="start">Action</text>
+<text x="783" y="589.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#53667E" text-anchor="start">Kết quả</text>
+<rect x="289" y="615" width="714" height="64" rx="0" fill="#EAF2FC"/>
+<text x="312" y="638.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#223449" text-anchor="start">04/12 · 09:20</text>
+<text x="471" y="637.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#223449" text-anchor="start">AUTH_LOGIN_SUCCESS</text>
+<text x="471" y="659.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#53667E" text-anchor="start">Actor #1001 · Event #91</text>
+<rect x="783" y="624" width="93" height="28" rx="14" fill="#EDF7F1"/>
+<text x="829.5" y="640.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#237A52" text-anchor="middle">SUCCESS</text>
+<polyline points="969.75,630.75 975,636 969.75,641.25" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="312" y1="674" x2="980" y2="674" stroke="#DCE5EE" stroke-width="1"/>
+<text x="312" y="705.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#223449" text-anchor="start">04/12 · 09:20</text>
+<text x="471" y="704.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#223449" text-anchor="start">AUTH_STEP_UP_VERIFIED</text>
+<text x="471" y="726.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#53667E" text-anchor="start">Actor #1002 · Event #92</text>
+<rect x="783" y="691" width="93" height="28" rx="14" fill="#EDF7F1"/>
+<text x="829.5" y="707.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#237A52" text-anchor="middle">SUCCESS</text>
+<polyline points="969.75,697.75 975,703 969.75,708.25" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="312" y1="741" x2="980" y2="741" stroke="#DCE5EE" stroke-width="1"/>
+<text x="312" y="772.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#223449" text-anchor="start">04/12 · 09:20</text>
+<text x="471" y="771.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#223449" text-anchor="start">AUTH_SESSION_LOGOUT</text>
+<text x="471" y="793.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#53667E" text-anchor="start">Actor #1003 · Event #93</text>
+<rect x="783" y="758" width="93" height="28" rx="14" fill="#EDF7F1"/>
+<text x="829.5" y="774.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#237A52" text-anchor="middle">SUCCESS</text>
+<polyline points="969.75,764.75 975,770 969.75,775.25" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="312" y1="808" x2="980" y2="808" stroke="#DCE5EE" stroke-width="1"/>
+<text x="312" y="839.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#223449" text-anchor="start">04/12 · 09:20</text>
+<text x="471" y="838.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#223449" text-anchor="start">AUTH_LOGIN_SUCCESS</text>
+<text x="471" y="860.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#53667E" text-anchor="start">Actor #1004 · Event #94</text>
+<rect x="783" y="825" width="93" height="28" rx="14" fill="#EDF7F1"/>
+<text x="829.5" y="841.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#237A52" text-anchor="middle">SUCCESS</text>
+<polyline points="969.75,831.75 975,837 969.75,842.25" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="312" y1="875" x2="980" y2="875" stroke="#DCE5EE" stroke-width="1"/>
+<rect x="1028" y="492" width="364" height="435" rx="16" fill="#FFFFFF" stroke="#DCE5EE"/>
+<text x="1052" y="533.72" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" font-weight="600" fill="#173B5E" text-anchor="start">Chi tiết sự kiện #91</text>
+<rect x="1052" y="562" width="93" height="28" rx="14" fill="#EDF7F1"/>
+<text x="1098.5" y="578.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#237A52" text-anchor="middle">SUCCESS</text>
+<text x="1052" y="628.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#53667E" text-anchor="start">Action</text>
+<text x="1052" y="651.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#223449" text-anchor="start">AUTH_LOGIN_SUCCESS</text>
+<text x="1052" y="681.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#53667E" text-anchor="start">Actor</text>
+<text x="1052" y="704.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#223449" text-anchor="start">1001</text>
+<text x="1052" y="734.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#53667E" text-anchor="start">Thời gian (UTC)</text>
+<text x="1052" y="757.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#223449" text-anchor="start">04/12/2026 · 09:20:00</text>
+<text x="1052" y="787.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#53667E" text-anchor="start">Correlation ID</text>
+<text x="1052" y="810.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#223449" text-anchor="start">0f8fad5b-d9cb-469f-a165-</text>
+<text x="1052" y="832.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#223449" text-anchor="start">70867728950e</text></svg>

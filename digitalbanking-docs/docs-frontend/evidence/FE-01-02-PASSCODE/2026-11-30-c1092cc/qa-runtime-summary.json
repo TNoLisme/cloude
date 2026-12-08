@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-30",
+  "project": "banking-qa-m7",
+  "backend": "http://127.0.0.1:18090",
+  "frontend": "http://127.0.0.1:5178",
+  "image": "sha256:ff7e4183615c09014a5064cf498be3711af21fbfbffdc1076196c02ced9490c0",
+  "schema": "28",
+  "malformedCookieContext": {
+    "available": true,
+    "registered": false,
+    "device": null
+  },
+  "note": "Explicit local HTTP QA only; no browser credential enrolled by agent"
+}

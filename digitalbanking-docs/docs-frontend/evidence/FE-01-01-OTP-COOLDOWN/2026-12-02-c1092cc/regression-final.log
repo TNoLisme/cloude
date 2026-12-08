@@ -1,0 +1,1294 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate 637ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate 334ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After 1247ms
+ × src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > verify 410 remains terminal even after a resend cooldown 1364ms
+   → expected '' to contain 'không còn dùng được'
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"otp-title"[39m
+        [33mdata-auth-challenge[39m=[32m"true"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Thời gian còn lại của mã OTP"[39m
+          [33mclass[39m=[32m"_countdown_30c20a"[39m
+          [33mdata-auth-countdown[39m=[32m"true"[39m
+          [33mdata-expired[39m=[32m"false"[39m
+          [33mrole[39m=[32m"timer"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33maria-label[39m=[32m"clock-circle"[39m
+            [33mclass[39m=[32m"anticon anticon-clock-circle"[39m
+            [33mrole[39m=[32m"img"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mdata-icon[39m=[32m"clock-circle"[39m
+              [33mfill[39m=[32m"currentColor"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"1em"[39m
+              [33mviewBox[39m=[32m"64 64 896 896"[39m
+              [33mwidth[39m=[32m"1em"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M686.7 638.6L544.1 535.5V288c0-4.4-3.6-8-8-8H488c-4.4 0-8 3.6-8 8v275.4c0 2.6 1.2 5 3.3 6.5l165.4 120.6c3.6 2.6 8.6 1.8 11.2-1.7l28.6-39c2.6-3.7 1.8-8.7-1.8-11.2z"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0mCòn lại[0m
+          [36m</span>[39m
+          [36m<strong>[39m
+            [0m04:59[0m
+          [36m</strong>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_card_30c20a"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"_header_30c20a"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_illustration_30c20a"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"mobile"[39m
+                [33mclass[39m=[32m"anticon anticon-mobile _phone_30c20a"[39m
+                [33mrole[39m=[32m"img"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mdata-icon[39m=[32m"mobile"[39m
+                  [33mfill[39m=[32m"currentColor"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mheight[39m=[32m"1em"[39m
+                  [33mviewBox[39m=[32m"64 64 896 896"[39m
+                  [33mwidth[39m=[32m"1em"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M744 62H280c-35.3 0-64 28.7-64 64v768c0 35.3 28.7 64 64 64h464c35.3 0 64-28.7 64-64V126c0-35.3-28.7-64-64-64zm-8 824H288V134h448v752zM472 784a40 40 0 1080 0 40 40 0 10-80 0z"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_bubble_30c20a"[39m
+              [36m>[39m
+                [0m•••[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<h1[39m
+              [33mid[39m=[32m"otp-title"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mXác minh đăng nhập[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mNhập mã OTP gửi tới[0m
+              [0m [0m
+              [36m<strong>[39m
+                [0mkênh xác thực đã đăng ký[0m
+              [36m</strong>[39m
+              [0m.[0m
+            [36m</p>[39m
+          [36m</header>[39m
+          [36m<div[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-alert ant-alert-error css-dev-only-do-not-override-wnmc19"[39m
+              [33mdata-show[39m=[32m"true"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"close-circle"[39m
+                [33mclass[39m=[32m"anticon anticon-close-circle ant-alert-icon"[39m
+                [33mrole[39m=[32m"img"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mdata-icon[39m=[32m"close-circle"[39m
+                  [33mfill[39m=[32m"currentColor"[39m
+                  [33mfill-rule[39m=[32m"evenodd"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mheight[39m=[32m"1em"[39m
+                  [33mviewBox[39m=[32m"64 64 896 896"[39m
+                  [33mwidth[39m=[32m"1em"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-alert-content"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-alert-message"[39m
+                [36m>[39m
+                  [0mPhản hồi không hợp lệ. Vui lòng kiểm tra lại kết quả.[0m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"small"[39m
+            [36m>[39m
+              [36m<summary>[39m
+                [0mMã hỗ trợ[0m
+              [36m</summary>[39m
+              [36m<span>[39m
+                [0m6b02896d-ec85-4f06-b14b-bebb1138810b[0m
+              [36m</span>[39m
+            [36m</details>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[...
+ × src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > verify 423 remains terminal even after a resend cooldown 1340ms
+   → expected '' to contain 'không còn dùng được'
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"otp-title"[39m
+        [33mdata-auth-challenge[39m=[32m"true"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Thời gian còn lại của mã OTP"[39m
+          [33mclass[39m=[32m"_countdown_30c20a"[39m
+          [33mdata-auth-countdown[39m=[32m"true"[39m
+          [33mdata-expired[39m=[32m"false"[39m
+          [33mrole[39m=[32m"timer"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33maria-label[39m=[32m"clock-circle"[39m
+            [33mclass[39m=[32m"anticon anticon-clock-circle"[39m
+            [33mrole[39m=[32m"img"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mdata-icon[39m=[32m"clock-circle"[39m
+              [33mfill[39m=[32m"currentColor"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"1em"[39m
+              [33mviewBox[39m=[32m"64 64 896 896"[39m
+              [33mwidth[39m=[32m"1em"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M686.7 638.6L544.1 535.5V288c0-4.4-3.6-8-8-8H488c-4.4 0-8 3.6-8 8v275.4c0 2.6 1.2 5 3.3 6.5l165.4 120.6c3.6 2.6 8.6 1.8 11.2-1.7l28.6-39c2.6-3.7 1.8-8.7-1.8-11.2z"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0mCòn lại[0m
+          [36m</span>[39m
+          [36m<strong>[39m
+            [0m04:59[0m
+          [36m</strong>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_card_30c20a"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"_header_30c20a"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_illustration_30c20a"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"mobile"[39m
+                [33mclass[39m=[32m"anticon anticon-mobile _phone_30c20a"[39m
+                [33mrole[39m=[32m"img"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mdata-icon[39m=[32m"mobile"[39m
+                  [33mfill[39m=[32m"currentColor"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mheight[39m=[32m"1em"[39m
+                  [33mviewBox[39m=[32m"64 64 896 896"[39m
+                  [33mwidth[39m=[32m"1em"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M744 62H280c-35.3 0-64 28.7-64 64v768c0 35.3 28.7 64 64 64h464c35.3 0 64-28.7 64-64V126c0-35.3-28.7-64-64-64zm-8 824H288V134h448v752zM472 784a40 40 0 1080 0 40 40 0 10-80 0z"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_bubble_30c20a"[39m
+              [36m>[39m
+                [0m•••[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<h1[39m
+              [33mid[39m=[32m"otp-title"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mXác minh đăng nhập[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mNhập mã OTP gửi tới[0m
+              [0m [0m
+              [36m<strong>[39m
+                [0mkênh xác thực đã đăng ký[0m
+              [36m</strong>[39m
+              [0m.[0m
+            [36m</p>[39m
+          [36m</header>[39m
+          [36m<div[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-alert ant-alert-error css-dev-only-do-not-override-wnmc19"[39m
+              [33mdata-show[39m=[32m"true"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"close-circle"[39m
+                [33mclass[39m=[32m"anticon anticon-close-circle ant-alert-icon"[39m
+                [33mrole[39m=[32m"img"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mdata-icon[39m=[32m"close-circle"[39m
+                  [33mfill[39m=[32m"currentColor"[39m
+                  [33mfill-rule[39m=[32m"evenodd"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mheight[39m=[32m"1em"[39m
+                  [33mviewBox[39m=[32m"64 64 896 896"[39m
+                  [33mwidth[39m=[32m"1em"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-alert-content"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-alert-message"[39m
+                [36m>[39m
+                  [0mPhản hồi không hợp lệ. Vui lòng kiểm tra lại kết quả.[0m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"small"[39m
+            [36m>[39m
+              [36m<summary>[39m
+                [0mMã hỗ trợ[0m
+              [36m</summary>[39m
+              [36m<span>[39m
+                [0m4c8dfd98-5f3d-4934-88dd-8c69c51c7877[0m
+              [36m</span>[39m
+            [36m</details>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[...
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate 350ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate 458ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After 1300ms
+ × src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > verify 410 remains terminal even after a resend cooldown 1445ms
+   → expected '' to contain 'không còn dùng được'
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"otp-title"[39m
+        [33mdata-auth-challenge[39m=[32m"true"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Thời gian còn lại của mã OTP"[39m
+          [33mclass[39m=[32m"_countdown_30c20a"[39m
+          [33mdata-auth-countdown[39m=[32m"true"[39m
+          [33mdata-expired[39m=[32m"false"[39m
+          [33mrole[39m=[32m"timer"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33maria-label[39m=[32m"clock-circle"[39m
+            [33mclass[39m=[32m"anticon anticon-clock-circle"[39m
+            [33mrole[39m=[32m"img"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mdata-icon[39m=[32m"clock-circle"[39m
+              [33mfill[39m=[32m"currentColor"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"1em"[39m
+              [33mviewBox[39m=[32m"64 64 896 896"[39m
+              [33mwidth[39m=[32m"1em"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M686.7 638.6L544.1 535.5V288c0-4.4-3.6-8-8-8H488c-4.4 0-8 3.6-8 8v275.4c0 2.6 1.2 5 3.3 6.5l165.4 120.6c3.6 2.6 8.6 1.8 11.2-1.7l28.6-39c2.6-3.7 1.8-8.7-1.8-11.2z"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0mCòn lại[0m
+          [36m</span>[39m
+          [36m<strong>[39m
+            [0m04:59[0m
+          [36m</strong>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_card_30c20a"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"_header_30c20a"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_illustration_30c20a"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"mobile"[39m
+                [33mclass[39m=[32m"anticon anticon-mobile _phone_30c20a"[39m
+                [33mrole[39m=[32m"img"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mdata-icon[39m=[32m"mobile"[39m
+                  [33mfill[39m=[32m"currentColor"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mheight[39m=[32m"1em"[39m
+                  [33mviewBox[39m=[32m"64 64 896 896"[39m
+                  [33mwidth[39m=[32m"1em"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M744 62H280c-35.3 0-64 28.7-64 64v768c0 35.3 28.7 64 64 64h464c35.3 0 64-28.7 64-64V126c0-35.3-28.7-64-64-64zm-8 824H288V134h448v752zM472 784a40 40 0 1080 0 40 40 0 10-80 0z"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_bubble_30c20a"[39m
+              [36m>[39m
+                [0m•••[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<h1[39m
+              [33mid[39m=[32m"otp-title"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mXác minh đăng nhập[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mNhập mã OTP gửi tới[0m
+              [0m [0m
+              [36m<strong>[39m
+                [0mkênh xác thực đã đăng ký[0m
+              [36m</strong>[39m
+              [0m.[0m
+            [36m</p>[39m
+          [36m</header>[39m
+          [36m<div[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-alert ant-alert-error css-dev-only-do-not-override-wnmc19"[39m
+              [33mdata-show[39m=[32m"true"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"close-circle"[39m
+                [33mclass[39m=[32m"anticon anticon-close-circle ant-alert-icon"[39m
+                [33mrole[39m=[32m"img"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mdata-icon[39m=[32m"close-circle"[39m
+                  [33mfill[39m=[32m"currentColor"[39m
+                  [33mfill-rule[39m=[32m"evenodd"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mheight[39m=[32m"1em"[39m
+                  [33mviewBox[39m=[32m"64 64 896 896"[39m
+                  [33mwidth[39m=[32m"1em"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-alert-content"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-alert-message"[39m
+                [36m>[39m
+                  [0mPhản hồi không hợp lệ. Vui lòng kiểm tra lại kết quả.[0m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"small"[39m
+            [36m>[39m
+              [36m<summary>[39m
+                [0mMã hỗ trợ[0m
+              [36m</summary>[39m
+              [36m<span>[39m
+                [0m6fcaea7d-aff3-4832-bc62-b34ca6c890bc[0m
+              [36m</span>[39m
+            [36m</details>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[...
+ × src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > verify 423 remains terminal even after a resend cooldown 1526ms
+   → expected '' to contain 'không còn dùng được'
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"otp-title"[39m
+        [33mdata-auth-challenge[39m=[32m"true"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Thời gian còn lại của mã OTP"[39m
+          [33mclass[39m=[32m"_countdown_30c20a"[39m
+          [33mdata-auth-countdown[39m=[32m"true"[39m
+          [33mdata-expired[39m=[32m"false"[39m
+          [33mrole[39m=[32m"timer"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33maria-label[39m=[32m"clock-circle"[39m
+            [33mclass[39m=[32m"anticon anticon-clock-circle"[39m
+            [33mrole[39m=[32m"img"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mdata-icon[39m=[32m"clock-circle"[39m
+              [33mfill[39m=[32m"currentColor"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"1em"[39m
+              [33mviewBox[39m=[32m"64 64 896 896"[39m
+              [33mwidth[39m=[32m"1em"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M686.7 638.6L544.1 535.5V288c0-4.4-3.6-8-8-8H488c-4.4 0-8 3.6-8 8v275.4c0 2.6 1.2 5 3.3 6.5l165.4 120.6c3.6 2.6 8.6 1.8 11.2-1.7l28.6-39c2.6-3.7 1.8-8.7-1.8-11.2z"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0mCòn lại[0m
+          [36m</span>[39m
+          [36m<strong>[39m
+            [0m04:59[0m
+          [36m</strong>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_card_30c20a"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"_header_30c20a"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_illustration_30c20a"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"mobile"[39m
+                [33mclass[39m=[32m"anticon anticon-mobile _phone_30c20a"[39m
+                [33mrole[39m=[32m"img"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mdata-icon[39m=[32m"mobile"[39m
+                  [33mfill[39m=[32m"currentColor"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mheight[39m=[32m"1em"[39m
+                  [33mviewBox[39m=[32m"64 64 896 896"[39m
+                  [33mwidth[39m=[32m"1em"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M744 62H280c-35.3 0-64 28.7-64 64v768c0 35.3 28.7 64 64 64h464c35.3 0 64-28.7 64-64V126c0-35.3-28.7-64-64-64zm-8 824H288V134h448v752zM472 784a40 40 0 1080 0 40 40 0 10-80 0z"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_bubble_30c20a"[39m
+              [36m>[39m
+                [0m•••[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<h1[39m
+              [33mid[39m=[32m"otp-title"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mXác minh đăng nhập[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mNhập mã OTP gửi tới[0m
+              [0m [0m
+              [36m<strong>[39m
+                [0mkênh xác thực đã đăng ký[0m
+              [36m</strong>[39m
+              [0m.[0m
+            [36m</p>[39m
+          [36m</header>[39m
+          [36m<div[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-alert ant-alert-error css-dev-only-do-not-override-wnmc19"[39m
+              [33mdata-show[39m=[32m"true"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"close-circle"[39m
+                [33mclass[39m=[32m"anticon anticon-close-circle ant-alert-icon"[39m
+                [33mrole[39m=[32m"img"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mdata-icon[39m=[32m"close-circle"[39m
+                  [33mfill[39m=[32m"currentColor"[39m
+                  [33mfill-rule[39m=[32m"evenodd"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mheight[39m=[32m"1em"[39m
+                  [33mviewBox[39m=[32m"64 64 896 896"[39m
+                  [33mwidth[39m=[32m"1em"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-alert-content"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-alert-message"[39m
+                [36m>[39m
+                  [0mPhản hồi không hợp lệ. Vui lòng kiểm tra lại kết quả.[0m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<details[39m
+              [33mclass[39m=[32m"small"[39m
+            [36m>[39m
+              [36m<summary>[39m
+                [0mMã hỗ trợ[0m
+              [36m</summary>[39m
+              [36m<span>[39m
+                [0ma3640aeb-6e65-4b1c-964a-b44b455378bb[0m
+              [36m</span>[39m
+            [36m</details>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[...
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > verify 410 remains terminal even after a resend cooldown
+AssertionError: expected '' to contain 'không còn dùng được'
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-labelledby="otp-title"
+        data-auth-challenge="true"
+      >
+        <div
+          aria-label="Thời gian còn lại của mã OTP"
+          class="_countdown_30c20a"
+          data-auth-countdown="true"
+          data-expired="false"
+          role="timer"
+        >
+          <span
+            aria-hidden="true"
+            aria-label="clock-circle"
+            class="anticon anticon-clock-circle"
+            role="img"
+          >
+            <svg
+              aria-hidden="true"
+              data-icon="clock-circle"
+              fill="currentColor"
+              focusable="false"
+              height="1em"
+              viewBox="64 64 896 896"
+              width="1em"
+            >
+              <path
+                d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z"
+              />
+              <path
+                d="M686.7 638.6L544.1 535.5V288c0-4.4-3.6-8-8-8H488c-4.4 0-8 3.6-8 8v275.4c0 2.6 1.2 5 3.3 6.5l165.4 120.6c3.6 2.6 8.6 1.8 11.2-1.7l28.6-39c2.6-3.7 1.8-8.7-1.8-11.2z"
+              />
+            </svg>
+          </span>
+          <span>
+            Còn lại
+          </span>
+          <strong>
+            04:59
+          </strong>
+        </div>
+        <div
+          class="_card_30c20a"
+        >
+          <header
+            class="_header_30c20a"
+          >
+            <div
+              aria-hidden="true"
+              class="_illustration_30c20a"
+            >
+              <span
+                aria-label="mobile"
+                class="anticon anticon-mobile _phone_30c20a"
+                role="img"
+              >
+                <svg
+                  aria-hidden="true"
+                  data-icon="mobile"
+                  fill="currentColor"
+                  focusable="false"
+                  height="1em"
+                  viewBox="64 64 896 896"
+                  width="1em"
+                >
+                  <path
+                    d="M744 62H280c-35.3 0-64 28.7-64 64v768c0 35.3 28.7 64 64 64h464c35.3 0 64-28.7 64-64V126c0-35.3-28.7-64-64-64zm-8 824H288V134h448v752zM472 784a40 40 0 1080 0 40 40 0 10-80 0z"
+                  />
+                </svg>
+              </span>
+              <span
+                class="_bubble_30c20a"
+              >
+                •••
+              </span>
+            </div>
+            <h1
+              id="otp-title"
+              tabindex="-1"
+            >
+              Xác minh đăng nhập
+            </h1>
+            <p>
+              Nhập mã OTP gửi tới
+               
+              <strong>
+                kênh xác thực đã đăng ký
+              </strong>
+              .
+            </p>
+          </header>
+          <div
+            role="alert"
+          >
+            <div
+              class="ant-alert ant-alert-error css-dev-only-do-not-override-wnmc19"
+              data-show="true"
+              role="alert"
+            >
+              <span
+                aria-label="close-circle"
+                class="anticon anticon-close-circle ant-alert-icon"
+                role="img"
+              >
+                <svg
+                  aria-hidden="true"
+                  data-icon="close-circle"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  focusable="false"
+                  height="1em"
+                  viewBox="64 64 896 896"
+                  width="1em"
+                >
+                  <path
+                    d="M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z"
+                  />
+                </svg>
+              </span>
+              <div
+                class="ant-alert-content"
+              >
+                <div
+                  class="ant-alert-message"
+                >
+                  Phản hồi không hợp lệ. Vui lòng kiểm tra lại kết quả.
+                </div>
+              </div>
+            </div>
+            <details
+              class="small"
+            >
+              <summary>
+                Mã hỗ trợ
+              </summary>
+              <span>
+                6b02896d-ec85-4f06-b14b-bebb1138810b
+              </span>
+            </details>
+          </div>
+          <div
+            aria-live="polite"[...
+
+- Expected
++ Received
+
+- không còn dùng được
+
+ ❯ src/features/auth/v2/OtpCooldown.test.tsx:195:56
+    193|       verify();
+    194|       await waitFor(() =>
+    195|         expect(screen.getByRole("status").textContent).toContain(
+       |                                                        ^
+    196|           "không còn dùng được",
+    197|         ),
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > verify 423 remains terminal even after a resend cooldown
+AssertionError: expected '' to contain 'không còn dùng được'
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-labelledby="otp-title"
+        data-auth-challenge="true"
+      >
+        <div
+          aria-label="Thời gian còn lại của mã OTP"
+          class="_countdown_30c20a"
+          data-auth-countdown="true"
+          data-expired="false"
+          role="timer"
+        >
+          <span
+            aria-hidden="true"
+            aria-label="clock-circle"
+            class="anticon anticon-clock-circle"
+            role="img"
+          >
+            <svg
+              aria-hidden="true"
+              data-icon="clock-circle"
+              fill="currentColor"
+              focusable="false"
+              height="1em"
+              viewBox="64 64 896 896"
+              width="1em"
+            >
+              <path
+                d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z"
+              />
+              <path
+                d="M686.7 638.6L544.1 535.5V288c0-4.4-3.6-8-8-8H488c-4.4 0-8 3.6-8 8v275.4c0 2.6 1.2 5 3.3 6.5l165.4 120.6c3.6 2.6 8.6 1.8 11.2-1.7l28.6-39c2.6-3.7 1.8-8.7-1.8-11.2z"
+              />
+            </svg>
+          </span>
+          <span>
+            Còn lại
+          </span>
+          <strong>
+            04:59
+          </strong>
+        </div>
+        <div
+          class="_card_30c20a"
+        >
+          <header
+            class="_header_30c20a"
+          >
+            <div
+              aria-hidden="true"
+              class="_illustration_30c20a"
+            >
+              <span
+                aria-label="mobile"
+                class="anticon anticon-mobile _phone_30c20a"
+                role="img"
+              >
+                <svg
+                  aria-hidden="true"
+                  data-icon="mobile"
+                  fill="currentColor"
+                  focusable="false"
+                  height="1em"
+                  viewBox="64 64 896 896"
+                  width="1em"
+                >
+                  <path
+                    d="M744 62H280c-35.3 0-64 28.7-64 64v768c0 35.3 28.7 64 64 64h464c35.3 0 64-28.7 64-64V126c0-35.3-28.7-64-64-64zm-8 824H288V134h448v752zM472 784a40 40 0 1080 0 40 40 0 10-80 0z"
+                  />
+                </svg>
+              </span>
+              <span
+                class="_bubble_30c20a"
+              >
+                •••
+              </span>
+            </div>
+            <h1
+              id="otp-title"
+              tabindex="-1"
+            >
+              Xác minh đăng nhập
+            </h1>
+            <p>
+              Nhập mã OTP gửi tới
+               
+              <strong>
+                kênh xác thực đã đăng ký
+              </strong>
+              .
+            </p>
+          </header>
+          <div
+            role="alert"
+          >
+            <div
+              class="ant-alert ant-alert-error css-dev-only-do-not-override-wnmc19"
+              data-show="true"
+              role="alert"
+            >
+              <span
+                aria-label="close-circle"
+                class="anticon anticon-close-circle ant-alert-icon"
+                role="img"
+              >
+                <svg
+                  aria-hidden="true"
+                  data-icon="close-circle"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  focusable="false"
+                  height="1em"
+                  viewBox="64 64 896 896"
+                  width="1em"
+                >
+                  <path
+                    d="M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z"
+                  />
+                </svg>
+              </span>
+              <div
+                class="ant-alert-content"
+              >
+                <div
+                  class="ant-alert-message"
+                >
+                  Phản hồi không hợp lệ. Vui lòng kiểm tra lại kết quả.
+                </div>
+              </div>
+            </div>
+            <details
+              class="small"
+            >
+              <summary>
+                Mã hỗ trợ
+              </summary>
+              <span>
+                4c8dfd98-5f3d-4934-88dd-8c69c51c7877
+              </span>
+            </details>
+          </div>
+          <div
+            aria-live="polite"[...
+
+- Expected
++ Received
+
+- không còn dùng được
+
+ ❯ src/features/auth/v2/OtpCooldown.test.tsx:195:56
+    193|       verify();
+    194|       await waitFor(() =>
+    195|         expect(screen.getByRole("status").textContent).toContain(
+       |                                                        ^
+    196|           "không còn dùng được",
+    197|         ),
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > verify 410 remains terminal even after a resend cooldown
+AssertionError: expected '' to contain 'không còn dùng được'
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-labelledby="otp-title"
+        data-auth-challenge="true"
+      >
+        <div
+          aria-label="Thời gian còn lại của mã OTP"
+          class="_countdown_30c20a"
+          data-auth-countdown="true"
+          data-expired="false"
+          role="timer"
+        >
+          <span
+            aria-hidden="true"
+            aria-label="clock-circle"
+            class="anticon anticon-clock-circle"
+            role="img"
+          >
+            <svg
+              aria-hidden="true"
+              data-icon="clock-circle"
+              fill="currentColor"
+              focusable="false"
+              height="1em"
+              viewBox="64 64 896 896"
+              width="1em"
+            >
+              <path
+                d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z"
+              />
+              <path
+                d="M686.7 638.6L544.1 535.5V288c0-4.4-3.6-8-8-8H488c-4.4 0-8 3.6-8 8v275.4c0 2.6 1.2 5 3.3 6.5l165.4 120.6c3.6 2.6 8.6 1.8 11.2-1.7l28.6-39c2.6-3.7 1.8-8.7-1.8-11.2z"
+              />
+            </svg>
+          </span>
+          <span>
+            Còn lại
+          </span>
+          <strong>
+            04:59
+          </strong>
+        </div>
+        <div
+          class="_card_30c20a"
+        >
+          <header
+            class="_header_30c20a"
+          >
+            <div
+              aria-hidden="true"
+              class="_illustration_30c20a"
+            >
+              <span
+                aria-label="mobile"
+                class="anticon anticon-mobile _phone_30c20a"
+                role="img"
+              >
+                <svg
+                  aria-hidden="true"
+                  data-icon="mobile"
+                  fill="currentColor"
+                  focusable="false"
+                  height="1em"
+                  viewBox="64 64 896 896"
+                  width="1em"
+                >
+                  <path
+                    d="M744 62H280c-35.3 0-64 28.7-64 64v768c0 35.3 28.7 64 64 64h464c35.3 0 64-28.7 64-64V126c0-35.3-28.7-64-64-64zm-8 824H288V134h448v752zM472 784a40 40 0 1080 0 40 40 0 10-80 0z"
+                  />
+                </svg>
+              </span>
+              <span
+                class="_bubble_30c20a"
+              >
+                •••
+              </span>
+            </div>
+            <h1
+              id="otp-title"
+              tabindex="-1"
+            >
+              Xác minh đăng nhập
+            </h1>
+            <p>
+              Nhập mã OTP gửi tới
+               
+              <strong>
+                kênh xác thực đã đăng ký
+              </strong>
+              .
+            </p>
+          </header>
+          <div
+            role="alert"
+          >
+            <div
+              class="ant-alert ant-alert-error css-dev-only-do-not-override-wnmc19"
+              data-show="true"
+              role="alert"
+            >
+              <span
+                aria-label="close-circle"
+                class="anticon anticon-close-circle ant-alert-icon"
+                role="img"
+              >
+                <svg
+                  aria-hidden="true"
+                  data-icon="close-circle"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  focusable="false"
+                  height="1em"
+                  viewBox="64 64 896 896"
+                  width="1em"
+                >
+                  <path
+                    d="M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z"
+                  />
+                </svg>
+              </span>
+              <div
+                class="ant-alert-content"
+              >
+                <div
+                  class="ant-alert-message"
+                >
+                  Phản hồi không hợp lệ. Vui lòng kiểm tra lại kết quả.
+                </div>
+              </div>
+            </div>
+            <details
+              class="small"
+            >
+              <summary>
+                Mã hỗ trợ
+              </summary>
+              <span>
+                6fcaea7d-aff3-4832-bc62-b34ca6c890bc
+              </span>
+            </details>
+          </div>
+          <div
+            aria-live="polite"[...
+
+- Expected
++ Received
+
+- không còn dùng được
+
+ ❯ src/features/auth/v2/OtpCooldown.test.tsx:195:56
+    193|       verify();
+    194|       await waitFor(() =>
+    195|         expect(screen.getByRole("status").textContent).toContain(
+       |                                                        ^
+    196|           "không còn dùng được",
+    197|         ),
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > verify 423 remains terminal even after a resend cooldown
+AssertionError: expected '' to contain 'không còn dùng được'
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-labelledby="otp-title"
+        data-auth-challenge="true"
+      >
+        <div
+          aria-label="Thời gian còn lại của mã OTP"
+          class="_countdown_30c20a"
+          data-auth-countdown="true"
+          data-expired="false"
+          role="timer"
+        >
+          <span
+            aria-hidden="true"
+            aria-label="clock-circle"
+            class="anticon anticon-clock-circle"
+            role="img"
+          >
+            <svg
+              aria-hidden="true"
+              data-icon="clock-circle"
+              fill="currentColor"
+              focusable="false"
+              height="1em"
+              viewBox="64 64 896 896"
+              width="1em"
+            >
+              <path
+                d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z"
+              />
+              <path
+                d="M686.7 638.6L544.1 535.5V288c0-4.4-3.6-8-8-8H488c-4.4 0-8 3.6-8 8v275.4c0 2.6 1.2 5 3.3 6.5l165.4 120.6c3.6 2.6 8.6 1.8 11.2-1.7l28.6-39c2.6-3.7 1.8-8.7-1.8-11.2z"
+              />
+            </svg>
+          </span>
+          <span>
+            Còn lại
+          </span>
+          <strong>
+            04:59
+          </strong>
+        </div>
+        <div
+          class="_card_30c20a"
+        >
+          <header
+            class="_header_30c20a"
+          >
+            <div
+              aria-hidden="true"
+              class="_illustration_30c20a"
+            >
+              <span
+                aria-label="mobile"
+                class="anticon anticon-mobile _phone_30c20a"
+                role="img"
+              >
+                <svg
+                  aria-hidden="true"
+                  data-icon="mobile"
+                  fill="currentColor"
+                  focusable="false"
+                  height="1em"
+                  viewBox="64 64 896 896"
+                  width="1em"
+                >
+                  <path
+                    d="M744 62H280c-35.3 0-64 28.7-64 64v768c0 35.3 28.7 64 64 64h464c35.3 0 64-28.7 64-64V126c0-35.3-28.7-64-64-64zm-8 824H288V134h448v752zM472 784a40 40 0 1080 0 40 40 0 10-80 0z"
+                  />
+                </svg>
+              </span>
+              <span
+                class="_bubble_30c20a"
+              >
+                •••
+              </span>
+            </div>
+            <h1
+              id="otp-title"
+              tabindex="-1"
+            >
+              Xác minh đăng nhập
+            </h1>
+            <p>
+              Nhập mã OTP gửi tới
+               
+              <strong>
+                kênh xác thực đã đăng ký
+              </strong>
+              .
+            </p>
+          </header>
+          <div
+            role="alert"
+          >
+            <div
+              class="ant-alert ant-alert-error css-dev-only-do-not-override-wnmc19"
+              data-show="true"
+              role="alert"
+            >
+              <span
+                aria-label="close-circle"
+                class="anticon anticon-close-circle ant-alert-icon"
+                role="img"
+              >
+                <svg
+                  aria-hidden="true"
+                  data-icon="close-circle"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  focusable="false"
+                  height="1em"
+                  viewBox="64 64 896 896"
+                  width="1em"
+                >
+                  <path
+                    d="M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z"
+                  />
+                </svg>
+              </span>
+              <div
+                class="ant-alert-content"
+              >
+                <div
+                  class="ant-alert-message"
+                >
+                  Phản hồi không hợp lệ. Vui lòng kiểm tra lại kết quả.
+                </div>
+              </div>
+            </div>
+            <details
+              class="small"
+            >
+              <summary>
+                Mã hỗ trợ
+              </summary>
+              <span>
+                a3640aeb-6e65-4b1c-964a-b44b455378bb
+              </span>
+            </details>
+          </div>
+          <div
+            aria-live="polite"[...
+
+- Expected
++ Received
+
+- không còn dùng được
+
+ ❯ src/features/auth/v2/OtpCooldown.test.tsx:195:56
+    193|       verify();
+    194|       await waitFor(() =>
+    195|         expect(screen.getByRole("status").textContent).toContain(
+       |                                                        ^
+    196|           "không còn dùng được",
+    197|         ),
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 6 passed (10)
+   Start at  23:47:52
+   Duration  27.93s (transform 450ms, setup 0ms, collect 11.88s, tests 10.01s, environment 1.61s, prepare 557ms)
+

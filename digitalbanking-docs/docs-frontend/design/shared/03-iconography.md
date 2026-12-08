@@ -1,5 +1,9 @@
 # FE iconography — bản thiết kế 18/11/2026
 
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+Workspace sau đăng nhập thêm4 navigation SVG outline1,8px/currentColor: shield, transfer, check và close. Dùng Icon decorative cạnh nhãn chữ; status success/failure/recipient vẫn có chữ, không chỉ màu. Không thay tên/mapping/asset cũ hoặc icon của login. [Phạm vi](../../management/25-banking-ui-refresh.md), [evidence](../../evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md).
+
 Trạng thái: Draft, chờ review UI/mock sau áp dụng trên customer mock. Căn cứ: yêu cầu người phụ trách FE trong chat 18/11/2026; FE-UI-01/04 và UI-SHARED-01. Không tạo nghiệp vụ, route hoặc API.
 
 ## Danh mục
@@ -17,6 +21,10 @@ Không dùng emoji, gradient, shadow trong SVG. `catalog.ts` là nơi duy nhất
 Đã tạo thư viện icon/asset. Phạm vi đã được chốt trong chat: customer mock hiện tại. Navigation AntD tương đương được thay bằng SVG outline cùng ý nghĩa; card account thêm SVG feature, trạng thái danh sách rỗng thêm illustration cùng text. Không thay màn legacy hay asset gốc.
 
 ## Kiểm tra
+
+Ngày 29/11/2026 bổ sung `eye` và `eyeOff` vào catalog navigation cho thao tác che/hiện số dư trên customer v1, theo yêu cầu trong chat. Cùng phong cách outline 24×24, nét 1.8 và màu từ control cha.
+
+Thẻ recent bổ sung `question`, `arrowUpRight`, `arrowDownLeft` cùng họ outline. Tên accessible cho nút dấu hỏi luôn nêu chiều giao dịch sẽ mở khi bấm. Icon đi/nhận đi cùng tiêu đề và dấu tiền, không chỉ dựa vào màu để phân biệt.
 
 Typecheck và lint component; xem phiếu [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-ICONS/2026-11-18-b9ba604/run-01.md]]. Visual audit trước/sau và kiểm tra UI mock tại run-01.
 

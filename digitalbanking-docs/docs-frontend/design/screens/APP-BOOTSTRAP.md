@@ -54,6 +54,10 @@ Loading role status, ErrorPanel role alert, nút có text. Đây là trạng th�
 
 ## 8. Cập nhật khi triển khai
 
+### P0 logout nhiều tab — runtime v1, 03/12/2026
+
+Bootstrap API v1 chờ Web Lock lifecycle trước GET session vì endpoint xoay CSRF. Guard context được kiểm lại trước request đang xếp hàng và sau response, tránh phục hồi UI từ yêu cầu đã bị logout/invalidate. Loading/error/retry sử dụng bố cục và nhãn hiện có. Không tự bootstrap khi nhận signal, không truyền metadata/CSRF qua tab. [Phiếu thực hiện](../../evidence/FE-01-01-MULTITAB-LOGOUT/2026-12-03-c1092cc/run-01.md).
+
 FE-FND-02/FE-01-01 chuyển bootstrap sang getSession theo FE-AUTH-01. Cập nhật nhãn/nút/state tại đây khi thay code.
 
 Khi UI đổi, cập nhật component/selector và nội dung tại file này cùng PR, ghi source commit, trạng thái code và evidence. Quy trình chi tiết tại [[digitalbanking-docs/docs-frontend/design/README.md#UI-DOC-01 — Cập nhật theo màn hình]].

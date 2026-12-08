@@ -1,5 +1,11 @@
 # Frontend Documentation
 
+> Đồng bộ với BE audit OpenAPI v1.4.0 ngày 06–07/12/2026. Xem phạm vi, phiên bản và kết quả theo từng luồng ở [bàn giao tương thích](management/26-audit-be-v14-compatibility.md).
+
+> Triển khai UI05/12: [Banking Essential trong ứng dụng](management/25-banking-ui-refresh.md), giữ màn đăng nhập hiện hành để người dùng chốt sau. Kết quả checks và blocker browser ghi trong [phiếu thực thi](evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md); không suy ra nghiệm thu từ ảnh concept.
+
+> Đề xuất giao diện04/12/2026: [Banking Essential — brief, hình minh họa và kế hoạch Figma](management/24-banking-visual-concept.md). Đây là visual concept chờ review, không thay nghiệm thu UI/runtime.
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-DOCS |
@@ -42,6 +48,7 @@ Bộ tài liệu mô tả phạm vi FE, thiết kế triển khai, công việc 
 | Kiến trúc, route, state | [[digitalbanking-docs/docs-frontend/standards/01-architecture.md]] |
 | Design UI từng màn hình và shared component | [[digitalbanking-docs/docs-frontend/design/README.md]] |
 | UI, form, responsive | [[digitalbanking-docs/docs-frontend/standards/02-ui-and-design-system.md]] |
+| Cải thiện UI/UX theo skill FE, truy vết UXR-01..08 và cách xem mock v1 | [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]] |
 | API, Money, lỗi, retry, cache | [[digitalbanking-docs/docs-frontend/standards/03-api-and-data.md]] |
 | Session, quyền, step-up | [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md]] |
 | Test và nghiệm thu | [[digitalbanking-docs/docs-frontend/standards/05-testing-and-acceptance.md]] |
@@ -125,3 +132,12 @@ Contract/types/mock v2 được người phụ trách FE duyệt ngày 14/11/202
 ## 10. Tiến độ preview auth v2 ngày18/11/2026
 
 FE-01-01 đã nối UI login/OTP/bootstrap/logout và màn phiên chung mọi role theo hai chốt của người phụ trách FE17/11; chỉ bật dev/mock. Source/component/MSW có kết quả; browser mới xác minh subset trước sửa startup, chưa đủ FET. Task còn Đang làm, chưa duyệt UI/mock, chưa tích hợp runtime v2. [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-17-6bceb5d/result.md]].
+
+### Passcode v1 — cập nhật 30/11/2026
+
+Người điều hành chốt PC-D01/02/03 và giữ staff v1 chỉ đọc. FE-01-02-PASSCODE triển khai quản lý thiết bị/passcode, login nhanh và shared step-up trên v1.3.0. Theo [kế hoạch](management/21-passcode-implementation-plan.md), [phiếu chạy](evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/run-01.md), [handoff BE](../docs-backend/workofteam/passcode-2026-11-30-handoff.md) và [Security](../docs-common/design/passcode-security-2026-11-30-handoff.md). Không coi FIDO/GAP-04 hoặc UI cuối đã nghiệm thu từ quyết định này.
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+Giao diện authenticated Banking Essential triển khai theo [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; login giữ nguyên chờ chốt riêng. [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].

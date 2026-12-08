@@ -1,0 +1,1683 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/mocks/CustomerPreview.test.tsx (9 tests) 21189ms
+   ✓ shows customer account, detail and masked profile through the v2 mock  4108ms
+   ✓ shows explicit forbidden and missing fixture outcomes  3698ms
+   ✓ opens customer history and a masked transaction detail without transfer actions  11445ms
+   ✓ keeps a contract status filter and shows a safe missing detail  395ms
+   ✓ shows customer limits, nullable empty state and service error from the mock  722ms
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx (6 tests) 42414ms
+   ✓ reviews and submits the integrated M5 form once and shows an authoritative receipt  17575ms
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  816ms
+   ✓ opens approved M3 history and limits screens through v1 reads  3279ms
+   ✓ reads masked v1 accounts, opens detail without inventing owner name, and reads profile  12796ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  7850ms
+ ✓ src/mocks/AuthPreview.test.tsx (3 tests) 20819ms
+   ✓ mounts the actual preview host, clears old cache, restores its fixture on remount and clears it on logout  12259ms
+   ✓ runs MFA through the actual preview host and exposes only an explicit synthetic OTP helper  6510ms
+   ✓ keeps a staff fixture in the session summary without opening customer screens  2043ms
+stderr | src/features/audit/v1/AuditSearch.test.tsx > applies all filters only on submit, resets page/size and exports the applied snapshot
+Error: Not implemented: window.getComputedStyle(elt, pseudoElt)
+    at module.exports (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\jsdom@26.1.0\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at window.getComputedStyle (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\jsdom@26.1.0\node_modules\jsdom\lib\jsdom\browser\Window.js:895:7)
+    at measureScrollbarSize (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\getScrollBarSize.js:35:32)
+    at getTargetScrollBarSize (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\getScrollBarSize.js:83:10)
+    at C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\@rc-component+portal@1.1.2__8aa033335f6bdcfb032385b1cecccec1\node_modules\@rc-component\portal\lib\useScrollLocker.js:27:72
+    at C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\hooks\useLayoutEffect.js:18:12
+    at Object.react-stack-bottom-frame (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:23949:20)
+    at runWithFiberInDEV (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:1522:13)
+    at commitHookEffectListMount (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:11905:29)
+    at commitHookPassiveMountEffects (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:12028:11) undefined
+
+ ❯ src/features/audit/v1/AuditSearch.test.tsx (15 tests | 2 failed) 17556ms
+   × applies all filters only on submit, resets page/size and exports the applied snapshot 4642ms
+     → Calling the test function inside another test function is not allowed. Please put it inside "describe" or "suite" so it can be properly collected.
+   ✓ blocks invalid Actor user ID before requesting  3498ms
+   × blocks invalid Reference before requesting 1091ms
+     → Unable to find role="link" and name "#7001"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_15b275 _staffV1_15b275"[39m
+    [36m>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"_sidebar_15b275"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"brand"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-mark"[39m
+          [36m>[39m
+            [0mDB[0m
+          [36m</span>[39m
+          [36m<span>[39m
+            [36m<strong>[39m
+              [0mDigital Banking[0m
+            [36m</strong>[39m
+            [36m<small>[39m
+              [0mSIMULATOR[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Điều hướng staff"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/customers"[39m
+            [36m>[39m
+              [0mKhách hàng / tài khoản[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/accounts"[39m
+            [36m>[39m
+              [0mTra cứu tài khoản[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/transactions"[39m
+            [36m>[39m
+              [0mTra soát giao dịch[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/risk"[39m
+            [36m>[39m
+              [0mCờ rủi ro[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/audit"[39m
+            [36m>[39m
+              [0mNhật ký kiểm toán[0m
+            [36m</a>[39m
+          [36m</p>[39m
+        [36m</nav>[39m
+      [36m</aside>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_workspace_15b275"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"_topbar_15b275"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"brand"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0mDB[0m
+            [36m</span>[39m
+            [36m<span>[39m
+              [36m<strong>[39m
+                [0mDigital Banking[0m
+              [36m</strong>[39m
+              [36m<small>[39m
+                [0mSIMULATOR[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<span>[39m
+            [0mNguyễn Văn A[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mĐăng xuất[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<main[39m
+          [33mclass[39m=[32m"_main_15b275"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"page-heading"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<h1[39m
+                [33mtabindex[39m=[32m"-1"[39m
+              [36m>[39m
+                [0mNhật ký kiểm toán[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mTra cứu và xem chi tiết chỉ đọc theo quyền AUDIT_READ.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-head"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-card-head-wrapper"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-card-head-title"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<h2>[39m
+                      [0mBộ lọc[0m
+                    [36m</h2>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-body"[39m
+            [36m>[39m
+              [36m<form[39m
+                [33mclass[39m=[32m"_filters_07d4b1"[39m
+              [36m>[39m
+                [36m<label>[39m
+                  [0mReference[0m
+                  [36m<input[39m
+                    [33mmaxlength[39m=[32m"31"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mCorrelation ID[0m
+                  [36m<input[39m
+                    [33mmaxlength[39m=[32m"64"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mActor user ID[0m
+                  [36m<input[39m
+                    [33mmaxlength[39m=[32m"19"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mHành động[0m
+                  [36m<input[39m
+                    [33mmaxlength[39m=[32m"64"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mLoại đối tượng[0m
+                  [36m<input[39m
+                    [33mmaxlength[39m=[32m"32"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mID đối tượng[0m
+                  [36m<input[39m
+                    [33mmaxlength[39m=[32m"64"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mLoại actor[0m
+                  [36m<select>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m""[39m
+                    [36m>[39m
+                      [0mTất cả[0m
+                    [36m</option>[39m
+                    [36m<option>[39m
+                      [0mUSER[0m
+                    [36m</option>[39m
+                    [36m<option>[39m
+                      [0mSYSTEM[0m
+                    [36m</option>[39m
+                  [36m</select>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mKết quả[0m
+                  [36m<select>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m""[39m
+                    [36m>[39m
+                      [0mTất cả[0m
+                    [36m</option>[39m
+                    [36m<option>[39m
+                      [0mSUCCESS[0m
+                    [36m</option>[39m
+                    [36m<option>[39m
+                      [0mFAILURE[0m
+                    [36m</option>[39m
+                    [36m<option>[39m
+                      [0mREJECTED[0m
+                    [36m</option>[39m
+                  [36m</select>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mTừ (UTC, bao gồm)[0m
+                  [36m<input[39m
+                    [33mtype[39m=[32m"datetime-local"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mĐến (UTC, không bao gồm)[0m
+                  [36m<input[39m
+                    [33mtype[39m=[32m"datetime-local"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+                  [33mtype[39m=[32m"submit"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mTra cứu[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mXóa bộ lọc[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</form>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mXuất nhật ký[0m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-head"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-card-head-wrapper"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-card-head-title"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<h2>[39m
+                      [0mDanh sách[0m
+                    [36m</h2>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-body"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-busy[39m=[32m"true"[39m
+                [33maria-live[39m=[32m"polite"[39m
+                [33mclass[39m=[32m"ant-spin ant-spin-spinning css-dev-only-do-not-override-1vjf2v5"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ant-spin-dot-holder"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ant-spin-dot ant-spin-dot-spin"[39m
+                  [36m>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                  [36m</span>[39m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_paging_07d4b1"[39m
+              [36m>[39m
+                [36m<label>[39m
+                  [0mSố dòng mỗi trang[0m
+                  [0m [0m
+                  [36m<select>[39m
+                    [36m<option>[39m
+                      [0m20[0m
+                    [36m</option>[39m
+                    [36m<option>[39m
+                      [0m50[0m
+                    [36m</option>[39m
+                    [36m<option>[39m
+                      [0m100[0m
+                    [36m</option>[39m
+                  [36m</select>[39m
+                [36m</label>[39m
+                [36m<span>[39m
+                  [0mTrang [0m
+                  [0m1[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+                  [33mdisabled[39m=[32m""[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mTrước[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+                  [33mdisabled[39m=[32m""[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mSau[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</main>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_15b275 _staffV1_15b275"[39m
+    [36m>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"_sidebar_15b275"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"brand"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-mark"[39m
+          [36m>[39m
+            [0mDB[0m
+          [36m</span>[39m
+          [36m<span>[39m
+            [36m<strong>[39m
+              [0mDigital Banking[0m
+            [36m</strong>[39m
+            [36m<small>[39m
+              [0mSIMULATOR[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Điều hướng staff"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/customers"[39m
+            [36m>[39m
+              [0mKhách hàng / tài khoản[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/accounts"[39m
+            [36m>[39m
+              [0mTra cứu tài khoản[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/transactions"[39m
+            [36m>[39m
+              [0mTra soát giao dịch[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/risk"[39m
+            [36m>[39m
+              [0mCờ rủi ro[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/audit"[39m
+            [36m>[39m
+              [0mNhật ký kiểm toán[0m
+            [36m</a>[39m
+          [36m</p>[39m
+        [36m</nav>[39m
+      [36m</aside>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_workspace_15b275"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"_topbar_15b275"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"brand"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0mDB[0m
+            [36m</span>[39m
+            [36m<span>[39m
+              [36m<strong>[39m
+                [0mDigital Banking[0m
+              [36m</strong>[39m
+              [36m<small>[39m
+                [0mSIMULATOR[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<span>[39m
+            [0mNguyễn Văn A[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mĐăng xuất[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<main[39m
+          [33mclass[39m=[32m"_main_15b275"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"page-heading"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<h1[39m
+                [33mtabindex[39m=[32m"-1"[39m
+              [36m>[39m
+                [0mNhật ký kiểm toán[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mTra cứu và xem chi tiết chỉ đọc theo quyền AUDIT_READ.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-head"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-card-head-wrapper"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-card-head-title"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<h2>[39m
+                      [0mBộ lọc[0m
+                    [36m</h2>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-body"[39m
+            [36m>[39m
+              [36m<form[39m
+                [33mclass[39m=[32m"_filters_07d4b1"[39m
+              [36m>[39m
+                [36m<label>[39m
+                  [0mReference[0m
+                  [36m<input[39m
+                    [33mmaxlength[39m=[32m"31"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mCorrelation ID[0m
+                  [36m<input[39m
+                    [33mmaxlength[39m=[32m"64"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mActor user ID[0m
+                  [36m<input[39m
+                    [33mmaxlength[39m=[32m"19"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mHành động[0m
+                  [36m<input[39m
+                    [33mmaxlength[39m=[32m"64"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mLoại đối tượng[0m
+                  [36m<input[39m
+                    [33mmaxlength[39m=[32m"32"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mID đối tượng[0m
+                  [36m<input[39m
+                    [33mmaxlength[39m=[32m"64"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mLoại actor[0m
+                  [36m<select>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m""[39m
+                    [36m>[39m
+                      [0mTất cả[0m
+                    [36m</option>[39m
+                    [36m<option>[39m
+                      [0mUSER[0m
+                    [36m</option>[39m
+                    [36m<option>[39m
+                      [0mSYSTEM[0m
+                    [36m</option>[39m
+                  [36m</select>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mKết quả[0m
+                  [36m<select>[39m
+                    [36m<option[39m
+                      [33mvalue[39m=[32m""[39m
+                    [36m>[39m
+                      [0mTất cả[0m
+                    [36m</option>[39m
+                    [36m<option>[39m
+                      [0mSUCCESS[0m
+                    [36m</option>[39m
+                    [36m<option>[39m
+                      [0mFAILURE[0m
+                    [36m</option>[39m
+                    [36m<option>[39m
+                      [0mREJECTED[0m
+                    [36m</option>[39m
+                  [36m</select>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mTừ (UTC, bao gồm)[0m
+                  [36m<input[39m
+                    [33mtype[39m=[32m"datetime-local"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<label>[39m
+                  [0mĐến (UTC, không bao gồm)[0m
+                  [36m<input[39m
+                    [33mtype[39m=[32m"datetime-local"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</label>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+                  [33mtype[39m=[32m"submit"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mTra cứu[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mXóa bộ lọc[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</form>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mXuất nhật ký[0m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-head"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-card-head-wrapper"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-card-head-title"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<h2>[39m
+                      [0mDanh sách[0m
+                    [36m</h2>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-body"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-busy[39m=[32m"true"[39m
+                [33maria-live[39m=[32m"polite"[39m
+                [33mclass[39m=[32m"ant-spin ant-spin-spinning css-dev-only-do-not-override-1vjf2v5"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ant-spin-dot-holder"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ant-spin-dot ant-spin-dot-spin"[39m
+                  [36m>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                  [36m</span>[39m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_paging_07d4b1"[39m
+              [36m>[39m
+                [36m<label>[39m
+                  [0mSố dòng mỗi trang[0m
+                  [0m [0m
+                  [36m<select>[39m
+                    [36m<option>[39m
+                      [0m20[0m
+                    [36m</option>[39m
+                    [36m<option>[39m
+                      [0m50[0m
+                    [36m</option>[39m
+                    [36m<option>[39m
+                      [0m100[0m
+                    [36m</option>[39m
+                  [36m</select>[39m
+                [36m</label>[39m
+                [36m<span>[39m
+                  [0mTrang [0m
+                  [0m1[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+                  [33mdisabled[39m=[32m""[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mTrước[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+                  [33mdisabled[39m=[32m""[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mSau[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</main>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   ✓ blocks invalid Từ (UTC, bao gồm) before requesting  4731ms
+   ✓ renders only allowed detail metadata including chain fields 95ms
+   ✓ handles detail HTTP 403 with safe feedback  678ms
+   ✓ handles detail HTTP 404 with safe feedback  654ms
+   ✓ handles detail HTTP 503 with safe feedback  675ms
+   ✓ shows empty results and hides export for operations  1474ms
+   ✓ rejects invalid wire filter {"actorUserId":"90071992547409930x"} 5ms
+   ✓ rejects invalid wire filter {"action":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"} 1ms
+   ✓ rejects invalid wire filter {"correlationId":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"} 1ms
+   ✓ rejects invalid wire filter {"entityType":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"} 1ms
+   ✓ rejects invalid wire filter {"entityId":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"} 1ms
+   ✓ rejects invalid wire filter {"from":"invalid"} 1ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx (15 tests) 17040ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for CUSTOMER without inferring business navigation  666ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > shows bootstrap loading before anonymous login and validates required fields in Vietnamese  2387ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > logs in with username, renders an injected test-only authenticated slot and logs out  1398ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > keeps username and clears password after invalid credentials  800ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > keeps a network bootstrap error distinct from anonymous and supports explicit retry  505ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > can intentionally return to login from bootstrap failure  365ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > prevents double login while a response is delayed  964ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > handles 202/incorrect OTP/resend and keeps attempts governed by server metadata  5112ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > shows an expired challenge and only offers a restart  1362ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > reports logout failure without claiming server revocation  2073ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > is safe under StrictMode bootstrap effect replay  1025ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx (14 tests) 17075ms
+   ✓ login OTP cooldown v1 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate  2312ms
+   ✓ login OTP cooldown v1 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate  732ms
+   ✓ login OTP cooldown v1 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After  1423ms
+   ✓ login OTP cooldown v1 > keeps resend limited after an incorrect OTP and unlocks resend at its own deadline  1320ms
+   ✓ login OTP cooldown v1 > does not allow verification after expiresAt even when resend was rate limited  1313ms
+   ✓ login OTP cooldown v1 > verify 410 remains terminal even after a resend cooldown  1283ms
+   ✓ login OTP cooldown v1 > verify 423 remains terminal even after a resend cooldown  1172ms
+   ✓ login OTP cooldown v2 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate  458ms
+   ✓ login OTP cooldown v2 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate  682ms
+   ✓ login OTP cooldown v2 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After  1259ms
+   ✓ login OTP cooldown v2 > keeps resend limited after an incorrect OTP and unlocks resend at its own deadline  1247ms
+   ✓ login OTP cooldown v2 > does not allow verification after expiresAt even when resend was rate limited  1299ms
+   ✓ login OTP cooldown v2 > verify 410 remains terminal even after a resend cooldown  1400ms
+   ✓ login OTP cooldown v2 > verify 423 remains terminal even after a resend cooldown  1169ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx (16 tests) 101638ms
+   ✓ blocks an auditor's direct approval URL without requesting approval data  693ms
+   ✓ keeps fraud review read-only for ADMIN  1663ms
+   ✓ keeps fraud review read-only for AUDITOR  2728ms
+   ✓ sends one v1 POST for ALLOW and displays ALLOWED  7136ms
+   ✓ sends one v1 POST for BLOCK and displays BLOCKED  7008ms
+   ✓ sends one v1 POST for ESCALATE and displays UNDER_REVIEW  9585ms
+   ✓ sends one v1 POST for CLOSE and displays CLOSED  6742ms
+   ✓ reconciles review HTTP 409 using exact reference without replay  7567ms
+   ✓ reconciles review HTTP 500 using exact reference without replay  7923ms
+   ✓ removes the fraud review action after an authoritative 403  8235ms
+   ✓ does not expose audit export to an Admin with read access  1708ms
+   ✓ shows export HTTP 413 without downloading or retrying  9425ms
+   ✓ shows export HTTP 403 without downloading or retrying  10892ms
+   ✓ shows export HTTP 429 without downloading or retrying  8863ms
+   ✓ hands a successful export to the browser once and releases its object URL  9587ms
+   ✓ reads only masked accounts for an auditor's exact-ID customer URL  1883ms
+ ✓ src/mocks/TransferPreview.test.tsx (2 tests) 11816ms
+   ✓ loads only source accounts and keeps submit disabled while recipient confirmation is unresolved  4542ms
+   ✓ reviews schema-valid input while keeping the transfer action disabled  7268ms
+ ✓ src/features/auth/AuthPages.test.tsx (2 tests) 9203ms
+   ✓ recovery never opens password form before server verification; confirmation mismatch never sends reset  7180ms
+   ✓ registration verifies OTP through the new API before displaying profile and sends proof without OTP  2021ms
+ ✓ src/features/auth/v1/passcode.test.tsx (5 tests) 6233ms
+   ✓ logs in with a registered device context and preserves leading zeros without storing a credential  2686ms
+   ✓ does not offer passcode on an unregistered browser  305ms
+   ✓ enrolls through a fresh OTP, validates confirmation, sends CSRF and clears secret fields  2315ms
+   ✓ requires a password/OTP session before lifecycle actions  920ms
+ ✓ src/mocks/RolePreview.test.tsx (3 tests) 6314ms
+   ✓ shows review and reads only ROLE_CHANGE approvals without sending a mutation  2858ms
+   ✓ switches the approval panel to an empty GET fixture  3436ms
+ ✓ src/features/transfers/TransferPage.test.tsx (1 test) 4238ms
+   ✓ blocks a new transfer after an unknown response and manually reconciles with the original key and payload  4236ms
+ ✓ src/mocks/AuditPreview.test.tsx (2 tests) 3636ms
+   ✓ reads the audit page and detail through the declared GET paths without rendering open state  3251ms
+   ✓ shows empty and forbidden states  378ms
+ ✓ src/mocks/FraudPreview.test.tsx (2 tests) 2688ms
+   ✓ reads flags and shows detail from list with all review decisions disabled  2205ms
+   ✓ shows empty and forbidden states  476ms
+ ✓ src/mocks/StaffCustomerPreview.test.tsx (3 tests) 2381ms
+   ✓ reads masked customer and accounts by ID without sending phone search  1845ms
+   ✓ shows a safe empty-account state and a forbidden state  434ms
+ ✓ src/features/staff/v1/StaffLookup.test.tsx (17 tests) 4761ms
+   ✓ allows OPERATIONS to list, filter, page, open detail and return with filters  1234ms
+   ✓ allows ADMIN to list, filter, page, open detail and return with filters  1091ms
+   ✓ allows AUDITOR to list, filter, page, open detail and return with filters  1119ms
+   ✓ resets page on filter and shows empty state  318ms
+ ✓ src/features/transfers/v1/TransferRecoveryView.test.tsx (5 tests) 2250ms
+   ✓ respects a valid Retry-After across reference edits without retrying automatically  865ms
+   ✓ queries only existing GET by reference; PENDING keeps the warning and blocks acknowledgement  531ms
+   ✓ does not infer an old attempt from an arbitrary terminal lookup after reload; manual acknowledgement is explicit  352ms
+   ✓ ignores stale terminal GET when the reference input changes  328ms
+ ✓ src/mocks/ApprovalPreview.test.tsx (3 tests) 3288ms
+   ✓ shows only approval metadata and disables decisions  1881ms
+   ✓ shows empty and error states from explicit fixture scenarios  730ms
+   ✓ applies contract request type filter and gives a safe missing-detail state  671ms
+ ✓ src/features/transfers/v1/RecipientResolvePanel.test.tsx (6 tests) 3087ms
+   ✓ resolves exact input with cookie/CSRF and only permits recipient review; never sends a transfer  2224ms
+   ✓ does not reveal a name on generic unavailable and honors Retry-After for quota errors  350ms
+ ✓ src/features/accounts/v2/CustomerPanels.test.tsx (4 tests) 496ms
+   ✓ renders masked customer profile and handles missing optional fields  335ms
+ ✓ src/mocks/v2-auth-persistence.test.ts (3 tests) 341ms
+ ✓ src/features/fraud/v2/fraud-api.test.ts (2 tests) 92ms
+ ✓ src/features/transfers/v1/TransferReceipt.test.tsx (9 tests) 1122ms
+   ✓ renders success/replay fields and exact Money without another request  396ms
+ ✓ src/mocks/legacy-preview.test.ts (2 tests) 17ms
+ ✓ src/features/transfers/v1/transfer-controller.test.ts (10 tests) 838ms
+ ✓ src/shared/auth/multitab-logout.test.ts (15 tests) 449ms
+ ✓ src/api/client.test.ts (8 tests) 718ms
+   ✓ HTTP and session lifecycle > uses real base, credentials, authorization and the supplied idempotency key  671ms
+ ✓ src/shared/api/client.test.ts (28 tests) 71ms
+ ✓ src/shared/auth/mfa.test.ts (9 tests) 203ms
+ ✓ src/shared/auth/v1-session.test.ts (2 tests) 71ms
+ ✓ src/shared/auth/session.test.ts (20 tests) 143ms
+ ✓ src/shared/api/v1-transport.test.mjs (2 tests) 99ms
+ ✓ src/mocks/v2-customer.test.ts (4 tests) 99ms
+ ✓ src/mocks/v2-auth.test.ts (4 tests) 82ms
+ ✓ src/shared/auth/step-up.test.ts (4 tests) 45ms
+ ✓ src/features/accounts/v1/customer-read-api.test.ts (4 tests) 104ms
+ ✓ src/features/limits/v1/limits-read-api.test.ts (2 tests) 48ms
+ ✓ src/features/accounts/v2/customer-api.test.ts (2 tests) 50ms
+stderr | src/mocks/handlers.test.ts > target-contract mock API > fails closed for v1 login until the MFA flow is implemented
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • POST http://localhost/api/v1/auth/login
+
+  • Request body: {"username":"fixture","password":"fixture"}
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | src/mocks/handlers.test.ts > target-contract mock API > fails closed for an unimplemented API instead of reaching backend
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET http://localhost/api/v1/not-in-contract
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ ✓ src/mocks/handlers.test.ts (3 tests) 84ms
+ ✓ src/features/history/v1/history-read-api.test.ts (2 tests) 48ms
+ ✓ src/features/accounts/v1/customer-read-contract.test.mjs (1 test) 46ms
+ ✓ src/features/audit/v1/audit-export.test.ts (6 tests) 76ms
+ ✓ src/mocks/wait-for-control.test.ts (3 tests) 14ms
+ ✓ src/features/approvals/v2/approval-api.test.ts (2 tests) 12ms
+ ✓ src/shared/lib/money.test.ts (29 tests) 8ms
+ ✓ src/shared/api/contracts.test.mjs (2 tests) 13ms
+ ✓ src/features/transfers/v1/transfer-recovery.test.ts (7 tests) 22ms
+ ✓ src/shared/lib/id.test.ts (18 tests) 8ms
+ ✓ src/stores/session.test.ts (3 tests) 5ms
+ ✓ src/shared/auth/feature-policy.test.ts (6 tests) 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/audit/v1/AuditSearch.test.tsx > applies all filters only on submit, resets page/size and exports the applied snapshot
+Error: Calling the test function inside another test function is not allowed. Please put it inside "describe" or "suite" so it can be properly collected.
+ ❯ src/features/audit/v1/AuditSearch.test.tsx:162:3
+    160|     maxRows: "10000",
+    161|   });
+    162|   fireEvent.click(within(dialog).getByRole("button", { name: "Đóng" })…
+       |   ^
+    163|   change("Số dòng mỗi trang", "50");
+    164|   await waitFor(() =>
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/features/audit/v1/AuditSearch.test.tsx > blocks invalid Reference before requesting
+TestingLibraryElementError: Unable to find role="link" and name "#7001"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="_shell_15b275 _staffV1_15b275"
+    >
+      <aside
+        class="_sidebar_15b275"
+      >
+        <div
+          class="brand"
+        >
+          <span
+            class="brand-mark"
+          >
+            DB
+          </span>
+          <span>
+            <strong>
+              Digital Banking
+            </strong>
+            <small>
+              SIMULATOR
+            </small>
+          </span>
+        </div>
+        <nav
+          aria-label="Điều hướng staff"
+        >
+          <p>
+            <a
+              data-discover="true"
+              href="/staff/customers"
+            >
+              Khách hàng / tài khoản
+            </a>
+          </p>
+          <p>
+            <a
+              data-discover="true"
+              href="/staff/accounts"
+            >
+              Tra cứu tài khoản
+            </a>
+          </p>
+          <p>
+            <a
+              data-discover="true"
+              href="/staff/transactions"
+            >
+              Tra soát giao dịch
+            </a>
+          </p>
+          <p>
+            <a
+              data-discover="true"
+              href="/staff/risk"
+            >
+              Cờ rủi ro
+            </a>
+          </p>
+          <p>
+            <a
+              data-discover="true"
+              href="/staff/audit"
+            >
+              Nhật ký kiểm toán
+            </a>
+          </p>
+        </nav>
+      </aside>
+      <div
+        class="_workspace_15b275"
+      >
+        <header
+          class="_topbar_15b275"
+        >
+          <div
+            class="brand"
+          >
+            <span
+              class="brand-mark"
+            >
+              DB
+            </span>
+            <span>
+              <strong>
+                Digital Banking
+              </strong>
+              <small>
+                SIMULATOR
+              </small>
+            </span>
+          </div>
+          <span>
+            Nguyễn Văn A
+          </span>
+          <button
+            class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+            type="button"
+          >
+            <span>
+              Đăng xuất
+            </span>
+          </button>
+        </header>
+        <main
+          class="_main_15b275"
+        >
+          <div
+            class="page-heading"
+          >
+            <div>
+              <h1
+                tabindex="-1"
+              >
+                Nhật ký kiểm toán
+              </h1>
+              <p>
+                Tra cứu và xem chi tiết chỉ đọc theo quyền AUDIT_READ.
+              </p>
+            </div>
+          </div>
+          <div
+            class="ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"
+          >
+            <div
+              class="ant-card-head"
+            >
+              <div
+                class="ant-card-head-wrapper"
+              >
+                <div
+                  class="ant-card-head-title"
+                >
+                  <div>
+                    <h2>
+                      Bộ lọc
+                    </h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="ant-card-body"
+            >
+              <form
+                class="_filters_07d4b1"
+              >
+                <label>
+                  Reference
+                  <input
+                    maxlength="31"
+                    value=""
+                  />
+                </label>
+                <label>
+                  Correlation ID
+                  <input
+                    maxlength="64"
+                    value=""
+                  />
+                </label>
+                <label>
+                  Actor user ID
+                  <input
+                    maxlength="19"
+                    value=""
+                  />
+                </label>
+                <label>
+                  Hành động
+                  <input
+                    maxlength="64"
+                    value=""
+                  />
+                </label>
+                <label>
+                  Loại đối tượng
+                  <input
+                    maxlength="32"
+                    value=""
+                  />
+                </label>
+                <label>
+                  ID đối tượng
+                  <input
+                    maxlength="64"
+                    value=""
+                  />
+                </label>
+                <label>
+                  Loại actor
+                  <select>
+                    <option
+                      value=""
+                    >
+                      Tất cả
+                    </option>
+                    <option>
+                      USER
+                    </option>
+                    <option>
+                      SYSTEM
+                    </option>
+                  </select>
+                </label>
+                <label>
+                  Kết quả
+                  <select>
+                    <option
+                      value=""
+                    >
+                      Tất cả
+                    </option>
+                    <option>
+                      SUCCESS
+                    </option>
+                    <option>
+                      FAILURE
+                    </option>
+                    <option>
+                      REJECTED
+                    </option>
+                  </select>
+                </label>
+                <label>
+                  Từ (UTC, bao gồm)
+                  <input
+                    type="datetime-local"
+                    value=""
+                  />
+                </label>
+                <label>
+                  Đến (UTC, không bao gồm)
+                  <input
+                    type="datetime-local"
+                    value=""
+                  />
+                </label>
+                <button
+                  class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                  type="submit"
+                >
+                  <span>
+                    Tra cứu
+                  </span>
+                </button>
+                <button
+                  class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                  type="button"
+                >
+                  <span>
+                    Xóa bộ lọc
+                  </span>
+                </button>
+              </form>
+              <button
+                class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                type="button"
+              >
+                <span>
+                  Xuất nhật ký
+                </span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"
+          >
+            <div
+              class="ant-card-head"
+            >
+              <div
+                class="ant-card-head-wrapper"
+              >
+                <div
+                  class="ant-card-head-title"
+                >
+                  <div>
+                    <h2>
+                      Danh sách
+                    </h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="ant-card-body"
+            >
+              <div
+                aria-busy="true"
+                aria-live="polite"
+                class="ant-spin ant-spin-spinning css-dev-only-do-not-override-1vjf2v5"
+              >
+                <span
+                  class="ant-spin-dot-holder"
+                >
+                  <span
+                    class="ant-spin-dot ant-spin-dot-spin"
+                  >
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                  </span>
+                </span>
+              </div>
+              <div
+                class="_paging_07d4b1"
+              >
+                <label>
+                  Số dòng mỗi trang
+                   
+                  <select>
+                    <option>
+                      20
+                    </option>
+                    <option>
+                      50
+                    </option>
+                    <option>
+                      100
+                    </option>
+                  </select>
+                </label>
+                <span>
+                  Trang 
+                  1
+                </span>
+                <button
+                  class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                  disabled=""
+                  type="button"
+                >
+                  <span>
+                    Trước
+                  </span>
+                </button>
+                <button
+                  class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                  disabled=""
+                  type="button"
+                >
+                  <span>
+                    Sau
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="_shell_15b275 _staffV1_15b275"
+    >
+      <aside
+        class="_sidebar_15b275"
+      >
+        <div
+          class="brand"
+        >
+          <span
+            class="brand-mark"
+          >
+            DB
+          </span>
+          <span>
+            <strong>
+              Digital Banking
+            </strong>
+            <small>
+              SIMULATOR
+            </small>
+          </span>
+        </div>
+        <nav
+          aria-label="Điều hướng staff"
+        >
+          <p>
+            <a
+              data-discover="true"
+              href="/staff/customers"
+            >
+              Khách hàng / tài khoản
+            </a>
+          </p>
+          <p>
+            <a
+              data-discover="true"
+              href="/staff/accounts"
+            >
+              Tra cứu tài khoản
+            </a>
+          </p>
+          <p>
+            <a
+              data-discover="true"
+              href="/staff/transactions"
+            >
+              Tra soát giao dịch
+            </a>
+          </p>
+          <p>
+            <a
+              data-discover="true"
+              href="/staff/risk"
+            >
+              Cờ rủi ro
+            </a>
+          </p>
+          <p>
+            <a
+              data-discover="true"
+              href="/staff/audit"
+            >
+              Nhật ký kiểm toán
+            </a>
+          </p>
+        </nav>
+      </aside>
+      <div
+        class="_workspace_15b275"
+      >
+        <header
+          class="_topbar_15b275"
+        >
+          <div
+            class="brand"
+          >
+            <span
+              class="brand-mark"
+            >
+              DB
+            </span>
+            <span>
+              <strong>
+                Digital Banking
+              </strong>
+              <small>
+                SIMULATOR
+              </small>
+            </span>
+          </div>
+          <span>
+            Nguyễn Văn A
+          </span>
+          <button
+            class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+            type="button"
+          >
+            <span>
+              Đăng xuất
+            </span>
+          </button>
+        </header>
+        <main
+          class="_main_15b275"
+        >
+          <div
+            class="page-heading"
+          >
+            <div>
+              <h1
+                tabindex="-1"
+              >
+                Nhật ký kiểm toán
+              </h1>
+              <p>
+                Tra cứu và xem chi tiết chỉ đọc theo quyền AUDIT_READ.
+              </p>
+            </div>
+          </div>
+          <div
+            class="ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"
+          >
+            <div
+              class="ant-card-head"
+            >
+              <div
+                class="ant-card-head-wrapper"
+              >
+                <div
+                  class="ant-card-head-title"
+                >
+                  <div>
+                    <h2>
+                      Bộ lọc
+                    </h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="ant-card-body"
+            >
+              <form
+                class="_filters_07d4b1"
+              >
+                <label>
+                  Reference
+                  <input
+                    maxlength="31"
+                    value=""
+                  />
+                </label>
+                <label>
+                  Correlation ID
+                  <input
+                    maxlength="64"
+                    value=""
+                  />
+                </label>
+                <label>
+                  Actor user ID
+                  <input
+                    maxlength="19"
+                    value=""
+                  />
+                </label>
+                <label>
+                  Hành động
+                  <input
+                    maxlength="64"
+                    value=""
+                  />
+                </label>
+                <label>
+                  Loại đối tượng
+                  <input
+                    maxlength="32"
+                    value=""
+                  />
+                </label>
+                <label>
+                  ID đối tượng
+                  <input
+                    maxlength="64"
+                    value=""
+                  />
+                </label>
+                <label>
+                  Loại actor
+                  <select>
+                    <option
+                      value=""
+                    >
+                      Tất cả
+                    </option>
+                    <option>
+                      USER
+                    </option>
+                    <option>
+                      SYSTEM
+                    </option>
+                  </select>
+                </label>
+                <label>
+                  Kết quả
+                  <select>
+                    <option
+                      value=""
+                    >
+                      Tất cả
+                    </option>
+                    <option>
+                      SUCCESS
+                    </option>
+                    <option>
+                      FAILURE
+                    </option>
+                    <option>
+                      REJECTED
+                    </option>
+                  </select>
+                </label>
+                <label>
+                  Từ (UTC, bao gồm)
+                  <input
+                    type="datetime-local"
+                    value=""
+                  />
+                </label>
+                <label>
+                  Đến (UTC, không bao gồm)
+                  <input
+                    type="datetime-local"
+                    value=""
+                  />
+                </label>
+                <button
+                  class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                  type="submit"
+                >
+                  <span>
+                    Tra cứu
+                  </span>
+                </button>
+                <button
+                  class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                  type="button"
+                >
+                  <span>
+                    Xóa bộ lọc
+                  </span>
+                </button>
+              </form>
+              <button
+                class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                type="button"
+              >
+                <span>
+                  Xuất nhật ký
+                </span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"
+          >
+            <div
+              class="ant-card-head"
+            >
+              <div
+                class="ant-card-head-wrapper"
+              >
+                <div
+                  class="ant-card-head-title"
+                >
+                  <div>
+                    <h2>
+                      Danh sách
+                    </h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="ant-card-body"
+            >
+              <div
+                aria-busy="true"
+                aria-live="polite"
+                class="ant-spin ant-spin-spinning css-dev-only-do-not-override-1vjf2v5"
+              >
+                <span
+                  class="ant-spin-dot-holder"
+                >
+                  <span
+                    class="ant-spin-dot ant-spin-dot-spin"
+                  >
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                  </span>
+                </span>
+              </div>
+              <div
+                class="_paging_07d4b1"
+              >
+                <label>
+                  Số dòng mỗi trang
+                   
+                  <select>
+                    <option>
+                      20
+                    </option>
+                    <option>
+                      50
+                    </option>
+                    <option>
+                      100
+                    </option>
+                  </select>
+                </label>
+                <span>
+                  Trang 
+                  1
+                </span>
+                <button
+                  class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                  disabled=""
+                  type="button"
+                >
+                  <span>
+                    Trước
+                  </span>
+                </button>
+                <button
+                  class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                  disabled=""
+                  type="button"
+                >
+                  <span>
+                    Sau
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/audit/v1/AuditSearch.test.tsx:227:16
+    226|             retryable: false,
+    227|           },
+    228|           { status, headers: { "X-Correlation-ID": "synthetic-support"…
+       |   ^
+    229|         ),
+    230|       ),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 49 passed (50)
+      Tests  2 failed | 343 passed (345)
+   Start at  02:01:20
+   Duration  375.39s (transform 7.09s, setup 0ms, collect 312.05s, tests 303.05s, environment 44.14s, prepare 17.30s)
+

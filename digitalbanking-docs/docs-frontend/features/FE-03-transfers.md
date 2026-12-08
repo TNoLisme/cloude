@@ -1,5 +1,7 @@
 # FE-03 — Chuyển tiền và phục hồi kết quả
 
+> Trong bản FE-REL-V1-AUDIT-14, challenge chuyển tiền dùng OTP, giữ intent/key khi gửi tiếp. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-03 |
@@ -132,17 +134,37 @@ QA Vite API mode `5184` kết nối backend `28180` và PostgreSQL fixture. Test
 
 29/11/2026 — form v1 hướng dẫn định dạng Money tại ô số tiền và báo lỗi sau khi rời ô. FET-04 bao gồm thao tác nhập `20000`, thấy lỗi và nút xem lại khóa, sau đó sửa thành số tiền hợp lệ với hai chữ số thập phân. Evidence M5 `2026-11-29-b368888/run-06.md`.
 
-VP-06 bổ sung cho biên nhận v1 thời điểm và số tài khoản nguồn/nhận đã che theo response. Khi BE chưa trả thời điểm terminal, dùng thời điểm tạo và nhãn tương ứng. UI giữ trạng thái server đã xác nhận cả khi đọc lại tài khoản gặp lỗi. [Design CUST-RESULT](../design/screens/CUST-RESULT.md)
+### Form nội bộ / tên người nhận tự động — 30/11/2026
 
-## VP-07 ngày 04/12/2026
+Người dùng yêu cầu chỉnh FE để sử dụng thực tế: không chọn ngân hàng ngoài, không hiện hạn mức từng giao dịch/còn lại trong ngày trên form và bỏ chú thích triển khai FE/BE. Form v1 tự gọi resolve khi rời ô accountNumber hợp lệ, không gửi theo từng ký tự; kết quả hiện ở ô tên chỉ đọc. Sửa số nhận xóa kết quả, abort/bỏ response cũ và khóa Tiếp tục. Retry-After vẫn được tôn trọng qua cả thay đổi số nhận. Review/submit vẫn dựa trên recipient được xác minh và Money schema hiện hành; kiểm tra BE, OTP, same-key retry và GAP-09 không đổi. Màn Hạn mức riêng ngoài phạm vi ẩn số liệu tại form.
 
-FET-05/06/07 và E2E-TRF-03/04/05B có kiểm chứng mới trên `audit-E2E@0a41ee5` cộng test/runner VP-07. Chrome API thật đạt 22/22 assertion: step-up 428 → OTP sai/đúng, double click, bỏ response sau commit rồi replay cùng key/body, reload/tab mới/404/GET terminal/đổi actor giữ cảnh báo đúng. PostgreSQL kiểm biên tiền và proof binding, đồng thời 10 request, replay 201/422, TTL/purge. FE kiểm riêng Retry-After, ba retry lỗi/15 phút monotonic và OTP continuation. Không đổi hành vi runtime; chờ review task, giữ gate nghiệm thu M5/HTTPS và audit AUTH VP-18 riêng. [Phiếu VP-07](../../integration-e2e-audit/evidence/VP-07/2026-12-04-182900-0a41ee5/run.md).
+FET-04 thêm kiểm tra không gọi mạng khi gõ/sai định dạng, tự tra khi blur, không tra lại số giữ nguyên, tên cũ không được phục hồi sau đổi đích; FET-07 giữ guard/retry. Evidence [[digitalbanking-docs/docs-frontend/evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-01.md]]. Đây là thay đổi FE, không là quyết định mới về hợp đồng hoặc phê duyệt BE/Security.
 
-## VP-09 · Restart JVM thật ngày04/12/2026
+### Bổ sung nhập số nguyên tại form v1 — 30/11/2026
 
-FET-07/E2E-TRF-04C được kiểm qua Chrome/API thật: proxy nhận201 đã commit rồi kill JVM trước khi trảresponse, khởi động JVM mới và replay exact201 cùng intent. Browser hiển thị Unknown; reload không POST và mất reference trong memory. GET thủ công trảCOMPLETED, cờ GAP-09 vẫn giữ do không còn binding live attempt. Chrome10/10 và snapshot PostgreSQL đạt; không đổi mãFE hoặc chốt UI/M5 tổng. [Phiếu VP-09](../../integration-e2e-audit/evidence/VP-09/2026-12-04-191046-3aa2157/run.md). Chờ review tích hợp.
+User chốt sửa FE để số tự nhiên vẫn nhập được. Số tiền chuyển phải dương; FE đổi chuỗi nguyên `20000` thành Money `20000.00` trước validation/review/payload. Không nới schema API/BE, không dùng float, không làm tròn và không đặt ngưỡng nghiệp vụ mới. Input hai số lẻ vốn hợp lệ tiếp tục được nhận. Kiểm thử FET-04 kiểm input nguyên → review → payload đúng hai chữ số thập phân, 0/âm/sai/vượt precision khóa tiếp tục, số 17 chữ số hiển thị chính xác. Đây là cập nhật mới hơn hướng dẫn phải tự nhập hai số lẻ ngày 29/11. [Run-02](../evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-02.md).
+
+### PASSCODE step-up v1 — 30/11/2026
+
+Giữ nguyên điều kiện step-up của BE và intent/idempotency key/body của transfer. Khi challenge method PASSCODE, UI nhập passcode riêng dạng password6–8 số, xóa sau submit; không gọi resend OTP trực tiếp. Nút Dùng mã OTP đổi phương thức qua endpoint đã chốt, giữ challenge ID và số lượt còn lại; lỗi mơ hồ không tự gửi lại chuyển tiền. OTP tiếp tục luồng cũ; FIDO chưa mở UI. Đây là xác thực bổ sung có điều kiện, không thêm PIN bắt buộc mọi chuyển khoản. [Evidence](../evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/run-01.md).
+
+### P1 — Biên nhận chuyển tiền / 03/12/2026
+
+Biên nhận terminal v1 tại `/customer/transfers/new` dùng `TransferReceipt`: mã giao dịch, trạng thái tiếng Việt, số tiền chính xác kèm VND, tài khoản nguồn/nhận từ `accountNumberMasked`, thời điểm tạo từ `createdAt` server (formatter chung Asia/Ho_Chi_Minh). Không lấy thời gian máy hoặc dữ liệu nhập form để dựng biên nhận. Không đưa correlation thô trở lại UI theo yêu cầu điều chỉnh form 30/11.
+
+201/replay và terminal GET có receipt được hiển thị trực tiếp. 422 FAILED chỉ có reference thì đọc `getTransfer` một lần bằng query theo user/reference; không retry tự động, refetch focus/reconnect hoặc POST lại. Request có AbortSignal, cache receipt được thu hồi khi không còn consumer và dùng cơ chế xóa cache theo phiên hiện hữu. Chỉ hiển thị chi tiết nếu reference/status khớp kết quả terminal; đọc lỗi hoặc kết quả mâu thuẫn giữ trạng thái đã xác nhận và báo chưa tải được chi tiết, dẫn người dùng qua link Lịch sử/Đối chiếu hiện hữu. PENDING/unknown/rejected không mở receipt terminal.
+
+FET-04/AC-014/AC-023: kiểm các field server, Money tối đa, masking, success/replay, FAILED đọc GET, 404/429/500, status không khớp và abort khi rời màn. Đây là kiểm thử FE/MSW, chưa thay evidence browser/API thật hoặc nghiệm thu task cha. [Phiếu chạy](../evidence/FE-03-02-RECEIPT/2026-12-03-c1092cc/run-01.md).
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Thông báo readiness cạnh Tiếp tục giải thích accounts/source/destination/recipient/amount/quota/schema; điều kiện ready và validation/payload không đổi. Accounts có pending/empty/refetch rõ ràng. Chuyển review/challenge/unknown/result focus heading của bước; Sửa thông tin trở về amount. Countdown chờ giữ Retry-After thật, chỉ status chờ/sẵn sàng được đọc tự động; giây hiển thị aria-live=off. Không đổi intent/key/body/retry/challenge hoặc outcome. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
 
 
-## GO-LIVE / FR-025 Should decision
+## FE-FND-03-UI-REFRESH — 05/12/2026
 
-DEC-GOLIVE-006 giữ length/control validation và không log description; bổ sung cảnh báo cạnh input: không nhập password/OTP/CCCD hoặc bí mật. DLP toàn văn hoãn rõ theo quyết định được ủy quyền, không suy cảnh báo thành tự động phát hiện/redact mọi PII.
+Bố cục form một card, box Người nhận read-only tự wrap tên; xóa tên cũ khi edit/abort theo epoch như trước. Stepper, review editor hidden/card centered, challenge/result/unknown đồng bộ visual. Không thay Money, ready, idempotency/key/body/TTL/retry; không đưa số liệu hạn mức trở lại form theo quyết định30/11. Receipt chỉ hiện dữ liệu khớp server reference/status. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].
+
+## Ghép MVP FE–BE ngày 08/12/2026
+
+Người dùng yêu cầu merge vào nhánh tích hợp trong chat 08/12/2026. Bản ghép dùng FE frontend@01ec3d1b và BE audit-E2E@016a0a74, OpenAPI 1.5.0/Flyway V39. Giao diện customer Banking Essential có mục đích chuyển tiền và panel advisory, giữ mã nháp cùng intent. Staff dùng các thao tác account status, legal hold, role, limit, fraud, audit và maintenance từ bản audit, bổ sung route maker-checker của FE. Shell áp dụng theme mới. API v1 tiếp tục cookie/CSRF và quyền server, preview MSW theo cờ dev/test. Toolchain Node22/pnpm10.34.9; CI thêm nhánh codex/fe-be-v1-integration. Kết quả kiểm chứng và trạng thái merge tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].

@@ -1,6 +1,7 @@
 import { Button, Descriptions, Tag } from "antd";
+import { useState } from "react";
 import { Panel, date } from "../../../components/shared";
-import { FeatureIcon } from "../../../components/icons";
+import { FeatureIcon, Icon } from "../../../components/icons";
 import { formatMoney, isMoney } from "../../../shared/lib/money";
 import type { components } from "../../../shared/api/generated/v2/openapi";
 
@@ -66,10 +67,13 @@ export function CustomerProfilePanel({ profile }: { profile: Profile }) {
 export function CustomerAccountCard({
   account,
   onDetails,
+  initiallyHideBalance = false,
 }: {
   account: Account;
   onDetails?: () => void;
+  initiallyHideBalance?: boolean;
 }) {
+  const [balanceHidden, setBalanceHidden] = useState(initiallyHideBalance);
   return (
     <Panel title="Tài khoản VND">
       <div className="balance-card">
@@ -79,8 +83,37 @@ export function CustomerAccountCard({
             {account.accountNumberMasked}
           </span>
         </div>
-        <p className="muted small">Số dư khả dụng</p>
-        <p className="balance-value">{balance(account.availableBalance)}</p>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 12,
+            marginTop: 14,
+          }}
+        >
+          <p className="muted small" style={{ margin: 0 }}>
+            Số dư khả dụng
+          </p>
+          {initiallyHideBalance && (
+            <Button
+              type="text"
+              aria-label={balanceHidden ? "Hiện số dư" : "Ẩn số dư"}
+              aria-pressed={!balanceHidden}
+              onClick={() => setBalanceHidden((hidden) => !hidden)}
+              icon={<Icon name={balanceHidden ? "eye" : "eyeOff"} />}
+            />
+          )}
+        </div>
+        <p className="balance-value" aria-live="polite">
+          {balanceHidden ? (
+            <span aria-label="Số dư đang được che">
+              •••••••• <small>VND</small>
+            </span>
+          ) : (
+            balance(account.availableBalance)
+          )}
+        </p>
         <p className="muted small">Cập nhật: {date(account.asOf)}</p>
         {onDetails && (
           <Button className="spaced" onClick={onDetails}>

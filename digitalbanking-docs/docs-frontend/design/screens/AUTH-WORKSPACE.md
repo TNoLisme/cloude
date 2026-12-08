@@ -1,5 +1,7 @@
 # AUTH-WORKSPACE — Chọn khu vực làm việc
 
+> Trong bản FE-REL-V1-AUDIT-14, Bảo mật mở /security/devices. Thiết bị tin cậy có danh sách, đăng ký và thu hồi theo session. Liên kết cũ /security/passcode chuyển hướng.
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Phiên bản / ngày | 1.0 / 09/11/2026 |
@@ -67,6 +69,10 @@ Khi UI đổi, cập nhật component/selector và nội dung tại file này c�
 
 ## Bổ sung FE-01-01 — 17/11/2026, chưa duyệt UI
 
+### Cập nhật runtime v1 ngày 03/12/2026 — P0 logout nhiều tab
+
+Thao tác Đăng xuất xóa dữ liệu local trước; preflight GET session lấy CSRF mới nhưng không render trạng thái authenticated. Bootstrap/cấp phiên/logout phối hợp bằng Web Lock ở trình duyệt hỗ trợ. Nút dùng promise đang chạy để tránh POST lặp. 204 hiển thị đã đăng xuất; lỗi giữ thông báo chưa xác nhận server và đường Kiểm tra lại phiên. Peer nhận tín hiệu invalidate sau khi lượt logout kết thúc và xóa cache/context. Không đổi bố cục, không ảnh hưởng lựa chọn workspace v2 Draft bên dưới. [Chi tiết và giới hạn kiểm chứng](../../evidence/FE-01-01-MULTITAB-LOGOUT/2026-12-03-c1092cc/run-01.md).
+
 Quyết định người phụ trách FE trong chat 17/11: “Chốt màn phiên chung cho mọi role; chưa nối nghiệp vụ (đề xuất)”. Trong chế độ `authPreview=v2`, `/workspace` dùng V2SessionSummary tại `src/features/auth/v2/AuthScreens.tsx`, working tree nền frontend@6bceb5d. Viewer legacy vẫn có màn chọn khu vực ở trên; v2 chưa áp mapping đó.
 
 Card dùng cùng AuthLayout CSS, h1 “Phiên hiện tại”, lời chào displayName, AntD Descriptions một cột: userId/customerId giữ string, userType, roles/privileges nguyên phản hồi, deviceTrusted, idleExpiresAt/absoluteExpiresAt định dạng vi-VN Asia/Ho_Chi_Minh; không render CSRF/token. Mọi role dùng cùng màn, không link tài khoản/staff, không suy ra capability từ fixture. Nút Đăng xuất khóa khi đang thực hiện; local state/cache/intent được xóa, nếu chưa xác nhận 204 thì thông báo chưa xác nhận thu hồi trên máy chủ và cho kiểm tra lại phiên.
@@ -82,3 +88,16 @@ Cập nhật18/11/2026: browser17/11 đã hiển thị login và màn phiên chu
 ### Host mới theo ảnh người dùng18/11/2026
 
 Preview v2 dùng AuthSplitLayout hai nửa thay card cũ: artwork trái/BrandDB và nội dung phải max500px; <=767px ẩn artwork. Component/nội dung/route/lifecycle riêng của màn này giữ nguyên; không đổi contract hoặc quyền. Toolbar fixture thu gọn trong details ở góc dưới trái. Browser run03 có screenshot/mobile login200/reload/logout; chưa kiểm lại toàn bộ challenge/đa tab/API thật. [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-18-6bceb5d/layout-result.md]].
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Host v1 nạp customer/staff theo role bằng lazy import, hiển thị loading và lỗi tải giao diện có nút reload. Token/navigation/focus theo shared; session/controller/cache vẫn do host sở hữu. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+PasscodeWorkspace dùng SecurityWorkspaceShell theo user/capability hiện có; PasscodeSettings đưa thiết bị trước setup, setup+lưu ý2cột desktop/1cột mobile. Bỏ câu phụ thuộc quyền/trạng thái trong lưu ý, giữ câu cảnh báo hậu quả reset, canManage/busy/OTP/TTL/retry/secret clearing. Login và login OTP không nằm trong BankingAppearance, chưa redesign. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.
+
+## Ghép MVP FE–BE ngày 08/12/2026
+
+Người dùng yêu cầu merge vào nhánh tích hợp trong chat 08/12/2026. Bản ghép dùng FE frontend@01ec3d1b và BE audit-E2E@016a0a74, OpenAPI 1.5.0/Flyway V39. Giao diện customer Banking Essential có mục đích chuyển tiền và panel advisory, giữ mã nháp cùng intent. Staff dùng các thao tác account status, legal hold, role, limit, fraud, audit và maintenance từ bản audit, bổ sung route maker-checker của FE. Shell áp dụng theme mới. API v1 tiếp tục cookie/CSRF và quyền server, preview MSW theo cờ dev/test. Toolchain Node22/pnpm10.34.9; CI thêm nhánh codex/fe-be-v1-integration. Kết quả kiểm chứng và trạng thái merge tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].

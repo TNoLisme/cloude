@@ -1,6 +1,6 @@
 # Chạy local, debug và giao ước build
 
-> VP-01 ngày 03/12/2026: [QA riêng trên audit-E2E](<../../integration-e2e-audit/vu phuong/qa/README.md>) chạy FE `http://127.0.0.1:5181`, proxy BE18180, `VITE_ENABLE_MOCKS=false`, OpenAPI1.2.0. Đã kiểm browser login→OTP→accounts→reload và đối chiếu 6 request với log BE; [phiếu và ảnh](<../../integration-e2e-audit/evidence/VP-01/2026-12-03-184921-bdee2c9/run.md>). Đây là kiểm chuẩn bị QA local, không thay kết quả feature/review hoặc HTTPS/D5.
+> Khi ghép BE audit v1.4.0, dùng /api/v1, tắt MSW và cấu hình API_PROXY_TARGET đúng QA. WebAuthn yêu cầu capability và origin/RP tương ứng; môi trường CSP nonce cần ingress điền meta csp-nonce theo header. Xem [bàn giao và lệnh kiểm](../management/26-audit-be-v14-compatibility.md).
 
 > Tích hợp v1 25/11/2026: `dev:api` bật auth và ba GET customer thật qua proxy cùng origin (`http://localhost:5173`, lưu ý `127.0.0.1:5173` bị CORS 403 do `APP_CORS_ALLOWED_ORIGINS` mặc định là `http://localhost:5173,https://localhost:8443`); sau khi sửa projection `AuthResponse.user.privileges` (`INT-10` / `DEC-INT-021`), luồng browser E2E customer (OTP → `/customer` → `/customer/accounts/:accountId` → `/customer/profile` → reload → logout) đã chạy đạt trên QA local và UI M2 được người phụ trách FE chốt ngày 25/11/2026. Chờ review BE/Security trước khi merge `main`. Xem [[digitalbanking-docs/docs-frontend/evidence/FE-BE-INT-10/2026-11-24-ce0d36e/run-01.md]].
 
@@ -240,6 +240,12 @@ Lượt này dùng Compose project riêng `banking-qa-m5`, backend18088, SMS1808
 
 Backend `.env` local/ignored của project banking-qa-m5 phải có `APP_CORS_ALLOWED_ORIGINS=http://localhost:5173,https://localhost:8443,http://127.0.0.1:5176`. Sau đổi env, recreate backend bằng compose QA; Vite changeOrigin không xóa header Origin của browser. Mặc định compose chỉ cho localhost5173/httpslocalhost8443 nên request từ127.0.0.1:5176 từng bị403 trước controller dù credential đúng. Không dùng wildcard hoặc tắt CORS/CSRF để sửa. Đã kiểm HTTP có Origin qua Vite: login/OTP/session/accounts/logout đạt và origin ngoài allowlist vẫn403. Evidence M5 run-05; chưa là browser nghiệm thu.
 
+### QA M6 Fraud Review
+
+Mở `/staff/risk` ở chế độ API v1 bằng tài khoản Operations thử nghiệm có `FRAUD_REVIEW`. Chọn một cờ thử nghiệm `OPEN`, mở **Thẩm định cờ rủi ro**, đọc tác động của quyết định rồi xác nhận. Dùng các cờ tổng hợp riêng cho ALLOW, BLOCK, ESCALATE và CLOSE. Sau ESCALATE, cờ còn có thể chọn quyết định tiếp. Các trạng thái ALLOWED, BLOCKED, CLOSED chỉ đọc. Admin/Auditor có `FRAUD_READ` xem trạng thái từ danh sách và chi tiết. User Customer thử direct URL theo kiểm tra điều hướng staff.
+
+Nếu hai phiên thẩm định cạnh tranh, kiểm UI đọc lại đúng cờ sau 409. Khi kết quả gửi chưa xác định, dùng **Đối chiếu cờ với hệ thống** và kiểm không có POST tự động. Với dữ liệu thử nghiệm, đối chiếu `FRAUD_FLAG_REVIEWED` và kiểm dư, ledger, trạng thái giao dịch giữ nguyên, kể cả khi chọn BLOCK. [M6 run-03](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-03.md).
+
 ### QA M6 Audit Export
 
 1. Mở `http://127.0.0.1:5176/staff/audit` sau đăng nhập `qa-auditor`. Dùng thông tin đăng nhập của project QA local và lấy OTP cho `0900000024` từ hộp thư SMS QA.
@@ -247,16 +253,73 @@ Backend `.env` local/ignored của project banking-qa-m5 phải có `APP_CORS_AL
 3. Đặt giới hạn 1 với bộ lọc khớp ít nhất hai bản ghi để kiểm hướng dẫn 413. Mở lại bằng `qa-admin` để kiểm nút xuất không xuất hiện. Nếu BE trả 429, chờ đến mốc hiển thị theo `Retry-After` rồi thử lại.
 4. Từ thư mục backend, `node scripts/qa-m6-audit-export.mjs <reference-QA>` kiểm CSV/JSONL, hash C2, 413/400 và Admin 403 qua API. Mỗi lần chạy dùng hạn mức xuất của user QA. [Phiếu M6 run-02](../evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md).
 
+Script [qa-m6-browser.mjs](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/qa-m6-browser.mjs) tái lập JSONL/413 rồi đến Fraud Review trên stack riêng. Cổng, biến môi trường, fixture và cách chạy lại theo [M6 run-04](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-04.md).
 
-## GO-LIVE security dependencies — 05/12/2026
+### QA M7 trên artifact production cục bộ
 
-React Router DOM7.18.5 là pin runtime hiện hành thay7.6.2, cùng React Router7.18.5; Node22/pnpm10 giữ nguyên. Native production audit và full frontend6 gate279/279 đạt sau cập nhật. Nguồn upstream: [release notes](https://github.com/remix-run/react-router/releases/tag/react-router%407.18.5). Lockfile được pnpm sinh, không sửa tay; full browser/contract trên bản cuối ở evidence GO-LIVE. Các cập nhật toolchain khác được ghi trong commit/evidence tương ứng, không coi production audit là audit toàn dev graph.
+Dựng project Compose `banking-qa-m7` với BE/SMS/PostgreSQL ở cổng 18090/18091/15439 và origin được phép `http://127.0.0.1:5178`. Build frontend production, đặt `API_PROXY_TARGET=http://127.0.0.1:18090` rồi chạy `vite preview --host 127.0.0.1 --port 5178 --strictPort`. Chạy `qa-api-smoke.py` với `QA_API_BASE` và `QA_SMS_BASE` trỏ đúng project mới để tạo fixture. Truyền `QA_PLAYWRIGHT_MODULE` tới entry ESM của Playwright đã cài và chạy `node qa-m7-browser.mjs` theo [phiếu M7](../evidence/FE-REL-V1-M7/2026-11-29-c1092cc/run-01.md). Mật khẩu QA và token mailbox lấy từ kênh riêng. Script xác nhận review flag và tải CSV, nên mỗi lượt cần fixture disposable còn cờ OPEN và còn quota export.
 
-Vitest4.1.12 thay3.2.4 để vá runner/mocker và loại bỏ Tinypool khỏi graph test. Đã đọc [migration v4](https://v4.vitest.dev/guide/migration): Node22/Vite7 đáp ứng điều kiện, cấu hình hiện tại không dùng poolOptions/custom reporters, không cần nới assertion/mock behavior;6 gate và279 test giữ nguyên sau upgrade. Dùng runner CLI, không bật public Vitest UI server. Các advisory dev còn lại được xử lý riêng trước audit cuối.
+Để xem bố cục OTP mới, mở `http://127.0.0.1:5178/login` và đăng nhập bằng tài khoản QA. Sau challenge, Chrome hiển thị nửa phải mới với đồng hồ và dãy ô OTP. Mã lấy từ SMS mailbox QA cổng 18091 theo [hướng dẫn BE](../../docs-backend/deployment/qa-backend-local.md). [Ảnh và kiểm chứng desktop/mobile](../evidence/FE-01-01-OTP-UI/2026-11-29-c1092cc/run-01.md).
 
-ESLint10.16.0 thay10.14.0; cập nhật trong dải tương thích các dependency Cross-spawn7.1.1 và Minimatch11.0.10 của graph ESLint bằng pnpm, không override major hoặc sửa lockfile tay. [Release notes](https://github.com/eslint/eslint/releases/tag/v10.16.0); Node22 giữ nguyên.6 gate/279 test đạt, Critical trong graph dev đã hết ở bước này; parser TypeScript còn2 Moderate và jsdom/ws còn1 High được xử lý riêng.
+Dashboard mới tại `/customer` mặc định che số dư. Bấm mắt để mở/che. Thẻ **Giao dịch gần đây** mặc định tiền đi, dấu hỏi đổi sang tiền nhận. Chỉ lấy tối đa năm giao dịch COMPLETED của account đang chọn. Tài khoản QA chưa có giao dịch nhận sẽ hiện trạng thái rỗng. [Ảnh và kết quả Home UI](../evidence/FE-02-01-HOME-UI/2026-11-29-c1092cc/run-01.md).
 
-TypeScript-ESLint8.74.0 thay8.72.2, giữ TypeScript5.8/Node22/ESLint10 trong peer ranges được công bố và đưa Minimatch lên dải11.x có bản vá. [Release notes](https://github.com/typescript-eslint/typescript-eslint/releases/tag/v8.74.0).6 gate/279 test đạt, không đổi rule để bỏ qua lỗi; không override major dependency của parser.
+### Kiểm tra form chuyển nội bộ sau chỉnh UI 30/11/2026
+
+Tại QA FE `http://127.0.0.1:5178`, đăng nhập customer bằng tài khoản QA, mở **Chuyển tiền**, chọn nguồn. Nhập số nhận QA `000000000012`, bấm Tab hoặc chuyển sang ô số tiền: tên sẽ tự hiện từ API. Không cần bấm Xác minh. Sửa số nhận phải xóa tên ngay và khóa Tiếp tục; số không đủ định dạng báo lỗi khi rời ô. Nhập số tiền theo ví dụ `2000.00`, nội dung và bấm **Tiếp tục** để xem lại. Chỉ bấm xác nhận gửi nếu muốn tạo giao dịch QA thật. Form không có số hạn mức mỗi lần/còn lại ngày hoặc chú thích triển khai; màn Hạn mức riêng vẫn là màn nghiệp vụ.
+
+Kiểm chứng tự động không gửi tiền: đặt `APP_QA_PASSWORD`, `QA_SMS_TOKEN` từ kênh QA riêng và `QA_PLAYWRIGHT_MODULE` trỏ entry Playwright đã cài, chạy `node digitalbanking-docs/docs-frontend/evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/qa-transfer-ui.mjs` từ root repo. Script đăng nhập/OTP QA, tra người nhận, xem lại và chụp ảnh 1440/768/360. Không ghi secret vào source/tài liệu. [Kết quả và ảnh](../evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-01.md).
+
+30/11/2026 / nhập tiền run-02: tại form chuyển tiền v1, có thể nhập `20000`, không cần tự gõ `.00`. Sau khi nguồn/người nhận hợp lệ, bấm Tiếp tục sẽ thấy `20.000,00 ₫`; FE chuẩn hóa payload thành `20000.00`. Số 0/âm không được gửi. Hướng dẫn `2000.00` trước đây vẫn hợp lệ nhưng không còn bắt buộc với số tiền nguyên. [Phiếu kiểm tra](../evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-02.md).
+
+### Passcode QA v1 — 30/11/2026
+
+Nguồn và kết quả: [phiếu chạy](../evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/run-01.md), [BE handoff](../../docs-backend/workofteam/passcode-2026-11-30-handoff.md), [Security handoff](../../docs-common/design/passcode-security-2026-11-30-handoff.md). Feature mặc định tắt. Override `digitalbanking-backend/compose.passcode-qa.yaml` chỉ bật trên project QA local có profile local và cookie HTTP rõ ràng; không dùng override này cho production.
+
+QA hiện tại: Compose banking-qa-m7, BE18090/SMS18091/PostgreSQL15439, FE5178. Rebuild FE API với mocks=false; rebuild BE cùng override passcode sau compose.yaml và compose.qa.yaml. Biến BACKEND_PORT/POSTGRES_PORT/QA_SMS_PORT phải khớp project; không dùng cổng mặc định từ .env cho project khác. Giữ volume hiện tại, Flyway thêm V27; phiên cũ UNKNOWN cần login password+OTP lại.
+
+Đăng nhập customer QA bằng mật khẩu+OTP, bấm Bảo mật. Đặt tên thiết bị, Đăng ký thiết bị này, nhập OTP mới và tự đặt/nhập lại passcode6–8 chữ số. Đăng xuất thường vẫn giữ đăng ký; login có lựa chọn Đăng nhập bằng passcode. Trong phiên passcode, Bảo mật yêu cầu login password+OTP lại trước đổi/đặt lại/quên thiết bị. Đổi/đặt lại hủy tất cả đăng ký cũ và session passcode; Quên thiết bị hủy session gắn thiết bị. Khi transfer yêu cầu step-up trên thiết bị đã đăng ký, nhập passcode hoặc Dùng mã OTP; điều kiện cần step-up vẫn do BE quyết định.
+
+Backend API smoke: từ thư mục backend chạy `node scripts/qa-passcode-smoke.mjs`. Chỉ chấp nhận127.0.0.1, đọc QA secret từ môi trường hoặc .env ignored. Script tạo một giao dịch tổng hợp10000001.00VND qa-sender→qa-receiver, kiểm replay, kiểm fallback nhưng không gửi giao dịch thứ hai, rồi thu hồi device riêng của script. Không chạy vào môi trường thật hoặc coi cookie của HTTP client test là cookie đã kiểm qua browser. Mỗi lượt dùng quota/OTP hiện có và thay số dư QA tổng hợp.
+
+### Xem biên nhận v1 — P1 / 03/12/2026
+
+Sau khi gửi chuyển tiền tại `/customer/transfers/new`, biên nhận terminal hiển thị mã, trạng thái, số tiền VND, thời điểm tạo và tài khoản nguồn/nhận đã che từ response server. FAILED 422 có mã nhưng thiếu chi tiết sẽ đọc GET theo mã một lần; nếu không đọc được, giữ kết quả thất bại và dùng link Lịch sử/Đối chiếu hiện có. Chưa kiểm lại browser/API thật trong lượt P1 này; không lấy các URL QA nêu trên làm bằng chứng server đang chạy. Kiểm riêng component bằng Node 22.14.0: `node node_modules/vitest/vitest.mjs run src/features/transfers/v1/TransferReceipt.test.tsx` từ thư mục frontend. MSW trong test chặn request không có handler; không thêm mock nghiệp vụ/runtime production. [Phiếu chạy](../evidence/FE-03-02-RECEIPT/2026-12-03-c1092cc/run-01.md).
+
+### Xem Staff tra cứu v1 — P1 / 03/12/2026
+
+Trong host v1 `dev:api`, sau login staff có quyền Operations/Admin/Auditor, mở menu Tra soát giao dịch (`/staff/transactions`) hoặc Tra cứu tài khoản (`/staff/accounts`). Danh sách account của customer có link chi tiết. Nhập customerId/accountId từ nguồn QA được phép; không hỗ trợ phone search khi GAP-03 còn mở. Giao dịch có bộ lọc trạng thái/chiều/số tiền và thời điểm ISO có múi giờ (ví dụ `2026-12-01T00:00:00+07:00`), trang 20 dòng, mã reference có thể tra trực tiếp. Chọn dòng và Về danh sách giữ bộ lọc/page. Chi tiết account có link lịch sử theo accountId. URL local và BE đang chạy chưa được kiểm trong lượt này.
+
+Test MSW tổng hợp: `node node_modules/vitest/vitest.mjs run src/features/staff/v1/StaffLookup.test.tsx` từ frontend; server test đặt `onUnhandledRequest: error`, không dùng BE. Không có handler runtime mới hoặc fixture production. [Evidence](../evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/run-01.md).
+
+### Kiểm thử P1 Audit search v1
+
+Từ digitalbanking-frontend dùng Node 22: node node_modules/vitest/vitest.mjs run src/features/audit/v1/AuditSearch.test.tsx src/features/audit/v1/audit-export.test.ts src/features/staff/v1/V1StaffWorkspace.test.tsx --maxWorkers=1. MSW test-only, onUnhandledRequest=error, dữ liệu tổng hợp, không gọi BE. UI v1 thuộc /staff/audit sau đăng nhập staff; không có v1 browser mock demo mới trong task này. Preview ?auditPreview=v2 vẫn là màn độc lập cũ. Không có URL preview đang chạy được xác minh trong lượt này.
+
+### P2 API thật — run-03 / 03/12/2026
+
+Người điều hành cho tích hợp trước, UI sẽ duyệt tổng thể sau. Vite API tại `http://127.0.0.1:5178/login`, proxy18090, mocks=false. Đăng nhập staff Operations/Admin rồi menu **Tạo và duyệt thay đổi**, route `/staff/maker-checker`. Actor/CSRF lấy từ session, không dùng selector actor hoặc OTP mẫu. QA dùng `qa-admin` maker, `qa-checker` checker; exact targetUserId phải lấy từ danh sách QA thực. UI/mock5186 vẫn là preview riêng.
+
+Smoke HTTP QA từ backend: `node scripts/qa-maker-checker-smoke.mjs` hoặc `--limit-only`; chỉ hardcode loopback banking-qa-m7, đọc secrets từ env/.env ignored và không in secret/cookie/OTP. Script tạo approval, thêm rồi thu hồi AUDITOR/CHECKER cho qa-maker; áp hạn mức QA5000000.00/20000000.00 cho qa-sender rồi tạo/reject đề xuất khác. Đây là thay đổi dữ liệu QA tổng hợp thực, không chạy vào production; giá trị không phải trần production. Kết quả/phạm vi browser theo [run-03](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-03.md).
+
+### Xem P2 maker–checker UI/mock v1 — run-02
+
+Từ frontend dùng Node 22: `node node_modules/vite/bin/vite.js --mode mock --host 127.0.0.1 --port 5186 --strictPort`. Mở `http://127.0.0.1:5186/?makerCheckerPreview=v1` (đã kiểm HTTP/browser ở run-02). Production không bật mock; API thật được nối ở run-03 bên trên.
+
+Actor QA: Admin A 4001 tạo, Admin B 4003 duyệt; Operations C chỉ limit, Auditor không mở P2, Admin đích 4002 không tự duyệt ROLE_CHANGE. Chọn loại limit hoặc role/privilege; ID QA mẫu customer 2001, target user 4002. Nhập Money hai decimals, review rồi gửi; OTP tổng hợp `123456`. Đổi actor sau khi proposal PENDING, chọn dòng, đọc nội dung, chọn APPROVE/REJECT, review và OTP. Không coi actor fixture là phiên/quyền BE thật.
+
+Kịch bản `lost-response` được chọn trước lần POST sẽ commit mock rồi mất phản hồi; nút retry dùng lại key/body. `forbidden` khóa/xóa dữ liệu; `stale` dành cho decision; `rate-limit` đợi 2 giây; `policy` trả 422 cho limit mà không tạo trần numeric giả. Kịch bản là one-shot dù selector vẫn hiện lựa chọn cũ. Web Locks phải được hỗ trợ. Sau unknown/reload/đổi actor mà còn cờ, đọc lại list/detail, đánh dấu đã đối chiếu và xác nhận trước thao tác mới; list rỗng không tự xóa cờ. Reload reset dữ liệu MSW memory, không chứng minh persistence/backend.
+
+Kiểm P2 và shared client: `node node_modules/vitest/vitest.mjs run src/features/approvals/v1 src/shared/api/client.test.ts src/features/approvals/v2/approval-api.test.ts --maxWorkers=1`. MSW test `onUnhandledRequest=error`; worker runtime có catch-all API error, không fallback BE. [Run-02](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-02.md).
+
+### Kiểm thử P2 approval metadata v1 — run-01
+
+Từ frontend: `node node_modules/vitest/vitest.mjs run src/features/staff/v1/V1StaffWorkspace.test.tsx src/features/approvals/v2/approval-api.test.ts --maxWorkers=1`. Adapter thư mục v2 được host v1 tái dùng với baseUrl v1 có sẵn; không đổi API version. Trong phiên staff Operations/Admin, route `/staff/approvals/:approvalId` có checker/thời điểm/ghi chú và nút Cập nhật trạng thái. Lượt run-01 chưa có browser mới và chưa mở mutation; preview riêng run-02 mô tả ở trên. [Readiness](../management/22-p2-maker-checker-readiness.md).
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Để review component v1 bằng MSW tổng hợp: từ `digitalbanking-frontend`, chạy `node node_modules/vite/bin/vite.js --mode mock --host 127.0.0.1 --port 5191 --strictPort`. Mở `http://127.0.0.1:5191/customer?uiuxPreview=v1`; các URL passcode/staff/slow/empty và giới hạn handler ghi rõ trong management/23. Host chỉ bật DEV + VITE_ENABLE_MOCKS=true; unhandled API error, không gọi BE. Khi reload sau router điều hướng cần thêm lại query preview. Không dùng host này gửi transfer; chưa có handler mutation transfer.
+
+Nếu pnpm shim gặp `ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY` và gọi install dù node_modules đã có, có thể chạy trực tiếp công cụ local: `node node_modules/typescript/bin/tsc -b`, `node node_modules/eslint/bin/eslint.js . --max-warnings=0`, `node scripts/check-api.mjs`, `node node_modules/prettier/bin/prettier.cjs --check src scripts vite.config.ts tsconfig.json package.json index.html eslint.config.js`, `node node_modules/vitest/vitest.mjs run --maxWorkers=1 --minWorkers=1`, `node node_modules/vite/bin/vite.js build`. Không tự cài lại hoặc đổi lockfile chỉ để bỏ qua lỗi shim. Sau build, `node scripts/audit-ui-bundle.mjs` đo entry+auth+static JS và lazy features; không thay đo network/CWV. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
 
 
 ws8.23.0 thay8.22.2 trong dải dependency jsdom; pnpm cập nhật lockfile, không thêm ws trực tiếp hoặc override. Native audit toàn graph442 dependency đạt0 advisory; full6 gate282/282 sau bổ sung CCCD (frontend-national-id-01). Production audit trước đó0 được kiểm lại trên bản freeze cuối.
@@ -273,3 +336,11 @@ Stack run-08 dùng advisory-v2-postgres tại 25542, advisory-v2-sms tại 28181
 2. Mở `/staff/advisory` (menu **Truy vết advisory**, tách biệt với **Cờ rủi ro**).
 3. Lọc theo `assessmentId`, `draftId`, `customerId`, `status`, `classifierStatus`, `evaluationPhase`, `correlationId`, `transferReference` hoặc khoảng thời gian UTC.
 4. Chọn một bản ghi để đối chiếu hai lượt `RULE_ONLY` và `COMBINED` cùng `draftId`, snapshot ngưỡng/policy/model/prompt, mục đích tự khai (`SELF_DECLARED`), thời gian xử lý vs thời điểm đánh giá, lý do kết luận và liên kết giao dịch (nếu nháp đã xác nhận thành công).
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+Preview UI refresh sau login tại http://127.0.0.1:5191/customer?uiuxPreview=v1 bằng node node_modules/vite/bin/vite.js --mode mock --host 127.0.0.1 --port 5191 --strictPort. Login preview giữ giao diện cũ. Không confirm transfer trên host uiuxPreview vì không có POST handler; dùng suite controller/component cho submit. DEV+explicit mocks, unhandled error không fallback BE. Lệnh/gates/browser blocker ghi trong evidence. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].
+
+## Ghép MVP FE–BE ngày 08/12/2026
+
+Người dùng yêu cầu merge vào nhánh tích hợp trong chat 08/12/2026. Bản ghép dùng FE frontend@01ec3d1b và BE audit-E2E@016a0a74, OpenAPI 1.5.0/Flyway V39. Giao diện customer Banking Essential có mục đích chuyển tiền và panel advisory, giữ mã nháp cùng intent. Staff dùng các thao tác account status, legal hold, role, limit, fraud, audit và maintenance từ bản audit, bổ sung route maker-checker của FE. Shell áp dụng theme mới. API v1 tiếp tục cookie/CSRF và quyền server, preview MSW theo cờ dev/test. Toolchain Node22/pnpm10.34.9; CI thêm nhánh codex/fe-be-v1-integration. Kết quả kiểm chứng và trạng thái merge tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].

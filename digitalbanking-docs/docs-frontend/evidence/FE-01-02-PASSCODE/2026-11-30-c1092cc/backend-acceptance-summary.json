@@ -1,0 +1,322 @@
+{
+  "command": "gradlew.bat test: Identity + affected migration/HTTP/architecture/customer regression",
+  "date": "2026-11-30",
+  "duration": "8m58s",
+  "tests": 745.0,
+  "failures": 0.0,
+  "errors": 0.0,
+  "suites": [
+    {
+      "name": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.common.context.ContextHttpTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.common.error.ErrorHttpTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.adapter.in.AuthHttpSupportTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.application.SessionRoleProjectionTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.Argon2PasswordHasherTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.AuthMetricsTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest",
+      "tests": 27,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "tests": 66,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "tests": 33,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "tests": 45,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.IdentityApplicationRestartPostgreSqlIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.IdentityAuthDbFailureIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "tests": 25,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.IdentityOpenApiContractTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.IdentityRestErrorMappingTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.LoginUsernameRateLimitHttpIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.LogoutServiceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.OtpChallengePostgreSqlIntegrationTest",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.OtpChallengeServiceTest",
+      "tests": 34,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.OtpDeliveryPostgreSqlIntegrationTest",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "tests": 36,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.PasscodeHistoryPostgreSqlIntegrationTest",
+      "tests": 28,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.PasscodeHttpPostgreSqlIntegrationTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.PasscodeLoginServiceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.PasscodeRuntimeValidationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.PasswordHistoryServiceTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.PasswordLoginServiceTest",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.PasswordPolicyPropertiesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.RbacAuthorityPostgreSqlIntegrationTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest",
+      "tests": 45,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.SecurityLogAuditAdapterTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest",
+      "tests": 29,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.limit.LimitPersistenceIT",
+      "tests": 41,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.migration.ApprovalPrivilegesV18MigrationPostgreSqlIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.migration.ApprovalRequestV6MigrationPostgreSqlIntegrationTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.migration.CustomerV5MigrationPostgreSqlIntegrationTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.migration.FraudV21MigrationPostgreSqlIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.migration.IdentityRoleLockV23PostgreSqlIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.migration.LegacyModuleMigrationPostgreSqlIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.migration.PostgreSqlFreshMigrationIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "com.simulatedbank.banking.migration.TransferLimitV20MigrationPostgreSqlIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    }
+  ]
+}

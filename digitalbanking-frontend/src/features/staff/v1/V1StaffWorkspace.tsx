@@ -1,3 +1,4 @@
+import { MakerCheckerWorkspace } from "../../approvals/v1/MakerCheckerWorkspace";
 import {
   AccountStatusProposal,
   AccountStatusDecision,
@@ -27,7 +28,7 @@ import {
   isTransferReference,
   readTransferStatus,
 } from "../../transfers/v1/transfer-status-api";
-import { approvalApi } from "../../approvals/v2/approval-api";
+import { v1ApprovalApi as approvalApi } from "../../approvals/v2/approval-api";
 import {
   LimitDecision,
   LimitProposal,
@@ -66,6 +67,7 @@ type Props = {
   logout: () => Promise<void>;
   ending: boolean;
   securityTools?: ReactNode;
+  securitySettings?: boolean;
 };
 const staffKey = (user: User, ...parts: unknown[]) => [
   "staff-v1",
@@ -1131,6 +1133,7 @@ export function V1StaffWorkspace({
   logout,
   ending,
   securityTools,
+  securitySettings = false,
 }: Props) {
   const user = auth.user;
   const location = useLocation();
@@ -1147,25 +1150,31 @@ export function V1StaffWorkspace({
   const mayAudit = mayFraud;
   const mayProposeRole = canManageRoles(user);
   const mayAdvisory = canReadAdvisoryAssessments(user);
-  const section = location.pathname.startsWith("/staff/customers")
-    ? "customers"
-    : /^\/staff\/accounts(?:\/|$)/.test(location.pathname)
-      ? "accounts"
-      : /^\/staff\/transactions(?:\/|$)/.test(location.pathname)
-        ? "transactions"
-        : location.pathname === "/staff/roles"
-          ? "roles"
-          : location.pathname.startsWith("/staff/approvals")
-            ? "approvals"
-            : location.pathname === "/staff/risk"
-              ? "risk"
-              : /^\/staff\/advisory(?:\/|$)/.test(location.pathname)
-                ? "advisory"
-                : location.pathname.startsWith("/staff/audit")
-                  ? "audit"
-                  : "unknown";
+  const section =
+    location.pathname === "/staff/maker-checker"
+      ? "maker-checker"
+      : location.pathname.startsWith("/staff/customers")
+        ? "customers"
+        : /^\/staff\/accounts(?:\/|$)/.test(location.pathname)
+          ? "accounts"
+          : /^\/staff\/transactions(?:\/|$)/.test(location.pathname)
+            ? "transactions"
+            : location.pathname === "/staff/roles"
+              ? "roles"
+              : location.pathname.startsWith("/staff/approvals")
+                ? "approvals"
+                : location.pathname === "/staff/risk"
+                  ? "risk"
+                  : /^\/staff\/advisory(?:\/|$)/.test(location.pathname)
+                    ? "advisory"
+                    : location.pathname.startsWith("/staff/audit")
+                      ? "audit"
+                      : "unknown";
   return (
-    <div className={styles.shell}>
+    <div className={`banking-shell ${styles.shell} ${styles.staffV1}`}>
+      <a className="skip-link" href="#staff-main">
+        Bỏ qua điều hướng
+      </a>
       <aside className={styles.sidebar}>
         <Brand compact />
         <nav className={styles.nav} aria-label="Điều hướng staff">
@@ -1181,6 +1190,9 @@ export function V1StaffWorkspace({
           {mayProposeRole && (
             <NavLink to="/staff/roles">Quản trị vai trò</NavLink>
           )}
+          {mayApprovals && (
+            <NavLink to="/staff/maker-checker">Tạo và duyệt thay đổi</NavLink>
+          )}
           {mayFraud && <NavLink to="/staff/risk">Cờ rủi ro</NavLink>}
           {mayAdvisory && (
             <NavLink to="/staff/advisory">Truy vết advisory</NavLink>
@@ -1193,16 +1205,25 @@ export function V1StaffWorkspace({
           <Brand compact />
           <span>{user.displayName}</span>
           {securityTools}
+          {securitySettings && <Link to="/security/devices">Bảo mật</Link>}
           <Button onClick={() => void logout()} loading={ending}>
             Đăng xuất
           </Button>
         </header>
-        <main className={styles.main}>
+        <main id="staff-main" tabIndex={-1} className={styles.main}>
           {section === "customers" && (mayProfile || mayAccounts) && (
             <CustomerRead
               user={user}
               client={client}
               csrf={auth.session.csrfToken}
+            />
+          )}
+          {section === "maker-checker" && mayApprovals && (
+            <MakerCheckerWorkspace
+              key={user.userId + auth.session.csrfToken}
+              actor={user}
+              client={client}
+              csrfToken={auth.session.csrfToken}
             />
           )}
           {section === "approvals" && mayApprovals && (
@@ -1256,6 +1277,7 @@ export function V1StaffWorkspace({
             ((section === "accounts" || section === "transactions") &&
               !mayAccounts) ||
             (section === "roles" && !mayProposeRole) ||
+            (section === "maker-checker" && !mayApprovals) ||
             (section === "approvals" && !mayApprovals) ||
             (section === "risk" && !mayFraud) ||
             (section === "advisory" && !mayAdvisory) ||

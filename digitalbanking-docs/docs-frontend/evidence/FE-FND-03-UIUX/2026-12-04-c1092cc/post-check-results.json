@@ -1,0 +1,30 @@
+{
+  "node": "v22.14.0",
+  "workingTree": true,
+  "results": [
+    {
+      "name": "api-delivery",
+      "command": "node scripts/check-api.mjs",
+      "startedAt": "2026-12-04T09:20:01.206Z",
+      "finishedAt": "2026-12-04T09:20:05.627Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "build-delivery",
+      "command": "node node_modules/vite/bin/vite.js build",
+      "startedAt": "2026-12-04T09:20:05.631Z",
+      "finishedAt": "2026-12-04T09:20:22.998Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "bundle-delivery",
+      "command": "node scripts/audit-ui-bundle.mjs",
+      "startedAt": "2026-12-04T09:20:22.999Z",
+      "finishedAt": "2026-12-04T09:20:23.365Z",
+      "exitCode": 0,
+      "error": null
+    }
+  ]
+}

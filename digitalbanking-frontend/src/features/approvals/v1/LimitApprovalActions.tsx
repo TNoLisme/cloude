@@ -11,7 +11,7 @@ import {
 } from "../../../shared/lib/money";
 import { Panel, date } from "../../../components/shared";
 import type { AuthResponse } from "../../../shared/auth/contracts";
-import { approvalApi } from "../v2/approval-api";
+import { v1ApprovalApi as approvalApi } from "../v2/approval-api";
 import {
   ApprovalActionDialog,
   type ApprovalTransport,

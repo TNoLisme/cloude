@@ -1,5 +1,7 @@
 # CUST-HOME — Tổng quan khách hàng
 
+> Concept05/12/2026: bỏ trạng thái hoạt động, thời điểm cập nhật và chú thích che số dư trên home desktop/mobile; giữ số dư che/icon mắt. Không thay UI runtime hoặc logic account/cache. [Thiết kế](../proposals/2026-12-04-banking-refresh/README.md), [evidence](../../evidence/FE-FND-03-VISUAL-CONCEPT/2026-12-05-c1092cc/run-01.md).
+
 > Cập nhật FE-02-01 18/11: preview v2 riêng tại `/customer?customerPreview=v2` đã nối CustomerAccountCard với mock listAccounts. Thẻ tái dùng Panel/balance-card, đọc accountNumberMasked, availableBalance string, status và asOf; nút chi tiết nằm trong card để không bị breakpoint legacy ẩn trên mobile/tablet. Loading, rỗng, lỗi và retry có trong preview. Transfer/history chưa nối; auth v2 vẫn vào màn phiên chung. [[digitalbanking-docs/docs-frontend/evidence/FE-02-01/2026-11-18-b9ba604/run-02.md]].
 
 | Thuộc tính | Giá trị |
@@ -101,3 +103,20 @@ Màn thật `/customer` sau auth v1 dùng cùng bố cục topbar/sidebar ba m�
 ### FE-BE-INT-10 & chốt UI M2 ngày 25/11/2026
 
 Sau khi sửa projection `AuthResponse.user.privileges` (`DEC-INT-021`), Playwright browser E2E (`http://localhost:5173`) đã vào được `/customer`, xác nhận hiển thị đúng số dư/masked account, không hiện account status trên trang chủ, và lưu ảnh chụp thực tế tại `screenshots/m2-customer-home.png`; người phụ trách FE đã chốt UI M2 ngày 25/11/2026. [[digitalbanking-docs/docs-frontend/evidence/FE-BE-INT-10/2026-11-24-ce0d36e/run-01.md]].
+
+### Thay đổi số dư trang chủ ngày 29/11/2026
+
+User yêu cầu bỏ màn kiểm tra kết quả chuyển tiền ngày 29/11/2026. Đã gỡ mục thường trực khỏi sidebar. Vị trí đối chiếu GAP-09 và route còn chờ user chốt tại [Recovery UI run-01](../../evidence/FE-03-02-RECOVERY-UI/2026-11-29-c1092cc/run-01.md).
+
+Người phụ trách FE yêu cầu mặc định che số dư và mở bằng nút con mắt. Trang chủ v1 dùng `CustomerAccountCard` với trạng thái che trong bộ nhớ của thẻ. Nút có tên accessible **Hiện số dư** hoặc **Ẩn số dư**, số tiền chỉ có trong nội dung hiển thị khi mở. Account number lấy từ `accountNumberMasked` của API. Bộ icon mắt nằm trong catalog SVG outline. [Home UI run-01](../../evidence/FE-02-01-HOME-UI/2026-11-29-c1092cc/run-01.md).
+
+User chốt trong chat 29/11/2026 cho thẻ bên phải dùng 5 giao dịch COMPLETED mới nhất của tài khoản đang chọn. Mặc định `DEBIT`, dấu hỏi chuyển sang `CREDIT` và bấm lần nữa quay lại. Một thẻ lịch sử duy nhất. Với nhiều account có bộ chọn, mặc định account đầu tiên. Account ở trái, recent ở phải trên desktop, xếp dọc ≤1100 px. Query dùng API v1 `listTransactions`, size 5, page 0 và thứ tự mặc định server. Mỗi dòng có icon đi/nhận, counterparty đã che, ngày giờ, Money và chevron mở chi tiết. Chế độ rỗng/lỗi/tải có phản hồi riêng.
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Bộ chọn có chữ Chuyển đi/Nhận tiền thay icon dấu hỏi; pressed state và accessible name; tên người nhận wrap, font chính14px, thời gian12px. Giữ accountId/direction/COMPLETED/size5, masking và balance che ban đầu. Menu mobile đầy đủ hai cột và bỏ hai nút trùng. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+V1HomeOverview + HomeAccountSummary thay panel trắng bằng account navy; masked account, số dư che/icon mắt, bỏ status/asOf/chú thích ở home. GET limits(accountId) có query user/account/no retry/gcTime0 và state riêng, không mock mức số. Recent giữ5COMPLETED và direction, reset balance theo user/account. CTA chuyển tiền. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.

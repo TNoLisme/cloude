@@ -1,0 +1,50 @@
+{
+  "node": "v22.14.0",
+  "results": [
+    {
+      "name": "lint",
+      "command": "node node_modules/eslint/bin/eslint.js . --max-warnings=0",
+      "cwd": "C:/project/cloude/.tmp/publish-frontend-20261205/digitalbanking-frontend",
+      "startedAt": "2026-12-05T05:13:22.592Z",
+      "finishedAt": "2026-12-05T05:13:32.856Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "typecheck",
+      "command": "node node_modules/typescript/bin/tsc -b",
+      "cwd": "C:/project/cloude/.tmp/publish-frontend-20261205/digitalbanking-frontend",
+      "startedAt": "2026-12-05T05:13:32.863Z",
+      "finishedAt": "2026-12-05T05:14:02.187Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "api",
+      "command": "node scripts/check-api.mjs",
+      "cwd": "C:/project/cloude/.tmp/publish-frontend-20261205/digitalbanking-frontend",
+      "startedAt": "2026-12-05T05:14:02.204Z",
+      "finishedAt": "2026-12-05T05:14:05.258Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "format",
+      "command": "node node_modules/prettier/bin/prettier.cjs --check src scripts vite.config.ts tsconfig.json package.json index.html eslint.config.js",
+      "cwd": "C:/project/cloude/.tmp/publish-frontend-20261205/digitalbanking-frontend",
+      "startedAt": "2026-12-05T05:14:05.260Z",
+      "finishedAt": "2026-12-05T05:14:13.450Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "build",
+      "command": "node node_modules/vite/bin/vite.js build",
+      "cwd": "C:/project/cloude/.tmp/publish-frontend-20261205/digitalbanking-frontend",
+      "startedAt": "2026-12-05T05:14:13.453Z",
+      "finishedAt": "2026-12-05T05:14:46.639Z",
+      "exitCode": 0,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+.banking-refresh {
+  --color-background: #f5f7fb;
+  --color-text-secondary: #53667e;
+  --color-border: #dce5ee;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-panel: 16px;
+  min-height: 100dvh;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-size: 16px;
+}
+.banking-refresh h1 {
+  font-size: 30px;
+  color: var(--color-heading);
+}
+.banking-refresh .page-heading {
+  margin-bottom: 32px;
+  align-items: start;
+}
+.banking-refresh .page-heading p {
+  font-size: 15px;
+}
+.banking-refresh .panel {
+  border-radius: 16px;
+  box-shadow: none;
+}
+.banking-refresh .panel .ant-card-head {
+  border-bottom: 0;
+  min-height: 72px;
+  padding: 20px 28px 0;
+}
+.banking-refresh .panel .ant-card-body {
+  padding: 24px 28px 28px;
+}
+.banking-refresh .ant-btn {
+  min-height: 48px;
+  border-radius: 10px;
+}
+.banking-refresh .ant-btn-link,
+.banking-refresh .ant-btn-text {
+  min-height: 44px;
+}
+.banking-refresh .ant-input,
+.banking-refresh .ant-input-affix-wrapper {
+  padding-block: 12px;
+}
+.banking-refresh .ant-input-affix-wrapper .ant-input {
+  padding-block: 0;
+}
+.banking-refresh input:not([class]):not([type="checkbox"]):not([type="radio"]),
+.banking-refresh select,
+.banking-refresh textarea:not([class]) {
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid #8294a8;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--color-text);
+  background: white;
+}
+.banking-refresh .ant-descriptions-item-label {
+  color: var(--color-text-secondary);
+}
+.banking-refresh .ant-descriptions-item-content {
+  overflow-wrap: anywhere;
+}
+.banking-refresh .banking-shell {
+  background: var(--color-background);
+}
+.banking-refresh .banking-shell > aside {
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  flex-basis: 240px;
+  padding: 28px 16px;
+  background: white;
+  color: var(--color-text);
+  border-right: 1px solid var(--color-border);
+  box-shadow: none;
+}
+.banking-refresh .banking-shell > aside .brand {
+  margin: 0 0 36px;
+  padding: 0 8px;
+}
+.banking-refresh .banking-shell > aside .brand strong {
+  color: var(--color-heading);
+  font-size: 16px;
+}
+.banking-refresh .banking-shell > aside .brand small {
+  color: var(--color-text-secondary);
+  font-size: 10px;
+}
+.banking-refresh .banking-shell > aside nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+}
+.banking-refresh .banking-shell > aside nav p {
+  margin: 0;
+}
+.banking-refresh .banking-shell > aside nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--color-text);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  box-shadow: none;
+}
+.banking-refresh .banking-shell > aside nav a:hover,
+.banking-refresh .banking-shell > aside nav a[aria-current="page"] {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+}
+.banking-refresh .banking-shell > aside nav a[aria-current="page"] {
+  font-weight: 600;
+}
+.banking-refresh .banking-shell > aside nav a:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 1px;
+}
+.banking-refresh .banking-shell > div {
+  min-width: 0;
+}
+.banking-refresh .banking-shell > div > header {
+  min-height: 80px;
+  padding: 16px 48px;
+  gap: 20px;
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: none;
+}
+.banking-refresh .banking-shell > div > header > .brand {
+  display: none;
+}
+.banking-refresh .banking-shell > div > header strong {
+  font-size: 16px;
+  text-transform: none;
+  color: var(--color-heading);
+}
+.banking-refresh .banking-shell > div > main {
+  max-width: 1440px;
+  width: 100%;
+  padding: 40px 48px 64px;
+}
+.banking-refresh .banking-shell > div > main h1 {
+  font-size: 30px;
+}
+.banking-refresh .workspace-footer {
+  margin-top: auto;
+  padding: 32px 12px 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.banking-refresh .workspace-footer strong {
+  display: block;
+  color: var(--color-heading);
+}
+.banking-refresh .workspace-mobile-nav {
+  display: none;
+}
+.banking-refresh .workspace-menu-toggle {
+  display: none;
+}
+.banking-refresh .workspace-brand {
+  display: flex;
+  align-items: center;
+}
+.banking-refresh .banking-status-icon[data-failed="true"] {
+  color: var(--color-error);
+  background: #fcefef;
+}
+.banking-refresh .banking-status-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  color: var(--color-success);
+  background: var(--color-success-subtle);
+}
+.banking-refresh [data-transfer-step="unknown"] .banking-status-icon {
+  color: var(--color-warning);
+  background: #fff5e5;
+}
+.banking-refresh [data-transfer-step="result"] .ant-card-head,
+.banking-refresh [data-transfer-step="unknown"] .ant-card-head {
+  text-align: center;
+}
+.banking-refresh .banking-receipt-amount {
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-heading);
+  margin: 20px 0 32px;
+  overflow-wrap: anywhere;
+}
+.banking-refresh .ant-table-wrapper {
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: white;
+  overflow: hidden;
+}
+.banking-refresh .ant-table-cell {
+  font-size: 14px;
+}
+.banking-refresh .ant-tag {
+  border-radius: 16px;
+}
+@media (max-width: 1100px) {
+  .banking-refresh .banking-shell > div > main {
+    padding: 32px 24px 64px;
+  }
+  .banking-refresh .banking-shell > div > header {
+    padding-inline: 24px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 767px) {
+  .banking-refresh .banking-shell {
+    display: block;
+  }
+  .banking-refresh .banking-shell > aside {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    position: static;
+    padding: 16px 20px;
+  }
+  .banking-refresh .banking-shell > aside .brand {
+    margin: 0;
+  }
+  .banking-refresh .banking-shell > aside nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 16px;
+  }
+  .banking-refresh .banking-shell > aside nav a {
+    font-size: 13px;
+    padding: 10px;
+    min-width: 0;
+  }
+  .banking-refresh .banking-shell > aside .workspace-footer {
+    display: none;
+  }
+  .banking-refresh
+    .banking-shell.customer-shell
+    > aside:not([data-menu-open="true"])
+    nav {
+    display: none;
+  }
+  .banking-refresh .workspace-menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+  .banking-refresh .banking-shell > div > header {
+    padding: 12px 20px;
+    min-height: 64px;
+  }
+  .banking-refresh .banking-shell > div > main {
+    padding: 28px 16px 120px;
+  }
+  .banking-refresh .banking-shell > div > main h1 {
+    font-size: 27px;
+  }
+  .banking-refresh .panel .ant-card-body {
+    padding: 20px;
+  }
+  .banking-refresh .panel .ant-card-head {
+    padding-inline: 20px;
+  }
+  .banking-refresh .workspace-mobile-nav {
+    display: flex;
+    position: fixed;
+    z-index: 20;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    justify-content: space-around;
+    padding: 8px 8px max(8px, env(safe-area-inset-bottom));
+    background: white;
+    border-top: 1px solid var(--color-border);
+  }
+  .banking-refresh .workspace-mobile-nav a {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    padding: 6px 8px;
+    min-height: 48px;
+    color: var(--color-text-secondary);
+    font-size: 12px;
+  }
+  .banking-refresh .workspace-mobile-nav a[aria-current="page"] {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+}

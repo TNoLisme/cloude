@@ -32,6 +32,10 @@ Mỗi dòng ghi owner theo vai trò. Khi nhận việc bổ sung tên người, 
 | FE-REL-V1-M5 | Customer transfer/step-up/replay/result/recovery BE v1 | FE + BE + Security + QA | M2, GAP-02/08/09 | Tạm hoãn nghiệm thu theo chỉ đạo user 29/11 | Hai ca stress T2 INT06-03, browser OTP/double-submit/reload và review/merge còn mở. Điều kiện quay lại tại [bàn giao M5/M6](19-m5-open-items-m6-handoff.md). |
 | FE-REL-V1-AI-ADVISORY | Kiểm chứng panel cảnh báo trước xác nhận, endpoint advisory riêng và nghiên cứu BE-AI-01 | FE + BE + BA/Risk + Security/Privacy + QA | BE-AI-01, OpenAPI v1.5.0, UI review và phạm vi SystemOne | Đã bổ sung lưu trace V31 (`banking.advisory_assessment`), API chỉ đọc `/admin/advisory-assessments` và màn quản trị `/staff/advisory` (Rule + SystemOne); đang kiểm chứng test & QA E2E | Bổ sung trace hai lượt `RULE_ONLY`/`COMBINED` fail-open, snapshot threshold/policy/model/prompt, binding xác định với transfer, màn `/staff/advisory` tách biệt `Cờ rủi ro`. Chưa tự đóng phê duyệt PO/BA/Security. [QA thật run-05](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-05.md) · [Điều chỉnh run-06](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-06.md) · [run-08](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md). |
 | FE-REL-V1-M6 | Limit/role maker-checker, fraud review, audit export trên BE v1 | FE + BE + Security + QA | GAP-03/07/08/11/12 ứng với từng lát, duyệt UI | Đang làm · đã nối Audit Export v1 | DEC-INT-025, QA HTTP đạt. Kiểm browser và review merge còn mở. [M6 run-02](../evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md). |
+
+| FE-REL-V1-M6 | Limit/role maker-checker, fraud review, audit export trên BE v1 | FE + BE + Security + QA | GAP-03/07/08/11/12 ứng với từng lát, duyệt UI | Đang kiểm chứng · Audit Export và Fraud Review có browser evidence | DEC-INT-025/026. Chrome đạt JSONL/413 và ALLOW/ESCALATE/CLOSE/409 tại [run-04](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-04.md), CSV/BLOCK tại [M7 run-01](../evidence/FE-REL-V1-M7/2026-11-29-c1092cc/run-01.md). Maker–checker và review merge còn mở. |
+| FE-REL-V1-M7 | Regression, responsive/accessibility, build, smoke, bàn giao FE–BE v1 | FE + QA + Cloud | FE-REL-01/02/03, scope và Must AC theo kế hoạch 09 | Đang kiểm chứng · QA local đạt subset | Full FE 261/261, staff 16/16 sau sửa responsive. HTTP smoke và Chrome trên build production đạt các ca ghi trong [M7 run-01](../evidence/FE-REL-V1-M7/2026-11-29-c1092cc/run-01.md). Chờ độ phủ còn thiếu, Cloud/HTTPS và review revision. |
+| FE-REL-V1-AUDIT-14 | Đồng bộ frontend Banking Essential với BE audit OpenAPI 1.4.0 | FE + BE + QA | GAP-03/04/05/07/08 theo phạm vi tương thích | Đã kiểm chứng các luồng trong local QA, chờ review phạm vi release | Source `f1f02780`. Chrome đạt sáu nhóm luồng với BE thật. Hồi quy có 383 ca đạt qua hai lượt, gồm lượt chạy lại ca timeout trên host. [Bàn giao](26-audit-be-v14-compatibility.md), [run-03](../evidence/FE-REL-V1-M7/2026-12-06-a463b71/run-03.md). |
 | FE-REL-V1-TRACKING | Nhật ký tích hợp v1 và sổ vấn đề theo task | FE | User yêu cầu push trước và ghi chi tiết 23/11/2026 | Chờ review — tài liệu; nhánh đã push `371ea10` | [[digitalbanking-docs/docs-frontend/management/10-fe-be-integration-log.md]], [[digitalbanking-docs/docs-frontend/management/11-fe-be-integration-issues.md]], [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-TRACKING/2026-11-23-371ea10/run-01.md]] |
 | FE-REL-V1-SOURCE | Ghép source frontend/dev2 trên nhánh tích hợp cách ly | FE | User chốt bốn conflict, v1 FE–BE | Đang kiểm chứng — API types v1 cần đồng bộ | [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-SOURCE/2026-11-22-5a1f310/run-01.md]]; merge source không nghiệm thu API thật |
 | FE-FND-02-V1 | Đồng bộ generated types và fixture v1.1.0 theo dev2 | FE | User chọn v1; GAP-05/07/08 cho session/quyền/mutation | Đang kiểm chứng — schema/mock và auth v1 source; API/browser QA còn mở | [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-V1/2026-11-23-282de76/run-01.md]], [[digitalbanking-docs/docs-frontend/evidence/FE-01-01-V1-API/2026-11-23-c5469eb/run-01.md]] |
@@ -49,34 +53,47 @@ Mỗi dòng ghi owner theo vai trò. Khi nhận việc bổ sung tên người, 
 | FE-FND-02-DEV-REVIEW | Task con FE-FND-02: đọc dev và đối chiếu readiness/common với FE | FE | Snapshot origin/dev, GAP-05/07 | Đã duyệt — đọc source | Đọc source dev@24606b5 ngày 14/11/2026: common đã có, v1 không đổi; chưa có identity/business API/v2. Không đóng GAP hoặc nghiệm thu runtime. [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-DEV-REVIEW/2026-11-14-cfde9ad/run-02.md]] |
 | FE-FND-02-CONTRACT-AUDIT | Rà quyết định replay/TTL/ownership, chuẩn bị phiếu FE–BE và lộ trình có gate | FE | Nguồn main/dev/dev2/rework; GAP-05/07/08/09 | Chờ review — tài liệu | [[digitalbanking-docs/docs-frontend/management/05-fe-be-contract-handoff.md]], [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-CONTRACT-AUDIT/2026-11-17-6bceb5d/run-01.md]]. Đã có DEC-TRF-004/005/012; bản giao FE, staff scope và readiness còn mở |
 | FE-FND-02-CLIENT-SESSION | Shared JSON client và memory session với mock v2; phần nền tảng của FE-FND-02 | FE | ADR-002/07a/v2 FE/mock đã duyệt; API-CLIENT-01/FE-AUTH-01 | Chờ review — unit/mock | [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-CLIENT-SESSION/2026-11-17-6bceb5d/run-01.md]], [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-CLIENT-SESSION/2026-11-17-6bceb5d/result.md]]. 119 tests/6 gate đạt; 47 tests mới. Chưa wiring UI, verify challenge hoặc API/browser; GAP/integration mở |
-| FE-FND-03 | App shell, route policy, UI tokens/form/accessibility và đồng bộ design theo màn | FE | FE-FND-01, ADR-001 | Chưa bắt đầu | [[digitalbanking-docs/docs-frontend/standards/01-architecture.md]], [[digitalbanking-docs/docs-frontend/standards/02-ui-and-design-system.md]] |
+| FE-FND-03 | App shell, route policy, UI tokens/form/accessibility và đồng bộ design theo màn | FE | FE-FND-01, ADR-001 | Đang làm — UI/UX implementation, chưa nghiệm thu nền tảng | [[digitalbanking-docs/docs-frontend/standards/01-architecture.md]], [[digitalbanking-docs/docs-frontend/standards/02-ui-and-design-system.md]] |
+| FE-FND-03-UIUX | Triển khai UXR-01..08: form/nav/focus/tokens/home/state/mobile, đo và tách tải | FE | User cho triển khai trong chat 04/12/2026; giữ contract/ADR-001 | Đã triển khai, checks đạt — chờ review UI và nghiệm thu browser/integration còn mở | [Phạm vi và truy vết](23-uiux-improvements.md), [phiếu chạy](../evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md); không đóng task cha/GAP/merge |
+| FE-FND-03-VISUAL-CONCEPT | Đề xuất visual banking, minh họa desktop/mobile và chuẩn bị file Figma mới | FE / người dùng review | User yêu cầu đề xuất/hình qua Figma, chọn tạo file mới04/12/2026 | Có12 khung SVG/PNG chờ review; run-02 thêm box người nhận desktop/mobile theo yêu cầu, chỉ thiết kế; Figma chờ cài/kết nối | [Đề xuất](24-banking-visual-concept.md), [run-01](../evidence/FE-FND-03-VISUAL-CONCEPT/2026-12-04-c1092cc/run-01.md), [run-02](../evidence/FE-FND-03-VISUAL-CONCEPT/2026-12-04-c1092cc/run-02.md); chưa thay app hoặc duyệt baseline |
+| FE-FND-03-VISUAL-CONCEPT-COPY | Tinh gọn home/review/OTP/passcode theo4 yêu cầu chat05/12 | FE / người dùng review | Tiếp tục chỉ sửa thiết kế, không code | Đã chỉnh5 frame minh họa, chờ review | [Evidence05/12](../evidence/FE-FND-03-VISUAL-CONCEPT/2026-12-05-c1092cc/run-01.md); không đóng task cha/GAP |
+| FE-FND-03-UI-REFRESH | Áp Banking Essential đã chỉnh vào workspace sau login, giữ login để chốt sau | FE / người dùng review | Chỉ đạo triển khai trong chat05/12; giữ contract/policy hiện hành | Đã triển khai,383/383test +lint/typecheck/API/format/build đạt; browser bị chặn, chờ review UI | [Phạm vi/source](25-banking-ui-refresh.md), [phiếu](../evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md); chưa đóng FE-TEST-03/task cha/GAP/merge |
 | FE-01-01 | Password login, MFA, session/bootstrap/logout | FE + BE | FE-FND-02, GAP-05, GAP-07 | Đang kiểm chứng — kỹ thuật & UI M2 đã chốt, chờ BE/Security review | UI/mock v2 đã nối; FE auth v1 + projection `INT-10` đã đạt unit/QA HTTP/Playwright browser E2E và user chốt UI M2 ngày 25/11/2026. Review BE/Security cho `GAP-05`/`DEC-INT-021` (và 2 test `409` unrelated ở `DeviceMfaLoginHttpIntegrationTest`) còn mở trước merge `main`. [[digitalbanking-docs/docs-frontend/evidence/FE-BE-INT-10/2026-11-24-ce0d36e/run-01.md]] |
 | FE-01-01-MOCK | Login/OTP/bootstrap/logout và màn phiên chung | FE | Quyết định FE 17/11, v2 FE/mock | Đang làm — còn kiểm chứng luồng/review UI | Run03:6 gates/151 tests đạt, layout và browser subset mới đã có. Fresh worker install, full OTP/đa tab và acceptance còn mở. [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-18-6bceb5d/run-03.md]] |
 | FE-01-01-LOGIN-UI | Bố cục login theo ảnh người dùng, BrandDB/Digital Banking, không CAPTCHA/hotline | FE | Yêu cầu sửa UI trong chat18/11; không đổi contract | Chờ review bố cục UI | 6 gates/151 tests đạt; browser1440/768/360 và login/reload/logout mock có kết quả. Không thay nghiệm thu parent. [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-18-6bceb5d/layout-result.md]] |
+| FE-01-01-OTP-UI | Thiết kế vùng OTP bên phải theo ảnh, countdown và hiển thị mã theo ô | FE | Chat 29/11/2026, sử dụng challenge hiện có FE-01-01 | Chờ review giao diện | [AUTH-CHALLENGE](../design/screens/AUTH-CHALLENGE.md), [OTP UI run-01](../evidence/FE-01-01-OTP-UI/2026-11-29-c1092cc/run-01.md). |
 | FE-01-01-SCENARIOS | Kịch bản auth v2 FE/mock đã trình bày | FE | Contract v2 FE/mock và chốt người phụ trách FE | Đã chốt kịch bản | User chốt các kịch bản hiện tại ngày18/11; không suy ra duyệt bố cục/toàn bộ mock hay tích hợp. [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-18-6bceb5d/run-04.md]] |
-| FE-01-02 | Trusted-device passcode/FIDO và fallback | FE + BE | FE-01-01, GAP-04 | Bị chặn | Chờ enrollment/provider và test runtime WebAuthn |
+| FE-01-02 | Trusted-device passcode/FIDO và fallback | FE + BE | FE-01-01, GAP-04 | Đang triển khai/kiểm chứng passcode; FIDO còn mở | 30/11 chốt PC-D01/02/03, additive v1.3.0; staff chỉ API/shared step-up, UI phê duyệt vẫn chỉ đọc. Không đóng cha từ subset passcode. [Phiếu chạy](../evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/run-01.md) |
+| FE-01-02-PASSCODE | Đăng ký/đặt lại/thu hồi thiết bị, login nhanh và PASSCODE step-up/fallback | FE + BE | PC-D01/02/03, DEC-ID-PASSCODE-20261130 | Source/API QA đạt; chờ browser credential lifecycle và regression toàn repo | FE275 tests, BE745 acceptance và72 source cuối đạt; migration V27–28. Full check còn49 failures/8 suites từ snapshot chưa xử lý/retest. [Kết quả chi tiết](../evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/result.md); chưa nghiệm thu/merge |
 | FE-02-01 | Profile, account list/detail, ownership | FE | FE-01-01, FE-FND-03, INT-10 | Đang kiểm chứng — kỹ thuật & UI M2 đã chốt, chờ BE/Security review | Preview v2 riêng giữ nguyên; sau sửa BE `INT-10`, source v1, 6 gates FE, HTTP QA và Playwright browser E2E đều đạt 25/11/2026 và user chốt UI M2. Chờ review BE/Security cho `DEC-INT-021`/`GAP-05` trước mốc merge `main`. [[digitalbanking-docs/docs-frontend/evidence/FE-BE-INT-10/2026-11-24-ce0d36e/run-01.md]] |
 | FE-02-01-MOCK | Preview riêng customer self: hồ sơ/list/detail theo v2 FE/mock | FE | Chốt FE18/11; mock v2 đã duyệt | Chờ review UI/mock | Browser subset, tests và giới hạn ở [[digitalbanking-docs/docs-frontend/evidence/FE-02-01/2026-11-18-b9ba604/run-02.md]]; không coi là duyệt task cha/API thật. |
+| FE-02-01-HOME-UI | Che/hiện số dư và thẻ giao dịch đi/nhận gần đây | FE | Chat 29/11/2026 đã chốt account/direction/status theo contract v1 | Chờ review giao diện · QA/Chrome đạt phạm vi đã chạy | 10/10 test, Chrome 1440/768/360. CREDIT có dữ liệu và nhiều account có component evidence. [Run-01](../evidence/FE-02-01-HOME-UI/2026-11-29-c1092cc/run-01.md). |
 | FE-03-01 | Form/review/create transfer và 428 step-up | FE + BE | FE-02-01, FE-FND-02, GAP-02, GAP-08 | Đang làm — form/review/POST/OTP v1 và API QA đạt; browser/review còn mở | DEC-INT-024, management/18 và evidence M5 run-04; chưa duyệt thiết kế UI cuối |
 | FE-03-01-MOCK | Preview customer form/review theo TransferCreateRequest, không gửi lệnh | FE | YAML v2 FE/mock và fixture account; GAP-02/08/09 khóa create/step-up | Chờ review UI/mock — browser default/review/empty đã xem | [[digitalbanking-docs/docs-frontend/evidence/FE-03-01-MOCK/2026-11-22-07ccdaf/result.md]]; không có handler POST /transfers |
+| FE-03-01-TRANSFER-UI | Form chuyển nội bộ, tự tra tên, nhập số tiền nguyên và bỏ chú thích kỹ thuật | FE | Yêu cầu chat 30/11/2026; resolver/Money v1 hiện có, GAP-02/08/09 | Chờ review UI — component/API QA/browser đạt phạm vi form và review | [Run-01 và ảnh](../evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-01.md), [run-02 nhập số tiền nguyên](../evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-02.md); không thay nghiệm thu M5 hoặc gửi tiền từ browser lượt này. |
 | FE-03-02 | Same-key retry, pending/timeout/reload và receipt | FE + QA | FE-03-01, GAP-09 | Đang làm — đã nối mutation/retry/result vào guard, chưa nghiệm thu | 3 manual retry/15 phút monotonic; không key mới unknown; API/component đạt, browser và BE stress còn mở. DEC-INT-024, management/18, M5 run-04. |
+| FE-03-02-RECEIPT | P1 — Biên nhận chuyển tiền v1 | FE | FE-03-02; AC-014/023, contract createTransfer/getTransfer | FE checks đạt — còn browser/API thật và review UI | Bổ sung thời điểm tạo, tài khoản che, Money/status; FAILED đọc GET nếu thiếu receipt. [Run-01](../evidence/FE-03-02-RECEIPT/2026-12-03-c1092cc/run-01.md). |
+| FE-03-02-RECOVERY-UI | Bỏ màn kiểm tra kết quả chuyển tiền khỏi customer | FE | Yêu cầu chat 29/11/2026 và luồng GAP-09 đã chốt | Đã bỏ menu · chờ chốt vị trí đối chiếu | Cần chọn gộp vào lịch sử hoặc chỉ ẩn sidebar. [Run-01](../evidence/FE-03-02-RECOVERY-UI/2026-11-29-c1092cc/run-01.md). |
 | FE-04-01 | History filter/page/detail theo reference | FE | FE-02-01, FE-FND-02 | Chưa bắt đầu | [[digitalbanking-docs/docs-frontend/features/FE-04-transaction-history.md]] |
 | FE-04-01-MOCK | CUSTOMER history list/filter/page/detail v2 mock | FE | Contract v2 FE/mock, customer session preview; sort whitelist BE mở | Demo mock sẵn xem — UI chưa chốt | [[digitalbanking-docs/docs-frontend/evidence/FE-04-01-MOCK/2026-11-18-b9ba604/run-01.md]] |
 | FE-05-01 | Hạn mức customer và form limit maker | FE + BE | FE-FND-02, FE-01-01, GAP-07 | Đang làm — mock xem hạn mức chờ review, maker/integration còn mở | [[digitalbanking-docs/docs-frontend/features/FE-05-limits-and-approvals.md]] |
 | FE-05-01-MOCK | CUSTOMER xem hạn mức qua getLimits v2 mock | FE | Contract v2 FE/mock; maker/checker GAP-07/08 ngoài phạm vi | Chờ review UI/mock — browser default đã xem | [[digitalbanking-docs/docs-frontend/evidence/FE-05-01-MOCK/2026-11-19-65bd72f/run-02.md]]; API thật chưa nghiệm thu |
 | FE-05-02 | Approval list/detail và approve/reject dùng chung | FE + BE | FE-05-01, GAP-08 | Đang làm — mock read-only chờ review, mutation/integration còn mở | FE-08 tái dùng cơ chế này |
+| FE-05-02-MAKER-CHECKER | P2 — Maker–checker v1 (FE-05/08, M6) | FE + BE + Security + BA | Người điều hành cho tích hợp thật, UI chốt tổng thể sau 03/12 | Đang kiểm chứng tích hợp — HTTP QA thật và75/75 focused tests đạt | `/staff/maker-checker` dùng phiên/CSRF thật; role4 operation, limit apply/reject, self-deny và replay đạt HTTP QA. [Run-03](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-03.md). Browser critical flow/UI/owner review/merge còn mở; không đóng task cha. |
 | FE-05-02-MOCK | Approval list/detail read-only v2 mock | FE | User chốt preview staff độc lập/metadata-only 19/11; GAP-07 staff scope và GAP-08 mutation vẫn mở | Chờ review UI/mock — browser list/detail đã xem | [[digitalbanking-docs/docs-frontend/evidence/FE-05-02-MOCK/2026-11-19-65bd72f/run-01.md]], [[digitalbanking-docs/docs-frontend/evidence/FE-05-02-MOCK/2026-11-19-65bd72f/result.md]]; API thật chưa nghiệm thu |
+| FE-04-01-STAFF-LOOKUP | P1 — Staff tra cứu giao dịch/account v1 | FE | FE-04-01/FE-06-01; common 07 §3.4–3.6/8.2.3/8.4 | 17/17 MSW + 16/16 workspace đạt; full regression từng lỗi timing — review UI/API/browser còn mở | Filter/reference transaction, account detail và links; GAP-03 phone search giữ mở. [Run-01](../evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/run-01.md). |
 | FE-06-01 | Staff đọc customer/account và liên kết history | FE + BE | FE-FND-02, GAP-03 | Đang làm — preview đọc ID; tìm số điện thoại/integration còn mở | Người phụ trách FE chốt tìm bằng số điện thoại, mock đọc ID trước ngày 20/11/2026. [[digitalbanking-docs/docs-frontend/evidence/FE-06-01-MOCK/2026-11-20-797d9bc/run-01.md]] |
 | FE-06-01-MOCK | Preview staff đọc hồ sơ/tài khoản theo customerId fixture; ô tìm số điện thoại chờ contract | FE | GET getAdminCustomer/getAdminCustomerAccounts v2 Draft FE/mock; GAP-03/07 | Chờ review UI/mock — browser default/404 đã xem | [[digitalbanking-docs/docs-frontend/evidence/FE-06-01-MOCK/2026-11-20-797d9bc/run-01.md]], [[digitalbanking-docs/docs-frontend/evidence/FE-06-01-MOCK/2026-11-20-797d9bc/result.md]], [[digitalbanking-docs/docs-frontend/management/06-gap03-phone-search-handoff.md]] |
-| FE-06-02 | Fraud list, review và trạng thái cuối | FE + BE | FE-06-01, GAP-11 | Đang làm — mock read-only chờ review, mutation/integration còn mở | [[digitalbanking-docs/docs-frontend/features/FE-06-operations-and-fraud.md]] |
+| FE-06-02 | Fraud list, review và trạng thái cuối | FE + BE | FE-06-01, GAP-07/11 | Đang kiểm chứng · bốn quyết định và đối chiếu 409 có browser evidence | DEC-INT-026, [FE-06](../features/FE-06-operations-and-fraud.md), [run-04](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-04.md), [M7 BLOCK](../evidence/FE-REL-V1-M7/2026-11-29-c1092cc/run-01.md). |
 | FE-06-02-MOCK | Preview staff fraud flag list/detail từ GET; quyết định review khóa | FE | User chốt demo chỉ đọc ngày 20/11; GAP-07/11 vẫn mở | Chờ review UI/mock — browser list/detail đã xem | [[digitalbanking-docs/docs-frontend/evidence/FE-06-02-MOCK/2026-11-20-ec8d548/run-01.md]], [[digitalbanking-docs/docs-frontend/evidence/FE-06-02-MOCK/2026-11-20-ec8d548/result.md]] |
-| FE-07-01 | Audit search/detail/export và quyền | FE + QA | FE-FND-02, GAP-12 | Đang kiểm chứng · UI Audit Export đã nối BE v1 cho Auditor | DEC-INT-025, FET-11/13. [[digitalbanking-docs/docs-frontend/features/FE-07-audit.md]] |
+| FE-07-01 | Audit search/detail/export và quyền | FE + QA | FE-FND-02, GAP-12 | Đang kiểm chứng · CSV, JSONL và 413 có browser evidence | DEC-INT-025, FET-11/13. [FE-07](../features/FE-07-audit.md), [run-04](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-04.md). |
+| FE-07-01-AUDIT-SEARCH | P1 — Audit search v1 | FE | FE-07-01; common 07 §8.6; searchAudit/getAuditRecord/exportAudit | Chờ review UI/mock — 17/17 đạt; full 346/347 (M5 kiểm riêng 6/6); API/browser còn mở | Bộ lọc đầy đủ, UTC/page/size, metadata/hash allowlist, export snapshot. [Run-01](../evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/run-01.md). |
 | FE-07-01-MOCK | Preview staff audit list/filter/page/detail v2 chỉ đọc | FE | Contract v2 Draft FE/mock; GAP-07/12 cho quyền và export | Chờ review UI/mock — browser list/detail và regression đạt; chưa duyệt UI | [[digitalbanking-docs/docs-frontend/evidence/FE-07-01-MOCK/2026-11-22-07ccdaf/result.md]]; export bị khóa, API thật chưa nghiệm thu |
 | FE-08-01 | Role/privilege maker và approval ROLE_CHANGE | FE + BE | FE-05-02, GAP-03, GAP-07/08 | Đang làm — preview form/GET chờ review, mutation/integration còn mở | [[digitalbanking-docs/docs-frontend/features/FE-08-administration.md]] |
 | FE-08-01-MOCK | Preview độc lập form/review 4 operation và danh sách ROLE_CHANGE chỉ đọc | FE | YAML v2 FE/mock; GAP-03/07/08 khóa chọn target thật và POST | Chờ review UI/mock — browser form/review/link đã xem; selector kịch bản đạt UI/MSW test, chưa xem lại browser | [[digitalbanking-docs/docs-frontend/evidence/FE-08-01-MOCK/2026-11-21-cd07f27/result.md]], [[digitalbanking-docs/docs-frontend/evidence/FE-08-01-MOCK/2026-11-21-cd07f27/run-02.md]]; chỉ GET approval từ fixture, không có POST handler |
-| FE-REL-01 | Test gate, E2E theo AC, defect và UAT | FE + QA | Feature trong scope, backend đích | Chưa bắt đầu | [[digitalbanking-docs/docs-frontend/standards/05-testing-and-acceptance.md]] |
-| FE-REL-02 | Responsive/accessibility, bundle audit, runbook/build contract | FE + QA | FE-REL-01, GAP-06 | Chưa bắt đầu | [[digitalbanking-docs/docs-frontend/guides/01-local-development.md]] |
-| FE-REL-03 | Cloud smoke và demo/handover | FE + Cloud | M4, FE-REL-02 | Chưa bắt đầu | [[digitalbanking-docs/docs-frontend/guides/02-demo-and-handover.md]] |
+| FE-REL-01 | Test gate, E2E theo AC, defect và UAT | FE + QA | Feature trong scope, backend đích | Đang kiểm chứng | Regression cục bộ và QA subset đạt. Ma trận FET và phần còn mở ở [M7 run-01](../evidence/FE-REL-V1-M7/2026-11-29-c1092cc/run-01.md). |
+| FE-REL-02 | Responsive/accessibility, bundle audit, runbook/build contract | FE + QA | FE-REL-01, GAP-06 | Đang kiểm chứng | Đã sửa tràn ngang staff. Chrome 360/768/1440 và login keyboard subset đạt. Accessibility đầy đủ và review hiệu năng còn mở. [M7 run-01](../evidence/FE-REL-V1-M7/2026-11-29-c1092cc/run-01.md). |
+| FE-REL-03 | Cloud smoke và demo/handover | FE + Cloud | M4, FE-REL-02 | Smoke local đạt · chờ Cloud | SPA deep link và API proxy trên bản build đạt. Chờ môi trường HTTPS đích và revision được duyệt. [M7 run-01](../evidence/FE-REL-V1-M7/2026-11-29-c1092cc/run-01.md). |
 
 Mọi dòng implementation hiện chưa có bằng chứng mới trên backend đích. Khi chia nhỏ task giữ ID cha và gắn đầu ra/AC riêng cho task con. Kết quả thực hiện được cập nhật vào cột Bằng chứng / nhật ký cùng commit và môi trường.
 
@@ -118,19 +135,23 @@ Tất cả GAP dưới đây đang Mở. Owner ghi quyết định, ngày, link 
 | GAP-01 | FE yêu cầu giữ các luồng legacy ngày 14/11; common `dev2` có passcode/lockout nhưng không có register/password recovery/staff create customer/manual lock-unlock API; **top-up ngoài phạm vi MVP**, seed chỉ là dữ liệu demo. Ngày 22/11 FE yêu cầu ưu tiên common và `dev2` trước khi chốt cuối. | Người phụ trách FE + BA; BE/Security cho contract của mục được duyệt | Chốt **từng luồng** là bổ sung MVP, seed/demo hay ngoài phạm vi; phân biệt PIN với passcode, auth lockout với đổi account status. Nếu bổ sung, sửa BRD/SRS trước 07/YAML và BE/FE. Giữ thao tác thiếu contract khóa. [[digitalbanking-docs/docs-frontend/management/08-common-dev2-gap-final-review.md]] |
 | GAP-02 | Người phụ trách FE chốt bổ sung recipient resolve ngày 28/11/2026, sau đó chọn tên đầy đủ theo ngoại lệ Security và quota PostgreSQL chia sẻ 10/user/phút, 30/IP/phút. OpenAPI 1.2.0 giữ /api/v1; BE/FE đang kiểm chứng lát xác minh, gửi tiền vẫn chờ GAP-08/09. | Người phụ trách FE chốt qua chat; BE/Security review theo handoff | Đã chốt phương án, chưa nghiệm thu browser/manual; code/docs và API checks theo [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M5/2026-11-28-b368888/run-02.md]], handoff BE/Security management/15,16. Không suy ra BE/Security trực tiếp ký duyệt. |
 | GAP-03 | FE chọn phone search; common `OI-API-08/18` và YAML chưa có search customer/user. BE-INT-03 đã xác minh exact-ID read single-bank. | BA + BE + Security | Chốt phone search và nguồn targetUserId theo quyền/scope/PII, method/version/schema/lỗi; không chặn exact-ID read. [[digitalbanking-docs/docs-frontend/management/06-gap03-phone-search-handoff.md]] |
-| GAP-04 | Common có passcode/FIDO; `dev2` DEC-ID-010/BE-ID-IMP-10 xác minh FIDO verification nhưng enrollment/provider và passcode positive chưa đủ. | BE Identity + Security | Bàn giao trusted credential/enrollment, RP/origin, fallback/method OI-API-13/17 và browser proof; không suy từ verify thành full flow. |
+| GAP-04 | 30/11 người điều hành chốt proof cookie30 ngày, ưu tiên PASSCODE và additive v1; đang triển khai kiểm chứng FE-01-02-PASSCODE. FIDO enrollment/provider vẫn chưa đủ. | BE Identity + Security | Theo [kế hoạch passcode](21-passcode-implementation-plan.md), handoff BE/Security và evidence; chưa đóng toàn bộ GAP hoặc coi FIDO đầy đủ. Staff v1 giữ chỉ đọc theo chốt chat. |
 | GAP-05 | Ngày 22/11/2026 người phụ trách FE chốt **v1 backend dev2** làm đích tích hợp/merge. BE bàn giao runtime/OpenAPI v1.1.0 `DB_SESSION`/`LOGIN_NEW_DEVICE`; v2 `SESSION_TOKEN`/`LOGIN_MFA` là lịch sử FE/mock Draft. Security common còn khác v1 ở cookie/challenge. | BE merge owner + Security + DB; FE kiểm browser | Xác nhận cookie name/path/cờ, challenge, CSRF và cách xử lý mâu thuẫn Security common cho v1; kiểm login/reload/logout bằng runtime v1, cập nhật nguồn liên quan. Không coi chọn version là đóng GAP. [[digitalbanking-docs/docs-frontend/management/09-v1-fe-be-merge-plan.md]] |
 | GAP-06 | Common `dev2` bắt buộc Vite 7/pnpm 10/RHF+Zod; Tailwind/shadcn là Should. FE đã chọn Ant Design. | FE + kiến trúc | Duyệt ADR-001/UI kit, Node/lockfile/CI; đồng bộ common nếu cần, không đổi stack ngầm. |
 | GAP-07 | Ngày 27/11/2026, người phụ trách FE báo BE và Security ủy quyền FE tự chốt handoff; FE chốt M4 read-only, role phiên chỉ mở khu vực staff, BE gate từng request, FE xử lý 403/xóa dữ liệu khỏi cache, không thêm capability vào UserSummary. Security §5.1 đã đồng bộ với common 07 cho Auditor/Fraud; BE code đã có GET/matcher và QA role HTTP cơ bản đạt. SRS §4.2/§8 của BA còn ghi Auditor đọc customer profile; response có dữ liệu và browser chưa kiểm. | FE chốt handoff; BA đồng bộ SRS; FE + BE/QA kiểm runtime sâu | Baseline policy M4 đã chốt. GAP tổng chỉ đóng sau khi kiểm chứng permission/runtime, BA đồng bộ SRS và FET đạt. Chi tiết: [[digitalbanking-docs/docs-frontend/management/12-m4-be-handoff.md]], [[digitalbanking-docs/docs-frontend/management/13-m4-security-handoff.md]]. |
 | GAP-08 | Common/dev2 replay/TTL/binding giữ nguyên; DEC-INT-024 chốt FE retry và nối M5. Runtime202 không phát, chỉ parser phòng vệ. | BE + Security + FE; chỉ đạo FE qua chat, không giả owner ký | Transfer handoff/code/API vectors đã thực hiện; còn regression/browser/review theo run-04. Admin step-up/retry thuộc mốc staff riêng, không đóng bởi M5. Management/18 và handoff BE/Security riêng. |
 | GAP-09 | User ủy quyền FE theo BE 28/11: GET reference/history, cờ không dữ liệu và đối chiếu manual; không persist key/body/reference | FE theo chat; không giả owner ký | Đã nối guard vào POST/OTP/retry/result và binding terminal; code/component đạt. Browser reload/logout/multitab FET-07 chưa nghiệm thu; management/17,18 và M5 run-04. |
 | GAP-10 | FR-041–043/BE-INT-08 có notification delivery; FR-053/AC-029 yêu cầu retention/legal hold hệ thống. Không có contract inbox hoặc màn retention; OI-API-07 mở. | BA + Audit + BE | Xác nhận có FE UI hay job nội bộ; nếu UI, bổ sung API/quyền/AC; nếu nội bộ, ghi evidence hệ thống. |
-| GAP-11 | Common FR-044–046/048 Must, FR-047 Should; BE fraud runtime đã có một phần, P0/P1 chưa đối chiếu FR/AC. | BA + người điều phối, BE bàn giao evidence | Chốt bảng release theo từng FR/AC và ngoại lệ cho Must nếu hoãn; review mutation theo quyền/evidence. |
-| GAP-12 | Người phụ trách FE chốt ngày 29/11/2026, DEC-INT-025. M6 dùng tải trực tiếp CSV/JSONL theo filter, maxRows 10.000 và quyền Auditor. | FE + QA cho M6, BE + Audit cho phần mở rộng | UI đã nối, QA API đạt theo run-01/02. Browser và review còn mở. `OI-API-11` giữ phần mở rộng job/giới hạn cho Audit/BE. |
+| GAP-11 | FR-048 được chốt cho Fraud Review v1 ngày 29/11/2026, DEC-INT-026. `BLOCK` cập nhật riêng cờ, ghi audit C2 và giữ nguyên giao dịch/sổ cái. Common FR-044–046 Must và FR-047 Should có đánh giá riêng. | FE + QA cho FR-048; BA + BE cho rule engine | Lát review đã nối, chờ browser/review. Bảng release rules và phạm vi FR-044–047 vẫn mở. [M6 run-03](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-03.md). |
+| GAP-12 | Người phụ trách FE chốt ngày 29/11/2026, DEC-INT-025. M6 dùng tải trực tiếp CSV/JSONL theo filter, maxRows 10.000 và quyền Auditor. | FE + QA cho M6, BE + Audit cho phần mở rộng | QA API và browser đạt các ca đã nêu trong M6 run-02/04 và M7 run-01. Review còn mở. `OI-API-11` giữ phần mở rộng job/giới hạn cho Audit/BE. |
 
 Rà soát lịch sử trên `origin/main@65bd72f`/`origin/dev2@740ab5f` ngày 21/11/2026: [[digitalbanking-docs/docs-frontend/management/07-main-dev2-gap-review.md]]. Bản **trình chốt hiện hành** ưu tiên common và backend `dev2@740ab5f`, fetch lại 22/11/2026: [[digitalbanking-docs/docs-frontend/management/08-common-dev2-gap-final-review.md]]. Hai bản là đối chiếu nguồn, không thay phê duyệt owner hoặc tự đóng GAP.
 
-### Việc còn lại của GAP-07 sau lát đọc exact-ID
+### Trạng thái lát Fraud Review của GAP-07
+
+DEC-INT-026 ngày 29/11/2026 chốt thao tác thẩm định cho `OPERATIONS` dựa trên trạng thái cờ. BE kiểm thêm `FRAUD_REVIEW` khi ghi. Admin/Auditor chỉ đọc theo quyền. Browser/review còn mở theo [M6 run-03](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-03.md). Phạm vi ma trận quyền cho các action khác theo bảng dưới.
+
+### Việc còn lại của GAP-07 ngoài lát Fraud Review
 
 Người phụ trách FE yêu cầu ngày 21/11/2026 lưu rõ phần chưa làm được để tiếp tục sau. Policy hiện có chỉ là điều kiện hiển thị cho customer dashboard và hai quyền đọc staff exact-ID; preview staff vẫn độc lập với phiên thật. Không dùng nó làm căn cứ mở các màn/hành động khác.
 
@@ -269,110 +290,157 @@ Trạng thái mới nhất cho các dòng FE-REL-V1-M5, FE-03-01/02 và GAP-08/0
 
 28/11/2026: khắc phục allowlist local QA thiếuhttp://127.0.0.1:5176; HTTP Origin qua Vite đạt login202/OTP200/session200/accounts200/logout204, negative origin vẫn403. Không đổi mật khẩu/code/contract; `.env` ignored. Phiếu evidence FE-REL-V1-M5/2026-11-28-b368888/run-05.md. M5 vẫn Đang làm, không đóng stress BE/browser/review từ sửa cấu hình này.
 
-## Audit E2E nhóm 02 ngày 29/11/2026
+## Đọc bổ sung nhánh audit-E2E ngày 02/12/2026
+
+Theo yêu cầu chat, đã fetch và đọc `origin/audit-E2E@bdee2c9`, thêm một commit tài liệu/evidence trên nền `c1092cc`, không đổi source FE/BE/common/OpenAPI so với HEAD. Audit nhóm 03 bổ sung Chrome OTP/gửi lặp/recovery và hai vector INT06-03 đạt trong lượt audit; vẫn có hai Fail receipt thiếu thời gian/tài khoản che. Các nhóm khác ghi lỗi resend OTP, logout đa tab, thiếu staff transaction lookup/maker–checker/audit filters, audit bền BE và policy còn mở. Audit dùng OpenAPI 1.2.0/V26; không kiểm phần passcode 1.3.0 hoặc Fraud Review local chưa commit được bổ sung sau đó. Chưa chạy lại tests/API/browser, chưa đóng GAP/task hoặc merge. [Phiếu đối chiếu](../evidence/FE-DOC-GAP-REVIEW/2026-12-02-c1092cc/run-01.md).
+
+## FE-01-01-OTP-COOLDOWN / P0-OTP — 02/12/2026
+
+Người dùng yêu cầu triển khai P0-OTP và lưu tài liệu chi tiết trong chat. Đã tách deadline resend/verify trên login form dùng chung v1/v2; giữ request lock, expiry/terminal và attempt metadata từ server. **Chờ review — 14/14 regression OTP component/mock đạt**; lint/types/API generation/format/build đạt bằng CLI Node 22.14.0. Full FE 288/289 có một timeout dashboard M5; rerun nguyên file 6/6 đạt, vẫn giữ vấn đề độ ổn định gate. Wrapper pnpm check bị chặn dependency/TTY; browser/API thật chưa chạy lại. [Run-01 và logs](../evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/run-01.md), [báo cáo thực hiện chi tiết](../evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/result.md). Không đóng FET-02, task cha FE-01-01, lỗi logout đa tab hoặc GAP khác từ sửa này; chưa commit/push/merge.
+
+## FE-01-01-MULTITAB-LOGOUT / P0 — 03/12/2026
+
+Theo yêu cầu chat, đã sửa runtime v1 lấy CSRF mới trước logout, Web Lock lifecycle theo origin, guard actor/context và chống POST lặp. Dữ liệu local xóa ngay; signal peer phát sau lượt logout; chỉ 204 xác nhận server. **Chờ review — full FE 304/304 và các gates static/build đạt; QA API/controller thật đạt stale/concurrent/duplicate logout**. Không thay BE/contract hoặc đóng GAP-05/FET-13; browser Chrome hai tab, cookie jar/Web Locks/BroadcastChannel thực và HTTPS chưa kiểm lại. Chi tiết/lệnh/log tại [run-01](../evidence/FE-01-01-MULTITAB-LOGOUT/2026-12-03-c1092cc/run-01.md), [báo cáo thực hiện](../evidence/FE-01-01-MULTITAB-LOGOUT/2026-12-03-c1092cc/result.md). Không commit/push/merge.
+
+### P1 — Biên nhận chuyển tiền / 03/12/2026
+
+FE-03-02-RECEIPT bổ sung thời điểm tạo và tài khoản nguồn/nhận che từ response server vào receipt v1, giữ reference/status/Money chính xác; FAILED 422 thiếu dữ liệu đọc GET theo reference một lần, không đổi outcome hoặc gửi lại POST. UI loading/lỗi đọc có thông báo an toàn; pending/unknown không hiển thị receipt terminal. Đã có 37 checks transfer đạt (9 ca receipt mới, MSW không cho request không có handler); lint/typecheck/OpenAPI/format đạt. Full regression 313/313 đạt với hai worker (lượt mặc định 9 Fail), build đạt; chi tiết ghi tại [phiếu chạy](../evidence/FE-03-02-RECEIPT/2026-12-03-c1092cc/run-01.md). Trạng thái task con: FE checks đạt; chưa browser/API thật và chưa review UI, chưa đóng defect audit ở mức E2E hoặc task cha FE-03-02/M5.
+
+
+### P1 — Staff tra cứu / 03/12/2026
+
+Đã bổ sung UI v1 tra soát giao dịch theo customerId/accountId/reference, bộ lọc/page và account detail exact ID, cùng menu/link từ danh sách tài khoản sang chi tiết và lịch sử. Quyền theo lát read Operations/Admin/Auditor từ common 07; Auditor không đọc customer profile. Chỉ triển khai GET đã có contract, không mở GAP-03 phone search hoặc maker–checker. Test/gate và giới hạn tại [run-01](../evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/run-01.md). Chưa duyệt UI/API/browser, chưa đóng task cha/FET hoặc merge.
+
+### P1 — Audit search / 03/12/2026
+
+FE-07-01-AUDIT-SEARCH bổ sung đầy đủ filter theo searchAudit v1, validation/UTC/page/size/asOf, metadata và hash-chain fields detail theo allowlist, export dùng snapshot bộ lọc đã áp dụng. AuditSearch 17/17 đạt trong full; lint/typecheck/DTO/format/build đạt. Full 346/347 do test integrated M5 form timeout 20s; giữ regression gate mở; kiểm riêng dashboard M5 đạt 6/6, không tăng timeout hoặc đổi logic. Chưa API/browser/review UI, chưa đóng FE-07-01/GAP hoặc nghiệm thu audit bền/tamper, chưa commit/push/merge. [Phiếu và log](../evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/run-01.md).
+
+### FE-FND-03-UIUX-REVIEW — 04/12/2026
+
+Theo yêu cầu người dùng tham khảo skill FE mới, đã rà source/CSS/docs bằng checklist UI/UX Pro Max và đối chiếu baseline dự án. [Đề xuất UXR-01..08](../evidence/FE-FND-03-UIUX-REVIEW/2026-12-04-c1092cc/review.md) ưu tiên lỗi form/readiness, staff navigation/contrast và focus khi chuyển bước; tiếp theo tokens, dashboard, state feedback/mobile và đo hiệu năng. [Phiếu chạy](../evidence/FE-FND-03-UIUX-REVIEW/2026-12-04-c1092cc/run-01.md) ghi nền dirty, phép tính contrast tĩnh và Python CLI không chạy được. Trạng thái: Chờ review đề xuất — mức đọc source; chưa sửa UI/contract, chưa browser/API/gates mới, chưa có phê duyệt thiết kế hoặc đóng FE-FND-03/FE-REL-02/M7/GAP.
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Người dùng cho triển khai UXR-01..08 và yêu cầu ghi tài liệu rõ ràng. Đã triển khai form/readiness, navigation/focus, token, dashboard/state/mobile và lazy host theo số đo build. Bản review04/12 trước đó giữ là lịch sử đọc source; kết quả thực thi theo [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]] và [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Full regression cuối đạt382/382 test,55/55 file; UIUX-TEST-01 timeout đã đóng sau sửa polling heading và một lượt full pass, không tăng timeout. Trạng thái Đã triển khai/checks đạt; UI cuối, phần browser critical flow/FE-TEST-03/API thật/merge chưa nghiệm thu; không đóng GAP hoặc task cha.
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+FE-FND-03-UI-REFRESH: user cho triển khai visual Banking Essential sau login, giữ màn đăng nhập chờ chốt. Đang kiểm chứng; UI cuối/browser/API/FE-TEST-03 và merge còn riêng. [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. Không đóng task cha/GAP.
+
+
+## FE-REL-FRONTEND-PUSH — 05/12/2026
+
+Người dùng yêu cầu “push lên nhánh frontend giúp tôi”. Đã xuất bản mã nguồn/tài liệu tại [54d2550](https://github.com/TNoLisme/cloude/commit/54d2550d711c3ec7332af16e601aa17d9719c760), xác minh origin/frontend trùng SHA nguồn. Giữ9commit FE cũ, không kéo115commit lịch sử nhánh tích hợp/BE; không force/merge main hoặc đưa backend implementation đang dirty lên.383tests đã đạt,200source/scripts khớp,5gates worktree đích đạt. [Phiếu và receipt](../evidence/FE-REL-FRONTEND-PUSH/2026-12-05-c1092cc/run-01.md). Hoàn thành phần xuất bản nguồn; UI/browser/API/task cha/GAP/merge giữ trạng thái riêng.
+
+## Lịch sử kiểm chứng trên nhánh audit-E2E
+
+Các mục dưới đây ghi kết quả lịch sử của từng revision trên audit-E2E. Phạm vi FE của bản tích hợp lấy theo bản đã công bố trên nhánh frontend.
+
+### Audit E2E nhóm 02 ngày 29/11/2026
 
 FE-02-01, FE-04-01 và lát đọc customer FE-05-01 / FE-REL-V1-M3 có kết quả Chrome với BE QA và MSW tắt. Checklist đạt 7 Pass, 1 Fail, 0 Blocked. Ca Fail là hạn mức mặc định cho customer chưa có cấu hình, liên quan OI-API-05. Chi tiết lỗi 404 ngoài contract, dấu vết C3 và header correlation nằm trong phiếu chung. Các mốc review và merge vẫn theo tracker. [Báo cáo audit nhóm 02](../../integration-e2e-audit/evidence/group-02/2026-11-29-2249-c1092cc/run.md)
 
-## Audit E2E nhóm 03 ngày 29/11/2026
+### Audit E2E nhóm 03 ngày 29/11/2026
 
 FE-03-01/02, FE-REL-V1-M5 và GAP-02/08/09 có bằng chứng Chrome với BE QA và MSW tắt. Checklist 13 Pass, 2 Fail, 0 Blocked. Hai ca Fail cùng thiếu timestamp và tài khoản che trên màn kết quả gửi tiền. OTP, gửi lặp, mất phản hồi/retry cùng intent và reload/đổi phiên đã kiểm. Hai vector INT06-03 đạt trong lượt này. Mốc nghiệm thu M5 và review vẫn theo bàn giao 29/11. [Báo cáo audit nhóm 03](../../integration-e2e-audit/evidence/group-03/2026-11-29-2310-c1092cc/run.md)
 
-## Audit E2E nhóm 04 ngày 29/11/2026
+### Audit E2E nhóm 04 ngày 29/11/2026
 
 FE-REL-V1-M4, FE-06-01, FE-04-01 (STAFF-TX), FE-05-02 và GAP-03/07 có kết quả Chrome với BE QA và MSW tắt. Checklist 2 Pass, 3 Fail. Hai phát hiện mức Cao là thiếu luồng tra cứu giao dịch staff theo FR-023/049 và thiếu C3 bền cho GET approval trả 403. Chi tiết tài khoản và metadata checker/thời điểm approval còn thiếu trên FE. Quyền profile Auditor chờ BA/Security đồng bộ SRS và handoff. [Báo cáo audit nhóm 04](../../integration-e2e-audit/evidence/group-04/2026-11-29-2326-c1092cc/run.md)
 
-## Audit E2E nhóm 05 ngày 29/11/2026
+### Audit E2E nhóm 05 ngày 29/11/2026
 
 FE-05-01/02, FE-08-01 và lát maker–checker M6 có báo cáo Chrome với BE QA và MSW tắt. Checklist 2 Pass, 4 Fail do thiếu form đề xuất và thao tác checker thật cho cả hạn mức lẫn role/privilege. API QA xác minh cutover, approve/reject, C2, cả bốn thao tác role/privilege và thu hồi phiên. Trần hạn mức chưa chốt OI-API-05 là điều kiện mở ghi. Sai thứ tự khóa JSON khi replay, mã từ chối tự duyệt và ADM-OI-11 được đánh giá riêng theo ảnh hưởng MVP. [Báo cáo audit nhóm 05](../../integration-e2e-audit/evidence/group-05/2026-11-29-2338-c1092cc/run.md)
 
-## Audit E2E nhóm 06 ngày 30/11/2026
+### Audit E2E nhóm 06 ngày 30/11/2026
 
 FE-06-02 và GAP-11 có báo cáo Chrome/API QA, MSW tắt. Checklist 3 Pass, 3 Fail. Lỗi Cao gồm thiếu thao tác review Operations trên FE theo FR-048 và thiếu audit C3 bền cho bốn request fraud trả 403. Hai rule Must đạt theo cấu hình QA; mặc định large-value BRD/SRS 50 triệu khác design/runtime 10 triệu, BA/BE cần đồng bộ trước nghiệm thu. FR-047 Should và các tiện ích đọc có mức ưu tiên riêng. [Báo cáo audit nhóm 06](../../integration-e2e-audit/evidence/group-06/2026-11-30-1022-c1092cc/run.md)
 
 
-## VP-01 — QA baseline ngày 03/12/2026
+### VP-01 — QA baseline ngày 03/12/2026
 
 Đã chuẩn bị project riêng `banking-qa-vp01` trên `audit-E2E@bdee2c9`: Node22.14.0/pnpm10.34.9, Java21, PostgreSQL16/V26; FE API mode5181, MSW tắt. `pnpm check` exit0, 43 file/252 test; HTTP smoke 6 actor đạt; Chromium login→OTP→accounts→reload đạt và 6 correlation/request ID khớp log BE. Chỉ kiểm chuẩn bị QA, không đóng FE-01/02, các GAP/review đang mở hay D1–D5. Policy Fraud/Limit mới vẫn cần triển khai riêng. [Phiếu VP-01](../../integration-e2e-audit/evidence/VP-01/2026-12-03-184921-bdee2c9/run.md), [hướng dẫn tái lập](<../../integration-e2e-audit/vu phuong/qa/README.md>).
 
-## Runner VP-03 ngày 04/12/2026
+### Runner VP-03 ngày 04/12/2026
 
 Smoke trên `952044a` kiểm phần FET-01/03/04/08 qua Chrome, BE QA thật và MSW tắt. Login OTP, chuyển nội bộ khác chủ, đối soát ledger, history hai phía và logout có bằng chứng. Biên nhận thiếu thời điểm và hai tài khoản đã che, giữ Fail tại VP-06. Runner chờ review, trạng thái tích hợp FE-01/03/04 vẫn theo từng task. [Phiếu VP-03](../../integration-e2e-audit/evidence/VP-03/2026-12-04-145514-952044a/run.md)
 
-## VP-04 ngày 04/12/2026
+### VP-04 ngày 04/12/2026
 
 FE-01/FET-02 đã tách thời hạn chờ resend và verify cho OTP đăng nhập. Chrome API v1 với BE QA thật xác nhận mã hiện tại dùng được sau 429 cooldown và 429 hết quota resend. Ca CUSTOMER và ADMIN vào đúng workspace. Component tests kiểm riêng verify 429, expired và locked. Chờ review FE theo FE-TEST-03. [Phiếu VP-04](../../integration-e2e-audit/evidence/VP-04/2026-12-04-151122-952044a/run.md)
 
-## VP-05 ngày 04/12/2026
+### VP-05 ngày 04/12/2026
 
 FE-01/FET-13 có Chrome QA sau sửa logout v1 đa tab. Tab bị stale CSRF lấy proof mới và thử lại logout một lần sau 403. Đã kiểm 204, 401 ở cả hai tab và cảnh báo khi mất mạng. C3 logout bền còn mở theo VP-18. Chờ review FE; GAP-05 giữ mốc Security/HTTPS riêng. [Phiếu VP-05](../../integration-e2e-audit/evidence/VP-05/2026-12-04-152109-952044a/run.md)
 
-## VP-06 ngày 04/12/2026
+### VP-06 ngày 04/12/2026
 
 FE-03-01/02 có biên nhận v1 dùng thời điểm và tài khoản che từ BE. Chrome QA xác nhận hai ca cùng chủ/khác chủ, history CREDIT phía người nhận và ledger/usage/audit. Kiểm recipient cùng validation trước T1, các trạng thái FAILED sau T1 có suite PostgreSQL chọn lọc. Review FE và kiểm step-up/replay theo VP-07 còn mở. [Phiếu VP-06](../../integration-e2e-audit/evidence/VP-06/2026-12-04-153010-952044a/run.md)
 
-## VP-07 ngày 04/12/2026
+### VP-07 ngày 04/12/2026
 
 FET-05/06/07 và E2E-TRF-03/04/05B có kiểm chứng mới trên `audit-E2E@0a41ee5` cộng test/runner VP-07. Chrome API thật đạt 22/22 assertion: step-up 428 → OTP sai/đúng, double click, bỏ response sau commit rồi replay cùng key/body, reload/tab mới/404/GET terminal/đổi actor giữ cảnh báo đúng. PostgreSQL kiểm biên tiền và proof binding, đồng thời 10 request, replay 201/422, TTL/purge. FE kiểm riêng Retry-After, ba retry lỗi/15 phút monotonic và OTP continuation. Không đổi hành vi runtime; chờ review task, giữ gate nghiệm thu M5/HTTPS và audit AUTH VP-18 riêng. [Phiếu VP-07](../../integration-e2e-audit/evidence/VP-07/2026-12-04-182900-0a41ee5/run.md).
 
-## VP-09 · Restart JVM thật ngày04/12/2026
+### VP-09 · Restart JVM thật ngày04/12/2026
 
 FET-07/E2E-TRF-04C được kiểm qua Chrome/API thật: proxy nhận201 đã commit rồi kill JVM trước khi trảresponse, khởi động JVM mới và replay exact201 cùng intent. Browser hiển thị Unknown; reload không POST và mất reference trong memory. GET thủ công trảCOMPLETED, cờ GAP-09 vẫn giữ do không còn binding live attempt. Chrome10/10 và snapshot PostgreSQL đạt; không đổi mãFE hoặc chốt UI/M5 tổng. [Phiếu VP-09](../../integration-e2e-audit/evidence/VP-09/2026-12-04-191046-3aa2157/run.md). Chờ review tích hợp.
 
-## VP-10 ngày 04/12/2026
+### VP-10 ngày 04/12/2026
 
 BE/HTTP PostgreSQL đã kiểm biên trần 50M/100M, 422 vượt trần và 503 thiếu/sai policy trên proposal/APPROVE. REJECT và GET hạn mức đã duyệt đạt khi policy lỗi. Generated types v1 được đồng bộ và kiểm tra. FE-05-01/02 tiếp tục theo gate UI maker–checker VP-13 và FET-09. [Phiếu VP-10](../../integration-e2e-audit/evidence/VP-10/2026-12-04-200928-276cdf1/run.md).
 
-## VP-12 ngày 04/12/2026
+### VP-12 ngày 04/12/2026
 
 Chrome/API v1 thật xác nhận FE-05-01 đọc đúng bản CUSTOMER trước/sau cutover đã duyệt, dùng cùng ngày và số đã dùng. PostgreSQL 141/141 đạt gồm race và effect. UI staff maker–checker và lifecycle production giữ mốc review riêng. [Phiếu VP-12](../../integration-e2e-audit/evidence/VP-12/2026-12-04-203933-3e3a349/run.md).
 
-## VP-13 ngày 04/12/2026
+### VP-13 ngày 04/12/2026
 
 FE-05-02 bổ sung metadata quyết định chỉ đọc. GAP-07-B/C vẫn mở cho action write. GET approval v1 thiếu current/proposed theo contract và còn cần chốt nguồn target cho form maker. [Phiếu VP-13](../../integration-e2e-audit/evidence/VP-13/2026-12-04-210822-4dd6c11/run.md).
 
-### VP-13 · FET-09 v1
+#### VP-13 · FET-09 v1
 
 FE-05-01/02 đạt Chrome/API QA cho exact-ID maker, REVIEW → OTP → PENDING, checker APPROVE/REJECT, direct deny và customer cutover. Approval payload current/proposed đã đồng bộ v1. Backend vẫn là gate quyền theo request và scoped detail. Provisioning/backfill production theo VP-11/18. [Phiếu FET-09](../../integration-e2e-audit/evidence/VP-13/2026-12-04-212756-4dd6c11/run.md).
 
-## VP-14 ngày 04/12/2026
+### VP-14 ngày 04/12/2026
 
 FE-02-01, FE-04-01, FE-06-01 và lát đọc approval đã có kết quả VP-14 trên Chrome/API v1. Bổ sung workspace staff account detail và transfer exact reference. Giữ phone/user search và quyền hồ sơ Auditor ở VP-23, durable C3 ở VP-18. [Phiếu VP-14](../../integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).
 
-## VP-15 ngày 04/12/2026
+### VP-15 ngày 04/12/2026
 
 FE-08-01 đạt QA Chrome/API v1 cho bốn role/CHECKER operation, REJECT, revocation và stale/replay ở PostgreSQL. GAP-03 vẫn giao VP-23 cho nguồn target production; QA exact-ID có dev flag. [Phiếu VP-15](../../integration-e2e-audit/evidence/VP-15/2026-12-04-220832-4a52adf/run.md).
 
-## VP-16 ngày 04/12/2026
+### VP-16 ngày 04/12/2026
 
 Fraud LARGE_VALUE v2, 50M inclusive, được kiểm với BE/API và hiển thị cờ staff. Thao tác review giữ phạm vi VP-17. [Phiếu VP-16](../../integration-e2e-audit/evidence/VP-16/2026-12-04-221521-1dd27fa/run.md).
 
-## VP-17 ngày 04/12/2026
+### VP-17 ngày 04/12/2026
 
 FE-06-02 bổ sung review Fraud v1 cho Operations, giữ Admin/Auditor read-only. Audit C3 tổng theo VP-18. [Phiếu VP-17](../../integration-e2e-audit/evidence/VP-17/2026-12-04-222346-470e62a/run.md).
 
-## VP-19 ngày 04/12/2026
+### VP-19 ngày 04/12/2026
 
 FE-07-01 và lát export GAP-12 có kiểm chứng browser QA với tải CSV/JSONL thật, SHA-256 khớp C2 và 413/429. Manifest ngoài hợp đồng v1 giao VP-21/23. [Phiếu VP-19](../../integration-e2e-audit/evidence/VP-19/2026-12-04-224530-99077fb/run.md).
 
-## VP-24 · Demo HTTPS và DR ngày 05/12/2026
+### VP-24 · Demo HTTPS và DR ngày 05/12/2026
 
 FE-REL-01/03, FET-01/13/15 có evidence mới trên SPA đóng gói, Nginx TLS và Spring demo API v1 thật. Cookie Secure/HttpOnly/Strict, CSRF, direct URL/account masked, logout, ownership, maker self-approve, audit export và rate limit đã kiểm. FE truyền CSP nonce của HTML cho Ant Design; Zod `jitless`, không bật inline script/eval. `pnpm check` đạt 272/272; Chrome không có CSP violation trong luồng. DR đo RTO29,953s và RPO cận trên2,788s; đối soát tiền và chuỗi audit đạt. Chờ review demo; không ghi Cloud/M5/AC-030 toàn bộ đạt. CCCD (CUS-OI-01) và retention/hold giữ phần chưa chứng minh; email kiểm riêng ở provider/PostgreSQL, không có fixture Chrome. [Phiếu VP-24](../../integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md).
 
-## VP-25 · Hồi quy và bàn giao ngày 05/12/2026
+### VP-25 · Hồi quy và bàn giao ngày 05/12/2026
 
 Full FE `corepack pnpm check` đạt272/272; full BE đạt2470/2470 sau ba sửa fixture/expectation test, không sửa application source. Critical browser chạy API/SMS/PG QA thật: own/intrabank receipt, OTP cooldown/quota, CSRF/logout đa tab, step-up/replay, staff reads, Limit/Role, Fraud và Audit export. Có ảnh dashboard đã load ở360/768/1440; CSS200% chỉ là smoke, native browser zoom/focus review vẫn mở. HTTPS/DR demo đạt RTO29,867s/RPO cận trên2,621s.
 
 Kết luận sản phẩm NO-GO: R25-01 High thiếu durable C3 cho bốn POST Admin403; R25-02 Notification đánh dấu10 row FAILED trước gửi gateway; anon format và VP23A–G/CCCD giữ mở. Không tự đóng M5, user UI approval hoặc sign-off. [Report, ma trận và hướng dẫn tái lập](../../integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/run.md).
 
 
-## Cập nhật FINAL — 05/12/2026
+### Cập nhật FINAL — 05/12/2026
 
 FINAL-FIX đạt kiểm chứng kỹ thuật: FE-01 native credentials, FE-05 durable default lifecycle, FE-08 hold/retention theo ủy quyền chat05/12. Full FE đủ6 gate, 275/275 test; browser tính năng mới15/15 và hồi quy16/16 luồng (14 Pass lượt chính,2 Pass kiểm lại, giữ bằng chứng Fail ban đầu). UI review/human sign-off và cloud/AI acceptance chưa được tự đóng. Phiếu FE-FINAL-CREDENTIALS và báo cáo FINAL-FIX là nguồn kết quả revision mới, giữ nguyên lịch sử VP23/24/25.
 
 Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].
 
 
-## GO-LIVE incremental — 05/12/2026
+### GO-LIVE incremental — 05/12/2026
 
 CCCD self masked/AAD/C2 đã có backend/API/UI theo DEC-GOLIVE-003; fullFE6 gate282/282 và backend targeted105/105. Chưa đóng task cha trước browser/full-release. Staff directory production và Auditor masked đã qua browser thật; frontend dependency audit toàn graph442 dependency không còn advisory sau ws8.23.0 (lockfile cập nhật trong dải jsdom). Account lifecycle, backend dependency triage và toàn bộ freeze gates tiếp tục Đang làm; evidence GO-LIVE/2026-12-05-163222 và FE-GOLIVE tương ứng.
 
@@ -383,14 +451,14 @@ Account status UI/API đã nối canonical maker-checker, enum/target guard, ter
 DEC-GOLIVE-009: Account dialog title bắt đỏ (legal hold fallthrough) rồi sửa đúng status; secondary/focus tokens tăng contrast trên existing surfaces. Frontend-accessibility-01 đủ6 gate285/285/49files. Static WCAG pair checks5/5 đạt trong contrast-tokens-01, không thay native zoom/keyboard/computed style hoặc human UI review; gate cuối vẫn mở.
 
 
-## GO-LIVE accessibility và focus — bản trước freeze
+### GO-LIVE accessibility và focus — bản trước freeze
 
 Native-zoom-browser-04 PASS/cleanup0: chrome.tabs zoom2.0,1440→720 CSS pixels, DPR1→2, CSS/body zoom1/visualScale1; password+OTP bằng Tab/type/Enter cho Customer/Staff,5 view không page overflow, modal Tab/Escape/return focus. Unfocused CCCD border3.563:1;4 focus controls ring3px#2868B2. Native03 bắt lỗi Cancel mất focus do conditional unmount; RTL strengthened tái hiện đỏ, shared cleanup restore opener đã sửa. Frontend-focus-final-01 đủ6 gate286/286/49files.
 
 Axe accessibility-browser-04:15 states,0 WCAG2A/AA/2.1AA violations. Earlier01–03 giữ nguyên: genuine Link/Tertiary contrast + virtual Select ARIA đã sửa; riêng Trusted modal còn đang antZoomIn opacity0.922735 là visual-state timing. Runner screenshot animations=disabled fast-forward finite transitions rồi assert opacity1 trước axe, không suppress rules hoặc đổi DOM. Incomplete logo nằm trong artwork aria-hidden/decorative; collapsed combobox được kiểm expanded listbox/controls thật. Không ghi whole-WCAG certification hoặc human sign-off. Final frozen reruns vẫn phải đạt.
 
 
-## GO-LIVE final — frozen application f06c50a
+### GO-LIVE final — frozen application f06c50a
 
 Gate kỹ thuật ngoài cloud/AI đạt trên frozen application f06c50a: backend2520/2520,line coverage90.35%/branch72.88%;frontend6gate286/286;16/16original journeys;FIDO/default/hold15checks,CCCD/Account9checks;axe15states0violations,native200%/keyboard/focus với bounds và stable CDP surfaces;slow Notification50SENT/0FAILED;recovery full+precommit,HTTPS/DR và20RPS600s+mixed/reconciliation đạt. All/prod FE audit0,127JAR libs0OSV advisory. Các Should hoãn chỉ theo DEC-GOLIVE-006; không giảm Must.
 
@@ -411,3 +479,7 @@ Xử lý xung đột yuiyL/audit-E2E, giữ guard và route staff đã audit. Ex
 ## PR #21 — sửa CI và đường liên kết advisory
 
 Chuẩn hóa cấu hình và fixture, phục hồi ranh giới công khai Transfer–Fraud, chuyển việc ghép mã giao dịch sang projection đọc V39. [Kế hoạch, phạm vi và kết quả kiểm](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-93f0a5c/run-01.md).
+
+## Ghép MVP FE–BE ngày 08/12/2026
+
+Người dùng yêu cầu merge vào nhánh tích hợp trong chat 08/12/2026. Bản ghép dùng FE frontend@01ec3d1b và BE audit-E2E@016a0a74, OpenAPI 1.5.0/Flyway V39. Giao diện customer Banking Essential có mục đích chuyển tiền và panel advisory, giữ mã nháp cùng intent. Staff dùng các thao tác account status, legal hold, role, limit, fraud, audit và maintenance từ bản audit, bổ sung route maker-checker của FE. Shell áp dụng theme mới. API v1 tiếp tục cookie/CSRF và quyền server, preview MSW theo cờ dev/test. Toolchain Node22/pnpm10.34.9; CI thêm nhánh codex/fe-be-v1-integration. Kết quả kiểm chứng và trạng thái merge tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].

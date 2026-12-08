@@ -1,0 +1,21 @@
+{
+  "scope": "Entry + AuthApiApp + recursive static JS imports; excludes CSS/artwork and authenticated lazy features. Build measurement, not network latency or Core Web Vitals.",
+  "files": [
+    {
+      "file": "assets/AuthApiApp-B3jlAd2J.js",
+      "bytes": 586751,
+      "gzipBytes": 185671
+    },
+    {
+      "file": "assets/index-iiw1Cjbh.js",
+      "bytes": 304440,
+      "gzipBytes": 100275
+    }
+  ],
+  "bytes": 891191,
+  "gzipBytes": 285946,
+  "deferredFeatureChunks": [
+    "V1CustomerDashboard-BuxA1c2c.js",
+    "V1StaffWorkspace-CjskRzBd.js"
+  ]
+}
