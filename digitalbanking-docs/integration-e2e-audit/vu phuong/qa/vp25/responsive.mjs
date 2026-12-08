@@ -36,7 +36,7 @@ try {
   await page.getByRole("button", { name: "Xác minh OTP", exact: true }).click();
   await page.waitForURL("**/customer");
   await page.getByText("**** **** 0011", { exact: true }).first().waitFor();
-  await page.locator(".balance-value").first().waitFor();
+  await page.getByLabel("Số dư đang được che", { exact: true }).first().waitFor();
   await page.getByRole("status").filter({ hasText: "Đang tải dữ liệu" }).waitFor({ state: "hidden" });
   for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });

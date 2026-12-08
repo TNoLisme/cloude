@@ -85,6 +85,7 @@ try {
   await verifyRemainsAvailable(customer);
   await capture(customer.page, "01-resend-cooldown-verify-available");
   await verify(customer);
+  await customer.page.getByRole("button", { name: "Đăng xuất", exact: true }).waitFor({ state: "visible" });
   check("VP04 cooldown429 permits current OTP", { status: [202, 429, 200] });
 
   for (const width of [360, 768, 1440]) {

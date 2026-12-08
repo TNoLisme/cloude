@@ -175,7 +175,7 @@ try {
   const completed = await post(page, "/transfers", "Xác nhận chuyển tiền", 201);
   const { reference } = await completed.json();
   assert.match(reference, /^TXN[0-9]{8}[A-Z0-9]{8,20}$/);
-  await page.getByText("Mã giao dịch: " + reference, { exact: true }).waitFor();
+  await page.getByText(reference, { exact: true }).waitFor();
   await page.screenshot({ path: join(output, "terminal.png") });
   const before = snapshot(reference);
   assert.equal(before.financial.transfer.status, "COMPLETED");
