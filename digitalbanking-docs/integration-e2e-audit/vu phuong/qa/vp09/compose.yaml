@@ -1,0 +1,9 @@
+services:
+  backend:
+    image: ${VP09_JAVA_IMAGE:?Use a local Java21 image}
+    entrypoint: ["java", "-jar", "/vp09/app.jar"]
+    restart: "no"
+    volumes:
+      - ${VP09_JAR:?Build the current JAR}:/vp09/app.jar:ro
+    labels:
+      qa.task: VP-09

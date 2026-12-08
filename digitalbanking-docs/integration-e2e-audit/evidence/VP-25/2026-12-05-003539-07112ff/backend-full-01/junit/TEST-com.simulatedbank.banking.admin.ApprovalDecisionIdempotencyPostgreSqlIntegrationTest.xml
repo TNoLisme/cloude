@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" tests="11" skipped="0" failures="1" errors="0" timestamp="2026-12-04T17:37:29.066Z" hostname="MacBook-Pro-3.local" time="5.361" originalXmlSha256="560c0eed294f7fdab02c061680bd0c5521597febf428bf4c195aae47b9e70096">
+  <testcase name="limitApproveAppliesOnceAndRejectIsIdempotent()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.422">
+    <failure message="Redacted; see private Gradle diagnostic log" type="com.simulatedbank.banking.common.error.BankingBusinessException">	at app//com.simulatedbank.banking.limit.application.LimitPolicy.requireWithinPolicy(LimitPolicy.java:27)
+	at app//com.simulatedbank.banking.limit.application.LimitConfigMutationService.applyApprovedLimitChange(LimitConfigMutationService.java:142)
+	at java.base@21.0.1/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at app//org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at app//org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at app//org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at app//org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at app//org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at app//org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at app//org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at app//com.simulatedbank.banking.limit.application.LimitConfigMutationService$$SpringCGLIB$$0.applyApprovedLimitChange(&lt;generated&gt;)
+	at app//com.simulatedbank.banking.admin.application.ApprovalDecisionService.applyApprovedChange(ApprovalDecisionService.java:283)
+	at app//com.simulatedbank.banking.admin.application.ApprovalDecisionService.decideInTransaction(ApprovalDecisionService.java:220)
+	at app//com.simulatedbank.banking.admin.application.ApprovalDecisionService.lambda$decide$0(ApprovalDecisionService.java:181)
+	at app//org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at app//com.simulatedbank.banking.admin.application.ApprovalDecisionService.decide(ApprovalDecisionService.java:181)
+	at app//com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest.decideAs(ApprovalDecisionIdempotencyPostgreSqlIntegrationTest.java:469)
+	at app//com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest.limitApproveAppliesOnceAndRejectIsIdempotent(ApprovalDecisionIdempotencyPostgreSqlIntegrationTest.java:372)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="providerFailureRollsBackClaimAndTheSameKeyRetries()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.478" />
+  <testcase name="rejectReplayAndConflictWithoutProviderMutation()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.403" />
+  <testcase name="sameKeyIsScopedByApprovalResource()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.809" />
+  <testcase name="concurrentDifferentKeysOnlyOneApplies()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.803" />
+  <testcase name="durableInProgressRecordReturns409WithoutExecuting()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.016" />
+  <testcase name="concurrentSameKeyHasOneBusinessEffect()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.407" />
+  <testcase name="expiredRecordStillReplaysButPurgeDoesNotReopenATerminalApproval()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.411" />
+  <testcase name="c2AuditFailureRollsBackApprovalProviderAndChallengeConsumption()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.399" />
+  <testcase name="anotherCheckerCannotReplayTheStoredResponse()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.801" />
+  <testcase name="approveThenReplayConflictAndOneBusinessEffect()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.408" />
+  </testsuite>

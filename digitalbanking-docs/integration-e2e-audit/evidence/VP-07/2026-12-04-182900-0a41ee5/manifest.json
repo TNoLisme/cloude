@@ -1,0 +1,65 @@
+{
+  "sourceSha": "0a41ee545ad5defa80949572ff83f2c8e06b7366",
+  "productionCodeChanges": false,
+  "runtime": {
+    "project": "banking-qa-vp03-5f8132c9",
+    "sourceSha": "0a41ee545ad5defa80949572ff83f2c8e06b7366",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "68a6d9c2b49c57b6311a8db9d0794075a6cc46b9fed02a4beab7d78a6028a837",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    }
+  },
+  "imageId": "sha256:fe91b490ea17ac22e8126c1d6b5a94a836431c8dfdc71cae3840f879523f9d64",
+  "openapiVersion": "1.2.0",
+  "node": "v22.19.0",
+  "files": {
+    "digitalbanking-docs/openapi/digital-banking-v1.yaml": "f34f002983b58d431a37e5d08d9a8f1a63d654c5d4a05cde4d14c599e5348b58",
+    "digitalbanking-frontend/pnpm-lock.yaml": "d790e7358f1777c88ce2598ecb7565bd4fe79f273e309ccbfa134ba8a3857a6e",
+    "digitalbanking-frontend/src/features/transfers/v1/transfer-controller.test.ts": "5873ed65a0952fe8653c2cb9358ae01d07d360d25a45da2840756b62acda51c3",
+    "digitalbanking-backend/src/test/java/com/simulatedbank/banking/integration/TransferT0T1PostgreSqlIntegrationTest.java": "4e6a92f9cf8553ca262f0bd18d5635d13b464f59d68519ba1d6d5c98c85b57c6",
+    "digitalbanking-backend/src/test/java/com/simulatedbank/banking/integration/TransferT2PostgreSqlIntegrationTest.java": "0e27e72f721b8be77eca7732216eec8dc916f8b63a7cea943dda6f8f3db8f3df",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp07/browser.mjs": "9c357abad9e2e5add71f1518e7c6fb9c6554c5d9cd3624729c44f4c088346eb7"
+  },
+  "backendTotals": {
+    "tests": 117,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "checks": [
+    {
+      "name": "PostgreSQL selected suites",
+      "exit": 0,
+      "log": "backend-final.log"
+    },
+    {
+      "name": "pnpm check",
+      "exit": 0,
+      "log": "frontend-check.log"
+    },
+    {
+      "name": "FE focused (22 tests)",
+      "exit": 0,
+      "log": "frontend-focused.log"
+    },
+    {
+      "name": "Chrome browser-03",
+      "exit": 0,
+      "result": "browser-03/result.json"
+    },
+    {
+      "name": "Chrome browser-01",
+      "exit": 1,
+      "result": "browser-01/result.json"
+    },
+    {
+      "name": "Chrome browser-02",
+      "exit": 1,
+      "result": "browser-02/result.json"
+    }
+  ]
+}

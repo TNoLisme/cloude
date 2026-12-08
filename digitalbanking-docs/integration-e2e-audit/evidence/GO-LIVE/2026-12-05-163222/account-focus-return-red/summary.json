@@ -1,0 +1,14 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "src/features/approvals/v1/AccountStatusActions.test.tsx"
+  ],
+  "exitCode": 1,
+  "expected": "return focus to status proposal trigger after cancel from inside dialog",
+  "actual": "focus falls to body when conditional Modal unmounts",
+  "rawLogSha256": "c894ea9e9cf9f1d49536c9deb9addecf009bd4a0d66106e9fcb56227480683ba"
+}

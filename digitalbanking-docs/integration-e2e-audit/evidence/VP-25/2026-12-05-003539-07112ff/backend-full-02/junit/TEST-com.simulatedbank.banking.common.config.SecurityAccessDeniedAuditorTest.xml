@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:02:56.273Z" hostname="MacBook-Pro-3.local" time="0.128" originalXmlSha256="3d32039ec69869d26db161a2b617f44962509a4bcbaeb36f1b42f451541fd7d2">
+  <testcase name="writeFailureIsCountedWithoutDroppingTheDenial()" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.122" />
+  <testcase name="authenticatedDenialCarriesTrustedPrincipalTargetAndRequestTrace()" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.002" />
+  <testcase name="adminRoleProposalDenialAuditsTheApprovalRequestEntity()" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.001" />
+  <testcase name="adminApproveDenialKeepsTheApprovalIdentifier()" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.001" />
+  <testcase name="customerSelfLimitAndNonAdminResourcesKeepTheirCatalogEntity()" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.001" />
+  <testcase name="anonymousDenialIsNotAuditedAsAnAccessDenial()" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.001" />
+  </testsuite>

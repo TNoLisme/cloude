@@ -1,0 +1,129 @@
+{
+  "before": {
+    "audit": [],
+    "flyway": 26,
+    "ledger": [],
+    "outbox": [],
+    "accounts": [
+      {
+        "id": "1",
+        "last4": "0011",
+        "ledger": "49996543.22",
+        "status": "ACTIVE",
+        "currency": "VND",
+        "available": "49996543.22"
+      },
+      {
+        "id": "3",
+        "last4": "0013",
+        "ledger": "0.00",
+        "status": "ACTIVE",
+        "currency": "VND",
+        "available": "0.00"
+      }
+    ],
+    "movement": null,
+    "transfer": null,
+    "capturedAt": "2026-12-04T08:33:30.699073+00:00",
+    "idempotency": null,
+    "reservation": null,
+    "usageEffects": [],
+    "pairTransferCount": 0
+  },
+  "after": {
+    "audit": [
+      {
+        "action": "TRANSFER_CREATED",
+        "outcome": "SUCCESS",
+        "correlationId": "a6c6c413-d7e9-41ff-93fc-1c4dded60f80"
+      },
+      {
+        "action": "TRANSFER_COMPLETED",
+        "outcome": "SUCCESS",
+        "correlationId": "a6c6c413-d7e9-41ff-93fc-1c4dded60f80"
+      }
+    ],
+    "flyway": 26,
+    "ledger": [
+      {
+        "type": "DEBIT",
+        "amount": "2000.50",
+        "currency": "VND",
+        "sequence": 1,
+        "accountId": "1",
+        "balanceAfter": "49994542.72",
+        "correlationId": "a6c6c413-d7e9-41ff-93fc-1c4dded60f80"
+      },
+      {
+        "type": "CREDIT",
+        "amount": "2000.50",
+        "currency": "VND",
+        "sequence": 2,
+        "accountId": "3",
+        "balanceAfter": "2000.50",
+        "correlationId": "a6c6c413-d7e9-41ff-93fc-1c4dded60f80"
+      }
+    ],
+    "outbox": [
+      {
+        "status": "PENDING",
+        "channel": "SMS",
+        "outcome": "COMPLETED",
+        "reference": "TXN901379990D7QBTE56K20",
+        "accountMasked": "**** **** 0013",
+        "correlationId": "a6c6c413-d7e9-41ff-93fc-1c4dded60f80"
+      }
+    ],
+    "accounts": [
+      {
+        "id": "1",
+        "last4": "0011",
+        "ledger": "49994542.72",
+        "status": "ACTIVE",
+        "currency": "VND",
+        "available": "49994542.72"
+      },
+      {
+        "id": "3",
+        "last4": "0013",
+        "ledger": "2000.50",
+        "status": "ACTIVE",
+        "currency": "VND",
+        "available": "2000.50"
+      }
+    ],
+    "movement": {
+      "amount": "2000.50",
+      "currency": "VND",
+      "sourceAccountId": "1",
+      "destinationAccountId": "3"
+    },
+    "transfer": {
+      "id": "2",
+      "amount": "2000.50",
+      "status": "COMPLETED",
+      "currency": "VND",
+      "reference": "TXN901379990D7QBTE56K20",
+      "completedAt": "2026-12-04T08:33:32.667586+00:00",
+      "correlationId": "a6c6c413-d7e9-41ff-93fc-1c4dded60f80"
+    },
+    "capturedAt": "2026-12-04T08:33:33.134723+00:00",
+    "idempotency": {
+      "status": "COMPLETED",
+      "responseStatus": 201
+    },
+    "reservation": {
+      "state": "SETTLED",
+      "amount": "2000.50",
+      "effectCount": 1
+    },
+    "usageEffects": [
+      {
+        "count": 1,
+        "scope": "CUSTOMER",
+        "amount": "2000.50"
+      }
+    ],
+    "pairTransferCount": 1
+  }
+}

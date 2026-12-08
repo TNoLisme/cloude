@@ -89,6 +89,10 @@ public class CustomerEntity {
         return copyNullable(emailEncrypted);
     }
 
+    void activate() {
+        status = CustomerStatus.ACTIVE;
+    }
+
     CustomerStatus getStatus() {
         return status;
     }

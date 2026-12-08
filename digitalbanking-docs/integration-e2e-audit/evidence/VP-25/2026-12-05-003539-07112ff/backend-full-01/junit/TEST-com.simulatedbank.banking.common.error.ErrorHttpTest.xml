@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.error.ErrorHttpTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:39:34.223Z" hostname="MacBook-Pro-3.local" time="0.089" originalXmlSha256="2cc39e6b494b3bc2da069fe1f12c7ee1386f4fb2b3bdffb78fdee50858cc8c66">
+  <testcase name="mvcAuthenticationAuthorizationAndUnexpectedFailuresAreSafe(CapturedOutput)" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.011" />
+  <testcase name="frameworkFailuresHaveTheContractFormat(CapturedOutput)" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.037" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.008" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.002" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.002" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.002" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.003" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.001" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.002" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.002" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.002" />
+  <testcase name="successIsNotWrapped()" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.001" />
+  <testcase name="filterAndSecurityEntryPointsUseSharedWriter(CapturedOutput)" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.003" />
+  <testcase name="ownerClassificationWinsOverSqlCause(CapturedOutput)" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.008" />
+  </testsuite>

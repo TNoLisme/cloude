@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.LimitBusinessDateIT" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:36:06.232Z" hostname="MacBook-Pro-3.local" time="0.174" originalXmlSha256="1e6982bd73255a8bf998fa9673855dbb287b777fd443fd893ba7da5534033909">
+  <testcase name="transactionCrossingMidnightRetainsDateAndNextTransactionUsesNewDay()" classname="com.simulatedbank.banking.limit.LimitBusinessDateIT" time="0.068" />
+  <testcase name="realDatabaseTimeIsTransactionStartAndDoesNotAdvanceWithWallClock()" classname="com.simulatedbank.banking.limit.LimitBusinessDateIT" time="0.077" />
+  <testcase name="providerUsesConfiguredZoneRatherThanHardcodedVietnamOrJvmZone()" classname="com.simulatedbank.banking.limit.LimitBusinessDateIT" time="0.029" />
+  </testsuite>

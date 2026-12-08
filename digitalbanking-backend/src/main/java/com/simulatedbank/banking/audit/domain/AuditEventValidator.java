@@ -162,7 +162,7 @@ public final class AuditEventValidator {
             throw new IllegalArgumentException("Retention data class is not supported");
         }
         if ("APPROVAL_REQUEST".equals(entityType) && "requestType".equals(key)
-                && (!(value instanceof String requestType) || !Set.of("LIMIT_CHANGE", "ROLE_CHANGE", "RETENTION_HOLD", "RETENTION_POLICY_CHANGE").contains(requestType))) {
+                && (!(value instanceof String requestType) || !Set.of("LIMIT_CHANGE", "ROLE_CHANGE", "RETENTION_HOLD", "RETENTION_POLICY_CHANGE", "ACCOUNT_STATUS_CHANGE").contains(requestType))) {
             throw new IllegalArgumentException("Approval request type is not supported");
         }
         if (Set.of("amount", "availableBalance", "ledgerBalance", "perTransactionLimit", "dailyLimit").contains(key)

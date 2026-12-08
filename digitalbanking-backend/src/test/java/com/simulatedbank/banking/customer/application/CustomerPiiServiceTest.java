@@ -28,7 +28,7 @@ class CustomerPiiServiceTest {
     void setUp() {
         store = new InMemoryStore();
         protection = new CountingProtection(new CommonCustomerPiiProtectionAdapter(new PiiCryptoService(KEY)));
-        service = new CustomerPiiService(store, protection);
+        service = new CustomerPiiService(store, protection, CustomerActivationFixture.provider());
     }
 
     @Test
@@ -179,7 +179,7 @@ class CustomerPiiServiceTest {
             }
         };
 
-        CustomerPiiService failingService = new CustomerPiiService(store, failing);
+        CustomerPiiService failingService = new CustomerPiiService(store, failing, CustomerActivationFixture.provider());
         assertThatThrownBy(() -> failingService.create(
                 101, "Never Stored", "0900000123", "safe@example.com", CustomerStatus.ACTIVE))
                 .isInstanceOfSatisfying(BankingBusinessException.class, error -> {
@@ -260,6 +260,9 @@ class CustomerPiiServiceTest {
             rows.put(stored.customerId(), stored);
             return stored;
         }
+
+        @Override
+        public boolean activate(long customerId) { throw new UnsupportedOperationException("PII-only fixture"); }
 
         @Override
         public Optional<StoredCustomer> findById(long customerId) {

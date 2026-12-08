@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.application.IdempotencyRetentionTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:32:17.227Z" hostname="MacBook-Pro-3.local" time="0.001" originalXmlSha256="cadf464832ac0eb67710dc62c8b0d86c7eaecee20d033d73dbdbc1a53ebd4d1c">
+  <testcase name="nonterminalNeverEligibleEvenAfterExpiry()" classname="com.simulatedbank.banking.transfer.application.IdempotencyRetentionTest" time="0.0" />
+  <testcase name="terminalSnapshotCanExtendButNeverShortensInitialExpiry()" classname="com.simulatedbank.banking.transfer.application.IdempotencyRetentionTest" time="0.0" />
+  <testcase name="badConfigurationOrTimeFailsClosed()" classname="com.simulatedbank.banking.transfer.application.IdempotencyRetentionTest" time="0.001" />
+  </testsuite>

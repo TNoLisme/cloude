@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.application.TransferCreateServiceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:38:57.858Z" hostname="MacBook-Pro-3.local" time="0.002" originalXmlSha256="5d2d956ef28261d58e6fbbf749d0f9ad0fe3c36f1a08af2f6dd65736363586fb">
+  <testcase name="auditFailureFallsBackToMetricWithoutChangingDenyResponse()" classname="com.simulatedbank.banking.transfer.application.TransferCreateServiceTest" time="0.001" />
+  <testcase name="missingPermissionIsDeniedWithC3AndNeverOrchestrates()" classname="com.simulatedbank.banking.transfer.application.TransferCreateServiceTest" time="0.0" />
+  <testcase name="sourceNotOwnedOutcomeIsDeniedWithOwnershipC3()" classname="com.simulatedbank.banking.transfer.application.TransferCreateServiceTest" time="0.0" />
+  <testcase name="conflictEmitsIdempotencyConflictC3AndReturnsConflict()" classname="com.simulatedbank.banking.transfer.application.TransferCreateServiceTest" time="0.0" />
+  <testcase name="sessionWithoutCustomerIsDeniedEvenWithPermission()" classname="com.simulatedbank.banking.transfer.application.TransferCreateServiceTest" time="0.0" />
+  <testcase name="customerWithPermissionDelegatesAndReturnsCompletedWithoutSecurityAudit()" classname="com.simulatedbank.banking.transfer.application.TransferCreateServiceTest" time="0.0" />
+  <testcase name="nonSecurityBusinessOutcomesPassThroughWithoutAudit()" classname="com.simulatedbank.banking.transfer.application.TransferCreateServiceTest" time="0.0" />
+  </testsuite>

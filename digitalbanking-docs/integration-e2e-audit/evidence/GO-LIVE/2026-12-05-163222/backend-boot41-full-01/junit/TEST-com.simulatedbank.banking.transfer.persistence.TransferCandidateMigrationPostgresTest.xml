@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.persistence.TransferCandidateMigrationPostgresTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:25:33.660Z" hostname="MacBook-Pro-3.local" time="5.306" originalXmlSha256="aea25c3f6029310b83d554058742a03dc891c4eb5fc60f5c108a9babac6ec866">
+  <testcase name="rejectsInvalidValuesMissingReferencesAndRestrictedDeletes()" classname="com.simulatedbank.banking.transfer.persistence.TransferCandidateMigrationPostgresTest" time="0.354" />
+  <testcase name="terminalTtlSnapshotsMustBeCompleteAndNonterminalCannotSetThem()" classname="com.simulatedbank.banking.transfer.persistence.TransferCandidateMigrationPostgresTest" time="0.4" />
+  <testcase name="idempotencyLoserRollsBackTransferAndSideEffectBeforeReread()" classname="com.simulatedbank.banking.transfer.persistence.TransferCandidateMigrationPostgresTest" time="0.367" />
+  <testcase name="persistenceProxyMarksOuterTransactionRollbackOnlyOnCaughtKeyConflict()" classname="com.simulatedbank.banking.transfer.persistence.TransferCandidateMigrationPostgresTest" time="0.427" />
+  <testcase name="concurrentConditionalTerminalUpdatesHaveExactlyOneWinner()" classname="com.simulatedbank.banking.transfer.persistence.TransferCandidateMigrationPostgresTest" time="0.356" />
+  <testcase name="catalogContainsExpectedForeignKeysIndexesAndTrigger()" classname="com.simulatedbank.banking.transfer.persistence.TransferCandidateMigrationPostgresTest" time="0.434" />
+  <testcase name="terminalTransitionIsConditionalAndProtectedAgainstDirectSqlMutation()" classname="com.simulatedbank.banking.transfer.persistence.TransferCandidateMigrationPostgresTest" time="0.543" />
+  <testcase name="challengeIsUniqueWhenPresentAndReferenceIsUnique()" classname="com.simulatedbank.banking.transfer.persistence.TransferCandidateMigrationPostgresTest" time="0.364" />
+  <testcase name="missingProviderForeignKeysAndDuplicateTransferRecordAreRejected()" classname="com.simulatedbank.banking.transfer.persistence.TransferCandidateMigrationPostgresTest" time="0.45" />
+  <testcase name="candidateMigratesFromCleanAndFromV1WithSyntheticPredecessor()" classname="com.simulatedbank.banking.transfer.persistence.TransferCandidateMigrationPostgresTest" time="0.824" />
+  <testcase name="fencingAndRecoveryMetadataConstraintsRejectInvalidShapes()" classname="com.simulatedbank.banking.transfer.persistence.TransferCandidateMigrationPostgresTest" time="0.429" />
+  <testcase name="expiryAndTerminalTtlConstraintsRejectIncompleteRecords()" classname="com.simulatedbank.banking.transfer.persistence.TransferCandidateMigrationPostgresTest" time="0.355" />
+  </testsuite>

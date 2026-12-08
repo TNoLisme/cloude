@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" tests="24" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:09:43.121Z" hostname="MacBook-Pro-3.local" time="12.119" originalXmlSha256="40122a4752fbe1fc45ced31a46ddc87d7c63bc47f3ca805f0bcf438834805d0b">
+  <testcase name="concurrentDistinctKeysUseCustomerGuardAcrossAccountsAndRespectProjectedBoundary()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.474" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.683" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.658" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.587" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.598" />
+  <testcase name="expiredProofAfterLookupRollsBackUnderTheChallengeLock()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.609" />
+  <testcase name="auditFailuresRollBackIssueVerifyAndConsumedT1()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="1.116" />
+  <testcase name="reissueExpiresOldBindingAndUsesANewUuid()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.942" />
+  <testcase name="dispatchDoesNotHoldGuardAndRetryFindsConcurrentIntent()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.615" />
+  <testcase name="replayPrecedesCurrentEligibilityAndReturnsStored201And422AfterTtl()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.217" />
+  <testcase name="reservationSqlFailureRollsBackTransferAndKey()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.203" />
+  <testcase name="challengeAttachFailureRollsBackConsumptionAndAllT1Rows()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.586" />
+  <testcase name="httpAuthorizationOwnershipAndTtlBeforeHandoff()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.277" />
+  <testcase name="invalidTtlStopsIntentAndHigherTtlPersistsItsVersion()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.161" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.144" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.329" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.357" />
+  <testcase name="t0WaitsForDeliveryPersistsAuditAndVerifiedProofIsAttachedOnce()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.884" />
+  <testcase name="rejectedTimedOutAndLostSentCasStayQuarantinedAndReturn503()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.961" />
+  <testcase name="sameAndDifferentCustomerKeyRacesHandoffOnlyOnceAndConflictIsPrivate()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.417" />
+  <testcase name="duplicateVerifiedProofIsAnInvariantErrorRatherThanAnArbitrarySelection()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.554" />
+  <testcase name="lookupAndMissingLimitConfigurationFailClosed()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.189" />
+  <testcase name="pendingFromPreviousBusinessDateStillCountsUnderTheCustomerGuard()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.309" />
+  <testcase name="preflightRejectionRereadsAKeyThatCommittedDuringAccountResolution()" classname="com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest" time="0.239" />
+  </testsuite>

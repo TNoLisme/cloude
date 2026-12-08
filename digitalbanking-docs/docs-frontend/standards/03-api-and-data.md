@@ -22,6 +22,8 @@ Transport dùng chung đã tham chiếu type Problem v1 và kiểm bằng các e
 
 shared/api sở hữu base URL, credentials include, header CSRF/correlation, timeout, JSON/Problem Details, xử lý 204 và download stream. Feature gọi function theo operationId. Sinh types từ YAML hiện hành bằng công cụ được chốt tại ADR-001, file generated có quy trình regeneration/check trong CI.
 
+Mỗi HTTP response v1 có một `X-Correlation-ID`. Với replay terminal, header giữ trace của lần gọi hiện tại và body giữ correlation gốc đã lưu. UI có thể dùng hai mã này khi tra soát.
+
 Audit Export v1 theo DEC-INT-025 dùng nhánh `download` của shared API client. Phản hồi thành công phải là HTTP 200, đúng MIME và attachment. Adapter `exportAudit` kiểm tên file và phần mở rộng, FE dùng Blob tạm để giao file cho trình duyệt. Lỗi vẫn qua Problem/correlation/session callbacks. Tác vụ xuất chạy theo thao tác người dùng và tôn trọng `Retry-After` khi nhận 429.
 
 Mọi request có cancellation, bỏ qua kết quả response cũ sau khi user/filter/session đổi. Abort một request mutation chỉ hủy chờ phía browser, trạng thái server vẫn cần query lại. Timeout theo 07, giá trị hiện 10 giây cho API thường. API env và build contract theo local guide.

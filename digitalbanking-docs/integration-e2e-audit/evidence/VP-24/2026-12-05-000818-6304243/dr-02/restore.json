@@ -1,0 +1,32 @@
+{
+  "status": "FAIL",
+  "source": "banking-qa-vp24-476029d7",
+  "restore": "banking-qa-vp24-476029d7-restore",
+  "timeline": {
+    "backupStarted": "2026-12-04T17:20:31.675499+00:00",
+    "encryptedBackupCompleted": "2026-12-04T17:20:32.812543+00:00",
+    "faultInjected": "2026-12-04T17:20:35.551239+00:00",
+    "restoreDatabaseCompleted": "2026-12-04T17:20:45.555367+00:00"
+  },
+  "encryptedBackup": {
+    "bytes": 38072,
+    "format": "PG custom + GPG AES256",
+    "snapshotLowerBound": "2026-12-04 17:20:31.659346+00",
+    "sha256": "b561352683e2e4705df50508ade976393a6b7c00252b132eeb11f924c64b1ec8"
+  },
+  "faultDbTime": "2026-12-04 17:20:35.542252+00",
+  "lostMarkerReference": "TXN975054926B3629ZM4M1V",
+  "rpoUpperBoundSeconds": 3.883,
+  "sourceFault": {
+    "status": 503,
+    "code": "SERVICE_UNAVAILABLE",
+    "correlation": "dba1cf9b-4b0f-4819-8d34-c800bb65665e"
+  },
+  "financialSnapshotEqual": true,
+  "lostCommittedTransfers": 1,
+  "appendOnly": {
+    "audit_log:UPDATE": 3,
+    "audit_log:DELETE": 3,
+    "audit_log:TRUNCATE": 3
+  }
+}

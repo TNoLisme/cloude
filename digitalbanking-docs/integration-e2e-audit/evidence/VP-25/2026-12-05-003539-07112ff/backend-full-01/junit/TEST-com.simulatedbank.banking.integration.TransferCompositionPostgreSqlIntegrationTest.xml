@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.TransferCompositionPostgreSqlIntegrationTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:46:32.968Z" hostname="MacBook-Pro-3.local" time="0.023" originalXmlSha256="2b848be84183de4db859188bc799afbaf1cc8e66f0f36e6de087cf55f2515fdf">
+  <testcase name="enabledApplicationWiresOneLedgerProviderAndRetainsMandatoryTransaction()" classname="com.simulatedbank.banking.integration.TransferCompositionPostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="disabledCompositionDoesNotActivateTransferOrLedger()" classname="com.simulatedbank.banking.integration.TransferCompositionPostgreSqlIntegrationTest" time="0.008" />
+  </testsuite>

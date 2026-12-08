@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.IdentityApplicationRestartPostgreSqlIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:29:54.268Z" hostname="MacBook-Pro-3.local" time="2.738" originalXmlSha256="1356c12a7d8a55541b2a26cb4c8d15ef1163a4945a3ea10a26b0f0ebb2a1338c">
+  <testcase name="realIdentityBeansAndPersistentSecurityStateSurviveApplicationRestart()" classname="com.simulatedbank.banking.identity.IdentityApplicationRestartPostgreSqlIntegrationTest" time="2.738" />
+  </testsuite>

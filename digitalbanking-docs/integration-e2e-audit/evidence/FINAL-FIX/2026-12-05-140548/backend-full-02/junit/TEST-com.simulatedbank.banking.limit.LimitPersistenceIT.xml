@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.LimitPersistenceIT" tests="41" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:36:37.317Z" hostname="MacBook-Pro-3.local" time="2.657" originalXmlSha256="66d5d71c69958772204f1649f36f8175310e12b72568b7d5be820174af5eacce">
+  <testcase name="applicationRoleCanPersistAndReadButCannotHardDeleteHistory()" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.062" />
+  <testcase name="upgradeFromV1PreservesExistingSchemaAndInstallsLimitMigrations()" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.675" />
+  <testcase name="upgradeRejectsExistingNanWithoutChangingHistoryOrGuessingAMonetaryValue()" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.447" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.03" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.041" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.038" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.034" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.042" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.03" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.033" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.028" />
+  <testcase name="usageUniquenessDistinguishesNullScopeAccountAndDate()" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.053" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.038" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.037" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.037" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.032" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.032" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.033" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.032" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.035" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.042" />
+  <testcase name="[10] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.046" />
+  <testcase name="[11] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.037" />
+  <testcase name="[12] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.037" />
+  <testcase name="[13] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.041" />
+  <testcase name="[14] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.037" />
+  <testcase name="[15] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.03" />
+  <testcase name="[16] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.031" />
+  <testcase name="[17] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.03" />
+  <testcase name="[18] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.031" />
+  <testcase name="[19] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.036" />
+  <testcase name="[20] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.029" />
+  <testcase name="[21] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.029" />
+  <testcase name="[22] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.031" />
+  <testcase name="[23] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.032" />
+  <testcase name="[24] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.041" />
+  <testcase name="[25] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.043" />
+  <testcase name="[26] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.033" />
+  <testcase name="[27] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.038" />
+  <testcase name="activeUniquenessIsPerCustomerOrPerAccountAndHistoryIsRetained()" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.108" />
+  <testcase name="integratedMigrationCreatesLimitTablesWithDefaultsAndRealReferences()" classname="com.simulatedbank.banking.limit.LimitPersistenceIT" time="0.067" />
+  </testsuite>

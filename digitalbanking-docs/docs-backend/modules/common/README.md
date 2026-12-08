@@ -106,3 +106,9 @@ Lần runtime gần nhất trong [verification 08](report/BE-COM-IMP-08-verifica
 Mở đúng task/AC, đọc nguồn và dependency; chỉ thêm primitive có nhu cầu chung. Thiếu consumer thì ghi Blocked cùng owner/điều kiện tiếp tục. Khi code đổi, cập nhật TKCT/usage, chạy kiểm phù hợp, ghi verification rồi đồng bộ final report/tracker.
 
 Giữ nguyên revision, test counts và reviewer của report lịch sử. Sửa đường dẫn do tách TKCT phải giữ kết quả/artifact gốc. DOC-01/02 là hồ sơ thiết kế, không phải runtime evidence.
+
+
+GO-LIVE / Servlet6.1 error response: ProblemWriter serialize trước mutation; committed response giữ nguyên. Với response chưa commit, reset cả I/O selection để không gọi OutputStream sau Writer còn bị khóa; restore headers security/CORS/cookie, rồi ghi đúng status/UTF8/problem+json/content length/correlation. ErrorContractTest kiểm old buffer được bỏ, security/CORS/cookie còn nguyên và committed không rewrite. Public status/problem schema không đổi.
+
+
+GO-LIVE compatibility repairs: full migration run2508pass/10fail đã được phân loại (fixture health3, error response1, exact schema/RBAC oracles6). Repair02 đạt100/100 và architecture-final22/22; production ProblemWriter giữ header/CORS/cookie sau reset I/O, legacy audit whitelist thêm đúng ACCOUNT_STATUS_CHANGE. Account tests thêm ledger-only closure rejection và durable AUDIT_FAILURE attempt. Full frozen check còn chờ, không suy gate toàn bộ từ targeted.

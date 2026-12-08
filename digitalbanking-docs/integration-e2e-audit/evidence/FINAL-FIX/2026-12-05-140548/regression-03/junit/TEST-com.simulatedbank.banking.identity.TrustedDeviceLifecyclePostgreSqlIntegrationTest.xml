@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" tests="5" skipped="0" failures="1" errors="0" timestamp="2026-12-05T08:23:25.107Z" hostname="MacBook-Pro-3.local" time="1.19" originalXmlSha256="712959fb731507f37403e9bf9f7ed5267d91286303d2610a55b297cd6b9172e6">
+  <testcase name="recentMfaIsRequiredAndAuditFailureRollsBackCredentialAndConsumption()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="0.561" />
+  <testcase name="wrongOwnerOriginMissingUvAndExpiredCeremoniesFailClosed()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="0.157" />
+  <testcase name="realAttestationEnrollsOnceAndOwnerRevocationInvalidatesBoundSessions()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="0.182" />
+  <testcase name="anotherOwnerCannotReuseAnExistingCredentialId()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="0.148" />
+  <testcase name="trustExpiryBlocksNewNativeLoginWithoutRevokingTheIndependentSession()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="0.138">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest.trustExpiryBlocksNewNativeLoginWithoutRevokingTheIndependentSession(TrustedDeviceLifecyclePostgreSqlIntegrationTest.java:301)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  </testsuite>

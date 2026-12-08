@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.TransferLimitV20MigrationPostgreSqlIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:31:01.409Z" hostname="MacBook-Pro-3.local" time="0.675" originalXmlSha256="25c92de2f3c6beed254f8271f68b332f30c0b900e70dedae5595fdc798f00bcc">
+  <testcase name="upgradesV19WithoutChangingExistingChecksumsUsageOrTransferHistory()" classname="com.simulatedbank.banking.migration.TransferLimitV20MigrationPostgreSqlIntegrationTest" time="0.675" />
+  </testsuite>

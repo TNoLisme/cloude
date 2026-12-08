@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.recipient.RecipientResolvePostgreSqlIntegrationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:13:18.497Z" hostname="MacBook-Pro-3.local" time="0.352" originalXmlSha256="12da716ead22b7826213c8addb7c9159e38bd3f96998677c98da748ad9dbdf41">
+  <testcase name="missingLockedAndInactiveOwnerShareOnePublicError()" classname="com.simulatedbank.banking.recipient.RecipientResolvePostgreSqlIntegrationTest" time="0.081" />
+  <testcase name="deniesAnonymousStaffInvalidBodyAndMissingCookieCsrf()" classname="com.simulatedbank.banking.recipient.RecipientResolvePostgreSqlIntegrationTest" time="0.062" />
+  <testcase name="twoInstancesShareAtomicUserAndIpQuotasAndExpiredWindowsReset()" classname="com.simulatedbank.banking.recipient.RecipientResolvePostgreSqlIntegrationTest" time="0.059" />
+  <testcase name="exactLookupReturnsOnlyApprovedNameAndMaskedFieldsWithoutFinancialEffects(CapturedOutput)" classname="com.simulatedbank.banking.recipient.RecipientResolvePostgreSqlIntegrationTest" time="0.031" />
+  <testcase name="unavailableQuotaFailsClosedWithoutResolvingRecipient()" classname="com.simulatedbank.banking.recipient.RecipientResolvePostgreSqlIntegrationTest" time="0.022" />
+  <testcase name="userLimitIncludesUnsuccessfulLookupAndDoesNotTrustForwardedIp()" classname="com.simulatedbank.banking.recipient.RecipientResolvePostgreSqlIntegrationTest" time="0.095" />
+  </testsuite>

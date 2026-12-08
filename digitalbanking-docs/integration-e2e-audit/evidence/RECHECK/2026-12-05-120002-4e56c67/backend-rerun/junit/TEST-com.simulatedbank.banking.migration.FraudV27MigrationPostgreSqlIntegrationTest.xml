@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.FraudV27MigrationPostgreSqlIntegrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:30:43.032Z" hostname="MacBook-Pro-3.local" time="1.661" originalXmlSha256="691cb0ed909400e6e7ae78506cbebe76d245bc5148e5a305a24c679d28b291c7">
+  <testcase name="freshInstallHasExactlyOneDefaultAndDoesNotChangeFrequency()" classname="com.simulatedbank.banking.migration.FraudV27MigrationPostgreSqlIntegrationTest" time="0.481" />
+  <testcase name="upgradeKeepsEarlierChecksumsAndV1ForeignKey()" classname="com.simulatedbank.banking.migration.FraudV27MigrationPostgreSqlIntegrationTest" time="0.647" />
+  <testcase name="preservesAnOperatorManagedLargeValueRule()" classname="com.simulatedbank.banking.migration.FraudV27MigrationPostgreSqlIntegrationTest" time="0.532" />
+  </testsuite>

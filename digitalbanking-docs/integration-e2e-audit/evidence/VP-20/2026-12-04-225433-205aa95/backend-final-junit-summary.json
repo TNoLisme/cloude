@@ -1,0 +1,533 @@
+{
+  "counts": {
+    "tests": 106,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "applicationMustNotDependOnOutboundAdapters",
+          "seconds": 4.913
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.024
+        },
+        {
+          "name": "externalModulesMustNotImportAuditInternals",
+          "seconds": 0.468
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "commonMustNotDependOnBusinessModules",
+          "seconds": 0.075
+        },
+        {
+          "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+          "seconds": 0.006
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.011
+        },
+        {
+          "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+          "seconds": 0.013
+        },
+        {
+          "name": "modulesMustBeFreeOfCycles",
+          "seconds": 0.368
+        },
+        {
+          "name": "customerApiMustNotExposeEntitiesOrInternals",
+          "seconds": 0.003
+        },
+        {
+          "name": "customerInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.101
+        },
+        {
+          "name": "customerMustNotReachCrossModuleInternals",
+          "seconds": 0.009
+        },
+        {
+          "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.009
+        },
+        {
+          "name": "accountApiMustDependOnJdkOrCommonOnly",
+          "seconds": 0.002
+        },
+        {
+          "name": "accountInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.086
+        },
+        {
+          "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.004
+        },
+        {
+          "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+          "seconds": 0.016
+        },
+        {
+          "name": "customerApiMustNotCarryTextualPiiFields",
+          "seconds": 0.008
+        },
+        {
+          "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+          "seconds": 0.017
+        },
+        {
+          "name": "adminInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.068
+        },
+        {
+          "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+          "seconds": 0.001
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "workflowEventKeepsOnlyBoundedKeys()",
+          "seconds": 0.153
+        },
+        {
+          "name": "nonCatalogActionAndEntityAreDropped()",
+          "seconds": 0.003
+        },
+        {
+          "name": "smsFailureEventsKeepOnlyBoundedDeliveryFacts()",
+          "seconds": 0.017
+        },
+        {
+          "name": "writeFailureFactKeepsOnlyBoundedFailureFields()",
+          "seconds": 0.003
+        },
+        {
+          "name": "adminAuditFactIsSerializedWithAllowlistedFieldsOnly()",
+          "seconds": 0.004
+        },
+        {
+          "name": "workflowUnboundedOrSecretLookingValuesAreDropped()",
+          "seconds": 0.003
+        },
+        {
+          "name": "workflowLoggerWithAnotherMessageStaysGeneric()",
+          "seconds": 0.002
+        },
+        {
+          "name": "nonAuditLoggerNeverEmitsKeyValuesOrRawMessage()",
+          "seconds": 0.003
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.adapter.out.persistence.NotificationJpaRepositoryIT",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "JPA Entity correctly persists and maps JSONB, enums, timestamps, and lease fields on PostgreSQL",
+          "seconds": 1.928
+        },
+        {
+          "name": "JPA query methods findByCustomerId, findByTransferId, and countByStatusIn operate correctly",
+          "seconds": 0.109
+        },
+        {
+          "name": "JPA entity persists nullable fields and respects transaction rollback",
+          "seconds": 0.02
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.adapter.out.persistence.NotificationMapperTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "MapStruct maps between NotificationEntity and NotificationItem bidirectionally",
+          "seconds": 0.003
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.application.NotificationConfigurationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "1. In default profile without explicit opt-in, simulator gateway and worker are NOT registered (fail-closed)",
+          "seconds": 0.737
+        },
+        {
+          "name": "An existing delivery port wins over the simulator profile",
+          "seconds": 0.062
+        },
+        {
+          "name": "3. Explicit simulator profile opt-in registers simulator gateway and activates worker with isSimulator=true",
+          "seconds": 0.034
+        },
+        {
+          "name": "A direct delivery port provider creates a worker without a simulator",
+          "seconds": 0.029
+        },
+        {
+          "name": "4. Explicit property opt-in registers simulator gateway and activates worker with isSimulator=true",
+          "seconds": 0.021
+        },
+        {
+          "name": "An existing delivery port wins over the simulator property",
+          "seconds": 0.021
+        },
+        {
+          "name": "2. In explicit prod profile without real gateway, simulator and worker are NOT registered",
+          "seconds": 0.019
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.application.NotificationContextHandoffTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "explicitHandoffBindsAndClearsContextOnWorkerThread()",
+          "seconds": 0.008
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.application.NotificationOutboxMetricsTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "recordsOnlyFixedCardinalitySafeOutboxMetrics()",
+          "seconds": 0.018
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "4. Expired or reclaimed workers cannot send or mark completion",
+          "seconds": 1.557
+        },
+        {
+          "name": "3. Lease expiry allows reclaim by another worker",
+          "seconds": 0.024
+        },
+        {
+          "name": "1. T2 rollback leaves zero notification rows",
+          "seconds": 0.016
+        },
+        {
+          "name": "13. Repeated worker crash and lease expiry exceeding maxAttempts marks row FAILED and stops re-delivery",
+          "seconds": 0.044
+        },
+        {
+          "name": "6. Gateway failure schedules retry with safe failure code",
+          "seconds": 0.023
+        },
+        {
+          "name": "14. deliverItem rejects invocation when caller transaction is active and holding database lock",
+          "seconds": 0.035
+        },
+        {
+          "name": "11. No OTP plaintext or raw credentials in payload, log or DB",
+          "seconds": 0.017
+        },
+        {
+          "name": "8. Success then crash before SENT can duplicate; proves at-least-once duplicate window",
+          "seconds": 0.029
+        },
+        {
+          "name": "10. No transfer or ledger mutation on T3 failure",
+          "seconds": 0.025
+        },
+        {
+          "name": "5. Gateway success marks SENT with sent_at and clears lease",
+          "seconds": 0.022
+        },
+        {
+          "name": "7. Retry reaches FAILED at configured max attempts",
+          "seconds": 0.044
+        },
+        {
+          "name": "9. Batch bound is strictly respected",
+          "seconds": 0.038
+        },
+        {
+          "name": "2. Two PostgreSQL connections cannot claim same active row (FOR UPDATE SKIP LOCKED)",
+          "seconds": 0.027
+        },
+        {
+          "name": "Worker records fixed-cardinality delivery metrics",
+          "seconds": 0.03
+        },
+        {
+          "name": "12. Worker rejects invocation from an active caller transaction",
+          "seconds": 0.027
+        },
+        {
+          "name": "Worker delivery does not inherit request context from caller thread",
+          "seconds": 0.025
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.domain.NotificationPayloadValidatorTest",
+      "tests": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "rejectsSensitiveTopLevelTemplateCode()",
+          "seconds": 0.001
+        },
+        {
+          "name": "Negative fee is rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "Invalid types for specific fields (amount, currency) are rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "Notice payloadMasked is unmodifiable and prevents direct modification",
+          "seconds": 0.001
+        },
+        {
+          "name": "Nested structures (maps, lists) in payload values are rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "[1] account=123456789012*",
+          "seconds": 0.008
+        },
+        {
+          "name": "[2] account=*123456789012",
+          "seconds": 0.001
+        },
+        {
+          "name": "[3] account=1234 5678 9012*",
+          "seconds": 0.0
+        },
+        {
+          "name": "Arbitrary unapproved free-text keys are rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "[1] email=customer@example.com",
+          "seconds": 0.001
+        },
+        {
+          "name": "[2] email=test.user@bank.com",
+          "seconds": 0.0
+        },
+        {
+          "name": "[1] phone=+84912345678",
+          "seconds": 0.001
+        },
+        {
+          "name": "[2] phone=0912345678",
+          "seconds": 0.0
+        },
+        {
+          "name": "[3] phone=84901234567",
+          "seconds": 0.001
+        },
+        {
+          "name": "Valid transfer notice with masked fields passes validation",
+          "seconds": 0.001
+        },
+        {
+          "name": "Negative or zero amount is rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "[1] fullAccount=123456789012",
+          "seconds": 0.001
+        },
+        {
+          "name": "[2] fullAccount=0123456789",
+          "seconds": 0.001
+        },
+        {
+          "name": "[3] fullAccount=9876543210123456",
+          "seconds": 0.001
+        },
+        {
+          "name": "[4] fullAccount=1234 5678 9012",
+          "seconds": 0.001
+        },
+        {
+          "name": "[5] fullAccount=1234-5678-9012",
+          "seconds": 0.001
+        },
+        {
+          "name": "[6] fullAccount=9876 5432 1012 3456",
+          "seconds": 0.001
+        },
+        {
+          "name": "[1] sensitiveKey=otp",
+          "seconds": 0.001
+        },
+        {
+          "name": "[2] sensitiveKey=password",
+          "seconds": 0.001
+        },
+        {
+          "name": "[3] sensitiveKey=pin",
+          "seconds": 0.001
+        },
+        {
+          "name": "[4] sensitiveKey=token",
+          "seconds": 0.0
+        },
+        {
+          "name": "[5] sensitiveKey=secret",
+          "seconds": 0.001
+        },
+        {
+          "name": "[6] sensitiveKey=session",
+          "seconds": 0.0
+        },
+        {
+          "name": "[7] sensitiveKey=authorization",
+          "seconds": 0.001
+        },
+        {
+          "name": "Email embedded with prefix or suffix in payload values is rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "Invalid outcome, channel, or transferId in payload is rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "Null or blank correlationId is rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "Null channel or templateCode is rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "rejectsAccountLikeValuesInReferenceAndTemplateFields()",
+          "seconds": 0.001
+        },
+        {
+          "name": "rejectsNonVndNonFiniteAndInvalidTimeValues()",
+          "seconds": 0.001
+        },
+        {
+          "name": "Phone embedded with prefix or suffix in payload values is rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "[1] currency=USD",
+          "seconds": 0.001
+        },
+        {
+          "name": "[2] currency=EUR",
+          "seconds": 0.001
+        },
+        {
+          "name": "[3] currency=vnd",
+          "seconds": 0.0
+        },
+        {
+          "name": "[4] currency= VND ",
+          "seconds": 0.001
+        },
+        {
+          "name": "[5] currency=JPY",
+          "seconds": 0.0
+        },
+        {
+          "name": "Caller mutation of payload map after TransferNotice construction cannot alter enqueued notice",
+          "seconds": 0.0
+        },
+        {
+          "name": "Zero or negative customerId is rejected",
+          "seconds": 0.001
+        },
+        {
+          "name": "Null customerId is rejected",
+          "seconds": 0.001
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.notification.domain.NotificationRetryPolicyTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "Initial retry calculates backoff deterministically",
+          "seconds": 0.001
+        },
+        {
+          "name": "Next status becomes FAILED when retry count reaches or exceeds max attempts",
+          "seconds": 0.001
+        },
+        {
+          "name": "Safe internal failure codes do not expose provider details",
+          "seconds": 0.0
+        }
+      ]
+    }
+  ]
+}

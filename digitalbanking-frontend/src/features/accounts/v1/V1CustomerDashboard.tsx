@@ -1,19 +1,17 @@
-import { Alert, Button, Descriptions, Spin, Tag } from "antd";
+import type { ReactNode } from "react";
+import { Alert, Button, Descriptions, Spin } from "antd";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useMatch, useNavigate } from "react-router-dom";
 import { Brand, Heading, Panel, date } from "../../../components/shared";
 import { Icon, Illustration } from "../../../components/icons";
-import { formatMoney } from "../../../shared/lib/money";
 import { ApiError } from "../../../shared/api/client";
 import type { AuthResponse } from "../../../shared/auth/contracts";
 import {
   CustomerAccountCard,
   CustomerProfilePanel,
 } from "../v2/CustomerPanels";
-import type {
-  createV1CustomerReadApi,
-  V1AccountDetail,
-} from "./customer-read-api";
+import type { createV1CustomerReadApi } from "./customer-read-api";
+import { AccountDetail } from "./AccountDetail";
 import type { createV1HistoryReadApi } from "../../history/v1/history-read-api";
 import type { createV1LimitsReadApi } from "../../limits/v1/limits-read-api";
 import { HistoryView } from "../../history/v2/HistoryView";
@@ -49,46 +47,6 @@ function ReadProblem({ error, retry }: { error: unknown; retry: () => void }) {
   );
 }
 
-function AccountDetail({ account }: { account: V1AccountDetail }) {
-  const status =
-    account.status === "ACTIVE"
-      ? "Đang hoạt động"
-      : account.status === "LOCKED"
-        ? "Đã khóa"
-        : account.status === "CLOSED"
-          ? "Đã đóng"
-          : "Trạng thái chưa hỗ trợ";
-  return (
-    <Panel narrow title="Tài khoản VND">
-      <p className="balance-value">{formatMoney(account.availableBalance)}</p>
-      <Descriptions
-        column={1}
-        colon={false}
-        items={[
-          {
-            key: "owner",
-            label: "Mã khách hàng",
-            children: account.owner.customerId,
-          },
-          {
-            key: "number",
-            label: "Số tài khoản",
-            children: account.accountNumberMasked,
-          },
-          { key: "currency", label: "Loại tiền", children: account.currency },
-          { key: "status", label: "Trạng thái", children: <Tag>{status}</Tag> },
-          {
-            key: "created",
-            label: "Ngày mở",
-            children: date(account.createdAt),
-          },
-          { key: "asof", label: "Cập nhật", children: date(account.asOf) },
-        ]}
-      />
-    </Panel>
-  );
-}
-
 export function V1CustomerDashboard({
   auth,
   reader,
@@ -96,6 +54,7 @@ export function V1CustomerDashboard({
   limits,
   logout,
   ending,
+  securityTools,
 }: {
   auth: AuthResponse;
   reader: Reader;
@@ -103,6 +62,7 @@ export function V1CustomerDashboard({
   limits: ReturnType<typeof createV1LimitsReadApi>;
   logout: () => Promise<void>;
   ending: boolean;
+  securityTools?: ReactNode;
 }) {
   const location = useLocation();
   const navigate = useNavigate();
@@ -136,7 +96,7 @@ export function V1CustomerDashboard({
   const accounts = useQuery({
     queryKey: [...scope, "accounts"],
     queryFn: ({ signal }) => reader.accounts(signal),
-    enabled: view === "accounts",
+    enabled: view === "accounts" || view === "profile",
     retry: false,
     staleTime: 0,
   });
@@ -237,6 +197,7 @@ export function V1CustomerDashboard({
             <strong>{auth.user.displayName}</strong>
           </div>
           <div className={styles.topActions}>
+            {securityTools}
             <Button
               disabled={ending}
               loading={ending}

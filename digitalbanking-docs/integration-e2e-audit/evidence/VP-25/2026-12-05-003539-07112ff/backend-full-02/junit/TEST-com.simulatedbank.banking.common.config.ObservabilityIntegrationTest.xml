@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.ObservabilityIntegrationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:02:48.677Z" hostname="MacBook-Pro-3.local" time="7.507" originalXmlSha256="8afd66c339d48fb6d5a323e9e1872c16376040e865085beb2580ac3f6c9502d4">
+  <testcase name="realLogsCoverSuccessValidationSecurityAndServerErrorWithoutLeaks(CapturedOutput)" classname="com.simulatedbank.banking.common.config.ObservabilityIntegrationTest" time="0.592" />
+  <testcase name="invalidCorrelationAndSensitiveUnknownPathsNeverEnterLogs(CapturedOutput)" classname="com.simulatedbank.banking.common.config.ObservabilityIntegrationTest" time="0.112" />
+  <testcase name="asyncAndConcurrentRequestsKeepOneCompletionAndDistinctRequestIds(CapturedOutput)" classname="com.simulatedbank.banking.common.config.ObservabilityIntegrationTest" time="0.131" />
+  <testcase name="realHttpMetricsCountLatencyErrorsAndUseBoundedLabels(CapturedOutput)" classname="com.simulatedbank.banking.common.config.ObservabilityIntegrationTest" time="0.288" />
+  <testcase name="healthAndOperationalEndpointsEnforceRolesAndHideDetails()" classname="com.simulatedbank.banking.common.config.ObservabilityIntegrationTest" time="0.069" />
+  <testcase name="stoppedPostgresReturnsSafe503HealthResponseAndPublicDownProbe(CapturedOutput)" classname="com.simulatedbank.banking.common.config.ObservabilityIntegrationTest" time="6.314" />
+  </testsuite>

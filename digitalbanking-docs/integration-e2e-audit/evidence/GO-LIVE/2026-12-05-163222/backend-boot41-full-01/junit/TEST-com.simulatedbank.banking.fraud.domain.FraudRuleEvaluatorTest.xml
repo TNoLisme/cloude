@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:14:25.567Z" hostname="MacBook-Pro-3.local" time="0.014" originalXmlSha256="8ee4a880e5beb2631bf83be430d22da2c99633032d7221c96b9ab52cdae554a2">
+  <testcase name="5. Effective-from and effective-to boundary checks" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.003" />
+  <testcase name="2. Large-value equal to threshold matches (amount &gt;= threshold)" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.001" />
+  <testcase name="GREATER_OR_EQUAL fixture: count=&quot;2&quot;, threshold=3, expectedMatch=&quot;false&quot;" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.002" />
+  <testcase name="GREATER_OR_EQUAL fixture: count=&quot;3&quot;, threshold=3, expectedMatch=&quot;true&quot;" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.0" />
+  <testcase name="GREATER_OR_EQUAL fixture: count=&quot;4&quot;, threshold=3, expectedMatch=&quot;true&quot;" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.0" />
+  <testcase name="9. High-frequency replay exclusion fixture suppresses trigger" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.0" />
+  <testcase name="10. Matched-value allowlist strictly validates fields and rejects PII" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.0" />
+  <testcase name="11. Input snapshot is immutable and deterministic across runs" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.001" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.001" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.0" />
+  <testcase name="GREATER_THAN fixture: count=&quot;4&quot;, threshold=5, expectedMatch=&quot;false&quot;" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.0" />
+  <testcase name="GREATER_THAN fixture: count=&quot;5&quot;, threshold=5, expectedMatch=&quot;false&quot;" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.0" />
+  <testcase name="GREATER_THAN fixture: count=&quot;6&quot;, threshold=5, expectedMatch=&quot;true&quot;" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.001" />
+  <testcase name="3. Large-value above threshold matches" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.0" />
+  <testcase name="4. Disabled rule does not evaluate" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.0" />
+  <testcase name="1. Large-value below threshold does not match" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.0" />
+  <testcase name="6. Active rule version selection when multiple versions exist" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.0" />
+  <testcase name="12. Invalid rule config fails validation" classname="com.simulatedbank.banking.fraud.domain.FraudRuleEvaluatorTest" time="0.001" />
+  </testsuite>

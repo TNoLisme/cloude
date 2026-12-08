@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" tests="8" skipped="0" failures="1" errors="0" timestamp="2026-12-05T10:01:27.346Z" hostname="MacBook-Pro-3.local" time="2.158" originalXmlSha256="7eb05508b3c12d41e0e51eb562fdf8ab51aa0d7f7568820b5e002f766df26902">
+  <testcase name="SEC-01: disabled, expired and revoked sessions are rejected with 401" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.718" />
+  <testcase name="SEC-01: a checker without ROLE_MANAGE cannot approve a role change and changes nothing" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.168" />
+  <testcase name="SEC-01: a CUSTOMER actor is denied every Admin route with 403 and a C3 fact" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.179" />
+  <testcase name="SEC-01: missing or unverifiable credentials are 401, never 403 or 200" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.027" />
+  <testcase name="SEC-01: a maker cannot propose a role change for themselves" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.081" />
+  <testcase name="SEC-01: forged role/user headers and body claims never escalate an actor" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.291" />
+  <testcase name="SEC-01: AUDITOR keeps only its approved read permissions" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.085">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest.auditorKeepsOnlyApprovedPermissions(AdminSecurityMatrixPostgreSqlIntegrationTest.java:236)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="SEC-01: a maker cannot approve their own request even with the CHECKER privilege" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.603" />
+  </testsuite>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.customer.adapter.out.CustomerQueryPostgreSqlIntegrationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:22:05.062Z" hostname="MacBook-Pro-3.local" time="0.111" originalXmlSha256="676c67afadd81a1b9d29e3f1a88dc3ec84f7cf1ef9e1fe5bcd4b81a71fcd104b">
+  <testcase name="resolvesPersistedUserIdMappingThroughPublicApiBean()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerQueryPostgreSqlIntegrationTest" time="0.022" />
+  <testcase name="missingMappingReturnsEmptyForUnknownUserAndUserWithoutCustomerRow()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerQueryPostgreSqlIntegrationTest" time="0.02" />
+  <testcase name="readOnlyLookupNeverWritesOrMutatesPersistedState()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerQueryPostgreSqlIntegrationTest" time="0.019" />
+  <testcase name="resolvesCustomerIdToTheSamePersistedMinimalSnapshot()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerQueryPostgreSqlIntegrationTest" time="0.017" />
+  <testcase name="rejectsInvalidUserIdWithValidationError()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerQueryPostgreSqlIntegrationTest" time="0.006" />
+  <testcase name="inactiveCustomerIsReturnedWithItsStatusInsteadOfBeingHidden()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerQueryPostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="neverLeaksAnotherCustomersMapping()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerQueryPostgreSqlIntegrationTest" time="0.015" />
+  </testsuite>

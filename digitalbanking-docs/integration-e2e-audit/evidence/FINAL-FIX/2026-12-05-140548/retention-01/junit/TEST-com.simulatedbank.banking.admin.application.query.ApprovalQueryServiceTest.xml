@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" tests="10" skipped="0" failures="1" errors="0" timestamp="2026-12-05T07:54:54.187Z" hostname="MacBook-Pro-3.local" time="0.038" originalXmlSha256="bf878a5413271dbfe7cca599f1bd9ee24ee35501586e362e07adf78bd4e314e7">
+  <testcase name="timeWindowMustBeOrderedAndAtMost366Days()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.004" />
+  <testcase name="actorVisibilityIsCarriedIntoTheQueryAndCannotBeDropped()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.005" />
+  <testcase name="defaultsUseDocumentedWindowPageAndSort()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.004" />
+  <testcase name="fromDefaultsRelativeToExplicitTo()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.001" />
+  <testcase name="onlyRequestTypesOpenInTheApiAreAccepted()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.014">
+    <failure message="Redacted; see private Gradle diagnostic log" type="java.lang.AssertionError">	at com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest.assertValidationRejected(ApprovalQueryServiceTest.java:173)
+	at com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest.onlyRequestTypesOpenInTheApiAreAccepted(ApprovalQueryServiceTest.java:130)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="identifierFiltersMustBePositive()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.001" />
+  <testcase name="pageAndSizeMustStayInsideDocumentedBounds()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.001" />
+  <testcase name="explicitFiltersPageAndAscendingSortArePassedThrough()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.001" />
+  <testcase name="blankSortFallsBackToDefaultButMalformedOrUnknownSortIsRejected()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.001" />
+  <testcase name="detailRejectsInvalidIdAndReturnsReaderResult()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.004" />
+  </testsuite>

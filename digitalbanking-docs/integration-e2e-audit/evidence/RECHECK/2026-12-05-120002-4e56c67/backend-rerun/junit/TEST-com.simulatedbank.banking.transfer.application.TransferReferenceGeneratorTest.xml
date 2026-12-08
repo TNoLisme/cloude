@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.application.TransferReferenceGeneratorTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:32:17.280Z" hostname="MacBook-Pro-3.local" time="0.007" originalXmlSha256="f2570445bd441c28564742056d9f838cebebf1d78d1870337a9e2e27a0bc645c">
+  <testcase name="referencesAreDistinctAcrossGenerations()" classname="com.simulatedbank.banking.transfer.application.TransferReferenceGeneratorTest" time="0.005" />
+  <testcase name="generatedReferenceMatchesTheProposedFormatAndIdentityLengthBound()" classname="com.simulatedbank.banking.transfer.application.TransferReferenceGeneratorTest" time="0.001" />
+  <testcase name="injectedRandomSourceIsUsedSoGenerationIsReproducible()" classname="com.simulatedbank.banking.transfer.application.TransferReferenceGeneratorTest" time="0.001" />
+  </testsuite>

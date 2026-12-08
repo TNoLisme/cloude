@@ -1,0 +1,360 @@
+{
+  "counts": {
+    "tests": 74,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "applicationMustNotDependOnOutboundAdapters",
+          "seconds": 4.457
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.018
+        },
+        {
+          "name": "externalModulesMustNotImportAuditInternals",
+          "seconds": 0.478
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "commonMustNotDependOnBusinessModules",
+          "seconds": 0.085
+        },
+        {
+          "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+          "seconds": 0.006
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.007
+        },
+        {
+          "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+          "seconds": 0.011
+        },
+        {
+          "name": "modulesMustBeFreeOfCycles",
+          "seconds": 0.361
+        },
+        {
+          "name": "customerApiMustNotExposeEntitiesOrInternals",
+          "seconds": 0.003
+        },
+        {
+          "name": "customerInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.072
+        },
+        {
+          "name": "customerMustNotReachCrossModuleInternals",
+          "seconds": 0.009
+        },
+        {
+          "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.006
+        },
+        {
+          "name": "accountApiMustDependOnJdkOrCommonOnly",
+          "seconds": 0.002
+        },
+        {
+          "name": "accountInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.067
+        },
+        {
+          "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.003
+        },
+        {
+          "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+          "seconds": 0.014
+        },
+        {
+          "name": "customerApiMustNotCarryTextualPiiFields",
+          "seconds": 0.007
+        },
+        {
+          "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+          "seconds": 0.025
+        },
+        {
+          "name": "adminInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.076
+        },
+        {
+          "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+          "seconds": 0.003
+        },
+        {
+          "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+          "seconds": 0.001
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "C2 record is inserted in the caller transaction with the fixed genesis hash vector",
+          "seconds": 1.02
+        },
+        {
+          "name": "C2 insert rolls back together with the caller transaction",
+          "seconds": 0.068
+        },
+        {
+          "name": "C3 record commits in its own transaction even after the caller transaction fails",
+          "seconds": 0.089
+        },
+        {
+          "name": "recordInTransaction without a caller transaction fails before any insert",
+          "seconds": 0.033
+        },
+        {
+          "name": "append-only triggers reject UPDATE, DELETE and TRUNCATE",
+          "seconds": 0.084
+        },
+        {
+          "name": "the writer does not deduplicate identical events",
+          "seconds": 0.07
+        },
+        {
+          "name": "concurrent writers produce one unbroken chain ordered by audit_id",
+          "seconds": 0.252
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.audit.application.AuditDetailProjectionTest",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "rejectsIntegerExceedingSafeIntegerOrLong()",
+          "seconds": 0.013
+        },
+        {
+          "name": "rejectsUnknownEntityType()",
+          "seconds": 0.001
+        },
+        {
+          "name": "controlCharactersInValuesFailClosed()",
+          "seconds": 0.001
+        },
+        {
+          "name": "rejectsFloatingPointNumbersOrScientificNotation()",
+          "seconds": 0.002
+        },
+        {
+          "name": "enforcesNestingDepthBound()",
+          "seconds": 0.001
+        },
+        {
+          "name": "rejectsNestedObjectsOnEntitiesWithoutDefinedNestedSchema()",
+          "seconds": 0.001
+        },
+        {
+          "name": "rejectsUnallowlistedNestedFieldsInFraudMatchedValue()",
+          "seconds": 0.001
+        },
+        {
+          "name": "preservesExactSafeIntegerAndStringValues()",
+          "seconds": 0.008
+        },
+        {
+          "name": "unallowlistedRootFieldFailsClosedWithoutEchoingValue()",
+          "seconds": 0.001
+        },
+        {
+          "name": "supportsBoundedAppUserRoleCodesUpTo512Elements()",
+          "seconds": 0.011
+        },
+        {
+          "name": "rejectsInvalidTypesInFraudMatchedValue()",
+          "seconds": 0.003
+        },
+        {
+          "name": "secretInUserAgentFailsClosedWithoutEchoingInput()",
+          "seconds": 0.002
+        },
+        {
+          "name": "projectsValidTransferSnapshotPreservingExactValuesWithoutMutatingDecimals()",
+          "seconds": 0.001
+        },
+        {
+          "name": "unallowlistedFieldInClientInfoFailsClosed()",
+          "seconds": 0.001
+        },
+        {
+          "name": "snapshotNear32KiBBoundIsAcceptedByWriterAndReadableByReader()",
+          "seconds": 0.034
+        },
+        {
+          "name": "enforcesAllowlistForAccountEntity()",
+          "seconds": 0.002
+        },
+        {
+          "name": "rejectsMoneyExpressedAsJsonNumber()",
+          "seconds": 0.003
+        },
+        {
+          "name": "allowsValidNestedKeysAndTypesInFraudMatchedValue()",
+          "seconds": 0.002
+        },
+        {
+          "name": "enforcesPayloadByteSizeBound()",
+          "seconds": 0.003
+        },
+        {
+          "name": "unsafeKeysOrSecretsFailClosedWithoutEchoingInput()",
+          "seconds": 0.001
+        },
+        {
+          "name": "enforcesTotalNodeCountBound()",
+          "seconds": 0.005
+        },
+        {
+          "name": "unmaskedIpFailsClosedWithoutEchoingInput()",
+          "seconds": 0.002
+        },
+        {
+          "name": "malformedJsonFailsClosedWithoutEchoingInput()",
+          "seconds": 0.004
+        },
+        {
+          "name": "rejectsUnallowlistedFieldsAndPiiFailClosed()",
+          "seconds": 0.002
+        },
+        {
+          "name": "nullOrEmptySnapshotReturnsNull()",
+          "seconds": 0.0
+        },
+        {
+          "name": "projectsValidMaskedClientInfo()",
+          "seconds": 0.001
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.audit.application.AuditQueryServiceTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "findDetailReturnsEmptyWhenNotFound()",
+          "seconds": 0.593
+        },
+        {
+          "name": "searchMapsToAuditPageViewWithStructuredActorAndEntity()",
+          "seconds": 0.015
+        },
+        {
+          "name": "getDetailThrowsInternalErrorWhenSnapshotContainsProhibitedField()",
+          "seconds": 0.014
+        },
+        {
+          "name": "getDetailReturnsFlattenedDetailViewMatchingOpenApiSchema()",
+          "seconds": 0.036
+        },
+        {
+          "name": "auditRecordDetailConstructorIsPureDataRecordAndDoesNotParseOrValidateJson()",
+          "seconds": 0.005
+        },
+        {
+          "name": "getDetailThrowsBankingBusinessExceptionWhenNegativeId()",
+          "seconds": 0.004
+        },
+        {
+          "name": "getDetailThrowsInternalErrorWhenClientInfoContainsUnmaskedIp()",
+          "seconds": 0.007
+        },
+        {
+          "name": "getDetailThrowsInternalErrorWhenSnapshotContainsMalformedJson()",
+          "seconds": 0.006
+        },
+        {
+          "name": "getDetailThrowsBankingBusinessExceptionWhenNotFound()",
+          "seconds": 0.006
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.audit.verification.AuditChainVerifierTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "rejectsPayloadFieldTypeMismatchAgainstColumns()",
+          "seconds": 0.046
+        },
+        {
+          "name": "rejectsMalformedOrUnsupportedVersion()",
+          "seconds": 0.002
+        },
+        {
+          "name": "rejectsMissingFieldInPayload()",
+          "seconds": 0.001
+        },
+        {
+          "name": "rejectsExtraFieldInPayload()",
+          "seconds": 0.002
+        },
+        {
+          "name": "rejectsMalformedPayloadJson()",
+          "seconds": 0.002
+        },
+        {
+          "name": "doesNotClaimFullVerificationFromAnIncompletePayload()",
+          "seconds": 0.001
+        },
+        {
+          "name": "rejectsNullVsValueMismatchBetweenPayloadAndColumns()",
+          "seconds": 0.003
+        },
+        {
+          "name": "rejectsWrongRecordHash()",
+          "seconds": 0.006
+        },
+        {
+          "name": "rejectsWrongPreviousHashWithoutRepairingIt()",
+          "seconds": 0.002
+        },
+        {
+          "name": "comparesPersistedColumnsAndVersionBeforePassingRecord()",
+          "seconds": 0.006
+        }
+      ]
+    }
+  ]
+}

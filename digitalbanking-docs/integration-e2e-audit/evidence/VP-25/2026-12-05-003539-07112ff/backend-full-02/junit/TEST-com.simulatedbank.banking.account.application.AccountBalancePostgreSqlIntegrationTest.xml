@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:59:56.661Z" hostname="MacBook-Pro-3.local" time="0.396" originalXmlSha256="80e1c3c7cbdca2af772a79367769c0e4b3f868518a155fb99fb3b71ff9a183b9">
+  <testcase name="creditFailureAfterDebitRollsBackTheWholeTransaction()" classname="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" time="0.047" />
+  <testcase name="databaseFailureAfterDebitRollsBackTheWholeTransaction()" classname="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" time="0.036" />
+  <testcase name="debitReducesAvailableAndLedgerAndReturnsPostMutationBalances()" classname="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" time="0.022" />
+  <testcase name="concurrentDebitsNeverOverdrawAndNeverLoseAnUpdate()" classname="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" time="0.052" />
+  <testcase name="rolledBackAttemptCanBeRetriedWithoutDuplicatingTheDebit()" classname="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" time="0.022" />
+  <testcase name="exactBoundaryAmountsNeverOverdrawAndKeepScaleTwo()" classname="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" time="0.027" />
+  <testcase name="concurrentCreditsAndDebitsKeepTheTotalBalanceConstant()" classname="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" time="0.047" />
+  <testcase name="maximumNumericBalanceDebitsToZeroAndCreditOverflowFailsClosed()" classname="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" time="0.028" />
+  <testcase name="nonActiveSourceIsInactiveForDebitAndSystemErrorForCredit()" classname="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" time="0.028" />
+  <testcase name="creditIncreasesAvailableAndLedgerAndReturnsPostMutationBalances()" classname="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" time="0.016" />
+  <testcase name="missingAccountIsNotFoundOnDebitAndSystemErrorOnCredit()" classname="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" time="0.017" />
+  <testcase name="invalidAmountsAreRejectedBeforeAnySqlAndWithoutTakingLocks()" classname="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" time="0.016" />
+  <testcase name="moneyOperationsRequireAnActiveTransactionAndFailFast()" classname="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="insufficientFundsIsABusinessOutcomeThatLeavesBalancesUntouched()" classname="com.simulatedbank.banking.account.application.AccountBalancePostgreSqlIntegrationTest" time="0.016" />
+  </testsuite>

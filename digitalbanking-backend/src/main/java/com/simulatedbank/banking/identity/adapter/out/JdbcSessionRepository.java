@@ -40,7 +40,7 @@ public class JdbcSessionRepository implements SessionRepository {
                    SELECT 1 FROM banking.device AS device
                     WHERE device.device_id = banking.session.device_id
                       AND device.user_id = banking.session.user_id AND device.status = 'ACTIVE'))
-            RETURNING session_id, user_id, csrf_token_hash, idle_expires_at, absolute_expires_at
+            RETURNING session_id, user_id, csrf_token_hash, idle_expires_at, absolute_expires_at, created_at
             """;
 
     private static final String VALIDATE_AND_REFRESH = """
@@ -53,7 +53,7 @@ public class JdbcSessionRepository implements SessionRepository {
                    SELECT 1 FROM banking.device AS device
                     WHERE device.device_id = banking.session.device_id
                       AND device.user_id = banking.session.user_id AND device.status = 'ACTIVE'))
-            RETURNING session_id, user_id, csrf_token_hash, idle_expires_at, absolute_expires_at
+            RETURNING session_id, user_id, csrf_token_hash, idle_expires_at, absolute_expires_at, created_at
             """;
 
     private final JdbcTemplate jdbc;
@@ -80,9 +80,9 @@ public class JdbcSessionRepository implements SessionRepository {
 
     @Override
     @Transactional
-    public boolean revokeByTokenHash(String sessionTokenHash) {
+    public Optional<Long> revokeByTokenHash(String sessionTokenHash) {
         List<Long> revoked = jdbc.queryForList(REVOKE, Long.class, sessionTokenHash);
-        return !revoked.isEmpty();
+        return revoked.stream().findFirst();
     }
 
     @Override
@@ -91,7 +91,7 @@ public class JdbcSessionRepository implements SessionRepository {
         List<ActiveSession> rows = jdbc.query(ROTATE_CSRF, (rs, rowNum) -> new ActiveSession(
                 rs.getLong("session_id"), rs.getLong("user_id"), rs.getString("csrf_token_hash"),
                 toInstant(rs.getTimestamp("idle_expires_at")),
-                toInstant(rs.getTimestamp("absolute_expires_at"))),
+                toInstant(rs.getTimestamp("absolute_expires_at")), toInstant(rs.getTimestamp("created_at"))),
                 newCsrfTokenHash, sessionTokenHash);
         return rows.stream().findFirst();
     }
@@ -102,7 +102,7 @@ public class JdbcSessionRepository implements SessionRepository {
         List<ActiveSession> rows = jdbc.query(VALIDATE_AND_REFRESH, (rs, rowNum) -> new ActiveSession(
                 rs.getLong("session_id"), rs.getLong("user_id"), rs.getString("csrf_token_hash"),
                 toInstant(rs.getTimestamp("idle_expires_at")),
-                toInstant(rs.getTimestamp("absolute_expires_at"))),
+                toInstant(rs.getTimestamp("absolute_expires_at")), toInstant(rs.getTimestamp("created_at"))),
                 idleSeconds, sessionTokenHash);
         return rows.stream().findFirst();
     }

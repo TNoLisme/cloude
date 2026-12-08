@@ -1,0 +1,272 @@
+{
+  "status": "FAIL",
+  "checkedAtUtc": "2026-12-05T14:50:41.410818+00:00",
+  "scope": "Artifact/source/link consistency, not human acceptance, cloud/AI or additional product testing",
+  "checks": [
+    {
+      "name": "All frozen application and declared QA bytes match",
+      "status": "PASS",
+      "detail": {
+        "applicationInputs": 1058,
+        "qaInputs": 86,
+        "changed": []
+      }
+    },
+    {
+      "name": "No undeclared application input",
+      "status": "PASS"
+    },
+    {
+      "name": "Application bytes still match frozen commit",
+      "status": "PASS"
+    },
+    {
+      "name": "Fresh full backend no failures/skips",
+      "status": "PASS",
+      "detail": {
+        "Pass": 2520,
+        "Fail": 0,
+        "Skipped": 0
+      }
+    },
+    {
+      "name": "Separate fresh performance suite",
+      "status": "PASS",
+      "detail": {
+        "Pass": 5,
+        "Fail": 0,
+        "Skipped": 0
+      }
+    },
+    {
+      "name": "Frontend all six gates and tests",
+      "status": "PASS",
+      "detail": {
+        "tests": 286
+      }
+    },
+    {
+      "name": "Fresh coverage XML and line target",
+      "status": "PASS",
+      "detail": {
+        "INSTRUCTION": {
+          "missed": 7770,
+          "covered": 70977,
+          "percent": 90.133
+        },
+        "BRANCH": {
+          "missed": 2148,
+          "covered": 5773,
+          "percent": 72.8822
+        },
+        "LINE": {
+          "missed": 1350,
+          "covered": 12642,
+          "percent": 90.3516
+        },
+        "COMPLEXITY": {
+          "missed": 2190,
+          "covered": 4758,
+          "percent": 68.4801
+        },
+        "METHOD": {
+          "missed": 254,
+          "covered": 2670,
+          "percent": 91.3133
+        },
+        "CLASS": {
+          "missed": 32,
+          "covered": 723,
+          "percent": 95.7616
+        }
+      }
+    },
+    {
+      "name": "All16 original scenarios and scoped cleanup",
+      "status": "PASS"
+    },
+    {
+      "name": "final-feature-lifecycle",
+      "status": "PASS",
+      "detail": {
+        "checks": 15
+      }
+    },
+    {
+      "name": "final-customer-account",
+      "status": "PASS",
+      "detail": {
+        "checks": 9
+      }
+    },
+    {
+      "name": "final-accessibility",
+      "status": "PASS",
+      "detail": {
+        "checks": 0
+      }
+    },
+    {
+      "name": "final-native-zoom",
+      "status": "PASS",
+      "detail": {
+        "checks": 6
+      }
+    },
+    {
+      "name": "final-native-layout-surface-stable",
+      "status": "PASS",
+      "detail": {
+        "checks": 6
+      }
+    },
+    {
+      "name": "Axe critical15 states zero violations",
+      "status": "PASS"
+    },
+    {
+      "name": "final-slow-notification complete",
+      "status": "PASS"
+    },
+    {
+      "name": "final-recovery-03 complete",
+      "status": "PASS"
+    },
+    {
+      "name": "final-https-dr complete",
+      "status": "PASS"
+    },
+    {
+      "name": "final-load complete",
+      "status": "PASS"
+    },
+    {
+      "name": "Natural slow notification probe and cleanup",
+      "status": "PASS"
+    },
+    {
+      "name": "Recovery full",
+      "status": "PASS"
+    },
+    {
+      "name": "Recovery precommit",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTPS exercise",
+      "status": "FAIL"
+    },
+    {
+      "name": "Encrypted restore RTO/RPO and chain/tamper",
+      "status": "PASS"
+    },
+    {
+      "name": "Load target and financial reconciliation",
+      "status": "PASS"
+    },
+    {
+      "name": "Load mixed and financial reconciliation",
+      "status": "PASS"
+    },
+    {
+      "name": "20RPS600s target latency/errors",
+      "status": "PASS",
+      "detail": {
+        "requests": 12000,
+        "passed": 12000,
+        "codes": {
+          "201": 12000
+        },
+        "p50Ms": 18.91,
+        "p95Ms": 25.43,
+        "p99Ms": 41.4,
+        "maxActive": 4,
+        "dispatchSpanMs": 599951,
+        "durationMs": 599973,
+        "requestedRps": 20,
+        "unexpectedRate": 0,
+        "maxStartDelayMs": 17,
+        "sampleCount": 291,
+        "sampleErrors": 0,
+        "atEnd": {
+          "outbox": 0,
+          "pending": 0,
+          "lockWaiters": 0,
+          "pendingOldestMs": null,
+          "auditLockWaiters": 0,
+          "lockMaxObservedMs": 0,
+          "auditLockMaxObservedMs": 0
+        }
+      }
+    },
+    {
+      "name": "Packaged Java inventory complete and zero advisories",
+      "status": "PASS"
+    },
+    {
+      "name": "Frontend all dependency audit zero",
+      "status": "PASS"
+    },
+    {
+      "name": "Frontend production dependency audit zero",
+      "status": "PASS"
+    },
+    {
+      "name": "Every final recorded JAR hash equals current artifact",
+      "status": "PASS",
+      "detail": {
+        "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+        "observations": 75
+      }
+    },
+    {
+      "name": "Canonical53FR/34AC and complete47parts",
+      "status": "PASS"
+    },
+    {
+      "name": "All70 quality axes and26 original vectors",
+      "status": "PASS"
+    },
+    {
+      "name": "No open Must or unsubstantiated matrix reference",
+      "status": "PASS"
+    },
+    {
+      "name": "Local report links",
+      "status": "FAIL",
+      "detail": {
+        "checked": 55,
+        "missing": [
+          [
+            "run.md",
+            "package-validation.json"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "No copied private configs/keys or disposable secret value",
+      "status": "PASS",
+      "detail": {
+        "privateValuesChecked": 296,
+        "textFilesChecked": 883,
+        "leakedFiles": []
+      }
+    },
+    {
+      "name": "No owned live QA containers/networks",
+      "status": "PASS"
+    },
+    {
+      "name": "Every declared artifact hash and file set",
+      "status": "PASS",
+      "detail": {
+        "files": 1146,
+        "excluded": [
+          "artifact-manifest.json",
+          "package-validation.json"
+        ]
+      }
+    }
+  ]
+}

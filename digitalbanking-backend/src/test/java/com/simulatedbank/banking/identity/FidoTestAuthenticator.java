@@ -158,6 +158,26 @@ public final class FidoTestAuthenticator {
         }
     }
 
+    /** Real none-attestation with fresh COSE key; no server verifier is mocked. */
+    public String register(String challenge, String rp, String origin, boolean uv) {
+        try {
+            byte[] id=Base64.getUrlDecoder().decode(credentialId);
+            byte[] key=Base64.getUrlDecoder().decode(publicKeyCose());
+            byte[] auth=ByteBuffer.allocate(37+16+2+id.length+key.length)
+                    .put(MessageDigest.getInstance("SHA-256").digest(rp.getBytes(StandardCharsets.UTF_8)))
+                    .put((byte)(uv?0x45:0x41)).putInt(0).put(new byte[16]).putShort((short)id.length).put(id).put(key).array();
+            var cbor=new ByteArrayOutputStream();writeCborHeader(cbor,5,3);
+            text(cbor,"fmt");text(cbor,"none");text(cbor,"attStmt");writeCborHeader(cbor,5,0);
+            text(cbor,"authData");writeCborHeader(cbor,2,auth.length);cbor.writeBytes(auth);
+            String client=base64(JSON.writeValueAsBytes(Map.of("type","webauthn.create","challenge",challenge,"origin",origin,"crossOrigin",false)));
+            return JSON.writeValueAsString(Map.of("id",credentialId,"rawId",credentialId,"type","public-key",
+                    "response",Map.of("clientDataJSON",client,"attestationObject",base64(cbor.toByteArray())),"clientExtensionResults",Map.of()));
+        } catch(Exception e){throw new IllegalStateException(e);}
+    }
+    private static void text(ByteArrayOutputStream out,String value){
+        byte[] bytes=value.getBytes(StandardCharsets.UTF_8);writeCborHeader(out,3,bytes.length);out.writeBytes(bytes);
+    }
+
     private static String randomBase64(int length) {
         byte[] bytes = new byte[length];
         RANDOM.nextBytes(bytes);

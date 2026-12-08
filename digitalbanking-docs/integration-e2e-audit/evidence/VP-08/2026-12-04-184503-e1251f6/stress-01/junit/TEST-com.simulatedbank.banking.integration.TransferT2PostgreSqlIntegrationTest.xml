@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T11:52:40.148Z" hostname="MacBook-Pro-3.local" time="9.056" originalXmlSha256="9320f868d5e0ed228e29bd90bea76dbcb8ab34dae02f66e7cf1d0409d31bb431">
+  <testcase name="tenConcurrentHttpRequestsKeepOneIntentAndReplayTheOriginalReceipt()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="1.27" />
+  <testcase name="oppositePairsAndIndependentTransfersSettleTogether()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.876" />
+  <testcase name="differentSourceAccountsCompeteForSharedCustomerDailyBudget()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.499" />
+  <testcase name="[1] funded=10" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="3.081" />
+  <testcase name="[2] funded=20" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="2.897" />
+  <testcase name="duplicateExecutorAndHttpRetryNeverWriteTwice()" classname="com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest" time="0.407" />
+  </testsuite>

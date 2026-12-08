@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" tests="32" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:22:35.332Z" hostname="MacBook-Pro-3.local" time="0.329" originalXmlSha256="5b65cf462d92ab484a009ba405f5e021b47fe409984b6bdbb09e33dbef032221">
+  <testcase name="requiresEvidenceForZeroOpeningAndAcceptsAnEmptyPostingSet()" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="distinguishesSuccessfulAbsenceFromAPrimaryReadError()" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.11" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;wrong transfer&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;present without rows&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;partial&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;extra&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;wrong sequence order&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;duplicate ID&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;wrong side&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.001" />
+  <testcase name="&quot;wrong account&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;wrong amount&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;wrong currency&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;wrong snapshot&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;wrong correlation&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="rejectsOpeningAtOrAfterTheFirstPosting()" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="matchesBothAccountSnapshotsAndCopiesRawRows()" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.001" />
+  <testcase name="&quot;same account&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;zero transfer ID&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;nonpositive account ID&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;unsupported currency&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;negative balance&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;missing balance&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="&quot;invalid correlation&quot;" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.0" />
+  <testcase name="includesEvidencedSeedAndChecksBothDebitAndCredit()" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.106" />
+  <testcase name="acceptsSchemaMaximumAmountAndZeroBalanceFromAccount()" classname="com.simulatedbank.banking.ledger.contract.LedgerContractOracleTest" time="0.106" />
+  </testsuite>

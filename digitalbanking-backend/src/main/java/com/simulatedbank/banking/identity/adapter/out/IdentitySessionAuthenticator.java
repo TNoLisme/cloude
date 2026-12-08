@@ -72,6 +72,6 @@ public class IdentitySessionAuthenticator implements SessionAuthenticator {
         }
         String customerId = customerBinding.resolve(userId, user.get().userType());
         return Optional.of(new Session(Long.toString(userId), customerId, authorities.loadAuthorities(userId),
-                active.get().csrfTokenHash()));
+                active.get().csrfTokenHash(), Long.toString(active.get().sessionId()), active.get().authenticatedAt()));
     }
 }

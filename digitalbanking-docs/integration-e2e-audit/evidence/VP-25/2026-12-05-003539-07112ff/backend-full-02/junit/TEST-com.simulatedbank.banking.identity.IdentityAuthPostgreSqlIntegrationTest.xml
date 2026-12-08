@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:05:13.535Z" hostname="MacBook-Pro-3.local" time="18.035" originalXmlSha256="b948aed151a36a01233c38d0a4303d7f37f7734fb0351b3b0655bac6497ef805">
+  <testcase name="id03_t04_revokedSessionRejected()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.89" />
+  <testcase name="t01_httpLoginSuccessReturnsSessionAndNoSecrets()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.862" />
+  <testcase name="id03_t02_missingSessionRejected()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.005" />
+  <testcase name="t16_repeatedLogoutReturnsApprovedIdempotentBehavior()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.758" />
+  <testcase name="id03_t03_invalidOpaqueSessionRejected()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.019" />
+  <testcase name="id03_t17_sessionFixationAttemptRejected()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="1.415" />
+  <testcase name="id03_t07_activityBeforeIdleTimeoutRefreshesIdleCappedAtAbsolute()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.748" />
+  <testcase name="id03_t12_t13_logoutRevokesAndReuseRejected()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.768" />
+  <testcase name="excessConcurrentFailuresSaturateLockoutWithoutChallengeOrSession()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.517" />
+  <testcase name="t15_httpLogoutRevokesSessionAndClearsCookie()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.757" />
+  <testcase name="t13_t14_loginAfterLockExpiryRecoversAndResetsCounters()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.758" />
+  <testcase name="t12_correctPasswordDuringLockoutDenied()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.183" />
+  <testcase name="t22_problemResponsesExposeNoInternalState()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.371" />
+  <testcase name="id03_t01_t18_activeSessionAuthenticatesThroughRealSpi()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.76" />
+  <testcase name="t09_t10_sequentialFailuresReachThresholdAndLock()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="1.258" />
+  <testcase name="concurrentDuplicateLogoutCommitsExactlyOneRevocation()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.769" />
+  <testcase name="id03_t06_t08_absoluteExpiredSessionRejectedWithoutExtension()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.765" />
+  <testcase name="id03_t05_idleExpiredSessionRejectedWithoutRevival()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.739" />
+  <testcase name="t02_t04_httpUnknownUserAndWrongPasswordAreIndistinguishable()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.59" />
+  <testcase name="t11_fiveConcurrentFailedAttemptsLockWithoutLostUpdate()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="1.018" />
+  <testcase name="t05_malformedLoginRequestRejected()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.015" />
+  <testcase name="id03_t19_noDuplicateSpiOrFilterRegistration()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.003" />
+  <testcase name="id03_t15_concurrentLogoutAndAuthenticationNeverReactivatesSession()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.816" />
+  <testcase name="id03_t11_csrfProofFromAnotherSessionRejected()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="1.321" />
+  <testcase name="thirdCredentialLockInRollingWindowRequiresAccountRecovery()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="1.157" />
+  <testcase name="id03_t10_invalidCsrfProofRejected()" classname="com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest" time="0.76" />
+  </testsuite>

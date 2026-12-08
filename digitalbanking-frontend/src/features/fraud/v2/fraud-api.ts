@@ -12,7 +12,7 @@ export const fraudStatuses = [
   "CLOSED",
 ] as const;
 export const fraudSeverities = ["LOW", "MEDIUM", "HIGH", "CRITICAL"] as const;
-const flag = z.object({
+export const fraudFlagSchema = z.object({
   flagId: id,
   transferReference: z.string().regex(/^TXN[0-9]{8}[A-Z0-9]{8,20}$/),
   customerId: id,
@@ -38,7 +38,7 @@ const flag = z.object({
   createdAt: instant,
 });
 const page = z.object({
-  items: z.array(flag),
+  items: z.array(fraudFlagSchema),
   page: z.object({
     number: z.number().int().nonnegative(),
     size: z.number().int().min(1).max(100),
@@ -49,7 +49,7 @@ const page = z.object({
   }),
   asOf: instant,
 });
-export type FraudFlag = z.infer<typeof flag>;
+export type FraudFlag = z.infer<typeof fraudFlagSchema>;
 export type FraudFilters = {
   page: number;
   size?: number;

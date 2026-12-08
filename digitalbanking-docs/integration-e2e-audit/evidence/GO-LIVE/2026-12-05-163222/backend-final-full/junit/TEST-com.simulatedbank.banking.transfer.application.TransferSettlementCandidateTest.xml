@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:31:40.347Z" hostname="MacBook-Pro-3.local" time="0.027" originalXmlSha256="bcf97709e03387751e7983eb62f4bf20219082117d8cf3cee2c08b235eebf46d">
+  <testcase name="auditFailureRequestsRollbackAfterAllWrites()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.006" />
+  <testcase name="failOpenTelemetryFailureRollsBackWholeTransaction()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  <testcase name="fraudFailureOrInvalidFenceFailsClosedWithoutMoney()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  <testcase name="staleTokenFailsClosedEvenWhenEpochMatches()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.0" />
+  <testcase name="staleEpochFailsClosedEvenWhenTokenMatches()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  <testcase name="absentFenceAndInvalidAttemptAreRejectedWithoutMoneyMovement()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.0" />
+  <testcase name="nonEngineFraudFailureNeverFailsOpen()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  <testcase name="fraudFlagAuditFailureRollsBackAndDoesNotWriteTerminalAudit()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.0" />
+  <testcase name="creditExceptionRequestsRollbackAndNeverWritesTerminal()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.0" />
+  <testcase name="failedConditionalDebitIsBusinessOutcomeOnlyWhenNoDebitOccurred()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  <testcase name="recoveryRequiresAnExistingTransactionBeforeTakingLocks()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  <testcase name="rollbackOnlyTransactionCannotFailOpen()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  <testcase name="recoveryUsesCallerTransactionAndReturnsBeforeCallerCommit()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  <testcase name="engineFailureFailsOpenOnlyAfterSavepointRollbackAndContextProof()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  <testcase name="fraudEngineExceptionFailsClosedWithoutTreatingItAsBusinessFailure()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  <testcase name="unknownCommitIsPropagatedWithoutAssumingRollback()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  <testcase name="engineFailureWithoutUsableContextRollsBackWholeTransaction()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.0" />
+  <testcase name="clockBeforeCreationAbortsAndCommitExceptionIsNotTurnedIntoOutcome()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.0" />
+  <testcase name="fraudBlockAndConditionalDebitFailureDoNotCreditOrPostLedger()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  <testcase name="failedReservationSettlementRollsBackBeforeTerminalAndAudit()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.0" />
+  <testcase name="successUsesLockOrderOneTerminalDateAndAuditAfterBusinessFlush()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.002" />
+  <testcase name="fraudVersionMustBePositiveInteger()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.0" />
+  <testcase name="explicitBusinessFailuresReleaseReservationWithoutMoney()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  <testcase name="contextProofCannotLeaveTransactionRollbackOnly()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  <testcase name="recoveryFailureMarksCallerRollbackOnlyEvenWhenCaught()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.0" />
+  <testcase name="outerTransactionIsRejectedBeforeReadingOrTakingLocks()" classname="com.simulatedbank.banking.transfer.application.TransferSettlementCandidateTest" time="0.001" />
+  </testsuite>

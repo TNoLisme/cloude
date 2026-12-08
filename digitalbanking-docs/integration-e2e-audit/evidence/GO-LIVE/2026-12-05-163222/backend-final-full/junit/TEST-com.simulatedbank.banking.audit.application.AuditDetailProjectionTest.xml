@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:20:57.091Z" hostname="MacBook-Pro-3.local" time="0.02" originalXmlSha256="630f9d34533d5ac416d2d10c89d2787f98e101ef6405570f3074b3fde78b8c93">
+  <testcase name="rejectsIntegerExceedingSafeIntegerOrLong()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.001" />
+  <testcase name="rejectsUnknownEntityType()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="controlCharactersInValuesFailClosed()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="rejectsFloatingPointNumbersOrScientificNotation()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.001" />
+  <testcase name="enforcesNestingDepthBound()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="rejectsNestedObjectsOnEntitiesWithoutDefinedNestedSchema()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="rejectsUnallowlistedNestedFieldsInFraudMatchedValue()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.001" />
+  <testcase name="preservesExactSafeIntegerAndStringValues()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="unallowlistedRootFieldFailsClosedWithoutEchoingValue()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="supportsBoundedAppUserRoleCodesUpTo512Elements()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.004" />
+  <testcase name="rejectsInvalidTypesInFraudMatchedValue()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.001" />
+  <testcase name="secretInUserAgentFailsClosedWithoutEchoingInput()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="projectsValidTransferSnapshotPreservingExactValuesWithoutMutatingDecimals()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="unallowlistedFieldInClientInfoFailsClosed()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="snapshotNear32KiBBoundIsAcceptedByWriterAndReadableByReader()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.007" />
+  <testcase name="enforcesAllowlistForAccountEntity()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="rejectsMoneyExpressedAsJsonNumber()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.001" />
+  <testcase name="allowsValidNestedKeysAndTypesInFraudMatchedValue()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="enforcesPayloadByteSizeBound()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.001" />
+  <testcase name="unsafeKeysOrSecretsFailClosedWithoutEchoingInput()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="enforcesTotalNodeCountBound()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="unmaskedIpFailsClosedWithoutEchoingInput()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.001" />
+  <testcase name="malformedJsonFailsClosedWithoutEchoingInput()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="rejectsUnallowlistedFieldsAndPiiFailClosed()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.001" />
+  <testcase name="nullOrEmptySnapshotReturnsNull()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  <testcase name="projectsValidMaskedClientInfo()" classname="com.simulatedbank.banking.audit.application.AuditDetailProjectionTest" time="0.0" />
+  </testsuite>

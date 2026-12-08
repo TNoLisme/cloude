@@ -1,0 +1,10 @@
+{
+  "reason": "Docker VM filesystem 100%, about 20 MB free; stop owned Gradle gate to avoid cascading environment failures",
+  "atUtc": "2026-12-05T05:13:48.972404+00:00",
+  "launcherParents": [
+    79374
+  ],
+  "gradleLaunchers": [
+    79378
+  ]
+}

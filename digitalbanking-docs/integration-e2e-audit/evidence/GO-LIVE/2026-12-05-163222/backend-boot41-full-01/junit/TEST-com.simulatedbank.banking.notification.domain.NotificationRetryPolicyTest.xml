@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.notification.domain.NotificationRetryPolicyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:24:14.038Z" hostname="MacBook-Pro-3.local" time="0.0" originalXmlSha256="5a92b59111a47a8fa71a02ad04ee4daa22b59be30db5bf1a067295ce9cdcbeac">
+  <testcase name="Initial retry calculates backoff deterministically" classname="com.simulatedbank.banking.notification.domain.NotificationRetryPolicyTest" time="0.0" />
+  <testcase name="Next status becomes FAILED when retry count reaches or exceeds max attempts" classname="com.simulatedbank.banking.notification.domain.NotificationRetryPolicyTest" time="0.0" />
+  <testcase name="Safe internal failure codes do not expose provider details" classname="com.simulatedbank.banking.notification.domain.NotificationRetryPolicyTest" time="0.0" />
+  </testsuite>

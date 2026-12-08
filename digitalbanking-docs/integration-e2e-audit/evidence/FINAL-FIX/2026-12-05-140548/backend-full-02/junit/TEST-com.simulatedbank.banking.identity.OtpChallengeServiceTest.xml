@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.OtpChallengeServiceTest" tests="36" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:31:40.427Z" hostname="MacBook-Pro-3.local" time="8.866" originalXmlSha256="997d897806124b258985d61d33ae3092b6fb03f1816114f7c097a01d01fd7759">
+  <testcase name="u14_wrongOtpAtMaxAttemptsLocksChallenge()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.744" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.381" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.381" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.188" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.175" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.179" />
+  <testcase name="duplicateBindingCannotExposeAnotherUsersChallenge()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.35" />
+  <testcase name="unsentChallengeCannotVerifyEvenWithCorrectOtp()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.176" />
+  <testcase name="u12_verifyExpiredByTimeExpiresAndReturns410()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.364" />
+  <testcase name="u07_verifyUnknownOrForeignChallengeReturns404()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.001" />
+  <testcase name="u08_verifyWrongPurposeIsMismatch()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.211" />
+  <testcase name="u16_markVerifiedRaceFallsBackToCurrentState()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.377" />
+  <testcase name="u17_bumpRaceOnExpiredRowReturns410()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.533" />
+  <testcase name="productionGeneratorProducesSixAsciiDigitsInIndependentWipeableBuffers()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.003" />
+  <testcase name="u02_stepUpIssueWithoutBindingRejected()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.001" />
+  <testcase name="u22_consumeExpiredAndLockedMapToCatalogCodes()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.173" />
+  <testcase name="u01_issuePersistsChallengeWithBindingAndAudit()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.526" />
+  <testcase name="u05_duplicateWithoutActiveChallengeRethrows()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.194" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.178" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.202" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.177" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.188" />
+  <testcase name="u19_consumeNotVerifiedReturns428()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.172" />
+  <testcase name="u15_correctOtpVerifiesWithC2Audit()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.352" />
+  <testcase name="dispatchCancellationDuringWrongOtpVerificationDoesNotBecomeCredentialFailure()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.524" />
+  <testcase name="pendingDuplicateDoesNotDispatchAnotherGeneratedCode()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.36" />
+  <testcase name="u06_dbFailureOnIssueMapsToServiceUnavailable()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.179" />
+  <testcase name="u03_loginIssueWithBindingRejected()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.001" />
+  <testcase name="u18_consumeSuccessReturnsConsumedChallenge()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.001" />
+  <testcase name="u20_consumeAlreadyConsumedReturns409InvalidTransition()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.175" />
+  <testcase name="u24_challengeStateTransitionsMatchContract()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.001" />
+  <testcase name="u13_wrongOtpBumpsAttemptAndReturns401()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.348" />
+  <testcase name="u21_consumeBindingMismatchReturns409()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.176" />
+  <testcase name="dispatchCancellationDuringCorrectOtpVerificationStaysUnavailable()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.517" />
+  <testcase name="u04_duplicateActiveStepUpReissueReturnsExistingChallenge()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.335" />
+  <testcase name="u23_consumeDbFailureMapsToServiceUnavailable()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="0.001" />
+  </testsuite>

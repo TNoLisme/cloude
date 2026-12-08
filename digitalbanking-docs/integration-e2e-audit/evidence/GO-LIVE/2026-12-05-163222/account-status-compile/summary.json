@@ -1,0 +1,5 @@
+{
+  "command": "compileJava compileTestJava --offline",
+  "result": "BUILD SUCCESSFUL; compile only, no tests executed",
+  "junitCollector": "Rejected stale prior JUnit as expected; no test success claimed"
+}

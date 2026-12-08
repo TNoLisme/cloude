@@ -1,0 +1,34 @@
+{
+  "sourceSha": "af35c5d3deac7036e04ffb38d149b8197a689e1c",
+  "startedAtUtc": "2026-12-05T07:59:58.573331+00:00",
+  "scenarios": [
+    {
+      "scenario": "smoke",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-05T07:59:58.574291+00:00",
+      "runner": "vp03/browser.mjs",
+      "jarSha256": "1473bda6bd05fb67d2e228f42d6be91f427f5806d295d191a0b2aa09efe8ab50",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp03/browser.mjs",
+        "<private-state>",
+        "smoke/observations"
+      ],
+      "exitCode": 2,
+      "project": "banking-qa-vp03-913590da",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 60.708
+    },
+    {
+      "scenario": "auth",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-05T08:00:59.419554+00:00",
+      "runner": "vp25/auth.mjs",
+      "jarSha256": "1473bda6bd05fb67d2e228f42d6be91f427f5806d295d191a0b2aa09efe8ab50",
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 33.349
+    }
+  ]
+}

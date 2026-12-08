@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.readiness.PackagedApplicationReadinessIntegrationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:30:32.713Z" hostname="MacBook-Pro-3.local" time="57.865" originalXmlSha256="78522297483898b4485fac85d9aaa07d9c57bf1a7672bdc9cf59c3f951f90174">
+  <testcase name="missingOrWildcardCorsOriginFailsPackagedDemoStartup()" classname="com.simulatedbank.banking.readiness.PackagedApplicationReadinessIntegrationTest" time="5.318" />
+  <testcase name="missingInvalidAndPublishedCryptoKeysFailPackagedStartupWithoutLeaking()" classname="com.simulatedbank.banking.readiness.PackagedApplicationReadinessIntegrationTest" time="21.16" />
+  <testcase name="packagedDemoStartsWithSeparateDatabaseRolesAndRestartsSameArtifact()" classname="com.simulatedbank.banking.readiness.PackagedApplicationReadinessIntegrationTest" time="15.99" />
+  <testcase name="wrongRuntimeOrMigrationCredentialsFailStartupWithoutLeaking()" classname="com.simulatedbank.banking.readiness.PackagedApplicationReadinessIntegrationTest" time="15.395" />
+  </testsuite>

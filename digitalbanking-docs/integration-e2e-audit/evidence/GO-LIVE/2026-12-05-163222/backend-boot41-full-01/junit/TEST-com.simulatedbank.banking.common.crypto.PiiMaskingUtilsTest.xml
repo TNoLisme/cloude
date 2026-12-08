@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:13:47.129Z" hostname="MacBook-Pro-3.local" time="0.008" originalXmlSha256="2fea2b7f85632b568bc941b944db6883ff6fedc6720377a1a59c7cadbe6251bf">
+  <testcase name="sourceFormatsPreserveOnlyPermittedParts()" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.001" />
+  <testcase name="missingValuesStayAbsent()" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.001" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[10] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[11] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[12] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[13] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="staffFullNameMaskingStaysNullSafeAndFailsClosedOnBlank()" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.001" />
+  <testcase name="staffFullNameMaskingKeepsOnlyFirstCharacterPerToken()" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  </testsuite>

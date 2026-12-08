@@ -1,0 +1,171 @@
+{
+  "mode": "mixed",
+  "runtime": {
+    "project": "banking-qa-vp03-cf67bad0",
+    "sourceSha": "0b4c1ddddcac6f2b845eaa27f2e10f9de60eb1e4",
+    "image": "banking-audit-vp21:c741a88",
+    "jarSha256": "c8d13818fe35d976362ad405a87b78e1650423ba8959fb30b8dc2b60f29c45ed",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true
+  },
+  "node": "v22.14.0",
+  "config": {
+    "agentCount": 100,
+    "providerSmsConsent": 20,
+    "maxInFlight": 80,
+    "timeoutMs": 10000,
+    "amount": "2000.01",
+    "openingBalance": "50000000.00",
+    "warmupCount": 100,
+    "rps": 20,
+    "seconds": 20
+  },
+  "status": "PASS",
+  "stages": {
+    "warmup": {
+      "requests": 100,
+      "passed": 100,
+      "codes": {
+        "201": 100
+      },
+      "p50Ms": 47.41,
+      "p95Ms": 79.71,
+      "p99Ms": 233.06
+    },
+    "mixed": {
+      "requests": 200,
+      "passed": 200,
+      "codes": {
+        "200": 126,
+        "201": 64,
+        "202": 4,
+        "400": 2,
+        "403": 2,
+        "404": 2
+      },
+      "p50Ms": 36.8,
+      "p95Ms": 262.5,
+      "p99Ms": 488.76,
+      "groups": {
+        "auth-session": {
+          "requests": 20,
+          "passed": 20,
+          "codes": {
+            "200": 16,
+            "202": 4
+          },
+          "p50Ms": 16.86,
+          "p95Ms": 525.96,
+          "p99Ms": 534.82
+        },
+        "otp-step-up-verify": {
+          "requests": 40,
+          "passed": 40,
+          "codes": {
+            "200": 40
+          },
+          "p50Ms": 215.13,
+          "p95Ms": 324.71,
+          "p99Ms": 354.46
+        },
+        "transfer-create": {
+          "requests": 60,
+          "passed": 60,
+          "codes": {
+            "201": 60
+          },
+          "p50Ms": 45.64,
+          "p95Ms": 78.53,
+          "p99Ms": 109.85
+        },
+        "status-history": {
+          "requests": 50,
+          "passed": 50,
+          "codes": {
+            "200": 50
+          },
+          "p50Ms": 12.15,
+          "p95Ms": 23.1,
+          "p99Ms": 45.31
+        },
+        "account-balance": {
+          "requests": 20,
+          "passed": 20,
+          "codes": {
+            "200": 20
+          },
+          "p50Ms": 12.74,
+          "p95Ms": 20.66,
+          "p99Ms": 61.68
+        },
+        "invalid-replay": {
+          "requests": 10,
+          "passed": 10,
+          "codes": {
+            "201": 4,
+            "400": 2,
+            "403": 2,
+            "404": 2
+          },
+          "p50Ms": 8.85,
+          "p95Ms": 16.88,
+          "p99Ms": 16.88
+        }
+      },
+      "waveProfile": [
+        {
+          "maxActive": 8,
+          "dispatchSpanMs": 4951,
+          "durationMs": 4960
+        },
+        {
+          "maxActive": 8,
+          "dispatchSpanMs": 4950,
+          "durationMs": 4958
+        }
+      ],
+      "unexpectedRate": 0,
+      "sampleCount": 7,
+      "sampleErrors": 0,
+      "atEnd": {
+        "outbox": 0,
+        "pending": 0,
+        "lockWaiters": 0,
+        "pendingOldestMs": null,
+        "auditLockWaiters": 0,
+        "lockMaxObservedMs": 0,
+        "auditLockMaxObservedMs": 0
+      }
+    }
+  },
+  "environment": {
+    "zone": "UTC",
+    "flyway": 27,
+    "version": "16.15",
+    "fraudRules": [
+      {
+        "rule": "HIGH_FREQUENCY_TRANSFER",
+        "amount": null,
+        "window": 600,
+        "version": 1,
+        "autoBlock": false,
+        "frequency": 5
+      },
+      {
+        "rule": "LARGE_VALUE_TRANSFER",
+        "amount": 50000000,
+        "window": null,
+        "version": 2,
+        "autoBlock": false,
+        "frequency": null
+      }
+    ],
+    "sharedBuffers": "128MB",
+    "maxConnections": "100"
+  }
+}

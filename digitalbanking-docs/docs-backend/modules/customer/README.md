@@ -20,3 +20,20 @@ Với POST Transfer và key mới, Customer INACTIVE nhận 403 trước preflig
 - [BE-CUS-IMP-10 — Staff search/full-PII contract gate (P2 BLOCKED)](BE-CUS-IMP-10.md)
 
 Customer sở hữu `banking.customer`, PII hồ sơ và masked customer projection. Identity giữ authentication; Account giữ account/ownership; Admin giữ staff authorization; Audit giữ audit event. Flyway V5, JPA, AES-GCM/masking, `CustomerQuery.findByUserId`, self API và staff API đã có. BE-CUS-IMP-07 xác minh Identity session/RBAC thật từ HTTP tới PostgreSQL, chống client giả role/permission, C3 audit có actor/target/outcome/correlation/request ID, failure policy và ArchUnit boundary. Trạng thái tổng vẫn **PARTIAL**: Account runtime chưa có nên ownership/account status E2E BLOCKED; Admin data-scope CUS-OI-05 và durable Audit `AuditModuleApi`/`audit_log` chưa có. `_overview/02-customer.md` còn xung đột CIF/KYC/national ID/status với `docs-common/04`; không tự bổ sung (IMP-04 bỏ `kycStatus` theo DEC-CUS-003). BE-CUS-IMP-09 giữ **BLOCKED** vì chưa có Customer write API/authorization/C2 audit/idempotency/status-transition contract; primitive create/owner-update nội bộ đã được regression test, không được coi là production workflow.
+
+
+## FINAL 05/12/2026
+
+CustomerPiiService.create(ACTIVE) và CustomerLifecycle.activate đồng bộ default+C2; CustomerActivationPolicy do Limit implement. Có REST Admin activate, recent MFA và CUSTOMER_MANAGE; test fault rollback/atomicity/concurrency ở FINAL-FIX.
+
+Hợp đồng/quyết định: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Evidence: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]]. Không có human sign-off hoặc merge/publish.
+
+
+## GO-LIVE — 05/12/2026
+
+GO-LIVE / DEC-GOLIVE-002: Auditor được CUSTOMER_READ cho masked exact-ID theo SRS; Operations/Admin/Auditor cùng single-bank read scope, không full PII. Khách hàng và snapshot trộn CUSTOMER/staff vẫn bị chặn. Search phone/name ngoài phạm vi release đầu, thay các open issue chờ quyền search; không tạo bulk lookup PII.
+
+
+## GO-LIVE extension — 05/12/2026
+
+DEC-GOLIVE-002/003 thay phần BLOCKED lịch sử liên quan Auditor/CCCD: Auditor CUSTOMER_READ chỉ masked exact-ID; V32 bổ sung national_id_enc tùy chọn, GET/POST self qua provider Common AES-GCM AAD owner/field và C2 nguyên tử. Không backfill giả/search/KYC/CIF. `CustomerNationalIdPostgreSqlIntegrationTest` dùng banking_app thật: owner/role/CSRF/fresh MFA, ciphertext/mask, audit rollback, corruption và row-swap. Gate national-id-02 đạt105/105 (gồm crypto/architecture); browser/full-release vẫn chờ gate cuối. Contract ở Modules contract và OpenAPI hiện hành.

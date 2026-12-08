@@ -81,7 +81,7 @@ class LimitRuleServiceTest {
     private static LimitConfiguration config(Long accountId, String perTransaction) {
         return new LimitConfiguration(1L, 11, accountId, new BigDecimal(perTransaction),
                 new BigDecimal("99999999999999999.99"), "VND", NOW, null, LimitConfiguration.Status.ACTIVE,
-                1, 1, 2L, null, NOW, NOW, NOW);
+                1, 1L, 2L, null, NOW, NOW, NOW);
     }
 
     private static void assertFailure(Runnable operation, ErrorCode code) {

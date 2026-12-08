@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:51:00.792Z" hostname="MacBook-Pro-3.local" time="0.31" originalXmlSha256="b3f9eff737b915e9052df57743ac08ab56954c777ff69950cea2e4c48b8a088a">
+  <testcase name="ownerRetrievalMasksContactsAndUnauthorizedActorCannotTriggerDecryption()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest" time="0.073" />
+  <testcase name="identicalPiiAcrossCustomersUsesDifferentIvForEveryField()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest" time="0.047" />
+  <testcase name="duplicateUserCreationIsRejectedWithoutReplacingExistingEncryptedProfile()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest" time="0.04" />
+  <testcase name="BE-CUS-IMP-08 database: FK failure rolls back the encrypted Customer create atomically" classname="com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="authenticatedDecryptionFailureLeavesExistingCiphertextUntouched()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest" time="0.023" />
+  <testcase name="updateUsesFreshIvAndPreservesUnchangedCiphertext()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest" time="0.055" />
+  <testcase name="validationFailureCannotPersistPartialCustomer()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest" time="0.021" />
+  <testcase name="AC-023 database: protected Customer columns contain ciphertext, never plaintext" classname="com.simulatedbank.banking.customer.adapter.out.CustomerPiiPostgreSqlIntegrationTest" time="0.032" />
+  </testsuite>

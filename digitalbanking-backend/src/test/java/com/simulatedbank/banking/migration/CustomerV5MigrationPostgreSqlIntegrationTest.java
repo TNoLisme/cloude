@@ -78,7 +78,9 @@ class CustomerV5MigrationPostgreSqlIntegrationTest {
 
         assertThat(columns).extracting(row -> row.get("column_name")).containsExactly(
                 "customer_id", "user_id", "full_name_enc", "phone_enc", "email_enc",
-                "status", "created_at", "updated_at", "transfer_sms_allowed");
+                "status", "created_at", "updated_at", "transfer_sms_allowed", "national_id_enc");
+        assertThat(dataType(columns, "national_id_enc")).isEqualTo("bytea");
+        assertThat(column(columns, "national_id_enc").get("is_nullable")).isEqualTo("YES");
         // The full canonical chain includes V22 consent, independent of mandatory OTP delivery.
         assertThat(dataType(columns, "transfer_sms_allowed")).isEqualTo("boolean");
         assertThat(column(columns, "transfer_sms_allowed").get("is_nullable")).isEqualTo("NO");
@@ -99,7 +101,7 @@ class CustomerV5MigrationPostgreSqlIntegrationTest {
         assertThat(column(columns, "phone_enc").get("is_nullable")).isEqualTo("YES");
         assertThat(column(columns, "email_enc").get("is_nullable")).isEqualTo("YES");
         assertThat(columns.stream()
-                .filter(row -> !List.of("phone_enc", "email_enc").contains(row.get("column_name")))
+                .filter(row -> !List.of("phone_enc", "email_enc", "national_id_enc").contains(row.get("column_name")))
                 .map(row -> row.get("is_nullable")))
                 .containsOnly("NO");
         assertThat(String.valueOf(column(columns, "status").get("column_default")))

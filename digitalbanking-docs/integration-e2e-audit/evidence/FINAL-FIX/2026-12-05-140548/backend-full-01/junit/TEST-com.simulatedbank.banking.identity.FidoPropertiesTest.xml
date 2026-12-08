@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.FidoPropertiesTest" tests="45" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:06:21.262Z" hostname="MacBook-Pro-3.local" time="0.246" originalXmlSha256="421d24606adc68336bbcdf3a18d7ecb2c09ac17a7d0afb0552f36387307aa973">
+  <testcase name="explicitMultipleOriginsAndPortsAreSupported()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.009" />
+  <testcase name="testProfileStillCannotEnableHttpOnNonLocalhostHost()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.006" />
+  <testcase name="enabledWithoutExplicitConfigurationFailsStartup()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="productionCannotEnableLocalhostHttpByCombiningDevelopmentProfile()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.006" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.006" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[10] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[11] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.006" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.007" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.003" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.003" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[10] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[11] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[12] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[13] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.003" />
+  <testcase name="[14] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.015" />
+  <testcase name="[15] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[16] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[17] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[18] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[19] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="disabledByDefaultNeedsNoRpOrOriginsAndCreatesNoVerifier()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="localhostHttpFailsWithoutExplicitDevelopmentProfile()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.006" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.005" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="disabledFeatureDoesNotValidateUnusedConfiguration()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.004" />
+  <testcase name="enabledHttpsConfigurationCreatesExactlyOneRealVerifier()" classname="com.simulatedbank.banking.identity.FidoPropertiesTest" time="0.006" />
+  </testsuite>

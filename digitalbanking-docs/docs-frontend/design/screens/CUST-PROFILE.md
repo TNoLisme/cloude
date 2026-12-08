@@ -75,3 +75,8 @@ Runtime v1 mở `/customer/profile`, gọi GET `/api/v1/customers/me`, tái dùn
 ### FE-BE-INT-10 & chốt UI M2 ngày 25/11/2026
 
 Sau sửa `INT-10`, Playwright browser E2E đã kiểm chứng `/customer/profile` (masked phone, reload khôi phục phiên `GET /api/v1/auth/session` + logout 204) kèm screenshot `m2-customer-profile.png`, và người phụ trách FE đã chốt UI M2 ngày 25/11/2026. [[digitalbanking-docs/docs-frontend/evidence/FE-BE-INT-10/2026-11-24-ce0d36e/run-01.md]].
+
+
+## GO-LIVE / NationalIdPanel
+
+Security tools Customer có nút “CCCD của tôi”, modal masked nullable và password input numeric12digits. Chỉ masked được render sau save; raw input bị xóa trước POST, close và owner/session change. Busy khóa submit/close; kết quả trả focus input. Lỗi transport không retry, cho tải lại masked để đối chiếu. Modal/inline alert dùng Ant Design hiện hữu; không hiển thị dữ liệu định danh trong toast/log/storage. Source: src/features/auth/v1/NationalIdPanel.tsx. Không áp dụng staff profile hoặc KYC.

@@ -1,0 +1,70 @@
+{
+  "dbAt": "2026-12-05T14:27:33.544826+00:00",
+  "audit": [
+    {
+      "actor": "USER",
+      "action": "TRANSFER_CREATED",
+      "correlation": "vp09-startup-dbdd409f3a"
+    }
+  ],
+  "trace": [
+    {
+      "at": "2026-12-05T14:27:33.381309+00:00",
+      "id": 1,
+      "pid": 78,
+      "count": 0,
+      "epoch": 0,
+      "owner": null,
+      "state": "IDLE",
+      "client": "192.168.192.4/32",
+      "status": "PENDING",
+      "correlation": "vp09-startup-dbdd409f3a"
+    },
+    {
+      "at": "2026-12-05T14:27:33.385112+00:00",
+      "id": 1,
+      "pid": 78,
+      "count": 0,
+      "epoch": 0,
+      "owner": null,
+      "state": "IDLE",
+      "client": "192.168.192.4/32",
+      "status": "PENDING",
+      "correlation": "vp09-startup-dbdd409f3a"
+    }
+  ],
+  "usage": [],
+  "ledger": [],
+  "outbox": 0,
+  "accounts": [
+    {
+      "account_id": 1,
+      "ledger_balance": "50000000.00",
+      "available_balance": "50000000.00"
+    },
+    {
+      "account_id": 2,
+      "ledger_balance": "0.00",
+      "available_balance": "0.00"
+    }
+  ],
+  "movement": 0,
+  "transfer": {
+    "id": 1,
+    "count": 0,
+    "epoch": 0,
+    "owner": null,
+    "state": "IDLE",
+    "status": "PENDING",
+    "reference": "TXN95094795OSDRFTEZPLNM",
+    "leaseUntil": null
+  },
+  "idempotency": {
+    "http": null,
+    "status": "RECEIVED"
+  },
+  "reservation": {
+    "state": "PENDING",
+    "amount": "2000.00"
+  }
+}

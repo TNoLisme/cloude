@@ -51,3 +51,9 @@ Danh mục lấy từ [BRD §4–6](<../docs-common/02. BRD.md>) và [SRS §2–
 - Khi rà đủ chức năng, so entry point/UI, API, quy tắc thiết kế và dữ liệu quan sát được. Nếu yêu cầu đã rõ nhưng sản phẩm thiếu một lớp, ghi thiếu lớp đó với BR/FR, màn/operation và ảnh hoặc bằng chứng source. Khi contract hoặc quyền chưa chốt, ghi câu hỏi và ca bị chặn. Giữ yêu cầu đã có trong ma trận cho tới khi có quyết định có thẩm quyền.
 - Giữ mức ưu tiên của từng ID. Ví dụ BR-023 và BR-037 là Should, nhưng bảng FR trong SRS §2 ghi FR-033 và FR-048 là Must. Nếu bảng tổng hợp SRS §11.2 gây cách hiểu khác, ghi nguồn và gửi BA xác nhận. Giữ hai FR trong phạm vi audit.
 - Dùng SRS §11.1 để lần lại từng BR đến các FR/NFR/UC/AC hoặc trường hợp chỉ có tiêu chí hệ thống. Đối chiếu cả GAP sau baseline để phát hiện những yêu cầu triển khai hoặc quyết định chưa được phản ánh trong danh mục nguồn.
+
+## Kết quả hồi quy VP-25 · 05/12/2026
+
+Ma trận phía trên là ánh xạ kế hoạch. [Report VP25](evidence/VP-25/2026-12-05-003539-07112ff/run.md) ghi kết quả thực tại ứng dụng07112ff, test fixture10471b9:53FR,34AC tách47 lát,32NFR,15FET,8SEC-CHK,10 bất biến tiền,D1–D5 và26vector đỏ/chặn gốc. Ưu tiên lấy từ SRS; không tự chuyển Must thành Hoãn. Test plan§11.3 đặt AC002 cho session khác SRS§10.1; report giữ SRS AC002 cho trusted-device Must và ghi session ở AC004.
+
+Kết luận sản phẩm NO-GO. R25-01 thiếu POST Admin C3 mức High mở lạiVP18; R25-02 batch lease/attempt của Notification mở lạiVP20. Anonymous entityId format giao BE/Security chốt theo quyết định người dùng. Các phần VP23A–G,CCCD và human sign-off chưa có vẫn mở; một lát Pass không làm toàn AC Pass.

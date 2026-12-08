@@ -2,11 +2,15 @@ package com.simulatedbank.banking.admin.application.query;
 
 import com.simulatedbank.banking.admin.application.port.ApprovalRequestReader;
 import com.simulatedbank.banking.admin.domain.ApprovalRequestType;
+import com.simulatedbank.banking.admin.domain.ApprovalStatus;
 import com.simulatedbank.banking.common.error.BankingBusinessException;
 import com.simulatedbank.banking.common.error.ErrorCode;
+import com.simulatedbank.banking.limit.api.LimitRules;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -41,10 +45,12 @@ public class ApprovalQueryService {
 
     private final ApprovalRequestReader reader;
     private final Clock clock;
+    private final Optional<LimitRules> limits;
 
-    public ApprovalQueryService(ApprovalRequestReader reader, Clock clock) {
+    public ApprovalQueryService(ApprovalRequestReader reader, Clock clock, Optional<LimitRules> limits) {
         this.reader = Objects.requireNonNull(reader, "reader is required");
         this.clock = Objects.requireNonNull(clock, "clock is required");
+        this.limits = limits;
     }
 
     @Transactional(readOnly = true)
@@ -60,7 +66,30 @@ public class ApprovalQueryService {
         if (approvalId <= 0) {
             throw new BankingBusinessException(ErrorCode.VALIDATION_ERROR);
         }
-        return reader.findDetail(approvalId, visibility);
+        return reader.findDetail(approvalId, visibility).map(this::withLimitReview);
+    }
+
+    private ApprovalDetailProjection withLimitReview(ApprovalDetailProjection detail) {
+        if (detail.summary().requestType() != ApprovalRequestType.LIMIT_CHANGE) {
+            return detail;
+        }
+        Map<String, Object> payload = new LinkedHashMap<>(detail.payload());
+        Map<String, Object> proposed = new LinkedHashMap<>();
+        for (String field : new String[]{"perTransactionLimit", "dailyLimit", "effectiveFrom"}) {
+            proposed.put(field, payload.get(field));
+        }
+        payload.put("proposed", proposed);
+        if (detail.summary().status() == ApprovalStatus.PENDING && limits.isPresent()) {
+            long customerId = Long.parseLong((String) payload.get("customerId"));
+            String account = (String) payload.get("accountId");
+            Long accountId = account == null ? null : Long.valueOf(account);
+            var current = limits.get().current(customerId, accountId, clock.instant()).map(limit -> Map.of(
+                    "perTransactionLimit", limit.perTransactionLimit().toPlainString(),
+                    "dailyLimit", limit.dailyLimit().toPlainString(),
+                    "version", limit.version()));
+            payload.put("current", current.orElse(null));
+        }
+        return new ApprovalDetailProjection(detail.summary(), payload);
     }
 
     private ApprovalCriteria criteria(ApprovalListQuery query, ApprovalVisibility visibility) {

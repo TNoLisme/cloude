@@ -1,0 +1,37 @@
+services:
+  backend:
+    ports: !reset []
+    environment:
+      SPRING_PROFILES_ACTIVE: ${VP24_PHASE:?Use stack.py}
+      APP_QA_SEED: ${VP24_SEED:?Use stack.py}
+      APP_QA_PASSWORD: ${VP24_QA_PASSWORD:-}
+      APP_COOKIE_SECURE: "true"
+      APP_ENVIRONMENT: vp24
+      SERVER_FORWARD_HEADERS_STRATEGY: none
+  postgres:
+    ports: !reset []
+  sms:
+    ports: !reset []
+  ingress:
+    image: nginx@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - 127.0.0.1:18443:443
+      - 127.0.0.1:18089:80
+    volumes:
+      - type: bind
+        source: ${VP24_NGINX:?Use stack.py}
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+      - type: bind
+        source: ${VP24_TLS:?Use stack.py}
+        target: /qa-tls
+        read_only: true
+      - type: bind
+        source: ${VP24_SPA:?Build the app and use stack.py}
+        target: /usr/share/nginx/html
+        read_only: true
+    networks:
+      - banking-net

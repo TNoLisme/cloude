@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.AdminDtoValidationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:02:18.644Z" hostname="MacBook-Pro-3.local" time="0.085" originalXmlSha256="48d5e7bf5b0da1ee36b9b816affa128d22a47d66d9f92ae65bb0e264e7bef5ef">
+  <testcase name="roleProposalRejectsMissingInvalidUnknownAndMalformedFieldsBeforeTheService()" classname="com.simulatedbank.banking.admin.adapter.in.AdminDtoValidationTest" time="0.039" />
+  <testcase name="unknownOptionalFieldsAreNotAcceptedEvenWhenTheyLookLikeServerState()" classname="com.simulatedbank.banking.admin.adapter.in.AdminDtoValidationTest" time="0.006" />
+  <testcase name="limitProposalRejectsMissingAndMalformedFieldsBeforeTheService()" classname="com.simulatedbank.banking.admin.adapter.in.AdminDtoValidationTest" time="0.01" />
+  <testcase name="limitMoneyBoundaryReachesTheDomainWhichRejectsNonPositiveValues()" classname="com.simulatedbank.banking.admin.adapter.in.AdminDtoValidationTest" time="0.008" />
+  <testcase name="jsonNullBodyIsRejectedAsMalformedRequest()" classname="com.simulatedbank.banking.admin.adapter.in.AdminDtoValidationTest" time="0.007" />
+  <testcase name="decisionRejectsMissingInvalidUnknownAndMalformedFieldsBeforeTheService()" classname="com.simulatedbank.banking.admin.adapter.in.AdminDtoValidationTest" time="0.012" />
+  </testsuite>

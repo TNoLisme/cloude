@@ -32,6 +32,10 @@ export type ApiResponse<T> = ResponseMeta & { data: T };
 
 // Public messages are independent of untrusted/raw server detail or HTML.
 const messages: Record<string, string> = {
+  AUTH_REAUTH_REQUIRED:
+    "Vui lòng đăng nhập lại bằng mật khẩu và OTP để xác thực thao tác này.",
+  AUTH_DEVICE_NOT_TRUSTED:
+    "Thiết bị chưa được đăng ký hoặc đã hết hạn. Vui lòng dùng mật khẩu và OTP.",
   AUTH_SESSION_EXPIRED: "Phiên đã hết hiệu lực. Vui lòng đăng nhập lại.",
   AUTH_INVALID_CREDENTIALS: "Thông tin đăng nhập không hợp lệ.",
   AUTH_OTP_INVALID: "Mã xác thực không hợp lệ.",
@@ -124,6 +128,7 @@ type Options = {
   csrf?: "required" | "optional";
   csrfToken?: string;
   idempotencyKey?: string;
+  stepUpChallenge?: string;
 };
 export type ApiClient = ReturnType<typeof createApiClient>;
 
@@ -202,6 +207,16 @@ export function createApiClient(config: {
     if (method !== "GET" && token) headers.set("X-CSRF-Token", token);
     if (options.idempotencyKey !== undefined)
       headers.set("Idempotency-Key", options.idempotencyKey);
+    if (options.stepUpChallenge !== undefined) {
+      if (
+        method !== "POST" ||
+        !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(
+          options.stepUpChallenge,
+        )
+      )
+        throw new ApiError("INVALID_REQUEST", emptyMeta());
+      headers.set("X-Step-Up-Challenge", options.stepUpChallenge);
+    }
     const meta = emptyMeta();
     meta.correlationId = headers.get("X-Correlation-ID");
     const requestEpoch = epoch;

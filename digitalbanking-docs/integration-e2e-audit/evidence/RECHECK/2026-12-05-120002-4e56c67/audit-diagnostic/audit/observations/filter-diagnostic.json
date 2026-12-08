@@ -1,0 +1,25 @@
+{
+  "matchedResponseUrl": "http://127.0.0.1:5189/api/v1/audit?page=0&size=20&reference=TXN90680806UBTEXWKLG6K4&correlationId=5a3313f4-7357-4e1c-939b-266d3e5b1e36&actorUserId=9000000000000011&action=TRANSFER_COMPLETED&from=2026-12-05T05%3A27%3A00.000Z&to=2026-12-05T05%3A47%3A00.000Z",
+  "browserUrl": "http://127.0.0.1:5189/staff/audit?reference=TXN90680806UBTEXWKLG6K4&correlationId=5a3313f4-7357-4e1c-939b-266d3e5b1e36&actorUserId=9000000000000011&from=2026-12-05T05%3A27%3A00.000Z&to=2026-12-05T05%3A47%3A00.000Z",
+  "draftAction": "",
+  "expectedRows": 2,
+  "actualRows": 1,
+  "items": [
+    {
+      "action": "TRANSFER_COMPLETED",
+      "auditId": "10"
+    }
+  ],
+  "database": [
+    {
+      "action": "TRANSFER_CREATED",
+      "actorUserId": 9000000000000011,
+      "correlationId": "5a3313f4-7357-4e1c-939b-266d3e5b1e36"
+    },
+    {
+      "action": "TRANSFER_COMPLETED",
+      "actorUserId": 9000000000000011,
+      "correlationId": "5a3313f4-7357-4e1c-939b-266d3e5b1e36"
+    }
+  ]
+}

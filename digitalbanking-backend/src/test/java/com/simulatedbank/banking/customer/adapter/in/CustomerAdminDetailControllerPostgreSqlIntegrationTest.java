@@ -213,10 +213,10 @@ class CustomerAdminDetailControllerPostgreSqlIntegrationTest {
     @DisplayName("CT-API-016: staff without CUSTOMER_READ is denied and audited before lookup")
     void staffWithoutCustomerReadPermissionIsDeniedAndAudited(@Autowired JdbcTemplate jdbc)
             throws Exception {
-        // Seed A.2 (04 §A.2/07 §3.4): AUDITOR không có CUSTOMER_READ → 403 fail-closed.
-        // Ghi nhận xung đột 07 §8.2.4 (Auditor "với CUSTOMER_READ") tại BE-CUS-IMP-06.md §G.
+        // DEC-GOLIVE-002 grants Auditor masked reads. A staff user with no role still
+        // proves 403-before-lookup without weakening the negative permission invariant.
         TransactionTemplate tx = tx(jdbc);
-        long auditorId = seedUserWithRoles(tx, jdbc, "adm-auditor-5", "STAFF", "AUDITOR");
+        long auditorId = seedUserWithRoles(tx, jdbc, "adm-auditor-5", "STAFF");
         String token = "adm-auditor-5-" + UUID.randomUUID();
         seedActiveSession(tx, jdbc, auditorId, token);
         HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();

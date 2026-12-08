@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:29:31.796Z" hostname="MacBook-Pro-3.local" time="1.01" originalXmlSha256="983e7abf7770f9df0f5cd6f8a7a1d32c204a0e564987a949b4dd55ff72064bf9">
+  <testcase name="duplicateInSameTransactionAbortsTheWholeWrite()" classname="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" time="0.028" />
+  <testcase name="rollbacksLeaveNoEntriesAndPreservePreviouslyCommittedData()" classname="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" time="0.047" />
+  <testcase name="winner commits=true" classname="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" time="0.135" />
+  <testcase name="winner commits=false" classname="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" time="0.152" />
+  <testcase name="triggerRejectsActualMutationsIndependentlyOfAcl()" classname="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" time="0.076" />
+  <testcase name="catalogMatchesLedgerSchemaAndBusinessIndexes()" classname="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" time="0.031" />
+  <testcase name="rejectsNullsAndInvalidEntryValuesAtTheirConstraints()" classname="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" time="0.035" />
+  <testcase name="capturesPlansForAccountTransferAndCorrelationLookups()" classname="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" time="0.109" />
+  <testcase name="upgradesFromFixturePreservesKeysAndValidatesOnRestart()" classname="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" time="0.268" />
+  <testcase name="runtimeInsertsAndReadsPairWithIdentityAndDefaults()" classname="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" time="0.019" />
+  <testcase name="schemaPermitsPartialAndUnequalPairsForProviderToDetect()" classname="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" time="0.031" />
+  <testcase name="enforcesMoneyPrecisionAndCorrelationLengthAndDocumentsScaleCoercion()" classname="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" time="0.023" />
+  <testcase name="runtimeAclRejectsMutationDdlSequenceAccessAndRoleSwitch()" classname="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" time="0.025" />
+  <testcase name="foreignKeysRejectOrphansAndRestrictChangesToReferencedParents()" classname="com.simulatedbank.banking.ledger.persistence.LedgerCandidateMigrationPostgresTest" time="0.027" />
+  </testsuite>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.application.StepUpChallengePortTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:17:10.466Z" hostname="MacBook-Pro-3.local" time="0.002" originalXmlSha256="f030403c6e4f1deccd75f29c773f127738b11da04ca23d0ae31d2bdeb026389e">
+  <testcase name="challengeRequestStringFormNeverExposesKeyOrHash()" classname="com.simulatedbank.banking.transfer.application.StepUpChallengePortTest" time="0.0" />
+  <testcase name="challengeIssuedCarriesSafeDisplayFieldsAndValidAttempts()" classname="com.simulatedbank.banking.transfer.application.StepUpChallengePortTest" time="0.0" />
+  <testcase name="verifiedChallengeSnapshotRequiresReferenceAndExpiry()" classname="com.simulatedbank.banking.transfer.application.StepUpChallengePortTest" time="0.0" />
+  <testcase name="challengeRequestRequiresServerActorPurposeHashKeyAndCorrelation()" classname="com.simulatedbank.banking.transfer.application.StepUpChallengePortTest" time="0.001" />
+  <testcase name="challengeIssuedMethodsAreAnImmutableCopy()" classname="com.simulatedbank.banking.transfer.application.StepUpChallengePortTest" time="0.001" />
+  </testsuite>

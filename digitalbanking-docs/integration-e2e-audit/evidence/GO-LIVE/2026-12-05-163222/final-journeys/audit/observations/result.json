@@ -1,0 +1,99 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-a8c20337",
+    "sourceSha": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true,
+    "trustedDevices": false
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezoneId": "Asia/Ho_Chi_Minh",
+  "browser": "158.0.8127.108",
+  "status": "PASS",
+  "phase": "quota and roles",
+  "actions": [
+    {
+      "format": "CSV",
+      "status": 200,
+      "filename": "audit-806cfade-4a2f-40de-9072-ba775d824b39.csv",
+      "sha": "1c0c18c2cd681e0f6f9fb30e9a978b1e56b3d5db0a1a832e5042215873e7f8f7",
+      "audit": {
+        "to": "2026-12-05T12:41:00Z",
+        "from": "2026-12-05T12:21:00Z",
+        "format": "CSV",
+        "exportId": "806cfade-4a2f-40de-9072-ba775d824b39",
+        "fileHash": "1c0c18c2cd681e0f6f9fb30e9a978b1e56b3d5db0a1a832e5042215873e7f8f7",
+        "rowCount": 2,
+        "filterHash": "83ec9d2265995b4631c83f1ee8b6f164de70a254c92fdc8dda41226ff290b1cf"
+      },
+      "correlation": "c5f1ba22-a8b6-44b9-81cf-c690376f5c6f",
+      "filter": {
+        "reference": "TXN557724318BDRQZP0MYQN",
+        "correlationId": "6c69c86e-6d1f-4aaa-9e03-b34fdc3a5146",
+        "actorUserId": "9000000000000011",
+        "from": "2026-12-05T12:21:00.000Z",
+        "to": "2026-12-05T12:41:00.000Z"
+      }
+    },
+    {
+      "format": "JSONL",
+      "status": 200,
+      "filename": "audit-60c800f4-205b-4a7a-b575-db6135722a33.jsonl",
+      "sha": "3bc8ab5eec102682c0587eb11e5f03da789d1235f8173177aafaac16a8c23da6",
+      "audit": {
+        "to": "2026-12-05T12:41:00Z",
+        "from": "2026-12-05T12:21:00Z",
+        "format": "JSONL",
+        "exportId": "60c800f4-205b-4a7a-b575-db6135722a33",
+        "fileHash": "3bc8ab5eec102682c0587eb11e5f03da789d1235f8173177aafaac16a8c23da6",
+        "rowCount": 2,
+        "filterHash": "83ec9d2265995b4631c83f1ee8b6f164de70a254c92fdc8dda41226ff290b1cf"
+      },
+      "correlation": "319243b2-cf8b-469c-9e3d-d5344aecdff5",
+      "filter": {
+        "reference": "TXN557724318BDRQZP0MYQN",
+        "correlationId": "6c69c86e-6d1f-4aaa-9e03-b34fdc3a5146",
+        "actorUserId": "9000000000000011",
+        "from": "2026-12-05T12:21:00.000Z",
+        "to": "2026-12-05T12:41:00.000Z"
+      }
+    },
+    {
+      "format": "CSV",
+      "status": 200,
+      "filename": "audit-88d1c9bc-131d-4be8-90a9-b0bab5e336dc.csv",
+      "sha": "1c0c18c2cd681e0f6f9fb30e9a978b1e56b3d5db0a1a832e5042215873e7f8f7",
+      "audit": {
+        "to": "2026-12-05T12:41:00Z",
+        "from": "2026-12-05T12:21:00Z",
+        "format": "CSV",
+        "exportId": "88d1c9bc-131d-4be8-90a9-b0bab5e336dc",
+        "fileHash": "1c0c18c2cd681e0f6f9fb30e9a978b1e56b3d5db0a1a832e5042215873e7f8f7",
+        "rowCount": 2,
+        "filterHash": "83ec9d2265995b4631c83f1ee8b6f164de70a254c92fdc8dda41226ff290b1cf"
+      },
+      "correlation": "9e00f805-ff98-4af0-aeb7-12c3eb9c0cef",
+      "filter": {
+        "reference": "TXN557724318BDRQZP0MYQN",
+        "correlationId": "6c69c86e-6d1f-4aaa-9e03-b34fdc3a5146",
+        "actorUserId": "9000000000000011",
+        "from": "2026-12-05T12:21:00.000Z",
+        "to": "2026-12-05T12:41:00.000Z"
+      }
+    }
+  ],
+  "quota": {
+    "status": 429,
+    "retryAfter": "718"
+  }
+}

@@ -39,7 +39,7 @@ class CustomerProfileServiceTest {
         reader = new InMemoryIdentityReader();
         store = new ReadOnlyInMemoryStore();
         protection = new CountingProtection(new CommonCustomerPiiProtectionAdapter(new PiiCryptoService(KEY)));
-        CustomerPiiService piiService = new CustomerPiiService(store, protection);
+        CustomerPiiService piiService = new CustomerPiiService(store, protection, CustomerActivationFixture.provider());
         CustomerQuery customerQuery = new CustomerQueryService(reader);
         service = new CustomerProfileService(customerQuery, piiService, org.mockito.Mockito.mock(CustomerAuditPort.class));
     }
@@ -163,7 +163,7 @@ class CustomerProfileServiceTest {
 
     private OwnerCustomerPiiView seed(long userId, String fullName, String phone, String email,
             CustomerStatus status) {
-        OwnerCustomerPiiView created = new CustomerPiiService(store, protection)
+        OwnerCustomerPiiView created = new CustomerPiiService(store, protection, CustomerActivationFixture.provider())
                 .create(userId, fullName, phone, email, status);
         reader.rows.put(userId, new CustomerIdentityReader.Identity(
                 created.getCustomerId(), userId, status));
@@ -209,6 +209,9 @@ class CustomerProfileServiceTest {
             rows.put(customerId, toRow(stored));
             return stored;
         }
+
+        @Override
+        public boolean activate(long customerId) { throw new UnsupportedOperationException("PII-only fixture"); }
 
         @Override
         public Optional<StoredCustomer> findById(long customerId) {

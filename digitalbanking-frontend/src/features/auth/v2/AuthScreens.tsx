@@ -1,3 +1,4 @@
+import { deviceHint, nativeAvailable } from "../../../shared/auth/webauthn";
 import { useEffect, useRef, useState } from "react";
 import { Alert, Button, Descriptions, Form, Input } from "antd";
 import { Controller, useForm } from "react-hook-form";
@@ -170,9 +171,16 @@ function waitUntil(error: unknown) {
   return Number.isFinite(date) ? date : 0;
 }
 
-export function V2LoginForm({ session }: { session: V2Session }) {
+export function V2LoginForm({
+  session,
+  nativeLogin = false,
+}: {
+  session: V2Session;
+  nativeLogin?: boolean;
+}) {
   const {
     control,
+    getValues,
     handleSubmit,
     resetField,
     setError,
@@ -289,6 +297,31 @@ export function V2LoginForm({ session }: { session: V2Session }) {
             : "Đăng nhập"}
         </Button>
       </form>
+      {nativeLogin && nativeAvailable() && deviceHint() && (
+        <Button
+          block
+          disabled={busy || now < retryAt}
+          onClick={() => {
+            if (locked.current) return;
+            locked.current = true;
+            setBusy(true);
+            setFailure(null);
+            resetField("password");
+            void session
+              .loginWithDevice(getValues("username"))
+              .catch((failure) => {
+                setFailure(failure);
+                setRetryAt(waitUntil(failure));
+              })
+              .finally(() => {
+                locked.current = false;
+                setBusy(false);
+              });
+          }}
+        >
+          Đăng nhập bằng PIN / sinh trắc / FIDO
+        </Button>
+      )}
       <p className="auth-bottom muted">
         Đăng ký và khôi phục tài khoản đang chờ hoàn thiện hợp đồng.
       </p>
@@ -312,6 +345,8 @@ const terminalCodes = new Set([
   "AUTH_CHALLENGE_NOT_FOUND",
   "INVALID_STATE_TRANSITION",
 ]);
+type OtpAction = "verify" | "resend";
+
 export function V2ChallengeForm({
   session,
   response,
@@ -335,7 +370,7 @@ export function V2ChallengeForm({
     [busy, setBusy] = useState(false);
   const [terminal, setTerminal] = useState(false),
     [attemptsKnown, setAttemptsKnown] = useState(true);
-  const [retryAt, setRetryAt] = useState(0);
+  const [retryAt, setRetryAt] = useState({ verify: 0, resend: 0 });
   const locked = useRef(false);
   const now = useClock();
   useEffect(() => {
@@ -346,10 +381,11 @@ export function V2ChallengeForm({
   const expired = Date.parse(challenge.expiresAt) <= now;
   const otpSupported =
     challenge.methods.length === 1 && challenge.methods[0] === "OTP";
-  const disabled =
-    busy || terminal || expired || now < retryAt || !otpSupported;
-  const run = async (action: () => Promise<unknown>) => {
-    if (locked.current || disabled) return;
+  const disabled = busy || terminal || expired || !otpSupported;
+  const verifyWaiting = now < retryAt.verify;
+  const resendWaiting = now < retryAt.resend;
+  const run = async (operation: OtpAction, action: () => Promise<unknown>) => {
+    if (locked.current || disabled || Date.now() < retryAt[operation]) return;
     locked.current = true;
     setBusy(true);
     setFailure(null);
@@ -358,7 +394,8 @@ export function V2ChallengeForm({
       await action();
     } catch (failure) {
       setFailure(failure);
-      setRetryAt(waitUntil(failure));
+      const deadline = waitUntil(failure);
+      setRetryAt((previous) => ({ ...previous, [operation]: deadline }));
       if (failure instanceof ApiError) {
         if (failure.code === "AUTH_OTP_INVALID") {
           setAttemptsKnown(false);
@@ -420,7 +457,7 @@ export function V2ChallengeForm({
       </div>
       <form
         onSubmit={handleSubmit(({ otp }) =>
-          run(() =>
+          run("verify", () =>
             session.verifyOtp({ challengeId: challenge.challengeId, otp }),
           ),
         )}
@@ -447,7 +484,7 @@ export function V2ChallengeForm({
                 inputMode="numeric"
                 maxLength={8}
                 placeholder="Nhập mã OTP"
-                disabled={disabled}
+                disabled={disabled || verifyWaiting}
                 aria-required="true"
                 aria-invalid={!!errors.otp}
                 aria-describedby={errors.otp ? "v2-otp-error" : undefined}
@@ -460,19 +497,25 @@ export function V2ChallengeForm({
           htmlType="submit"
           block
           loading={busy}
-          disabled={disabled}
+          disabled={disabled || verifyWaiting}
         >
           Xác minh OTP
         </Button>
       </form>
+      {verifyWaiting && !terminal && !expired && (
+        <p className="small muted">
+          Có thể xác minh lại sau {Math.ceil((retryAt.verify - now) / 1000)}{" "}
+          giây.
+        </p>
+      )}
       <Button
         className="spaced"
         block
-        disabled={disabled}
-        onClick={() => void run(() => session.resendChallenge())}
+        disabled={disabled || resendWaiting}
+        onClick={() => void run("resend", () => session.resendChallenge())}
       >
-        {now < retryAt
-          ? `Thử lại sau ${Math.ceil((retryAt - now) / 1000)} giây`
+        {resendWaiting
+          ? `Thử lại sau ${Math.ceil((retryAt.resend - now) / 1000)} giây`
           : "Gửi lại mã OTP"}
       </Button>
       <Button

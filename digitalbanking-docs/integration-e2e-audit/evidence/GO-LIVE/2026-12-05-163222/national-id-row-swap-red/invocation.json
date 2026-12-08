@@ -1,0 +1,18 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--tests",
+    "*CustomerNationalIdPostgreSqlIntegrationTest.swappingValidCiphertextBetweenOwnersIsRejected",
+    "--offline",
+    "--console=plain"
+  ],
+  "startedAtUtc": "2026-12-05T10:31:31.973967+00:00",
+  "elapsedSeconds": 39.091,
+  "exitCode": 1,
+  "sourceBase": "185cedf800471ac6d194c1a6b17e100360c695af",
+  "treeState": "dirty; this is an intermediate gate, not a release commit"
+}

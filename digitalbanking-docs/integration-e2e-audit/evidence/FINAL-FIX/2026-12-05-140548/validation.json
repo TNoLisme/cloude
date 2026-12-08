@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "checkedAtUtc": "2026-12-05T09:25:33.136425+00:00",
+  "checks": [
+    {
+      "name": "Frozen application/test inputs unchanged",
+      "status": "PASS",
+      "detail": {
+        "count": 1001,
+        "changed": []
+      }
+    },
+    {
+      "name": "No unexpected new source inputs",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "backend-full-03",
+      "status": "PASS",
+      "detail": {
+        "tests": 2499,
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "frontend-full-03",
+      "status": "PASS",
+      "detail": {
+        "tests": 275,
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "All original 16 E2E journeys",
+      "status": "PASS",
+      "detail": {
+        "completed": 16,
+        "primaryFailures": [
+          "transfer",
+          "cutover"
+        ],
+        "retries": [
+          {
+            "scenario": "transfer",
+            "status": "PASS"
+          },
+          {
+            "scenario": "cutover",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "name": "New feature browser flows",
+      "status": "PASS"
+    },
+    {
+      "name": "Every final browser run uses the current JAR",
+      "status": "PASS",
+      "detail": {
+        "jarSha256": "9b4311d15b30919f82d8bae727696044c0c0213067c352dc15fba903207939f0"
+      }
+    },
+    {
+      "name": "No disposable private QA value in text artifacts",
+      "status": "PASS",
+      "detail": {
+        "filesChecked": 1082,
+        "privateValuesChecked": 273,
+        "leakedFiles": []
+      }
+    },
+    {
+      "name": "No copied config.json",
+      "status": "PASS"
+    }
+  ]
+}

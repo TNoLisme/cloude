@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:13:45.221Z" hostname="MacBook-Pro-3.local" time="0.007" originalXmlSha256="04fdb25dd9452ac56fd677c402605847e8d4b589b8a2ba0fbe324e0aa2be4643">
+  <testcase name="workflowEventKeepsOnlyBoundedKeys()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.002" />
+  <testcase name="nonCatalogActionAndEntityAreDropped()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.0" />
+  <testcase name="smsFailureEventsKeepOnlyBoundedDeliveryFacts()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.001" />
+  <testcase name="writeFailureFactKeepsOnlyBoundedFailureFields()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.0" />
+  <testcase name="adminAuditFactIsSerializedWithAllowlistedFieldsOnly()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.0" />
+  <testcase name="workflowUnboundedOrSecretLookingValuesAreDropped()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.002" />
+  <testcase name="workflowLoggerWithAnotherMessageStaysGeneric()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.0" />
+  <testcase name="nonAuditLoggerNeverEmitsKeyValuesOrRawMessage()" classname="com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest" time="0.001" />
+  </testsuite>

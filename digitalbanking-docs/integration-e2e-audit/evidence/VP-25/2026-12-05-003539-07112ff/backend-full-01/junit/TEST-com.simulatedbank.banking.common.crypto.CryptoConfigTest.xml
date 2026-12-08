@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.crypto.CryptoConfigTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:39:33.530Z" hostname="MacBook-Pro-3.local" time="0.396" originalXmlSha256="d5e2363a438393896e5a7eb238f6a2bba74907ee39dba378528e2c67f0f9f3f4">
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.019" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.014" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.013" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.013" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.013" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.013" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.013" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.012" />
+  <testcase name="bothKeySlotsRejectInvalidLengthsEncodingAndMissingValuesWithoutLeaking(CapturedOutput)" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.105" />
+  <testcase name="equalKeysPlaceholderAndUnsupportedRotationFailFast()" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.038" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.024" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.024" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.023" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.041" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.crypto.CryptoConfigTest" time="0.025" />
+  </testsuite>

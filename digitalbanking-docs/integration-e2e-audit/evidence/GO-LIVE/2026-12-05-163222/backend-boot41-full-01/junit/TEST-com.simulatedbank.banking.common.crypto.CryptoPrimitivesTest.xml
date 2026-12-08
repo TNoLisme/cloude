@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.crypto.CryptoPrimitivesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:13:47.090Z" hostname="MacBook-Pro-3.local" time="0.016" originalXmlSha256="b17131e4895c916b2a5381dc81c16caf0963b9aa3d80b919e3c06bb5c98fbe29">
+  <testcase name="constantTimePrimitiveAcceptsEqualAndRejectsDifferentAndDifferentLengths()" classname="com.simulatedbank.banking.common.crypto.CryptoPrimitivesTest" time="0.0" />
+  <testcase name="primitivesRejectMissingInputAndInvalidKeyLengths()" classname="com.simulatedbank.banking.common.crypto.CryptoPrimitivesTest" time="0.001" />
+  <testcase name="utf8AndEmptyRoundtripWithFreshIvAndCorrectBlobLayout()" classname="com.simulatedbank.banking.common.crypto.CryptoPrimitivesTest" time="0.009" />
+  <testcase name="decryptsIndependentAes256GcmNistVector()" classname="com.simulatedbank.banking.common.crypto.CryptoPrimitivesTest" time="0.0" />
+  <testcase name="knownAnswersPreserveLeadingZerosWhitespaceUtf8AndOtpCallerBinding()" classname="com.simulatedbank.banking.common.crypto.CryptoPrimitivesTest" time="0.0" />
+  <testcase name="rejectsEveryTamperedByteWrongKeyTruncationAndExtensionWithoutProviderDetails()" classname="com.simulatedbank.banking.common.crypto.CryptoPrimitivesTest" time="0.004" />
+  <testcase name="authenticatedRecordAndFieldContextRejectsCiphertextSubstitutionWithoutChangingLegacyFormat()" classname="com.simulatedbank.banking.common.crypto.CryptoPrimitivesTest" time="0.001" />
+  </testsuite>

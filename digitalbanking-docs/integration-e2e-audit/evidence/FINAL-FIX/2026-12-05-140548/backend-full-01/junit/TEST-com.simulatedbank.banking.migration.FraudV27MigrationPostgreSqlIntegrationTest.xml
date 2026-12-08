@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.FraudV27MigrationPostgreSqlIntegrationTest" tests="3" skipped="0" failures="1" errors="0" timestamp="2026-12-05T08:15:34.466Z" hostname="MacBook-Pro-3.local" time="2.024" originalXmlSha256="2152e5620e7c27732cacf86f30e9bf12446eaed7b980ae60b094325d903e2c79">
+  <testcase name="freshInstallHasExactlyOneDefaultAndDoesNotChangeFrequency()" classname="com.simulatedbank.banking.migration.FraudV27MigrationPostgreSqlIntegrationTest" time="0.622" />
+  <testcase name="upgradeKeepsEarlierChecksumsAndV1ForeignKey()" classname="com.simulatedbank.banking.migration.FraudV27MigrationPostgreSqlIntegrationTest" time="0.751">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.migration.FraudV27MigrationPostgreSqlIntegrationTest.upgradeKeepsEarlierChecksumsAndV1ForeignKey(FraudV27MigrationPostgreSqlIntegrationTest.java:71)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="preservesAnOperatorManagedLargeValueRule()" classname="com.simulatedbank.banking.migration.FraudV27MigrationPostgreSqlIntegrationTest" time="0.651" />
+  </testsuite>

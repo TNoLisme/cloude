@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.ApprovalPrivilegesV18MigrationPostgreSqlIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:29:51.944Z" hostname="MacBook-Pro-3.local" time="0.647" originalXmlSha256="8f8a36cd3a7b635371bbe6e32a06eb970122618a29f7b9e295ffc8d9400a265e">
+  <testcase name="upgradePreservesV17ChecksumsAndRestrictsApprovalUpdates()" classname="com.simulatedbank.banking.migration.ApprovalPrivilegesV18MigrationPostgreSqlIntegrationTest" time="0.647" />
+  </testsuite>

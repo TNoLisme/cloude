@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:27:34.999Z" hostname="MacBook-Pro-3.local" time="0.016" originalXmlSha256="7b6ca91714bb2d223480ace8fb7d3eadf883af0bc5a380ded2efd918efa5cba7">
+  <testcase name="challengeResponseOmitsAbsentOptionalFields()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.002" />
+  <testcase name="stepUpOtpMethodRequiresSixToEightDigits()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.001" />
+  <testcase name="loginRejectsNumericPasswordAndUnknownFieldsAtTheJsonBoundary()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.001" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.003" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="otpRequestWipesBufferOnEraseAndNeverPrintsProof()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="stepUpFidoMethodRequiresCompleteBase64UrlAssertion()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.001" />
+  <testcase name="stepUpPasscodeMethodRequiresPasscodeProof()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="stepUpValidationSelectsProofByMethod()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="fidoChallengeResponseCarriesRequiredUserVerificationAndNeverSecrets()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.002" />
+  <testcase name="stepUpChallengeIdMustBeCanonicalUuid()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="passcodeRequestRejectsNumberPasscodeAndWipes()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.001" />
+  <testcase name="otpRequestRejectsCharArrayJsonRepresentation()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="loginRequestAcceptsContractMinimum()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  <testcase name="loginDeviceRefMustBeCanonicalUuidOrAbsent()" classname="com.simulatedbank.banking.identity.adapter.in.IdentityRestDtoValidationTest" time="0.0" />
+  </testsuite>

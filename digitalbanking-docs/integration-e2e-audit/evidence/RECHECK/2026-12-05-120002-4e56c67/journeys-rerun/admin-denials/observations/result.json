@@ -1,0 +1,67 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-2416a85b",
+    "sourceSha": "4e56c6790b5bbbcbb094f1214f13208bc7ceb1b5",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "9edde2c2acbf0caa5fd922552a38da37ec4746c32237a5e2967e8f8bf25ef18e",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true
+  },
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "healthy C3 control",
+      "method": "GET",
+      "path": "/admin/approvals",
+      "status": 403,
+      "correlationId": "b9f3c96b-4f8a-48d5-8c5a-0bd1a25e5f13",
+      "audit": [
+        {
+          "action": "SECURITY_ACCESS_DENIED",
+          "outcome": "REJECTED",
+          "entityType": "APPROVAL_REQUEST"
+        }
+      ],
+      "durableC3": true
+    }
+  ],
+  "vectors": [
+    {
+      "method": "POST",
+      "path": "/admin/limits",
+      "status": 403,
+      "correlationId": "ea536bf2-f35a-4c18-aa7e-84a05559a58e",
+      "audit": [],
+      "durableC3": false
+    },
+    {
+      "method": "POST",
+      "path": "/admin/roles",
+      "status": 403,
+      "correlationId": "c704445a-7370-4b61-bd75-dc7227369615",
+      "audit": [],
+      "durableC3": false
+    },
+    {
+      "method": "POST",
+      "path": "/admin/limits/999999999/approve",
+      "status": 403,
+      "correlationId": "fd70ee60-322b-492f-933b-13d6a9c43de4",
+      "audit": [],
+      "durableC3": false
+    },
+    {
+      "method": "POST",
+      "path": "/admin/roles/999999999/approve",
+      "status": 403,
+      "correlationId": "791d6edf-71b5-46d5-886a-0b63db9b2d46",
+      "audit": [],
+      "durableC3": false
+    }
+  ]
+}

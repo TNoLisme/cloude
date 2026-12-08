@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" tests="9" skipped="0" failures="1" errors="0" timestamp="2026-12-05T08:02:55.412Z" hostname="MacBook-Pro-3.local" time="0.722" originalXmlSha256="b262e570e46eec16faed073eb57b3b63ac361f8adf0a359d8d0338e15caffdbe">
+  <testcase name="API-03: a customer principal is forbidden and the denial is audited" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.083" />
+  <testcase name="API-03: out-of-scope and unknown details are the same 404" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.06" />
+  <testcase name="API-03: malformed filters and pagination are standard 400s" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.043">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest.assertProblem(ApprovalReadHttpPostgreSqlIntegrationTest.java:318)
+	at app//com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest.malformedQueriesAre400(ApprovalReadHttpPostgreSqlIntegrationTest.java:215)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="API-03: reads never mutate approvals or generate business audit facts" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.125" />
+  <testcase name="API-03: anonymous read is 401 and is not audited as a 403 denial" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.037" />
+  <testcase name="API-03: checker scope is limited to the approval types they may decide" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.12" />
+  <testcase name="API-03: maker sees only own approvals with scoped page metadata and no payload" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.042" />
+  <testcase name="API-03: filters work individually and inside the scope" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.144" />
+  <testcase name="API-03: detail returns the masked payload for an in-scope approval" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalReadHttpPostgreSqlIntegrationTest" time="0.063" />
+  </testsuite>

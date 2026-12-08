@@ -78,6 +78,52 @@ it("blocks an auditor's direct approval URL without requesting approval data", (
   expect(request).not.toHaveBeenCalled();
 });
 
+it.each([
+  ["APPLIED", true, true],
+  ["REJECTED", true, false],
+  ["PENDING", false, false],
+] as const)(
+  "shows only server decision metadata for a %s limit approval",
+  async (status, decided, applied) => {
+    const fetcher = vi.fn<typeof fetch>(async () =>
+      Response.json({
+        approvalId: "8001",
+        requestType: "LIMIT_CHANGE",
+        targetType: "CUSTOMER",
+        targetId: "2001",
+        status,
+        maker: { userId: "1001", displayName: "QA Maker" },
+        checker: decided ? { userId: "1002", displayName: "QA Checker" } : null,
+        createdAt: "2026-12-04T10:00:00Z",
+        decidedAt: decided ? "2026-12-04T10:05:00Z" : null,
+        appliedAt: applied ? "2026-12-04T10:06:00Z" : null,
+        correlationId: "qa-approval-detail",
+        payload: { reason: "opaque fixture payload" },
+        result: { note: "opaque fixture result" },
+      }),
+    );
+    mount(
+      "/staff/approvals/8001",
+      createApiClient({ baseUrl: "/api/v1", fetch: fetcher }),
+      ["OPERATIONS"],
+    );
+    await screen.findByText(status);
+    expect(screen.getByText("QA Maker")).toBeTruthy();
+    expect(Boolean(screen.queryByText("QA Checker"))).toBe(decided);
+    expect(Boolean(screen.queryByText("Quyết định lúc"))).toBe(decided);
+    expect(Boolean(screen.queryByText("Áp dụng lúc"))).toBe(applied);
+    expect(screen.queryByText(/opaque fixture/)).toBeNull();
+    const decision = screen.getByRole<HTMLButtonElement>("button", {
+      name: "Duyệt / từ chối",
+    });
+    expect(decision.disabled).toBe(true);
+    fireEvent.click(decision);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(fetcher.mock.calls[0][0]).toBe("/api/v1/admin/approvals/8001");
+    expect(fetcher.mock.calls[0][1]?.method).toBe("GET");
+  },
+);
+
 const auditPage = {
   items: [],
   page: {
@@ -216,8 +262,22 @@ it("hands a successful export to the browser once and releases its object URL", 
   );
 });
 
-it("reads only masked accounts for an auditor's exact-ID customer URL", async () => {
+it("reads masked profile and accounts for an auditor's exact-ID customer URL", async () => {
   const request = vi.fn(async (path: string) => {
+    if (path === "/admin/customers/1")
+      return {
+        status: 200,
+        data: {
+          customerId: "1",
+          userId: "10",
+          fullName: "S*** P***",
+          phoneMasked: null,
+          emailMasked: null,
+          status: "ACTIVE",
+          createdAt: "2026-11-28T00:00:00Z",
+          updatedAt: "2026-11-28T00:00:00Z",
+        },
+      };
     if (path !== "/admin/customers/1/accounts")
       throw new Error(`Unexpected staff read: ${path}`);
     return {
@@ -241,6 +301,6 @@ it("reads only masked accounts for an auditor's exact-ID customer URL", async ()
   });
   mount("/staff/customers/1", { request } as unknown as ApiClient);
   await screen.findByText(/\*\*\*\* \*\*\*\* 0011/);
-  expect(screen.queryByRole("heading", { name: "Hồ sơ" })).toBeNull();
-  await waitFor(() => expect(request).toHaveBeenCalledTimes(1));
+  expect(await screen.findByText("S*** P***")).toBeTruthy();
+  await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
 });

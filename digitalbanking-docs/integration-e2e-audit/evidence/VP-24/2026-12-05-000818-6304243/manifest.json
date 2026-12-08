@@ -1,0 +1,50 @@
+{
+  "baseline": "6304243787b6d8d62618f8279b24d128ec5ff38b",
+  "dirtyDuringRun": true,
+  "openapiVersion": "1.2.0",
+  "openapiSha256": "ae2708afcde955d9970ea2b0176340a8b718eb5e1bd6e0f5290461a272945d67",
+  "sourceFiles": {
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp22/AuditVerify.java": "56241c6131f305c05003175c067d68936a45e509d1abb4e65b777c18a8c8e9a1",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp24/README.md": "b794347cfd4dc1fc3cd2550e2f0b601fb9d082d82d2d96aa6376fc76542e3bdf",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp24/compose.yaml": "0f1edf5c704ffae88a5215b1fe1ea64824410f48fffe58aa7a6079bff35b2fb0",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp24/d4.mjs": "4c13dee78aaa0fb4c14fcba98fa935e00e0aef485407fce6f00f981db83438af",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp24/nginx.conf": "fb724f0dfa75fd08819d67981afea7eb73506163e983926a547cfd0727eec768",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp24/restore.py": "27c7dd28cd80a8cc1433580d8074d7fc9f2a32161e88f2f09410b970b8c36040",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp24/stack.py": "7f10049a1c3a6f7dab969e9b38cef3d4d27085b2225ba279acedb967d0f020f5",
+    "digitalbanking-frontend/index.html": "94d2288f54570c30ee0d1002fb44f15f585f29a667b42cd8e679e0245bf1994e",
+    "digitalbanking-frontend/src/app/csp.ts": "e5e73b6049dc198e98301a7a15a7de691e6cdb40fb890ce7dd92255e80226cd1",
+    "digitalbanking-frontend/src/main.tsx": "396d537aa23f03a82617b833f39bff4ae6289519201b3b2b577915227c9e04bc",
+    "digitalbanking-backend/src/test/java/com/simulatedbank/banking/integration/TransferT0T1PostgreSqlIntegrationTest.java": "18f54a5ed93e1102b82cddea9247d5b8ea5c552c909eddf1ba0f6ff383533a46"
+  },
+  "toolchain": {
+    "JavaBuild": "Temurin 21.0.1",
+    "JavaContainer": "Temurin 21.0.13.1",
+    "Node": "22.19.0",
+    "pnpm": "10.34.9",
+    "Python": "3.12.16",
+    "Chrome": "158.0.8127.108",
+    "Playwright": "1.62.1",
+    "Gradle": "8.14.3",
+    "GnuPG": "2.5.24",
+    "PostgreSQL": "16.15",
+    "Flyway": 27
+  },
+  "privateState": {
+    "directoryMode": "0o700",
+    "configMode": "0o600"
+  },
+  "frontendCheck": {
+    "exitCode": 0,
+    "files": 45,
+    "tests": 272,
+    "rawLogSha256": "340c3f7a5d4780b927720eecd1561fd50b1ee5dbf917f914aa1d5aee329bc0fd"
+  },
+  "reviews": {
+    "correctness": "Verified live D4/DR and PostgreSQL boundaries",
+    "architecture": "No new module interface or production backend change",
+    "security": "Live nonce/CSP, private DB, immutable roles, real tamper detection and secret scan PASS; CCCD excluded by user decision",
+    "performance": "No request-time application fetch added; bundle warning retained"
+  },
+  "backendFinalPassed": 180,
+  "verifiedSourceCommit": "8c4f8b0dab6efeb80a8b1f93f24124bdc27601c2"
+}

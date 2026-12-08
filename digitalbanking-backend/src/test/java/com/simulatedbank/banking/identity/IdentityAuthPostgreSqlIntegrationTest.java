@@ -313,6 +313,48 @@ class IdentityAuthPostgreSqlIntegrationTest {
                 Integer.class, userId)).isEqualTo(1);
     }
 
+    @Test
+    void thirdCredentialLockInRollingWindowRequiresAccountRecovery() throws Exception {
+        String username = "vp23-lockout-window";
+        long userId = seedUser(username, "Escalation1!", "ACTIVE", 4, null, "CUSTOMER");
+        tx.executeWithoutResult(ignored -> jdbc.update("""
+                INSERT INTO banking.auth_attempt(user_id, attempt_type, outcome, reason_code, correlation_id, attempted_at)
+                VALUES (?, 'LOGIN', 'LOCKED', 'WRONG_PASSWORD', 'vp23-outside-window', now()-interval '25 hours'),
+                       (?, 'LOGIN', 'LOCKED', 'ACCOUNT_LOCKED', 'vp23-already-locked', now())
+                """, userId, userId));
+        String wrong = JSON.writeValueAsString(Map.of("username", username, "password", "bad-password"));
+
+        for (int lock = 1; lock <= 2; lock++) {
+            HttpResult temporary = post("/login", wrong, Map.of());
+            assertThat(temporary.status()).isEqualTo(423);
+            assertThat(temporary.body().path("lockedUntil").isTextual()).isTrue();
+            updateState(username, "LOCKED", Instant.now().minusSeconds(1), 5);
+            assertThat(post("/login", wrong, Map.of()).status()).isEqualTo(401);
+            assertThat(row("SELECT status, failed_attempt_count FROM banking.app_user WHERE user_id=?", userId))
+                    .containsEntry("status", "ACTIVE").containsEntry("failed_attempt_count", 1);
+            updateState(username, "ACTIVE", null, 4);
+        }
+
+        HttpResult escalated = post("/login", wrong, Map.of());
+        assertThat(escalated.status()).isEqualTo(423);
+        assertThat(escalated.body().path("code").asText()).isEqualTo("AUTH_ACCOUNT_LOCKED");
+        assertThat(escalated.body().has("lockedUntil")).isFalse();
+        var state = row("SELECT status, locked_until FROM banking.app_user WHERE user_id=?", userId);
+        assertThat(state.get("status")).isEqualTo("LOCKED");
+        assertThat(state.get("locked_until")).isNull();
+
+        String correct = JSON.writeValueAsString(Map.of("username", username, "password", "Escalation1!"));
+        assertThat(post("/login", correct, Map.of()).status()).isEqualTo(423);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM banking.session WHERE user_id=?", Integer.class, userId))
+                .isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM banking.auth_challenge WHERE user_id=?", Integer.class, userId))
+                .isZero();
+        assertThat(jdbc.queryForObject("""
+                SELECT count(*) FROM banking.auth_attempt WHERE user_id=? AND outcome='LOCKED'
+                    AND reason_code='WRONG_PASSWORD' AND attempted_at > now()-interval '24 hours'
+                """, Integer.class, userId)).isEqualTo(3);
+    }
+
     // T11: 5 failed attempts ĐỒNG THỜI — không lost update, không bypass lockout (CyclicBarrier sync).
     @Test
     void t11_fiveConcurrentFailedAttemptsLockWithoutLostUpdate() throws Exception {

@@ -1,0 +1,70 @@
+{
+  "dbAt": "2026-12-04T18:04:48.610438+00:00",
+  "audit": [
+    {
+      "actor": "USER",
+      "action": "TRANSFER_CREATED",
+      "correlation": "vp09-startup-d9bc909c06"
+    }
+  ],
+  "trace": [
+    {
+      "at": "2026-12-04T18:04:48.461117+00:00",
+      "id": 1,
+      "pid": 77,
+      "count": 0,
+      "epoch": 0,
+      "owner": null,
+      "state": "IDLE",
+      "client": "192.168.192.4/32",
+      "status": "PENDING",
+      "correlation": "vp09-startup-d9bc909c06"
+    },
+    {
+      "at": "2026-12-04T18:04:48.467023+00:00",
+      "id": 1,
+      "pid": 77,
+      "count": 0,
+      "epoch": 0,
+      "owner": null,
+      "state": "IDLE",
+      "client": "192.168.192.4/32",
+      "status": "PENDING",
+      "correlation": "vp09-startup-d9bc909c06"
+    }
+  ],
+  "usage": [],
+  "ledger": [],
+  "outbox": 0,
+  "accounts": [
+    {
+      "account_id": 1,
+      "ledger_balance": "50000000.00",
+      "available_balance": "50000000.00"
+    },
+    {
+      "account_id": 2,
+      "ledger_balance": "0.00",
+      "available_balance": "0.00"
+    }
+  ],
+  "movement": 0,
+  "transfer": {
+    "id": 1,
+    "count": 0,
+    "epoch": 0,
+    "owner": null,
+    "state": "IDLE",
+    "status": "PENDING",
+    "reference": "TXN607718002KE19KXC0T6L",
+    "leaseUntil": null
+  },
+  "idempotency": {
+    "http": null,
+    "status": "RECEIVED"
+  },
+  "reservation": {
+    "state": "PENDING",
+    "amount": "2000.00"
+  }
+}

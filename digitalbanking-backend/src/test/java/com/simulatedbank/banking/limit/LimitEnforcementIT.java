@@ -485,7 +485,7 @@ class LimitEnforcementIT {
     private static LimitConfiguration config(Long account, String per, String daily) {
         return new LimitConfiguration(null, 11, account, amount(per), amount(daily), "VND",
                 Instant.parse("2020-01-01T00:00:00Z"), null, LimitConfiguration.Status.ACTIVE, 1,
-                1, 2L, null, null, Instant.parse("2020-01-01T00:00:00Z"), null);
+                1L, 2L, null, null, Instant.parse("2020-01-01T00:00:00Z"), null);
     }
 
     private void assertUsage(Long account, String expected, int count) {

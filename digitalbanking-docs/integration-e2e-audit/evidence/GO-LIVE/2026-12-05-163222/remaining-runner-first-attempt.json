@@ -1,0 +1,98 @@
+{
+  "status": "FAIL",
+  "frozenRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+  "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+  "steps": [
+    {
+      "name": "final-feature-lifecycle",
+      "startedAtUtc": "2026-12-05T12:33:50.279920+00:00",
+      "command": [
+        "python3.12",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp26/run.py",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/final-feature-lifecycle"
+      ],
+      "exitCode": 0,
+      "finishedAtUtc": "2026-12-05T12:34:31.713890+00:00",
+      "rawLogSha256": "e9f0a5bd9e28dfdb52631a6e69193dc87e748750cd25bccbf9ad539b6c4bd6da"
+    },
+    {
+      "name": "final-customer-account",
+      "startedAtUtc": "2026-12-05T12:34:31.995320+00:00",
+      "command": [
+        "python3.12",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp27/run.py",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/final-customer-account"
+      ],
+      "exitCode": 0,
+      "finishedAtUtc": "2026-12-05T12:35:11.569475+00:00",
+      "rawLogSha256": "cd9c96001b72a9ffac2d9dec25546276425b0a7a94a76f5389e4e422e5225a49"
+    },
+    {
+      "name": "final-accessibility",
+      "startedAtUtc": "2026-12-05T12:35:11.839666+00:00",
+      "command": [
+        "python3.12",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp29/run.py",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/final-accessibility"
+      ],
+      "exitCode": 0,
+      "finishedAtUtc": "2026-12-05T12:35:50.542917+00:00",
+      "rawLogSha256": "5345ee294b2c6ab2654e8c2d247e377350e43d1e0c96272c45edff27497c9c20"
+    },
+    {
+      "name": "final-native-zoom",
+      "startedAtUtc": "2026-12-05T12:35:50.821306+00:00",
+      "command": [
+        "python3.12",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp30/run.py",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/final-native-zoom"
+      ],
+      "exitCode": 0,
+      "finishedAtUtc": "2026-12-05T12:36:23.796435+00:00",
+      "rawLogSha256": "e0d61d432fb02f57aa7a443c52e6b9a019fb710162d4b92fd02e03fbce27b8e3"
+    },
+    {
+      "name": "backend-final-performance",
+      "startedAtUtc": "2026-12-05T12:36:24.081877+00:00",
+      "command": [
+        "bash",
+        "./gradlew",
+        "--no-daemon",
+        "--max-workers=1",
+        "perfTest",
+        "--offline",
+        "--console=plain"
+      ],
+      "exitCode": 0,
+      "finishedAtUtc": "2026-12-05T12:37:49.941243+00:00",
+      "rawLogSha256": "a61e5a2772d965004e179bd8678b79802418c139db639532dc5f74ba055148f0"
+    },
+    {
+      "name": "final-slow-notification",
+      "startedAtUtc": "2026-12-05T12:37:50.216547+00:00",
+      "command": [
+        "python3.12",
+        "/tmp/cloude-golive-late-gates.py",
+        "slow",
+        "final-slow-notification"
+      ],
+      "exitCode": 0,
+      "finishedAtUtc": "2026-12-05T12:41:28.988941+00:00",
+      "rawLogSha256": "1b85e9e73ea0e2cd43a7549767139555d2579559c51e3748839e3694abe0621d"
+    },
+    {
+      "name": "final-recovery",
+      "startedAtUtc": "2026-12-05T12:41:29.266218+00:00",
+      "command": [
+        "python3.12",
+        "/tmp/cloude-golive-late-gates.py",
+        "recovery",
+        "final-recovery"
+      ],
+      "exitCode": 1,
+      "finishedAtUtc": "2026-12-05T12:41:29.525704+00:00",
+      "rawLogSha256": "ee4160fd247a9b96f6146ce948b04c20e5a577b1dc446e0ff1a87c7d473359e7"
+    }
+  ],
+  "error": "final-recovery failed"
+}

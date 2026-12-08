@@ -35,8 +35,7 @@ public class PasswordLoginService {
     private final AuthAuditPort audit;
     private final PasswordHasher hasher;
     private final Clock clock;
-    private final int maxFailedAttempts;
-    private final int lockDurationMinutes;
+    private final com.simulatedbank.banking.common.config.AppProperties.Security.Lockout lockout;
     private final com.simulatedbank.banking.common.config.AppProperties.Security.RateLimit rateLimits;
     private final com.simulatedbank.banking.common.config.RequestRateLimiter limiter;
     private final AuthMetrics metrics;
@@ -56,8 +55,7 @@ public class PasswordLoginService {
         this.audit = audit;
         this.hasher = hasher;
         this.clock = clock;
-        this.maxFailedAttempts = properties.security().lockout().maxFailedAttempts();
-        this.lockDurationMinutes = properties.security().lockout().lockDurationMinutes();
+        this.lockout = properties.security().lockout();
         this.rateLimits = properties.security().rateLimit();
         this.limiter = limiter;
         this.metrics = metrics;
@@ -159,10 +157,10 @@ public class PasswordLoginService {
         if ("DISABLED".equals(user.status())) {
             return FailureReason.ACCOUNT_DISABLED;
         }
-        if ("LOCKED".equals(user.status()) && user.lockedUntil() != null && user.lockedUntil().isAfter(now)) {
-            return FailureReason.ACCOUNT_LOCKED;
-        }
         if ("LOCKED".equals(user.status())) {
+            if (user.lockedUntil() == null || user.lockedUntil().isAfter(now)) {
+                return FailureReason.ACCOUNT_LOCKED;
+            }
             // design/04 §4.1.3: lockout hết hạn → unlock + reset counter trước khi verify lại.
             users.unlockIfLockExpired(user.userId());
             // Đọc lại state sau unlock (race: request khác vừa khóa lại) — fail-closed.
@@ -170,8 +168,7 @@ public class PasswordLoginService {
             if ("DISABLED".equals(refreshed.status())) {
                 return FailureReason.ACCOUNT_DISABLED;
             }
-            if ("LOCKED".equals(refreshed.status()) && refreshed.lockedUntil() != null
-                    && refreshed.lockedUntil().isAfter(clock.instant())) {
+            if ("LOCKED".equals(refreshed.status())) {
                 return FailureReason.ACCOUNT_LOCKED;
             }
         }
@@ -198,7 +195,7 @@ public class PasswordLoginService {
 
     private void registerFailure(UserAccountRepository.AppUserSnapshot user, ClientContext client) {
         FailureReason reason = FailureReason.WRONG_PASSWORD;
-        var outcome = users.recordFailedAttempt(user.userId(), maxFailedAttempts, lockDurationMinutes);
+        var outcome = recordWrongPassword(user.userId(), client);
         if (outcome.isEmpty()) {
             // State đổi giữa chừng (kẻ khác vừa khóa/disable). Re-evaluate một lần, fail-closed.
             var refreshed = users.findByUsername(user.username()).orElseThrow();
@@ -217,7 +214,7 @@ public class PasswordLoginService {
                                 FailureReason.ACCOUNT_DISABLED.name(), null), client);
                 throw forbidden();
             }
-            outcome = users.recordFailedAttempt(refreshed.userId(), maxFailedAttempts, lockDurationMinutes);
+            outcome = recordWrongPassword(refreshed.userId(), client);
             user = refreshed;
         }
         if (outcome.isEmpty()) {
@@ -233,7 +230,6 @@ public class PasswordLoginService {
             throw invalidCredentials();
         }
         if (outcome.get().lockedNow()) {
-            recordAuthAttempt(user.userId(), "LOCKED", FailureReason.WRONG_PASSWORD.name(), client);
             recordStandaloneAudit(AuthAuditPort.AuthAuditEvent
                     .c3User(AuthAuditPort.AuthAction.AUTH_LOGIN_FAILED, user.userId(),
                             FailureReason.WRONG_PASSWORD.name(), null), client);
@@ -243,10 +239,15 @@ public class PasswordLoginService {
                             FailureReason.WRONG_PASSWORD.name(), null), client);
             throw locked(outcome.get().lockedUntil());
         }
-        recordAuthAttempt(user.userId(), "FAILURE", reason.name(), client);
         recordStandaloneAudit(AuthAuditPort.AuthAuditEvent
                 .c3User(AuthAuditPort.AuthAction.AUTH_LOGIN_FAILED, user.userId(), reason.name(), null), client);
         throw invalidCredentials();
+    }
+
+    private java.util.Optional<UserAccountRepository.FailedAttemptOutcome> recordWrongPassword(long userId,
+            ClientContext client) {
+        return users.recordFailedAttempt(new UserAccountRepository.AuthAttemptRecord(userId, "FAILURE",
+                FailureReason.WRONG_PASSWORD.name(), client.correlationId(), client.clientInfoJson(), "LOGIN"), lockout);
     }
 
     private com.simulatedbank.banking.identity.api.StepUpChallengePort.ChallengeView completePrimaryAuthentication(

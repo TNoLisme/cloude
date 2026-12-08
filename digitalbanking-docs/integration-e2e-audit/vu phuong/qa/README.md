@@ -1,5 +1,7 @@
 # QA riêng cho VP-01
 
+Runner chuyển tiền từ Chrome qua BE thật và đối soát DB dùng [bộ QA VP-03](vp03/README.md).
+
 Baseline: `audit-E2E@bdee2c9`, dữ liệu synthetic; bằng chứng [lượt 03/12/2026](<../../evidence/VP-01/2026-12-03-184921-bdee2c9/run.md>). Chạy từ root worktree `cloude-audit-E2E`. Các script cố định project **banking-qa-vp01**, không nhận URL DB tùy ý. Docker Engine/Compose, Python 3, Java 21, Node **22.14.0** và pnpm **10.34.9** là điều kiện chuẩn bị; chọn `JAVA_HOME`/`PATH` cho từng lệnh. Không đổi toolchain toàn máy.
 
 ## Dựng và reset

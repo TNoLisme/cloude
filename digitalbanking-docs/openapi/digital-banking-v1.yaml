@@ -12,6 +12,8 @@ info:
   license:
     name: Internal Demo
 servers:
+  - url: /api/v1
+    description: Cùng origin với tài liệu API
   - url: https://api.demo.local/api/v1
     description: Demo environment (Nginx TLS)
   - url: http://localhost:8080/api/v1
@@ -1055,7 +1057,12 @@ paths:
         Trả cấu hình có hiệu lực tại asOf. Bản bị thay đang còn trong khoảng
         hiệu lực được dùng đến mốc bản mới bắt đầu. ACCOUNT lần đầu tính usage
         từ mốc kích hoạt, còn CUSTOMER tính usage của cả ngày nghiệp vụ.
+        accountId không tồn tại trả 404 ACCOUNT_NOT_FOUND; tài khoản thuộc
+        customer khác trả 403 AUTH_FORBIDDEN.
       operationId: getLimits
+      x-error-codes:
+        '403': [AUTH_FORBIDDEN]
+        '404': [ACCOUNT_NOT_FOUND]
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/AccountIdQuery'
@@ -1078,6 +1085,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
         '500':
           $ref: '#/components/responses/InternalServerError'
         '503':
@@ -1100,7 +1109,7 @@ paths:
         vẫn 5000000.00/20000000.00, không tự nâng lên trần. CUSTOMER và ACCOUNT
         cùng áp dụng theo giới hạn chặt hơn. Kiểm lại policy khi APPROVE;
         thiếu/không hợp lệ cấu hình trần phải trả 503 cho tạo đề xuất và APPROVE.
-        Đây là yêu cầu đích trong tài liệu; runtime gate cần triển khai/kiểm chứng.
+        Thiếu hoặc sai trần không tạo approval/config và không consume proof.
       operationId: createLimitChange
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
@@ -1163,7 +1172,9 @@ paths:
         LIMIT_OUT_OF_POLICY). Bản cũ còn hiệu lực đến mốc bản mới bắt đầu nếu
         chưa hết hạn sớm hơn. result.effectiveFrom là mốc hiệu lực thực tế,
         lấy thời điểm muộn hơn giữa yêu cầu và thời điểm duyệt trên primary.
-        REJECT đánh dấu cấu hình pending REJECTED và idempotent.
+        APPROVE theo policy của revision đang xử lý. Policy thiếu hoặc sai
+        trả 503 SERVICE_UNAVAILABLE và giữ nguyên proposal, config và proof.
+        REJECT tiếp tục theo contract và đánh dấu cấu hình pending REJECTED.
       operationId: approveLimitChange
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
@@ -1689,6 +1700,8 @@ paths:
       description: >-
         Quyền OPERATIONS/ADMIN với cùng scope như list. Trả ApprovalSummary + payload đã mask
         (không có expectedVersion; không lộ secret/full PII/entity). `result` chỉ có khi provider đã trả.
+        Với LIMIT_CHANGE, payload có proposed. Khi PENDING và provider Limit sẵn sàng,
+        current là cấu hình đang hiệu lực ở đúng scope tại lúc đọc hoặc null nếu chưa có.
         Id không tồn tại và id ngoài scope đều trả 404 APPROVAL_NOT_FOUND để chống enumeration. Read-only:
         không đổi trạng thái, không tạo audit nghiệp vụ.
       parameters:
@@ -1738,6 +1751,847 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /auth/capabilities:
+    get:
+      tags:
+        - Auth
+      operationId: getAuthCapabilities
+      summary: Khả năng WebAuthn của môi trường
+      description: ''
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Thao tác thành công theo contract FINAL.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthCapabilities'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+      security: []
+  /auth/devices:
+    get:
+      tags:
+        - Auth
+      operationId: listOwnDevices
+      summary: Thiết bị của chính chủ phiên
+      description: Chỉ chủ sở hữu; tối đa 100 metadata, ưu tiên credential còn tin cậy rồi lịch sử gần nhất; không trả credential/key.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Thao tác thành công theo contract FINAL.
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 100
+                items:
+                  $ref: '#/components/schemas/TrustedDevice'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /auth/devices/registration/options:
+    post:
+      tags:
+        - Auth
+      operationId: beginDeviceRegistration
+      summary: Bắt đầu đăng ký WebAuthn
+      description: >-
+        Recent MFA ≤5 phút; tối đa 8 credentials đang tin cậy và 4 ceremony đang sống. Origin/RP cấu
+        hình cố định, UV bắt buộc.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceRegistrationName'
+      responses:
+        '200':
+          description: Thao tác thành công theo contract FINAL.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceRegistrationOptions'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /auth/devices/registration/verify:
+    post:
+      tags:
+        - Auth
+      operationId: completeDeviceRegistration
+      summary: Xác minh attestation và tin cậy 30 ngày
+      description: >-
+        Proof bind user + session + challenge 2 phút, dùng một lần. Credential ID duy nhất; C2 cùng
+        transaction. Không nhận raw PIN.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceRegistrationProof'
+      responses:
+        '200':
+          description: Thao tác thành công theo contract FINAL.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceRegistrationReceipt'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /auth/devices/{ref}/revoke:
+    post:
+      tags:
+        - Auth
+      operationId: revokeOwnDevice
+      summary: Thu hồi thiết bị và mọi phiên gắn với thiết bị
+      description: >-
+        Recent MFA ≤5 phút; owner-only, idempotent; C2 cùng transaction. Đăng nhập lại mật khẩu/OTP
+        vẫn khả dụng.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+        - in: path
+          name: ref
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Thao tác thành công theo contract FINAL.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /auth/passcode/verify:
+    post:
+      tags:
+        - Auth
+      summary: WebAuthn được mở bằng PIN/sinh trắc hệ điều hành
+      description: >-
+        Alias cùng proof WebAuthn và session pipeline với /auth/fido/verify. PIN không gửi lên server.
+        /auth/passcode raw PIN legacy vẫn fail-closed.
+      operationId: verifyNativePinCredential
+      security: []
+      x-runtime-status: partial
+      x-error-codes:
+        '400':
+          - VALIDATION_ERROR
+          - MALFORMED_REQUEST
+        '401':
+          - AUTH_INVALID_CREDENTIALS
+        '403':
+          - AUTH_DEVICE_NOT_TRUSTED
+          - AUTH_FORBIDDEN
+        '404':
+          - AUTH_CHALLENGE_NOT_FOUND
+        '409':
+          - INVALID_STATE_TRANSITION
+        '410':
+          - AUTH_CHALLENGE_EXPIRED
+        '423':
+          - AUTH_ACCOUNT_LOCKED
+          - AUTH_CHALLENGE_LOCKED
+        '429':
+          - RATE_LIMITED
+        '500':
+          - INTERNAL_ERROR
+          - AUDIT_WRITE_FAILED
+        '503':
+          - SERVICE_UNAVAILABLE
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/FidoBeginRequest'
+                - $ref: '#/components/schemas/FidoVerifyRequest'
+      responses:
+        '200':
+          description: Session được tạo
+          headers:
+            X-Correlation-ID:
+              $ref: '#/components/headers/XCorrelationId'
+            Set-Cookie:
+              $ref: '#/components/headers/SetCookie'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '202':
+          description: Cần FIDO/WebAuthn challenge
+          headers:
+            X-Correlation-ID:
+              $ref: '#/components/headers/XCorrelationId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChallengeRequiredResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '410':
+          $ref: '#/components/responses/Gone'
+        '423':
+          $ref: '#/components/responses/Locked'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /admin/customers/{customerId}/activate:
+    post:
+      tags:
+        - Approval
+      operationId: activateCustomer
+      summary: Kích hoạt khách hàng và cấp hạn mức mặc định nguyên tử
+      description: >-
+        ADMIN và permission tương ứng; recent MFA ≤5 phút. Cookie session cần X-CSRF-Token. Lỗi audit
+        C2 rollback thay đổi. CUSTOMER_MANAGE. Mặc định CUSTOMER 5 triệu/lệnh, 20 triệu/ngày theo
+        immutable SYSTEM policy v1; không sửa cấu hình đã có.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+        - in: path
+          name: customerId
+          required: true
+          schema:
+            $ref: '#/components/schemas/ID'
+      responses:
+        '204':
+          description: Thao tác thành công theo contract FINAL.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /admin/limits/default-backfill:
+    post:
+      tags:
+        - Approval
+      operationId: backfillDefaultLimits
+      summary: Preview/apply hạn mức mặc định theo batch có giới hạn
+      description: >-
+        ADMIN và permission tương ứng; recent MFA ≤5 phút. Cookie session cần X-CSRF-Token. Lỗi audit
+        C2 rollback thay đổi. LIMIT_MANAGE. dryRun bắt buộc; bỏ qua mọi customer đã có lịch sử limit.
+        Một transaction/customer, không thay usage.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DefaultLimitBackfillRequest'
+      responses:
+        '200':
+          description: Thao tác thành công theo contract FINAL.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultLimitBackfillResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /admin/accounts/{accountId}/status:
+    post:
+      tags:
+        - Approval
+      operationId: proposeAccountStatus
+      summary: Đề nghị khóa, mở khóa hoặc đóng tài khoản qua maker-checker
+      description: >-
+        Operations/Admin + ACCOUNT_MANAGE. OTP SENSITIVE_ACTION bind actor/status snapshot/version/key.
+        ACTIVE↔LOCKED; ACTIVE/LOCKED→CLOSED chỉ khi hai số dư0 lúc apply; CLOSED terminal.
+        Cùng trạng thái/stale409 ROLE_CONFLICT. 428 không tạo approval;201 PENDING chưa thay status.
+      parameters:
+        - in: path
+          name: accountId
+          required: true
+          schema:
+            $ref: '#/components/schemas/ID'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/StepUpChallenge'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountStatusChangeRequest'
+      responses:
+        '201':
+          description: Thao tác thành công theo contract FINAL.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalSummary'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /admin/account-status/{id}/approve:
+    post:
+      tags:
+        - Approval
+      operationId: decideAccountStatus
+      summary: Checker duyệt/từ chối thay đổi trạng thái tài khoản
+      description: >-
+        Operations/Admin + ACCOUNT_MANAGE + CHECKER, khác maker. OTP và idempotency dùng canonical
+        Admin workflow. APPROVE khóa Account row, recheck version/transition/zero balances, tăng status_version,
+        APPLIED + C2 nguyên tử; REJECT không đổi Account. Audit/proof/provider lỗi rollback toàn bộ.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/ID'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/StepUpChallenge'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LimitApprovalRequest'
+      responses:
+        '200':
+          description: Thao tác thành công theo contract FINAL.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /admin/retention/holds:
+    get:
+      tags:
+        - Approval
+      operationId: listLegalHolds
+      summary: Danh sách legal hold
+      description: ADMIN + RETENTION_MANAGE. Mọi ACTIVE hold chặn toàn bộ archive để bảo toàn dư.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Thao tác thành công theo contract FINAL.
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 100
+                items:
+                  $ref: '#/components/schemas/RetentionHold'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    post:
+      tags:
+        - Approval
+      operationId: proposeLegalHold
+      summary: Đề nghị đặt/gỡ legal hold qua maker-checker
+      description: >-
+        ADMIN + RETENTION_MANAGE; OTP SENSITIVE_ACTION bind payload/version/idempotency. PLACE sinh
+        holdId ổn định theo maker/key; RELEASE bắt buộc holdId và scope/reason khớp hold hiện tại.
+        DATA_SCOPE chỉ nhận ALL. Có hiệu lực sau checker độc lập duyệt.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/StepUpChallenge'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RetentionHoldRequest'
+      responses:
+        '201':
+          description: Thao tác thành công theo contract FINAL.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalSummary'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /admin/retention/holds/{id}/approve:
+    post:
+      tags:
+        - Approval
+      operationId: decideLegalHold
+      summary: Checker duyệt/từ chối legal hold
+      description: >-
+        ADMIN + RETENTION_MANAGE + CHECKER, checker khác maker; OTP SENSITIVE_ACTION bind
+        decision/version. Approval/proof/hold/idempotency/C2 commit nguyên tử.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/ID'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/StepUpChallenge'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LimitApprovalRequest'
+      responses:
+        '200':
+          description: Thao tác thành công theo contract FINAL.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /admin/retention/policy:
+    get:
+      tags:
+        - Approval
+      operationId: getRetentionPolicy
+      summary: Chính sách retention MVP bất biến
+      description: >-
+        ADMIN + RETENTION_MANAGE. Giữ dữ liệu gốc ít nhất 5 năm theo lịch; hiện không purge ở bất kỳ
+        môi trường nào. Archive audit copy sau 4 năm theo lịch.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Thao tác thành công theo contract FINAL.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetentionPolicy'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /admin/retention/archive:
+    post:
+      tags:
+        - Approval
+      operationId: archiveAuditPrefix
+      summary: Archive bản sao audit mã hóa
+      description: >-
+        ADMIN và permission tương ứng; recent MFA ≤5 phút. Cookie session cần X-CSRF-Token. Lỗi audit
+        C2 rollback thay đổi. RETENTION_MANAGE. Tối đa 1000 dòng tiền tố, AES-256-GCM, manifest
+        HMAC-SHA256, verify read-back trước checkpoint C2. ACTIVE hold chặn toàn bộ archive; dữ liệu
+        gốc và genesis giữ nguyên. Chưa cấu hình storage/keys trả 503.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Thao tác thành công theo contract FINAL.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetentionArchiveResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /admin/retention/archives/{id}/verify:
+    post:
+      tags:
+        - Approval
+      operationId: verifyAuditArchive
+      summary: Kiểm định lại archive và manifest
+      description: >-
+        ADMIN và permission tương ứng; recent MFA ≤5 phút. Cookie session cần X-CSRF-Token. Lỗi audit
+        C2 rollback thay đổi. RETENTION_MANAGE. Chỉ đọc tệp thuộc checkpoint DB; lỗi integrity không
+        sửa hoặc xóa nguồn.
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Thao tác thành công theo contract FINAL.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '428':
+          $ref: '#/components/responses/StepUpRequired'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /admin/users:
+    get:
+      tags:
+        - Role
+      operationId: listStaffDirectory
+      summary: Eligible staff targets without PII
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - in: query
+          name: after
+          schema:
+            type: string
+            pattern: '^(0|[1-9][0-9]{0,18})$'
+            default: '0'
+            description: Canonical decimal cursor, at most 9223372036854775807; never parse as a JavaScript number.
+        - in: query
+          name: size
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: Active eligible staff; server-controlled keyset page
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffDirectoryPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /customers/me/national-id:
+    get:
+      tags:
+        - Customer
+      operationId: getMyNationalId
+      summary: Read own masked national ID
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Own masked optional national ID; no full-ID disclosure
+          headers:
+            X-Correlation-ID:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NationalIdView'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    post:
+      tags:
+        - Customer
+      operationId: replaceMyNationalId
+      summary: Replace own encrypted national ID with recent MFA and atomic C2
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NationalIdRequest'
+      responses:
+        '200':
+          description: Own masked optional national ID; no full-ID disclosure
+          headers:
+            X-Correlation-ID:
+              schema:
+                type: string
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NationalIdView'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalServerError'
         '503':
@@ -2239,6 +3093,76 @@ components:
           schema:
             $ref: '#/components/schemas/Problem'
   schemas:
+    NationalIdView:
+      type: object
+      additionalProperties: false
+      required:
+        - nationalIdMasked
+      properties:
+        nationalIdMasked:
+          type:
+            - string
+            - 'null'
+          pattern: ^\*{8}[0-9]{4}$
+    NationalIdRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - nationalId
+      properties:
+        nationalId:
+          type: string
+          pattern: ^[0-9]{12}$
+          minLength: 12
+          maxLength: 12
+          writeOnly: true
+
+    StaffDirectoryEntry:
+      type: object
+      additionalProperties: false
+      required:
+        - userId
+        - roleCodes
+        - privilegeCodes
+        - version
+      properties:
+        userId:
+          $ref: '#/components/schemas/ID'
+        roleCodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoleCode'
+        privilegeCodes:
+          type: array
+          items:
+            type: string
+            enum:
+              - CHECKER
+        version:
+          type: integer
+          format: int64
+          minimum: 0
+    StaffDirectoryPage:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - hasMore
+        - nextAfter
+      properties:
+        items:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/StaffDirectoryEntry'
+        hasMore:
+          type: boolean
+        nextAfter:
+          type:
+            - string
+            - 'null'
+          pattern: ^[1-9][0-9]{0,18}$
+
     ID:
       type: string
       pattern: '^[1-9][0-9]{0,18}$'
@@ -2315,13 +3239,13 @@ components:
       enum: [ALLOW, BLOCK, ESCALATE, CLOSE]
     ApprovalRequestType:
       type: string
-      enum: [LIMIT_CHANGE, ROLE_CHANGE]
+      enum: [LIMIT_CHANGE, ROLE_CHANGE, RETENTION_HOLD, ACCOUNT_STATUS_CHANGE]
     ApprovalStatus:
       type: string
       enum: [PENDING, APPROVED, REJECTED, APPLIED, CANCELLED]
     ApprovalTargetType:
       type: string
-      enum: [CUSTOMER, ACCOUNT, APP_USER]
+      enum: [CUSTOMER, ACCOUNT, APP_USER, DATA_SCOPE]
     AuditOutcome:
       type: string
       enum: [SUCCESS, FAILURE, REJECTED]
@@ -2334,6 +3258,7 @@ components:
         - AUTH_INVALID_CREDENTIALS
         - AUTH_ACCOUNT_LOCKED
         - AUTH_SESSION_EXPIRED
+        - AUTH_REAUTH_REQUIRED
         - AUTH_FORBIDDEN
         - AUTH_DEVICE_NOT_TRUSTED
         - AUTH_CHALLENGE_NOT_FOUND
@@ -2378,6 +3303,264 @@ components:
         - INTERNAL_ERROR
         - SERVICE_UNAVAILABLE
         - GATEWAY_TIMEOUT
+    AuthCapabilities:
+      type: object
+      additionalProperties: false
+      required:
+        - webauthn
+      properties:
+        webauthn:
+          type: boolean
+    DeviceRegistrationName:
+      type: object
+      additionalProperties: false
+      required:
+        - deviceName
+      properties:
+        deviceName:
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: '[^\p{Cntrl}]+'
+    DeviceRegistrationOptions:
+      type: object
+      additionalProperties: false
+      required:
+        - registrationId
+        - publicKeyOptions
+      properties:
+        registrationId:
+          type: string
+          format: uuid
+        publicKeyOptions:
+          type: string
+          maxLength: 32768
+          description: >-
+            JSON WebAuthn {publicKey}; base64url BufferSource phải được decode ở browser. UV REQUIRED,
+            TTL 2 phút, bind user/session.
+    DeviceRegistrationProof:
+      type: object
+      additionalProperties: false
+      required:
+        - registrationId
+        - credentialJson
+      properties:
+        registrationId:
+          type: string
+          format: uuid
+        credentialJson:
+          type: string
+          minLength: 1
+          maxLength: 32768
+          description: WebAuthn attestation public credential JSON; không chứa private key/PIN.
+    DeviceRegistrationReceipt:
+      type: object
+      additionalProperties: false
+      required:
+        - deviceRef
+      properties:
+        deviceRef:
+          type: string
+          format: uuid
+    TrustedDevice:
+      type: object
+      additionalProperties: false
+      required:
+        - deviceRef
+        - name
+        - status
+        - trusted
+        - trustedUntil
+      properties:
+        deviceRef:
+          type: string
+          format: uuid
+        name:
+          type: string
+          maxLength: 100
+        status:
+          type: string
+          enum:
+            - ACTIVE
+            - REVOKED
+        trusted:
+          type: boolean
+        trustedUntil:
+          type:
+            - string
+            - 'null'
+          format: date-time
+    DefaultLimitBackfillRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - afterCustomerId
+        - maxRows
+        - dryRun
+      properties:
+        afterCustomerId:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,18})$
+        maxRows:
+          type: integer
+          minimum: 1
+          maximum: 100
+        dryRun:
+          type: boolean
+    DefaultLimitBackfillResult:
+      type: object
+      additionalProperties: false
+      required:
+        - customerIds
+        - applied
+        - nextCustomerId
+        - dryRun
+      properties:
+        customerIds:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/ID'
+        applied:
+          type: integer
+          minimum: 0
+          maximum: 100
+        nextCustomerId:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,18})$
+        dryRun:
+          type: boolean
+    AccountStatusChangeRequest:
+      type: object
+      additionalProperties: false
+      required: [status, reasonCode]
+      properties:
+        status:
+          $ref: '#/components/schemas/AccountStatus'
+        reasonCode:
+          type: string
+          enum: [SECURITY_REVIEW, CUSTOMER_REQUEST, OPERATIONS]
+    RetentionHoldRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - operation
+        - scopeType
+        - scopeId
+        - reasonCode
+      properties:
+        operation:
+          type: string
+          enum:
+            - PLACE
+            - RELEASE
+        holdId:
+          type: string
+          format: uuid
+        scopeType:
+          type: string
+          enum:
+            - CUSTOMER
+            - ACCOUNT
+            - TRANSFER
+            - AUDIT_LOG
+            - DATA_SCOPE
+        scopeId:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: ^[A-Za-z0-9._:-]+$
+        reasonCode:
+          type: string
+          enum:
+            - INVESTIGATION
+            - DISPUTE
+            - LEGAL_REQUEST
+    RetentionHold:
+      type: object
+      additionalProperties: false
+      required:
+        - holdId
+        - scopeType
+        - scopeId
+        - reasonCode
+        - status
+        - version
+      properties:
+        holdId:
+          type: string
+          format: uuid
+        scopeType:
+          type: string
+          enum:
+            - CUSTOMER
+            - ACCOUNT
+            - TRANSFER
+            - AUDIT_LOG
+            - DATA_SCOPE
+        scopeId:
+          type: string
+        reasonCode:
+          type: string
+          enum:
+            - INVESTIGATION
+            - DISPUTE
+            - LEGAL_REQUEST
+        status:
+          type: string
+          enum:
+            - ACTIVE
+            - RELEASED
+        version:
+          type: integer
+          minimum: 1
+    RetentionPolicy:
+      type: object
+      additionalProperties: false
+      required:
+        - minimumCalendarYears
+        - archiveAfterCalendarYears
+        - purgeEnabled
+        - holdBehavior
+        - archiveDataClass
+      properties:
+        minimumCalendarYears:
+          type: integer
+          const: 5
+        archiveAfterCalendarYears:
+          type: integer
+          const: 4
+        purgeEnabled:
+          type: boolean
+          const: false
+        holdBehavior:
+          type: string
+          const: BLOCK_ALL_ARCHIVE
+        archiveDataClass:
+          type: string
+          const: AUDIT_LOG
+    RetentionArchiveResult:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - archiveId
+        - rowCount
+      properties:
+        status:
+          type: string
+          enum:
+            - ARCHIVED
+            - NO_ELIGIBLE_DATA
+        archiveId:
+          type:
+            - string
+            - 'null'
+          format: uuid
+        rowCount:
+          type: integer
+          minimum: 0
+          maximum: 1000
     Problem:
       type: object
       additionalProperties: true
@@ -3253,6 +4436,32 @@ components:
             payload:
               type: object
               additionalProperties: true
+              properties:
+                current:
+                  description: Snapshot hiện hành của LIMIT_CHANGE đang PENDING. Null khi scope chưa có cấu hình. Vắng khi provider không cung cấp.
+                  type: [object, 'null']
+                  required: [perTransactionLimit, dailyLimit, version]
+                  properties:
+                    perTransactionLimit:
+                      $ref: '#/components/schemas/Money'
+                    dailyLimit:
+                      $ref: '#/components/schemas/Money'
+                    version:
+                      type: integer
+                      minimum: 1
+                proposed:
+                  description: Giới hạn được đề xuất trong LIMIT_CHANGE.
+                  type: object
+                  required: [perTransactionLimit, dailyLimit, effectiveFrom]
+                  properties:
+                    perTransactionLimit:
+                      $ref: '#/components/schemas/Money'
+                    dailyLimit:
+                      $ref: '#/components/schemas/Money'
+                    effectiveFrom:
+                      anyOf:
+                        - $ref: '#/components/schemas/Instant'
+                        - type: 'null'
             result:
               type: object
               additionalProperties: true

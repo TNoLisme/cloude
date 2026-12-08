@@ -1,0 +1,5 @@
+# VP-29 — Critical UI accessibility
+
+Real Chrome, API mode, MSW disabled, fresh isolated VP03 DB and restricted banking_app. Same ports as VP26/27; run alone. Set VP03_PLAYWRIGHT_MODULE to pinned Playwright1.62.1 and VP29_AXE_SCRIPT to axe-core4.14.1 axe.min.js installed outside the repo (`npm install --prefix /tmp/cloude-golive-browser-tooling --ignore-scripts --save-exact playwright@1.62.1 axe-core@4.14.1`). Run `python3.12 run.py OUTPUT`.
+
+WCAG2 A/AA +2.1AA checks cover empty login desktop/mobile, customer home, optional ID/device dialogs, transfer desktop/mobile, staff account desktop/mobile, account review+OTP dialogs and maker/checker details. Capture only sanitized rule IDs/selectors/failure summaries, not DOM HTML, credential/OTP/token values or HAR. Login snapshots precede credentials; OTP snapshot precedes OTP input. Any incomplete check needs manual technical review; automated zero alone is not whole WCAG certification. Native browser zoom/keyboard/computed-style proof is a separate gate. Teardown owns exact QA project; retains its synthetic volume.

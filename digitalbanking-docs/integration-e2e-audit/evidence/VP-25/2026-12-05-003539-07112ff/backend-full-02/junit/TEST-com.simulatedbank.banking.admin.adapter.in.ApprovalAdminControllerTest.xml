@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.ApprovalAdminControllerTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:01:38.507Z" hostname="MacBook-Pro-3.local" time="0.106" originalXmlSha256="88d3426a3c4ba52817b78d243509523d3329c8abe4e6547b29f684b1abc6236f">
+  <testcase name="listPassesParsedFiltersAndVisibilityToTheService()" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalAdminControllerTest" time="0.012" />
+  <testcase name="decisionNoteAndPayloadFreeTextAreRedactedInTheResponse()" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalAdminControllerTest" time="0.006" />
+  <testcase name="listRejectsInvalidEnumsAndPaginationBeforeTheService()" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalAdminControllerTest" time="0.014" />
+  <testcase name="pageResolvesEachDistinctActorOnce()" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalAdminControllerTest" time="0.009" />
+  <testcase name="malformedDetailIdIs400WithoutCallingTheService()" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalAdminControllerTest" time="0.005" />
+  <testcase name="listReturnsPageResponseWithDocumentedSummaryFields()" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalAdminControllerTest" time="0.01" />
+  <testcase name="unknownOrOutOfScopeDetailIsTheSame404()" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalAdminControllerTest" time="0.007" />
+  <testcase name="listMapsServiceValidationFailureToStandardProblem()" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalAdminControllerTest" time="0.032" />
+  <testcase name="detailReturnsMaskedPayloadAndNoProviderVersion()" classname="com.simulatedbank.banking.admin.adapter.in.ApprovalAdminControllerTest" time="0.006" />
+  </testsuite>

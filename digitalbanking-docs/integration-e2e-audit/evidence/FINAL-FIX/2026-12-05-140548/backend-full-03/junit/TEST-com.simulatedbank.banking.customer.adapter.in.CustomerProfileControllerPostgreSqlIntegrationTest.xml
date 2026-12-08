@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.customer.adapter.in.CustomerProfileControllerPostgreSqlIntegrationTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:50:49.508Z" hostname="MacBook-Pro-3.local" time="0.607" originalXmlSha256="187ee7ebf2c42911fa16ae8aff395e037d3586761c1257ffa799a5ce1662ba72">
+  <testcase name="authenticatedOwnerReceivesExactCustomerProfileContract(JdbcTemplate)" classname="com.simulatedbank.banking.customer.adapter.in.CustomerProfileControllerPostgreSqlIntegrationTest" time="0.184" />
+  <testcase name="missingAuthenticationFailsClosedWithSessionExpiredProblem()" classname="com.simulatedbank.banking.customer.adapter.in.CustomerProfileControllerPostgreSqlIntegrationTest" time="0.025" />
+  <testcase name="invalidTokenFailsClosedWithoutLeakingExistence()" classname="com.simulatedbank.banking.customer.adapter.in.CustomerProfileControllerPostgreSqlIntegrationTest" time="0.012" />
+  <testcase name="expiredSessionIsRejectedBeforeAnyCustomerLookup(JdbcTemplate)" classname="com.simulatedbank.banking.customer.adapter.in.CustomerProfileControllerPostgreSqlIntegrationTest" time="0.062" />
+  <testcase name="authenticatedWithoutSelfReadAuthorityIsForbidden(JdbcTemplate)" classname="com.simulatedbank.banking.customer.adapter.in.CustomerProfileControllerPostgreSqlIntegrationTest" time="0.028" />
+  <testcase name="authenticatedIdentityWithoutCustomerRowReturns404AndNeverStores(JdbcTemplate)" classname="com.simulatedbank.banking.customer.adapter.in.CustomerProfileControllerPostgreSqlIntegrationTest" time="0.046" />
+  <testcase name="otherCustomerExistenceIsNotDisclosedToUnboundIdentity(JdbcTemplate)" classname="com.simulatedbank.banking.customer.adapter.in.CustomerProfileControllerPostgreSqlIntegrationTest" time="0.051" />
+  <testcase name="invalidCorrelationIdIsRejectedBySharedMiddlewareBeforeSecurity()" classname="com.simulatedbank.banking.customer.adapter.in.CustomerProfileControllerPostgreSqlIntegrationTest" time="0.008" />
+  <testcase name="generatedCorrelationIdIsReturnedWhenClientOmitsHeader(JdbcTemplate)" classname="com.simulatedbank.banking.customer.adapter.in.CustomerProfileControllerPostgreSqlIntegrationTest" time="0.036" />
+  <testcase name="retrievalLeavesExistingCustomerDataUnchanged(JdbcTemplate)" classname="com.simulatedbank.banking.customer.adapter.in.CustomerProfileControllerPostgreSqlIntegrationTest" time="0.052" />
+  <testcase name="inactiveCustomerStillReadsItsOwnProfileWithRealStatus(JdbcTemplate)" classname="com.simulatedbank.banking.customer.adapter.in.CustomerProfileControllerPostgreSqlIntegrationTest" time="0.039" />
+  <testcase name="disabledIdentityIsRejectedBeforeCustomerResolution(JdbcTemplate)" classname="com.simulatedbank.banking.customer.adapter.in.CustomerProfileControllerPostgreSqlIntegrationTest" time="0.042" />
+  <testcase name="BE-CUS-IMP-08 security: malformed and oversized Bearer credentials fail closed without disclosure" classname="com.simulatedbank.banking.customer.adapter.in.CustomerProfileControllerPostgreSqlIntegrationTest" time="0.016" />
+  </testsuite>

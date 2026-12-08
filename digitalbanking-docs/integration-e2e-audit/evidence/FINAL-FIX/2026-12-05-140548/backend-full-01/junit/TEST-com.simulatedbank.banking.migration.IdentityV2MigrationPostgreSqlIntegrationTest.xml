@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" tests="7" skipped="0" failures="1" errors="0" timestamp="2026-12-05T08:15:41.555Z" hostname="MacBook-Pro-3.local" time="0.048" originalXmlSha256="5775c97d75ff858c19bbb8d27268299abded67718c3e905c43dd4d4eba9fe89e">
+  <testcase name="appUserDeleteIsRestrictedWhenSessionExists()" classname="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="sessionStatusEnumExcludesRevokedAndChallengeExcludesConsumed()" classname="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" time="0.006" />
+  <testcase name="appUserUsernameIsUnique()" classname="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" time="0.005" />
+  <testcase name="flywayAppliesV2AndAllIdentityRbacTablesExist()" classname="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="activeStepUpChallengeIsUniquePerIdempotencyKeyAndRequestHash()" classname="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="otpChallengeRequiresHashAndChannel()" classname="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" time="0.005" />
+  <testcase name="rbacSeedMatchesAppendixA2()" classname="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" time="0.004">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest.rbacSeedMatchesAppendixA2(IdentityV2MigrationPostgreSqlIntegrationTest.java:106)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  </testsuite>

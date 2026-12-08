@@ -1,0 +1,875 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--rerun-tasks",
+    "--tests",
+    "*TransferRecoveryCandidatePostgresTest",
+    "--tests",
+    "*TransferT2PostgreSqlIntegrationTest",
+    "--tests",
+    "*TransferRecoveryV24PostgreSqlIntegrationTest",
+    "--tests",
+    "*ModuleBoundaryArchTest",
+    "--tests",
+    "*AuditBoundaryArchTest",
+    "--tests",
+    "*TransferBoundaryTest"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": null,
+  "rawLogSha256": "0e214d9e307e0396f02f8882f0c21800d50eda7d789af4e14e8a1e09b6e82d37",
+  "sqlStatesObserved": [],
+  "counts": {
+    "passed": 120,
+    "failed": 0,
+    "skipped": 0,
+    "total": 120
+  },
+  "cases": [
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "applicationMustNotDependOnOutboundAdapters",
+      "seconds": 2.137,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "domainMustRemainFrameworkFree",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "externalModulesMustNotImportAuditInternals",
+      "seconds": 0.169,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "commonMustNotDependOnBusinessModules",
+      "seconds": 0.03,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "domainMustRemainFrameworkFree",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+      "seconds": 0.012,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "modulesMustBeFreeOfCycles",
+      "seconds": 0.227,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerApiMustNotExposeEntitiesOrInternals",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.058,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerMustNotReachCrossModuleInternals",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountApiMustDependOnJdkOrCommonOnly",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.053,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+      "seconds": 0.01,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerApiMustNotCarryTextualPiiFields",
+      "seconds": 0.005,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+      "seconds": 0.01,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.048,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "tRec01RestartsAfterT1AndProcessesOnlyAfterClaimCommit()",
+      "seconds": 1.022,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "committedTransferAndLedgerRejectDirectMutationAndKeepReplay()",
+      "seconds": 0.418,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "fraudIsMandatoryAndAuditLockIsTheFinalSqlPhase()",
+      "seconds": 0.569,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "tenConcurrentHttpRequestsKeepOneIntentAndReplayTheOriginalReceipt()",
+      "seconds": 0.544,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "readsExactDurableResponseAfterCommitAcknowledgementFails()",
+      "seconds": 0.336,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "oppositePairsAndIndependentTransfersSettleTogether()",
+      "seconds": 0.662,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "fraudRaceSerializesT1AndT2AndKeepsAuditGroupsContiguous()",
+      "seconds": 0.918,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "creditZeroRowsRollsBackMoneySavepointAndCommitsProcessingFailure()",
+      "seconds": 0.337,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "fraudCountAndT1UseTheSameCustomerGuardAcrossOverlappingTransactions()",
+      "seconds": 0.806,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "terminalUsesOneClockAcrossCutoverAndRejectsClockRegression()",
+      "seconds": 0.607,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "commitsMoneyLedgerBothScopesAuditAndOutboxThenReplaysExactBody()",
+      "seconds": 0.428,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[1] metricsFail=false",
+      "seconds": 0.358,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[2] metricsFail=true",
+      "seconds": 0.341,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "fraudBudgetExpirationRollsBackFlagsWhileT2StillHasTime()",
+      "seconds": 1.589,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[1] phase=C2",
+      "seconds": 0.351,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[2] phase=C1",
+      "seconds": 0.321,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[3] phase=BLOCK",
+      "seconds": 0.331,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[1] amount=9999999.99",
+      "seconds": 0.248,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[2] amount=10000000.00",
+      "seconds": 0.279,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[3] amount=10000000.01",
+      "seconds": 0.267,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "tRec03LogsOnlyAllowlistedIncidentDetails()",
+      "seconds": 0.218,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "differentSourceAccountsCompeteForSharedCustomerDailyBudget()",
+      "seconds": 0.373,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "fraudC3DenyAndConflictKeepResponseUnderAuditFailure()",
+      "seconds": 0.614,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "creditAbortMarkerSurvivesRestartBeforeTfailEvenForFreshIntent()",
+      "seconds": 0.331,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "fraudOverlapFailsClosedAndLeavesDurableIntentPending()",
+      "seconds": 0.216,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[1] funded=10",
+      "seconds": 2.515,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[2] funded=20",
+      "seconds": 2.889,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[1] defect=partial-ledger",
+      "seconds": 0.285,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[2] defect=mismatch-limit",
+      "seconds": 0.295,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[3] defect=missing-audit",
+      "seconds": 0.362,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[4] defect=unsafe-response",
+      "seconds": 0.299,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[5] defect=db-read",
+      "seconds": 2.276,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[6] defect=unknown-mode",
+      "seconds": 0.229,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "refusesToClaimBusyTransferRow()",
+      "seconds": 0.24,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[1] failure=ACCOUNT_INACTIVE",
+      "seconds": 0.263,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[2] failure=ACCOUNT_NOT_FOUND",
+      "seconds": 0.255,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[3] failure=INSUFFICIENT_BALANCE",
+      "seconds": 0.257,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[4] failure=LIMIT_EXCEEDED",
+      "seconds": 0.252,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "retriesWholeTransactionOnlyAfterConfirmedDeadlockRollback()",
+      "seconds": 0.367,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "configuredDemoStaffCanCompleteLoginWithoutACustomerRow()",
+      "seconds": 2.321,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "loginResendUsesCurrentContactAndOnlyAcknowledgedCodeCanCreateSession()",
+      "seconds": 5.684,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "stepUpFailsClosedThenDeliversOutboxUsingContactAtSendTime()",
+      "seconds": 2.169,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "fraudRollbackOnlyCannotFailOpen()",
+      "seconds": 0.185,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "fraudExplicitBlockReleasesReservationAndReplays422()",
+      "seconds": 0.314,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "tRec04SkipsBusyGuardAndRowAndOnlyOneWorkerProcesses()",
+      "seconds": 0.316,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[1] observed=4",
+      "seconds": 0.28,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[2] observed=5",
+      "seconds": 0.299,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[3] observed=6",
+      "seconds": 0.32,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "fraudCutoverUsesRuleVersionAndWindowAcrossVietnamMidnight()",
+      "seconds": 0.322,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "tRec02RepairsFromCommittedProvidersAndOriginalReceiptWithoutReposting()",
+      "seconds": 0.435,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "staleFenceAndExpiredLeaseAreRejectedAndRecoveryJoinsCaller()",
+      "seconds": 0.348,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "tRec04RestartQuarantinesAnExpiredClaimAndRejectsTheOldWorker()",
+      "seconds": 0.217,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "duplicateExecutorAndHttpRetryNeverWriteTwice()",
+      "seconds": 0.362,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[1] phase=debit",
+      "seconds": 0.254,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[2] phase=credit",
+      "seconds": 0.244,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[3] phase=ledgerFirst",
+      "seconds": 0.253,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[4] phase=ledgerSecond",
+      "seconds": 0.243,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[5] phase=ledgerDuplicate",
+      "seconds": 0.263,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[6] phase=ledgerReadback",
+      "seconds": 0.241,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[7] phase=usage",
+      "seconds": 0.248,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[8] phase=terminal",
+      "seconds": 0.265,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[9] phase=outbox",
+      "seconds": 0.261,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[10] phase=audit",
+      "seconds": 0.259,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "customerGuardTimeoutBeforeClaimRecoversOriginalIntent()",
+      "seconds": 2.445,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "invalidTerminalTtlRollsBackAndSmallerTtlRetainsInitialExpiry()",
+      "seconds": 0.331,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "connectionLostBeforeCommitLeavesNoOutcomeEvidenceAndDoesNotRetry()",
+      "seconds": 0.233,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[1] rejectTfailAudit=false",
+      "seconds": 0.268,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "[2] rejectTfailAudit=true",
+      "seconds": 0.246,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "name": "accountLockTimeoutIsBoundedAndLeavesNonterminalIntent()",
+      "seconds": 4.346,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.migration.TransferRecoveryV24PostgreSqlIntegrationTest",
+      "name": "upgradesV23WithoutInventingHistoryAndRestrictsRuntimePurge()",
+      "seconds": 0.625,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.architecture.TransferBoundaryTest",
+      "name": "ruleRejectsPrivateProviderTypesButAllowsPublicApi()",
+      "seconds": 0.193,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.architecture.TransferBoundaryTest",
+      "name": "productionTransferDependsOnlyOnProviderPublicApis()",
+      "seconds": 1.165,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "[1] gap=MOVEMENT",
+      "seconds": 0.478,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "[2] gap=DUPLICATE_LEDGER",
+      "seconds": 0.389,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "[3] gap=LIMIT_RELEASED",
+      "seconds": 0.367,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "[4] gap=AUDIT",
+      "seconds": 0.432,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "[5] gap=MODE",
+      "seconds": 0.403,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "[6] gap=RESPONSE",
+      "seconds": 0.386,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "[7] gap=RESPONSE_MISMATCH",
+      "seconds": 0.377,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "[8] gap=READ_ERROR",
+      "seconds": 0.394,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "expiredDirectClaimFencesDelayedWorkerAndNeedsManualReview()",
+      "seconds": 0.41,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "reconcilesMatchedIncidentWithOriginalResponseAndSnapshotWithoutReposting()",
+      "seconds": 0.395,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "busyCustomerGuardAndTransferRowAreSkippedWithoutCountingAnAttempt()",
+      "seconds": 0.403,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "[1] fault=BEFORE_COMMIT",
+      "seconds": 0.386,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "[2] fault=AFTER_COMMIT",
+      "seconds": 0.364,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "recoveryBindsEachRecordAndRestoresOuterContextEvenOnFailure()",
+      "seconds": 0.42,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "concurrentWorkerSkipsEvenWhenActiveWorkerLeaseExpiresUnderLock()",
+      "seconds": 3.438,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "failureBeforeClaimCommitLeavesNoDurableAttempt()",
+      "seconds": 0.345,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "cursorAdvancesPastBusyRowsInsteadOfRestartingAtTheOldest()",
+      "seconds": 2.349,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "retryStopsAtFiveAttemptsOrFifteenMinutesAndWritesManualState()",
+      "seconds": 0.656,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "auditFailureRollsBackTransferResponseAndReservation()",
+      "seconds": 0.418,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "[1] state=SETTLED",
+      "seconds": 0.39,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "[2] state=LEGACY_USAGE",
+      "seconds": 0.38,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "purgeSkipsLockedRetryAndPendingRowsAndAllowsKeyReuseOnlyAfterDelete()",
+      "seconds": 0.449,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "jobRequiresTrustedSystemContext()",
+      "seconds": 0.393,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "staleEpochOrTokenCannotMatchNewClaimAfterConfirmedRollback()",
+      "seconds": 0.441,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "pendingSnapshotIncludesManualRowsAndUsesPrimaryClock()",
+      "seconds": 0.367,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "name": "crashAfterT1ResumesOnlyAfterClaimCommitsAndRestartDoesNotRunAgain()",
+      "seconds": 0.392,
+      "status": "Pass",
+      "failureTypes": []
+    }
+  ]
+}

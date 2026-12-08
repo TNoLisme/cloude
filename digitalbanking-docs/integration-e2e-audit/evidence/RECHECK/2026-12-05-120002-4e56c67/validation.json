@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "reportLinksChecked": 47,
+  "missingLinks": [],
+  "applicationInputHashesMatched": 745,
+  "publishedSecretMatches": 0,
+  "ownedQaContainersRemaining": 0,
+  "ownedQaNetworksRemaining": 0,
+  "note": "Evidence consistency only; product NO-GO remains."
+}

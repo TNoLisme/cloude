@@ -63,7 +63,7 @@ class LimitPersistenceIT {
                 String.class)).contains("approval_request", "customer", "account", "app_user");
         assertThat(jdbc.queryForObject("SELECT count(*) FROM information_schema.table_constraints "
                 + "WHERE table_schema='banking' AND table_name IN ('limit_config','limit_usage') "
-                + "AND constraint_type='FOREIGN KEY'", Integer.class)).isEqualTo(7);
+                + "AND constraint_type='FOREIGN KEY'", Integer.class)).isEqualTo(8);
     }
 
     @Test

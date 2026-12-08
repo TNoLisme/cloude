@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.audit.application.AuditQueryServiceTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:20:57.127Z" hostname="MacBook-Pro-3.local" time="0.102" originalXmlSha256="3f26b7ffc9e1c3b33bc89cbd8929967ecc81d04d1004364dd833bc05e58cf951">
+  <testcase name="findDetailReturnsEmptyWhenNotFound()" classname="com.simulatedbank.banking.audit.application.AuditQueryServiceTest" time="0.094" />
+  <testcase name="searchMapsToAuditPageViewWithStructuredActorAndEntity()" classname="com.simulatedbank.banking.audit.application.AuditQueryServiceTest" time="0.002" />
+  <testcase name="getDetailThrowsInternalErrorWhenSnapshotContainsProhibitedField()" classname="com.simulatedbank.banking.audit.application.AuditQueryServiceTest" time="0.001" />
+  <testcase name="getDetailReturnsFlattenedDetailViewMatchingOpenApiSchema()" classname="com.simulatedbank.banking.audit.application.AuditQueryServiceTest" time="0.002" />
+  <testcase name="auditRecordDetailConstructorIsPureDataRecordAndDoesNotParseOrValidateJson()" classname="com.simulatedbank.banking.audit.application.AuditQueryServiceTest" time="0.001" />
+  <testcase name="getDetailThrowsBankingBusinessExceptionWhenNegativeId()" classname="com.simulatedbank.banking.audit.application.AuditQueryServiceTest" time="0.0" />
+  <testcase name="getDetailThrowsInternalErrorWhenClientInfoContainsUnmaskedIp()" classname="com.simulatedbank.banking.audit.application.AuditQueryServiceTest" time="0.001" />
+  <testcase name="getDetailThrowsInternalErrorWhenSnapshotContainsMalformedJson()" classname="com.simulatedbank.banking.audit.application.AuditQueryServiceTest" time="0.0" />
+  <testcase name="getDetailThrowsBankingBusinessExceptionWhenNotFound()" classname="com.simulatedbank.banking.audit.application.AuditQueryServiceTest" time="0.001" />
+  </testsuite>

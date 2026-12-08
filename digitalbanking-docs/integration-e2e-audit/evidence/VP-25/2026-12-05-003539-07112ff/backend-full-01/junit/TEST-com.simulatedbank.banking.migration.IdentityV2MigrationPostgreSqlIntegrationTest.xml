@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:49:17.632Z" hostname="MacBook-Pro-3.local" time="0.085" originalXmlSha256="87922b2010f633ad6df417bd2cdf08281efff81b346dc373cf6c0f163ed3aada">
+  <testcase name="appUserDeleteIsRestrictedWhenSessionExists()" classname="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" time="0.024" />
+  <testcase name="sessionStatusEnumExcludesRevokedAndChallengeExcludesConsumed()" classname="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="appUserUsernameIsUnique()" classname="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" time="0.005" />
+  <testcase name="flywayAppliesV2AndAllIdentityRbacTablesExist()" classname="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" time="0.018" />
+  <testcase name="activeStepUpChallengeIsUniquePerIdempotencyKeyAndRequestHash()" classname="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" time="0.012" />
+  <testcase name="otpChallengeRequiresHashAndChannel()" classname="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" time="0.007" />
+  <testcase name="rbacSeedMatchesAppendixA2()" classname="com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest" time="0.007" />
+  </testsuite>

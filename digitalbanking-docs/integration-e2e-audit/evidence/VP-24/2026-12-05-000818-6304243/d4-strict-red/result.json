@@ -1,0 +1,15 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp24-17a6d3b1",
+    "sourceSha": "6304243787b6d8d62618f8279b24d128ec5ff38b",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "c04dc11a265ea3553aea19c97831bc0a5b8f7b8ff5eef6cec28a892e34fefa49",
+    "spa": "/private/tmp/cloude-vp24-spa-6304243",
+    "spaSha256": "bddc75283f68fd11a8551a0593a1836c9e4c026bacb10fa8d9ea8b3e4c3d8b1c",
+    "origin": "https://localhost:18443"
+  },
+  "mode": "exercise",
+  "browser": "158.0.8127.108",
+  "status": "FAIL",
+  "checks": []
+}

@@ -216,7 +216,7 @@ class LimitRulesIT {
     @Test
     void proposalWithDatabaseGeneratedTimestampsRemainsAtomicOnApprovalConflict() {
         var proposal = new LimitConfiguration(null, 11, null, new BigDecimal("100.00"), new BigDecimal("1000.00"),
-                "VND", START, null, Status.PENDING_APPROVAL, 1, 1, null, 81L, null, null, null);
+                "VND", START, null, Status.PENDING_APPROVAL, 1, 1L, null, 81L, null, null, null);
         transactions.executeWithoutResult(tx -> {
             var saved = repository.insertProposal(proposal).orElseThrow();
             assertThat(saved.createdAt()).isNotNull();
@@ -253,7 +253,7 @@ class LimitRulesIT {
             Instant from, Instant to, String perTransaction) {
         boolean approved = status == Status.ACTIVE || status == Status.SUPERSEDED;
         return new LimitConfiguration(null, customer, account, new BigDecimal(perTransaction), new BigDecimal("1000.00"),
-                "VND", from, to, status, status == Status.SUPERSEDED ? 1 : 2, 1, approved ? 2L : null,
+                "VND", from, to, status, status == Status.SUPERSEDED ? 1 : 2, 1L, approved ? 2L : null,
                 approved ? APPROVAL_IDS.getAndIncrement() : null, null, approved ? START.minusSeconds(10) : null, null);
     }
 }

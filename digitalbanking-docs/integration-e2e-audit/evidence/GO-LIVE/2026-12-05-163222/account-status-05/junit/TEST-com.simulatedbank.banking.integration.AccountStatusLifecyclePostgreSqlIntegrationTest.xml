@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:02:21.264Z" hostname="MacBook-Pro-3.local" time="28.762" originalXmlSha256="6d28fb612eb372a8fd37b988451600a26ea9166d9ba735e34f6733b37bbf0b1c">
+  <testcase name="staleAndAbaSnapshotsCannotApply()" classname="com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest" time="8.4" />
+  <testcase name="auditFailureRollsBackProofApprovalStatusAndIdempotencyThenSameProofRetries()" classname="com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest" time="2.593" />
+  <testcase name="independentCheckerAppliesLockUnlockCloseWithExactlyOneC2PerChange()" classname="com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest" time="7.513" />
+  <testcase name="noOpAndFundedCloseRejectedButFundedLockPreservesMoney()" classname="com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest" time="5.009" />
+  <testcase name="rejectionAndMakerCheckerRoleCsrfBoundaries()" classname="com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest" time="2.719" />
+  <testcase name="balanceChangeWhileDecisionWaitsOnSameMoneyRowPreventsClosure()" classname="com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest" time="2.523" />
+  </testsuite>

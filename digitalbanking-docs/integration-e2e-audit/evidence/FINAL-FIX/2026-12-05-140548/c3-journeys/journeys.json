@@ -1,0 +1,44 @@
+{
+  "sourceSha": "4e56c6790b5bbbcbb094f1214f13208bc7ceb1b5",
+  "startedAtUtc": "2026-12-05T07:09:09.894507+00:00",
+  "scenarios": [
+    {
+      "scenario": "admin-denials",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T07:09:09.895261+00:00",
+      "runner": "vp25/admin-denials.mjs",
+      "jarSha256": "509f63ac6d9b33244b7dea284742b4ab650965a47d423c73cfcb4cfd329b3b47",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp25/admin-denials.mjs",
+        "<private-state>",
+        "admin-denials/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-f00f553f",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 34.523
+    },
+    {
+      "scenario": "audit",
+      "status": "PASS",
+      "startedAtUtc": "2026-12-05T07:09:44.480334+00:00",
+      "runner": "vp19/browser.mjs",
+      "jarSha256": "509f63ac6d9b33244b7dea284742b4ab650965a47d423c73cfcb4cfd329b3b47",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp19/browser.mjs",
+        "<private-state>",
+        "audit/observations"
+      ],
+      "exitCode": 0,
+      "project": "banking-qa-vp03-35e3abba",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 42.499
+    }
+  ]
+}

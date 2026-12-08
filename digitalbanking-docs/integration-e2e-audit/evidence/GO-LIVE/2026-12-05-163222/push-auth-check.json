@@ -1,0 +1,10 @@
+{
+  "checkedAtUtc": "2026-12-05T12:47:48.732350+00:00",
+  "mode": "dry-run only; no remote write",
+  "transport": "HTTPS with host-specific cached credential query, interaction forbidden",
+  "exitCode": 124,
+  "stdout": "",
+  "diagnosticSha256": "ee76fbf8b18b0b1dd87811db3d9f2d45f454789b21b4a86439b182a0ce4f0c28",
+  "serverStatus": 401,
+  "note": "No authenticated remote write was possible; dry-run timed out after401 while querying cached credential with interaction forbidden. Raw HTTP diagnostics omitted; no credential value is published."
+}

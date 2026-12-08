@@ -122,7 +122,8 @@ public class LoginSessionService {
                 AuthAuditPort.AuthAction.AUTH_STEP_UP_VERIFIED, userId, challengeRef, null, null),
                 client.correlationId());
         audit.recordInTransaction(AuthAuditPort.AuthAuditEvent.c2(
-                AuthAuditPort.AuthAction.AUTH_LOGIN_SUCCESS, userId, null, null), client.correlationId());
+                AuthAuditPort.AuthAction.AUTH_LOGIN_SUCCESS, userId, null, null)
+                .withActorRole(roles.stream().findFirst().orElse("UNKNOWN")), client.correlationId());
         // BE-ID-IMP-13: mọi write phiên đã thành công trong TX; metric sau audit C2 (fail-closed không đếm sai).
         metrics.sessionCreated(method);
         return result;

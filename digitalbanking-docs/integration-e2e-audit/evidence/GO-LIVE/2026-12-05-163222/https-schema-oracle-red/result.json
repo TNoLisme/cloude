@@ -1,0 +1,15 @@
+{
+  "status": "EXPECTED_HARNESS_FAILURE",
+  "observedAtUtc": "2026-12-05T12:34:51.867761+00:00",
+  "applicationFrozenRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+  "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+  "source": "Live owned QA PostgreSQL, read-only migration history",
+  "observed": {
+    "flyway": 33,
+    "successfulMigrations": 33
+  },
+  "oldExpectedMaximum": 27,
+  "assertionWouldPass": false,
+  "runnerSha256Before": "4c13dee78aaa0fb4c14fcba98fa935e00e0aef485407fce6f00f981db83438af",
+  "scope": "Evidence of stale schema oracle only; not a full HTTPS attempt"
+}

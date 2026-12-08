@@ -1,0 +1,243 @@
+{
+  "command": [
+    "./gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--rerun-tasks",
+    "--tests",
+    "*TransferT0T1PostgreSqlIntegrationTest",
+    "--tests",
+    "*AuditModulePostgreSqlIntegrationTest"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 70,
+  "rawLogSha256": "e039b7bb35726c342ea4eee59b80d298bd616822e4237656f134ce6eaf25f9b0",
+  "sqlStatesObserved": [],
+  "counts": {
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0,
+    "total": 31
+  },
+  "cases": [
+    {
+      "suite": "com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest",
+      "name": "C2 record is inserted in the caller transaction with the fixed genesis hash vector",
+      "seconds": 0.051,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest",
+      "name": "C2 insert rolls back together with the caller transaction",
+      "seconds": 0.036,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest",
+      "name": "C3 record commits in its own transaction even after the caller transaction fails",
+      "seconds": 0.053,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest",
+      "name": "recordInTransaction without a caller transaction fails before any insert",
+      "seconds": 0.02,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest",
+      "name": "append-only triggers reject UPDATE, DELETE and TRUNCATE",
+      "seconds": 0.058,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest",
+      "name": "the writer does not deduplicate identical events",
+      "seconds": 0.048,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest",
+      "name": "concurrent writers produce one unbroken chain ordered by audit_id",
+      "seconds": 0.139,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "concurrentDistinctKeysUseCustomerGuardAcrossAccountsAndRespectProjectedBoundary()",
+      "seconds": 1.661,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "[1] changed=actor",
+      "seconds": 1.739,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "[2] changed=key",
+      "seconds": 1.464,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "[3] changed=payload",
+      "seconds": 1.423,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "[4] changed=purpose",
+      "seconds": 1.437,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "expiredProofAfterLookupRollsBackUnderTheChallengeLock()",
+      "seconds": 1.34,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "auditFailuresRollBackIssueVerifyAndConsumedT1()",
+      "seconds": 2.779,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "reissueExpiresOldBindingAndUsesANewUuid()",
+      "seconds": 2.454,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "dispatchDoesNotHoldGuardAndRetryFindsConcurrentIntent()",
+      "seconds": 1.404,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "replayPrecedesCurrentEligibilityAndReturnsStored201And422AfterTtl()",
+      "seconds": 0.298,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "reservationSqlFailureRollsBackTransferAndKey()",
+      "seconds": 0.34,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "challengeAttachFailureRollsBackConsumptionAndAllT1Rows()",
+      "seconds": 1.609,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "httpAuthorizationOwnershipAndTtlBeforeHandoff()",
+      "seconds": 0.371,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "invalidTtlStopsIntentAndHigherTtlPersistsItsVersion()",
+      "seconds": 0.201,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "[1] amount=9999999.99",
+      "seconds": 0.18,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "[2] amount=10000000.00",
+      "seconds": 0.734,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "[3] amount=10000000.01",
+      "seconds": 0.736,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "t0WaitsForDeliveryPersistsAuditAndVerifiedProofIsAttachedOnce()",
+      "seconds": 2.154,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "rejectedTimedOutAndLostSentCasStayQuarantinedAndReturn503()",
+      "seconds": 2.265,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "sameAndDifferentCustomerKeyRacesHandoffOnlyOnceAndConflictIsPrivate()",
+      "seconds": 0.486,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "duplicateVerifiedProofIsAnInvariantErrorRatherThanAnArbitrarySelection()",
+      "seconds": 1.357,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "lookupAndMissingLimitConfigurationFailClosed()",
+      "seconds": 0.228,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "pendingFromPreviousBusinessDateStillCountsUnderTheCustomerGuard()",
+      "seconds": 0.725,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "name": "preflightRejectionRereadsAKeyThatCommittedDuringAccountResolution()",
+      "seconds": 0.229,
+      "status": "Pass",
+      "failureTypes": []
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.application.SessionRoleProjectionTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:20:01.139Z" hostname="MacBook-Pro-3.local" time="0.0" originalXmlSha256="b596f3f2d9633a3584ca998ef0bd12d11718f99525f47bb694f71b7e50f1c2fa">
+  <testcase name="exposesOnlyDeclaredRoleCodesEvenWhenPermissionsStartWithRolePrefix()" classname="com.simulatedbank.banking.identity.application.SessionRoleProjectionTest" time="0.0" />
+  </testsuite>

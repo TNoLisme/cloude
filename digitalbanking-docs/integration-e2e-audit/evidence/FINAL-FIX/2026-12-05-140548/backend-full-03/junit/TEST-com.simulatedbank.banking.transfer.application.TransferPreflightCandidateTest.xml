@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.application.TransferPreflightCandidateTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-05T09:02:02.480Z" hostname="MacBook-Pro-3.local" time="0.01" originalXmlSha256="cd8a96a6aacec8eb1c7e41be5bc41b67b6d7af8bad6b29ed3bd1428c26c14244">
+  <testcase name="createdIntentSettlesAfterT1AndConcurrentWinnerIsOnlyReplayed()" classname="com.simulatedbank.banking.transfer.application.TransferPreflightCandidateTest" time="0.001" />
+  <testcase name="unknownCommitPropagatesAndOuterTransactionRejected()" classname="com.simulatedbank.banking.transfer.application.TransferPreflightCandidateTest" time="0.001" />
+  <testcase name="absentAfterRejectedPreflightReturnsDenialAndReadFailureFailsClosed()" classname="com.simulatedbank.banking.transfer.application.TransferPreflightCandidateTest" time="0.0" />
+  <testcase name="unresolvedAccountNumberRereadsKeyBeforeRejectingAndLookupFailurePropagates()" classname="com.simulatedbank.banking.transfer.application.TransferPreflightCandidateTest" time="0.001" />
+  <testcase name="rejectedPreflightRereadsAndClassifiesConcurrentWinner()" classname="com.simulatedbank.banking.transfer.application.TransferPreflightCandidateTest" time="0.0" />
+  <testcase name="settlementReceiptMustMatchTheTerminalOutcome()" classname="com.simulatedbank.banking.transfer.application.TransferPreflightCandidateTest" time="0.001" />
+  <testcase name="corruptReplayAndSensitiveStringFormsAreRejectedOrRedacted()" classname="com.simulatedbank.banking.transfer.application.TransferPreflightCandidateTest" time="0.0" />
+  <testcase name="mismatchedActorCustomerOrHashNeverReturnsStoredResponse()" classname="com.simulatedbank.banking.transfer.application.TransferPreflightCandidateTest" time="0.001" />
+  <testcase name="accountNumberUsesTrustedAccountResolutionAndRejectsWrongCommandDestination()" classname="com.simulatedbank.banking.transfer.application.TransferPreflightCandidateTest" time="0.0" />
+  <testcase name="cannotSupplyOrMutateRequestHashAndChangedPayloadConflicts()" classname="com.simulatedbank.banking.transfer.application.TransferPreflightCandidateTest" time="0.001" />
+  <testcase name="alteredT1SourceDestinationAmountDescriptionActorKeyOrHashAreRejected()" classname="com.simulatedbank.banking.transfer.application.TransferPreflightCandidateTest" time="0.001" />
+  <testcase name="challengeRequiredFromT1CarriesPolicyVersionAndRequestHashWithoutSettling()" classname="com.simulatedbank.banking.transfer.application.TransferPreflightCandidateTest" time="0.001" />
+  <testcase name="existingTerminalReplaysBeforeResolvingAccounts()" classname="com.simulatedbank.banking.transfer.application.TransferPreflightCandidateTest" time="0.0" />
+  </testsuite>

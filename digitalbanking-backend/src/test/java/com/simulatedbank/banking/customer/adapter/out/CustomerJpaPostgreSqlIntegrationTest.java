@@ -65,6 +65,8 @@ class CustomerJpaPostgreSqlIntegrationTest {
     void clearDatabase() {
         transaction = new TransactionTemplate(transactionManager);
         transaction.executeWithoutResult(ignored -> {
+            // ACTIVE creation now owns a default Limit FK; disposable fixture cleanup keeps that dependency explicit.
+            jdbc.update("DELETE FROM banking.limit_config");
             jdbc.update("DELETE FROM banking.customer");
             jdbc.update("DELETE FROM banking.app_user WHERE username <> '__fraud_rule_bootstrap__'");
         });

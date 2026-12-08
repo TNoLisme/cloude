@@ -349,7 +349,7 @@ class AdminOpenApiContractTest {
                 Arrays.stream(ApprovalStatus.values()).map(Enum::name).toList());
         assertDocumentedEnums(schemas, "ApprovalTargetType",
                 Arrays.stream(ApprovalTargetType.values()).map(Enum::name).toList(),
-                List.of("CUSTOMER", "ACCOUNT", "APP_USER"));
+                List.of("CUSTOMER", "ACCOUNT", "APP_USER", "DATA_SCOPE"));
     }
 
     @Test

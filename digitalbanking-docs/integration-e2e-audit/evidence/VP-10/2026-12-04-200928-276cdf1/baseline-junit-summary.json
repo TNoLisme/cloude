@@ -1,0 +1,158 @@
+{
+  "counts": {
+    "tests": 27,
+    "failures": 5,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest",
+      "tests": 5,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "[1] maxPer=, maxDaily=100000000.00",
+          "seconds": 5.225,
+          "failureType": "org.opentest4j.AssertionFailedError",
+          "expectedStatus": 503,
+          "actualStatus": 201
+        },
+        {
+          "name": "[2] maxPer=50000000.00, maxDaily=",
+          "seconds": 3.44,
+          "failureType": "org.opentest4j.AssertionFailedError",
+          "expectedStatus": 503,
+          "actualStatus": 201
+        },
+        {
+          "name": "[3] maxPer=, maxDaily=",
+          "seconds": 3.13,
+          "failureType": "org.opentest4j.AssertionFailedError",
+          "expectedStatus": 503,
+          "actualStatus": 201
+        },
+        {
+          "name": "[4] maxPer=invalid, maxDaily=100000000.00",
+          "seconds": 2.269,
+          "failureType": "org.springframework.beans.factory.UnsatisfiedDependencyException",
+          "cause": "Invalid policy value failed numeric binding at startup"
+        },
+        {
+          "name": "[5] maxPer=50000000.00, maxDaily=49999999.99",
+          "seconds": 2.267,
+          "failureType": "org.springframework.beans.factory.UnsatisfiedDependencyException",
+          "cause": "Inverted policy failed property validation at startup"
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "applicationMustNotDependOnOutboundAdapters",
+          "seconds": 5.901
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.02
+        },
+        {
+          "name": "externalModulesMustNotImportAuditInternals",
+          "seconds": 0.462
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "commonMustNotDependOnBusinessModules",
+          "seconds": 0.059
+        },
+        {
+          "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+          "seconds": 0.006
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.007
+        },
+        {
+          "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+          "seconds": 0.016
+        },
+        {
+          "name": "modulesMustBeFreeOfCycles",
+          "seconds": 0.356
+        },
+        {
+          "name": "customerApiMustNotExposeEntitiesOrInternals",
+          "seconds": 0.002
+        },
+        {
+          "name": "customerInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.092
+        },
+        {
+          "name": "customerMustNotReachCrossModuleInternals",
+          "seconds": 0.016
+        },
+        {
+          "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.023
+        },
+        {
+          "name": "accountApiMustDependOnJdkOrCommonOnly",
+          "seconds": 0.003
+        },
+        {
+          "name": "accountInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.099
+        },
+        {
+          "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.004
+        },
+        {
+          "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+          "seconds": 0.016
+        },
+        {
+          "name": "customerApiMustNotCarryTextualPiiFields",
+          "seconds": 0.009
+        },
+        {
+          "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+          "seconds": 0.024
+        },
+        {
+          "name": "adminInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.065
+        },
+        {
+          "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+          "seconds": 0.001
+        },
+        {
+          "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+          "seconds": 0.002
+        }
+      ]
+    }
+  ]
+}

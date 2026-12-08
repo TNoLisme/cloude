@@ -101,3 +101,10 @@ Nửa phải form max-width500px, căn giữa theo chiều dọc. BrandDB56px; l
 ## Bổ sung tích hợp v1 — 23/11/2026, đang kiểm chứng
 
 Người phụ trách FE yêu cầu nối auth `/api/v1` theo BE OpenAPI v1.1.0, `DB_SESSION; Path=/`, `LOGIN_NEW_DEVICE`. Khi mock tắt, `src/main.tsx` dùng `src/features/auth/v1/AuthApiApp.tsx`; tái sử dụng bố cục `AuthSplitLayout`, form login/OTP và màn phiên metadata hiện có, không thay màu/bố cục. Luồng v1 không có toolbar fixture. `src/shared/auth/session.ts` dùng parser v1 riêng; challenge `LOGIN_MFA` của mock v2 bị từ chối trong mode v1. Login/OTP/bootstrap/logout và CSRF theo cookie browser, không dùng Bearer/refresh. Sau login v1 hiện vào `/workspace` chỉ xem phiên; nối dashboard customer v1 ở FE-02-01-API, không dùng endpoint v2 cho dữ liệu thật. UI cuối và API/browser QA chưa được duyệt/kiểm chứng; evidence tại [[digitalbanking-docs/docs-frontend/evidence/FE-01-01-V1-API/2026-11-23-c5469eb/run-01.md]].
+
+
+## Cập nhật FINAL — 05/12/2026
+
+FINAL actual v1 có nút “Đăng nhập bằng PIN / sinh trắc / FIDO” khi browser hỗ trợ và có public deviceRef hint. Username nhập tường minh, không cần password để gọi native ceremony; UV do OS/authenticator. Không có hint hoặc hủy/không tin cậy dùng password+OTP. Old v2 mock preview giữ riêng.
+
+Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].

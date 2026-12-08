@@ -1,0 +1,73 @@
+{
+  "violations": [
+    {
+      "directive": "script-src",
+      "blocked": "eval"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    },
+    {
+      "directive": "style-src-elem",
+      "blocked": "inline"
+    }
+  ],
+  "styles": 15
+}

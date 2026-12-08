@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.logging.LogRedactionTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:28:12.531Z" hostname="MacBook-Pro-3.local" time="0.002" originalXmlSha256="9b05e83697c9ba1d49e4a3376b7dd168aece48fa3fd3752b55f81cca58a870bc">
+  <testcase name="headerNameVariationsAreRedactedInStructuredMaps()" classname="com.simulatedbank.banking.common.logging.LogRedactionTest" time="0.001" />
+  <testcase name="nonSensitiveTextIsUnchanged()" classname="com.simulatedbank.banking.common.logging.LogRedactionTest" time="0.0" />
+  <testcase name="emptyAndNullInputsAreSafe()" classname="com.simulatedbank.banking.common.logging.LogRedactionTest" time="0.0" />
+  <testcase name="nonSensitiveDiagnosticsArePreserved()" classname="com.simulatedbank.banking.common.logging.LogRedactionTest" time="0.001" />
+  <testcase name="nestedObjectsAndListsAreRedactedRecursively()" classname="com.simulatedbank.banking.common.logging.LogRedactionTest" time="0.0" />
+  <testcase name="exceptionAndMessageTextScrubbingCoversCommonShapes()" classname="com.simulatedbank.banking.common.logging.LogRedactionTest" time="0.0" />
+  </testsuite>

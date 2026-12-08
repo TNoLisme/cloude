@@ -294,6 +294,108 @@ FE-06-02 và GAP-11 có báo cáo Chrome/API QA, MSW tắt. Checklist 3 Pass, 3 
 
 Đã chuẩn bị project riêng `banking-qa-vp01` trên `audit-E2E@bdee2c9`: Node22.14.0/pnpm10.34.9, Java21, PostgreSQL16/V26; FE API mode5181, MSW tắt. `pnpm check` exit0, 43 file/252 test; HTTP smoke 6 actor đạt; Chromium login→OTP→accounts→reload đạt và 6 correlation/request ID khớp log BE. Chỉ kiểm chuẩn bị QA, không đóng FE-01/02, các GAP/review đang mở hay D1–D5. Policy Fraud/Limit mới vẫn cần triển khai riêng. [Phiếu VP-01](../../integration-e2e-audit/evidence/VP-01/2026-12-03-184921-bdee2c9/run.md), [hướng dẫn tái lập](<../../integration-e2e-audit/vu phuong/qa/README.md>).
 
+## Runner VP-03 ngày 04/12/2026
+
+Smoke trên `952044a` kiểm phần FET-01/03/04/08 qua Chrome, BE QA thật và MSW tắt. Login OTP, chuyển nội bộ khác chủ, đối soát ledger, history hai phía và logout có bằng chứng. Biên nhận thiếu thời điểm và hai tài khoản đã che, giữ Fail tại VP-06. Runner chờ review, trạng thái tích hợp FE-01/03/04 vẫn theo từng task. [Phiếu VP-03](../../integration-e2e-audit/evidence/VP-03/2026-12-04-145514-952044a/run.md)
+
+## VP-04 ngày 04/12/2026
+
+FE-01/FET-02 đã tách thời hạn chờ resend và verify cho OTP đăng nhập. Chrome API v1 với BE QA thật xác nhận mã hiện tại dùng được sau 429 cooldown và 429 hết quota resend. Ca CUSTOMER và ADMIN vào đúng workspace. Component tests kiểm riêng verify 429, expired và locked. Chờ review FE theo FE-TEST-03. [Phiếu VP-04](../../integration-e2e-audit/evidence/VP-04/2026-12-04-151122-952044a/run.md)
+
+## VP-05 ngày 04/12/2026
+
+FE-01/FET-13 có Chrome QA sau sửa logout v1 đa tab. Tab bị stale CSRF lấy proof mới và thử lại logout một lần sau 403. Đã kiểm 204, 401 ở cả hai tab và cảnh báo khi mất mạng. C3 logout bền còn mở theo VP-18. Chờ review FE; GAP-05 giữ mốc Security/HTTPS riêng. [Phiếu VP-05](../../integration-e2e-audit/evidence/VP-05/2026-12-04-152109-952044a/run.md)
+
+## VP-06 ngày 04/12/2026
+
+FE-03-01/02 có biên nhận v1 dùng thời điểm và tài khoản che từ BE. Chrome QA xác nhận hai ca cùng chủ/khác chủ, history CREDIT phía người nhận và ledger/usage/audit. Kiểm recipient cùng validation trước T1, các trạng thái FAILED sau T1 có suite PostgreSQL chọn lọc. Review FE và kiểm step-up/replay theo VP-07 còn mở. [Phiếu VP-06](../../integration-e2e-audit/evidence/VP-06/2026-12-04-153010-952044a/run.md)
+
+## VP-07 ngày 04/12/2026
+
+FET-05/06/07 và E2E-TRF-03/04/05B có kiểm chứng mới trên `audit-E2E@0a41ee5` cộng test/runner VP-07. Chrome API thật đạt 22/22 assertion: step-up 428 → OTP sai/đúng, double click, bỏ response sau commit rồi replay cùng key/body, reload/tab mới/404/GET terminal/đổi actor giữ cảnh báo đúng. PostgreSQL kiểm biên tiền và proof binding, đồng thời 10 request, replay 201/422, TTL/purge. FE kiểm riêng Retry-After, ba retry lỗi/15 phút monotonic và OTP continuation. Không đổi hành vi runtime; chờ review task, giữ gate nghiệm thu M5/HTTPS và audit AUTH VP-18 riêng. [Phiếu VP-07](../../integration-e2e-audit/evidence/VP-07/2026-12-04-182900-0a41ee5/run.md).
+
+## VP-09 · Restart JVM thật ngày04/12/2026
+
+FET-07/E2E-TRF-04C được kiểm qua Chrome/API thật: proxy nhận201 đã commit rồi kill JVM trước khi trảresponse, khởi động JVM mới và replay exact201 cùng intent. Browser hiển thị Unknown; reload không POST và mất reference trong memory. GET thủ công trảCOMPLETED, cờ GAP-09 vẫn giữ do không còn binding live attempt. Chrome10/10 và snapshot PostgreSQL đạt; không đổi mãFE hoặc chốt UI/M5 tổng. [Phiếu VP-09](../../integration-e2e-audit/evidence/VP-09/2026-12-04-191046-3aa2157/run.md). Chờ review tích hợp.
+
+## VP-10 ngày 04/12/2026
+
+BE/HTTP PostgreSQL đã kiểm biên trần 50M/100M, 422 vượt trần và 503 thiếu/sai policy trên proposal/APPROVE. REJECT và GET hạn mức đã duyệt đạt khi policy lỗi. Generated types v1 được đồng bộ và kiểm tra. FE-05-01/02 tiếp tục theo gate UI maker–checker VP-13 và FET-09. [Phiếu VP-10](../../integration-e2e-audit/evidence/VP-10/2026-12-04-200928-276cdf1/run.md).
+
+## VP-12 ngày 04/12/2026
+
+Chrome/API v1 thật xác nhận FE-05-01 đọc đúng bản CUSTOMER trước/sau cutover đã duyệt, dùng cùng ngày và số đã dùng. PostgreSQL 141/141 đạt gồm race và effect. UI staff maker–checker và lifecycle production giữ mốc review riêng. [Phiếu VP-12](../../integration-e2e-audit/evidence/VP-12/2026-12-04-203933-3e3a349/run.md).
+
+## VP-13 ngày 04/12/2026
+
+FE-05-02 bổ sung metadata quyết định chỉ đọc. GAP-07-B/C vẫn mở cho action write. GET approval v1 thiếu current/proposed theo contract và còn cần chốt nguồn target cho form maker. [Phiếu VP-13](../../integration-e2e-audit/evidence/VP-13/2026-12-04-210822-4dd6c11/run.md).
+
+### VP-13 · FET-09 v1
+
+FE-05-01/02 đạt Chrome/API QA cho exact-ID maker, REVIEW → OTP → PENDING, checker APPROVE/REJECT, direct deny và customer cutover. Approval payload current/proposed đã đồng bộ v1. Backend vẫn là gate quyền theo request và scoped detail. Provisioning/backfill production theo VP-11/18. [Phiếu FET-09](../../integration-e2e-audit/evidence/VP-13/2026-12-04-212756-4dd6c11/run.md).
+
+## VP-14 ngày 04/12/2026
+
+FE-02-01, FE-04-01, FE-06-01 và lát đọc approval đã có kết quả VP-14 trên Chrome/API v1. Bổ sung workspace staff account detail và transfer exact reference. Giữ phone/user search và quyền hồ sơ Auditor ở VP-23, durable C3 ở VP-18. [Phiếu VP-14](../../integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).
+
+## VP-15 ngày 04/12/2026
+
+FE-08-01 đạt QA Chrome/API v1 cho bốn role/CHECKER operation, REJECT, revocation và stale/replay ở PostgreSQL. GAP-03 vẫn giao VP-23 cho nguồn target production; QA exact-ID có dev flag. [Phiếu VP-15](../../integration-e2e-audit/evidence/VP-15/2026-12-04-220832-4a52adf/run.md).
+
+## VP-16 ngày 04/12/2026
+
+Fraud LARGE_VALUE v2, 50M inclusive, được kiểm với BE/API và hiển thị cờ staff. Thao tác review giữ phạm vi VP-17. [Phiếu VP-16](../../integration-e2e-audit/evidence/VP-16/2026-12-04-221521-1dd27fa/run.md).
+
+## VP-17 ngày 04/12/2026
+
+FE-06-02 bổ sung review Fraud v1 cho Operations, giữ Admin/Auditor read-only. Audit C3 tổng theo VP-18. [Phiếu VP-17](../../integration-e2e-audit/evidence/VP-17/2026-12-04-222346-470e62a/run.md).
+
+## VP-19 ngày 04/12/2026
+
+FE-07-01 và lát export GAP-12 có kiểm chứng browser QA với tải CSV/JSONL thật, SHA-256 khớp C2 và 413/429. Manifest ngoài hợp đồng v1 giao VP-21/23. [Phiếu VP-19](../../integration-e2e-audit/evidence/VP-19/2026-12-04-224530-99077fb/run.md).
+
+## VP-24 · Demo HTTPS và DR ngày 05/12/2026
+
+FE-REL-01/03, FET-01/13/15 có evidence mới trên SPA đóng gói, Nginx TLS và Spring demo API v1 thật. Cookie Secure/HttpOnly/Strict, CSRF, direct URL/account masked, logout, ownership, maker self-approve, audit export và rate limit đã kiểm. FE truyền CSP nonce của HTML cho Ant Design; Zod `jitless`, không bật inline script/eval. `pnpm check` đạt 272/272; Chrome không có CSP violation trong luồng. DR đo RTO29,953s và RPO cận trên2,788s; đối soát tiền và chuỗi audit đạt. Chờ review demo; không ghi Cloud/M5/AC-030 toàn bộ đạt. CCCD (CUS-OI-01) và retention/hold giữ phần chưa chứng minh; email kiểm riêng ở provider/PostgreSQL, không có fixture Chrome. [Phiếu VP-24](../../integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md).
+
+## VP-25 · Hồi quy và bàn giao ngày 05/12/2026
+
+Full FE `corepack pnpm check` đạt272/272; full BE đạt2470/2470 sau ba sửa fixture/expectation test, không sửa application source. Critical browser chạy API/SMS/PG QA thật: own/intrabank receipt, OTP cooldown/quota, CSRF/logout đa tab, step-up/replay, staff reads, Limit/Role, Fraud và Audit export. Có ảnh dashboard đã load ở360/768/1440; CSS200% chỉ là smoke, native browser zoom/focus review vẫn mở. HTTPS/DR demo đạt RTO29,867s/RPO cận trên2,621s.
+
+Kết luận sản phẩm NO-GO: R25-01 High thiếu durable C3 cho bốn POST Admin403; R25-02 Notification đánh dấu10 row FAILED trước gửi gateway; anon format và VP23A–G/CCCD giữ mở. Không tự đóng M5, user UI approval hoặc sign-off. [Report, ma trận và hướng dẫn tái lập](../../integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/run.md).
+
+
+## Cập nhật FINAL — 05/12/2026
+
+FINAL-FIX đạt kiểm chứng kỹ thuật: FE-01 native credentials, FE-05 durable default lifecycle, FE-08 hold/retention theo ủy quyền chat05/12. Full FE đủ6 gate, 275/275 test; browser tính năng mới15/15 và hồi quy16/16 luồng (14 Pass lượt chính,2 Pass kiểm lại, giữ bằng chứng Fail ban đầu). UI review/human sign-off và cloud/AI acceptance chưa được tự đóng. Phiếu FE-FINAL-CREDENTIALS và báo cáo FINAL-FIX là nguồn kết quả revision mới, giữ nguyên lịch sử VP23/24/25.
+
+Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].
+
+
+## GO-LIVE incremental — 05/12/2026
+
+CCCD self masked/AAD/C2 đã có backend/API/UI theo DEC-GOLIVE-003; fullFE6 gate282/282 và backend targeted105/105. Chưa đóng task cha trước browser/full-release. Staff directory production và Auditor masked đã qua browser thật; frontend dependency audit toàn graph442 dependency không còn advisory sau ws8.23.0 (lockfile cập nhật trong dải jsdom). Account lifecycle, backend dependency triage và toàn bộ freeze gates tiếp tục Đang làm; evidence GO-LIVE/2026-12-05-163222 và FE-GOLIVE tương ứng.
+
+
+Account status UI/API đã nối canonical maker-checker, enum/target guard, terminal/C2/version/balance enforcement backend. Frontend-account-status-01:6 gate285/285/49files,3 ca mới review/payload/CSRF/role/maker/terminal/decision target. Account-status-04:70/70 backend. Browser/full frozen release tiếp tục Đang làm; không coi gate targeted là toàn bộ nghiệm thu.
+
+
+DEC-GOLIVE-009: Account dialog title bắt đỏ (legal hold fallthrough) rồi sửa đúng status; secondary/focus tokens tăng contrast trên existing surfaces. Frontend-accessibility-01 đủ6 gate285/285/49files. Static WCAG pair checks5/5 đạt trong contrast-tokens-01, không thay native zoom/keyboard/computed style hoặc human UI review; gate cuối vẫn mở.
+
+
+## GO-LIVE accessibility và focus — bản trước freeze
+
+Native-zoom-browser-04 PASS/cleanup0: chrome.tabs zoom2.0,1440→720 CSS pixels, DPR1→2, CSS/body zoom1/visualScale1; password+OTP bằng Tab/type/Enter cho Customer/Staff,5 view không page overflow, modal Tab/Escape/return focus. Unfocused CCCD border3.563:1;4 focus controls ring3px#2868B2. Native03 bắt lỗi Cancel mất focus do conditional unmount; RTL strengthened tái hiện đỏ, shared cleanup restore opener đã sửa. Frontend-focus-final-01 đủ6 gate286/286/49files.
+
+Axe accessibility-browser-04:15 states,0 WCAG2A/AA/2.1AA violations. Earlier01–03 giữ nguyên: genuine Link/Tertiary contrast + virtual Select ARIA đã sửa; riêng Trusted modal còn đang antZoomIn opacity0.922735 là visual-state timing. Runner screenshot animations=disabled fast-forward finite transitions rồi assert opacity1 trước axe, không suppress rules hoặc đổi DOM. Incomplete logo nằm trong artwork aria-hidden/decorative; collapsed combobox được kiểm expanded listbox/controls thật. Không ghi whole-WCAG certification hoặc human sign-off. Final frozen reruns vẫn phải đạt.
+
+
+## GO-LIVE final — frozen application f06c50a
+
+Gate kỹ thuật ngoài cloud/AI đạt trên frozen application f06c50a: backend2520/2520,line coverage90.35%/branch72.88%;frontend6gate286/286;16/16original journeys;FIDO/default/hold15checks,CCCD/Account9checks;axe15states0violations,native200%/keyboard/focus với bounds và stable CDP surfaces;slow Notification50SENT/0FAILED;recovery full+precommit,HTTPS/DR và20RPS600s+mixed/reconciliation đạt. All/prod FE audit0,127JAR libs0OSV advisory. Các Should hoãn chỉ theo DEC-GOLIVE-006; không giảm Must.
+
+Kết quả hiện hành: [digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/run.md](../../integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/run.md). Đây là kết luận kỹ thuật Single-bank/Core Simulated/synthetic, không human sign-off, cloud/AI acceptance hoặc actual deployment. Các báo cáo NO-GO/Blocked cũ giữ nguyên theo revision và được thay bằng matrix/evidence mới trong phạm vi đã xử lý.
+
 Rà soát 05/12/2026 theo yêu cầu người điều hành xác nhận source advisory đã có SystemOne runtime, kết hợp OR với rule, bảng ngưỡng V27. Dòng tiến độ trên phản ánh run-06, cần đối chiếu bổ sung [run-07](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-07.md). Lượt này chạy 64 test backend đạt, bao gồm PostgreSQL và migration. Đề xuất BE-AI-02 còn mâu thuẫn về cùng chủ, mức cảnh báo và độ tin cậy mục đích tự khai. Dữ liệu bên nhận, purpose và velocity 24h chưa triển khai. Hosted SystemOne/browser/load chưa được chạy lại trong lượt rà soát.
 
 DEC-AI-03 ngày 05/12/2026 triển khai rule và SystemOne với aggregate hai phía, purpose lưu cùng transfer/history, policy version V30 và hai lượt advisory để hiện rule sớm. Bộ rule khởi điểm chuỗi 10 phút được người điều hành duyệt trong chat. [Phiếu run-08](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md) ghi kết quả kiểm chứng và các mốc nghiệm thu còn mở.
@@ -301,3 +403,7 @@ DEC-AI-03 ngày 05/12/2026 triển khai rule và SystemOne với aggregate hai p
 ## Hồ sơ review advisory mới nhất — 05/12/2026
 
 [Run-10](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-10.md) đối chiếu source và hoàn thiện docs-common/backend. Nguồn hiện hành [design/06](../../docs-common/design/06.%20transfer-advisory.md) và [BE-AI-03 verification](../../docs-backend/modules/fraud/BE-AI-03-verification-report.md). Dữ liệu hai phía/purpose/velocity/SystemOne và staff trace đã có source. Các đoạn run-06/07 nói chưa triển khai là lịch sử. Task cha giữ mở: browser thật, owner review và ADV-REV về độ trễ/liên kết trace muộn chưa đóng. Không đồng nhất component/API smoke với FE-TEST-03.
+
+## PR #21 — đồng bộ advisory với audit-E2E ngày 08/12/2026
+
+Xử lý xung đột yuiyL/audit-E2E, giữ guard và route staff đã audit. Extension dùng migration V34–V38 sau baseline V1–V33 và hợp đồng v1.5.0. Kết quả chạy mới và phạm vi chưa nghiệm thu ở [phiếu PR #21](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-b6f220f/run-01.md).

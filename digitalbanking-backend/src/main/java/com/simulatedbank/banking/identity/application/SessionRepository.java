@@ -11,16 +11,20 @@ public interface SessionRepository {
     }
 
     record ActiveSession(long sessionId, long userId, String csrfTokenHash, Instant idleExpiresAt,
-            Instant absoluteExpiresAt) {
+            Instant absoluteExpiresAt, Instant authenticatedAt) {
+        public ActiveSession(long sessionId, long userId, String csrfTokenHash, Instant idleExpiresAt,
+                Instant absoluteExpiresAt) {
+            this(sessionId, userId, csrfTokenHash, idleExpiresAt, absoluteExpiresAt, null);
+        }
     }
 
     long createSession(CreateSessionCommand command);
 
     /**
      * Thu hồi session theo token hash: `status='LOGGED_OUT'`, `logged_out_at` (07 §8.1.6).
-     * True khi có chuyển trạng thái ACTIVE → LOGGED_OUT; false khi không tìm thấy hoặc đã logout (idempotent).
+     * Trả ID khi có chuyển trạng thái ACTIVE → LOGGED_OUT; rỗng khi không còn ACTIVE.
      */
-    boolean revokeByTokenHash(String sessionTokenHash);
+    Optional<Long> revokeByTokenHash(String sessionTokenHash);
 
     /**
      * Xác thực + gia hạn idle trong MỘT statement (design/04 §4.3: idle_expires_at =

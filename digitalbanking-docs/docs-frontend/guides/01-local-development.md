@@ -247,6 +247,20 @@ Backend `.env` local/ignored của project banking-qa-m5 phải có `APP_CORS_AL
 3. Đặt giới hạn 1 với bộ lọc khớp ít nhất hai bản ghi để kiểm hướng dẫn 413. Mở lại bằng `qa-admin` để kiểm nút xuất không xuất hiện. Nếu BE trả 429, chờ đến mốc hiển thị theo `Retry-After` rồi thử lại.
 4. Từ thư mục backend, `node scripts/qa-m6-audit-export.mjs <reference-QA>` kiểm CSV/JSONL, hash C2, 413/400 và Admin 403 qua API. Mỗi lần chạy dùng hạn mức xuất của user QA. [Phiếu M6 run-02](../evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md).
 
+
+## GO-LIVE security dependencies — 05/12/2026
+
+React Router DOM7.18.5 là pin runtime hiện hành thay7.6.2, cùng React Router7.18.5; Node22/pnpm10 giữ nguyên. Native production audit và full frontend6 gate279/279 đạt sau cập nhật. Nguồn upstream: [release notes](https://github.com/remix-run/react-router/releases/tag/react-router%407.18.5). Lockfile được pnpm sinh, không sửa tay; full browser/contract trên bản cuối ở evidence GO-LIVE. Các cập nhật toolchain khác được ghi trong commit/evidence tương ứng, không coi production audit là audit toàn dev graph.
+
+Vitest4.1.12 thay3.2.4 để vá runner/mocker và loại bỏ Tinypool khỏi graph test. Đã đọc [migration v4](https://v4.vitest.dev/guide/migration): Node22/Vite7 đáp ứng điều kiện, cấu hình hiện tại không dùng poolOptions/custom reporters, không cần nới assertion/mock behavior;6 gate và279 test giữ nguyên sau upgrade. Dùng runner CLI, không bật public Vitest UI server. Các advisory dev còn lại được xử lý riêng trước audit cuối.
+
+ESLint10.16.0 thay10.14.0; cập nhật trong dải tương thích các dependency Cross-spawn7.1.1 và Minimatch11.0.10 của graph ESLint bằng pnpm, không override major hoặc sửa lockfile tay. [Release notes](https://github.com/eslint/eslint/releases/tag/v10.16.0); Node22 giữ nguyên.6 gate/279 test đạt, Critical trong graph dev đã hết ở bước này; parser TypeScript còn2 Moderate và jsdom/ws còn1 High được xử lý riêng.
+
+TypeScript-ESLint8.74.0 thay8.72.2, giữ TypeScript5.8/Node22/ESLint10 trong peer ranges được công bố và đưa Minimatch lên dải11.x có bản vá. [Release notes](https://github.com/typescript-eslint/typescript-eslint/releases/tag/v8.74.0).6 gate/279 test đạt, không đổi rule để bỏ qua lỗi; không override major dependency của parser.
+
+
+ws8.23.0 thay8.22.2 trong dải dependency jsdom; pnpm cập nhật lockfile, không thêm ws trực tiếp hoặc override. Native audit toàn graph442 dependency đạt0 advisory; full6 gate282/282 sau bổ sung CCCD (frontend-national-id-01). Production audit trước đó0 được kiểm lại trên bản freeze cuối.
+
 ## QA rule và SystemOne theo DEC-AI-03
 
 Mở http://127.0.0.1:5184/login, dùng qa-sender và fixture mật khẩu/OTP của môi trường local. Chọn tài khoản nguồn đuôi 0011, đích 000000000014, số tiền 350000.00 và mục đích tùy chọn. Review hiện cảnh báo rule trước lượt bổ sung SystemOne. Muốn xem bỏ cảnh báo, sửa amount thành 150000.00, quan sát kết quả rule và lượt SystemOne bổ sung. Chuyển hoàn tất tới đích này khiến nó thành đích quen cho lượt sau. Mục đích của giao dịch đã tạo được xem ở lịch sử/chi tiết.

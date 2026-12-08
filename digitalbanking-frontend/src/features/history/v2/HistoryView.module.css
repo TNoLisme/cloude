@@ -45,7 +45,7 @@
   background: #f7f9fc;
 }
 .item:focus-visible {
-  outline: 3px solid #8cb4e4;
+  outline: 3px solid #2868b2;
 }
 .item > span {
   display: grid;
@@ -56,7 +56,7 @@
   text-align: right;
 }
 .item small {
-  color: #65768a;
+  color: #5c6c80;
 }
 .paging {
   display: flex;

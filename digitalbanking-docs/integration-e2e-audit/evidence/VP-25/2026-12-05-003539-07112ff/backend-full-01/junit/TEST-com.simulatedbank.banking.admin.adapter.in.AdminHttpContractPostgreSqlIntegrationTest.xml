@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest" tests="5" skipped="0" failures="1" errors="0" timestamp="2026-12-04T17:38:10.287Z" hostname="MacBook-Pro-3.local" time="2.01" originalXmlSha256="c4dcbd9997edaa1e0288a94bdaf0a2d2a92756c5c0870acaa3a1a72d81cef859">
+  <testcase name="TST-04: cross-tenant scope is BLOCKED by the canonical schema; actor scope is the boundary" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest" time="0.053" />
+  <testcase name="TST-04: cookie sessions require CSRF, bearer clients do not, foreign tokens are rejected" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest" time="0.493" />
+  <testcase name="TST-04: forged actor/tenant metadata never widens scope and IDOR attempts mutate nothing" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest" time="0.041">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest.forgedMetadataAndIdorCannotWidenScope(AdminHttpContractPostgreSqlIntegrationTest.java:338)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="TST-04: security headers, no-store and the RFC 9457 envelope hold on every Admin status" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest" time="0.245" />
+  <testcase name="TST-04: validation, conflict and terminal statuses are the documented ones; 422 stays inactive" classname="com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest" time="1.177" />
+  </testsuite>

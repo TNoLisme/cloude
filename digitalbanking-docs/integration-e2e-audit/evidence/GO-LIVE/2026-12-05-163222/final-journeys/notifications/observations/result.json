@@ -1,0 +1,393 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-37fa8195",
+    "sourceSha": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true,
+    "trustedDevices": false
+  },
+  "browser": "158.0.8127.108",
+  "status": "PASS",
+  "timeline": [
+    {
+      "step": "Login from Chrome and verify the sender OTP",
+      "at": "2026-12-05T12:31:45.021Z"
+    },
+    {
+      "step": "Pause SMS process before the transfer is submitted",
+      "at": "2026-12-05T12:31:48.805Z"
+    },
+    {
+      "step": "First worker attempt timed out and persisted retry schedule",
+      "at": "2026-12-05T12:31:55.940Z"
+    },
+    {
+      "step": "OTP failures returned 503 with cancelled generations and unchanged money",
+      "at": "2026-12-05T12:31:56.316Z"
+    },
+    {
+      "step": "Backend restarted and SMS unfrozen",
+      "at": "2026-12-05T12:31:57.139Z"
+    },
+    {
+      "step": "One masked SMS and unchanged financial snapshot after worker recovery",
+      "at": "2026-12-05T12:32:06.877Z"
+    }
+  ],
+  "login": {
+    "status": "VERIFIED",
+    "wrongMailbox": 0,
+    "correlation": "2efa8c65-abb1-4b7d-a01d-2d34a2db571f",
+    "id": 1,
+    "sent": true,
+    "channel": "SMS",
+    "purpose": "LOGIN_NEW_DEVICE",
+    "consumed": true,
+    "verified": true,
+    "expiresAt": "2026-12-05T12:36:46.358196Z"
+  },
+  "before": {
+    "financial": {
+      "audit": [
+        {
+          "action": "TRANSFER_CREATED",
+          "outcome": "SUCCESS",
+          "correlationId": "2d649037-89e1-4118-8d5a-a8b663a67a9a"
+        },
+        {
+          "action": "TRANSFER_COMPLETED",
+          "outcome": "SUCCESS",
+          "correlationId": "2d649037-89e1-4118-8d5a-a8b663a67a9a"
+        }
+      ],
+      "flyway": 33,
+      "ledger": [
+        {
+          "type": "DEBIT",
+          "amount": "2000.01",
+          "currency": "VND",
+          "sequence": 1,
+          "accountId": "1",
+          "balanceAfter": "49997999.99",
+          "correlationId": "2d649037-89e1-4118-8d5a-a8b663a67a9a"
+        },
+        {
+          "type": "CREDIT",
+          "amount": "2000.01",
+          "currency": "VND",
+          "sequence": 2,
+          "accountId": "2",
+          "balanceAfter": "2000.01",
+          "correlationId": "2d649037-89e1-4118-8d5a-a8b663a67a9a"
+        }
+      ],
+      "accounts": [
+        {
+          "id": "1",
+          "last4": "0011",
+          "ledger": "49997999.99",
+          "status": "ACTIVE",
+          "currency": "VND",
+          "available": "49997999.99"
+        },
+        {
+          "id": "2",
+          "last4": "0012",
+          "ledger": "2000.01",
+          "status": "ACTIVE",
+          "currency": "VND",
+          "available": "2000.01"
+        }
+      ],
+      "movement": {
+        "amount": "2000.01",
+        "currency": "VND",
+        "sourceAccountId": "1",
+        "destinationAccountId": "2"
+      },
+      "transfer": {
+        "id": "1",
+        "amount": "2000.01",
+        "status": "COMPLETED",
+        "currency": "VND",
+        "reference": "TXN98350225EWJCDCDN31FL",
+        "completedAt": "2026-12-05T12:31:48.99183+00:00",
+        "correlationId": "2d649037-89e1-4118-8d5a-a8b663a67a9a"
+      },
+      "idempotency": {
+        "status": "COMPLETED",
+        "responseStatus": 201
+      },
+      "reservation": {
+        "state": "SETTLED",
+        "amount": "2000.01",
+        "effectCount": 1
+      },
+      "usageEffects": [
+        {
+          "count": 1,
+          "scope": "CUSTOMER",
+          "amount": "2000.01"
+        }
+      ],
+      "pairTransferCount": 1,
+      "idempotencyCount": 1
+    },
+    "delivery": [
+      {
+        "status": "PENDING",
+        "channel": "SMS",
+        "outcome": "COMPLETED",
+        "reference": "TXN98350225EWJCDCDN31FL",
+        "accountMasked": "**** **** 0012",
+        "correlationId": "2d649037-89e1-4118-8d5a-a8b663a67a9a"
+      }
+    ]
+  },
+  "retry": {
+    "id": 1,
+    "next": "2026-12-05T12:32:00.415769+00:00",
+    "reason": "GATEWAY_TIMEOUT",
+    "sentAt": null,
+    "status": "RETRYING",
+    "attempt": 1,
+    "channel": "SMS",
+    "updatedAt": "2026-12-05T12:31:54.495104+00:00",
+    "correlation": "2d649037-89e1-4118-8d5a-a8b663a67a9a",
+    "payloadKeys": [
+      "amount",
+      "currency",
+      "maskedAccount",
+      "outcome",
+      "reference"
+    ],
+    "claimVersion": 1,
+    "claimReleased": true
+  },
+  "failedOtp": [
+    {
+      "correlation": "086d8bce-ae39-4ae1-980f-d342a45f66d3",
+      "httpStatus": 503,
+      "code": "OTP_DISPATCH_FAILED",
+      "id": 4,
+      "sent": false,
+      "status": "CANCELLED",
+      "channel": "SMS",
+      "purpose": "LOGIN_NEW_DEVICE",
+      "consumed": false,
+      "verified": false
+    },
+    {
+      "correlation": "d82e2315-cd92-4c3c-8948-fa37688e2e6a",
+      "httpStatus": 503,
+      "code": "OTP_DISPATCH_FAILED",
+      "id": 3,
+      "sent": false,
+      "status": "CANCELLED",
+      "channel": "SMS",
+      "purpose": "TRANSFER_STEP_UP",
+      "consumed": false,
+      "verified": false
+    }
+  ],
+  "metricsBeforeRestart": [
+    "auth_otp_delivery_total{failure=\"NONE\",outcome=\"ACCEPTED\"} 2.0",
+    "auth_otp_delivery_total{failure=\"TIMEOUT\",outcome=\"RETRYABLE\"} 2.0",
+    "banking_notification_outbox_claimed_total 1.0",
+    "banking_notification_outbox_delivery_total{outcome=\"failed\"} 1.0"
+  ],
+  "process": {
+    "firstProcess": "2026-12-05T12:31:28.047756216Z",
+    "secondProcess": "2026-12-05T12:31:57.004002882Z"
+  },
+  "delivered": {
+    "id": 1,
+    "next": null,
+    "reason": null,
+    "sentAt": "2026-12-05T12:32:06.377038+00:00",
+    "status": "SENT",
+    "attempt": 2,
+    "channel": "SMS",
+    "updatedAt": "2026-12-05T12:32:06.378631+00:00",
+    "correlation": "2d649037-89e1-4118-8d5a-a8b663a67a9a",
+    "payloadKeys": [
+      "amount",
+      "currency",
+      "maskedAccount",
+      "outcome",
+      "reference"
+    ],
+    "claimVersion": 2,
+    "claimReleased": true
+  },
+  "mailbox": {
+    "type": "TRANSFER_RESULT",
+    "count": 1,
+    "wrongMailbox": 0,
+    "masked": "**** **** 0012",
+    "payloadKeys": [
+      "amount",
+      "currency",
+      "maskedAccount",
+      "outcome",
+      "reference"
+    ]
+  },
+  "after": {
+    "financial": {
+      "audit": [
+        {
+          "action": "TRANSFER_CREATED",
+          "outcome": "SUCCESS",
+          "correlationId": "2d649037-89e1-4118-8d5a-a8b663a67a9a"
+        },
+        {
+          "action": "TRANSFER_COMPLETED",
+          "outcome": "SUCCESS",
+          "correlationId": "2d649037-89e1-4118-8d5a-a8b663a67a9a"
+        }
+      ],
+      "flyway": 33,
+      "ledger": [
+        {
+          "type": "DEBIT",
+          "amount": "2000.01",
+          "currency": "VND",
+          "sequence": 1,
+          "accountId": "1",
+          "balanceAfter": "49997999.99",
+          "correlationId": "2d649037-89e1-4118-8d5a-a8b663a67a9a"
+        },
+        {
+          "type": "CREDIT",
+          "amount": "2000.01",
+          "currency": "VND",
+          "sequence": 2,
+          "accountId": "2",
+          "balanceAfter": "2000.01",
+          "correlationId": "2d649037-89e1-4118-8d5a-a8b663a67a9a"
+        }
+      ],
+      "accounts": [
+        {
+          "id": "1",
+          "last4": "0011",
+          "ledger": "49997999.99",
+          "status": "ACTIVE",
+          "currency": "VND",
+          "available": "49997999.99"
+        },
+        {
+          "id": "2",
+          "last4": "0012",
+          "ledger": "2000.01",
+          "status": "ACTIVE",
+          "currency": "VND",
+          "available": "2000.01"
+        }
+      ],
+      "movement": {
+        "amount": "2000.01",
+        "currency": "VND",
+        "sourceAccountId": "1",
+        "destinationAccountId": "2"
+      },
+      "transfer": {
+        "id": "1",
+        "amount": "2000.01",
+        "status": "COMPLETED",
+        "currency": "VND",
+        "reference": "TXN98350225EWJCDCDN31FL",
+        "completedAt": "2026-12-05T12:31:48.99183+00:00",
+        "correlationId": "2d649037-89e1-4118-8d5a-a8b663a67a9a"
+      },
+      "idempotency": {
+        "status": "COMPLETED",
+        "responseStatus": 201
+      },
+      "reservation": {
+        "state": "SETTLED",
+        "amount": "2000.01",
+        "effectCount": 1
+      },
+      "usageEffects": [
+        {
+          "count": 1,
+          "scope": "CUSTOMER",
+          "amount": "2000.01"
+        }
+      ],
+      "pairTransferCount": 1,
+      "idempotencyCount": 1
+    },
+    "delivery": [
+      {
+        "status": "SENT",
+        "channel": "SMS",
+        "outcome": "COMPLETED",
+        "reference": "TXN98350225EWJCDCDN31FL",
+        "accountMasked": "**** **** 0012",
+        "correlationId": "2d649037-89e1-4118-8d5a-a8b663a67a9a"
+      }
+    ]
+  },
+  "metricsAfterRestart": [
+    "banking_notification_outbox_claimed_total 1.0",
+    "banking_notification_outbox_delivery_total{outcome=\"sent\"} 1.0"
+  ],
+  "events": [
+    {
+      "timestamp": "2026-12-05T12:31:54.496Z",
+      "level": "WARN",
+      "service": "digital-banking-backend",
+      "environment": "local",
+      "logger": "com.simulatedbank.banking.notification.application.NotificationOutboxWorker",
+      "correlation_id": "2d649037-89e1-4118-8d5a-a8b663a67a9a",
+      "request_id": null,
+      "event": "NOTIFICATION_DELIVERY_FAILED",
+      "notification_id": 1,
+      "attempt": 1,
+      "channel": "SMS",
+      "reason_code": "GATEWAY_TIMEOUT",
+      "failure_code": "GATEWAY_TIMEOUT",
+      "outcome": "RETRYING"
+    },
+    {
+      "timestamp": "2026-12-05T12:31:55.708Z",
+      "level": "WARN",
+      "service": "digital-banking-backend",
+      "environment": "local",
+      "logger": "com.simulatedbank.banking.identity.application.OtpDispatchService",
+      "correlation_id": "d82e2315-cd92-4c3c-8948-fa37688e2e6a",
+      "request_id": "36c436cc-bfd8-4883-8d17-930fa0f9ad8e",
+      "event": "OTP_DELIVERY_FAILED",
+      "challenge_id": 3,
+      "attempt": 1,
+      "channel": "SMS",
+      "reason_code": "TIMEOUT",
+      "outcome": "RETRYABLE"
+    },
+    {
+      "timestamp": "2026-12-05T12:31:55.872Z",
+      "level": "WARN",
+      "service": "digital-banking-backend",
+      "environment": "local",
+      "logger": "com.simulatedbank.banking.identity.application.OtpDispatchService",
+      "correlation_id": "086d8bce-ae39-4ae1-980f-d342a45f66d3",
+      "request_id": "47543aec-07dc-427c-80df-951bc77d28a0",
+      "event": "OTP_DELIVERY_FAILED",
+      "challenge_id": 4,
+      "attempt": 1,
+      "channel": "SMS",
+      "reason_code": "TIMEOUT",
+      "outcome": "RETRYABLE"
+    }
+  ]
+}

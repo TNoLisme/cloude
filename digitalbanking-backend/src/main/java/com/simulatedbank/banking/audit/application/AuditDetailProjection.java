@@ -101,6 +101,10 @@ public final class AuditDetailProjection {
     private AuditDetailProjection() { }
 
     public static Map<String, Object> projectSnapshot(String entityType, String json) {
+        return projectSnapshot(entityType, json, false);
+    }
+
+    static Map<String, Object> projectSnapshot(String entityType, String json, boolean allowDenialReason) {
         if (json == null || json.isBlank()) return null;
         if (entityType == null || !ALLOWED_ENTITY_FIELDS.containsKey(entityType)) {
             throw new IllegalStateException("Historical audit snapshot entity type is unsupported or missing");
@@ -131,7 +135,7 @@ public final class AuditDetailProjection {
         while (fields.hasNext()) {
             Map.Entry<String, JsonNode> entry = fields.next();
             String key = entry.getKey();
-            if (!allowedFields.contains(key)) {
+            if (!allowedFields.contains(key) && !(allowDenialReason && "reasonCode".equals(key))) {
                 throw new IllegalStateException("Historical audit snapshot contains unallowlisted field for entity: " + entityType);
             }
             if (!SAFE_KEY.matcher(key).matches()) {

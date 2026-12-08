@@ -1,0 +1,514 @@
+[
+  {
+    "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+    "timestamp": "2026-12-04T11:36:13.420Z",
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xmlSha256": "68ec1a310bff1493cd28aeae7a10873dafa0c1505721e60d1d4af417d3dfc8b1",
+    "cases": [
+      {
+        "name": "concurrentDistinctKeysUseCustomerGuardAcrossAccountsAndRespectProjectedBoundary()",
+        "status": "Pass"
+      },
+      {
+        "name": "[1] changed=actor",
+        "status": "Pass"
+      },
+      {
+        "name": "[2] changed=key",
+        "status": "Pass"
+      },
+      {
+        "name": "[3] changed=payload",
+        "status": "Pass"
+      },
+      {
+        "name": "[4] changed=purpose",
+        "status": "Pass"
+      },
+      {
+        "name": "expiredProofAfterLookupRollsBackUnderTheChallengeLock()",
+        "status": "Pass"
+      },
+      {
+        "name": "auditFailuresRollBackIssueVerifyAndConsumedT1()",
+        "status": "Pass"
+      },
+      {
+        "name": "reissueExpiresOldBindingAndUsesANewUuid()",
+        "status": "Pass"
+      },
+      {
+        "name": "dispatchDoesNotHoldGuardAndRetryFindsConcurrentIntent()",
+        "status": "Pass"
+      },
+      {
+        "name": "replayPrecedesCurrentEligibilityAndReturnsStored201And422AfterTtl()",
+        "status": "Pass"
+      },
+      {
+        "name": "reservationSqlFailureRollsBackTransferAndKey()",
+        "status": "Pass"
+      },
+      {
+        "name": "challengeAttachFailureRollsBackConsumptionAndAllT1Rows()",
+        "status": "Pass"
+      },
+      {
+        "name": "httpAuthorizationOwnershipAndTtlBeforeHandoff()",
+        "status": "Pass"
+      },
+      {
+        "name": "invalidTtlStopsIntentAndHigherTtlPersistsItsVersion()",
+        "status": "Pass"
+      },
+      {
+        "name": "[1] amount=9999999.99",
+        "status": "Pass"
+      },
+      {
+        "name": "[2] amount=10000000.00",
+        "status": "Pass"
+      },
+      {
+        "name": "[3] amount=10000000.01",
+        "status": "Pass"
+      },
+      {
+        "name": "t0WaitsForDeliveryPersistsAuditAndVerifiedProofIsAttachedOnce()",
+        "status": "Pass"
+      },
+      {
+        "name": "rejectedTimedOutAndLostSentCasStayQuarantinedAndReturn503()",
+        "status": "Pass"
+      },
+      {
+        "name": "sameAndDifferentCustomerKeyRacesHandoffOnlyOnceAndConflictIsPrivate()",
+        "status": "Pass"
+      },
+      {
+        "name": "duplicateVerifiedProofIsAnInvariantErrorRatherThanAnArbitrarySelection()",
+        "status": "Pass"
+      },
+      {
+        "name": "lookupAndMissingLimitConfigurationFailClosed()",
+        "status": "Pass"
+      },
+      {
+        "name": "pendingFromPreviousBusinessDateStillCountsUnderTheCustomerGuard()",
+        "status": "Pass"
+      },
+      {
+        "name": "preflightRejectionRereadsAKeyThatCommittedDuringAccountResolution()",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "suite": "com.simulatedbank.banking.transfer.application.IdempotencyRetentionTest",
+    "timestamp": "2026-12-04T11:37:15.286Z",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xmlSha256": "5b2ac1e3e8c2e821844013d6b9e7ec558cb25fa0985713948de2a017b2399e0a",
+    "cases": [
+      {
+        "name": "nonterminalNeverEligibleEvenAfterExpiry()",
+        "status": "Pass"
+      },
+      {
+        "name": "terminalSnapshotCanExtendButNeverShortensInitialExpiry()",
+        "status": "Pass"
+      },
+      {
+        "name": "badConfigurationOrTimeFailsClosed()",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+    "timestamp": "2026-12-04T11:37:18.355Z",
+    "tests": 26,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xmlSha256": "3a55e12aa9a17ea4fd07e40216320243f729895822f1af7baa3700e2ff1c585d",
+    "cases": [
+      {
+        "name": "[1] gap=MOVEMENT",
+        "status": "Pass"
+      },
+      {
+        "name": "[2] gap=DUPLICATE_LEDGER",
+        "status": "Pass"
+      },
+      {
+        "name": "[3] gap=LIMIT_RELEASED",
+        "status": "Pass"
+      },
+      {
+        "name": "[4] gap=AUDIT",
+        "status": "Pass"
+      },
+      {
+        "name": "[5] gap=MODE",
+        "status": "Pass"
+      },
+      {
+        "name": "[6] gap=RESPONSE",
+        "status": "Pass"
+      },
+      {
+        "name": "[7] gap=RESPONSE_MISMATCH",
+        "status": "Pass"
+      },
+      {
+        "name": "[8] gap=READ_ERROR",
+        "status": "Pass"
+      },
+      {
+        "name": "expiredDirectClaimFencesDelayedWorkerAndNeedsManualReview()",
+        "status": "Pass"
+      },
+      {
+        "name": "reconcilesMatchedIncidentWithOriginalResponseAndSnapshotWithoutReposting()",
+        "status": "Pass"
+      },
+      {
+        "name": "busyCustomerGuardAndTransferRowAreSkippedWithoutCountingAnAttempt()",
+        "status": "Pass"
+      },
+      {
+        "name": "[1] fault=BEFORE_COMMIT",
+        "status": "Pass"
+      },
+      {
+        "name": "[2] fault=AFTER_COMMIT",
+        "status": "Pass"
+      },
+      {
+        "name": "recoveryBindsEachRecordAndRestoresOuterContextEvenOnFailure()",
+        "status": "Pass"
+      },
+      {
+        "name": "concurrentWorkerSkipsEvenWhenActiveWorkerLeaseExpiresUnderLock()",
+        "status": "Pass"
+      },
+      {
+        "name": "failureBeforeClaimCommitLeavesNoDurableAttempt()",
+        "status": "Pass"
+      },
+      {
+        "name": "cursorAdvancesPastBusyRowsInsteadOfRestartingAtTheOldest()",
+        "status": "Pass"
+      },
+      {
+        "name": "retryStopsAtFiveAttemptsOrFifteenMinutesAndWritesManualState()",
+        "status": "Pass"
+      },
+      {
+        "name": "auditFailureRollsBackTransferResponseAndReservation()",
+        "status": "Pass"
+      },
+      {
+        "name": "[1] state=SETTLED",
+        "status": "Pass"
+      },
+      {
+        "name": "[2] state=LEGACY_USAGE",
+        "status": "Pass"
+      },
+      {
+        "name": "purgeSkipsLockedRetryAndPendingRowsAndAllowsKeyReuseOnlyAfterDelete()",
+        "status": "Pass"
+      },
+      {
+        "name": "jobRequiresTrustedSystemContext()",
+        "status": "Pass"
+      },
+      {
+        "name": "staleEpochOrTokenCannotMatchNewClaimAfterConfirmedRollback()",
+        "status": "Pass"
+      },
+      {
+        "name": "pendingSnapshotIncludesManualRowsAndUsesPrimaryClock()",
+        "status": "Pass"
+      },
+      {
+        "name": "crashAfterT1ResumesOnlyAfterClaimCommitsAndRestartDoesNotRunAgain()",
+        "status": "Pass"
+      }
+    ]
+  },
+  {
+    "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+    "timestamp": "2026-12-04T11:36:33.739Z",
+    "tests": 64,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xmlSha256": "a97241e312813b7c538d3d081b73290ee19c15afc2b5bd2032dce0f896765218",
+    "cases": [
+      {
+        "name": "tRec01RestartsAfterT1AndProcessesOnlyAfterClaimCommit()",
+        "status": "Pass"
+      },
+      {
+        "name": "fraudIsMandatoryAndAuditLockIsTheFinalSqlPhase()",
+        "status": "Pass"
+      },
+      {
+        "name": "tenConcurrentHttpRequestsKeepOneIntentAndReplayTheOriginalReceipt()",
+        "status": "Pass"
+      },
+      {
+        "name": "readsExactDurableResponseAfterCommitAcknowledgementFails()",
+        "status": "Pass"
+      },
+      {
+        "name": "oppositePairsAndIndependentTransfersSettleTogether()",
+        "status": "Pass"
+      },
+      {
+        "name": "fraudRaceSerializesT1AndT2AndKeepsAuditGroupsContiguous()",
+        "status": "Pass"
+      },
+      {
+        "name": "creditZeroRowsRollsBackMoneySavepointAndCommitsProcessingFailure()",
+        "status": "Pass"
+      },
+      {
+        "name": "fraudCountAndT1UseTheSameCustomerGuardAcrossOverlappingTransactions()",
+        "status": "Pass"
+      },
+      {
+        "name": "terminalUsesOneClockAcrossCutoverAndRejectsClockRegression()",
+        "status": "Pass"
+      },
+      {
+        "name": "commitsMoneyLedgerBothScopesAuditAndOutboxThenReplaysExactBody()",
+        "status": "Pass"
+      },
+      {
+        "name": "[1] metricsFail=false",
+        "status": "Pass"
+      },
+      {
+        "name": "[2] metricsFail=true",
+        "status": "Pass"
+      },
+      {
+        "name": "fraudBudgetExpirationRollsBackFlagsWhileT2StillHasTime()",
+        "status": "Pass"
+      },
+      {
+        "name": "[1] phase=C2",
+        "status": "Pass"
+      },
+      {
+        "name": "[2] phase=C1",
+        "status": "Pass"
+      },
+      {
+        "name": "[3] phase=BLOCK",
+        "status": "Pass"
+      },
+      {
+        "name": "[1] amount=9999999.99",
+        "status": "Pass"
+      },
+      {
+        "name": "[2] amount=10000000.00",
+        "status": "Pass"
+      },
+      {
+        "name": "[3] amount=10000000.01",
+        "status": "Pass"
+      },
+      {
+        "name": "tRec03LogsOnlyAllowlistedIncidentDetails()",
+        "status": "Pass"
+      },
+      {
+        "name": "differentSourceAccountsCompeteForSharedCustomerDailyBudget()",
+        "status": "Pass"
+      },
+      {
+        "name": "fraudC3DenyAndConflictKeepResponseUnderAuditFailure()",
+        "status": "Pass"
+      },
+      {
+        "name": "creditAbortMarkerSurvivesRestartBeforeTfailEvenForFreshIntent()",
+        "status": "Pass"
+      },
+      {
+        "name": "fraudOverlapFailsClosedAndLeavesDurableIntentPending()",
+        "status": "Pass"
+      },
+      {
+        "name": "[1] funded=10",
+        "status": "Pass"
+      },
+      {
+        "name": "[2] funded=20",
+        "status": "Pass"
+      },
+      {
+        "name": "[1] defect=partial-ledger",
+        "status": "Pass"
+      },
+      {
+        "name": "[2] defect=mismatch-limit",
+        "status": "Pass"
+      },
+      {
+        "name": "[3] defect=missing-audit",
+        "status": "Pass"
+      },
+      {
+        "name": "[4] defect=unsafe-response",
+        "status": "Pass"
+      },
+      {
+        "name": "[5] defect=db-read",
+        "status": "Pass"
+      },
+      {
+        "name": "[6] defect=unknown-mode",
+        "status": "Pass"
+      },
+      {
+        "name": "refusesToClaimBusyTransferRow()",
+        "status": "Pass"
+      },
+      {
+        "name": "[1] failure=ACCOUNT_INACTIVE",
+        "status": "Pass"
+      },
+      {
+        "name": "[2] failure=ACCOUNT_NOT_FOUND",
+        "status": "Pass"
+      },
+      {
+        "name": "[3] failure=INSUFFICIENT_BALANCE",
+        "status": "Pass"
+      },
+      {
+        "name": "[4] failure=LIMIT_EXCEEDED",
+        "status": "Pass"
+      },
+      {
+        "name": "retriesWholeTransactionOnlyAfterConfirmedDeadlockRollback()",
+        "status": "Pass"
+      },
+      {
+        "name": "configuredDemoStaffCanCompleteLoginWithoutACustomerRow()",
+        "status": "Pass"
+      },
+      {
+        "name": "loginResendUsesCurrentContactAndOnlyAcknowledgedCodeCanCreateSession()",
+        "status": "Pass"
+      },
+      {
+        "name": "stepUpFailsClosedThenDeliversOutboxUsingContactAtSendTime()",
+        "status": "Pass"
+      },
+      {
+        "name": "fraudRollbackOnlyCannotFailOpen()",
+        "status": "Pass"
+      },
+      {
+        "name": "fraudExplicitBlockReleasesReservationAndReplays422()",
+        "status": "Pass"
+      },
+      {
+        "name": "tRec04SkipsBusyGuardAndRowAndOnlyOneWorkerProcesses()",
+        "status": "Pass"
+      },
+      {
+        "name": "[1] observed=4",
+        "status": "Pass"
+      },
+      {
+        "name": "[2] observed=5",
+        "status": "Pass"
+      },
+      {
+        "name": "[3] observed=6",
+        "status": "Pass"
+      },
+      {
+        "name": "fraudCutoverUsesRuleVersionAndWindowAcrossVietnamMidnight()",
+        "status": "Pass"
+      },
+      {
+        "name": "tRec02RepairsFromCommittedProvidersAndOriginalReceiptWithoutReposting()",
+        "status": "Pass"
+      },
+      {
+        "name": "staleFenceAndExpiredLeaseAreRejectedAndRecoveryJoinsCaller()",
+        "status": "Pass"
+      },
+      {
+        "name": "tRec04RestartQuarantinesAnExpiredClaimAndRejectsTheOldWorker()",
+        "status": "Pass"
+      },
+      {
+        "name": "duplicateExecutorAndHttpRetryNeverWriteTwice()",
+        "status": "Pass"
+      },
+      {
+        "name": "[1] phase=ledgerDuplicate",
+        "status": "Pass"
+      },
+      {
+        "name": "[2] phase=ledgerReadback",
+        "status": "Pass"
+      },
+      {
+        "name": "[3] phase=usage",
+        "status": "Pass"
+      },
+      {
+        "name": "[4] phase=terminal",
+        "status": "Pass"
+      },
+      {
+        "name": "[5] phase=outbox",
+        "status": "Pass"
+      },
+      {
+        "name": "[6] phase=audit",
+        "status": "Pass"
+      },
+      {
+        "name": "customerGuardTimeoutBeforeClaimRecoversOriginalIntent()",
+        "status": "Pass"
+      },
+      {
+        "name": "invalidTerminalTtlRollsBackAndSmallerTtlRetainsInitialExpiry()",
+        "status": "Pass"
+      },
+      {
+        "name": "connectionLostBeforeCommitLeavesNoOutcomeEvidenceAndDoesNotRetry()",
+        "status": "Pass"
+      },
+      {
+        "name": "[1] rejectTfailAudit=false",
+        "status": "Pass"
+      },
+      {
+        "name": "[2] rejectTfailAudit=true",
+        "status": "Pass"
+      },
+      {
+        "name": "accountLockTimeoutIsBoundedAndLeavesNonterminalIntent()",
+        "status": "Pass"
+      }
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.IdentityAuthDbFailureIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:06:27.404Z" hostname="MacBook-Pro-3.local" time="2.722" originalXmlSha256="09724eacb87e9d65edeabe18062519c960bd49c1f70f6348a2f25d62e1d0baae">
+  <testcase name="t21_databaseFailureReturnsServiceUnavailableFailClosed()" classname="com.simulatedbank.banking.identity.IdentityAuthDbFailureIntegrationTest" time="2.722" />
+  </testsuite>

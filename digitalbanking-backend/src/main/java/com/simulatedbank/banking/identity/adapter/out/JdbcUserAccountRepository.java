@@ -1,5 +1,6 @@
 package com.simulatedbank.banking.identity.adapter.out;
 
+import com.simulatedbank.banking.common.config.AppProperties.Security.Lockout;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import com.simulatedbank.banking.identity.application.UserAccountRepository;
 import java.sql.Timestamp;
@@ -12,8 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * JDBC implementation cho `banking.app_user` + `banking.auth_attempt` (04 §4.2.1, §4.2.6).
- * Failed-attempt increment là MỘT statement có điều kiện (row lock của UPDATE +
- * RETURNING) — chống lost update khi N request đồng thời (design/02 §9.1; T11).
+ * Credential failures, account lock transitions and their history share a user row lock.
  */
 @Repository
 @ConditionalOnProperty(name = "app.identity.enabled", havingValue = "true", matchIfMissing = true)
@@ -28,13 +28,23 @@ public class JdbcUserAccountRepository implements UserAccountRepository {
                SET failed_attempt_count = failed_attempt_count + 1,
                    last_failed_at = now(),
                    updated_at = now(),
-                   status = CASE WHEN failed_attempt_count + 1 >= ? THEN 'LOCKED' ELSE status END,
-                   locked_until = CASE WHEN failed_attempt_count + 1 >= ?
+                   status = CASE WHEN ? THEN 'LOCKED' ELSE status END,
+                   locked_until = CASE WHEN ? THEN NULL WHEN ?
                        THEN now() + make_interval(mins => ?) ELSE locked_until END
              WHERE user_id = ?
-               AND status = 'ACTIVE'
-               AND (locked_until IS NULL OR locked_until <= now())
             RETURNING failed_attempt_count, locked_until
+            """;
+
+    private static final String LOCK_ACTIVE_USER = """
+            SELECT failed_attempt_count FROM banking.app_user WHERE user_id = ? AND status = 'ACTIVE'
+              AND (locked_until IS NULL OR locked_until <= now()) FOR UPDATE
+            """;
+
+    private static final String RECENT_ACCOUNT_LOCKS = """
+            SELECT count(*) FROM banking.auth_attempt WHERE user_id = ? AND outcome = 'LOCKED'
+              AND attempted_at > now() - make_interval(hours => ?)
+              AND ((attempt_type = 'LOGIN' AND reason_code = 'WRONG_PASSWORD')
+                   OR attempt_type IN ('FIDO', 'PASSCODE'))
             """;
 
     private static final String UNLOCK_IF_EXPIRED = """
@@ -103,14 +113,21 @@ public class JdbcUserAccountRepository implements UserAccountRepository {
 
     @Override
     @Transactional
-    public Optional<FailedAttemptOutcome> recordFailedAttempt(long userId, int maxFailedAttempts,
-            int lockDurationMinutes) {
-        // SET expressions đọc giá trị row TRƯỚC update nên `failed_attempt_count + 1` là count mới.
-        return jdbc.query(BUMP_FAILED_ATTEMPT, (rs, rowNum) -> new FailedAttemptOutcome(
-                rs.getInt("failed_attempt_count"),
-                rs.getInt("failed_attempt_count") >= maxFailedAttempts,
-                toInstant(rs.getTimestamp("locked_until"))),
-                maxFailedAttempts, maxFailedAttempts, lockDurationMinutes, userId).stream().findFirst();
+    public Optional<FailedAttemptOutcome> recordFailedAttempt(AuthAttemptRecord failure, Lockout policy) {
+        long userId = failure.userId();
+        List<Integer> counters = jdbc.queryForList(LOCK_ACTIVE_USER, Integer.class, userId);
+        if (counters.isEmpty()) {
+            return Optional.empty();
+        }
+        boolean lockNow = counters.getFirst() + 1 >= policy.maxFailedAttempts();
+        boolean escalate = lockNow && jdbc.queryForObject(RECENT_ACCOUNT_LOCKS, Long.class,
+                userId, policy.lockWindowHours()) >= policy.maxLocksInWindow() - 1L;
+        var result = jdbc.query(BUMP_FAILED_ATTEMPT, (rs, rowNum) -> new FailedAttemptOutcome(
+                rs.getInt("failed_attempt_count"), lockNow, toInstant(rs.getTimestamp("locked_until"))),
+                lockNow, escalate, lockNow, policy.lockDurationMinutes(), userId).getFirst();
+        recordAuthAttempt(new AuthAttemptRecord(userId, lockNow ? "LOCKED" : "FAILURE", failure.reasonCode(),
+                failure.correlationId(), failure.clientInfoMaskedJson(), failure.attemptType()));
+        return Optional.of(result);
     }
 
     @Override

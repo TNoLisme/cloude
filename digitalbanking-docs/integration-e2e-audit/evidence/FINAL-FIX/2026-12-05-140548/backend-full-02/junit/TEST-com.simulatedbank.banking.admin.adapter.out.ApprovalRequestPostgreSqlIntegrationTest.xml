@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:27:32.351Z" hostname="MacBook-Pro-3.local" time="0.459" originalXmlSha256="35431ccbdb25ce0ac3e9e341ed6a0a1b5c81700dab9ebed74b476d021aaa4173">
+  <testcase name="storedTargetColumnsMustMatchTypedPayload()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.018" />
+  <testcase name="databaseEnforcesCanonicalChecksAndForeignKeys()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.012" />
+  <testcase name="mutationRequiresCallerTransaction()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.006" />
+  <testcase name="rejectPersistsDecisionWithoutAppliedTimestamp()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.015" />
+  <testcase name="approveCommitsAppliedAndDuplicateDecisionIsRejected()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.012" />
+  <testcase name="rolePayloadRoundTripsThroughJsonb()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.012" />
+  <testcase name="limitPayloadRoundTripsAndMapsAccountTarget()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="jpaMetamodelMatchesCanonicalIdentifierEnumMappingsAndHasNoVersion()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="lockContentionHonorsLockTimeoutWithoutSilentlyBypassingRowLock()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.132" />
+  <testcase name="concurrentCheckersSerializeOnRowLockAndOnlyOneApplies()" classname="com.simulatedbank.banking.admin.adapter.out.ApprovalRequestPostgreSqlIntegrationTest" time="0.231" />
+  </testsuite>

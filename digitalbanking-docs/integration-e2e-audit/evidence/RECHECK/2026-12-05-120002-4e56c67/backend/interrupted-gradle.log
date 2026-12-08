@@ -1,0 +1,13 @@
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :resolveMainClassName
+> Task :bootJar
+> Task :compileTestJava
+> Task :processTestResources
+> Task :testClasses
+> Task :test
+TransferCompositionPostgreSqlIntegrationTest > initializationError FAILED
+    org.testcontainers.containers.ContainerLaunchException at GenericContainer.java:351
+            Caused by: org.testcontainers.containers.ContainerLaunchException at GenericContainer.java:556
+                    Caused by: org.testcontainers.containers.ContainerLaunchException at LogMessageWaitStrategy.java:47

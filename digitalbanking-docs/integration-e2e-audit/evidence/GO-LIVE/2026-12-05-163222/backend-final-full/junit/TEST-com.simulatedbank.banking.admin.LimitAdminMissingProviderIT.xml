@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.LimitAdminMissingProviderIT" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:19:38.982Z" hostname="MacBook-Pro-3.local" time="0.043" originalXmlSha256="18b8e8ae15cb214b69ae9d7c49857e8f51ddf5975791dde7df5bef40634554b5">
+  <testcase name="authenticatedRequestWithoutRequiredProvidersFailsClosed()" classname="com.simulatedbank.banking.admin.LimitAdminMissingProviderIT" time="0.043" />
+  </testsuite>

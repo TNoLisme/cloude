@@ -1,0 +1,481 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--offline",
+    "--console=plain",
+    "--tests",
+    "*DefaultLimitLifecyclePostgreSqlIntegrationTest",
+    "--tests",
+    "*customer.application.*Test"
+  ],
+  "startedAtUtc": "2026-12-05T07:31:15.741009+00:00",
+  "exitCode": 1,
+  "finishedAtUtc": "2026-12-05T07:31:47.411058+00:00",
+  "rawLogSha256": "f88059967d4fc1c14ce029c5666756f8acccce1f0076781863f041822fd705b5",
+  "counts": {
+    "Pass": 57,
+    "Fail": 6,
+    "Skipped": 0
+  },
+  "total": 63,
+  "suites": 7,
+  "cases": [
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "applicationMustNotDependOnOutboundAdapters",
+      "seconds": 2.155,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "domainMustRemainFrameworkFree",
+      "seconds": 0.01,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "externalModulesMustNotImportAuditInternals",
+      "seconds": 0.194,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "commonMustNotDependOnBusinessModules",
+      "seconds": 0.03,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "domainMustRemainFrameworkFree",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+      "seconds": 0.006,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "modulesMustBeFreeOfCycles",
+      "seconds": 0.246,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerApiMustNotExposeEntitiesOrInternals",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.063,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerMustNotReachCrossModuleInternals",
+      "seconds": 0.009,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountApiMustDependOnJdkOrCommonOnly",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.063,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+      "seconds": 0.011,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerApiMustNotCarryTextualPiiFields",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+      "seconds": 0.009,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.055,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerPiiServiceTest",
+      "name": "corruptedCiphertextFailsClosedWithoutProviderOrPiiDetails()",
+      "seconds": 1.139,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerPiiServiceTest",
+      "name": "nullableContactsStayAbsentAndInvalidInputNeverWrites()",
+      "seconds": 0.01,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerPiiServiceTest",
+      "name": "unauthorizedProfileUpdateIsRejectedBeforeDecryptAndLeavesEveryFieldUnchanged()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerPiiServiceTest",
+      "name": "verifiesOwnershipBeforeDecryptingAnyPii()",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerPiiServiceTest",
+      "name": "replacementUsesFreshIvAndPreservesUnchangedCiphertext()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerPiiServiceTest",
+      "name": "encryptionFailureCannotReachPersistence()",
+      "seconds": 0.011,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerPiiServiceTest",
+      "name": "createsCiphertextWithFreshIvAndReturnsOnlyMaskedContacts()",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerProfileServiceTest",
+      "name": "corruptBindingOwnershipMismatchStaysForbiddenAndNeverDecryptsForeignPii()",
+      "seconds": 0.032,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerProfileServiceTest",
+      "name": "cryptoFailureFailsClosedWithInternalErrorAndNoPiiDetails()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerProfileServiceTest",
+      "name": "nullableContactsStayAbsentInOwnerProjection()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerProfileServiceTest",
+      "name": "inactiveCustomerStillReturnsItsOwnProfileWithRealStatus()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerProfileServiceTest",
+      "name": "invalidPrincipalIsRejectedBeforeAnyLookup()",
+      "seconds": 0.011,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerProfileServiceTest",
+      "name": "missingCustomerMappingReturnsCustomerNotFoundWithoutTouchingPii()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerProfileServiceTest",
+      "name": "retrievalIsStrictlyReadOnly()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerProfileServiceTest",
+      "name": "resolvesProfileThroughTheApprovedUserIdBindingExactlyOnce()",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerProfileServiceTest",
+      "name": "persistenceFailurePropagatesUnchangedInsteadOfBeingReclassifiedAs404()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerProfileServiceTest",
+      "name": "ownerSeesFullNameInFullAndContactsAlwaysMasked()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerQueryServiceTest",
+      "name": "unknownUserReturnsEmptyAfterSingleAuthoritativeLookup()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerQueryServiceTest",
+      "name": "resolvesCustomerIdToTheSameMinimalSnapshot()",
+      "seconds": 0.009,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerQueryServiceTest",
+      "name": "persistenceFailurePropagatesPerConventions()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerQueryServiceTest",
+      "name": "inactiveCustomerStaysPresentAndDistinctFromMissing()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerQueryServiceTest",
+      "name": "exposesExactlyTheApprovedFieldsAndStaysImmutable()",
+      "seconds": 0.009,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerQueryServiceTest",
+      "name": "unknownOrInvalidCustomerIdNeverProducesASnapshot()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerQueryServiceTest",
+      "name": "invalidUserIdIsRejectedWithoutTouchingPersistence()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerQueryServiceTest",
+      "name": "resolvesValidUserIdToApprovedMinimalSnapshot()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.CustomerQueryServiceTest",
+      "name": "mappingNeverCarriesPiiFields()",
+      "seconds": 0.005,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest",
+      "name": "customerRoleIsDeniedBeforeAnyLookupOrDecryption()",
+      "seconds": 0.005,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest",
+      "name": "staffWithoutRequiredPermissionIsDeniedAndAudited()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest",
+      "name": "inactiveCustomerIsReturnedWithRealStatusAndNullableContacts()",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest",
+      "name": "missingTrustedAuthoritySnapshotFailsClosed()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest",
+      "name": "nonexistentCustomerReturnsNotFoundWithoutAudit()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest",
+      "name": "mixedCustomerAndStaffAuthoritiesAreDeniedBeforeAnyLookup()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest",
+      "name": "invalidCustomerIdIsRejectedBeforeLookupWithoutAudit()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest",
+      "name": "staffViewNeverCarriesUnmaskedPiiThroughToStringOrValue()",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest",
+      "name": "staffWithRequiredPermissionReceivesFullyMaskedProjection()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.DefaultLimitLifecyclePostgreSqlIntegrationTest",
+      "name": "defaultAuditFailureRollsBackCustomerAndConfiguration()",
+      "seconds": 0.045,
+      "status": "Fail",
+      "failureTypes": [
+        "org.springframework.dao.DataIntegrityViolationException"
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.DefaultLimitLifecyclePostgreSqlIntegrationTest",
+      "name": "activationIsIdempotentAndAtomicWithDefaultAndC2()",
+      "seconds": 0.014,
+      "status": "Fail",
+      "failureTypes": [
+        "org.springframework.dao.DataIntegrityViolationException"
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.DefaultLimitLifecyclePostgreSqlIntegrationTest",
+      "name": "previewDoesNotWriteAndApplyDoesNotOverwriteHistory()",
+      "seconds": 0.02,
+      "status": "Fail",
+      "failureTypes": [
+        "org.springframework.dao.DataIntegrityViolationException"
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.DefaultLimitLifecyclePostgreSqlIntegrationTest",
+      "name": "concurrentProvisioningCreatesOnePolicyRowAndOneC2()",
+      "seconds": 0.013,
+      "status": "Fail",
+      "failureTypes": [
+        "org.springframework.dao.DataIntegrityViolationException"
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.DefaultLimitLifecyclePostgreSqlIntegrationTest",
+      "name": "newActiveCustomerHasDurableDefaultAndMoneyPathEnforcesIt()",
+      "seconds": 0.01,
+      "status": "Fail",
+      "failureTypes": [
+        "org.springframework.dao.DataIntegrityViolationException"
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.DefaultLimitLifecyclePostgreSqlIntegrationTest",
+      "name": "activationAuditFailureRollsBackBothStatusAndDefault()",
+      "seconds": 0.016,
+      "status": "Fail",
+      "failureTypes": [
+        "org.springframework.dao.DataIntegrityViolationException"
+      ]
+    }
+  ]
+}

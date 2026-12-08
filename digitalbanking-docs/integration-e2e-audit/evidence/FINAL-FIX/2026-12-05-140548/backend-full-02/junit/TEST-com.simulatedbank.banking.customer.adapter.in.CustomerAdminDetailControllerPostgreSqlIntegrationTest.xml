@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.customer.adapter.in.CustomerAdminDetailControllerPostgreSqlIntegrationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:28:17.662Z" hostname="MacBook-Pro-3.local" time="0.243" originalXmlSha256="5af8e2c294df1e9edb72e0a22da14e92ea1131b08a84e97b2bea8239b950caa9">
+  <testcase name="AC-023/AC-027/CT-API-017: authorized staff receives only masked Customer PII" classname="com.simulatedbank.banking.customer.adapter.in.CustomerAdminDetailControllerPostgreSqlIntegrationTest" time="0.092" />
+  <testcase name="adminRoleStaffIsAlsoAuthorized(JdbcTemplate)" classname="com.simulatedbank.banking.customer.adapter.in.CustomerAdminDetailControllerPostgreSqlIntegrationTest" time="0.024" />
+  <testcase name="missingAuthenticationIsRejectedBeforeAnyLookup()" classname="com.simulatedbank.banking.customer.adapter.in.CustomerAdminDetailControllerPostgreSqlIntegrationTest" time="0.008" />
+  <testcase name="AC-024/CT-API-015: cross-customer admin-path access is denied, audited, and discloses no PII" classname="com.simulatedbank.banking.customer.adapter.in.CustomerAdminDetailControllerPostgreSqlIntegrationTest" time="0.025" />
+  <testcase name="CT-API-016: staff without CUSTOMER_READ is denied and audited before lookup" classname="com.simulatedbank.banking.customer.adapter.in.CustomerAdminDetailControllerPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="invalidCustomerIdIsRejectedAsValidationProblem(JdbcTemplate)" classname="com.simulatedbank.banking.customer.adapter.in.CustomerAdminDetailControllerPostgreSqlIntegrationTest" time="0.025" />
+  <testcase name="nonexistentCustomerReturnsNotFoundWithoutDisclosure(JdbcTemplate)" classname="com.simulatedbank.banking.customer.adapter.in.CustomerAdminDetailControllerPostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="inactiveCustomerIsReturnedWithRealStatus(JdbcTemplate)" classname="com.simulatedbank.banking.customer.adapter.in.CustomerAdminDetailControllerPostgreSqlIntegrationTest" time="0.017" />
+  <testcase name="staffRetrievalLeavesStoredCiphertextAndTimestampsUnchanged(JdbcTemplate)" classname="com.simulatedbank.banking.customer.adapter.in.CustomerAdminDetailControllerPostgreSqlIntegrationTest" time="0.022" />
+  </testsuite>

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "check"
+  ],
+  "startedAtUtc": "2026-12-04T17:35:40.964160+00:00",
+  "exitCode": 0,
+  "elapsedSeconds": 58.264,
+  "finishedAtUtc": "2026-12-04T17:36:39.228342+00:00",
+  "rawLogSha256": "367ed2603d598680b4a66d81d78d90795c2fc73d432ccdfe020219508de4d250"
+}

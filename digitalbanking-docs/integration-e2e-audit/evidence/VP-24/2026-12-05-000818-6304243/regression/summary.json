@@ -1,0 +1,1033 @@
+{
+  "command": [
+    "./gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--rerun-tasks",
+    "--tests",
+    "*IdentityAuthPostgreSqlIntegrationTest",
+    "--tests",
+    "*IdentityTransportSecurityIntegrationTest",
+    "--tests",
+    "*AdminSecurityMatrixPostgreSqlIntegrationTest",
+    "--tests",
+    "*HttpSecurityTest",
+    "--tests",
+    "*HttpSecurityServletTest",
+    "--tests",
+    "*HttpSecurityComponentsTest",
+    "--tests",
+    "*PublicOtpRateLimitTest",
+    "--tests",
+    "*LoginUsernameRateLimitHttpIntegrationTest",
+    "--tests",
+    "*Crypto*Test",
+    "--tests",
+    "*PiiMaskingUtilsTest",
+    "--tests",
+    "*AuditChainVerifierTest",
+    "--tests",
+    "*SafeJsonLogEncoderTest"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 170,
+  "rawLogSha256": "ccc30dc0c7894de08ee8ced44746c68f3d3cb4c8450eebc1be34e51261e41cb4",
+  "sqlStatesObserved": [],
+  "counts": {
+    "passed": 141,
+    "failed": 0,
+    "skipped": 0,
+    "total": 141
+  },
+  "cases": [
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest",
+      "name": "SEC-01: disabled, expired and revoked sessions are rejected with 401",
+      "seconds": 0.948,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest",
+      "name": "SEC-01: a checker without ROLE_MANAGE cannot approve a role change and changes nothing",
+      "seconds": 0.144,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest",
+      "name": "SEC-01: a CUSTOMER actor is denied every Admin route with 403 and a C3 fact",
+      "seconds": 0.248,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest",
+      "name": "SEC-01: missing or unverifiable credentials are 401, never 403 or 200",
+      "seconds": 0.052,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest",
+      "name": "SEC-01: a maker cannot propose a role change for themselves",
+      "seconds": 0.084,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest",
+      "name": "SEC-01: forged role/user headers and body claims never escalate an actor",
+      "seconds": 0.782,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest",
+      "name": "SEC-01: AUDITOR keeps only its approved read permissions",
+      "seconds": 0.108,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest",
+      "name": "SEC-01: a maker cannot approve their own request even with the CHECKER privilege",
+      "seconds": 1.559,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.verification.AuditChainVerifierTest",
+      "name": "rejectsPayloadFieldTypeMismatchAgainstColumns()",
+      "seconds": 0.015,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.verification.AuditChainVerifierTest",
+      "name": "rejectsMalformedOrUnsupportedVersion()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.verification.AuditChainVerifierTest",
+      "name": "rejectsMissingFieldInPayload()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.verification.AuditChainVerifierTest",
+      "name": "rejectsExtraFieldInPayload()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.verification.AuditChainVerifierTest",
+      "name": "rejectsMalformedPayloadJson()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.verification.AuditChainVerifierTest",
+      "name": "doesNotClaimFullVerificationFromAnIncompletePayload()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.verification.AuditChainVerifierTest",
+      "name": "rejectsNullVsValueMismatchBetweenPayloadAndColumns()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.verification.AuditChainVerifierTest",
+      "name": "rejectsWrongRecordHash()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.verification.AuditChainVerifierTest",
+      "name": "rejectsWrongPreviousHashWithoutRepairingIt()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.audit.verification.AuditChainVerifierTest",
+      "name": "comparesPersistedColumnsAndVersionBeforePassingRecord()",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[1] origin=*",
+      "seconds": 0.045,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[2] origin=https://*.example.com",
+      "seconds": 0.027,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[3] origin=null",
+      "seconds": 0.082,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[4] origin=https://example.com/path",
+      "seconds": 0.066,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[5] origin=https://user@example.com",
+      "seconds": 0.031,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[6] origin=invalid",
+      "seconds": 0.024,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "sessionSnapshotIsImmutableAndRedactsSecurityState()",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "bodyLimitChecksUnknownAndMisreportedLengthWithoutPassingExcessiveDataDownstream()",
+      "seconds": 0.019,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "rateLimiterMakesConcurrentQuotaAtomicAndReclaimsExpiredCapacity()",
+      "seconds": 0.043,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[1] property=app.security.http.max-request-body-bytes=0",
+      "seconds": 0.028,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[2] property=app.security.http.max-request-body-bytes=2147483647",
+      "seconds": 0.022,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[3] property=app.security.http.max-rate-limit-buckets=0",
+      "seconds": 0.036,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[4] property=app.security.rate-limit.login-per-ip-per-minute=0",
+      "seconds": 0.018,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[5] property=app.security.rate-limit.login-per-username-per-minute=0",
+      "seconds": 0.019,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[6] property=app.security.rate-limit.read-per-user-per-minute=0",
+      "seconds": 0.015,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[7] property=app.security.rate-limit.step-up-per-user-per-5-minutes=0",
+      "seconds": 0.015,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[8] property=app.security.rate-limit.otp-verify-per-user-per-minute=0",
+      "seconds": 0.018,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityComponentsTest",
+      "name": "[9] property=app.security.rate-limit.audit-export-per-user-per-hour=0",
+      "seconds": 0.015,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityServletTest",
+      "name": "realChunkedBodiesRespect65536ByteBoundaryWithoutContentLength()",
+      "seconds": 0.024,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityServletTest",
+      "name": "noIdentityAdapterFailsClosedAndSecurityFiltersAreNotDoubleRegistered()",
+      "seconds": 0.013,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityTest",
+      "name": "anonymousExpiredAndDeniedUseProblemAndTraceWithNoRedirect()",
+      "seconds": 0.115,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityTest",
+      "name": "stepUpAndOtpUserQuotasDoNotBecomePerSessionQuotas()",
+      "seconds": 0.125,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityTest",
+      "name": "expiredAmbientCookieDoesNotPreventPublicLoginButActiveCookieStillNeedsCsrf()",
+      "seconds": 0.014,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityTest",
+      "name": "loginIpGlobalAndAuditExportQuotasAreActuallyEnforced()",
+      "seconds": 0.21,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityTest",
+      "name": "corsAllowsOnlyConfiguredOriginMethodsHeadersAndExposesContractHeaders()",
+      "seconds": 0.017,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityTest",
+      "name": "headersAlsoCoverPreSecurityErrorsAndHstsRequiresActualSecureTransport()",
+      "seconds": 0.023,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityTest",
+      "name": "transferQuotaIsSharedAcrossSessionsAndUsersOfOneCustomerWithRealRetryAfter()",
+      "seconds": 0.047,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityTest",
+      "name": "permissionAndCheckerGatesApplyBeforeOwnersBusinessChecks()",
+      "seconds": 0.011,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityTest",
+      "name": "bodyBoundaryUsesBytesAndDoesNotLeakRejectedBody()",
+      "seconds": 0.022,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.HttpSecurityTest",
+      "name": "cookieMutationsRequireMatchingSessionCsrfWhileAuthenticatedBearerDoesNot()",
+      "seconds": 0.016,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.PublicOtpRateLimitTest",
+      "name": "publicOtpProofsAreLimitedBeforeOwnerExecutionWithoutReadingOrEchoingCredentials()",
+      "seconds": 0.02,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.PublicOtpRateLimitTest",
+      "name": "authenticatedQuotaRemainsScopedToUserRatherThanAnExhaustedAnonymousIp()",
+      "seconds": 0.017,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest",
+      "name": "workflowEventKeepsOnlyBoundedKeys()",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest",
+      "name": "nonCatalogActionAndEntityAreDropped()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest",
+      "name": "smsFailureEventsKeepOnlyBoundedDeliveryFacts()",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest",
+      "name": "writeFailureFactKeepsOnlyBoundedFailureFields()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest",
+      "name": "adminAuditFactIsSerializedWithAllowlistedFieldsOnly()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest",
+      "name": "workflowUnboundedOrSecretLookingValuesAreDropped()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest",
+      "name": "workflowLoggerWithAnotherMessageStaysGeneric()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.config.SafeJsonLogEncoderTest",
+      "name": "nonAuditLoggerNeverEmitsKeyValuesOrRawMessage()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "[1] profile=local",
+      "seconds": 0.036,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "[2] profile=test",
+      "seconds": 0.023,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "[3] profile=demo",
+      "seconds": 0.02,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "[4] profile=prod",
+      "seconds": 0.017,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "[5] profile=cloud",
+      "seconds": 0.017,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "[6] profile=local,demo",
+      "seconds": 0.019,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "[1] profile=local",
+      "seconds": 0.017,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "[2] profile=test",
+      "seconds": 0.017,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "bothKeySlotsRejectInvalidLengthsEncodingAndMissingValuesWithoutLeaking(CapturedOutput)",
+      "seconds": 0.126,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "equalKeysPlaceholderAndUnsupportedRotationFailFast()",
+      "seconds": 0.05,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "[1] profile=demo",
+      "seconds": 0.033,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "[2] profile=prod",
+      "seconds": 0.04,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "[3] profile=cloud",
+      "seconds": 0.03,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "[4] profile=local,demo",
+      "seconds": 0.031,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoConfigTest",
+      "name": "[5] profile=test,prod",
+      "seconds": 0.033,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoOperationsTest",
+      "name": "realOperationalEndpointsDoNotExposeKeysAndBeansWorkTogether()",
+      "seconds": 0.032,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoPrimitivesTest",
+      "name": "constantTimePrimitiveAcceptsEqualAndRejectsDifferentAndDifferentLengths()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoPrimitivesTest",
+      "name": "primitivesRejectMissingInputAndInvalidKeyLengths()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoPrimitivesTest",
+      "name": "utf8AndEmptyRoundtripWithFreshIvAndCorrectBlobLayout()",
+      "seconds": 0.01,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoPrimitivesTest",
+      "name": "decryptsIndependentAes256GcmNistVector()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoPrimitivesTest",
+      "name": "knownAnswersPreserveLeadingZerosWhitespaceUtf8AndOtpCallerBinding()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.CryptoPrimitivesTest",
+      "name": "rejectsEveryTamperedByteWrongKeyTruncationAndExtensionWithoutProviderDetails()",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "sourceFormatsPreserveOnlyPermittedParts()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "missingValuesStayAbsent()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "[1] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x000000080146a880@4a2bfa27, input=",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "[2] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x000000080146aab8@694f5142, input=12345",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "[3] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x000000080146acf0@5b33306, input=abcd",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "[4] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x000000080146af28@29007ac1, input=123",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "[5] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x000000080146b160@b315049, input=synthetic-phone",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "[6] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x000000080146b398@82d0a44, input=0123\n",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "[7] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x000000080146b5d0@389895af, input=invalid-email",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "[8] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x000000080146b808@527b0316, input=a@b@example.com",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "[9] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x000000080146ba40@17ae4c2b, input=a@example.com\nsecret",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "[10] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x000000080146bc78@3e33478c, input=256.0.1.2",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "[11] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000000801470000@631b38a1, input=203.0.113.42\n",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "[12] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000000801470238@2707dabf, input=203.0.113",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "[13] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000000801470470@14c1ad71, input=example.com",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "staffFullNameMaskingStaysNullSafeAndFailsClosedOnBlank()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest",
+      "name": "staffFullNameMaskingKeepsOnlyFirstCharacterPerToken()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "id03_t04_revokedSessionRejected()",
+      "seconds": 2.504,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "t01_httpLoginSuccessReturnsSessionAndNoSecrets()",
+      "seconds": 2.241,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "id03_t02_missingSessionRejected()",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "t16_repeatedLogoutReturnsApprovedIdempotentBehavior()",
+      "seconds": 2.258,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "id03_t03_invalidOpaqueSessionRejected()",
+      "seconds": 0.011,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "id03_t17_sessionFixationAttemptRejected()",
+      "seconds": 3.871,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "id03_t07_activityBeforeIdleTimeoutRefreshesIdleCappedAtAbsolute()",
+      "seconds": 2.251,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "id03_t12_t13_logoutRevokesAndReuseRejected()",
+      "seconds": 2.271,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "excessConcurrentFailuresSaturateLockoutWithoutChallengeOrSession()",
+      "seconds": 1.423,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "t15_httpLogoutRevokesSessionAndClearsCookie()",
+      "seconds": 2.222,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "t13_t14_loginAfterLockExpiryRecoversAndResetsCounters()",
+      "seconds": 2.194,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "t12_correctPasswordDuringLockoutDenied()",
+      "seconds": 0.574,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "t22_problemResponsesExposeNoInternalState()",
+      "seconds": 1.103,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "id03_t01_t18_activeSessionAuthenticatesThroughRealSpi()",
+      "seconds": 2.19,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "t09_t10_sequentialFailuresReachThresholdAndLock()",
+      "seconds": 3.334,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "concurrentDuplicateLogoutCommitsExactlyOneRevocation()",
+      "seconds": 2.213,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "id03_t06_t08_absoluteExpiredSessionRejectedWithoutExtension()",
+      "seconds": 2.254,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "id03_t05_idleExpiredSessionRejectedWithoutRevival()",
+      "seconds": 2.192,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "t02_t04_httpUnknownUserAndWrongPasswordAreIndistinguishable()",
+      "seconds": 1.651,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "t11_fiveConcurrentFailedAttemptsLockWithoutLostUpdate()",
+      "seconds": 2.425,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "t05_malformedLoginRequestRejected()",
+      "seconds": 0.019,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "id03_t19_noDuplicateSpiOrFilterRegistration()",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "id03_t15_concurrentLogoutAndAuthenticationNeverReactivatesSession()",
+      "seconds": 2.402,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "id03_t11_csrfProofFromAnotherSessionRejected()",
+      "seconds": 3.866,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "thirdCredentialLockInRollingWindowRequiresAccountRecovery()",
+      "seconds": 3.328,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "name": "id03_t10_invalidCsrfProofRejected()",
+      "seconds": 2.216,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "name": "tsec10_customerTokenDeniedAcrossAdministrativeSurface()",
+      "seconds": 2.359,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "name": "tsec07_anonymousRequestsToProtectedEndpointsAreFailClosed()",
+      "seconds": 1.772,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "name": "tsec05_nonBearerOrMalformedAuthorizationRejectedNoCookieFallback()",
+      "seconds": 2.227,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "name": "tsec01_sessionCookieAttributesMatchDesignContract()",
+      "seconds": 2.252,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "name": "tsec12_otpNeverAppearsInResponsesOrChallengePayload()",
+      "seconds": 2.764,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "name": "tsec08_disabledUserForbiddenLockedUser423WithoutSessionOrChallenge()",
+      "seconds": 1.125,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "name": "tsec09_massAssignmentFieldsRejectedAndChallengeUntouched()",
+      "seconds": 3.881,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "name": "tsec03_forgedCredentialCannotRideOnValidOtherChannel()",
+      "seconds": 2.218,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "name": "tsec04_duplicateCredentialsRejectedWithoutChoosingOne()",
+      "seconds": 3.829,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "name": "tsec06_bearerMutationDoesNotRequireOrVerifyCsrfProof()",
+      "seconds": 5.559,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "name": "tsec11_sessionViewNeverExposesSessionTokenOrHash()",
+      "seconds": 2.207,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "name": "tsec02_combinedCookieAndBearerCredentialsAreRejectedFailClosed()",
+      "seconds": 3.953,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.LoginUsernameRateLimitHttpIntegrationTest",
+      "name": "authOutcomeAndRejectionMetricsAreRecordedOnTheSharedRegistry()",
+      "seconds": 2.867,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.LoginUsernameRateLimitHttpIntegrationTest",
+      "name": "unknownUsernameGetsTheSameQuotaRejectionShape()",
+      "seconds": 1.641,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.LoginUsernameRateLimitHttpIntegrationTest",
+      "name": "distinctUsernamesHaveIndependentBuckets()",
+      "seconds": 3.82,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.LoginUsernameRateLimitHttpIntegrationTest",
+      "name": "structuredLogsNeverContainCredentialsOtpOrSessionTokensDuringQuotaFlow(CapturedOutput)",
+      "seconds": 2.241,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.LoginUsernameRateLimitHttpIntegrationTest",
+      "name": "exceedingUsernameQuotaReturns429WithRealRetryAfterWithoutAccountEnumeration()",
+      "seconds": 2.216,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.LoginUsernameRateLimitHttpIntegrationTest",
+      "name": "casingAndFormattingCannotBypassTheUsernameQuota()",
+      "seconds": 2.196,
+      "status": "Pass",
+      "failureTypes": []
+    }
+  ]
+}

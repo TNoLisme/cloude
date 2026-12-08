@@ -1,0 +1,10 @@
+{
+  "currentRevision": "4e56c6790b5bbbcbb094f1214f13208bc7ceb1b5",
+  "previousApplicationBaseline": "07112ff",
+  "previousEvidence": "digitalbanking-docs/integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff",
+  "filesCompared": 745,
+  "changed": [],
+  "extra": [],
+  "missing": [],
+  "allApplicationInputsMatch": true
+}

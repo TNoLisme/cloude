@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "exec",
+        "tsc",
+        "-b"
+      ],
+      "exitCode": 1
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "src/features/approvals/v1/RoleDirectory.test.tsx",
+        "src/features/staff/v1/V1StaffWorkspace.test.tsx",
+        "src/shared/auth/feature-policy.test.ts",
+        "src/shared/api/contracts.test.mjs",
+        "src/features/accounts/v1/customer-read-contract.test.mjs",
+        "--reporter=json"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "tests": 22,
+  "passed": 22,
+  "failed": 0
+}

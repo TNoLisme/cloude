@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" tests="27" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:13:32.710Z" hostname="MacBook-Pro-3.local" time="0.02" originalXmlSha256="b7d483f472ca54a296628f93d14ce7d3db369e9cca483e98f3a8350da5703432">
+  <testcase name="rejectsSensitiveOrWronglyTypedFraudMatchedValues()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.001" />
+  <testcase name="rejectsNestedSecretsAndInvalidRoleList()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  <testcase name="rejectsRetentionPurgeUntilCheckpointContractIsReviewed()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.001" />
+  <testcase name="rejectsCatalogRequiredFieldWhenSnapshotContainsOnlyNullValue()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  <testcase name="rejectsRoleLongerThanPersistedColumn()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.001" />
+  <testcase name="rejectsSensitiveRoleAndOversizedScalarsBeforeCopying()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  <testcase name="retainsCounterAsIntegerAndRejectsNonIntegerCounter()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.001" />
+  <testcase name="acceptsHashVectorForCanonicalPayloadAndPreviousHash()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.001" />
+  <testcase name="rejectsMalformedPreviousHashInsteadOfHashingArbitrarySuffix()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  <testcase name="normalizesIdsAndMoneyBeforeBothPersistenceAndHashing()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  <testcase name="rejectsWrongOutcomeForFinancialFailure()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.001" />
+  <testcase name="acceptsTypedFraudWindowAndMoneyWithoutMistakingMoneyForPii()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  <testcase name="rejectsMissingRetentionPolicyEnabledField()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  <testcase name="rejectsNonReferenceFraudCorrelationAndSensitiveWindow()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.001" />
+  <testcase name="acceptsStandardNonSensitiveUserAgent()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.002" />
+  <testcase name="authLoginSuccessRequiresMaskedClientContext()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  <testcase name="rejectsNullOrBlankStatusWhenStatusIsRequired()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  <testcase name="rejectsUntypedValuesInAllowlistedFields()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.001" />
+  <testcase name="rejectsMalformedMoneyWithoutRoundingOrExponentExpansion()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  <testcase name="boundsTotalCanonicalUtf8PayloadNotEachSnapshotSeparately()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.005" />
+  <testcase name="copiesSharedAcyclicValuesWithoutTreatingAliasesAsCycles()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  <testcase name="rejectsNullOccurredAtWithDomainValidationError()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  <testcase name="boundsSnapshotCopyExpansion()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  <testcase name="requestedApprovalDoesNotRequireFutureCheckerDecision()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.001" />
+  <testcase name="rejectsRequestIdLongerThanPersistedColumn()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  <testcase name="createdFraudFlagDoesNotRequireFutureReviewDecision()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.001" />
+  <testcase name="rejectsSensitiveUserAgentWithoutEchoingInput()" classname="com.simulatedbank.banking.audit.domain.AuditSnapshotContractTest" time="0.0" />
+  </testsuite>

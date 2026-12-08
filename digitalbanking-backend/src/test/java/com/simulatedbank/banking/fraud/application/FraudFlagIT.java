@@ -154,6 +154,8 @@ class FraudFlagIT {
         long flagId = transactions.execute(status ->
                 repository.insertFlag(3001L, "LARGE_VAL", 1, Severity.HIGH, Map.of("amount", "7000000"), "corr-3")
         );
+        transactions.executeWithoutResult(status ->
+                jdbc.update("UPDATE banking.fraud_flag SET matched_value = NULL WHERE flag_id = ?", flagId));
 
         int numReviewers = 2;
         ExecutorService executor = Executors.newFixedThreadPool(numReviewers);

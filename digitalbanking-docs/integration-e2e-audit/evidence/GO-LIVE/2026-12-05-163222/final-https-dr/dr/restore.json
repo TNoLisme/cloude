@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "source": "banking-qa-vp24-44441348",
+  "restore": "banking-qa-vp24-44441348-restore",
+  "timeline": {
+    "backupStarted": "2026-12-05T14:37:33.649117+00:00",
+    "encryptedBackupCompleted": "2026-12-05T14:37:34.579921+00:00",
+    "faultInjected": "2026-12-05T14:37:36.685732+00:00",
+    "restoreDatabaseCompleted": "2026-12-05T14:37:46.468985+00:00",
+    "financialValidationCompleted": "2026-12-05T14:37:47.298464+00:00",
+    "auditValidationCompleted": "2026-12-05T14:37:52.309385+00:00",
+    "httpsSmokeCompleted": "2026-12-05T14:38:06.510960+00:00",
+    "exerciseCompleted": "2026-12-05T14:38:06.511015+00:00"
+  },
+  "encryptedBackup": {
+    "bytes": 42102,
+    "format": "PG custom + GPG AES256",
+    "snapshotLowerBound": "2026-12-05 14:37:33.645238+00",
+    "sha256": "f54211ee12f6cc9769213d9f037e1a775d8ba74212b256500f3907d814140384"
+  },
+  "faultDbTime": "2026-12-05 14:37:36.681344+00",
+  "lostMarkerReference": "TXN73723613GLBKTS2XZRIJ",
+  "rpoUpperBoundSeconds": 3.036,
+  "sourceFault": {
+    "status": 503,
+    "code": "SERVICE_UNAVAILABLE",
+    "correlation": "97d773bf-70d8-45b3-bd8e-fb3df4ed64f3"
+  },
+  "financialSnapshotEqual": true,
+  "lostCommittedTransfers": 1,
+  "appendOnly": {
+    "audit_log:UPDATE": 3,
+    "audit_log:DELETE": 3,
+    "audit_log:TRUNCATE": 3,
+    "ledger_entry:UPDATE": 3,
+    "ledger_entry:DELETE": 3,
+    "ledger_entry:TRUNCATE": 3
+  },
+  "ownerTriggerDenies": [
+    "audit_log",
+    "ledger_entry"
+  ],
+  "chain": {
+    "status": "PASS",
+    "auditRows": 28,
+    "reason": null,
+    "tamperedHash": "RECORD_HASH"
+  },
+  "databaseTamper": {
+    "status": "MISMATCH",
+    "auditRows": 28,
+    "reason": "RECORD_HASH"
+  },
+  "rtoSeconds": 29.825
+}

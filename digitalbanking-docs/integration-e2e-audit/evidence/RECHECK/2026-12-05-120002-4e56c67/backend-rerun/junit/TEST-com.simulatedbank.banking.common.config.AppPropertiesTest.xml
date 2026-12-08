@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.AppPropertiesTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:21:21.492Z" hostname="MacBook-Pro-3.local" time="0.49" originalXmlSha256="2145a535bea1ee2c648c0275696ca258d7227ad5af6e324e7edb2f0c54d4cc13">
+  <testcase name="configurationToStringRedactsAllKeyMaterial()" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.043" />
+  <testcase name="blankTimezoneFailsWithSafeDiagnostic()" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.016" />
+  <testcase name="explicitPropertiesOverrideYaml()" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.05" />
+  <testcase name="environmentOverridesYamlAndProfileDefaults()" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.019" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.044" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.024" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.013" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.007" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.013" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.013" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.006" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.012" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.01" />
+  <testcase name="[10] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.01" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.033" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.035" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.093" />
+  <testcase name="defaultsAreUsableWithoutYamlIncludingNestedGroups()" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.012" />
+  <testcase name="utcClockAndBusinessDateDoNotDependOnHostTimezone()" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.013" />
+  <testcase name="consumerCanInjectFixedClockAndConfiguredZone()" classname="com.simulatedbank.banking.common.config.AppPropertiesTest" time="0.014" />
+  </testsuite>

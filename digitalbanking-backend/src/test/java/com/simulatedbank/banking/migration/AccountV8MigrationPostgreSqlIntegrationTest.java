@@ -103,8 +103,11 @@ class AccountV8MigrationPostgreSqlIntegrationTest {
             assertThat(columns).extracting(row -> row.get("column_name")).containsExactly(
                     "account_id", "customer_id", "account_no_enc", "account_no_hash",
                     "account_no_last4", "currency", "status", "available_balance", "ledger_balance",
-                    "closed_at", "created_at", "updated_at");
+                    "closed_at", "created_at", "updated_at", "status_version");
 
+            assertThat(dataType(columns, "status_version")).isEqualTo("bigint");
+            assertThat(column(columns, "status_version").get("is_nullable")).isEqualTo("NO");
+            assertThat(column(columns, "status_version").get("column_default").toString()).contains("0");
             assertThat(dataType(columns, "account_id")).isEqualTo("bigint");
             assertThat(dataType(columns, "customer_id")).isEqualTo("bigint");
             assertThat(dataType(columns, "account_no_enc")).isEqualTo("bytea");
@@ -210,7 +213,7 @@ class AccountV8MigrationPostgreSqlIntegrationTest {
                     "ck_account_ledger_balance_non_negative",
                     "ck_account_no_hash_hex",
                     "ck_account_no_last4_digits",
-                    "ck_account_status");
+                    "ck_account_status", "ck_account_status_version");
 
             assertThat(checkValues(connection, "ck_account_status"))
                     .containsExactlyInAnyOrder("ACTIVE", "LOCKED", "CLOSED");

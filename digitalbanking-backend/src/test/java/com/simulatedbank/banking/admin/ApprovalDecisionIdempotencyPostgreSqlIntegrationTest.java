@@ -93,6 +93,8 @@ class ApprovalDecisionIdempotencyPostgreSqlIntegrationTest {
         PostgreSqlIntegrationTestSupport.registerSpringProperties(registry, postgres);
         registry.add("app.identity.otp-expiry-sweep-delay", () -> "PT24H");
         registry.add("spring.datasource.hikari.maximum-pool-size", () -> "12");
+        registry.add("app.limit.policy.max-per-transaction", () -> "50000000.00");
+        registry.add("app.limit.policy.max-daily", () -> "100000000.00");
     }
 
     @TestConfiguration

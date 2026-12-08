@@ -1,0 +1,16 @@
+{
+  "audit_log": {
+    "exit": 3,
+    "appendOnly": true
+  },
+  "ledger_entry": {
+    "exit": 3,
+    "appendOnly": true
+  },
+  "chain": {
+    "status": "PASS",
+    "auditRows": 28,
+    "reason": null,
+    "tamperedHash": "RECORD_HASH"
+  }
+}

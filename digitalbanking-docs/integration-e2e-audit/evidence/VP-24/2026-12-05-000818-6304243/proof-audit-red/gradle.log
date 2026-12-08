@@ -1,0 +1,15 @@
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :resolveMainClassName
+> Task :bootJar
+> Task :compileTestJava
+> Task :processTestResources
+> Task :testClasses
+> Task :test
+TransferT0T1PostgreSqlIntegrationTest > httpAuthorizationOwnershipAndTtlBeforeHandoff() FAILED
+> Task :test
+> Task :test FAILED
+FAILURE: Build failed with an exception.
+Execution failed for task ':test'.
+BUILD FAILED in 59s

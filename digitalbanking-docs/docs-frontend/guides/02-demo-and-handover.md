@@ -51,3 +51,11 @@ Mỗi giới hạn có phạm vi/AC ảnh hưởng, owner, cách vận hành t�
 ## 6. Liên kết
 
 [[digitalbanking-docs/docs-frontend/standards/05-testing-and-acceptance.md]] và [[digitalbanking-docs/docs-frontend/evidence/README.md]].
+
+## VP-24 · SPA dưới CSP của demo
+
+HTML build có meta `csp-nonce` với placeholder `__CSP_NONCE__`. Ingress phải thay placeholder và nonce của `style-src` bằng cùng giá trị ngẫu nhiên mới cho mỗi response HTML; không cache HTML có nonce. Cấu hình tái lập tại [VP-24 QA](<../../integration-e2e-audit/vu phuong/qa/vp24/README.md>). `src/app/csp.ts` cấu hình Zod `jitless` trước khi dựng schema/parse và đưa nonce cho `ConfigProvider` của Ant Design. Dev không có policy nonce giữ placeholder chưa thay và không dùng nó làm nonce. Không lấy nonce từ query/localStorage, không bật `unsafe-inline` hay `unsafe-eval`; `img-src` chỉ thêm `data:` cho ảnh component. Đây là cấu hình demo đã kiểm, không tự thay cấu hình ingress của môi trường khác. [Kết quả](../../integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md).
+
+## VP-25 · Bàn giao hồi quy
+
+Dùng [runner VP25](<../../integration-e2e-audit/vu phuong/qa/vp25/README.md>) và [report](../../integration-e2e-audit/evidence/VP-25/2026-12-05-003539-07112ff/run.md) để tái lập trên DB synthetic mới, giữ cả lượt đỏ và kết quả từng lát. Bản báo cáo không thay human UI/Security sign-off. Full gate xanh không đóng thiếu trusted-device, provisioning/default, retention/legal hold, CCCD hoặc nguồn target staff. Không push/merge/phát hành trong task báo cáo. Với benchmark trên macOS, chạy cả wrapper dưới `caffeinate -dimsu`, vẫn kiểm arrival window; nếu máy bị sleep thì giữ lượt Fail và chạy output/state mới, không sửa số liệu cũ.

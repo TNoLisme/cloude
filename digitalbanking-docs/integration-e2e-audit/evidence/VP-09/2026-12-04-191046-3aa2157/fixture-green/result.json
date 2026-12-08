@@ -1,0 +1,50 @@
+{
+  "startedAt": "2026-12-04T12:31:38.935812+00:00",
+  "assertions": [
+    {
+      "id": "Fixture durable T1 missing",
+      "status": "Pass"
+    },
+    {
+      "id": "Fixture durable T1 mismatch",
+      "status": "Pass"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-04T12:31:55.604370+00:00",
+      "event": "QA_A_HEALTHY",
+      "runtime": {
+        "project": "banking-qa-vp09-6ab321d1",
+        "sourceSha": "3aa2157e91f6bbf310cee3a89a1fd784fb5d82d7",
+        "jarSha256": "ea814f418dd6475a5c02978cf2eb3bc41d66e5f58257a6fcff3d6e27f562e3ce",
+        "ports": {
+          "backendA": 18190,
+          "backendB": 18192,
+          "postgres": 15534,
+          "sms": 18191,
+          "proxy": 18193,
+          "frontend": 5189
+        },
+        "imageId": "sha256:fe91b490ea17ac22e8126c1d6b5a94a836431c8dfdc71cae3840f879523f9d64"
+      }
+    }
+  ],
+  "status": "Completed",
+  "mode": "fixture-probe",
+  "fixtureResponses": [
+    {
+      "correlation": "vp09-missing-3540de0787",
+      "http": 503,
+      "code": "SERVICE_UNAVAILABLE",
+      "durableT1": true
+    },
+    {
+      "correlation": "vp09-mismatch-c0701d456b",
+      "http": 503,
+      "code": "SERVICE_UNAVAILABLE",
+      "durableT1": true
+    }
+  ],
+  "cleanup": "Task containers stopped; private volume retained"
+}

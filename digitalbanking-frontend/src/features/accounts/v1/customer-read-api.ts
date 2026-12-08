@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { ApiError, createApiClient } from "../../../shared/api/client";
+import {
+  ApiError,
+  createApiClient,
+  type ApiClient,
+} from "../../../shared/api/client";
 import { isApiId } from "../../../shared/lib/id";
 import { isMoney } from "../../../shared/lib/money";
 
@@ -10,7 +14,7 @@ const account = z.object({
   accountNumberMasked: z.string().regex(/^\*{4} \*{4} [0-9]{4}$/),
   accountNumberLast4: z.string().regex(/^[0-9]{4}$/),
   currency: z.literal("VND"),
-  status: z.string(),
+  status: z.enum(["ACTIVE", "LOCKED", "CLOSED"]),
   availableBalance: z.string().refine(isMoney),
   ledgerBalance: z.string().refine(isMoney),
   asOf: instant,
@@ -31,6 +35,26 @@ const detail = account.extend({
   createdAt: instant,
   updatedAt: instant,
 });
+
+export function readAccountDetail(
+  client: ApiClient,
+  accountId: string,
+  signal?: AbortSignal,
+) {
+  if (!isApiId(accountId)) throw new TypeError("Invalid account ID");
+  return client
+    .request(`/accounts/${accountId}`, { signal })
+    .then((response) => {
+      const parsed = detail.safeParse(response.data);
+      if (
+        response.status !== 200 ||
+        !parsed.success ||
+        parsed.data.accountId !== accountId
+      )
+        throw new ApiError("INVALID_RESPONSE", response);
+      return parsed.data;
+    });
+}
 
 // Read-only v1 contract adapter. The auth host owns session and cache lifetime.
 export function createV1CustomerReadApi(config: {
@@ -57,10 +81,8 @@ export function createV1CustomerReadApi(config: {
     client,
     profile: (signal?: AbortSignal) => read("/customers/me", profile, signal),
     accounts: (signal?: AbortSignal) => read("/accounts", accounts, signal),
-    detail: (accountId: string, signal?: AbortSignal) => {
-      if (!isApiId(accountId)) throw new TypeError("Invalid account ID");
-      return read(`/accounts/${accountId}`, detail, signal);
-    },
+    detail: (accountId: string, signal?: AbortSignal) =>
+      readAccountDetail(client, accountId, signal),
     invalidate: client.invalidate,
     dispose: client.dispose,
   };

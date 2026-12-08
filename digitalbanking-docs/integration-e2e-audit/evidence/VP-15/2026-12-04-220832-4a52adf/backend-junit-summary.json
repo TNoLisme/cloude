@@ -1,0 +1,500 @@
+{
+  "counts": {
+    "tests": 109,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.simulatedbank.banking.admin.adapter.in.AdminAc028AcceptancePostgreSqlIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "AC-028: Checker approval applies the limit change",
+          "seconds": 2.107
+        },
+        {
+          "name": "AC-028: Checker rejection applies neither the role nor the limit change",
+          "seconds": 1.865
+        },
+        {
+          "name": "AC-028: the Maker cannot decide their own request, even when holding CHECKER",
+          "seconds": 0.46
+        },
+        {
+          "name": "AC-028: Checker approval applies the role/privilege change",
+          "seconds": 1.001
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.admin.adapter.in.ApprovalDecisionHttpPostgreSqlIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "INT-01: role approval revokes the target's active sessions",
+          "seconds": 1.042
+        },
+        {
+          "name": "API-02: verified checker step-up applies the role once and returns 200 APPLIED",
+          "seconds": 0.946
+        },
+        {
+          "name": "API-02: a checker lacking the type permission is denied before any challenge or lock",
+          "seconds": 0.479
+        },
+        {
+          "name": "INT-01: a session revocation failure rolls the role change back",
+          "seconds": 0.915
+        },
+        {
+          "name": "API-02: concurrent checkers produce exactly one APPLIED winner and one conflict",
+          "seconds": 1.352
+        },
+        {
+          "name": "API-02: a challenge bound to another approval is rejected without state change",
+          "seconds": 1.269
+        },
+        {
+          "name": "API-02: a maker cannot decide their own request even with CHECKER privilege",
+          "seconds": 0.442
+        },
+        {
+          "name": "API-02: rejection returns 200 REJECTED, keeps the provider untouched and records C2",
+          "seconds": 0.878
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "applicationMustNotDependOnOutboundAdapters",
+          "seconds": 4.592
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.021
+        },
+        {
+          "name": "externalModulesMustNotImportAuditInternals",
+          "seconds": 0.47
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "commonMustNotDependOnBusinessModules",
+          "seconds": 0.064
+        },
+        {
+          "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+          "seconds": 0.006
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.027
+        },
+        {
+          "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+          "seconds": 0.017
+        },
+        {
+          "name": "modulesMustBeFreeOfCycles",
+          "seconds": 0.388
+        },
+        {
+          "name": "customerApiMustNotExposeEntitiesOrInternals",
+          "seconds": 0.003
+        },
+        {
+          "name": "customerInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.066
+        },
+        {
+          "name": "customerMustNotReachCrossModuleInternals",
+          "seconds": 0.008
+        },
+        {
+          "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.004
+        },
+        {
+          "name": "accountApiMustDependOnJdkOrCommonOnly",
+          "seconds": 0.001
+        },
+        {
+          "name": "accountInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.067
+        },
+        {
+          "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.002
+        },
+        {
+          "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+          "seconds": 0.012
+        },
+        {
+          "name": "customerApiMustNotCarryTextualPiiFields",
+          "seconds": 0.007
+        },
+        {
+          "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+          "seconds": 0.016
+        },
+        {
+          "name": "adminInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.066
+        },
+        {
+          "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+          "seconds": 0.002
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest",
+      "tests": 45,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "unauthenticatedCommandDenied()",
+          "seconds": 0.031
+        },
+        {
+          "name": "noAmbientTransactionFailsBeforeMutation()",
+          "seconds": 0.012
+        },
+        {
+          "name": "staffCannotReceiveCustomerSelfServiceRole()",
+          "seconds": 0.035
+        },
+        {
+          "name": "forwardMigrationPreservesExistingUsersAndRejectsNegativeAssignmentVersion()",
+          "seconds": 0.655
+        },
+        {
+          "name": "realHttpAdminAuthorizationAndDuplicateApprovalBehavior()",
+          "seconds": 0.122
+        },
+        {
+          "name": "makerCannotUseApprovalToElevateSelf()",
+          "seconds": 0.012
+        },
+        {
+          "name": "adminMakerCapturesVersionThroughIdentityApiWithoutDirectTableAccess()",
+          "seconds": 0.02
+        },
+        {
+          "name": "auditFailureRollsBackApprovalStepUpRolesVersionAndSessions()",
+          "seconds": 0.037
+        },
+        {
+          "name": "duplicateAssignmentAndAbsentRevocationAreConflictsWithoutVersionOrSessionChanges()",
+          "seconds": 0.052
+        },
+        {
+          "name": "disabledRoleRejected()",
+          "seconds": 0.024
+        },
+        {
+          "name": "staleApprovalLeavesApprovalAndStepUpUnchangedWithoutAudit()",
+          "seconds": 0.027
+        },
+        {
+          "name": "[1] code=CHECKER",
+          "seconds": 0.029
+        },
+        {
+          "name": "[2] code=SUPERADMIN",
+          "seconds": 0.021
+        },
+        {
+          "name": "[3] code=admin",
+          "seconds": 0.017
+        },
+        {
+          "name": "[1] status=LOCKED",
+          "seconds": 0.019
+        },
+        {
+          "name": "[2] status=DISABLED",
+          "seconds": 0.02
+        },
+        {
+          "name": "checkerWithoutPrivilegeDeniedDespiteStalePrincipalClaims()",
+          "seconds": 0.02
+        },
+        {
+          "name": "makerWithoutRoleManageDenied()",
+          "seconds": 0.018
+        },
+        {
+          "name": "concurrentSameVersionHasOneCommitAndOneConflict()",
+          "seconds": 0.048
+        },
+        {
+          "name": "adminFixtureCommitsApprovalStepUpRoleRevocationAndAuditTogether()",
+          "seconds": 0.04
+        },
+        {
+          "name": "wrongStepUpActorCannotCommitApprovedChange()",
+          "seconds": 0.019
+        },
+        {
+          "name": "[1] state=PENDING",
+          "seconds": 0.011
+        },
+        {
+          "name": "[2] state=REJECTED",
+          "seconds": 0.009
+        },
+        {
+          "name": "[3] state=APPLIED",
+          "seconds": 0.009
+        },
+        {
+          "name": "[4] state=CANCELLED",
+          "seconds": 0.008
+        },
+        {
+          "name": "callerFailureRollsBackRoleVersionAndRevocation()",
+          "seconds": 0.021
+        },
+        {
+          "name": "invalidPrivilegeRejected()",
+          "seconds": 0.011
+        },
+        {
+          "name": "[1] status=LOCKED",
+          "seconds": 0.017
+        },
+        {
+          "name": "[2] status=DISABLED",
+          "seconds": 0.021
+        },
+        {
+          "name": "customerCannotReceiveStaffRoleOrCheckerPrivilege()",
+          "seconds": 0.029
+        },
+        {
+          "name": "revokeRoleRemovesOnlyApprovedRoleAndBumpsOnce()",
+          "seconds": 0.041
+        },
+        {
+          "name": "firstLevelCachedUserCannotBypassAuthoritativeVersion()",
+          "seconds": 0.017
+        },
+        {
+          "name": "approvedAssignmentCommitsRoleVersionMetadataAndRevocationWithCaller()",
+          "seconds": 0.035
+        },
+        {
+          "name": "staleVersionAndRetryCannotOverwriteOrRevokeNewSession()",
+          "seconds": 0.05
+        },
+        {
+          "name": "forgedPrincipalAuthoritiesCannotReplaceDatabasePermissions()",
+          "seconds": 0.017
+        },
+        {
+          "name": "absentTargetRejectedWithoutMutatingOtherUsers()",
+          "seconds": 0.022
+        },
+        {
+          "name": "assignmentWriteFailureRestoresApprovalChallengeVersionAndSessions()",
+          "seconds": 0.056
+        },
+        {
+          "name": "duplicatePrivilegeGrantDoesNotIncrementVersion()",
+          "seconds": 0.022
+        },
+        {
+          "name": "sessionRevocationFailureCannotCommitRoleOrApprovalOrAudit()",
+          "seconds": 0.029
+        },
+        {
+          "name": "incompatibleOperationFieldsRejected()",
+          "seconds": 0.009
+        },
+        {
+          "name": "concurrentCheckersCannotApplySameApprovalOrAuditTwice()",
+          "seconds": 0.028
+        },
+        {
+          "name": "grantThenRevokePrivilegeUpdatesMetadataAndVersionWithoutDeletingHistory()",
+          "seconds": 0.035
+        },
+        {
+          "name": "makerCannotApproveOwnRequest()",
+          "seconds": 0.007
+        },
+        {
+          "name": "revokedOpaqueBearerAndCookieDeniedThroughRealHttpAndCannotRefresh()",
+          "seconds": 0.072
+        },
+        {
+          "name": "checkerCannotChangeOwnRoles()",
+          "seconds": 0.009
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest",
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "[1] type=roles",
+          "seconds": 2.328
+        },
+        {
+          "name": "[2] type=limits",
+          "seconds": 2.098
+        },
+        {
+          "name": "[1] type=roles",
+          "seconds": 2.459
+        },
+        {
+          "name": "[2] type=limits",
+          "seconds": 2.388
+        },
+        {
+          "name": "[1] type=roles, mutation=key",
+          "seconds": 0.702
+        },
+        {
+          "name": "[2] type=roles, mutation=payload",
+          "seconds": 0.679
+        },
+        {
+          "name": "[3] type=limits, mutation=key",
+          "seconds": 0.762
+        },
+        {
+          "name": "[4] type=limits, mutation=payload",
+          "seconds": 0.682
+        },
+        {
+          "name": "[1] type=roles, failure=provider",
+          "seconds": 1.273
+        },
+        {
+          "name": "[2] type=limits, failure=provider",
+          "seconds": 1.225
+        },
+        {
+          "name": "[3] type=roles, failure=audit",
+          "seconds": 1.311
+        },
+        {
+          "name": "[4] type=limits, failure=audit",
+          "seconds": 1.254
+        },
+        {
+          "name": "[1] type=roles",
+          "seconds": 1.208
+        },
+        {
+          "name": "[2] type=limits",
+          "seconds": 1.222
+        },
+        {
+          "name": "[1] type=roles, mutation=note",
+          "seconds": 1.113
+        },
+        {
+          "name": "[2] type=roles, mutation=decision",
+          "seconds": 1.122
+        },
+        {
+          "name": "[3] type=roles, mutation=approval",
+          "seconds": 1.552
+        },
+        {
+          "name": "[4] type=roles, mutation=actor",
+          "seconds": 1.114
+        },
+        {
+          "name": "[5] type=roles, mutation=payload",
+          "seconds": 1.166
+        },
+        {
+          "name": "[6] type=limits, mutation=note",
+          "seconds": 1.096
+        },
+        {
+          "name": "[7] type=limits, mutation=decision",
+          "seconds": 1.104
+        },
+        {
+          "name": "[8] type=limits, mutation=approval",
+          "seconds": 1.553
+        },
+        {
+          "name": "[9] type=limits, mutation=actor",
+          "seconds": 1.096
+        },
+        {
+          "name": "[10] type=limits, mutation=payload",
+          "seconds": 1.126
+        },
+        {
+          "name": "[1] type=roles, phase=REQUESTED",
+          "seconds": 0.762
+        },
+        {
+          "name": "[2] type=limits, phase=REQUESTED",
+          "seconds": 0.721
+        },
+        {
+          "name": "[3] type=roles, phase=REJECTED",
+          "seconds": 1.176
+        },
+        {
+          "name": "[4] type=limits, phase=REJECTED",
+          "seconds": 1.253
+        },
+        {
+          "name": "[1] type=roles",
+          "seconds": 1.981
+        },
+        {
+          "name": "[2] type=limits",
+          "seconds": 1.887
+        }
+      ]
+    }
+  ]
+}

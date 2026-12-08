@@ -1,0 +1,67 @@
+{
+  "startedAt": "2026-12-05T14:34:06.980032+00:00",
+  "assertions": [
+    {
+      "id": "Actual precommit JVM death and fresh process",
+      "status": "Pass"
+    },
+    {
+      "id": "No partial money or ledger 1",
+      "status": "Pass"
+    },
+    {
+      "id": "Unknown precommit outcome stays pending",
+      "status": "Pass"
+    },
+    {
+      "id": "No partial money or ledger 1",
+      "status": "Pass"
+    },
+    {
+      "id": "Fresh schedulers quarantine expired direct claim",
+      "status": "Pass"
+    },
+    {
+      "id": "Replay precommit",
+      "status": "Pass"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-05T14:34:23.663652+00:00",
+      "event": "QA_A_HEALTHY",
+      "runtime": {
+        "project": "banking-qa-vp09-7f2239fb",
+        "sourceSha": "46ec2559f8759b62b7a2f58f78bf27cde913edf5",
+        "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+        "ports": {
+          "backendA": 18190,
+          "backendB": 18192,
+          "postgres": 15534,
+          "sms": 18191,
+          "proxy": 18193,
+          "frontend": 5189
+        },
+        "imageId": "sha256:fe91b490ea17ac22e8126c1d6b5a94a836431c8dfdc71cae3840f879523f9d64"
+      }
+    },
+    {
+      "at": "2026-12-05T14:34:24.761340+00:00",
+      "event": "SIGKILL_JVM_BEFORE_T2_COMMIT",
+      "oldPid": 30259,
+      "backendPid": 79
+    },
+    {
+      "at": "2026-12-05T14:34:36.316985+00:00",
+      "event": "JVM_RESTARTED_AFTER_PRECOMMIT_CRASH",
+      "newPid": 30917
+    },
+    {
+      "at": "2026-12-05T14:36:36.655415+00:00",
+      "event": "PRECOMMIT_CRASH_VERIFIED"
+    }
+  ],
+  "status": "Completed",
+  "mode": "precommit-crash",
+  "cleanup": "Task containers stopped; private volume retained"
+}

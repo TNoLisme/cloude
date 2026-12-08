@@ -182,7 +182,7 @@ class ApprovalRequestV6MigrationPostgreSqlIntegrationTest {
 
             assertThat(checkValues(connection, "ck_approval_request_type"))
                     .containsExactlyInAnyOrder(
-                            "LIMIT_CHANGE", "ROLE_CHANGE", "RETENTION_HOLD", "RETENTION_POLICY_CHANGE");
+                            "LIMIT_CHANGE", "ROLE_CHANGE", "RETENTION_HOLD", "RETENTION_POLICY_CHANGE", "ACCOUNT_STATUS_CHANGE");
             assertThat(checkValues(connection, "ck_approval_target_type"))
                     .containsExactlyInAnyOrder(
                             "CUSTOMER", "ACCOUNT", "APP_USER", "DATA_SCOPE", "RETENTION_POLICY");

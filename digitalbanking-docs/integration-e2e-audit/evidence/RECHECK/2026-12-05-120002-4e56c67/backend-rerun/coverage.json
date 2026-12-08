@@ -1,0 +1,35 @@
+{
+  "sourceSha256": "6bcbca7a5a4f5523fdf4a441c814fd67712361300aca2b510984befdf784f29b",
+  "counters": {
+    "INSTRUCTION": {
+      "missed": 7016,
+      "covered": 64520,
+      "percent": 90.192
+    },
+    "BRANCH": {
+      "missed": 1920,
+      "covered": 5416,
+      "percent": 73.828
+    },
+    "LINE": {
+      "missed": 1189,
+      "covered": 11131,
+      "percent": 90.349
+    },
+    "COMPLEXITY": {
+      "missed": 1949,
+      "covered": 4465,
+      "percent": 69.613
+    },
+    "METHOD": {
+      "missed": 224,
+      "covered": 2463,
+      "percent": 91.664
+    },
+    "CLASS": {
+      "missed": 29,
+      "covered": 663,
+      "percent": 95.809
+    }
+  }
+}

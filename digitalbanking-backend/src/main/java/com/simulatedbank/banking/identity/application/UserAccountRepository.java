@@ -1,5 +1,6 @@
 package com.simulatedbank.banking.identity.application;
 
+import com.simulatedbank.banking.common.config.AppProperties.Security.Lockout;
 import java.time.Instant;
 import java.util.Optional;
 
@@ -37,12 +38,8 @@ public interface UserAccountRepository {
 
     Optional<AppUserSnapshot> findById(long userId);
 
-    /**
-     * Tăng `failed_attempt_count` +1 và khóa tài khoản khi đạt ngưỡng — trong MỘT statement
-     * (row lock của UPDATE). Chỉ áp dụng khi `status='ACTIVE'` và lock cũ đã hết hạn;
-     * trả rỗng khi 0 dòng được cập nhật (state đổi giữa chừng → caller re-evaluate).
-     */
-    Optional<FailedAttemptOutcome> recordFailedAttempt(long userId, int maxFailedAttempts, int lockDurationMinutes);
+    /** Records the credential failure and any lock transition atomically for an active account. */
+    Optional<FailedAttemptOutcome> recordFailedAttempt(AuthAttemptRecord failure, Lockout policy);
 
     /** Mở khóa khi `locked_until <= now()` (design/04 §4.1.3: reset counter + status ACTIVE). True nếu unlock thành công. */
     boolean unlockIfLockExpired(long userId);

@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.crypto.CryptoOperationsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:50:23.062Z" hostname="MacBook-Pro-3.local" time="0.024" originalXmlSha256="2e6f9afdfbe502d643218b29890c8670d5d913e45244ecdd8a6c04209902ad00">
+  <testcase name="realOperationalEndpointsDoNotExposeKeysAndBeansWorkTogether()" classname="com.simulatedbank.banking.common.crypto.CryptoOperationsTest" time="0.024" />
+  </testsuite>

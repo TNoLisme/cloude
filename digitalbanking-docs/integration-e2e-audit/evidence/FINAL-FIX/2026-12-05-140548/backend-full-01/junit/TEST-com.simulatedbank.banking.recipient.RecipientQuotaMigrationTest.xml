@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.recipient.RecipientQuotaMigrationTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-05T08:17:04.295Z" hostname="MacBook-Pro-3.local" time="0.695" originalXmlSha256="aa9bb0826951cd21d131e42fed588db563794c39274ae0e89668ed4cfff2a218">
+  <testcase name="v25UpgradeGrantsOnlyQuotaCrudAndPreservesBusinessData()" classname="com.simulatedbank.banking.recipient.RecipientQuotaMigrationTest" time="0.695">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.recipient.RecipientQuotaMigrationTest.v25UpgradeGrantsOnlyQuotaCrudAndPreservesBusinessData(RecipientQuotaMigrationTest.java:35)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  </testsuite>

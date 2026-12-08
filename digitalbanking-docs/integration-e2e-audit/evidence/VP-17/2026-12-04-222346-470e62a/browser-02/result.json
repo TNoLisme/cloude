@@ -1,0 +1,24 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-0228736c",
+    "sourceSha": "470e62a4881f9d3dfd7890d3ece4bda0c65a9598",
+    "image": "banking-audit-group00-backend:c1092cc",
+    "jarSha256": "e7b0e29d772bb97a24991ff5b856186b69eba61ebc40b11f4375794f6f0b73e2",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezoneId": "Asia/Ho_Chi_Minh",
+  "browser": "152.0.7977.82",
+  "status": "FAIL",
+  "phase": "review",
+  "actions": []
+}

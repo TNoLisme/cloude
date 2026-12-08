@@ -1,0 +1,18 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--offline",
+    "--console=plain",
+    "--tests",
+    "*DefaultLimitLifecyclePostgreSqlIntegrationTest",
+    "--tests",
+    "*customer.application.*Test"
+  ],
+  "startedAtUtc": "2026-12-05T07:33:55.353719+00:00",
+  "exitCode": 0,
+  "finishedAtUtc": "2026-12-05T07:34:28.548612+00:00"
+}

@@ -1,0 +1,1358 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--offline",
+    "--console=plain",
+    "--tests",
+    "*TrustedDeviceLifecyclePostgreSqlIntegrationTest",
+    "--tests",
+    "*Fido*Test"
+  ],
+  "startedAtUtc": "2026-12-05T07:43:51.073331+00:00",
+  "exitCode": 0,
+  "finishedAtUtc": "2026-12-05T07:45:40.052854+00:00",
+  "rawLogSha256": "964a505012a2f0302e48d9d193ac52bb9dbf913e8a08306efcfa0130b173f9b6",
+  "counts": {
+    "Pass": 190,
+    "Fail": 0,
+    "Skipped": 0
+  },
+  "total": 190,
+  "suites": 7,
+  "cases": [
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "applicationMustNotDependOnOutboundAdapters",
+      "seconds": 2.133,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "domainMustRemainFrameworkFree",
+      "seconds": 0.009,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "externalModulesMustNotImportAuditInternals",
+      "seconds": 0.206,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "commonMustNotDependOnBusinessModules",
+      "seconds": 0.034,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "domainMustRemainFrameworkFree",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+      "seconds": 0.005,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "modulesMustBeFreeOfCycles",
+      "seconds": 0.252,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerApiMustNotExposeEntitiesOrInternals",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.059,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerMustNotReachCrossModuleInternals",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountApiMustDependOnJdkOrCommonOnly",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.06,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+      "seconds": 0.01,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerApiMustNotCarryTextualPiiFields",
+      "seconds": 0.005,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+      "seconds": 0.012,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.053,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.114,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.027,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.011,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[6] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "rejectsCrossOriginEvenWhenCorrectlySigned()",
+      "seconds": 0.015,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.082,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.013,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.021,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.189,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.138,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[6] <parameters redacted>",
+      "seconds": 0.193,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[7] <parameters redacted>",
+      "seconds": 0.01,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[8] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[9] <parameters redacted>",
+      "seconds": 0.013,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "absentHandleStillBindsAssertionToRequestedUsersCredential()",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.014,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "rejectsDifferentCredentialAndDifferentUserHandle()",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "omittedCrossOriginUsesWebAuthnFalseDefault()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "verifiesSignatureBeforeClassifyingCounterAnomaly()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[6] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[7] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "rejectsTamperingWithEverySignedComponent()",
+      "seconds": 0.005,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "rejectsDifferentChallengeEvenWhenCorrectlySigned()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "zeroCounterDoesNotBypassSignatureVerification()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "rejectsDifferentRpHashEvenWhenCorrectlySigned()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "assertionToStringDoesNotExposeAnyMaterial()",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "rejectsDuplicateClientDataMembersAndTrailingJson()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "rejectsNullsMissingKeyAndInvalidStoredCountersWithoutProviderLeak()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoAssertionVerifierTest",
+      "name": "acceptsEachExplicitlyConfiguredOriginButNotOtherPorts()",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "concurrentReplayHasExactlyOneCommittedAuthentication()",
+      "seconds": 1.573,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "concurrentDistinctChallengesCannotBypassCredentialCounter()",
+      "seconds": 1.124,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "malformedRequestsCannotIssueSession()",
+      "seconds": 0.966,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "mandatoryAuditFailureRollsBackCounterConsumptionAndSession()",
+      "seconds": 0.924,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.924,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.947,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.959,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.87,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.869,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "unsupportedAlgorithmCannotAuthenticateEvenWithMatchingCredentialId()",
+      "seconds": 0.868,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "invalidAttemptsLockAccountAndCannotUsePasswordFallbackToBypassLock()",
+      "seconds": 1.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 4.136,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 4.202,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 4.192,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 4.374,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 4.066,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[6] <parameters redacted>",
+      "seconds": 4.187,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[7] <parameters redacted>",
+      "seconds": 4.213,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.864,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.845,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.865,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.851,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.862,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[6] <parameters redacted>",
+      "seconds": 0.88,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[7] <parameters redacted>",
+      "seconds": 0.891,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[8] <parameters redacted>",
+      "seconds": 0.901,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "[9] <parameters redacted>",
+      "seconds": 0.873,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "zeroCounterAuthenticatorCanAuthenticateAcrossDistinctCeremonies()",
+      "seconds": 0.933,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "validAssertionConsumesChallengeAdvancesCounterAndAuthenticatesRealSession()",
+      "seconds": 0.944,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "foreignUserAndOtpChallengeCannotBeSubstituted()",
+      "seconds": 0.837,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "counterRollbackAndResetAreRejectedWithoutChangingCounter()",
+      "seconds": 0.955,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "expiredAndUnknownChallengesDoNotAuthenticate()",
+      "seconds": 0.865,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "name": "unavailableVerificationDependencyFailsClosedWithoutConsumingChallenge()",
+      "seconds": 0.876,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "mapsProvisionedMaterialAndLifecycleWithoutTreatingMetadataAsProof()",
+      "seconds": 0.026,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "allAdapterMethodsRequireCallerTransaction()",
+      "seconds": 0.01,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "concurrentFailuresNeverExceedMaximumAttempts()",
+      "seconds": 0.038,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "rowLocksRefreshStaleManagedDeviceCeremonyAndUserProjections()",
+      "seconds": 0.043,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "unsignedCounterBoundsAreEnforcedByDatabaseAndZeroRemainsValid()",
+      "seconds": 0.043,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "consumptionRemainsExistingRepositoryConcernAndCannotBeExpiredOrReverified()",
+      "seconds": 0.033,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "legacyDeviceWithCredentialIdentifierDoesNotGainVerificationMaterial()",
+      "seconds": 0.031,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "forwardMigrationPreservesV2RowsWithoutInventingVerificationMaterial()",
+      "seconds": 0.397,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "separateCeremoniesSerializeOnDeviceCounterAcrossInstances()",
+      "seconds": 0.092,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.02,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.018,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.022,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.019,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.023,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "concurrentIndependentAdaptersVerifySameCeremonyOnlyOnce()",
+      "seconds": 0.061,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "maxAttemptsAtomicallyLocksWithoutOverflowOrLaterVerification()",
+      "seconds": 0.027,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "verificationAndCounterAreDurableAcrossIndependentAdaptersAndRollBackTogether()",
+      "seconds": 0.04,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 3.107,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 3.086,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 3.058,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPersistencePostgreSqlIntegrationTest",
+      "name": "createsRandomBoundLoginCeremoniesWithNullableLegacyNonce()",
+      "seconds": 0.027,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "explicitMultipleOriginsAndPortsAreSupported()",
+      "seconds": 0.038,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "testProfileStillCannotEnableHttpOnNonLocalhostHost()",
+      "seconds": 0.015,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "enabledWithoutExplicitConfigurationFailsStartup()",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "productionCannotEnableLocalhostHttpByCombiningDevelopmentProfile()",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[6] <parameters redacted>",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[7] <parameters redacted>",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[8] <parameters redacted>",
+      "seconds": 0.011,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[9] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[10] <parameters redacted>",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[11] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.012,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.009,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[6] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[7] <parameters redacted>",
+      "seconds": 0.006,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[8] <parameters redacted>",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[9] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[10] <parameters redacted>",
+      "seconds": 0.009,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[11] <parameters redacted>",
+      "seconds": 0.01,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[12] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[13] <parameters redacted>",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[14] <parameters redacted>",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[15] <parameters redacted>",
+      "seconds": 0.01,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[16] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[17] <parameters redacted>",
+      "seconds": 0.006,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[18] <parameters redacted>",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[19] <parameters redacted>",
+      "seconds": 0.006,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "disabledByDefaultNeedsNoRpOrOriginsAndCreatesNoVerifier()",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "localhostHttpFailsWithoutExplicitDevelopmentProfile()",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.006,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "disabledFeatureDoesNotValidateUnusedConfiguration()",
+      "seconds": 0.009,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.FidoPropertiesTest",
+      "name": "enabledHttpsConfigurationCreatesExactlyOneRealVerifier()",
+      "seconds": 0.012,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest",
+      "name": "recentMfaIsRequiredAndAuditFailureRollsBackCredentialAndConsumption()",
+      "seconds": 0.293,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest",
+      "name": "wrongOwnerOriginMissingUvAndExpiredCeremoniesFailClosed()",
+      "seconds": 0.177,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest",
+      "name": "realAttestationEnrollsOnceAndOwnerRevocationInvalidatesBoundSessions()",
+      "seconds": 0.206,
+      "status": "Pass",
+      "failureTypes": []
+    }
+  ]
+}

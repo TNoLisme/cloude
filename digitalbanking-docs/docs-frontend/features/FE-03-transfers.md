@@ -131,3 +131,18 @@ Lượt triển khai đã thêm cảnh báo xác minh qua kênh chính thức v�
 QA Vite API mode `5184` kết nối backend `28180` và PostgreSQL fixture. Test chạy FE `AuthApiApp` với API thật qua login/OTP, xác minh người nhận và hiển thị cảnh báo trong review. Rule BE cung cấp kết quả cho UI. Theo quyết định 05/12/2026, đã gỡ LLM cục bộ, SystemOne được kiểm chứng riêng trước khi nối vào API advisory. [Phiếu run-06](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-06.md)
 
 29/11/2026 — form v1 hướng dẫn định dạng Money tại ô số tiền và báo lỗi sau khi rời ô. FET-04 bao gồm thao tác nhập `20000`, thấy lỗi và nút xem lại khóa, sau đó sửa thành số tiền hợp lệ với hai chữ số thập phân. Evidence M5 `2026-11-29-b368888/run-06.md`.
+
+VP-06 bổ sung cho biên nhận v1 thời điểm và số tài khoản nguồn/nhận đã che theo response. Khi BE chưa trả thời điểm terminal, dùng thời điểm tạo và nhãn tương ứng. UI giữ trạng thái server đã xác nhận cả khi đọc lại tài khoản gặp lỗi. [Design CUST-RESULT](../design/screens/CUST-RESULT.md)
+
+## VP-07 ngày 04/12/2026
+
+FET-05/06/07 và E2E-TRF-03/04/05B có kiểm chứng mới trên `audit-E2E@0a41ee5` cộng test/runner VP-07. Chrome API thật đạt 22/22 assertion: step-up 428 → OTP sai/đúng, double click, bỏ response sau commit rồi replay cùng key/body, reload/tab mới/404/GET terminal/đổi actor giữ cảnh báo đúng. PostgreSQL kiểm biên tiền và proof binding, đồng thời 10 request, replay 201/422, TTL/purge. FE kiểm riêng Retry-After, ba retry lỗi/15 phút monotonic và OTP continuation. Không đổi hành vi runtime; chờ review task, giữ gate nghiệm thu M5/HTTPS và audit AUTH VP-18 riêng. [Phiếu VP-07](../../integration-e2e-audit/evidence/VP-07/2026-12-04-182900-0a41ee5/run.md).
+
+## VP-09 · Restart JVM thật ngày04/12/2026
+
+FET-07/E2E-TRF-04C được kiểm qua Chrome/API thật: proxy nhận201 đã commit rồi kill JVM trước khi trảresponse, khởi động JVM mới và replay exact201 cùng intent. Browser hiển thị Unknown; reload không POST và mất reference trong memory. GET thủ công trảCOMPLETED, cờ GAP-09 vẫn giữ do không còn binding live attempt. Chrome10/10 và snapshot PostgreSQL đạt; không đổi mãFE hoặc chốt UI/M5 tổng. [Phiếu VP-09](../../integration-e2e-audit/evidence/VP-09/2026-12-04-191046-3aa2157/run.md). Chờ review tích hợp.
+
+
+## GO-LIVE / FR-025 Should decision
+
+DEC-GOLIVE-006 giữ length/control validation và không log description; bổ sung cảnh báo cạnh input: không nhập password/OTP/CCCD hoặc bí mật. DLP toàn văn hoãn rõ theo quyết định được ủy quyền, không suy cảnh báo thành tự động phát hiện/redact mọi PII.

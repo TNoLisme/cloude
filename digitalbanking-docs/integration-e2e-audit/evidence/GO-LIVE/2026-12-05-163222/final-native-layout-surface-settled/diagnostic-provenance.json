@@ -1,0 +1,7 @@
+{
+  "applicationFrozenRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+  "toolSha256": "59af2fdcf536d37758d8f825a5b72957ee9fc9f9818ce9ad9af033b08e5b5378",
+  "base": "qa/vp30/browser.mjs",
+  "change": "Same business assertions; adds native media-query and enabled-control bounds, unclipped CDP surface capture after finite animation completion and two rendering frames",
+  "applicationChanged": false
+}
