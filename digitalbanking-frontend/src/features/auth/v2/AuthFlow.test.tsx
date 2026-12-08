@@ -17,7 +17,7 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, useLocation } from "react-router-dom";
 import { ConfigProvider, Button } from "antd";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
@@ -251,4 +251,31 @@ describe("auth v2 UI wiring to real session primitives and MSW", () => {
     await login();
     await screen.findByRole("heading", { name: "Phiên kiểm thử" });
   });
+});
+
+// A restored audited route must survive session bootstrap before workspace RBAC runs.
+it("retains the staff role route after session bootstrap", async () => {
+  const auth = v2AuthFixture();
+  auth.user.userType = "STAFF";
+  auth.user.roles = ["ADMIN"];
+  server.use(http.get(base + "/auth/session", () => HttpResponse.json(auth)));
+  const session = createV2Session({ baseUrl: base, onSessionCleared: vi.fn() });
+  instances.push(session);
+  function CurrentRoute() {
+    return <h1>{useLocation().pathname}</h1>;
+  }
+  render(
+    <MemoryRouter initialEntries={["/staff/roles"]}>
+      <V2AuthFlow
+        session={session}
+        staffDashboard
+        pathFor={(path) => path}
+        renderAuthenticated={() => <CurrentRoute />}
+      />
+    </MemoryRouter>,
+  );
+  await screen.findByRole("heading", { name: "/staff/roles" });
+  expect(
+    screen.queryByRole("heading", { name: "/staff/approvals" }),
+  ).toBeNull();
 });

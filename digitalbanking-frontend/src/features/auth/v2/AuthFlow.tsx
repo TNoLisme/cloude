@@ -141,6 +141,7 @@ export function V2AuthFlow({
       /^\/staff\/customers\/[^/]+$/.test(location.pathname) ||
       location.pathname === "/staff/approvals" ||
       /^\/staff\/approvals\/[^/]+$/.test(location.pathname) ||
+      location.pathname === "/staff/roles" ||
       location.pathname === "/staff/risk" ||
       location.pathname === "/staff/advisory" ||
       location.pathname === "/staff/audit" ||

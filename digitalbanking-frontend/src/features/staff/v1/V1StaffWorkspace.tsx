@@ -783,12 +783,7 @@ export function V1StaffWorkspace({
             <AdvisoryAssessmentTracePanel user={user} client={client} />
           )}
           {section === "audit" && mayAudit && (
-            <AuditRead
-              key={location.search}
-              user={user}
-              client={client}
-              ending={ending}
-            />
+            <AuditRead user={user} client={client} ending={ending} />
           )}
           {((section === "customers" && !mayProfile && !mayAccounts) ||
             ((section === "accounts" || section === "transactions") &&

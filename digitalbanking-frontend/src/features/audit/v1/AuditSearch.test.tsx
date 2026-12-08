@@ -324,3 +324,21 @@ it("removes cached result navigation when opening a forbidden detail", async () 
   expect(screen.queryByText(record.action)).toBeNull();
   expect(screen.queryByText(record.recordHash)).toBeNull();
 });
+
+it("restores applied audit filters from the URL on mount", async () => {
+  const reads: URL[] = [];
+  server.use(
+    http.get("http://localhost/api/v1/audit", ({ request }) => {
+      reads.push(new URL(request.url));
+      return HttpResponse.json(page());
+    }),
+  );
+  mount(
+    "/staff/audit?correlationId=synthetic-trace&actorUserId=9007199254740993",
+  );
+  await screen.findByRole("link", { name: "#7001" });
+  expect(reads[0].searchParams.get("correlationId")).toBe("synthetic-trace");
+  expect(
+    (screen.getByLabelText("Correlation ID") as HTMLInputElement).value,
+  ).toBe("synthetic-trace");
+});

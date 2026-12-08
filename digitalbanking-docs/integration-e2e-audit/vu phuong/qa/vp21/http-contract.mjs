@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
@@ -144,7 +145,7 @@ try {
   report.published = { version: runtimeDoc.info.version, openapi: runtimeDoc.openapi,
     diff: describe(operations(runtimeDoc, mode === "after" ? prefix : "")) };
   if (mode === "after") {
-    assert.deepEqual(runtimeDoc, contract);
+    assert(isDeepStrictEqual(runtimeDoc, contract), "Published JSON must match the canonical YAML contract");
     assert.equal(runtimeDoc.servers[0].url, prefix);
     const yamlResponse = await http("/v3/api-docs.yaml");
     assert.equal(yamlResponse.status, 200);
