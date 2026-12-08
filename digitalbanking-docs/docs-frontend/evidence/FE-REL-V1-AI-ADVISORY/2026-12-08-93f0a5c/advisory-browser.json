@@ -1,0 +1,20 @@
+{
+  "sourceSha": "55179a6e6ad9ab7ea8dff290a3b3a554d4aa41f0",
+  "jarSha256": "8a6c55cfb409fabaacb5ec22106bcd2e59afa58d9426c489af3640b5d6c201dd",
+  "advisoryMode": "local rules; SystemOne disabled",
+  "data": "synthetic",
+  "cases": [
+    {
+      "name": "Vite proxy HTTP smoke, purpose and replay conflict",
+      "status": "PASS"
+    },
+    {
+      "name": "Chrome warning, transfer receipt, staff reference filter with RULE_ONLY and COMBINED",
+      "status": "PASS"
+    }
+  ],
+  "logSha256": {
+    "seed.log": "ae34edf99c1cfa39d2639d98f771b76de13b61e6db64b9a4d9e505067b1cc11f",
+    "browser.log": "bcff744ca2e22b533232534254965c9ce93ce6c4161624c150e05b018781779c"
+  }
+}
