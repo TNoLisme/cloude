@@ -25,9 +25,13 @@ import { historyItems } from "../../../mocks/history-fixtures";
 import { limitsFixture } from "../../../mocks/limits-fixtures";
 import { V1CustomerDashboard } from "./V1CustomerDashboard";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+});
 
 it("reviews and submits the integrated M5 form once and shows an authoritative receipt", async () => {
+  vi.stubEnv("VITE_ADVISORY_SCENARIOS", "true");
   localStorage.clear();
   Object.defineProperty(navigator, "locks", {
     configurable: true,

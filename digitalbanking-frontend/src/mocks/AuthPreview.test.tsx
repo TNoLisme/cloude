@@ -72,6 +72,7 @@ it("mounts the actual preview host, clears old cache, restores its fixture on re
   queryClient.setQueryData(["old-user-private-data"], { balance: "123" });
   const first = mount();
   await login("fixture-customer");
+  await waitFor(() => expect(location.pathname).toBe("/customer"));
   await screen.findByRole("heading", { name: "Tổng quan" });
   expect(queryClient.getQueryData(["old-user-private-data"])).toBeUndefined();
   expect(legacySession.getState().token).toBeNull();

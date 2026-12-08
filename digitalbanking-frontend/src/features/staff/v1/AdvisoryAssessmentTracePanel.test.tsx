@@ -120,6 +120,54 @@ function renderWorkspace(
 }
 
 describe("AdvisoryAssessmentTracePanel", () => {
+  it("explains scenarios-v2 classifier score without a rule case as non-contributing", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockImplementation(async (input) =>
+      String(input).includes("/admin/advisory-assessments/101")
+        ? Response.json({
+            ...sampleDetail101,
+            finalStatus: "NO_WARNING",
+            ruleStatus: "NO_WARNING",
+            classifierStatus: "SUCCESS",
+            classifierScore: 0.9,
+            featureVersion: "scenarios-qa-v1",
+            evaluationPhase: "COMBINED",
+            rulePolicySnapshot: {
+              policyVersion: "scenarios-qa-v1",
+              caseCode: "NONE",
+            },
+            explanation: {
+              summaryCode: "SCENARIO_RULE_AND_SYSTEMONE_NO_CASE",
+              ruleEvaluated: true,
+              ruleMatchedReasons: [],
+              classifierParticipated: true,
+              classifierTriggered: true,
+              finalDecisionBasis:
+                "SCENARIO_RULE_NO_CASE_SYSTEMONE_SCORE_ABOVE_THRESHOLD_NON_CONTRIBUTING",
+            },
+            relatedPasses: [],
+          })
+        : Response.json({
+            items: [sampleSummary1],
+            page: {
+              number: 0,
+              size: 20,
+              totalElements: 1,
+              totalPages: 1,
+              first: true,
+              last: true,
+            },
+            asOf: "2026-12-05T10:05:00Z",
+          }),
+    );
+    renderWorkspace("/staff/advisory", fetcher);
+    fireEvent.click(await screen.findByText("#101"));
+    expect(
+      await screen.findByText(
+        /SystemOne vượt ngưỡng nhưng không được phép tự tạo cảnh báo/i,
+      ),
+    ).toBeTruthy();
+  });
+
   it("navigates to advisory trace, renders list, filters, detail, and sibling pass", async () => {
     const fetcher = vi.fn<typeof fetch>().mockImplementation(async (input) => {
       const url = String(input);

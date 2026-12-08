@@ -2,11 +2,13 @@
 
 > **Dự án:** Digital Banking MVP
 > **Tệp:** `digital-banking-v1.yaml`
-> **Phiên bản:** 1.3.0 — bổ sung GAP-02 trên /api/v1 và endpoint advisory trước chuyển tiền
+> **Phiên bản hiện hành:** 1.8.0 — bản review bổ sung scenarios-v2 Rule + SystemOne và capability additive scenarios-v3 cho cảnh báo customer-wide; không thay nghiệm thu MVP
 > **Trạng thái:** Baseline backend bàn giao QA theo DEC-INT-020. Điều kiện cấu hình của từng phương thức Auth ghi bên dưới.
 > **Cập nhật:** 20/11/2026
 
 ## 1. Mục đích
+
+**Cập nhật07/12/2026 — scenarios-v3:** `X-Advisory-Capability: scenarios-v3` giữ C1–C5 và thêm customer-wide `UNUSUAL_TRANSFER_BURST`; response sáu trường với burst `WARNING`, reason riêng, case/question null, không câu hỏi. V2 không đổi. OpenAPI 1.8.0 và generated types đã kiểm tra bằng `api:check`; runtime QA mới/browser/owner review còn mở.
 
 **Cập nhật 04/12/2026:** thêm operation `assessTransferRisk` tại POST /transfer-risk-assessment (operation thứ 32), schema `TransferRiskAssessmentRequest`/`TransferRiskAssessmentResponse` và hai error status 409 `ACCOUNT_INACTIVE`, 503 `SERVICE_UNAVAILABLE`. Đây là bổ sung additive, giữ contract 31 operation cũ; `info.version` tăng lên `1.3.0`. Endpoint advisory thuần đọc, mặc định tắt bằng `app.transfer.advisory.enabled=false`, không tạo intent/idempotency/OTP/transfer/ledger và không ảnh hưởng POST /transfers. Response không có score hay xác suất, chỉ trạng thái và mã lý do allowlist. Request đã đăng nhập dùng bucket advisory riêng (30/phút, chặt hơn quota đọc chung) và không tiêu quota đọc chung.
 

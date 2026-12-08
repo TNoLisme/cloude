@@ -24,9 +24,16 @@ const sourceAccountId = "3001";
 export const advisoryPreviewHandler = http.post(
   "*/api/v1/transfer-risk-assessment",
   async ({ request }) => {
-    const parsed = transferInputSchema.safeParse(
-      await request.json().catch(() => null),
-    );
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== "object") return HttpResponse.error();
+    const data = body as Record<string, unknown>;
+    const parsed = transferInputSchema.safeParse({
+      sourceAccountId: data.sourceAccountId,
+      destination: data.destination,
+      amount: data.amount,
+      currency: data.currency,
+      purposeCategory: data.purposeCategory,
+    });
     if (
       !parsed.success ||
       parsed.data.sourceAccountId !== sourceAccountId ||
@@ -63,11 +70,11 @@ export const advisoryPreviewHandler = http.post(
       );
     const response: Assessment = {
       status: scenario.status,
-      reasons:
-        scenario.status === "WARNING"
-          ? ["NEW_RECIPIENT", "AMOUNT_ABOVE_BASELINE"]
-          : [],
+      reasons: [],
       correlationId: "advisory-preview",
+      caseCode: scenario.status === "WARNING" ? "C1" : null,
+      questionCode: null,
+      reviewRecommended: false,
     };
     return HttpResponse.json(response);
   },

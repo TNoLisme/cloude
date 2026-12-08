@@ -297,6 +297,7 @@ export interface paths {
          * @description CUSTOMER với TRANSFER_CREATE đánh giá nháp chuyển tiền hiện tại trước khi xác nhận. Chỉ nhận sourceAccountId, destination, amount, currency; mọi đặc trưng lịch sử do Backend tự tính từ giao dịch COMPLETED của chính customer và tài khoản nguồn trong cửa sổ gần đây. Không nhận customerId, feature, score hay identity từ client.
          *     Đây là cảnh báo, không phải kết luận gian lận, không phải xác suất và không phải quyết định thanh toán. Không tạo intent, idempotency record, OTP challenge, transfer row, ledger entry hay audit money event; POST /transfers không phụ thuộc kết quả này. Thiếu lịch sử trả INSUFFICIENT_HISTORY, không được hiểu là an toàn. Khi scorer chưa được tích hợp hoặc lỗi, trả UNAVAILABLE thay vì điểm 0.
          *     Endpoint mặc định tắt (app.transfer.advisory.enabled=false); khi tắt, client nhận 404 và luồng chuyển tiền hiện tại không đổi.
+         *     Bản review Extension 1.8.0: `X-Advisory-Capability=scenarios-v1` chọn response scenario năm trường theo rule-only semantics. Chỉ C2/C5 có questionCode. `scenarios-v2` giữ nguyên C1–C5 combined (reasons rỗng). `scenarios-v3` mở rộng tương thích: giữ nguyên C1–C5 và bổ sung cảnh báo chuỗi toàn khách 10 phút (`reasons=[UNUSUAL_TRANSFER_BURST]`, `caseCode=null`, `questionCode=null`). Provider chỉ bổ sung lời nhắc cho WARNING khi SUCCESS đạt threshold DB, không tạo/hạ case hoặc question. Lỗi/timeout giữ kết quả rule. Score/provider text không trả client. Không có header hoặc capability khác giữ response baseline ba trường.
          */
         post: operations["assessTransferRisk"];
         delete?: never;
@@ -1389,7 +1390,7 @@ export interface components {
              * @default true
              */
             includeClassifier: boolean;
-            /** @description Mã nháp opaque phía client để nhóm hai lượt đánh giá của cùng khách hàng. */
+            /** @description Mã nháp opaque phía client để nhóm trace của cùng nháp và liên kết xác định với transfer sau settlement. */
             draftId?: string;
         };
         /** @description Chỉ trạng thái và mã lý do allowlist; không có score, xác suất hay free text từ model. UNAVAILABLE nghĩa là chưa đánh giá được, không phải an toàn. */
@@ -1398,6 +1399,129 @@ export interface components {
             status: "WARNING" | "NO_WARNING" | "INSUFFICIENT_HISTORY" | "UNAVAILABLE";
             reasons: ("NEW_RECIPIENT" | "AMOUNT_ABOVE_BASELINE" | "RECIPIENT_CUMULATIVE_AMOUNT" | "RECIPIENT_HIGH_FREQUENCY" | "UNUSUAL_TRANSFER_BURST")[];
             correlationId: string;
+        };
+        /** @description Response opt-in scenarios-v1. WARNING có case; các trạng thái khác có hai mã null. Chỉ C2/C5 được cấp câu hỏi. Không có score/đáp án. `scenarios-v2` dùng TransferCombinedScenarioAssessmentResponse. */
+        TransferScenarioAssessmentResponse: {
+            /** @constant */
+            status: "WARNING";
+            reasons: string[];
+            correlationId: string;
+            /** @enum {unknown} */
+            caseCode: "C1" | "C3" | "C4";
+            questionCode: null;
+        } | {
+            /** @constant */
+            status: "WARNING";
+            reasons: string[];
+            correlationId: string;
+            /** @constant */
+            caseCode: "C2";
+            /** @constant */
+            questionCode: "SECOND_TRANSFER_ESCALATION";
+        } | {
+            /** @constant */
+            status: "WARNING";
+            reasons: string[];
+            correlationId: string;
+            /** @constant */
+            caseCode: "C5";
+            /** @constant */
+            questionCode: "RECENT_INCOMING_FORWARD";
+        } | {
+            /** @enum {unknown} */
+            status: "NO_WARNING" | "INSUFFICIENT_HISTORY" | "UNAVAILABLE";
+            reasons: string[];
+            correlationId: string;
+            caseCode: null;
+            questionCode: null;
+        };
+        /** @description Opt-in scenarios-v2. Một assessment có rule và SystemOne trong ngân sách. Classifier không tạo/hạ case; reviewRecommended chỉ nâng hướng dẫn cho case rule WARNING khi SUCCESS đạt threshold DB. Lỗi/timeout giữ rule. Không trả score hoặc provider text. Baseline/scenarios-v1 không đổi. */
+        TransferCombinedScenarioAssessmentResponse: {
+            /** @constant */
+            status: "WARNING";
+            reasons: string[];
+            correlationId: string;
+            /** @enum {unknown} */
+            caseCode: "C1" | "C3" | "C4";
+            questionCode: null;
+            reviewRecommended: boolean;
+        } | {
+            /** @constant */
+            status: "WARNING";
+            reasons: string[];
+            correlationId: string;
+            /** @constant */
+            caseCode: "C2";
+            /** @constant */
+            questionCode: "SECOND_TRANSFER_ESCALATION";
+            reviewRecommended: boolean;
+        } | {
+            /** @constant */
+            status: "WARNING";
+            reasons: string[];
+            correlationId: string;
+            /** @constant */
+            caseCode: "C5";
+            /** @constant */
+            questionCode: "RECENT_INCOMING_FORWARD";
+            reviewRecommended: boolean;
+        } | {
+            /** @enum {unknown} */
+            status: "NO_WARNING" | "INSUFFICIENT_HISTORY" | "UNAVAILABLE";
+            reasons: string[];
+            correlationId: string;
+            caseCode: null;
+            questionCode: null;
+            /** @constant */
+            reviewRecommended: false;
+        };
+        /** @description Opt-in scenarios-v3. Giữ nguyên C1–C5 của scenarios-v2 và bổ sung cảnh báo rule toàn khách 10 phút UNUSUAL_TRANSFER_BURST (caseCode=null, questionCode=null, không câu hỏi). SystemOne chỉ bật reviewRecommended khi rule đã WARNING và SUCCESS đạt threshold DB. */
+        TransferScenarioV3AssessmentResponse: {
+            /** @constant */
+            status: "WARNING";
+            reasons: string[];
+            correlationId: string;
+            /** @enum {unknown} */
+            caseCode: "C1" | "C3" | "C4";
+            questionCode: null;
+            reviewRecommended: boolean;
+        } | {
+            /** @constant */
+            status: "WARNING";
+            reasons: string[];
+            correlationId: string;
+            /** @constant */
+            caseCode: "C2";
+            /** @constant */
+            questionCode: "SECOND_TRANSFER_ESCALATION";
+            reviewRecommended: boolean;
+        } | {
+            /** @constant */
+            status: "WARNING";
+            reasons: string[];
+            correlationId: string;
+            /** @constant */
+            caseCode: "C5";
+            /** @constant */
+            questionCode: "RECENT_INCOMING_FORWARD";
+            reviewRecommended: boolean;
+        } | {
+            /** @constant */
+            status: "WARNING";
+            reasons: "UNUSUAL_TRANSFER_BURST"[];
+            correlationId: string;
+            caseCode: null;
+            questionCode: null;
+            reviewRecommended: boolean;
+        } | {
+            /** @enum {unknown} */
+            status: "NO_WARNING" | "INSUFFICIENT_HISTORY" | "UNAVAILABLE";
+            reasons: string[];
+            correlationId: string;
+            caseCode: null;
+            questionCode: null;
+            /** @constant */
+            reviewRecommended: false;
         };
         TransferResponse: {
             reference: components["schemas"]["Reference"];
@@ -2497,6 +2621,8 @@ export interface operations {
                 "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
                 /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
                 "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+                /** @description scenarios-v1 chọn năm trường cũ; scenarios-v2 giữ C1–C5 combined; scenarios-v3 thêm UNUSUAL_TRANSFER_BURST; giá trị khác dùng baseline. */
+                "X-Advisory-Capability"?: string;
             };
             path?: never;
             cookie?: never;
@@ -2515,7 +2641,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TransferRiskAssessmentResponse"];
+                    "application/json": components["schemas"]["TransferRiskAssessmentResponse"] | components["schemas"]["TransferScenarioAssessmentResponse"] | components["schemas"]["TransferCombinedScenarioAssessmentResponse"] | components["schemas"]["TransferScenarioV3AssessmentResponse"];
                 };
             };
             400: components["responses"]["BadRequest"];

@@ -129,6 +129,7 @@ type Options = {
   csrfToken?: string;
   idempotencyKey?: string;
   stepUpChallenge?: string;
+  advisoryCapability?: "scenarios-v1" | "scenarios-v2" | "scenarios-v3";
 };
 export type ApiClient = ReturnType<typeof createApiClient>;
 
@@ -217,6 +218,8 @@ export function createApiClient(config: {
         throw new ApiError("INVALID_REQUEST", emptyMeta());
       headers.set("X-Step-Up-Challenge", options.stepUpChallenge);
     }
+    if (options.advisoryCapability)
+      headers.set("X-Advisory-Capability", options.advisoryCapability);
     const meta = emptyMeta();
     meta.correlationId = headers.get("X-Correlation-ID");
     const requestEpoch = epoch;

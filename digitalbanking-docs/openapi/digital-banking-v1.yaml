@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Digital Banking API
-  version: 1.5.0
+  version: 1.8.0
   summary: Hợp đồng API MVP cho Digital Banking
   description: >-
     Hợp đồng máy đọc được của Digital Banking MVP. Tài liệu ngữ nghĩa và quy tắc
@@ -791,9 +791,26 @@ paths:
 
         Endpoint mặc định tắt (app.transfer.advisory.enabled=false); khi tắt,
         client nhận 404 và luồng chuyển tiền hiện tại không đổi.
+
+        Bản review Extension 1.8.0: `X-Advisory-Capability=scenarios-v1` chọn
+        response scenario năm trường theo rule-only semantics. Chỉ C2/C5 có
+        questionCode. `scenarios-v2` giữ nguyên C1–C5 combined (reasons rỗng).
+        `scenarios-v3` mở rộng tương thích: giữ nguyên C1–C5 và bổ sung cảnh
+        báo chuỗi toàn khách 10 phút (`reasons=[UNUSUAL_TRANSFER_BURST]`,
+        `caseCode=null`, `questionCode=null`). Provider chỉ bổ sung lời nhắc
+        cho WARNING khi SUCCESS đạt threshold DB, không tạo/hạ case hoặc
+        question. Lỗi/timeout giữ kết quả rule. Score/provider text không trả client.
+        Không có header hoặc capability khác giữ response baseline ba trường.
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/CsrfToken'
+        - in: header
+          name: X-Advisory-Capability
+          required: false
+          description: scenarios-v1 chọn năm trường cũ; scenarios-v2 giữ C1–C5 combined; scenarios-v3 thêm UNUSUAL_TRANSFER_BURST; giá trị khác dùng baseline.
+          schema:
+            type: string
+            example: scenarios-v1
       requestBody:
         required: true
         content:
@@ -813,7 +830,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TransferRiskAssessmentResponse'
+                oneOf:
+                  - $ref: '#/components/schemas/TransferRiskAssessmentResponse'
+                  - $ref: '#/components/schemas/TransferScenarioAssessmentResponse'
+                  - $ref: '#/components/schemas/TransferCombinedScenarioAssessmentResponse'
+                  - $ref: '#/components/schemas/TransferScenarioV3AssessmentResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -4137,7 +4158,7 @@ components:
         draftId:
           type: string
           pattern: '^[A-Za-z0-9._:-]{1,64}$'
-          description: Mã nháp opaque phía client để nhóm hai lượt đánh giá của cùng khách hàng.
+          description: Mã nháp opaque phía client để nhóm trace của cùng nháp và liên kết xác định với transfer sau settlement.
     TransferRiskAssessmentResponse:
       type: object
       additionalProperties: false
@@ -4157,6 +4178,266 @@ components:
             enum: [NEW_RECIPIENT, AMOUNT_ABOVE_BASELINE, RECIPIENT_CUMULATIVE_AMOUNT, RECIPIENT_HIGH_FREQUENCY, UNUSUAL_TRANSFER_BURST]
         correlationId:
           type: string
+    TransferScenarioAssessmentResponse:
+      description: >-
+        Response opt-in scenarios-v1. WARNING có case; các trạng thái khác
+        có hai mã null. Chỉ C2/C5 được cấp câu hỏi. Không có score/đáp án.
+        `scenarios-v2` dùng TransferCombinedScenarioAssessmentResponse.
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [status, reasons, correlationId, caseCode, questionCode]
+          properties:
+            status:
+              const: WARNING
+            reasons:
+              type: array
+              maxItems: 0
+              items:
+                type: string
+            correlationId:
+              type: string
+            caseCode:
+              enum: [C1, C3, C4]
+            questionCode:
+              type: 'null'
+        - type: object
+          additionalProperties: false
+          required: [status, reasons, correlationId, caseCode, questionCode]
+          properties:
+            status:
+              const: WARNING
+            reasons:
+              type: array
+              maxItems: 0
+              items:
+                type: string
+            correlationId:
+              type: string
+            caseCode:
+              const: C2
+            questionCode:
+              const: SECOND_TRANSFER_ESCALATION
+        - type: object
+          additionalProperties: false
+          required: [status, reasons, correlationId, caseCode, questionCode]
+          properties:
+            status:
+              const: WARNING
+            reasons:
+              type: array
+              maxItems: 0
+              items:
+                type: string
+            correlationId:
+              type: string
+            caseCode:
+              const: C5
+            questionCode:
+              const: RECENT_INCOMING_FORWARD
+        - type: object
+          additionalProperties: false
+          required: [status, reasons, correlationId, caseCode, questionCode]
+          properties:
+            status:
+              enum: [NO_WARNING, INSUFFICIENT_HISTORY, UNAVAILABLE]
+            reasons:
+              type: array
+              maxItems: 0
+              items:
+                type: string
+            correlationId:
+              type: string
+            caseCode:
+              type: 'null'
+            questionCode:
+              type: 'null'
+    TransferCombinedScenarioAssessmentResponse:
+      description: >-
+        Opt-in scenarios-v2. Một assessment có rule và SystemOne trong ngân sách.
+        Classifier không tạo/hạ case; reviewRecommended chỉ nâng hướng dẫn cho
+        case rule WARNING khi SUCCESS đạt threshold DB. Lỗi/timeout giữ rule.
+        Không trả score hoặc provider text. Baseline/scenarios-v1 không đổi.
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [status, reasons, correlationId, caseCode, questionCode, reviewRecommended]
+          properties:
+            status:
+              const: WARNING
+            reasons:
+              type: array
+              maxItems: 0
+              items:
+                type: string
+            correlationId:
+              type: string
+            caseCode:
+              enum: [C1, C3, C4]
+            questionCode:
+              type: 'null'
+            reviewRecommended:
+              type: boolean
+        - type: object
+          additionalProperties: false
+          required: [status, reasons, correlationId, caseCode, questionCode, reviewRecommended]
+          properties:
+            status:
+              const: WARNING
+            reasons:
+              type: array
+              maxItems: 0
+              items:
+                type: string
+            correlationId:
+              type: string
+            caseCode:
+              const: C2
+            questionCode:
+              const: SECOND_TRANSFER_ESCALATION
+            reviewRecommended:
+              type: boolean
+        - type: object
+          additionalProperties: false
+          required: [status, reasons, correlationId, caseCode, questionCode, reviewRecommended]
+          properties:
+            status:
+              const: WARNING
+            reasons:
+              type: array
+              maxItems: 0
+              items:
+                type: string
+            correlationId:
+              type: string
+            caseCode:
+              const: C5
+            questionCode:
+              const: RECENT_INCOMING_FORWARD
+            reviewRecommended:
+              type: boolean
+        - type: object
+          additionalProperties: false
+          required: [status, reasons, correlationId, caseCode, questionCode, reviewRecommended]
+          properties:
+            status:
+              enum: [NO_WARNING, INSUFFICIENT_HISTORY, UNAVAILABLE]
+            reasons:
+              type: array
+              maxItems: 0
+              items:
+                type: string
+            correlationId:
+              type: string
+            caseCode:
+              type: 'null'
+            questionCode:
+              type: 'null'
+            reviewRecommended:
+              const: false
+    TransferScenarioV3AssessmentResponse:
+      description: >-
+        Opt-in scenarios-v3. Giữ nguyên C1–C5 của scenarios-v2 và bổ sung
+        cảnh báo rule toàn khách 10 phút UNUSUAL_TRANSFER_BURST (caseCode=null,
+        questionCode=null, không câu hỏi). SystemOne chỉ bật reviewRecommended
+        khi rule đã WARNING và SUCCESS đạt threshold DB.
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [status, reasons, correlationId, caseCode, questionCode, reviewRecommended]
+          properties:
+            status:
+              const: WARNING
+            reasons:
+              type: array
+              maxItems: 0
+              items:
+                type: string
+            correlationId:
+              type: string
+            caseCode:
+              enum: [C1, C3, C4]
+            questionCode:
+              type: 'null'
+            reviewRecommended:
+              type: boolean
+        - type: object
+          additionalProperties: false
+          required: [status, reasons, correlationId, caseCode, questionCode, reviewRecommended]
+          properties:
+            status:
+              const: WARNING
+            reasons:
+              type: array
+              maxItems: 0
+              items:
+                type: string
+            correlationId:
+              type: string
+            caseCode:
+              const: C2
+            questionCode:
+              const: SECOND_TRANSFER_ESCALATION
+            reviewRecommended:
+              type: boolean
+        - type: object
+          additionalProperties: false
+          required: [status, reasons, correlationId, caseCode, questionCode, reviewRecommended]
+          properties:
+            status:
+              const: WARNING
+            reasons:
+              type: array
+              maxItems: 0
+              items:
+                type: string
+            correlationId:
+              type: string
+            caseCode:
+              const: C5
+            questionCode:
+              const: RECENT_INCOMING_FORWARD
+            reviewRecommended:
+              type: boolean
+        - type: object
+          additionalProperties: false
+          required: [status, reasons, correlationId, caseCode, questionCode, reviewRecommended]
+          properties:
+            status:
+              const: WARNING
+            reasons:
+              type: array
+              minItems: 1
+              maxItems: 1
+              items:
+                const: UNUSUAL_TRANSFER_BURST
+            correlationId:
+              type: string
+            caseCode:
+              type: 'null'
+            questionCode:
+              type: 'null'
+            reviewRecommended:
+              type: boolean
+        - type: object
+          additionalProperties: false
+          required: [status, reasons, correlationId, caseCode, questionCode, reviewRecommended]
+          properties:
+            status:
+              enum: [NO_WARNING, INSUFFICIENT_HISTORY, UNAVAILABLE]
+            reasons:
+              type: array
+              maxItems: 0
+              items:
+                type: string
+            correlationId:
+              type: string
+            caseCode:
+              type: 'null'
+            questionCode:
+              type: 'null'
+            reviewRecommended:
+              const: false
     TransferResponse:
       type: object
       required:

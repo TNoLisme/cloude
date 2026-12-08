@@ -31,6 +31,16 @@ const basisDescriptions: Record<string, string> = {
     "Rule không cảnh báo nhưng điểm SystemOne đạt hoặc vượt ngưỡng policy đang hiệu lực (kết hợp OR).",
   NEITHER_RULE_NOR_SYSTEMONE_TRIGGERED:
     "Rule không kích hoạt và SystemOne trả kết quả hợp lệ dưới ngưỡng.",
+  SCENARIO_RULE_AND_SYSTEMONE_NO_CASE:
+    "Scenarios-v2 không chọn case Rule; điểm SystemOne chỉ được ghi nhận để đối chiếu, không tự tạo cảnh báo.",
+  SCENARIO_RULE_NO_CASE_SYSTEMONE_SCORE_ABOVE_THRESHOLD_NON_CONTRIBUTING:
+    "Scenarios-v2 không chọn case Rule; SystemOne vượt ngưỡng nhưng không được phép tự tạo cảnh báo.",
+  SCENARIO_RULE_NO_CASE_SYSTEMONE_BELOW_THRESHOLD:
+    "Scenarios-v2 không chọn case Rule và SystemOne dưới ngưỡng.",
+  SCENARIO_RULE_WARNING_SYSTEMONE_CROSS_CHECKED:
+    "Case Rule đã cảnh báo; SystemOne đạt ngưỡng và chỉ bổ sung lời nhắc xác minh.",
+  SCENARIO_RULE_WARNING_SYSTEMONE_NOT_TRIGGERED:
+    "Case Rule đã cảnh báo; SystemOne không bổ sung tín hiệu, cảnh báo Rule vẫn được giữ.",
 };
 
 function Problem({ error, retry }: { error: unknown; retry: () => void }) {
@@ -221,8 +231,8 @@ export function AdvisoryAssessmentTracePanel({
               }
               options={[
                 { value: "ALL", label: "Tất cả" },
-                { value: "RULE_ONLY", label: "RULE_ONLY (Lượt 1)" },
-                { value: "COMBINED", label: "COMBINED (Lượt 2)" },
+                { value: "RULE_ONLY", label: "RULE_ONLY (lượt độc lập)" },
+                { value: "COMBINED", label: "COMBINED (Rule + SystemOne)" },
               ]}
             />
           </div>
@@ -491,7 +501,7 @@ export function AdvisoryAssessmentTracePanel({
                         {detail.data.transferReference}
                       </Link>
                     ) : (
-                      "Chưa có giao dịch liên kết (nháp chưa xác nhận hoặc bị bỏ dở)"
+                      "Chưa có giao dịch liên kết (nháp chưa xác nhận, liên kết đang ghi hoặc bị mất)"
                     ),
                   },
                   {

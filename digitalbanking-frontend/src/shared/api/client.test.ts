@@ -19,6 +19,41 @@ const baseUrl = "http://localhost/api/v2";
 afterEach(() => vi.useRealTimers());
 
 describe("shared transport primitives (fetch doubles, no business handlers)", () => {
+  it("preserves step-up validation and advisory capability together", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(Response.json({}));
+    const client = createApiClient({
+      baseUrl,
+      fetch: fetcher,
+      getCsrfToken: () => "fixture-csrf",
+    });
+    const challenge = "11111111-2222-4333-8444-555555555555";
+    await client.request("/fixture", {
+      method: "POST",
+      stepUpChallenge: challenge,
+      advisoryCapability: "scenarios-v3",
+      idempotencyKey: "fixture-key",
+    });
+    const headers = new Headers(fetcher.mock.calls[0][1]?.headers);
+    expect(headers.get("X-Step-Up-Challenge")).toBe(challenge);
+    expect(headers.get("X-Advisory-Capability")).toBe("scenarios-v3");
+    expect(headers.get("X-CSRF-Token")).toBe("fixture-csrf");
+    expect(headers.get("Idempotency-Key")).toBe("fixture-key");
+    await expect(
+      client.request("/fixture", {
+        stepUpChallenge: challenge,
+        advisoryCapability: "scenarios-v3",
+      }),
+    ).rejects.toMatchObject({ code: "INVALID_REQUEST" });
+    await expect(
+      client.request("/fixture", {
+        method: "POST",
+        stepUpChallenge: "invalid",
+        advisoryCapability: "scenarios-v3",
+      }),
+    ).rejects.toMatchObject({ code: "INVALID_REQUEST" });
+    expect(fetcher).toHaveBeenCalledOnce();
+    client.dispose();
+  });
   it("notifies the staff host on a valid 403 without treating it as session expiry", async () => {
     const onForbidden = vi.fn();
     const onSessionExpired = vi.fn();

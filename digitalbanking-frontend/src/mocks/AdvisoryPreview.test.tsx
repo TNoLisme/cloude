@@ -56,11 +56,11 @@ function stubAdvisoryFetch() {
     return new Response(
       JSON.stringify({
         status,
-        reasons:
-          status === "WARNING"
-            ? ["NEW_RECIPIENT", "AMOUNT_ABOVE_BASELINE"]
-            : [],
+        reasons: [],
         correlationId: "advisory-preview",
+        caseCode: status === "WARNING" ? "C1" : null,
+        questionCode: null,
+        reviewRecommended: false,
       }),
       { status: 200, headers: { "Content-Type": "application/json" } },
     );
@@ -88,7 +88,7 @@ it("renders a warning from the v1 mock and simulates confirmation locally", asyn
   const fetcher = stubAdvisoryFetch();
   try {
     render(<AdvisoryPreview />);
-    expect(await screen.findByText(/tự xưng là ngân hàng/i)).toBeTruthy();
+    expect(await screen.findByText(/đối chiếu tên/i)).toBeTruthy();
     fireEvent.click(
       screen.getByRole("button", { name: "Xác nhận chuyển tiền" }),
     );
@@ -98,7 +98,6 @@ it("renders a warning from the v1 mock and simulates confirmation locally", asyn
       ),
     ).toBeTruthy();
     expect(fetcher.mock.calls.map(([url]) => url)).toEqual([
-      "/api/v1/transfer-risk-assessment",
       "/api/v1/transfer-risk-assessment",
     ]);
   } finally {
@@ -111,9 +110,9 @@ it("shows a neutral no-warning note that does not claim the transfer is safe", a
   const view = renderWithScenario("3005");
   try {
     expect(
-      await screen.findByText(/không đảm bảo giao dịch an toàn/i),
+      await screen.findByText(/chưa ghi nhận dấu hiệu cần cảnh báo/i),
     ).toBeTruthy();
-    expect(screen.queryByText(/tự xưng là ngân hàng/i)).toBeNull();
+    expect(screen.queryByText(/đối chiếu tên/i)).toBeNull();
   } finally {
     view.close();
   }
@@ -123,7 +122,7 @@ it("shows cannot-assess on a server error instead of a green state", async () =>
   const view = renderWithScenario("3006");
   try {
     expect(
-      await screen.findByText(/không thể đánh giá giao dịch lúc này/i),
+      await screen.findByText(/hiện chưa thể đánh giá giao dịch/i),
     ).toBeTruthy();
     expect(screen.queryByText(/không đảm bảo giao dịch an toàn/i)).toBeNull();
   } finally {
