@@ -2,7 +2,7 @@ name: CD
 
 on:
   push:
-    branches: [main]
+    branches: [main, audit-E2E]
   workflow_dispatch:
     inputs:
       deploy_frontend:
