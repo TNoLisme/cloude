@@ -219,7 +219,7 @@ try {
     assert.equal(reloaded.status(), 200);
     await actor.page.getByRole("link", { name: "Tra cứu giao dịch" }).click();
     await actor.page.getByLabel("Mã giao dịch", { exact: true }).fill(transfer.reference);
-    const [looked] = await Promise.all([waitGet(actor.page, "/transfers/" + transfer.reference),
+    const [looked] = await Promise.all([waitGet(actor.page, "/transactions/" + transfer.reference),
       actor.page.getByRole("button", { name: "Xem giao dịch", exact: true }).click()]);
     assert.equal(looked.status(), 200);
     const result = await looked.json();
@@ -229,7 +229,7 @@ try {
     await actor.page.getByText(transfer.reference, { exact: true }).waitFor();
     observe(200, role + " browser account and transfer", looked, { reference: transfer.reference, masked: true });
     if (role === "operations") await screenshot(actor.page, "05-staff-transfer");
-    await open(actor, "/staff/transactions/" + missingReference, "/transfers/" + missingReference, 404);
+    await open(actor, "/staff/transactions/" + missingReference, "/transactions/" + missingReference, 404);
     await read(actor, "/transactions?customerId=" + aProfile.customerId + "&size=20", 200);
     await read(actor, "/transactions/" + transfer.reference, 200);
   }

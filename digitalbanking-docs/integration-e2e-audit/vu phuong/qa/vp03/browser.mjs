@@ -160,7 +160,7 @@ async function getAccount(page, suffix) {
 
 async function openHistory(page, reference, direction, screenshot) {
   const history = await clickFor(page, "GET", "/transactions",
-    page.getByRole("link", { name: "Lịch sử giao dịch", exact: true }));
+    page.getByRole("navigation", { name: "Điều hướng khách hàng", exact: true }).getByRole("link", { name: "Lịch sử giao dịch", exact: true }));
   const rows = (await history.json()).items ?? [];
   const index = rows.findIndex((entry) => entry.reference === reference);
   const match = rows[index];
