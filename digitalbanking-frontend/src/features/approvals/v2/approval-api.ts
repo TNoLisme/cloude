@@ -7,13 +7,8 @@ const instant = z.iso.datetime({ offset: true });
 const actor = z.object({ userId: id, displayName: z.string() });
 const summary = z.object({
   approvalId: id,
-  requestType: z.enum([
-    "LIMIT_CHANGE",
-    "ROLE_CHANGE",
-    "RETENTION_HOLD",
-    "ACCOUNT_STATUS_CHANGE",
-  ]),
-  targetType: z.enum(["CUSTOMER", "ACCOUNT", "APP_USER", "DATA_SCOPE"]),
+  requestType: z.enum(["LIMIT_CHANGE", "ROLE_CHANGE"]),
+  targetType: z.enum(["CUSTOMER", "ACCOUNT", "APP_USER"]),
   targetId: z.string(),
   status: z.enum(["PENDING", "APPROVED", "REJECTED", "APPLIED", "CANCELLED"]),
   maker: actor,
@@ -25,7 +20,6 @@ const summary = z.object({
   correlationId: z.string(),
 });
 const page = z.object({
-  items: z.array(summary),
   page: z.object({
     number: z.number().int().nonnegative(),
     size: z.number().int().min(1).max(100),
@@ -40,6 +34,7 @@ const detail = summary.extend({
   payload: z.record(z.string(), z.unknown()),
   result: z.record(z.string(), z.unknown()).optional(),
 });
+export { summary as approvalSummarySchema, detail as approvalDetailSchema };
 async function read<T>(
   client: ApiClient,
   path: string,
@@ -53,33 +48,55 @@ async function read<T>(
     throw new ApiError("INVALID_RESPONSE", response);
   return parsed.data;
 }
-export const approvalApi = {
-  list: (
-    client: ApiClient,
-    filters: {
-      page: number;
-      size?: number;
-      requestType?:
-        | "LIMIT_CHANGE"
-        | "ROLE_CHANGE"
-        | "RETENTION_HOLD"
-        | "ACCOUNT_STATUS_CHANGE";
-      status?: z.infer<typeof summary>["status"];
+const v1Summary = summary.extend({
+  requestType: z.enum([
+    "LIMIT_CHANGE",
+    "ROLE_CHANGE",
+    "ACCOUNT_STATUS_CHANGE",
+    "RETENTION_HOLD",
+  ]),
+  targetType: z.enum(["CUSTOMER", "ACCOUNT", "APP_USER", "DATA_SCOPE"]),
+});
+const v1Detail = v1Summary.extend({
+  payload: detail.shape.payload,
+  result: detail.shape.result,
+});
+function createApprovalReader<S, D>(
+  row: z.ZodType<S>,
+  detailSchema: z.ZodType<D>,
+) {
+  const pageSchema = page.extend({ items: z.array(row) });
+  return {
+    list: (
+      client: ApiClient,
+      filters: {
+        page: number;
+        size?: number;
+        requestType?: "LIMIT_CHANGE" | "ROLE_CHANGE";
+        status?: z.infer<typeof summary>["status"];
+      },
+      signal: AbortSignal,
+    ) => {
+      if (!Number.isInteger(filters.page) || filters.page < 0)
+        throw new TypeError("Invalid page");
+      const query = new URLSearchParams({
+        page: String(filters.page),
+        size: String(filters.size ?? 20),
+      });
+      if (filters.requestType) query.set("requestType", filters.requestType);
+      if (filters.status) query.set("status", filters.status);
+      return read(client, "/admin/approvals", pageSchema, signal, query);
     },
-    signal: AbortSignal,
-  ) => {
-    if (!Number.isInteger(filters.page) || filters.page < 0)
-      throw new TypeError("Invalid page");
-    const query = new URLSearchParams({
-      page: String(filters.page),
-      size: String(filters.size ?? 20),
-    });
-    if (filters.requestType) query.set("requestType", filters.requestType);
-    if (filters.status) query.set("status", filters.status);
-    return read(client, "/admin/approvals", page, signal, query);
-  },
-  detail: (client: ApiClient, approvalId: string, signal: AbortSignal) => {
-    if (!isApiId(approvalId)) throw new TypeError("Invalid approval ID");
-    return read(client, `/admin/approvals/${approvalId}`, detail, signal);
-  },
-};
+    detail: (client: ApiClient, approvalId: string, signal: AbortSignal) => {
+      if (!isApiId(approvalId)) throw new TypeError("Invalid approval ID");
+      return read(
+        client,
+        `/admin/approvals/${approvalId}`,
+        detailSchema,
+        signal,
+      );
+    },
+  };
+}
+export const approvalApi = createApprovalReader(summary, detail);
+export const v1ApprovalApi = createApprovalReader(v1Summary, v1Detail);

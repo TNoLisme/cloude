@@ -23,6 +23,8 @@ FR-023–024/027–030/039–040, UC-008–009, AC-014–016/023–024. Contract
 
 ## 3. Màn hình và điều hướng
 
+Trang chủ v1 bổ sung thẻ giao dịch gần đây theo quyết định ngày 29/11/2026. Dùng `listTransactions`, page 0/size 5/status COMPLETED và accountId hiện hành. Đổi chiều bằng dấu hỏi từ DEBIT sang CREDIT, giữ một thẻ duy nhất. Link dòng mở trang chi tiết hiện có, link cuối thẻ mở lịch sử. [Kiểm chứng Home UI](../evidence/FE-02-01-HOME-UI/2026-11-29-c1092cc/run-01.md).
+
 CUST-HISTORY, CUST-TX và STAFF-TX theo route map. Customer scope theo session. Staff filter customer/account chỉ khi được quyền. Row link tới detail reference, route state giữ filter khi quay lại.
 
 ### Design UI của màn hình
@@ -92,6 +94,15 @@ Theo yêu cầu người phụ trách FE ngày 18/11 và tiếp tục ngày 19/1
 
 Vùng Giao dịch gần đây trên CUST-HOME đọc GET `/transactions` page0/size5/status=COMPLETED, hiển thị counterparty masked theo response, Money và thời điểm; có link chi tiết và Xem lịch sử. Loading/empty/error/retry độc lập với tài khoản. Đây là demo mock theo FE-04, không thay quyết định về UI cuối hoặc chứng minh server. [[digitalbanking-docs/docs-frontend/evidence/FE-04-01-MOCK/2026-11-18-b9ba604/run-01.md]].
 
-## VP-14 ngày 04/12/2026
+### P1 — Staff tra cứu / 03/12/2026
 
-VP-14 nối staff tra cứu chính xác theo reference bằng getTransfer, giữ riêng customer list/detail theo getTransaction và listTransactions. Browser kiểm history size 20, mốc ngày UTC, back/reload và chiều hai phía. [Phiếu VP-14](../../integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).
+Shell v1 thêm `/staff/transactions`, `/:reference`, `/staff/accounts` và `/:accountId`. Operations/Admin/Auditor theo policy tập trung `canReadStaffTransactions`/`canReadStaffCustomerAccounts`; customer hoặc snapshot trộn role CUSTOMER bị chặn trước request. GET dùng cùng client phiên staff, query key có prefix `staff-v1`, user, roles, filter/ID; signal hủy request và cache xóa qua host hiện hành. Auth allowlist chỉ mở các route mới trong host v1.
+
+Danh sách giao dịch lọc customerId/accountId/status/direction/from/to/minAmount/maxAmount, page 0-based, size 20 và thứ tự mặc định server; direction cần accountId. Mốc thời gian nhập ISO có múi giờ, từ inclusive/đến exclusive. Money so sánh bằng BigInt. ID/reference và filter an toàn giữ trong URL; đổi filter reset page 0, link detail/back giữ filter. Reference nhập trực tiếp gọi getTransaction; chi tiết có số tiền/status/direction/tài khoản che/time/correlation. Không có mutation. Các trường masked lấy từ response. Account detail dùng projection v1 owner.customerId/status, không yêu cầu fullName.
+
+Kiểm chứng và phần còn mở tại [run-01](../evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/run-01.md). Chưa nghiệm thu API/browser thật hoặc duyệt UI.
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+History list chuyển sang native semantic table với time/counterparty+masked account+reference/direction/Money/status, scroll trong region có tên và focus. Filter/page/URL/UTC/query giữ nguyên. Form danh sách không làm lộ PII hoặc thêm endpoint. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].

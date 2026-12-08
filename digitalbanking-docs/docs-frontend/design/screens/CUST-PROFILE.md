@@ -1,5 +1,7 @@
 # CUST-PROFILE — Hồ sơ cá nhân
 
+> Trong bản FE-REL-V1-AUDIT-14, panel CCCD self chỉ hiển thị trạng thái chưa lưu hoặc giá trị masked. Form nhập thay thế cần recent MFA và xóa giá trị khỏi form trước khi gửi.
+
 > Cập nhật FE-02-01 18/11: preview riêng `/customer/profile?customerPreview=v2` gọi mock getMyProfile; `CustomerProfilePanel` dùng fullName, phoneMasked/emailMasked, status, createdAt; null/thiếu hiển thị “Chưa có thông tin”. Loading/error/retry có trong preview; không suy ra PIN. [[digitalbanking-docs/docs-frontend/evidence/FE-02-01/2026-11-18-b9ba604/run-02.md]].
 
 | Thuộc tính | Giá trị |
@@ -76,7 +78,9 @@ Runtime v1 mở `/customer/profile`, gọi GET `/api/v1/customers/me`, tái dùn
 
 Sau sửa `INT-10`, Playwright browser E2E đã kiểm chứng `/customer/profile` (masked phone, reload khôi phục phiên `GET /api/v1/auth/session` + logout 204) kèm screenshot `m2-customer-profile.png`, và người phụ trách FE đã chốt UI M2 ngày 25/11/2026. [[digitalbanking-docs/docs-frontend/evidence/FE-BE-INT-10/2026-11-24-ce0d36e/run-01.md]].
 
+30/11/2026 — phụ đề v1 đổi thành “Thông tin cá nhân của bạn.” theo yêu cầu dùng câu chữ cho người dùng thực tế; khả năng chỉ đọc và schema không đổi. [Phiếu chỉnh UI/copy](../../evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-01.md).
 
-## GO-LIVE / NationalIdPanel
 
-Security tools Customer có nút “CCCD của tôi”, modal masked nullable và password input numeric12digits. Chỉ masked được render sau save; raw input bị xóa trước POST, close và owner/session change. Busy khóa submit/close; kết quả trả focus input. Lỗi transport không retry, cho tải lại masked để đối chiếu. Modal/inline alert dùng Ant Design hiện hữu; không hiển thị dữ liệu định danh trong toast/log/storage. Source: src/features/auth/v1/NationalIdPanel.tsx. Không áp dụng staff profile hoặc KYC.
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+CustomerProfilePanel giữ dữ liệu masked và null labels; không đổi API hoặc quyền. Kế thừa shell trắng/sidebar240, card16px, controls48 và text trong authenticated theme. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.

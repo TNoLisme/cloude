@@ -1,0 +1,171 @@
+.page {
+  max-width: 1104px;
+  margin: 0 auto;
+}
+.page :global(.form-panel) {
+  width: 100%;
+  max-width: 760px;
+  margin: 24px auto;
+}
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.field > label {
+  padding-top: 0;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.field :global(.ant-form-item) {
+  margin: 0;
+}
+.field :global(.ant-select) {
+  width: 100%;
+}
+.field :global(.ant-input[readonly]) {
+  background: var(--color-background);
+  color: var(--color-text);
+}
+.fieldHelp {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin: 6px 0;
+}
+.fieldError {
+  color: var(--color-error);
+  margin-top: 6px;
+}
+.submit {
+  margin-left: 0;
+  margin-top: 26px;
+}
+.editor[hidden] {
+  display: none;
+}
+.recipientArea {
+  margin: -8px 0 28px;
+}
+.recipientBox {
+  padding: 16px 20px;
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-background);
+  overflow-wrap: anywhere;
+}
+.recipientBox > span:first-child {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+.recipientBox strong {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+.verified {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-success);
+  font-size: 13px;
+}
+.steps {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  gap: 24px;
+  margin: 32px 0;
+}
+.steps li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+.steps li > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e3e9f1;
+}
+.steps li[aria-current="step"] {
+  color: var(--color-heading);
+  font-weight: 600;
+}
+.steps li[aria-current="step"] > span {
+  color: white;
+  background: var(--color-primary);
+}
+.reviewAmount {
+  text-align: center;
+  color: var(--color-heading);
+  font-size: 36px;
+  font-weight: 700;
+  margin: 8px 0 32px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.reviewActions {
+  display: flex;
+  gap: 24px;
+  margin-top: 32px;
+}
+.reviewActions > button:last-child {
+  flex: 1;
+}
+.page [data-transfer-step="challenge"] :global(.ant-input) {
+  margin: 12px 0 24px;
+}
+.page [data-transfer-step="challenge"] :global(.ant-btn) {
+  margin: 8px 12px 8px 0;
+}
+.page [data-transfer-step="unknown"] :global(.ant-btn) {
+  margin: 20px 12px 0 0;
+}
+@media (max-width: 767px) {
+  .steps {
+    gap: 10px;
+  }
+  .steps li {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .steps li > span {
+    flex-basis: 24px;
+    height: 24px;
+  }
+  .reviewAmount {
+    font-size: 28px;
+  }
+  .reviewActions {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+.submit :global(.ant-btn) {
+  min-height: 46px;
+}
+@media (max-width: 900px) {
+  .field {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  .field > label {
+    padding: 0;
+  }
+  .submit {
+    margin-left: 0;
+  }
+}

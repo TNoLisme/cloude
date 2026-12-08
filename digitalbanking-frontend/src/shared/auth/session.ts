@@ -1,4 +1,3 @@
-import { assertCredential, deviceHint, nativeAvailable } from "./webauthn";
 import { ApiError, createApiClient, type ApiResponse } from "../api/client";
 import {
   authSchema,
@@ -16,6 +15,8 @@ import {
   type V1ChallengeResponse,
 } from "./v1-contracts";
 import type { SessionSync } from "./session-sync";
+import { assertCredential, deviceHint, nativeAvailable } from "./webauthn";
+import { browserSessionCoordinator } from "./session-coordination";
 
 export type SessionChallenge = ChallengeResponse | V1ChallengeResponse;
 
@@ -35,11 +36,6 @@ const blank = (phase: State["phase"]): State => ({
   auth: null,
   challenge: null,
 });
-
-function expiryMicros(instant: string) {
-  const microseconds = instant.match(/\.\d{3}(\d{1,3})/)?.[1] ?? "";
-  return Date.parse(instant) * 1_000 + Number(microseconds.padEnd(3, "0"));
-}
 
 /** Memory session primitives; the preview host owns query/router integration. */
 type SessionConfig = {
@@ -63,10 +59,13 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
   const sessionSchema = version === "v1" ? v1AuthSchema : authSchema;
   const loginChallengeSchema =
     version === "v1" ? v1ChallengeSchema : challengeSchema;
+  const coordinate = version === "v1" ? browserSessionCoordinator() : undefined;
+  const withLifecycle = <T>(action: () => Promise<T>): Promise<T> =>
+    coordinate ? coordinate(action) : action();
   let state: State = blank("idle");
-  let nativeAbort: AbortController | undefined;
   let generation = 0;
   let disposed = false;
+  let nativeAbort: AbortController | undefined;
   let publicAuthCsrf: string | undefined;
   const listeners = new Set<() => void>();
   const emit = (next: State) => {
@@ -82,8 +81,8 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
     },
   });
   function clear(phase: State["phase"], broadcast = false) {
-    nativeAbort?.abort();
     generation++;
+    nativeAbort?.abort();
     client.invalidate();
     state = blank(phase);
     publicAuthCsrf = undefined;
@@ -101,6 +100,18 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
     if (disposed || started !== generation)
       throw new DOMException("Session context changed", "AbortError");
   };
+  function lifecycleRequest(
+    started: number,
+    path: string,
+    options: Parameters<typeof client.request>[1] = {},
+  ) {
+    return withLifecycle(async () => {
+      assertCurrent(started);
+      const response = await client.request(path, options);
+      assertCurrent(started);
+      return response;
+    });
+  }
   function accept(response: ApiResponse<unknown>) {
     if (response.status !== 200)
       throw new ApiError("INVALID_RESPONSE", response);
@@ -113,7 +124,7 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
   async function bootstrap() {
     const started = begin();
     try {
-      const response = await client.request("/auth/session");
+      const response = await lifecycleRequest(started, "/auth/session");
       assertCurrent(started);
       return accept(response);
     } catch (error) {
@@ -137,7 +148,7 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
     const started = begin(true);
     publicAuthCsrf = csrfToken;
     try {
-      const response = await client.request("/auth/login", {
+      const response = await lifecycleRequest(started, "/auth/login", {
         method: "POST",
         csrf: "optional",
         csrfToken,
@@ -161,6 +172,25 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
       throw error;
     }
   }
+  async function verifyOtp(input: OtpVerifyRequest) {
+    const body = otpSchema.parse(input);
+    if (
+      !state.challenge ||
+      state.challenge.challenge.challengeId !== body.challengeId
+    )
+      throw new Error("A matching login challenge is required");
+    const started = generation;
+    const response = await lifecycleRequest(started, "/auth/otp/verify", {
+      method: "POST",
+      csrf: "optional",
+      csrfToken: publicAuthCsrf,
+      body,
+    });
+    assertCurrent(started);
+    const data = accept(response);
+    config.sync?.publish();
+    return data;
+  }
   async function loginWithDevice(username: string) {
     const ref = deviceHint();
     if (
@@ -180,8 +210,9 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
         method: "POST" as const,
         csrf: "optional" as const,
         csrfToken,
+        signal: abort.signal,
       };
-      const begun = await client.request("/auth/fido/verify", {
+      const begun = await lifecycleRequest(started, "/auth/fido/verify", {
         ...options,
         body: { username: username.toLowerCase(), deviceRef: ref },
       });
@@ -189,7 +220,7 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
       if (begun.status !== 202) throw new ApiError("INVALID_RESPONSE", begun);
       const proof = await assertCredential(begun.data, abort.signal);
       assertCurrent(started);
-      const response = await client.request("/auth/fido/verify", {
+      const response = await lifecycleRequest(started, "/auth/fido/verify", {
         ...options,
         body: { username: username.toLowerCase(), deviceRef: ref, ...proof },
       });
@@ -207,25 +238,6 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
       abort.abort();
       if (nativeAbort === abort) nativeAbort = undefined;
     }
-  }
-  async function verifyOtp(input: OtpVerifyRequest) {
-    const body = otpSchema.parse(input);
-    if (
-      !state.challenge ||
-      state.challenge.challenge.challengeId !== body.challengeId
-    )
-      throw new Error("A matching login challenge is required");
-    const started = generation;
-    const response = await client.request("/auth/otp/verify", {
-      method: "POST",
-      csrf: "optional",
-      csrfToken: publicAuthCsrf,
-      body,
-    });
-    assertCurrent(started);
-    const data = accept(response);
-    config.sync?.publish();
-    return data;
   }
   async function resendChallenge() {
     if (!state.challenge) throw new Error("A login challenge is required");
@@ -246,61 +258,66 @@ function createSession(config: SessionConfig, version: "v1" | "v2") {
     emit({ phase: "challenge", auth: null, challenge: parsed.data });
     return parsed.data;
   }
-  async function logout() {
+  async function performLogout() {
     if (disposed) throw new Error("Session controller has been disposed");
-    const auth = state.auth;
-    clear("anonymous", true);
+    const token = state.auth?.session.csrfToken;
+    const actor = state.auth?.user;
+    // A peer must finish an already-running GET/CSRF rotation before we refresh
+    // and revoke. Broadcasting here would abort that request prematurely.
+    clear("anonymous", version !== "v1");
     const started = generation;
-    const requestLogout = (csrfToken?: string) =>
-      client.request("/auth/logout", { method: "POST", csrfToken });
-
     try {
-      let response: ApiResponse<unknown>;
-      try {
-        response = await requestLogout(auth?.session.csrfToken);
-      } catch (error) {
+      return await withLifecycle(async () => {
         assertCurrent(started);
-        if (
-          version !== "v1" ||
-          !auth?.session.csrfToken ||
-          !(error instanceof ApiError) ||
-          error.meta.status !== 403 ||
-          error.code !== "AUTH_FORBIDDEN"
-        )
-          throw error;
-
-        const refreshed = await client.request("/auth/session");
+        let csrfToken = token;
+        if (version === "v1") {
+          if (!actor)
+            throw new Error("An authenticated logout context is required");
+          const refreshed = await client.request("/auth/session");
+          assertCurrent(started);
+          const parsed = sessionSchema.safeParse(refreshed.data);
+          if (refreshed.status !== 200 || !parsed.success)
+            throw new ApiError("INVALID_RESPONSE", refreshed);
+          if (
+            parsed.data.user.userId !== actor.userId ||
+            parsed.data.user.userType !== actor.userType
+          )
+            throw new DOMException(
+              "Server session actor changed",
+              "InvalidStateError",
+            );
+          // Never restore authentication/cache just to obtain a fresh token.
+          csrfToken = parsed.data.session.csrfToken;
+        }
+        const response = await client.request("/auth/logout", {
+          method: "POST",
+          csrfToken,
+        });
         assertCurrent(started);
-        const current = sessionSchema.safeParse(refreshed.data);
-        // A second tab may have logged in again. Absolute expiry is immutable
-        // for a session; PostgreSQL can round the login timestamp by 1 µs.
-        if (
-          refreshed.status !== 200 ||
-          !current.success ||
-          current.data.user.userId !== auth.user.userId ||
-          !(
-            Math.abs(
-              expiryMicros(current.data.session.absoluteExpiresAt) -
-                expiryMicros(auth.session.absoluteExpiresAt),
-            ) <= 1
-          ) ||
-          !current.data.session.csrfToken
-        )
-          throw error;
-
-        // Keep the refreshed proof local to this explicit logout.
-        response = await requestLogout(current.data.session.csrfToken);
-      }
-      assertCurrent(started);
-      if (response.status !== 204)
-        throw new ApiError("INVALID_RESPONSE", response);
-      config.sync?.publish();
-      return { serverConfirmed: true as const };
+        if (response.status !== 204)
+          throw new ApiError("INVALID_RESPONSE", response);
+        config.sync?.publish();
+        return { serverConfirmed: true as const };
+      });
     } catch (error) {
       // No stale completion can clear a later user's session.
       assertCurrent(started);
+      if (version === "v1") config.sync?.publish();
       return { serverConfirmed: false as const, error };
     }
+  }
+  let pendingLogout: ReturnType<typeof performLogout> | undefined;
+  let pendingLogoutGeneration = -1;
+  function logout() {
+    if (version !== "v1") return performLogout();
+    if (!pendingLogout || pendingLogoutGeneration !== generation) {
+      const pending = performLogout().finally(() => {
+        if (pendingLogout === pending) pendingLogout = undefined;
+      });
+      pendingLogout = pending;
+      pendingLogoutGeneration = generation;
+    }
+    return pendingLogout;
   }
   return {
     client,

@@ -72,14 +72,17 @@ export function LimitsView({
     },
     retry: false,
   });
+  const missingAccount =
+    v1Limits &&
+    accountId &&
+    limits.error instanceof ApiError &&
+    limits.error.meta.status === 404 &&
+    limits.error.code === "ACCOUNT_NOT_FOUND";
   const format = (value: string | null | undefined) =>
     value == null ? "Không có dữ liệu" : formatMoney(value);
   return (
     <section aria-label="Hạn mức của tôi">
-      <Heading
-        title="Hạn mức của tôi"
-        sub="Hạn mức hiện tại và số còn lại trong ngày theo dữ liệu trả về."
-      />
+      <Heading title="Hạn mức của tôi" sub="Hạn mức chuyển tiền của bạn." />
       <label htmlFor="limit-account">Tài khoản</label>
       <Select
         id="limit-account"
@@ -118,9 +121,19 @@ export function LimitsView({
           type="error"
           showIcon
           role="alert"
-          message="Không thể tải hạn mức. Vui lòng thử lại."
+          message={
+            missingAccount
+              ? "Tài khoản đã chọn không còn khả dụng. Xem hạn mức chung hoặc chọn tài khoản khác."
+              : "Không thể tải hạn mức. Vui lòng thử lại."
+          }
           action={
-            <Button onClick={() => void limits.refetch()}>Thử lại</Button>
+            missingAccount ? (
+              <Button onClick={() => setAccountId("")}>
+                Xem hạn mức chung
+              </Button>
+            ) : (
+              <Button onClick={() => void limits.refetch()}>Thử lại</Button>
+            )
           }
         />
       )}

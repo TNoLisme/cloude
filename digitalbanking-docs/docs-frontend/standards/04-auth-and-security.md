@@ -1,5 +1,7 @@
 # Auth, quyền và bảo mật FE
 
+> FE-REL-V1-AUDIT-14 giữ điều phối DB_SESSION/CSRF và chuyển thiết bị tin cậy sang WebAuthn. Step-up nghiệp vụ dùng OTP. AUTH_REAUTH_REQUIRED được xử lý riêng với hết phiên. [Bàn giao](../management/26-audit-be-v14-compatibility.md).
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-AUTH |
@@ -20,11 +22,19 @@ Bootstrap phân biệt anonymous/session expired với network error. Lỗi AUTH
 
 POST /auth/logout mang CSRF. Khi server xác nhận, clear cache/intent và về login. Nếu mất mạng khi logout, clear local, thông báo server logout chưa được xác nhận và cho thử lại. Lần bootstrap kế tiếp đối chiếu server. Session expiry dùng metadata idle/absolute, server quyết định hiệu lực.
 
-VP-05 xử lý riêng logout v1 khi BE trả `403 AUTH_FORBIDDEN` dù tab đã gửi CSRF của phiên. Controller đọc lại session một lần và thử lại logout nếu actor, thời điểm hết hạn tuyệt đối và context local vẫn khớp phiên cần thu hồi. CSRF mới giữ trong bộ nhớ của lượt logout. UI chỉ báo đã đăng xuất khi nhận 204. Mutation khác vẫn dùng proof hiện hành theo API-CLIENT-01.
-
 Đồng bộ logout/session invalidation đa tab qua event/BroadcastChannel chỉ mang tín hiệu, mỗi tab xóa dữ liệu và kiểm tra session phù hợp. Secret không truyền qua kênh này.
 
+### FE-01-01-MULTITAB-LOGOUT — runtime v1, 03/12/2026
+
+V1 `GET /auth/session` xoay CSRF theo contract. Bootstrap và các đường cấp phiên (password, verify OTP, passcode) cùng logout dùng Web Lock exclusive `digitalbanking-session-v1` trên cùng origin nếu trình duyệt hỗ trợ. Logout xóa dữ liệu local trước, chờ thao tác lifecycle đang chạy ở tab khác xong, lấy metadata/CSRF mới qua GET rồi POST logout trong cùng lock. Metadata refresh không được accept thành trạng thái authenticated hoặc đưa vào cache/UI; userId/userType phải khớp actor đã bắt đầu logout.
+
+Tín hiệu invalidate được phát khi thao tác logout kết thúc (thành công hoặc lỗi đã xác định trong đúng context), tránh hủy bootstrap của tab đang giữ lock trước bước refresh. Chỉ 204 xác nhận serverConfirmed. 401/403/network/503/response lỗi giữ kết quả chưa xác nhận; không tự retry POST. Context đã đổi/dispose bỏ response cũ bằng generation guard. Click lặp trong cùng context dùng một promise; context mới có promise riêng. V2 Draft giữ hành vi trước task này.
+
+Nếu không có Web Locks, vẫn preflight mới và kiểm response/actor; không cam kết thứ tự giữa các tab đồng thời, không hạ bảo vệ CSRF hoặc tự truyền token qua storage/channel để thay thế. Đây là phối hợp FE trong ứng dụng cùng origin, không phải khóa hoặc chính sách bảo mật server. Kiểm browser hai tab/HTTPS và GAP-05 vẫn có gate riêng. [Phiếu và bằng chứng](../evidence/FE-01-01-MULTITAB-LOGOUT/2026-12-03-c1092cc/run-01.md).
+
 ## FE-AUTH-02 — CSRF và quyền
+
+P2 UI/mock chốt 03/12/2026: limit maker Operations/Admin; role maker Admin; decision thêm CHECKER đúng loại, khác maker và target ROLE_CHANGE. Policy hiển thị dùng roles/privileges theo common 07 v1.3.0; không thêm permission DTO hoặc suy ra BE authorization. 403/AUTH_SESSION_EXPIRED khóa workspace và xóa query data. Đổi actor abort/dispose, xóa credential memory; giữ cờ đối chiếu nếu cần. Host API thật chưa mở P2 write. [Readiness](../management/22-p2-maker-checker-readiness.md).
 
 Request thay đổi dữ liệu dùng cookie phải có X-CSRF-Token lấy từ login/getSession. Transport tập trung gắn token, hủy request nếu context phiên thay đổi. Return URL chỉ nhận route nội bộ đã cho phép.
 
@@ -43,6 +53,8 @@ Challenge controller dùng cho LOGIN, TRANSFER_STEP_UP và SENSITIVE_ACTION như
 5. Transfer retry cùng key/body. Sensitive action gửi X-Step-Up-Challenge khi contract yêu cầu.
 6. OTP sai giữ flow, cập nhật attempts từ server. Hết hạn/locked dừng submit, cho resend/restart khi server cho phép.
 7. ResendChallenge thay metadata theo response và xóa OTP nhập cũ. Chỉnh payload/decision phải xin challenge mới phù hợp.
+
+Login OTP: cooldown của `resendChallenge` và `verifyOtp` được giữ riêng theo response `Retry-After` của từng thao tác. Resend 429 không khóa verify với mã còn hiệu lực; resend thành công không xóa cooldown verify. Khóa request đang xử lý vẫn dùng chung, terminal/expiry vẫn chặn cả hai. Sửa FE-01-01-OTP-COOLDOWN ngày 02/12/2026 có [phiếu kiểm chứng](../evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/run-01.md); không thay quota, TTL hoặc attempts server.
 
 Đồng hồ UI tính từ expiresAt, xử lý tab sleep bằng thời gian tuyệt đối. FIDO/options/enrollment theo GAP-04. Phương thức fallback thực thi theo contract đã duyệt.
 
@@ -101,13 +113,3 @@ Cập nhật18/11/2026: browser17/11 đã hiển thị login và màn phiên chu
 ## M5 / v1 — wiring ngày 28/11/2026
 
 Transfer POST/OTP/resend dùng session cookie do BE quản lý và CSRF hiện hành; 428 TRANSFER_STEP_UP kiểm metadata/schema, OTP verify rồi tiếp tục cùng intent/key/body. Không thêm Bearer, không threshold/rule FE, chưa FIDO/PASSCODE. Key/body/OTP chỉ memory; Web Lock+cờ không dữ liệu trước submit theo GAP-09, dispose giữ cờ đối chiếu khi chưa rõ. DEC-INT-024, management/18; Security handoff riêng docs-common/design/GAP-08-M5-security-review.md, không giả owner ký.
-
-
-## FINAL-2026-12-05 — Native PIN/FIDO và storage exception
-
-Theo DEC-FINAL-001/002, PIN/sinh trắc là user verification của WebAuthn authenticator; FE không tự so PIN và không gửi PIN của OS lên BE. Private key thuộc authenticator, không lưu trong JS/IndexedDB/localStorage. Có thể giữ duy nhất public opaque `deviceRef` UUID ở `db.trusted-credential.v1` để chọn credential trên màn login; không kèm username/userId và không coi đây là proof. Logout không xóa gợi ý public này. Các lệnh enrollment/revoke cần session gần đây ≤5 phút và CSRF; request/attestation/assertion chỉ sống trong memory, hủy/đổi actor/đóng modal phải abort và loại response cũ. Reauth-required 401 đưa về password+OTP; cancel/capability denial giữ fallback, không tự báo thành công.
-
-
-## GO-LIVE — 05/12/2026
-
-GO-LIVE / DEC-GOLIVE-002: policy display v1 cho AUDITOR đọc masked customer exact-ID theo SRS + V31; vẫn STAFF-only và fail-closed với CUSTOMER trộn role. Directory target chỉ Admin, server permission ROLE_MANAGE; query cache keyed actor/cursor và bị xóa khi đổi phiên. Directory metadata không là authority và không persist vào browser storage. Các mô tả Auditor bị chặn profile ở lịch sử trước đây được thay bởi policy này.

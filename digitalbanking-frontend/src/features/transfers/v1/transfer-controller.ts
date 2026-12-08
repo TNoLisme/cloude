@@ -126,6 +126,7 @@ export function createTransferController(config: {
     state.phase === "challenge" &&
     !busy &&
     !!state.challenge &&
+    state.challenge.methods.includes("OTP") &&
     state.code !== "AUTH_CHALLENGE_LOCKED" &&
     windowOpen() &&
     waitSeconds() === 0;
@@ -384,6 +385,7 @@ export function createTransferController(config: {
             error instanceof ApiError &&
             [
               "AUTH_CHALLENGE_LOCKED",
+              "AUTH_ACCOUNT_LOCKED",
               "AUTH_CHALLENGE_EXPIRED",
               "AUTH_OTP_EXPIRED",
               "STEP_UP_CHALLENGE_MISMATCH",

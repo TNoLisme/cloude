@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
 import { isApiId } from "../../../shared/lib/id";
-import { isMoney } from "../../../shared/lib/money";
 
 const id = z.string().refine(isApiId);
 const instant = z.iso.datetime({ offset: true });
@@ -18,8 +17,6 @@ const summary = z.object({
   action: z.string(),
   entity: z.object({ type: z.string(), id: z.string() }),
   correlationId: z.string(),
-  amount: z.string().refine(isMoney).nullable().optional(),
-  currency: z.literal("VND").nullable().optional(),
   outcome: z.enum(outcomes),
   recordHash: z.string(),
   prevHash: z.string().nullable().optional(),
@@ -27,15 +24,7 @@ const summary = z.object({
 });
 const detail = summary.extend({
   requestId: z.string().nullable().optional(),
-  afterState: z
-    .object({
-      reasonCode: z
-        .string()
-        .regex(/^[A-Za-z][A-Za-z0-9_:-]{0,63}$/)
-        .optional(),
-    })
-    .nullable()
-    .optional(),
+  // beforeState/afterState are open objects in YAML and are deliberately not projected.
 });
 const page = z.object({
   items: z.array(summary),
@@ -53,7 +42,6 @@ export type AuditFilters = {
   page: number;
   size?: number;
   reference?: string;
-  correlationId?: string;
   actorUserId?: string;
   action?: string;
   outcome?: (typeof outcomes)[number];
@@ -96,7 +84,6 @@ export const auditApi = {
     });
     for (const key of [
       "reference",
-      "correlationId",
       "actorUserId",
       "action",
       "outcome",

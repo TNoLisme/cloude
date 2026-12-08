@@ -1067,3 +1067,81 @@ Người điều hành yêu cầu trong chat: “Chạy tiếp, chạy xong nh�
 ### DEC-GOLIVE-007 — người điều hành tự push, 05/12/2026
 
 Người điều hành đổi chỉ đạo trong chat: “commit đi tôi tự push”. Codex hoàn tất gate/tài liệu và commit local nhánh `audit-E2E`; không push, merge hoặc deploy. Chỉ đạo này thay yêu cầu Codex push trước đó. Việc kiểm tra kết nối/plugin/GitHub Desktop trước đó chỉ là chuẩn bị; chưa có remote write. Giữ URL origin và nhánh/worktree dữ liệu của người dùng.
+
+## Lịch sử các quyết định trên nhánh frontend
+
+Các quyết định passcode trước đây được thay thế ở runtime v1 theo DEC-FINAL-002 và FE-REL-V1-AUDIT-14.
+
+## DEC-INT-026 — GAP-07/11 / Fraud Review cho M6
+
+- Ngày 29/11/2026, người phụ trách FE chốt qua chat “Chốt GAP-07/11 theo đề xuất, triển khai Fraud Review cho M6”. Lát này thực hiện FR-048 qua `POST /api/v1/fraud-flags/{flagId}/review`, theo Common API §8.7.2 và OpenAPI v1.1.0.
+- Màn staff mở nút thẩm định cho Operations trên cờ `OPEN` hoặc `UNDER_REVIEW`. BE kiểm `ROLE_OPERATIONS` và `FRAUD_REVIEW`, cookie phiên và CSRF. Staff có quyền đọc xem kết quả từ GET. Customer ngoài vùng staff. Ghi chú tùy chọn tối đa 500 ký tự, giữ trong phạm vi nội bộ; reviewer/time lấy từ BE.
+- `ALLOW → ALLOWED`, `BLOCK → BLOCKED`, `ESCALATE → UNDER_REVIEW`, `CLOSE → CLOSED`. Thao tác chỉ cập nhật cờ và ghi C2 `FRAUD_FLAG_REVIEWED` cùng transaction. `BLOCK` giữ nguyên giao dịch, tài khoản và sổ cái. `409` và kết quả chưa xác định được đối chiếu qua GET theo reference và đúng flagId. Không tự gửi lại.
+- Quyết định dành cho lát FR-048 của M6. Độ phủ FR-044–047 và ma trận quyền còn lại tiếp tục theo tracker. Review riêng của BE/Security và xác nhận merge theo phiếu thực tế `docs-frontend/evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-03.md`.
+
+## DEC-FE-TRANSFER-UI-20261130 — Form chuyển nội bộ và câu chữ người dùng
+
+- Ngày/nguồn: người phụ trách FE trong chat 30/11/2026: “tôi đang thực hiện dự án chỉ chuyển tiền nội bộ nên không cần chọn ngân hàng khác, hãy tiếp tục giúp tôi sửa fe ( không hiển thị hạn mức bao nhiêu hay trong ngày còn bao nhiêu hạn mức loại bỏ các thông báo như của be hay fe trên các màn hình để người dùng thực tế sử dụng )”. Yêu cầu trước đó: nhập số tài khoản tự hiện tên, không nhấn xác minh.
+- Phạm vi FE: form chuyển nội bộ, bố cục label/input như ảnh tham khảo; tự resolve khi rời ô số nhận hợp lệ, không gọi theo từng ký tự; tên chỉ đọc từ endpoint hiện có, đổi số xóa tên và khóa tiếp tục, giữ abort/version guard và quota/cooldown. Không đưa lựa chọn ngân hàng ngoài/lưu thụ hưởng từ ảnh vào phạm vi.
+- Ẩn số hạn mức giao dịch/ngày trên form; BE vẫn kiểm tra khi gửi. Màn nghiệp vụ Hạn mức riêng ngoài phạm vi sửa form. Bỏ câu chữ chờ contract/BE/FE và mã kỹ thuật thô trong phạm vi UI thực tế được rà, giữ lỗi/trạng thái có hành động và mã giao dịch. Không đổi API, quyền, auth hoặc chính sách OTP/retry/recovery.
+- Triển khai và bằng chứng: docs-frontend/evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-01.md. Đây là chỉ đạo chỉnh FE, chưa phải người dùng duyệt thiết kế cuối hoặc owner BE/Security ký quyết định mới. Không thay trạng thái các phần M5 còn mở.
+
+## DEC-FE-TRANSFER-AMOUNT-20261130 — Nhập số tiền nguyên
+
+- Người phụ trách FE chốt trong chat 30/11/2026: “sửa riêng fe để nhập số tiền là số tự nhiên vẫn được giúp tôi”. Phạm vi là UI chuyển tiền v1, sau giải thích FE tự chuyển `20000` → `20000.00` theo contract BE.
+- Giữ chuỗi nhập riêng; chuẩn hóa số nguyên dương sang Money trước validation/review/payload, bỏ số 0 đầu bằng thao tác chuỗi. Không dùng Number/parseFloat, không làm tròn hoặc đổi precision/hạn mức/contract. Giữ khả năng nhập hai số lẻ hiện có; 0/âm không là số tiền gửi hợp lệ theo quy tắc transfer hiện hành.
+- Evidence: docs-frontend/evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-02.md. Đây là chốt FE, không ghi owner BE/Security phê duyệt mới hoặc nghiệm thu toàn bộ M5.
+
+## DEC-ID-PASSCODE-20261130 — Mở triển khai passcode có device proof
+
+- Nguồn chat 30/11/2026: người dùng yêu cầu hoàn thiện các luồng passcode và chốt PC-D01 dùng DB_DEVICE HttpOnly, hash server, hiệu lực 30 ngày; đăng ký sau password+OTP và OTP mới cho thao tác; lifecycle/reset/revoke theo management/21. Chốt ưu tiên passcode trên thiết bị đã đăng ký, OTP fallback có kiểm soát; mở rộng additive /api/v1, phát sinh breaking phải trình lại.
+- Quyết định mới thay phần positive-passcode BLOCKED do thiếu phương án proof của DEC-ID-009, và cho triển khai PASSCODE step-up thay phạm vi OTP-only của DEC-ID-012. Giữ DEC-ID-008: password login vẫn MFA OTP, không dùng metadata để bỏ OTP. Không đồng nhất cookie proof với session hoặc tự phê duyệt FIDO/enrollment khác.
+- Chốt phạm vi từ người điều hành, không ghi owner BE/Security trực tiếp ký hoặc đã nghiệm thu. Phải đồng bộ Common API/DB/Security/Modules/OpenAPI trước code phụ thuộc, có migration mới, tests PostgreSQL/browser và handoff riêng BE/Security. Không đóng FE-01-02/GAP-04 hay push/merge chỉ từ quyết định này.
+- Chốt bổ sung trong chat 30/11/2026: “Hoàn thiện API/shared step-up; giữ staff chỉ đọc hiện tại (đề xuất)”. SENSITIVE_ACTION được kiểm qua port/API/helper dùng chung; không mở nút duyệt/từ chối, thay quyền hoặc nối approval write UI v1 trong task passcode.
+
+### P1 — Staff tra cứu / 03/12/2026
+
+Người điều hành yêu cầu trong chat ngày 03/12/2026: “thực hiện **P1 — Staff tra cứu**”. Triển khai phần đọc đã có trong SRS UC-004/009, common 07 §3.4–3.6/8.2.3/8.4 và OpenAPI v1.3.0: staff tra soát giao dịch theo bộ lọc/reference và xem account detail theo ID. Không có quyết định mở rộng nghiệp vụ hoặc phê duyệt UI/integration/merge trong yêu cầu này. GAP-03 phone search và các xác nhận owner còn mở; kết quả tại `digitalbanking-docs/docs-frontend/evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/run-01.md`.
+
+### P2 — Maker–checker / 03/12/2026
+
+Chỉ đạo tiếp cùng chat 03/12/2026: “tích hợp API thật còn UI tôi sẽ chốt tổng thể dự án sau”. Cho phép tích hợp P2 ngay theo contract/readiness; UI sẽ duyệt tổng thể sau, không cần hỏi lại gate duyệt UI riêng cho P2. Không suy ra UI đã được duyệt, owner sign-off, nghiệm thu hoặc cho phép merge. Evidence run-03 thuộc FE-05-02-MAKER-CHECKER.
+
+Chốt tiếp trong cùng chat ngày 03/12/2026: người điều hành nói “tôi đồng ý với đề xuất của bạn hãy thực hiện”, đồng ý cả 5 đề xuất: exact user ID QA có review; policy hiển thị theo role/privilege và BE gate mỗi request; retry thủ công 3 lần/15 phút, key/body memory, 428 continuation không tính retry, guard cờ không dữ liệu và đối chiếu sau reload; đích lỗi 409 ROLE_CONFLICT/generic 403; FE kiểm Money/quan hệ, BE quyết định trần. Cho phép triển khai UI/mock trước, API thật sau duyệt UI. Đây là quyết định FE, không giả BA/BE/Security đã ký hoặc policy production đã chốt. [Run-02](digitalbanking-docs/docs-frontend/evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-02.md).
+
+Người điều hành yêu cầu trong chat ngày 03/12/2026: “thực hiện **P2 — Maker–checker**”. Đây là chỉ đạo bắt đầu task, chưa có lựa chọn mới cho GAP-03/07/08. Đã hỏi người điều hành và ghi readiness tại `digitalbanking-docs/docs-frontend/management/22-p2-maker-checker-readiness.md`; không tự ghi các phương án là đã duyệt. Phần độc lập bổ sung metadata checker/decidedAt/appliedAt/decisionNote và đọc lại detail v1. Tạo/duyệt limit/role, policy numeric, UI/API/browser acceptance và merge vẫn mở. Không coi quyết định “giữ staff chỉ đọc” trong task passcode là cấm P2 vĩnh viễn; các đầu vào mutation của P2 vẫn cần chốt riêng theo AGENTS.md mục 3.
+
+### FE-07-01-AUDIT-SEARCH — 03/12/2026
+
+Nguồn chat người điều hành: “**P1 — Audit search** thực hiện task này”. Thực hiện bộ lọc và metadata read-only v1 đã có trong common 07 §8.6/OpenAPI; dùng MSW tổng hợp để kiểm FE. Không có quyết định nghiệp vụ/permission/contract mới, không ghi BE/BA/Security approval. Review UI/API/browser và mốc merge vẫn mở. Evidence: digitalbanking-docs/docs-frontend/evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/run-01.md.
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Người điều hành yêu cầu trong chat 04/12/2026: “thực hiện các đề xuất trên, hãy ghi lại tài liệu rõ ràng”. Cho triển khai UXR-01..08 từ bản review UI/UX Pro Max: form/readiness, navigation/contrast, focus, tokens, dashboard, feedback/mobile và đo hiệu năng trước tối ưu. Giữ AntD và các contract/quy tắc nghiệp vụ đã chốt; không ghi owner BE/BA/Security duyệt mới. Đây là chỉ đạo thực hiện, chưa là nghiệm thu UI hoặc cho phép commit/push/merge. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
+
+## FE-FND-03-VISUAL-CONCEPT — 04/12/2026
+
+Chỉ đạo xuất bản chat05/12/2026: “push lên nhánh frontend giúp tôi”. Cho commit/push cây FE đã kiểm thử và tài liệu/contract cần thiết lên frontend; không suy ra merge main, push backend đang dirty hoặc nghiệm thu UI/browser/API. Dùng worktree riêng từ local frontend để giữ9commit FE chưa đẩy và tránh kéo115commit lịch sử tích hợp/BE vào frontend. [Phiếu xuất bản](digitalbanking-docs/docs-frontend/evidence/FE-REL-FRONTEND-PUSH/2026-12-05-c1092cc/run-01.md).
+
+Chỉ đạo tiếp chat05/12/2026 (giữ phạm vi chỉ sửa thiết kế):
+
+1. “màn hình trang chủ của người dùng loại bỏ trường hiển thị trạng thái hoạt động của acc như trong hình hiện tại là đang hoạt động, bỏ hiển thị cập nhật lúc nào, bỏ dòng chữ \"số dư bị che ...\"”.
+2. “ở màn hình xem lại giao dịch bỏ box kiểm tra trước khi gửi và dòng nếu nhận được yêu cầu...”.
+3. “bỏ dòng nhập mã otp để mở thao tác xác minh và vui lòng chờ trước khi gửi lại mã, không chia sẻ mã otp với người khác.”
+4. “ở màn bảo mật và passcode bỏ dòng thao tác phụ thuộc .... ở box lưu ý bảo mật”.
+
+Chỉ tinh gọn nội dung artifact concept; không xóa logic account ACTIVE, quyền, Retry-After/OTP hoặc sửa application code. Đây không là duyệt toàn bộ concept hoặc nghiệm thu. [Phiếu05/12](digitalbanking-docs/docs-frontend/evidence/FE-FND-03-VISUAL-CONCEPT/2026-12-05-c1092cc/run-01.md).
+
+Điều chỉnh tiếp trong cùng chat04/12/2026: “đối với màn hình chuyển tiền thì tôi muốn có box để hiển thị tên của người nhận chứ không chỉ là dòng text chỉ hiển thị màu, chỉ sửa trên thiết kế màn hình chưa sửa code”. Chỉ cập nhật concept chuyển tiền desktop/mobile thành box read-only có tên và trạng thái xác minh rõ ràng; không triển khai vào code ứng dụng. Đây là chỉ đạo chỉnh một chi tiết thiết kế, không duyệt toàn bộ concept hoặc nghiệp vụ mới. [run-02](digitalbanking-docs/docs-frontend/evidence/FE-FND-03-VISUAL-CONCEPT/2026-12-04-c1092cc/run-02.md).
+
+Nguồn chat người dùng: “tiếp tục đến thay đổi về giao diện, hãy cho tôi đề xuất và hình ảnh minh họa của các màn hình qua figma sau khi thay đổi giao diện của dự án banking”. Trả lời câu hỏi file đích trong cùng chat: **“Tạo file đề xuất mới”**. Cho phép chuẩn bị đề xuất và tạo file Figma mới cho vòng review. Chưa có quyết định duyệt palette/layout mới, triển khai toàn bộ concept vào production hoặc nghiệm thu. Hướng Banking Essential và12 minh họa là đề xuất của FE; không gán thành sign-off BE/BA/Security. Figma hiện chờ cài/kết nối; không có file/frame native được ghi là đã tạo. [Tài liệu](digitalbanking-docs/docs-frontend/management/24-banking-visual-concept.md), [phiếu](digitalbanking-docs/docs-frontend/evidence/FE-FND-03-VISUAL-CONCEPT/2026-12-04-c1092cc/run-01.md).
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+Người dùng yêu cầu trong chat05/12/2026: “giờ hãy thiết kế UI dự án theo figma đã chỉnh sửa và giữ nguyên màn đăng nhập tôi sẽ chốt sau”. Cho triển khai visual Banking Essential sau đăng nhập theo bộ SVG/PNG đã chỉnh trong chat; không ghi native Figma đã có. Thay phạm vi chỉ thiết kế của các lượt trước. Login/password/passcode login và login OTP giữ nguyên, chờ chốt riêng. Chỉ đạo triển khai không là nghiệm thu UI cuối, sign-off BE/BA/Security hoặc cho phép merge/push. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].
+
+
+## FE-REL-V1-AUDIT-14 — 06–07/12/2026
+
+Nguồn chat: “thực hiện fe cho phù hợp với BE mới nhất, sau đó push lên nhánh fe và nhớ ghi lại đầy đủ tài liệu thay đổi những gì và đã làm được những gì và kết quả ra sao”. Đích cho lát tương thích là nhánh frontend với source BE audit. DEC-ID-PASSCODE-20261130 ghi lịch sử nhánh passcode. Bản tương thích này đối chiếu DEC-FINAL-002 và OpenAPI v1.4.0 để chạy WebAuthn/OTP theo provider BE audit. Giữ mở review owner và phạm vi release. [Bàn giao](digitalbanking-docs/docs-frontend/management/26-audit-be-v14-compatibility.md).

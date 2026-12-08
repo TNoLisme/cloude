@@ -48,6 +48,10 @@ const detail = common.extend({
   failureMessage: z.string().nullable().optional(),
 });
 
+// Public read projections for staff consumers sharing the v1 session client.
+export const v1TransactionPageSchema = page;
+export const v1TransactionDetailSchema = detail;
+
 export type V1HistoryFilter = {
   page?: number;
   size?: number;

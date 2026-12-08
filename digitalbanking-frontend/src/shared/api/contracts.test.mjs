@@ -13,7 +13,7 @@ const read = (version) =>
 const v1 = yaml.load(read("v1"));
 const v2 = yaml.load(read("v2"));
 describe("separate v1/v2 contracts", () => {
-  it("preserves v1 session and masked account owner in the additive v1.4.0 contract", () => {
+  it("preserves v1 session and masked account owner in the delivered v1.4.0 contract", () => {
     expect(v1.info.version).toBe("1.4.0");
     expect(v1.components.securitySchemes.sessionCookie.name).toBe("DB_SESSION");
     expect(v1.components.schemas.ChallengePurpose.enum).toContain(

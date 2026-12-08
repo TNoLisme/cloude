@@ -1,0 +1,15 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx > reviews and submits the integrated M5 form once and shows an authoritative receipt 15638ms
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx > opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation 441ms
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx > opens approved M3 history and limits screens through v1 reads 2978ms
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx > reads masked v1 accounts, opens detail without inventing owner name, and reads profile 12902ms
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx > does not show another account when v1 rejects a direct URL 111ms
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx > scopes recent transactions to the chosen account and direction and resets its balance mask 7904ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  23:56:39
+   Duration  54.46s (transform 715ms, setup 0ms, collect 11.51s, tests 39.97s, environment 1.56s, prepare 228ms)
+

@@ -1,0 +1,853 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx (6 tests | 1 failed) 68576ms
+   × reviews and submits the integrated M5 form once and shows an authoritative receipt 23763ms
+     → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  14637ms
+   ✓ opens approved M3 history and limits screens through v1 reads  4530ms
+   ✓ reads masked v1 accounts, opens detail without inventing owner name, and reads profile  17050ms
+   ✓ does not show another account when v1 rejects a direct URL 108ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  8485ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx (24 tests) 136764ms
+   ✓ blocks an auditor's direct approval URL without requesting approval data  929ms
+   ✓ reads approval metadata for APPLIED without inferring applied or sending writes  409ms
+   ✓ removes cached approval metadata when refresh loses authorization  679ms
+   ✓ opens the real-session maker-checker route without preview fixtures  4658ms
+   ✓ blocks Auditor direct maker-checker route without requesting data  653ms
+   ✓ keeps fraud review read-only for ADMIN  6378ms
+   ✓ keeps fraud review read-only for AUDITOR  4731ms
+   ✓ sends one v1 POST for ALLOW and displays ALLOWED  14200ms
+   ✓ sends one v1 POST for BLOCK and displays BLOCKED  17949ms
+   ✓ sends one v1 POST for ESCALATE and displays UNDER_REVIEW  11472ms
+   ✓ sends one v1 POST for CLOSE and displays CLOSED  9289ms
+   ✓ reconciles review HTTP 409 using exact reference without replay  9300ms
+   ✓ reconciles review HTTP 500 using exact reference without replay  7391ms
+   ✓ removes the fraud review action after an authoritative 403  10081ms
+   ✓ does not expose audit export to an Admin with read access  2039ms
+   ✓ shows export HTTP 413 without downloading or retrying  7894ms
+   ✓ shows export HTTP 403 without downloading or retrying  8124ms
+   ✓ shows export HTTP 429 without downloading or retrying  9342ms
+   ✓ hands a successful export to the browser once and releases its object URL  8227ms
+   ✓ reads only masked accounts for an auditor's exact-ID customer URL  2235ms
+stderr | src/features/audit/v1/AuditSearch.test.tsx > applies all filters only on submit, resets page/size and exports the applied snapshot
+Error: Not implemented: window.getComputedStyle(elt, pseudoElt)
+    at module.exports (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\jsdom@26.1.0\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at window.getComputedStyle (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\jsdom@26.1.0\node_modules\jsdom\lib\jsdom\browser\Window.js:895:7)
+    at measureScrollbarSize (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\getScrollBarSize.js:35:32)
+    at getTargetScrollBarSize (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\getScrollBarSize.js:83:10)
+    at C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\@rc-component+portal@1.1.2__8aa033335f6bdcfb032385b1cecccec1\node_modules\@rc-component\portal\lib\useScrollLocker.js:27:72
+    at C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\hooks\useLayoutEffect.js:18:12
+    at Object.react-stack-bottom-frame (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:23949:20)
+    at runWithFiberInDEV (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:1522:13)
+    at commitHookEffectListMount (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:11905:29)
+    at commitHookPassiveMountEffects (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:12028:11) undefined
+
+ ✓ src/features/auth/v2/AuthFlow.test.tsx (15 tests) 21215ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for CUSTOMER without inferring business navigation  828ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > shows bootstrap loading before anonymous login and validates required fields in Vietnamese  2645ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > logs in with username, renders an injected test-only authenticated slot and logs out  1741ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > keeps username and clears password after invalid credentials  681ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > keeps a network bootstrap error distinct from anonymous and supports explicit retry  552ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > can intentionally return to login from bootstrap failure  404ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > prevents double login while a response is delayed  2083ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > handles 202/incorrect OTP/resend and keeps attempts governed by server metadata  5805ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > shows an expired challenge and only offers a restart  1671ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > reports logout failure without claiming server revocation  2924ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > is safe under StrictMode bootstrap effect replay  1358ms
+ ✓ src/features/audit/v1/AuditSearch.test.tsx (17 tests) 40061ms
+   ✓ applies all filters only on submit, resets page/size and exports the applied snapshot  11613ms
+   ✓ blocks invalid Actor user ID before requesting  5826ms
+   ✓ blocks invalid Reference before requesting  4934ms
+   ✓ blocks invalid Từ (UTC, bao gồm) before requesting  5782ms
+   ✓ handles detail HTTP 403 with safe feedback  784ms
+   ✓ handles detail HTTP 404 with safe feedback  763ms
+   ✓ handles detail HTTP 503 with safe feedback  611ms
+   ✓ shows empty results and hides export for operations  1634ms
+   ✓ removes previous results after a forbidden search and does not retry automatically  7417ms
+   ✓ rejects an invalid detail ID without requesting it  506ms
+ ✓ src/features/approvals/v1/MakerCheckerWorkspace.test.tsx (5 tests) 28097ms
+   ✓ reviews a limit, locks fields during step-up, then shows server PENDING  13230ms
+   ✓ requires a fresh successful read and explicit confirmation to acknowledge  3042ms
+   ✓ does not issue requests or render forms for Auditor  305ms
+   ✓ removes all review/actions after an authoritative 403  6495ms
+   ✓ rejects malformed money before opening review  5011ms
+ ✓ src/mocks/CustomerPreview.test.tsx (9 tests) 26843ms
+   ✓ shows customer account, detail and masked profile through the v2 mock  4002ms
+   ✓ shows explicit forbidden and missing fixture outcomes  4951ms
+   ✓ shows an empty list and service error without stale account data  414ms
+   ✓ opens customer history and a masked transaction detail without transfer actions  15568ms
+   ✓ keeps a contract status filter and shows a safe missing detail  392ms
+   ✓ shows customer limits, nullable empty state and service error from the mock  867ms
+ ❯ src/mocks/AuthPreview.test.tsx (3 tests | 1 failed) 24110ms
+   × mounts the actual preview host, clears old cache, restores its fixture on remount and clears it on logout 13220ms
+     → Unable to find role="heading" and name "Giao dịch của tôi"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+  [36m<div>[39m
+    [36m<details[39m
+      [33mclass[39m=[32m"_previewTools_cb3420"[39m
+    [36m>[39m
+      [36m<summary>[39m
+        [0mĐiều khiển bản xem thử[0m
+      [36m</summary>[39m
+      [36m<aside[39m
+        [33maria-label[39m=[32m"Điều khiển auth mock v2"[39m
+        [33mclass[39m=[32m"preview-toolbar"[39m
+      [36m>[39m
+        [36m<strong>[39m
+          [0mAuth v2 · dữ liệu tổng hợp[0m
+        [36m</strong>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Kịch bản auth"[39m
+          [33mclass[39m=[32m"ant-select ant-select-outlined css-dev-only-do-not-override-wnmc19 ant-select-single ant-select-show-arrow"[39m
+          [33mstyle[39m=[32m"min-width: 200px;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ant-select-selector"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"ant-select-selection-wrap"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ant-select-selection-search"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33maria-autocomplete[39m=[32m"list"[39m
+                  [33maria-controls[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33maria-haspopup[39m=[32m"listbox"[39m
+                  [33maria-label[39m=[32m"Kịch bản auth"[39m
+                  [33maria-owns[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                  [33mautocomplete[39m=[32m"off"[39m
+                  [33mclass[39m=[32m"ant-select-selection-search-input"[39m
+                  [33mid[39m=[32m"rc_select_TEST_OR_SSR"[39m
+                  [33mreadonly[39m=[32m""[39m
+                  [33mrole[39m=[32m"combobox"[39m
+                  [33mstyle[39m=[32m"opacity: 0;"[39m
+                  [33mtype[39m=[32m"search"[39m
+                  [33munselectable[39m=[32m"on"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ant-select-selection-item"[39m
+                [33mtitle[39m=[32m"Chưa đăng nhập"[39m
+              [36m>[39m
+                [0mChưa đăng nhập[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"ant-select-arrow"[39m
+            [33mstyle[39m=[32m"user-select: none;"[39m
+            [33munselectable[39m=[32m"on"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-label[39m=[32m"down"[39m
+              [33mclass[39m=[32m"anticon anticon-down ant-select-suffix"[39m
+              [33mrole[39m=[32m"img"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mdata-icon[39m=[32m"down"[39m
+                [33mfill[39m=[32m"currentColor"[39m
+                [33mfocusable[39m=[32m"false"[39m
+                [33mheight[39m=[32m"1em"[39m
+                [33mviewBox[39m=[32m"64 64 896 896"[39m
+                [33mwidth[39m=[32m"1em"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mMở kịch bản[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mXem mã OTP fixture[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<a[39m
+          [33mhref[39m=[32m"/login"[39m
+        [36m>[39m
+          [0mXem lại các màn cũ[0m
+        [36m</a>[39m
+        [36m<span>[39m
+          [0mLogin: fixture-customer hoặc fixture-mfa; mật khẩu mẫu: fixture-only. Chỉ dùng dữ liệu thử. Cờ khôi phục fixture không chứng minh cookie/session BE.[0m
+        [36m</span>[39m
+      [36m</aside>[39m
+    [36m</details>[39m
+    [36m<details[39m
+      [33mclass[39m=[32m"_previewTools_cb3420"[39m
+    [36m>[39m
+      [36m<summary>[39m
+        [0mĐiều khiển bản xem thử[0m
+      [36m</summary>[39m
+      [36m<aside[39m
+        [33maria-label[39m=[32m"Điều khiển customer mock"[39m
+        [33mclass[39m=[32m"preview-toolbar"[39m
+      [36m>[39m
+        [36m<strong>[39m
+          [0mCustomer v2 · dữ liệu tổng hợp[0m
+        [36m</strong>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Kịch bản customer"[39m
+          [33mclass[39m=[32m"ant-select ant-select-outlined css-dev-only-do-not-override-wnmc19 ant-select-single ant-select-show-arrow"[39m
+          [33mstyle[39m=[32m"width: 220px;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ant-select-selector"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"ant-select-selection-wrap"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ant-select-selection-search"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33maria-autocomplete[39m=[32m"list"[39m
+                  [33maria-controls[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33maria-haspopup[39m=[32m"listbox"[39m
+                  [33maria-label[39m=[32m"Kịch bản customer"[39m
+                  [33maria-owns[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                  [33mautocomplete[39m=[32m"off"[39m
+                  [33mclass[39m=[32m"ant-select-selection-search-input"[39m
+                  [33mid[39m=[32m"rc_select_TEST_OR_SSR"[39m
+                  [33mreadonly[39m=[32m""[39m
+                  [33mrole[39m=[32m"combobox"[39m
+                  [33mstyle[39m=[32m"opacity: 0;"[39m
+                  [33mtype[39m=[32m"search"[39m
+                  [33munselectable[39m=[32m"on"[39m
+                  [33mvalue[39m=[32m""...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+  [36m<div>[39m
+    [36m<details[39m
+      [33mclass[39m=[32m"_previewTools_cb3420"[39m
+    [36m>[39m
+      [36m<summary>[39m
+        [0mĐiều khiển bản xem thử[0m
+      [36m</summary>[39m
+      [36m<aside[39m
+        [33maria-label[39m=[32m"Điều khiển auth mock v2"[39m
+        [33mclass[39m=[32m"preview-toolbar"[39m
+      [36m>[39m
+        [36m<strong>[39m
+          [0mAuth v2 · dữ liệu tổng hợp[0m
+        [36m</strong>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Kịch bản auth"[39m
+          [33mclass[39m=[32m"ant-select ant-select-outlined css-dev-only-do-not-override-wnmc19 ant-select-single ant-select-show-arrow"[39m
+          [33mstyle[39m=[32m"min-width: 200px;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ant-select-selector"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"ant-select-selection-wrap"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ant-select-selection-search"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33maria-autocomplete[39m=[32m"list"[39m
+                  [33maria-controls[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33maria-haspopup[39m=[32m"listbox"[39m
+                  [33maria-label[39m=[32m"Kịch bản auth"[39m
+                  [33maria-owns[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                  [33mautocomplete[39m=[32m"off"[39m
+                  [33mclass[39m=[32m"ant-select-selection-search-input"[39m
+                  [33mid[39m=[32m"rc_select_TEST_OR_SSR"[39m
+                  [33mreadonly[39m=[32m""[39m
+                  [33mrole[39m=[32m"combobox"[39m
+                  [33mstyle[39m=[32m"opacity: 0;"[39m
+                  [33mtype[39m=[32m"search"[39m
+                  [33munselectable[39m=[32m"on"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ant-select-selection-item"[39m
+                [33mtitle[39m=[32m"Chưa đăng nhập"[39m
+              [36m>[39m
+                [0mChưa đăng nhập[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"ant-select-arrow"[39m
+            [33mstyle[39m=[32m"user-select: none;"[39m
+            [33munselectable[39m=[32m"on"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-label[39m=[32m"down"[39m
+              [33mclass[39m=[32m"anticon anticon-down ant-select-suffix"[39m
+              [33mrole[39m=[32m"img"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mdata-icon[39m=[32m"down"[39m
+                [33mfill[39m=[32m"currentColor"[39m
+                [33mfocusable[39m=[32m"false"[39m
+                [33mheight[39m=[32m"1em"[39m
+                [33mviewBox[39m=[32m"64 64 896 896"[39m
+                [33mwidth[39m=[32m"1em"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mMở kịch bản[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mXem mã OTP fixture[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<a[39m
+          [33mhref[39m=[32m"/login"[39m
+        [36m>[39m
+          [0mXem lại các màn cũ[0m
+        [36m</a>[39m
+        [36m<span>[39m
+          [0mLogin: fixture-customer hoặc fixture-mfa; mật khẩu mẫu: fixture-only. Chỉ dùng dữ liệu thử. Cờ khôi phục fixture không chứng minh cookie/session BE.[0m
+        [36m</span>[39m
+      [36m</aside>[39m
+    [36m</details>[39m
+    [36m<details[39m
+      [33mclass[39m=[32m"_previewTools_cb3420"[39m
+    [36m>[39m
+      [36m<summary>[39m
+        [0mĐiều khiển bản xem thử[0m
+      [36m</summary>[39m
+      [36m<aside[39m
+        [33maria-label[39m=[32m"Điều khiển customer mock"[39m
+        [33mclass[39m=[32m"preview-toolbar"[39m
+      [36m>[39m
+        [36m<strong>[39m
+          [0mCustomer v2 · dữ liệu tổng hợp[0m
+        [36m</strong>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Kịch bản customer"[39m
+          [33mclass[39m=[32m"ant-select ant-select-outlined css-dev-only-do-not-override-wnmc19 ant-select-single ant-select-show-arrow"[39m
+          [33mstyle[39m=[32m"width: 220px;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ant-select-selector"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"ant-select-selection-wrap"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ant-select-selection-search"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33maria-autocomplete[39m=[32m"list"[39m
+                  [33maria-controls[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33maria-haspopup[39m=[32m"listbox"[39m
+                  [33maria-label[39m=[32m"Kịch bản customer"[39m
+                  [33maria-owns[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                  [33mautocomplete[39m=[32m"off"[39m
+                  [33mclass[39m=[32m"ant-select-selection-search-input"[39m
+                  [33mid[39m=[32m"rc_select_TEST_OR_SSR"[39m
+                  [33mreadonly[39m=[32m""[39m
+                  [33mrole[39m=[32m"combobox"[39m
+                  [33mstyle[39m=[32m"opacity: 0;"[39m
+                  [33mtype[39m=[32m"search"[39m
+                  [33munselectable[39m=[32m"on"[39m
+                  [33mvalue[39m=[32m""...
+   ✓ runs MFA through the actual preview host and exposes only an explicit synthetic OTP helper  7456ms
+   ✓ keeps a staff fixture in the session summary without opening customer screens  3423ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx (14 tests) 16561ms
+   ✓ login OTP cooldown v1 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate  1576ms
+   ✓ login OTP cooldown v1 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate  600ms
+   ✓ login OTP cooldown v1 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After  1276ms
+   ✓ login OTP cooldown v1 > keeps resend limited after an incorrect OTP and unlocks resend at its own deadline  1181ms
+   ✓ login OTP cooldown v1 > does not allow verification after expiresAt even when resend was rate limited  1242ms
+   ✓ login OTP cooldown v1 > verify 410 remains terminal even after a resend cooldown  1206ms
+   ✓ login OTP cooldown v1 > verify 423 remains terminal even after a resend cooldown  1259ms
+   ✓ login OTP cooldown v2 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate  752ms
+   ✓ login OTP cooldown v2 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate  804ms
+   ✓ login OTP cooldown v2 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After  1350ms
+   ✓ login OTP cooldown v2 > keeps resend limited after an incorrect OTP and unlocks resend at its own deadline  1327ms
+   ✓ login OTP cooldown v2 > does not allow verification after expiresAt even when resend was rate limited  1431ms
+   ✓ login OTP cooldown v2 > verify 410 remains terminal even after a resend cooldown  1219ms
+   ✓ login OTP cooldown v2 > verify 423 remains terminal even after a resend cooldown  1323ms
+ ✓ src/mocks/TransferPreview.test.tsx (2 tests) 12199ms
+   ✓ loads only source accounts and keeps submit disabled while recipient confirmation is unresolved  5874ms
+   ✓ reviews schema-valid input while keeping the transfer action disabled  6314ms
+ ✓ src/features/auth/AuthPages.test.tsx (2 tests) 11433ms
+   ✓ recovery never opens password form before server verification; confirmation mismatch never sends reset  8682ms
+   ✓ registration verifies OTP through the new API before displaying profile and sends proof without OTP  2749ms
+ ✓ src/features/staff/v1/StaffLookup.test.tsx (17 tests) 8598ms
+   ✓ allows OPERATIONS to list, filter, page, open detail and return with filters  3382ms
+   ✓ allows ADMIN to list, filter, page, open detail and return with filters  1749ms
+   ✓ allows AUDITOR to list, filter, page, open detail and return with filters  1516ms
+   ✓ resets page on filter and shows empty state  625ms
+ ✓ src/features/auth/v1/passcode.test.tsx (6 tests) 12484ms
+   ✓ logs in with a registered device context and preserves leading zeros without storing a credential  3068ms
+   ✓ explains invalid passcode input, focuses the field and does not send credentials  2595ms
+   ✓ does not offer passcode on an unregistered browser  516ms
+   ✓ enrolls through a fresh OTP, validates confirmation, sends CSRF and clears secret fields  4372ms
+   ✓ requires a password/OTP session before lifecycle actions  1922ms
+ ✓ src/mocks/FraudPreview.test.tsx (2 tests) 5349ms
+   ✓ reads flags and shows detail from list with all review decisions disabled  4466ms
+   ✓ shows empty and forbidden states  870ms
+ ✓ src/mocks/RolePreview.test.tsx (3 tests) 9170ms
+   ✓ shows review and reads only ROLE_CHANGE approvals without sending a mutation  4692ms
+   ✓ switches the approval panel to an empty GET fixture  4457ms
+ ✓ src/features/transfers/TransferPage.test.tsx (1 test) 4536ms
+   ✓ blocks a new transfer after an unknown response and manually reconciles with the original key and payload  4533ms
+ ✓ src/mocks/ApprovalPreview.test.tsx (3 tests) 3753ms
+   ✓ shows only approval metadata and disables decisions  2550ms
+   ✓ shows empty and error states from explicit fixture scenarios  792ms
+   ✓ applies contract request type filter and gives a safe missing-detail state  399ms
+ ✓ src/mocks/AuditPreview.test.tsx (2 tests) 4396ms
+   ✓ reads the audit page and detail through the declared GET paths without rendering open state  3686ms
+   ✓ shows empty and forbidden states  702ms
+ ✓ src/mocks/StaffCustomerPreview.test.tsx (3 tests) 3559ms
+   ✓ reads masked customer and accounts by ID without sending phone search  2477ms
+   ✓ shows a safe empty-account state and a forbidden state  752ms
+   ✓ shows a safe not-found state for an unknown ID  316ms
+ ✓ src/features/transfers/v1/TransferRecoveryView.test.tsx (5 tests) 3121ms
+   ✓ respects a valid Retry-After across reference edits without retrying automatically  1679ms
+   ✓ queries only existing GET by reference; PENDING keeps the warning and blocks acknowledgement  431ms
+   ✓ does not infer an old attempt from an arbitrary terminal lookup after reload; manual acknowledgement is explicit  501ms
+ ✓ src/features/transfers/v1/RecipientResolvePanel.test.tsx (6 tests) 3045ms
+   ✓ resolves exact input with cookie/CSRF and only permits recipient review; never sends a transfer  1879ms
+   ✓ does not reveal a name on generic unavailable and honors Retry-After for quota errors  498ms
+ ✓ src/shared/ui/FeatureBoundary.test.tsx (1 test) 866ms
+   ✓ keeps the host visible and offers recovery when a feature cannot render  862ms
+ ✓ src/features/transfers/v1/TransferReceipt.test.tsx (9 tests) 1848ms
+   ✓ renders success/replay fields and exact Money without another request  374ms
+ ✓ src/mocks/v2-auth-persistence.test.ts (3 tests) 215ms
+ ✓ src/shared/ui/feedback.test.tsx (1 test) 241ms
+ ✓ src/features/fraud/v2/fraud-api.test.ts (2 tests) 196ms
+ ✓ src/mocks/legacy-preview.test.ts (2 tests) 43ms
+ ✓ src/features/approvals/v1/guard.test.ts (2 tests) 24ms
+ ✓ src/features/accounts/v2/CustomerPanels.test.tsx (4 tests) 668ms
+   ✓ renders masked customer profile and handles missing optional fields  495ms
+ ✓ src/features/transfers/v1/transfer-controller.test.ts (10 tests) 867ms
+ ✓ src/features/approvals/v1/controller.test.ts (16 tests) 495ms
+ ✓ src/shared/auth/multitab-logout.test.ts (15 tests) 452ms
+ ✓ src/api/client.test.ts (8 tests) 353ms
+ ✓ src/shared/auth/session.test.ts (20 tests) 295ms
+ ✓ src/shared/auth/mfa.test.ts (9 tests) 305ms
+ ✓ src/features/accounts/v1/customer-read-api.test.ts (4 tests) 114ms
+ ✓ src/shared/api/client.test.ts (28 tests) 159ms
+stderr | src/mocks/handlers.test.ts > target-contract mock API > fails closed for v1 login until the MFA flow is implemented
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • POST http://localhost/api/v1/auth/login
+
+  • Request body: {"username":"fixture","password":"fixture"}
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | src/mocks/handlers.test.ts > target-contract mock API > fails closed for an unimplemented API instead of reaching backend
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET http://localhost/api/v1/not-in-contract
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ ✓ src/mocks/handlers.test.ts (3 tests) 201ms
+ ✓ src/shared/auth/step-up.test.ts (4 tests) 165ms
+ ✓ src/features/limits/v1/limits-read-api.test.ts (2 tests) 104ms
+ ✓ src/mocks/v2-customer.test.ts (4 tests) 162ms
+ ✓ src/shared/api/v1-transport.test.mjs (2 tests) 90ms
+ ✓ src/mocks/v2-auth.test.ts (4 tests) 119ms
+ ✓ src/features/accounts/v2/customer-api.test.ts (2 tests) 113ms
+ ✓ src/features/approvals/v2/approval-api.test.ts (2 tests) 27ms
+ ✓ src/shared/auth/v1-session.test.ts (2 tests) 124ms
+ ✓ src/features/history/v1/history-read-api.test.ts (2 tests) 113ms
+ ✓ src/features/accounts/v1/customer-read-contract.test.mjs (1 test) 110ms
+ ✓ src/features/audit/v1/audit-export.test.ts (6 tests) 160ms
+ ✓ src/features/transfers/v1/transfer-recovery.test.ts (7 tests) 26ms
+ ✓ src/shared/api/contracts.test.mjs (2 tests) 15ms
+ ✓ src/mocks/wait-for-control.test.ts (3 tests) 24ms
+ ✓ src/shared/lib/money.test.ts (29 tests) 22ms
+ ✓ src/shared/lib/id.test.ts (18 tests) 18ms
+ ✓ src/stores/session.test.ts (3 tests) 10ms
+ ✓ src/shared/auth/feature-policy.test.ts (6 tests) 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mocks/AuthPreview.test.tsx > mounts the actual preview host, clears old cache, restores its fixture on remount and clears it on logout
+TestingLibraryElementError: Unable to find role="heading" and name "Giao dịch của tôi"
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+  <div>
+    <details
+      class="_previewTools_cb3420"
+    >
+      <summary>
+        Điều khiển bản xem thử
+      </summary>
+      <aside
+        aria-label="Điều khiển auth mock v2"
+        class="preview-toolbar"
+      >
+        <strong>
+          Auth v2 · dữ liệu tổng hợp
+        </strong>
+        <div
+          aria-label="Kịch bản auth"
+          class="ant-select ant-select-outlined css-dev-only-do-not-override-wnmc19 ant-select-single ant-select-show-arrow"
+          style="min-width: 200px;"
+        >
+          <div
+            class="ant-select-selector"
+          >
+            <span
+              class="ant-select-selection-wrap"
+            >
+              <span
+                class="ant-select-selection-search"
+              >
+                <input
+                  aria-autocomplete="list"
+                  aria-controls="rc_select_TEST_OR_SSR_list"
+                  aria-expanded="false"
+                  aria-haspopup="listbox"
+                  aria-label="Kịch bản auth"
+                  aria-owns="rc_select_TEST_OR_SSR_list"
+                  autocomplete="off"
+                  class="ant-select-selection-search-input"
+                  id="rc_select_TEST_OR_SSR"
+                  readonly=""
+                  role="combobox"
+                  style="opacity: 0;"
+                  type="search"
+                  unselectable="on"
+                  value=""
+                />
+              </span>
+              <span
+                class="ant-select-selection-item"
+                title="Chưa đăng nhập"
+              >
+                Chưa đăng nhập
+              </span>
+            </span>
+          </div>
+          <span
+            aria-hidden="true"
+            class="ant-select-arrow"
+            style="user-select: none;"
+            unselectable="on"
+          >
+            <span
+              aria-label="down"
+              class="anticon anticon-down ant-select-suffix"
+              role="img"
+            >
+              <svg
+                aria-hidden="true"
+                data-icon="down"
+                fill="currentColor"
+                focusable="false"
+                height="1em"
+                viewBox="64 64 896 896"
+                width="1em"
+              >
+                <path
+                  d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+                />
+              </svg>
+            </span>
+          </span>
+        </div>
+        <button
+          class="ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+          type="button"
+        >
+          <span>
+            Mở kịch bản
+          </span>
+        </button>
+        <button
+          class="ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+          type="button"
+        >
+          <span>
+            Xem mã OTP fixture
+          </span>
+        </button>
+        <a
+          href="/login"
+        >
+          Xem lại các màn cũ
+        </a>
+        <span>
+          Login: fixture-customer hoặc fixture-mfa; mật khẩu mẫu: fixture-only. Chỉ dùng dữ liệu thử. Cờ khôi phục fixture không chứng minh cookie/session BE.
+        </span>
+      </aside>
+    </details>
+    <details
+      class="_previewTools_cb3420"
+    >
+      <summary>
+        Điều khiển bản xem thử
+      </summary>
+      <aside
+        aria-label="Điều khiển customer mock"
+        class="preview-toolbar"
+      >
+        <strong>
+          Customer v2 · dữ liệu tổng hợp
+        </strong>
+        <div
+          aria-label="Kịch bản customer"
+          class="ant-select ant-select-outlined css-dev-only-do-not-override-wnmc19 ant-select-single ant-select-show-arrow"
+          style="width: 220px;"
+        >
+          <div
+            class="ant-select-selector"
+          >
+            <span
+              class="ant-select-selection-wrap"
+            >
+              <span
+                class="ant-select-selection-search"
+              >
+                <input
+                  aria-autocomplete="list"
+                  aria-controls="rc_select_TEST_OR_SSR_list"
+                  aria-expanded="false"
+                  aria-haspopup="listbox"
+                  aria-label="Kịch bản customer"
+                  aria-owns="rc_select_TEST_OR_SSR_list"
+                  autocomplete="off"
+                  class="ant-select-selection-search-input"
+                  id="rc_select_TEST_OR_SSR"
+                  readonly=""
+                  role="combobox"
+                  style="opacity: 0;"
+                  type="search"
+                  unselectable="on"
+                  value=""...
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+  <div>
+    <details
+      class="_previewTools_cb3420"
+    >
+      <summary>
+        Điều khiển bản xem thử
+      </summary>
+      <aside
+        aria-label="Điều khiển auth mock v2"
+        class="preview-toolbar"
+      >
+        <strong>
+          Auth v2 · dữ liệu tổng hợp
+        </strong>
+        <div
+          aria-label="Kịch bản auth"
+          class="ant-select ant-select-outlined css-dev-only-do-not-override-wnmc19 ant-select-single ant-select-show-arrow"
+          style="min-width: 200px;"
+        >
+          <div
+            class="ant-select-selector"
+          >
+            <span
+              class="ant-select-selection-wrap"
+            >
+              <span
+                class="ant-select-selection-search"
+              >
+                <input
+                  aria-autocomplete="list"
+                  aria-controls="rc_select_TEST_OR_SSR_list"
+                  aria-expanded="false"
+                  aria-haspopup="listbox"
+                  aria-label="Kịch bản auth"
+                  aria-owns="rc_select_TEST_OR_SSR_list"
+                  autocomplete="off"
+                  class="ant-select-selection-search-input"
+                  id="rc_select_TEST_OR_SSR"
+                  readonly=""
+                  role="combobox"
+                  style="opacity: 0;"
+                  type="search"
+                  unselectable="on"
+                  value=""
+                />
+              </span>
+              <span
+                class="ant-select-selection-item"
+                title="Chưa đăng nhập"
+              >
+                Chưa đăng nhập
+              </span>
+            </span>
+          </div>
+          <span
+            aria-hidden="true"
+            class="ant-select-arrow"
+            style="user-select: none;"
+            unselectable="on"
+          >
+            <span
+              aria-label="down"
+              class="anticon anticon-down ant-select-suffix"
+              role="img"
+            >
+              <svg
+                aria-hidden="true"
+                data-icon="down"
+                fill="currentColor"
+                focusable="false"
+                height="1em"
+                viewBox="64 64 896 896"
+                width="1em"
+              >
+                <path
+                  d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+                />
+              </svg>
+            </span>
+          </span>
+        </div>
+        <button
+          class="ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+          type="button"
+        >
+          <span>
+            Mở kịch bản
+          </span>
+        </button>
+        <button
+          class="ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+          type="button"
+        >
+          <span>
+            Xem mã OTP fixture
+          </span>
+        </button>
+        <a
+          href="/login"
+        >
+          Xem lại các màn cũ
+        </a>
+        <span>
+          Login: fixture-customer hoặc fixture-mfa; mật khẩu mẫu: fixture-only. Chỉ dùng dữ liệu thử. Cờ khôi phục fixture không chứng minh cookie/session BE.
+        </span>
+      </aside>
+    </details>
+    <details
+      class="_previewTools_cb3420"
+    >
+      <summary>
+        Điều khiển bản xem thử
+      </summary>
+      <aside
+        aria-label="Điều khiển customer mock"
+        class="preview-toolbar"
+      >
+        <strong>
+          Customer v2 · dữ liệu tổng hợp
+        </strong>
+        <div
+          aria-label="Kịch bản customer"
+          class="ant-select ant-select-outlined css-dev-only-do-not-override-wnmc19 ant-select-single ant-select-show-arrow"
+          style="width: 220px;"
+        >
+          <div
+            class="ant-select-selector"
+          >
+            <span
+              class="ant-select-selection-wrap"
+            >
+              <span
+                class="ant-select-selection-search"
+              >
+                <input
+                  aria-autocomplete="list"
+                  aria-controls="rc_select_TEST_OR_SSR_list"
+                  aria-expanded="false"
+                  aria-haspopup="listbox"
+                  aria-label="Kịch bản customer"
+                  aria-owns="rc_select_TEST_OR_SSR_list"
+                  autocomplete="off"
+                  class="ant-select-selection-search-input"
+                  id="rc_select_TEST_OR_SSR"
+                  readonly=""
+                  role="combobox"
+                  style="opacity: 0;"
+                  type="search"
+                  unselectable="on"
+                  value=""...
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/mocks/AuthPreview.test.tsx:85:16
+     83|   await screen.findByRole("heading", { name: "Tổng quan" });
+     84|   fireEvent.click(screen.getByRole("button", { name: "Lịch sử giao dịc…
+     85|   await screen.findByRole("heading", { name: "Giao dịch của tôi" });
+       |                ^
+     86|   expect(location.pathname).toBe("/customer/history");
+     87|   fireEvent.click(screen.getByRole("button", { name: "Đăng xuất" }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/features/accounts/v1/V1CustomerDashboard.test.tsx > reviews and submits the integrated M5 form once and shows an authoritative receipt
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx:29:1
+     27| afterEach(cleanup);
+     28| 
+     29| it("reviews and submits the integrated M5 form once and shows an autho…
+       | ^
+     30|   localStorage.clear();
+     31|   Object.defineProperty(navigator, "locks", {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 53 passed (55)
+      Tests  2 failed | 379 passed (381)
+   Start at  15:33:47
+   Duration  547.69s (transform 4.73s, setup 0ms, collect 474.11s, tests 452.62s, environment 94.40s, prepare 24.57s)
+
