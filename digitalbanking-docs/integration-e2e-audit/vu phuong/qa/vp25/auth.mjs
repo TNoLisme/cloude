@@ -118,7 +118,9 @@ try {
   await customer.page.goto(origin + "/customer/transfers/new");
   for (const [selector, text] of [["#transfer-source", "0011"], ["#transfer-kind", "Giữa tài khoản của tôi"], ["#transfer-destination", "0013"]]) {
     await customer.page.locator(".ant-select:has(" + selector + ") .ant-select-selector").click();
-    await customer.page.locator(".ant-select-dropdown:visible .ant-select-item-option-content").filter({ hasText: text }).click();
+    const listId = await customer.page.locator(selector).getAttribute("aria-controls");
+    assert(listId);
+    await customer.page.locator(".ant-select-dropdown").filter({ has: customer.page.locator("#" + listId) }).locator(".ant-select-item-option-content").filter({ hasText: text }).click();
   }
   await customer.page.getByLabel("Số tiền (VND)", { exact: true }).fill("2000.50");
   await customer.page.getByRole("button", { name: "Tiếp tục", exact: true }).click();
