@@ -138,7 +138,7 @@ public final class TransferCreateAdapters implements TransferPreflightCandidate.
         var transfer = new TransferIdentity(references.generate(), request.customerId(), request.actorId(),
                 source.accountId(), destinationId, null);
         return new Accepted(new Command(transfer, amount, payload.description(), request.correlationId(),
-                request.idempotencyKey(), requestHash, null));
+                request.idempotencyKey(), requestHash, null, payload.purposeCategory(), request.advisoryDraftId()));
     }
 
     @Override
@@ -184,7 +184,7 @@ public final class TransferCreateAdapters implements TransferPreflightCandidate.
             try {
                 pending = transfers.insertPending(new PendingInsert(command.identity(), command.amount(),
                         command.description(), command.correlationId(), command.idempotencyKey(), command.requestHash(),
-                        ttl.seconds(), ttl.version()));
+                        ttl.seconds(), ttl.version(), command.purposeCategory(), command.advisoryDraftId()));
                 return pending.id();
             } catch (TransferPersistence.DuplicateIdempotencyKeyException duplicate) {
                 throw new TransferIntentCandidate.DuplicateKeyRace();

@@ -16,6 +16,15 @@ class TransferRequestHashTest {
     private final TransferRequestHash hasher = new TransferRequestHash(new ObjectMapper(), new JcsCanonicalizer());
     private final Destination accountNumber = new Destination(DestinationType.ACCOUNT_NUMBER, "0123456789");
 
+    @Test
+    void bindsPurposeToRequestWhilePreservingLegacyUnknownHash() {
+        String old = hasher.hash(2001, 3001, accountNumber, amount("150000.00"), "text");
+        assertEquals(old, hasher.hash(2001, 3001, accountNumber, amount("150000.00"), "text", "UNKNOWN"));
+        assertNotEquals(old, hasher.hash(2001, 3001, accountNumber, amount("150000.00"), "text", "INVOICE"));
+        assertNotEquals(hasher.hash(2001, 3001, accountNumber, amount("150000.00"), "text", "INVOICE"),
+                hasher.hash(2001, 3001, accountNumber, amount("150000.00"), "text", "SALARY"));
+    }
+
     private TransferAmount amount(String value) {
         return new TransferAmount(new BigDecimal(value), "VND");
     }

@@ -283,6 +283,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/transfer-risk-assessment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Đánh giá advisory trước khi xác nhận chuyển tiền
+         * @description CUSTOMER với TRANSFER_CREATE đánh giá nháp chuyển tiền hiện tại trước khi xác nhận. Chỉ nhận sourceAccountId, destination, amount, currency; mọi đặc trưng lịch sử do Backend tự tính từ giao dịch COMPLETED của chính customer và tài khoản nguồn trong cửa sổ gần đây. Không nhận customerId, feature, score hay identity từ client.
+         *     Đây là cảnh báo, không phải kết luận gian lận, không phải xác suất và không phải quyết định thanh toán. Không tạo intent, idempotency record, OTP challenge, transfer row, ledger entry hay audit money event; POST /transfers không phụ thuộc kết quả này. Thiếu lịch sử trả INSUFFICIENT_HISTORY, không được hiểu là an toàn. Khi scorer chưa được tích hợp hoặc lỗi, trả UNAVAILABLE thay vì điểm 0.
+         *     Endpoint mặc định tắt (app.transfer.advisory.enabled=false); khi tắt, client nhận 404 và luồng chuyển tiền hiện tại không đổi.
+         */
+        post: operations["assessTransferRisk"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/transfers": {
         parameters: {
             query?: never;
@@ -493,6 +515,40 @@ export interface paths {
         put?: never;
         /** Ghi nhận quyết định review fraud flag */
         post: operations["reviewFraudFlag"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/advisory-assessments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Danh sách lịch sử đánh giá advisory Rule + SystemOne (chỉ đọc) */
+        get: operations["listAdvisoryAssessments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/advisory-assessments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Chi tiết truy vết đánh giá advisory Rule + SystemOne (chỉ đọc) */
+        get: operations["getAdvisoryAssessment"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1306,12 +1362,42 @@ export interface components {
             correlationId: string;
         };
         Destination: components["schemas"]["DestinationAccountId"] | components["schemas"]["DestinationAccountNumber"];
+        /**
+         * @description Mục đích người gửi tự khai, backend xác minh cùng chủ độc lập.
+         * @default UNKNOWN
+         * @enum {string}
+         */
+        TransferPurpose: "UNKNOWN" | "FAMILY_SUPPORT" | "RENT" | "INVOICE" | "DEPOSIT" | "SALARY" | "GIFT" | "TRANSFER_OWN" | "OTHER";
         TransferCreateRequest: {
             sourceAccountId: components["schemas"]["ID"];
             destination: components["schemas"]["Destination"];
             amount: components["schemas"]["Money"];
             currency?: components["schemas"]["Currency"];
             description?: string | null;
+            purposeCategory?: components["schemas"]["TransferPurpose"];
+            /** @description Mã nháp advisory tùy chọn để liên kết xác định sau xác nhận; không dùng cho canonical hash hay OTP binding. */
+            advisoryDraftId?: string | null;
+        };
+        TransferRiskAssessmentRequest: {
+            sourceAccountId: components["schemas"]["ID"];
+            destination: components["schemas"]["Destination"];
+            amount: components["schemas"]["Money"];
+            currency?: components["schemas"]["Currency"];
+            purposeCategory?: components["schemas"]["TransferPurpose"];
+            /**
+             * @description false trả rule ngay, true bổ sung SystemOne trong cùng ngân sách server.
+             * @default true
+             */
+            includeClassifier: boolean;
+            /** @description Mã nháp opaque phía client để nhóm hai lượt đánh giá của cùng khách hàng. */
+            draftId?: string;
+        };
+        /** @description Chỉ trạng thái và mã lý do allowlist; không có score, xác suất hay free text từ model. UNAVAILABLE nghĩa là chưa đánh giá được, không phải an toàn. */
+        TransferRiskAssessmentResponse: {
+            /** @enum {string} */
+            status: "WARNING" | "NO_WARNING" | "INSUFFICIENT_HISTORY" | "UNAVAILABLE";
+            reasons: ("NEW_RECIPIENT" | "AMOUNT_ABOVE_BASELINE" | "RECIPIENT_CUMULATIVE_AMOUNT" | "RECIPIENT_HIGH_FREQUENCY" | "UNUSUAL_TRANSFER_BURST")[];
+            correlationId: string;
         };
         TransferResponse: {
             reference: components["schemas"]["Reference"];
@@ -1319,6 +1405,7 @@ export interface components {
             amount: components["schemas"]["Money"];
             currency: components["schemas"]["Currency"];
             description?: string | null;
+            purposeCategory?: components["schemas"]["TransferPurpose"];
             sourceAccount: components["schemas"]["AccountRef"];
             destinationAccount: components["schemas"]["AccountRef"];
             /** @enum {string|null} */
@@ -1362,6 +1449,7 @@ export interface components {
             status: components["schemas"]["TransferStatus"];
             counterparty: components["schemas"]["Counterparty"];
             description?: string | null;
+            purposeCategory?: components["schemas"]["TransferPurpose"];
             createdAt: components["schemas"]["Instant"];
             /** Format: date-time */
             completedAt?: string | null;
@@ -1567,6 +1655,70 @@ export interface components {
         };
         FraudFlagPage: {
             items: components["schemas"]["FraudFlag"][];
+            page: components["schemas"]["PageMeta"];
+            asOf: components["schemas"]["Instant"];
+        };
+        /** @enum {string} */
+        AdvisoryStatus: "WARNING" | "NO_WARNING" | "INSUFFICIENT_HISTORY" | "UNAVAILABLE";
+        /** @enum {string} */
+        AdvisoryClassifierStatus: "DISABLED" | "SKIPPED" | "SUCCESS" | "TIMEOUT" | "HTTP_ERROR" | "INVALID_RESPONSE";
+        /** @enum {string} */
+        AdvisoryEvaluationPhase: "RULE_ONLY" | "COMBINED";
+        AdvisoryAssessmentSummary: {
+            assessmentId: components["schemas"]["ID"];
+            draftId: string;
+            evaluationPhase: components["schemas"]["AdvisoryEvaluationPhase"];
+            customerId: components["schemas"]["ID"];
+            sourceAccountId: components["schemas"]["ID"];
+            sourceAccountMasked: string;
+            destinationAccountId?: string | null;
+            destinationAccountMasked?: string | null;
+            amount: components["schemas"]["Money"];
+            currency: components["schemas"]["Currency"];
+            purposeCategory: components["schemas"]["TransferPurpose"];
+            purposeSelfDeclared: boolean;
+            finalStatus: components["schemas"]["AdvisoryStatus"];
+            ruleStatus: components["schemas"]["AdvisoryStatus"];
+            ruleReasons: string[];
+            classifierStatus: components["schemas"]["AdvisoryClassifierStatus"];
+            classifierScore?: number | null;
+            contributingSources: string[];
+            totalDurationMs: number;
+            assessedAt: components["schemas"]["Instant"];
+            correlationId: string;
+            transferReference?: string | null;
+        };
+        AdvisoryAssessmentDetail: components["schemas"]["AdvisoryAssessmentSummary"] & {
+            actorUserId: components["schemas"]["ID"];
+            requestId?: string | null;
+            destinationSameCustomer?: boolean | null;
+            featureVersion: string;
+            featureSnapshot: {
+                [key: string]: unknown;
+            };
+            rulePolicyVersion?: number | null;
+            rulePolicySnapshot?: {
+                [key: string]: unknown;
+            } | null;
+            classifierModel?: string | null;
+            promptVersion?: string | null;
+            classifierConfigVersion?: number | null;
+            classifierThreshold?: number | null;
+            classifierHttpStatus?: number | null;
+            ruleDurationMs: number;
+            classifierDurationMs?: number | null;
+            explanation: {
+                summaryCode: string;
+                ruleEvaluated: boolean;
+                ruleMatchedReasons: string[];
+                classifierParticipated: boolean;
+                classifierTriggered: boolean;
+                finalDecisionBasis: string;
+            };
+            relatedPasses: components["schemas"]["AdvisoryAssessmentSummary"][];
+        };
+        AdvisoryAssessmentPage: {
+            items: components["schemas"]["AdvisoryAssessmentSummary"][];
             page: components["schemas"]["PageMeta"];
             asOf: components["schemas"]["Instant"];
         };
@@ -2337,6 +2489,53 @@ export interface operations {
             503: components["responses"]["ServiceUnavailable"];
         };
     };
+    assessTransferRisk: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferRiskAssessmentRequest"];
+            };
+        };
+        responses: {
+            /** @description Kết quả advisory cho đúng nháp hiện tại */
+            200: {
+                headers: {
+                    "Cache-Control"?: "no-store";
+                    "X-Correlation-ID": components["headers"]["XCorrelationId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferRiskAssessmentResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            /** @description Tài khoản đích không ở trạng thái ACTIVE */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            413: components["responses"]["PayloadTooLarge"];
+            429: components["responses"]["TooManyRequests"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
     createTransfer: {
         parameters: {
             query?: never;
@@ -2849,6 +3048,85 @@ export interface operations {
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    listAdvisoryAssessments: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["AdvisoryStatus"];
+                classifierStatus?: components["schemas"]["AdvisoryClassifierStatus"];
+                evaluationPhase?: components["schemas"]["AdvisoryEvaluationPhase"];
+                customerId?: components["parameters"]["CustomerIdQuery"];
+                assessmentId?: components["schemas"]["ID"];
+                draftId?: string;
+                correlationId?: string;
+                transferReference?: components["schemas"]["Reference"];
+                /** @description Inclusive; mặc định now-30d */
+                from?: components["parameters"]["FromQuery"];
+                /** @description Exclusive; mặc định now */
+                to?: components["parameters"]["ToQuery"];
+                /** @description Trang 0-based */
+                page?: components["parameters"]["Page"];
+                size?: components["parameters"]["Size"];
+                /** @description field,asc|desc; field thuộc whitelist từng endpoint */
+                sort?: components["parameters"]["Sort"];
+            };
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Trang lịch sử đánh giá advisory */
+            200: {
+                headers: {
+                    "X-Correlation-ID": components["headers"]["XCorrelationId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdvisoryAssessmentPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    getAdvisoryAssessment: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+            };
+            path: {
+                id: components["schemas"]["ID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Chi tiết một lượt đánh giá advisory */
+            200: {
+                headers: {
+                    "X-Correlation-ID": components["headers"]["XCorrelationId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdvisoryAssessmentDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             500: components["responses"]["InternalServerError"];
             503: components["responses"]["ServiceUnavailable"];
         };

@@ -168,6 +168,11 @@ public class SecurityFilterChainConfig {
                                         .hasAnyAuthority("ACCOUNT_READ_SELF", "ACCOUNT_READ")
                                         .requestMatchers(HttpMethod.POST, "/api/v1/transfers")
                                         .hasAuthority("TRANSFER_CREATE")
+                                        .requestMatchers(HttpMethod.POST, "/api/v1/transfer-risk-assessment")
+                                        .access(
+                                                AuthorizationManagers.allOf(
+                                                        AuthorityAuthorizationManager.hasRole("CUSTOMER"),
+                                                        AuthorityAuthorizationManager.hasAuthority("TRANSFER_CREATE")))
                                         .requestMatchers(
                                                 HttpMethod.POST,
                                                 "/api/v1/transfer-recipients/resolve")
@@ -294,6 +299,11 @@ public class SecurityFilterChainConfig {
                                         .hasAnyRole("OPERATIONS", "ADMIN")
                                         .requestMatchers(HttpMethod.GET, "/api/v1/fraud-flags")
                                         .hasAnyAuthority("FRAUD_REVIEW", "FRAUD_READ")
+                                        .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/api/v1/admin/advisory-assessments",
+                                                "/api/v1/admin/advisory-assessments/*")
+                                        .hasAnyAuthority("FRAUD_READ", "FRAUD_REVIEW")
                                         .requestMatchers(
                                                 HttpMethod.POST, "/api/v1/fraud-flags/*/review")
                                         .access(

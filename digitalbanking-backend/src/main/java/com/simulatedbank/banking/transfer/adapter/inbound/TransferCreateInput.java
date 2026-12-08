@@ -27,10 +27,11 @@ public final class TransferCreateInput {
     private static final ObjectMapper JSON = new ObjectMapper(JsonFactory.builder()
             .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION).build())
             .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
-    private static final Set<String> FIELDS = Set.of("sourceAccountId", "destination", "amount", "currency", "description");
+    private static final Set<String> FIELDS = Set.of("sourceAccountId", "destination", "amount", "currency", "description", "purposeCategory", "advisoryDraftId");
     private static final String ID = "[1-9][0-9]{0,18}";
     private static final String MONEY = "(0|[1-9][0-9]{0,16})\\.[0-9]{2}";
     private static final String KEY = "[A-Za-z0-9._:~\\-]{1,255}";
+    private static final String DRAFT_ID = "[A-Za-z0-9._:-]{1,64}";
 
     private TransferCreateInput() { }
 
@@ -76,7 +77,18 @@ public final class TransferCreateInput {
             throw invalid("amount");
         }
         String description = description(root.get("description"));
-        return new Validated(source, destination, validatedAmount, description, idempotencyHeaders.getFirst());
+        String purpose = root.has("purposeCategory") ? string(root.get("purposeCategory"), "purposeCategory") : "UNKNOWN";
+        try {
+            com.simulatedbank.banking.transfer.domain.TransferPurpose.valueOf(purpose);
+        } catch (IllegalArgumentException invalid) {
+            throw invalid("purposeCategory");
+        }
+        String advisoryDraftId = null;
+        if (root.has("advisoryDraftId") && !root.get("advisoryDraftId").isNull()) {
+            advisoryDraftId = string(root.get("advisoryDraftId"), "advisoryDraftId");
+            if (!advisoryDraftId.matches(DRAFT_ID)) throw invalid("advisoryDraftId");
+        }
+        return new Validated(source, destination, validatedAmount, description, idempotencyHeaders.getFirst(), purpose, advisoryDraftId);
     }
 
     private static Destination destination(JsonNode node) {
@@ -142,20 +154,26 @@ public final class TransferCreateInput {
         private final TransferAmount amount;
         private final String description;
         private final String idempotencyKey;
+        private final String purposeCategory;
+        private final String advisoryDraftId;
 
         private Validated(long sourceAccountId, Destination destination, TransferAmount amount,
-                          String description, String idempotencyKey) {
+                          String description, String idempotencyKey, String purposeCategory, String advisoryDraftId) {
             this.sourceAccountId = sourceAccountId;
             this.destination = destination;
             this.amount = amount;
             this.description = description;
             this.idempotencyKey = idempotencyKey;
+            this.purposeCategory = purposeCategory;
+            this.advisoryDraftId = advisoryDraftId;
         }
         public long sourceAccountId() { return sourceAccountId; }
         public Destination destination() { return destination; }
         public TransferAmount amount() { return amount; }
         public String description() { return description; }
         public String idempotencyKey() { return idempotencyKey; }
+        public String purposeCategory() { return purposeCategory; }
+        public String advisoryDraftId() { return advisoryDraftId; }
         @Override public String toString() { return "TransferCreateInput[redacted]"; }
     }
 

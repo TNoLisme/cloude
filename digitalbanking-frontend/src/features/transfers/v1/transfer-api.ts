@@ -6,6 +6,7 @@ import {
   type ResponseMeta,
 } from "../../../shared/api/client";
 import { isApiId } from "../../../shared/lib/id";
+import { purposeSchema } from "./transfer-purpose";
 import { isMoney, moneyToMinorUnits } from "../../../shared/lib/money";
 import {
   isTransferReference,
@@ -27,6 +28,11 @@ export const transferInputSchema = z
     amount: transferAmountSchema,
     currency: z.literal("VND"),
     description: z.string().max(255).optional(),
+    purposeCategory: purposeSchema.optional(),
+    advisoryDraftId: z
+      .string()
+      .regex(/^[A-Za-z0-9._:-]{1,64}$/)
+      .optional(),
   })
   .refine(
     (value) =>

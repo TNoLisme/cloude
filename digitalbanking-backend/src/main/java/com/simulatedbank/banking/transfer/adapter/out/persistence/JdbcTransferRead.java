@@ -29,7 +29,7 @@ public class JdbcTransferRead implements TransferReadPort {
         return DataAccessUtils.optionalResult(jdbc.query("""
                 SELECT transfer_id, reference_no, status, amount, currency, description,
                        source_account_id, destination_account_id, correlation_id, created_at,
-                       completed_at, failed_at, failure_code, failure_message
+                       completed_at, failed_at, failure_code, failure_message, purpose_category
                 FROM banking.transfer WHERE reference_no = ?
                 """, JdbcTransferRead::map, reference)).map(this::receipt);
     }
@@ -37,7 +37,7 @@ public class JdbcTransferRead implements TransferReadPort {
     private record StoredTransfer(long id, String reference, TransferStatus status, TransferAmount amount,
                                  String description, long source, long destination, String correlationId,
                                  Instant createdAt, Instant completedAt, Instant failedAt,
-                                 TransferFailureCode failureCode, String failureMessage) {}
+                                 TransferFailureCode failureCode, String failureMessage, String purposeCategory) {}
 
     private static StoredTransfer map(ResultSet row, int index) throws SQLException {
         String failureCode = row.getString("failure_code");
@@ -47,14 +47,15 @@ public class JdbcTransferRead implements TransferReadPort {
                 row.getString("description"), row.getLong("source_account_id"),
                 row.getLong("destination_account_id"), row.getString("correlation_id"),
                 instant(row, "created_at"), instant(row, "completed_at"), instant(row, "failed_at"),
-                failureCode == null ? null : TransferFailureCode.valueOf(failureCode), row.getString("failure_message"));
+                failureCode == null ? null : TransferFailureCode.valueOf(failureCode), row.getString("failure_message"),
+                row.getString("purpose_category"));
     }
 
     private TransferView receipt(StoredTransfer transfer) {
         return new TransferView(transfer.id(), transfer.reference(), transfer.status(), transfer.amount(),
                 transfer.description(), maskedAccount(transfer.source()), maskedAccount(transfer.destination()),
                 transfer.correlationId(), transfer.createdAt(), transfer.completedAt(), transfer.failedAt(),
-                transfer.failureCode(), transfer.failureMessage());
+                transfer.failureCode(), transfer.failureMessage(), transfer.purposeCategory());
     }
 
     private MaskedAccount maskedAccount(long accountId) {

@@ -66,6 +66,12 @@ public class AccountQueryService implements AccountQuery {
     }
 
     @Override
+    public Optional<java.time.Instant> findAccountOpenedAt(long accountId) {
+        requirePositiveId(accountId);
+        return accounts.findById(accountId).map(AccountReadPort.AccountRecord::createdAt);
+    }
+
+    @Override
     public Optional<AccountSnapshot> resolveDestination(String accountNumber) {
         AccountNumber number = parseAccountNumber(accountNumber);
         String blindIndex = blindIndex(number);

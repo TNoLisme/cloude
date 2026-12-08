@@ -49,7 +49,8 @@ public class TransferCreateIntegrationConfiguration {
         // Values are deployment configuration; encode the exact thresholds in the policy version.
         var policy = new TransferLimits.StepUpPolicy("amount-v1:" + single + ":" + daily, single, daily);
         var adapter = new TransferCreateAdapters(accounts, customers, limits, limitAdapter, persistence, challenges,
-                audit, transactions, telemetry, settlement, businessZoneId, properties.transfer().idempotencyTtlHours(), policy);
+                audit, transactions, telemetry, settlement, businessZoneId, properties.transfer().idempotencyTtlHours(),
+                policy);
         var preflight = new TransferPreflightCandidate(adapter,
                 new TransferRequestHash(objectMapper, canonicalizer), telemetry);
         return new TransferCreateOrchestrator(preflight, challenges);

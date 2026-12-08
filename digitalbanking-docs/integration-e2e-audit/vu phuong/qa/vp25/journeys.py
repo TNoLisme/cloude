@@ -51,6 +51,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("scenarios", nargs="+", choices=SCENARIOS)
+    parser.add_argument("--advisory", action="store_true", help="Enable local-rule advisory in the fresh QA stacks")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     private = Path(tempfile.mkdtemp(prefix="cloude-vp25-journeys-"))
@@ -63,6 +64,7 @@ def main():
                        "API_PROXY_TARGET": "http://127.0.0.1:18190", "VITE_QA_ROLE_EXACT_ID": "false",
                        "PYTHONDONTWRITEBYTECODE": "1"}
     jar = ROOT / "digitalbanking-backend/build/libs/digitalbanking-backend-0.1.0-SNAPSHOT.jar"
+    stack_flags = ["--advisory"] if args.advisory else []
     for name in args.scenarios:
         state = private / name
         output = args.output / name
@@ -79,7 +81,7 @@ def main():
                     if listener.connect_ex(("127.0.0.1", 5189)) == 0:
                         raise RuntimeError("The QA frontend port is already owned by another process")
                 subprocess.run(["python3.12", str(QA / "vp03/stack.py"), "up", str(state), "--jar", str(jar),
-                                "--image", "cloude-vp01-backend:bdee2c9", "--limit-writes"],
+                                "--image", "cloude-vp01-backend:bdee2c9", "--limit-writes", *stack_flags],
                                env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
                 vite = subprocess.Popen(["node", "node_modules/vite/bin/vite.js", "--mode", "development",
                     "--host", "127.0.0.1", "--port", "5189", "--strictPort"], cwd=ROOT / "digitalbanking-frontend",

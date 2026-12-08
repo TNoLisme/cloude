@@ -251,7 +251,7 @@ final class TransferSettlementAdapter implements Ports, TransactionSynchronizati
         if (failure == null) {
             receipt = new TransferView(intent.id(), details.reference(), TransferStatus.COMPLETED, amount,
                     details.description(), masked(source.orElseThrow()), masked(destination.orElseThrow()),
-                    intent.correlationId(), intent.createdAt(), at, null, null, null);
+                    intent.correlationId(), intent.createdAt(), at, null, null, null, details.purposeCategory());
         }
         var encoded = responses.encode(details, receipt, failure, at);
         var saved = store.terminal(intent.id(), fence, terminalFenceState, at, failure == null ? null : failure.name(), encoded, ttl.get());

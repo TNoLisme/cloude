@@ -21,6 +21,11 @@ public final class TransferRequestHash {
     /** Customer ID must come from the authenticated server-side context. */
     public String hash(long customerId, long sourceAccountId, Destination destination,
                        TransferAmount amount, String description) {
+        return hash(customerId, sourceAccountId, destination, amount, description, "UNKNOWN");
+    }
+
+    public String hash(long customerId, long sourceAccountId, Destination destination,
+                       TransferAmount amount, String description, String purposeCategory) {
         if (customerId <= 0 || sourceAccountId <= 0) {
             throw new IllegalArgumentException("Invalid customer or source ID");
         }
@@ -31,13 +36,18 @@ public final class TransferRequestHash {
                 || description.codePoints().anyMatch(Character::isISOControl))) {
             throw new IllegalArgumentException("Invalid description");
         }
-        Map<String, Object> payload = Map.of(
+        var purpose = com.simulatedbank.banking.transfer.domain.TransferPurpose.valueOf(purposeCategory);
+        Map<String, Object> payload = new java.util.LinkedHashMap<>(Map.of(
                 "customerId", Long.toString(customerId),
                 "sourceAccountId", Long.toString(sourceAccountId),
                 "destination", Map.of("type", destination.type().name(), "value", destination.value()),
                 "amount", amount.value().toPlainString(),
                 "currency", amount.currency(),
-                "description", normalizedDescription);
+                "description", normalizedDescription));
+        // Preserve existing hashes for omitted/UNKNOWN purpose and bind every declared purpose to OTP/replay.
+        if (purpose != com.simulatedbank.banking.transfer.domain.TransferPurpose.UNKNOWN) {
+            payload.put("purposeCategory", purpose.name());
+        }
         try {
             byte[] canonical = canonicalizer.canonicalize(mapper.writeValueAsString(payload));
             return HmacService.sha256Hex(canonical);

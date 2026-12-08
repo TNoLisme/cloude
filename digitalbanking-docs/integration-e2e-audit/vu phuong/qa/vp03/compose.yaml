@@ -2,6 +2,8 @@ services:
   backend:
     image: ${VP03_JAVA_IMAGE:?Set a local Java 21 image with wget}
     environment:
+      APP_TRANSFER_ADVISORY_ENABLED: ${VP03_ADVISORY_ENABLED:-false}
+      APP_TRANSFER_ADVISORY_SYSTEM_ONE_ENABLED: "false"
       APP_FIDO_ENABLED: ${VP03_FIDO_ENABLED:-false}
       APP_FIDO_RP_ID: localhost
       APP_FIDO_ALLOWED_ORIGINS: http://localhost:5189

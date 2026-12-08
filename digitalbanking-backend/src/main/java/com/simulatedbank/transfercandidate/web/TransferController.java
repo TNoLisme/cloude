@@ -171,7 +171,7 @@ public class TransferController {
         return new TransferResponse(view.reference(), view.status().name(), view.amount().value().toPlainString(),
                 view.amount().currency(), view.description(), accountRef(view.source()), accountRef(view.destination()),
                 view.failureCode() == null ? null : view.failureCode().name(), view.failureMessage(),
-                view.correlationId(), view.createdAt(), view.completedAt(), view.failedAt());
+                view.correlationId(), view.createdAt(), view.completedAt(), view.failedAt(), view.purposeCategory());
     }
 
     private static TransferDetail detail(TransferDetailView detail) {

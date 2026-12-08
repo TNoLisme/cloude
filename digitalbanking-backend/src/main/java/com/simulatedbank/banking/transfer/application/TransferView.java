@@ -9,8 +9,17 @@ import java.util.Objects;
 public record TransferView(long transferId, String reference, TransferStatus status, TransferAmount amount,
                            String description, MaskedAccount source, MaskedAccount destination,
                            String correlationId, Instant createdAt, Instant completedAt, Instant failedAt,
-                           TransferFailureCode failureCode, String failureMessage) {
+                           TransferFailureCode failureCode, String failureMessage, String purposeCategory) {
+    public TransferView(long transferId, String reference, TransferStatus status, TransferAmount amount,
+                        String description, MaskedAccount source, MaskedAccount destination, String correlationId,
+                        Instant createdAt, Instant completedAt, Instant failedAt, TransferFailureCode failureCode,
+                        String failureMessage) {
+        this(transferId, reference, status, amount, description, source, destination, correlationId, createdAt,
+                completedAt, failedAt, failureCode, failureMessage, "UNKNOWN");
+    }
+
     public TransferView {
+        com.simulatedbank.banking.transfer.domain.TransferPurpose.valueOf(purposeCategory);
         Objects.requireNonNull(reference, "reference");
         Objects.requireNonNull(status, "status");
         Objects.requireNonNull(amount, "amount");

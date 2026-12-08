@@ -50,7 +50,8 @@ public final class TransferCreateOrchestrator implements TransferOrchestrator {
             throw new IllegalStateException("Transfer orchestration requires no outer transaction");
         }
         Request request = new Request(actor.userId(), actor.customerId(), input.idempotencyKey(),
-                new Payload(input.sourceAccountId(), input.destination(), input.amount(), input.description()), actor.correlationId());
+                new Payload(input.sourceAccountId(), input.destination(), input.amount(), input.description(),
+                        input.purposeCategory()), actor.correlationId(), input.advisoryDraftId());
         try {
             return mapResult(actor, input, preflight.create(request));
         } catch (TransferIntentCandidate.ChallengeRejectedException ex) {

@@ -109,3 +109,13 @@ VP-17 nối Operations review ALLOW/BLOCK/ESCALATE/CLOSE qua API v1. Admin/Audit
 ## GO-LIVE — 05/12/2026
 
 GO-LIVE / DEC-GOLIVE-002: v1 staff profile exact-ID đã mở cho AUDITOR theo SRS và V31; account read giữ nguyên. FE không suy authority từ dữ liệu nhập. Single-bank masked scope, không full PII; phone/name search không nằm trong release đầu. Đây là policy hiện hành thay các đoạn lịch sử chờ GAP-03/07; kết quả browser/API mới ở FE-GOLIVE.
+
+### Truy vết Advisory Rule + SystemOne (OpenAPI 1.5.0)
+
+- Route `/staff/advisory` trong `V1StaffWorkspace` hiển thị màn **Truy vết advisory Rule + SystemOne** (`AdvisoryAssessmentTracePanel`), tách biệt hoàn toàn với màn **Cờ rủi ro** (`GET /fraud-flags`) của luồng fraud giao dịch.
+- Chỉ đọc (`read-only`): gọi `GET /api/v1/admin/advisory-assessments` (`listAdvisoryAssessments`) và `GET /api/v1/admin/advisory-assessments/{id}` (`getAdvisoryAssessment`). Backend enforce quyền `FRAUD_READ` (`ADMIN`, `AUDITOR`) và `FRAUD_REVIEW` (`OPERATIONS`); `CUSTOMER` bị `403`.
+- Hiển thị hai lượt `RULE_ONLY` và `COMBINED` liên kết theo `draftId`, phân biệt thời điểm đánh giá với thời gian xử lý rule/classifier/toàn lượt, hiển thị version policy/model/prompt, trạng thái classifier (`DISABLED`, `SKIPPED`, `SUCCESS`, `TIMEOUT`, `HTTP_ERROR`, `INVALID_RESPONSE`), giải thích có cấu trúc, dữ liệu đã mask theo quyền và liên kết giao dịch khi đã gán xác định. Chưa có thao tác sửa điểm hay chặn giao dịch.
+
+### PR #21 ngày 08/12/2026
+
+Route /staff/advisory được giữ khi khôi phục phiên staff. Có thể mở trực tiếp hoặc tải lại trang và lọc trace theo mã giao dịch. Backend thực thi phạm vi quyền và masking như trước. [Phiếu kiểm](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-93f0a5c/run-01.md).

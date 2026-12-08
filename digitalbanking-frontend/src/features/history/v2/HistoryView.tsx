@@ -11,6 +11,7 @@ import { formatMoney } from "../../../shared/lib/money";
 import { isMoney } from "../../../shared/lib/money";
 import { Heading, Panel, date } from "../../../components/shared";
 import styles from "./HistoryView.module.css";
+import { purposeLabels } from "../../transfers/v1/transfer-purpose";
 
 const statusText: Record<string, string> = {
   PENDING: "Đang xử lý",
@@ -361,6 +362,9 @@ export function HistoryView({
                       {item.counterparty.accountNumberMasked} ·{" "}
                       {date(item.createdAt)}
                     </small>
+                    <small>
+                      {purposeLabels[item.purposeCategory ?? "UNKNOWN"]}
+                    </small>
                   </span>
                   <span>
                     <strong>{formatMoney(item.amount)}</strong>
@@ -429,6 +433,12 @@ export function HistoryView({
                 key: "description",
                 label: "Nội dung",
                 children: detail.data.description || "—",
+              },
+              {
+                key: "purpose",
+                label: "Mục đích chuyển tiền",
+                children:
+                  purposeLabels[detail.data.purposeCategory ?? "UNKNOWN"],
               },
               {
                 key: "created",

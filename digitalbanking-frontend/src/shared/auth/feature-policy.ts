@@ -44,3 +44,12 @@ export function canExportAudit(user: User): boolean {
     user.roles.includes("AUDITOR")
   );
 }
+
+// Read-only advisory trace gate matching backend FRAUD_READ / FRAUD_REVIEW.
+export function canReadAdvisoryAssessments(user: User): boolean {
+  return (
+    user.userType === "STAFF" &&
+    !user.roles.includes("CUSTOMER") &&
+    user.roles.some((role) => ["ADMIN", "OPERATIONS", "AUDITOR"].includes(role))
+  );
+}

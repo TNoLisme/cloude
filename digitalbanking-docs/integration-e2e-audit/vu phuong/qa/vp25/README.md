@@ -47,3 +47,5 @@ Sau khi điền hết trạng thái và evidence, chạy `python3.12 "$VP25_QA/v
 ## FINAL retry browser
 
 VP-07/12 accept optional `VP03_CHROMIUM_EXECUTABLE` for an explicit Playwright-compatible browser executable. Default remains system Chrome. FINAL only uses this after observed system-Chrome context startup hangs; browser version stays in each report and business assertions/timeouts are unchanged. Use the headless-shell revision installed by the pinned Playwright1.62.1 CLI; this is not a mocked browser or proof of native zoom/cloud. Keep failed attempts and current JAR/source hashes.
+
+Với PR #21, thêm `--advisory` trước tham số output để chạy cả 16 ca với bộ rule advisory trên BE QA và SystemOne tắt. Bản v1.4 cũ dùng nguyên lệnh mặc định.

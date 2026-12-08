@@ -605,7 +605,7 @@ class TransferT2PostgreSqlIntegrationTest {
 
     private static AppProperties.Transfer withTtl(AppProperties.Transfer c, int ttl) {
         return new AppProperties.Transfer(c.minAmountVnd(), c.maxAmountVnd(), c.pinOtpThresholdVnd(), c.dailyCapVnd(),
-                ttl, c.t2LockTimeoutMs(), c.t2StatementTimeoutMs(), c.fraudEvalTimeoutMs());
+                ttl, c.t2LockTimeoutMs(), c.t2StatementTimeoutMs(), c.fraudEvalTimeoutMs(), c.advisory());
     }
 
     @Test
@@ -2021,6 +2021,67 @@ class TransferT2PostgreSqlIntegrationTest {
     private void assertNoUsage(Actor a) {
         assertThat(count("SELECT count(*) FROM banking.limit_usage WHERE customer_id=? AND transfer_count<>0", a.customer))
                 .isZero();
+    }
+
+    @Test
+    void purposePersistsAcrossSettlementReplayAndHistoryAndCannotChangeWithSameKey() throws Exception {
+        Actor sender = actor();
+        Actor receiver = actor();
+        Order initial = order(sender, receiver, "2000.00");
+        var body = json.readTree(initial.body).deepCopy();
+        ((com.fasterxml.jackson.databind.node.ObjectNode) body).put("purposeCategory", "INVOICE");
+        Order invoice = new Order(initial.key, json.writeValueAsString(body));
+        mvc.perform(post(sender, invoice, "purpose-create")).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.purposeCategory").value("INVOICE"));
+        assertThat(observer.queryForObject("SELECT purpose_category FROM banking.transfer WHERE transfer_id=?",
+                String.class, id(invoice))).isEqualTo("INVOICE");
+        mvc.perform(post(sender, invoice, "purpose-replay")).andExpect(status().isCreated())
+                .andExpect(header().string("Idempotent-Replayed", "true"))
+                .andExpect(jsonPath("$.purposeCategory").value("INVOICE"));
+        ((com.fasterxml.jackson.databind.node.ObjectNode) body).put("purposeCategory", "SALARY");
+        mvc.perform(post(sender, new Order(initial.key, json.writeValueAsString(body)), "purpose-conflict"))
+                .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("IDEMPOTENCY_CONFLICT"));
+        var history = new com.simulatedbank.banking.transfer.adapter.out.persistence.JdbcTransactionHistory(
+                new org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate(observer));
+        var now = Instant.now().plusSeconds(1);
+        var page = history.list(new com.simulatedbank.banking.transfer.application.TransactionHistory.Filter(
+                sender.customer, null, null, null, null, null, false, "createdAt,desc",
+                new com.simulatedbank.banking.common.config.ApiPage.Window(now.minusSeconds(3600), now, 0, 20, now)));
+        assertThat(page.items()).singleElement().extracting(
+                com.simulatedbank.banking.transfer.application.TransactionHistory.Item::purposeCategory).isEqualTo("INVOICE");
+        assertThatThrownBy(() -> observer.update("UPDATE banking.transfer SET purpose_category='SALARY' WHERE transfer_id=?",
+                id(invoice))).isInstanceOf(org.springframework.dao.DataIntegrityViolationException.class);
+    }
+
+    @Test
+    void transferWithAdvisoryDraftCompletesWhileTraceTableIsLocked() throws Exception {
+        Actor sender = actor();
+        Actor receiver = actor();
+        Order initial = order(sender, receiver, "2000.00");
+        String draftId = UUID.randomUUID().toString();
+        var body = (com.fasterxml.jackson.databind.node.ObjectNode) json.readTree(initial.body).deepCopy();
+        body.put("advisoryDraftId", draftId);
+        Order draftOrder = new Order(initial.key, json.writeValueAsString(body));
+
+        try (var worker = Executors.newSingleThreadExecutor();
+                var blockedTrace = observer.getDataSource().getConnection();
+                var lock = blockedTrace.createStatement()) {
+            blockedTrace.setAutoCommit(false);
+            lock.execute("LOCK TABLE banking.advisory_assessment IN ACCESS EXCLUSIVE MODE");
+            try {
+                var result = worker.submit(() -> mvc.perform(post(sender, draftOrder, "locked-advisory-trace"))
+                        .andExpect(status().isCreated())
+                        .andReturn());
+                result.get(15, TimeUnit.SECONDS);
+            } finally {
+                blockedTrace.rollback();
+            }
+        }
+
+        assertThat(observer.queryForObject("""
+                SELECT draft_id FROM banking.transfer_advisory_reference
+                 WHERE customer_id = ? AND reference_no = (SELECT reference_no FROM banking.transfer WHERE transfer_id = ?)
+                """, String.class, sender.customer, id(draftOrder))).isEqualTo(draftId);
     }
 
     private MockHttpServletRequestBuilder post(Actor a, Order order, String correlation) {

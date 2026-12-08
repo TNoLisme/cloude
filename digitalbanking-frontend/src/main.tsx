@@ -56,6 +56,10 @@ async function mount() {
     mock && new URLSearchParams(location.search).get("transferPreview") === "v2"
       ? await import("./mocks/TransferPreview")
       : null;
+  const advisoryPreview =
+    mock && new URLSearchParams(location.search).get("advisoryPreview") === "v1"
+      ? await import("./mocks/AdvisoryPreview")
+      : null;
   const authPreview =
     mock && new URLSearchParams(location.search).get("authPreview") === "v2"
       ? await import("./mocks/AuthPreview")
@@ -69,13 +73,15 @@ async function mount() {
     !staffCustomerPreview &&
     !fraudPreview &&
     !auditPreview &&
+    !advisoryPreview &&
     !transferPreview
       ? (await import("./mocks/PreviewShell")).PreviewShell
       : null;
   if (mock) {
-    const { startMocks } = await import("./mocks/browser");
+    const { startMocks, worker } = await import("./mocks/browser");
     await startMocks();
-    if (rolePreview) rolePreview.prepareRolePreview();
+    if (advisoryPreview) worker.use(advisoryPreview.advisoryPreviewHandler);
+    else if (rolePreview) rolePreview.prepareRolePreview();
     else if (fraudPreview) fraudPreview.prepareFraudPreview();
     else if (auditPreview) auditPreview.prepareAuditPreview();
     else if (transferPreview) transferPreview.prepareTransferPreview();
@@ -86,7 +92,9 @@ async function mount() {
     else if (authPreview) authPreview.prepareV2AuthPreview();
     else (await import("./mocks/handlers")).selectPreviewSession();
   }
-  const app = rolePreview ? (
+  const app = advisoryPreview ? (
+    <advisoryPreview.AdvisoryPreview />
+  ) : rolePreview ? (
     <rolePreview.RolePreview />
   ) : fraudPreview ? (
     <fraudPreview.FraudPreview />

@@ -20,7 +20,8 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 @Configuration(proxyBeanMethods = false)
 @ConditionalOnProperty(name = "app.transfer.enabled", havingValue = "true", matchIfMissing = true)
 @Import({TransferHttpConfiguration.class, TransferCreateIntegrationConfiguration.class,
-        TransferSettlementIntegrationConfiguration.class, TransactionHistoryController.class})
+        TransferSettlementIntegrationConfiguration.class, TransactionHistoryController.class,
+        TransferAdvisoryConfiguration.class})
 public class TransferRuntimeConfiguration {
     @Bean
     TransactionHistory transactionHistory(NamedParameterJdbcTemplate jdbc) {

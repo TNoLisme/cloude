@@ -1,5 +1,7 @@
 # BE-AI-01 — Nghiên cứu Khả thi AI/ML Hỗ trợ Phát hiện Gian lận (`Fraud AI/ML Feasibility`)
 
+> **Bản hiện hành 05/12/2026:** [Common design/06](../../../docs-common/design/06.%20transfer-advisory.md), [triển khai/review BE-AI-03](BE-AI-03-implementation-and-review.md) và [verification BE-AI-03](BE-AI-03-verification-report.md) là nguồn mô tả runtime Rule + SystemOne, purpose/velocity và trace V31. Các mục bên dưới giữ lịch sử nghiên cứu/lần chạy trước. Nhận định “SystemOne chưa nối”, “chỉ fixture”, “ML runtime” hoặc đề xuất ba mức/payload cũ không phải trạng thái hiện hành; không dùng bảng score cũ để tuyên bố hiệu quả. User đã cho dùng dữ liệu user trong chat, review Security/Privacy phát hành vẫn mở.
+
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-MOD-FRAUD-02` (`Task: BE-AI-01`)
 > **Phiên bản:** 1.0
@@ -45,9 +47,23 @@ Cổng này chỉ mang tính chất tham khảo bổ trợ (`advisory`) cho giai
 
 ---
 
-## 5. Change Log
+## 5. Trạng thái triển khai advisory trước chuyển tiền (04/12/2026)
+
+Đã triển khai một endpoint advisory tách biệt, mặc định tắt, nằm ngoài luồng `T1`/`T2`: xem [[BE-AI-01-advisory-implementation-status.md]].
+
+- Chỉ dùng rule tất định trên lịch sử giao dịch do Backend tự tính; không có model ML hay SystemOne nào được nối vào runtime.
+- Thiếu lịch sử trả `INSUFFICIENT_HISTORY`; scorer thiếu/lỗi trả `UNAVAILABLE`. Không có score hay xác suất trong phản hồi.
+- Chưa có dataset gán nhãn, chưa hiệu chuẩn ngưỡng/trọng số, chưa có phê duyệt privacy để gửi dữ liệu ra dịch vụ ngoài. Vì vậy chưa có kết luận nào về hiệu năng phát hiện gian lận.
+- `POST /transfers` không đọc kết quả advisory; không có policy chặn mới.
+
+Ngày 05/12/2026 đã thêm pipeline nghiên cứu ca giả danh ngân hàng và xác minh SynSEPA. Nhãn tập trung cuối năm, thiếu ca dương ở train và validation, nên chưa đánh giá được model theo thời gian. Xem [ma trận nguồn, số liệu và điều kiện mở lại](BE-AI-01-app-scam-offline-evaluation.md).
+
+---
+
+## 6. Change Log
 
 | Phiên bản | Ngày | Thay đổi |
 |---|---|---|
 | `v0.1`–`v0.2` | 11–12/11/2026 | Khởi tạo khung đánh giá khả thi AI/ML ngoại tuyến và ranh giới bảo mật dữ liệu. |
 | `v1.0` | 18/11/2026 | Chuẩn hóa văn phong kỹ thuật tiếng Việt. |
+| `v1.1` | 04/12/2026 | Ghi nhận trạng thái triển khai advisory trước chuyển tiền; giữ nguyên các non-goal về dữ liệu, model và luồng tiền. |

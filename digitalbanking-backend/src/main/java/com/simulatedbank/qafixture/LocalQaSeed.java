@@ -30,6 +30,7 @@ public class LocalQaSeed {
     @Bean
     ApplicationRunner loadQaFixtures(Environment environment, JdbcTemplate jdbc, TransactionTemplate transactions,
             PasswordHasher passwords, PiiCryptoService encryption, HmacService hmac,
+            @Value("${app.qa.advisory-demo:false}") boolean advisoryDemo,
             @Value("${APP_QA_PASSWORD:}") String password) {
         if (!Arrays.equals(environment.getActiveProfiles(), new String[]{"local"}) || password.length() < 16) {
             throw new IllegalStateException("QA fixtures require explicit local profile and a QA password of at least 16 characters");
@@ -41,6 +42,11 @@ public class LocalQaSeed {
                     """, (row, index) -> new UserIdentity(row.getLong("user_id"), row.getString("username")));
             if (existing.size() == ACTORS.size() && ACTORS.stream().allMatch(actor ->
                     existing.contains(new UserIdentity(actor.id(), actor.username())))) {
+                if (advisoryDemo) {
+                    long receiver = jdbc.queryForObject("SELECT customer_id FROM banking.customer WHERE user_id = ?",
+                            Long.class, RECEIVER.id());
+                    seedAdvisoryRecipients(jdbc, encryption, hmac, receiver);
+                }
                 return;
             }
             if (!existing.isEmpty()) throw new IllegalStateException("QA fixtures require a fresh or previously seeded QA database");
@@ -64,27 +70,44 @@ public class LocalQaSeed {
                     INSERT INTO banking.user_privilege(user_id, privilege_code, granted_by) VALUES (?, 'CHECKER', ?)
                     """, CHECKER.id(), ADMIN.id());
             seedCustomer(jdbc, encryption, hmac, SENDER, "0900000011", "000000000011", 50000000);
-            seedCustomer(jdbc, encryption, hmac, RECEIVER, "0900000012", "000000000012", 0);
+            long receiver = seedCustomer(jdbc, encryption, hmac, RECEIVER, "0900000012", "000000000012", 0);
+            if (advisoryDemo) seedAdvisoryRecipients(jdbc, encryption, hmac, receiver);
         });
     }
 
-    private static void seedCustomer(JdbcTemplate jdbc, PiiCryptoService encryption, HmacService hmac,
+    private static void seedAdvisoryRecipients(JdbcTemplate jdbc, PiiCryptoService encryption, HmacService hmac,
+            long receiver) {
+        for (String accountNumber : List.of("000000000013", "000000000014")) {
+            boolean exists = Boolean.TRUE.equals(jdbc.queryForObject("""
+                    SELECT EXISTS (SELECT 1 FROM banking.account WHERE account_no_hash = ? AND customer_id = ?)
+                    """, Boolean.class, hmac.hmacSha256Hex(accountNumber), receiver));
+            if (!exists) seedAccount(jdbc, encryption, hmac, receiver, accountNumber, 0);
+        }
+    }
+
+    private static long seedCustomer(JdbcTemplate jdbc, PiiCryptoService encryption, HmacService hmac,
             Actor actor, String phone, String accountNumber, long balance) {
         long customerId = jdbc.queryForObject("""
                 INSERT INTO banking.customer(user_id, full_name_enc, phone_enc, transfer_sms_allowed)
                 VALUES (?, ?, ?, true) RETURNING customer_id
                 """, Long.class, actor.id(), encryption.encrypt(actor.username()), encryption.encrypt(phone));
+        seedAccount(jdbc, encryption, hmac, customerId, accountNumber, balance);
+        jdbc.update("""
+                INSERT INTO banking.limit_config(customer_id, per_transaction_limit, daily_limit, effective_from,
+                       status, version, created_by, approved_by, approved_at)
+                VALUES (?, 20000000, 50000000, clock_timestamp(), 'ACTIVE', 1, ?, ?, clock_timestamp())
+                """, customerId, MAKER.id(), CHECKER.id());
+        return customerId;
+    }
+
+    private static void seedAccount(JdbcTemplate jdbc, PiiCryptoService encryption, HmacService hmac,
+            long customerId, String accountNumber, long balance) {
         jdbc.update("""
                 INSERT INTO banking.account(customer_id, account_no_enc, account_no_hash, account_no_last4,
                                             available_balance, ledger_balance)
                 VALUES (?, ?, ?, ?, ?, ?)
                 """, customerId, encryption.encrypt(accountNumber), hmac.hmacSha256Hex(accountNumber),
                 accountNumber.substring(accountNumber.length() - 4), balance, balance);
-        jdbc.update("""
-                INSERT INTO banking.limit_config(customer_id, per_transaction_limit, daily_limit, effective_from,
-                       status, version, created_by, approved_by, approved_at)
-                VALUES (?, 20000000, 50000000, clock_timestamp(), 'ACTIVE', 1, ?, ?, clock_timestamp())
-                """, customerId, MAKER.id(), CHECKER.id());
     }
 
     private record UserIdentity(long id, String username) {}

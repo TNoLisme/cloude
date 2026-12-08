@@ -12,9 +12,11 @@ import type { AuthResponse } from "../../../shared/auth/contracts";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
 import {
   canExportAudit,
+  canReadAdvisoryAssessments,
   canReadStaffCustomerAccounts,
   canReadStaffCustomerProfile,
 } from "../../../shared/auth/feature-policy";
+import { AdvisoryAssessmentTracePanel } from "./AdvisoryAssessmentTracePanel";
 import { isApiId } from "../../../shared/lib/id";
 import { formatMoney } from "../../../shared/lib/money";
 import { Brand, Heading, Panel, date } from "../../../components/shared";
@@ -1144,6 +1146,7 @@ export function V1StaffWorkspace({
     );
   const mayAudit = mayFraud;
   const mayProposeRole = canManageRoles(user);
+  const mayAdvisory = canReadAdvisoryAssessments(user);
   const section = location.pathname.startsWith("/staff/customers")
     ? "customers"
     : /^\/staff\/accounts(?:\/|$)/.test(location.pathname)
@@ -1156,9 +1159,11 @@ export function V1StaffWorkspace({
             ? "approvals"
             : location.pathname === "/staff/risk"
               ? "risk"
-              : location.pathname.startsWith("/staff/audit")
-                ? "audit"
-                : "unknown";
+              : /^\/staff\/advisory(?:\/|$)/.test(location.pathname)
+                ? "advisory"
+                : location.pathname.startsWith("/staff/audit")
+                  ? "audit"
+                  : "unknown";
   return (
     <div className={styles.shell}>
       <aside className={styles.sidebar}>
@@ -1177,6 +1182,9 @@ export function V1StaffWorkspace({
             <NavLink to="/staff/roles">Quản trị vai trò</NavLink>
           )}
           {mayFraud && <NavLink to="/staff/risk">Cờ rủi ro</NavLink>}
+          {mayAdvisory && (
+            <NavLink to="/staff/advisory">Truy vết advisory</NavLink>
+          )}
           {mayAudit && <NavLink to="/staff/audit">Nhật ký kiểm toán</NavLink>}
         </nav>
       </aside>
@@ -1233,6 +1241,9 @@ export function V1StaffWorkspace({
               csrf={auth.session.csrfToken}
             />
           )}
+          {section === "advisory" && mayAdvisory && (
+            <AdvisoryAssessmentTracePanel user={user} client={client} />
+          )}
           {section === "audit" && mayAudit && (
             <AuditRead
               key={location.search}
@@ -1247,6 +1258,7 @@ export function V1StaffWorkspace({
             (section === "roles" && !mayProposeRole) ||
             (section === "approvals" && !mayApprovals) ||
             (section === "risk" && !mayFraud) ||
+            (section === "advisory" && !mayAdvisory) ||
             (section === "audit" && !mayAudit) ||
             section === "unknown") && (
             <Alert

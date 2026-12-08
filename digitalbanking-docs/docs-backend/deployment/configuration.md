@@ -181,6 +181,19 @@ APP_HMAC_KEY_BASE64=MTEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
 # =====================================================================
 APP_COOKIE_SECURE=false
 APP_CORS_ALLOWED_ORIGINS=http://localhost:5173,https://localhost:8443
+
+# =====================================================================
+# 5. PRE-TRANSFER ADVISORY & SYSTEMONE (Extension, mặc định tắt)
+# Ngưỡng phân loại và chính sách rule quản lý theo version trong DB (V27, V30)
+# =====================================================================
+APP_TRANSFER_ADVISORY_ENABLED=false
+APP_TRANSFER_ADVISORY_BUDGET_MILLIS=2000
+APP_TRANSFER_ADVISORY_SYSTEM_ONE_ENABLED=false
+APP_TRANSFER_ADVISORY_SYSTEM_ONE_BASE_URL=
+APP_TRANSFER_ADVISORY_SYSTEM_ONE_API_KEY=
+APP_TRANSFER_ADVISORY_SYSTEM_ONE_MODEL=
+APP_TRANSFER_ADVISORY_SYSTEM_ONE_FALLBACK_MODELS=
+APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS=2
 ```
 
 ### 4.3. Quy tắc secret
@@ -191,6 +204,12 @@ APP_CORS_ALLOWED_ORIGINS=http://localhost:5173,https://localhost:8443
 - `banking_app` và `banking_migrator` phải có mật khẩu khác nhau; không dùng tài khoản migration cho runtime (`design/04` §6.5).
 - Trên `demo`/Cloud, ưu tiên Docker Secret hoặc secret store của nền tảng; không đưa secret vào biến môi trường hiển thị trong log/CI (`08` §6.1).
 - Không ghi secret, cookie, OTP, token hoặc khóa vào log/evidence (`NFR-020`, `design/04` §9).
+
+### 4.3.1. Gateway SystemOne cho QA
+
+Backend nối `/systemone` vào `APP_TRANSFER_ADVISORY_SYSTEM_ONE_BASE_URL`; giá trị này là base URL, không kèm hậu tố đó. Nếu dùng gateway do nhóm tự vận hành, backend giữ **token của gateway**, còn key provider được giữ riêng trong secret store của gateway và không đưa vào Git hoặc frontend. Đây là lựa chọn triển khai, không phải thành phần hay guarantee do repo cung cấp.
+
+Một thử nghiệm gateway bên ngoài repo đã trả 200 cho model cho phép, 403 với đường dẫn và model bị cấm, 401 với token sai. Đây chỉ là smoke test với dữ liệu tổng hợp, không chứng minh bảo mật toàn diện, quota, cách ly người dùng hay khả năng chịu tải. Token dùng chung có thể bị chia sẻ; chỉ chặn đường dẫn/model không ngăn người có token gửi payload tùy ý hoặc tiêu tốn quota. Trước khi dùng chung cần Security/Ops review xác thực riêng từng người, thu hồi/rotation, giới hạn request và kích thước body, timeout, schema/đầu vào, logging, quota/chi phí và kiểm thử. Không gửi dữ liệu khách hàng thật ra gateway hoặc provider trước khi hoàn tất phê duyệt áp dụng. API key đã từng xuất hiện trong hội thoại cần được thu hồi/rotate ở provider; không ghi key, token hoặc giá trị mẫu thật vào evidence.
 
 ### 4.4. Ngữ cảnh request và ranh giới Reverse Proxy
 
@@ -458,6 +477,9 @@ REVOKE TRUNCATE ON ALL TABLES IN SCHEMA banking FROM banking_app;
 
 -- Bằng chứng bất biến: chỉ SELECT/INSERT
 REVOKE UPDATE, DELETE, TRUNCATE ON banking.ledger_entry, banking.audit_log FROM banking_app;
+
+-- Cấu hình advisory / rule có version (V27, V30): runtime chỉ SELECT
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON banking.advisory_config, banking.advisory_rule_config FROM banking_app;
 ```
 
 Nguồn: `design/04` §6.5, `04` §9.2, `06` §8.5. Không hard-code mật khẩu trong script; cấp mật khẩu qua secret store/init mechanism.
