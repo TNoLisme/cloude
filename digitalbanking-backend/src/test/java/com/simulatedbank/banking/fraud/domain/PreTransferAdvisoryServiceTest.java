@@ -1,5 +1,6 @@
 package com.simulatedbank.banking.fraud.domain;
 
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -30,8 +31,8 @@ class PreTransferAdvisoryServiceTest {
         assertThat(result.sources()).containsExactly("RULE");
         assertThat(result.systemOneScore()).isEmpty();
         assertThat(result.reasons()).containsExactly(
-                PreTransferRuleScorer.Reason.NEW_RECIPIENT,
-                PreTransferRuleScorer.Reason.AMOUNT_ABOVE_BASELINE);
+                PreTransferAdvisory.Reason.NEW_RECIPIENT,
+                PreTransferAdvisory.Reason.AMOUNT_ABOVE_BASELINE);
     }
 
     @Test
@@ -64,7 +65,7 @@ class PreTransferAdvisoryServiceTest {
         assertThat(result.status()).isEqualTo(PreTransferAdvisoryService.Status.INSUFFICIENT_HISTORY);
         assertThat(result.sources()).isEmpty();
         assertThat(result.systemOneScore()).isEmpty();
-        assertThat(result.reasons()).containsExactly(PreTransferRuleScorer.Reason.NEW_RECIPIENT);
+        assertThat(result.reasons()).containsExactly(PreTransferAdvisory.Reason.NEW_RECIPIENT);
     }
 
     @Test

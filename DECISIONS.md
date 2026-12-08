@@ -1171,3 +1171,7 @@ Theo yêu cầu người điều hành trong chat, bổ sung DESIGN-ADV-06 và B
 ## PR #21 — thứ tự migration khi đồng bộ audit-E2E, 08/12/2026
 
 Người điều hành yêu cầu resolve xung đột PR #21 trong chat. Baseline audit V1–V33 giữ nguyên byte. Năm migration advisory V27–V31 trên nhánh PR chưa ghép được đánh số V34–V38, giữ thứ tự và nội dung SQL. Bản QA dùng schema advisory cũ cần dựng lại từ dữ liệu tổng hợp hoặc đối chiếu kế hoạch chuyển tiếp riêng trước khi mở rộng phạm vi. Xác nhận merge, triển khai và review owner tiếp tục theo quy trình. [Phiếu kiểm](digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-b6f220f/run-01.md).
+
+## PR #21 — tra liên kết advisory qua projection terminal, 08/12/2026
+
+Người điều hành yêu cầu “Lên plan và xử lý cho tôi!” và ghi kết quả vào docs. Phạm vi gồm sáu ca CI đã tái hiện và ADV-REV-01/02, trên nhánh PR. Giữ nguyên tài liệu nghiệp vụ về cảnh báo, scope và quyền. Dùng V39 lưu mã nháp tùy chọn trong lần INSERT Transfer, sau đó staff tra liên kết chính xác qua projection terminal. Trường hợp nhiều giao dịch cùng khớp trả reference rỗng. Quyết định kỹ thuật của lượt xử lý chưa thay xác nhận của owner hoặc quyết định merge. [Phiếu kế hoạch và kiểm thử](digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-93f0a5c/run-01.md).

@@ -1,5 +1,6 @@
 package com.simulatedbank.banking.fraud.domain;
 
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory.ClassifierStatus;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.net.URI;

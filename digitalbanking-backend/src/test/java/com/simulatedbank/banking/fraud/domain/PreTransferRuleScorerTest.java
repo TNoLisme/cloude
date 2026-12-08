@@ -1,5 +1,6 @@
 package com.simulatedbank.banking.fraud.domain;
 
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -16,8 +17,8 @@ class PreTransferRuleScorerTest {
         var result = scorer.evaluate(new PreTransferAdvisoryService.Features(new BigDecimal("280000"),
                 new BigDecimal("100000"), 5, 0, context, "INVOICE"));
         assertThat(result.status()).isEqualTo(PreTransferRuleScorer.Status.WARNING);
-        assertThat(result.reasons()).contains(PreTransferRuleScorer.Reason.UNUSUAL_TRANSFER_BURST)
-                .doesNotContain(PreTransferRuleScorer.Reason.AMOUNT_ABOVE_BASELINE);
+        assertThat(result.reasons()).contains(PreTransferAdvisory.Reason.UNUSUAL_TRANSFER_BURST)
+                .doesNotContain(PreTransferAdvisory.Reason.AMOUNT_ABOVE_BASELINE);
         var usual = new PreTransferAdvisoryService.Context(false, 20L, 0, BigDecimal.ZERO,
                 0, 0, BigDecimal.ZERO, 1, new BigDecimal("20000"), 1, 2);
         assertThat(scorer.evaluate(new PreTransferAdvisoryService.Features(new BigDecimal("280000"),
@@ -42,14 +43,14 @@ class PreTransferRuleScorerTest {
         var result = scorer.evaluate(new BigDecimal("900.00"), new BigDecimal("200.00"), 6, 0);
         assertThat(result.status()).isEqualTo(PreTransferRuleScorer.Status.WARNING);
         assertThat(result.reasons()).containsExactly(
-                PreTransferRuleScorer.Reason.NEW_RECIPIENT, PreTransferRuleScorer.Reason.AMOUNT_ABOVE_BASELINE);
+                PreTransferAdvisory.Reason.NEW_RECIPIENT, PreTransferAdvisory.Reason.AMOUNT_ABOVE_BASELINE);
     }
 
     @Test
     void missingHistoryIsNotReportedAsSafe() {
         var result = scorer.evaluate(new BigDecimal("900.00"), null, 0, 0);
         assertThat(result.status()).isEqualTo(PreTransferRuleScorer.Status.INSUFFICIENT_HISTORY);
-        assertThat(result.reasons()).containsExactly(PreTransferRuleScorer.Reason.NEW_RECIPIENT);
+        assertThat(result.reasons()).containsExactly(PreTransferAdvisory.Reason.NEW_RECIPIENT);
     }
 
     @Test

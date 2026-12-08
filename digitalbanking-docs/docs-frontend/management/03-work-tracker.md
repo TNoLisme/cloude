@@ -407,3 +407,7 @@ DEC-AI-03 ngày 05/12/2026 triển khai rule và SystemOne với aggregate hai p
 ## PR #21 — đồng bộ advisory với audit-E2E ngày 08/12/2026
 
 Xử lý xung đột yuiyL/audit-E2E, giữ guard và route staff đã audit. Extension dùng migration V34–V38 sau baseline V1–V33 và hợp đồng v1.5.0. Kết quả chạy mới và phạm vi chưa nghiệm thu ở [phiếu PR #21](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-b6f220f/run-01.md).
+
+## PR #21 — sửa CI và đường liên kết advisory
+
+Chuẩn hóa cấu hình và fixture, phục hồi ranh giới công khai Transfer–Fraud, chuyển việc ghép mã giao dịch sang projection đọc V39. [Kế hoạch, phạm vi và kết quả kiểm](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-93f0a5c/run-01.md).

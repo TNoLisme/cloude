@@ -4,7 +4,7 @@ import com.simulatedbank.banking.account.api.AccountQuery;
 import com.simulatedbank.banking.common.error.BankingBusinessException;
 import com.simulatedbank.banking.common.error.ErrorCode;
 import com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort;
-import com.simulatedbank.banking.fraud.domain.PreTransferAdvisoryService;
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory;
 import com.simulatedbank.banking.transfer.application.TransactionHistory;
 import com.simulatedbank.banking.transfer.application.TransferActor;
 import com.simulatedbank.banking.transfer.application.TransferRequestHash.Destination;
@@ -31,28 +31,28 @@ public final class TransferRiskAssessment {
     static final Duration DEFAULT_BUDGET = Duration.ofMillis(2000);
     /** Tail kept back from the classifier so the rule answer can still be returned. */
     private static final Duration RESERVE = Duration.ofMillis(100);
-    private static final PreTransferAdvisoryService.Result UNAVAILABLE = new PreTransferAdvisoryService.Result(
-            PreTransferAdvisoryService.Status.UNAVAILABLE, OptionalDouble.empty(), List.of(), List.of());
+    private static final PreTransferAdvisory.Result UNAVAILABLE = new PreTransferAdvisory.Result(
+            PreTransferAdvisory.Status.UNAVAILABLE, OptionalDouble.empty(), List.of(), List.of());
     private final Semaphore capacity = new Semaphore(2);
     private final AccountQuery accounts;
     private final TransactionHistory history;
     private final Clock clock;
-    private final PreTransferAdvisoryService advisory;
+    private final PreTransferAdvisory advisory;
     private final Duration budget;
     private final AdvisoryAssessmentTracePort tracePort;
 
     public TransferRiskAssessment(AccountQuery accounts, TransactionHistory history, Clock clock,
-                                 PreTransferAdvisoryService advisory) {
+                                 PreTransferAdvisory advisory) {
         this(accounts, history, clock, advisory, DEFAULT_BUDGET, AdvisoryAssessmentTracePort.NO_OP);
     }
 
     public TransferRiskAssessment(AccountQuery accounts, TransactionHistory history, Clock clock,
-                                 PreTransferAdvisoryService advisory, Duration budget) {
+                                 PreTransferAdvisory advisory, Duration budget) {
         this(accounts, history, clock, advisory, budget, AdvisoryAssessmentTracePort.NO_OP);
     }
 
     public TransferRiskAssessment(AccountQuery accounts, TransactionHistory history, Clock clock,
-                                 PreTransferAdvisoryService advisory, Duration budget,
+                                 PreTransferAdvisory advisory, Duration budget,
                                  AdvisoryAssessmentTracePort tracePort) {
         this.accounts = Objects.requireNonNull(accounts);
         this.history = Objects.requireNonNull(history);
@@ -62,27 +62,27 @@ public final class TransferRiskAssessment {
         this.tracePort = Objects.requireNonNull(tracePort);
     }
 
-    public PreTransferAdvisoryService.Result assess(TransferActor actor, String sourceId,
+    public PreTransferAdvisory.Result assess(TransferActor actor, String sourceId,
                                                     String destinationId, BigDecimal amount) {
         return assess(actor, sourceId, new Destination(DestinationType.ACCOUNT_ID, destinationId), amount);
     }
 
-    public PreTransferAdvisoryService.Result assess(TransferActor actor, String sourceId,
+    public PreTransferAdvisory.Result assess(TransferActor actor, String sourceId,
                                                     Destination destination, BigDecimal amount) {
         return assess(actor, sourceId, destination, amount, true);
     }
 
-    public PreTransferAdvisoryService.Result assess(TransferActor actor, String sourceId,
+    public PreTransferAdvisory.Result assess(TransferActor actor, String sourceId,
             Destination destination, BigDecimal amount, boolean includeClassifier) {
         return assess(actor, sourceId, destination, amount, includeClassifier, "UNKNOWN");
     }
 
-    public PreTransferAdvisoryService.Result assess(TransferActor actor, String sourceId,
+    public PreTransferAdvisory.Result assess(TransferActor actor, String sourceId,
             Destination destination, BigDecimal amount, boolean includeClassifier, String purposeCategory) {
         return assess(actor, sourceId, destination, amount, includeClassifier, purposeCategory, null);
     }
 
-    public PreTransferAdvisoryService.Result assess(TransferActor actor, String sourceId,
+    public PreTransferAdvisory.Result assess(TransferActor actor, String sourceId,
             Destination destination, BigDecimal amount, boolean includeClassifier, String purposeCategory,
             String draftId) {
         com.simulatedbank.banking.transfer.domain.TransferPurpose.valueOf(purposeCategory);
@@ -105,7 +105,7 @@ public final class TransferRiskAssessment {
         }
     }
 
-    private PreTransferAdvisoryService.Result assessWithinBudget(TransferActor actor, long source,
+    private PreTransferAdvisory.Result assessWithinBudget(TransferActor actor, long source,
             Destination destination, BigDecimal amount, long deadline, boolean includeClassifier,
             String purposeCategory, String draftId) {
         accounts.assertOwnership(source, actor.customerId(), actor.correlationId());
@@ -128,7 +128,7 @@ public final class TransferRiskAssessment {
         if (deadline - System.nanoTime() <= 0) return UNAVAILABLE;
         var activity = facts.activity();
         boolean sameCustomer = destinationAccount.customerId() == actor.customerId();
-        var context = new PreTransferAdvisoryService.Context(sameCustomer,
+        var context = new PreTransferAdvisory.Context(sameCustomer,
                 ageDays, activity == null ? null : activity.transfersToRecipient(),
                 activity == null ? null : activity.amountToRecipient(),
                 activity == null ? null : activity.incomingCount(),
@@ -138,7 +138,7 @@ public final class TransferRiskAssessment {
                 activity == null ? null : activity.customerAmount10m(),
                 activity == null ? null : activity.distinctRecipients10m(),
                 activity == null ? null : activity.historicalMaxCount10m());
-        var features = new PreTransferAdvisoryService.Features(amount, facts.medianAmount(),
+        var features = new PreTransferAdvisory.Features(amount, facts.medianAmount(),
                 facts.historyCount(), facts.recipientTransferCount(), context, purposeCategory);
         // The classifier gets only what is left of the advisory budget, less a tail reserved for
         // building and returning the answer. Without the reserve, an external call that burns the
@@ -158,8 +158,8 @@ public final class TransferRiskAssessment {
 
     private void recordTraceFailOpen(TransferActor actor, long sourceId, long destinationId, boolean sameCustomer,
             BigDecimal amount, String purposeCategory, String draftId, boolean includeClassifier,
-            PreTransferAdvisoryService.Features features, PreTransferAdvisoryService.Result result,
-            PreTransferAdvisoryService.TraceDetails trace, java.time.Instant now) {
+            PreTransferAdvisory.Features features, PreTransferAdvisory.Result result,
+            PreTransferAdvisory.TraceDetails trace, java.time.Instant now) {
         try {
             var featureMap = new LinkedHashMap<String, Object>();
             featureMap.put("historyCount", features.historyCount());
@@ -208,7 +208,7 @@ public final class TransferRiskAssessment {
                     amount,
                     "VND",
                     purposeCategory,
-                    PreTransferAdvisoryService.FEATURE_VERSION,
+                    PreTransferAdvisory.FEATURE_VERSION,
                     featureMap,
                     trace.ruleStatus().name(),
                     trace.ruleReasons().stream().map(Enum::name).toList(),

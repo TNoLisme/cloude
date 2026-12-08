@@ -135,9 +135,16 @@ public record AppProperties(
                     @DefaultValue("") String baseUrl,
                     @DefaultValue("") String apiKey,
                     @DefaultValue("") String model,
-                    @DefaultValue("") java.util.List<String> fallbackModels,
+                    @DefaultValue List<String> fallbackModels,
                     @DefaultValue("2") int timeoutSeconds
             ) {
+                public SystemOne {
+                    fallbackModels = fallbackModels == null ? List.of() : fallbackModels.stream()
+                            .filter(fallback -> fallback != null && !fallback.isBlank())
+                            .map(String::trim)
+                            .toList();
+                }
+
                 @Override
                 public String toString() {
                     return "SystemOne[enabled=" + enabled + ", baseUrl=" + baseUrl

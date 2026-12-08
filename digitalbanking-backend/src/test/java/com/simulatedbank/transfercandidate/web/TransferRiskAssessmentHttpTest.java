@@ -14,6 +14,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.simulatedbank.banking.account.api.AccountQuery;
 import com.simulatedbank.banking.common.config.SessionAuthenticator;
 import com.simulatedbank.banking.common.crypto.HmacService;
+import com.simulatedbank.banking.fraud.config.FraudAdvisoryConfiguration;
 import com.simulatedbank.banking.transfer.application.TransactionHistory;
 import java.math.BigDecimal;
 import java.util.Optional;
@@ -51,7 +52,8 @@ import org.springframework.test.web.servlet.MockMvc;
 })
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-@Import({TransferAdvisoryConfiguration.class, TransferRiskAssessmentHttpTest.Fakes.class})
+@Import({TransferAdvisoryConfiguration.class, FraudAdvisoryConfiguration.class,
+        TransferRiskAssessmentHttpTest.Fakes.class})
 class TransferRiskAssessmentHttpTest {
     private static final String DRAFT = """
             {"sourceAccountId":"10","destination":{"accountId":"20"},"amount":"900.00","currency":"VND"}

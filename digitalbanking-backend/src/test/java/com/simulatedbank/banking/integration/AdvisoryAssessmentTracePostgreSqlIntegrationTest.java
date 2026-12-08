@@ -96,7 +96,7 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
     }
 
     @Test
-    void recordsTwoPassesLinksTransferDeterministicallyAndEnforcesRbacAndFilters() throws Exception {
+    void linksEarlyAndLatePassesFromCommittedTransferAndEnforcesRbacAndFilters() throws Exception {
         String draftId = "draft-" + UUID.randomUUID();
         var actor = sessionAuth(customerUserId, customerId, Set.of("ROLE_CUSTOMER", "TRANSFER_CREATE"));
 
@@ -118,7 +118,12 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("INSUFFICIENT_HISTORY"));
 
-        // Pass 2: includeClassifier = true
+        assertThat(repository.awaitIdle(Duration.ofSeconds(3))).isTrue();
+        // A terminal transfer can precede the combined assessment.
+        insertTerminalTransfer("TXN20261205WRONG001", draftId, "999999.00");
+        insertTerminalTransfer("TXN20261205TEST0001", draftId, "500000.00");
+
+        // Pass 2 is written after settlement.
         mvc.perform(post("/api/v1/transfer-risk-assessment")
                         .with(actor)
                         .contentType(MediaType.APPLICATION_JSON)
@@ -141,7 +146,7 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
         assertThat(superDb.queryForObject("SELECT count(*) FROM banking.advisory_assessment", Long.class))
                 .isEqualTo(2L);
 
-        // Also record an abandoned draft & a cross-customer draft to test deterministic binding and filters
+        // An abandoned draft has no matching transfer.
         String abandonedDraft = "draft-abandoned-" + UUID.randomUUID();
         repository.recordAsync(new AdvisoryAssessmentTracePort.TraceRecord(
                 abandonedDraft, "COMBINED", customerId, customerUserId, sourceAccountId, destAccountId, false,
@@ -156,28 +161,6 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
         assertThat(repository.failedCount()).isZero();
         assertThat(superDb.queryForObject("SELECT count(*) FROM banking.advisory_assessment", Long.class))
                 .isEqualTo(3L);
-
-        // Deterministic transfer link: insert a transfer row and link via command
-        long transferId = superDb.queryForObject("""
-                INSERT INTO banking.transfer
-                    (reference_no, customer_id, initiated_by_user_id, source_account_id,
-                     destination_account_id, amount, currency, status, completed_at, correlation_id, purpose_category)
-                VALUES ('TXN20261205TEST0001', ?, ?, ?, ?, 500000.00, 'VND', 'COMPLETED', NOW(), 'corr-tx-1', 'INVOICE')
-                RETURNING transfer_id
-                """, Long.class, customerId, customerUserId, sourceAccountId, destAccountId);
-
-        // Wrong customer cannot bind the draft
-        repository.linkTransfer(new AdvisoryAssessmentTracePort.TransferLinkCommand(
-                otherCustomerId, draftId, sourceAccountId, destAccountId,
-                new BigDecimal("500000.00"), "VND", "INVOICE", transferId, "TXN20261205WRONG99"));
-        // Mismatched amount cannot bind the draft
-        repository.linkTransfer(new AdvisoryAssessmentTracePort.TransferLinkCommand(
-                customerId, draftId, sourceAccountId, destAccountId,
-                new BigDecimal("999999.00"), "VND", "INVOICE", transferId, "TXN20261205WRONG99"));
-        // Exact match binds both passes of draftId
-        repository.linkTransfer(new AdvisoryAssessmentTracePort.TransferLinkCommand(
-                customerId, draftId, sourceAccountId, destAccountId,
-                new BigDecimal("500000.00"), "VND", "INVOICE", transferId, "TXN20261205TEST0001"));
 
         // Unauthenticated -> 401
         mvc.perform(get("/api/v1/admin/advisory-assessments"))
@@ -199,6 +182,7 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
         mvc.perform(get("/api/v1/admin/advisory-assessments").with(auditor)
                         .param("transferReference", "TXN20261205TEST0001"))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.page.totalElements").value(2))
                 .andExpect(jsonPath("$.items.length()").value(2))
                 .andExpect(jsonPath("$.items[0].sourceAccountMasked").value("**** **** 9001"))
                 .andExpect(jsonPath("$.items[0].destinationAccountMasked").value("**** **** 9002"))
@@ -222,11 +206,34 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
                 .andExpect(jsonPath("$.explanation.summaryCode").value("RULE_INSUFFICIENT_HISTORY"))
                 .andExpect(jsonPath("$.relatedPasses.length()").value(1))
                 .andExpect(jsonPath("$.relatedPasses[0].evaluationPhase").value("COMBINED"))
+                .andExpect(jsonPath("$.relatedPasses[0].transferReference").value("TXN20261205TEST0001"))
                 .andExpect(jsonPath("$.classifierScore").doesNotExist());
+
+        mvc.perform(get("/api/v1/admin/advisory-assessments").with(auditor)
+                        .param("transferReference", "TXN20261205WRONG001"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.page.totalElements").value(0));
+        // Do not attribute the trace to an arbitrary transfer if a client reuses the exact draft.
+        insertTerminalTransfer("TXN20261205DUPLICATE", draftId, "500000.00");
+        mvc.perform(get("/api/v1/admin/advisory-assessments").with(auditor)
+                        .param("transferReference", "TXN20261205TEST0001"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.page.totalElements").value(0));
 
         // Not found -> 404
         mvc.perform(get("/api/v1/admin/advisory-assessments/99999999").with(admin))
                 .andExpect(status().isNotFound());
+    }
+
+    private void insertTerminalTransfer(String reference, String draftId, String amount) {
+        superDb.update("""
+                INSERT INTO banking.transfer
+                    (reference_no, customer_id, initiated_by_user_id, source_account_id,
+                     destination_account_id, amount, currency, status, completed_at, correlation_id,
+                     purpose_category, advisory_draft_id)
+                VALUES (?, ?, ?, ?, ?, ?, 'VND', 'COMPLETED', NOW(), 'corr-tx-1', 'INVOICE', ?)
+                """, reference, customerId, customerUserId, sourceAccountId, destAccountId,
+                new BigDecimal(amount), draftId);
     }
 
     private RequestPostProcessor sessionAuth(long userId, Long customerId, Set<String> authorities) {
