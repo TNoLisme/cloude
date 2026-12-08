@@ -160,13 +160,13 @@ async function getAccount(page, suffix) {
 
 async function openHistory(page, reference, direction, screenshot) {
   const history = await clickFor(page, "GET", "/transactions",
-    page.getByRole("navigation").getByRole("button", { name: "Lịch sử giao dịch", exact: true }));
+    page.getByRole("navigation", { name: "Điều hướng khách hàng", exact: true }).getByRole("link", { name: "Lịch sử giao dịch", exact: true }));
   const rows = (await history.json()).items ?? [];
   const index = rows.findIndex((entry) => entry.reference === reference);
   const match = rows[index];
   requireCheck("History contains the same transfer", history.status() === 200 && match?.direction === direction
     && match.amount === amount, { reference, direction: match?.direction, status: history.status() });
-  const detailButton = page.getByRole("main").getByRole("button", { name: /Tiền ra|Tiền vào|Nội bộ/ }).nth(index);
+  const detailButton = page.getByRole("main").getByRole("button", { name: new RegExp(reference) });
   const detail = await clickFor(page, "GET", "/transactions/" + reference, detailButton);
   requireCheck("History detail matches the transfer", detail.status() === 200 && (await detail.json()).reference === reference,
     { reference, status: detail.status() });
@@ -282,11 +282,13 @@ async function main() {
   await page.getByLabel("Nội dung", { exact: true }).fill("VP-03 smoke");
   await page.getByLabel("Số tài khoản người nhận", { exact: true }).fill("000000000012");
   step = "resolve recipient";
-  const resolved = await clickFor(page, "POST", "/transfer-recipients/resolve",
-    page.getByRole("button", { name: "Xác minh người nhận", exact: true }));
+  const [resolved] = await Promise.all([
+    page.waitForResponse(r => new URL(r.url()).pathname === "/api/v1/transfer-recipients/resolve" && r.request().method() === "POST"),
+    page.getByLabel("Số tài khoản người nhận", { exact: true }).blur(),
+  ]);
   requireCheck("Recipient resolution", resolved.status() === 200, { status: resolved.status() });
   step = "review and submit";
-  await page.getByRole("button", { name: "Xem lại giao dịch", exact: true }).click();
+  await page.getByRole("button", { name: "Tiếp tục", exact: true }).click();
   await capture(page, "03-transfer-review");
   const created = await clickFor(page, "POST", "/transfers",
     page.getByRole("button", { name: "Xác nhận chuyển tiền", exact: true }));
@@ -300,7 +302,7 @@ async function main() {
     Boolean(wire.correlationId) && wire.correlationId === firstHeader(await created.headerValue("x-correlation-id")), wire);
   const mainArea = page.getByRole("main");
   await mainArea.getByText("Chuyển tiền thành công", { exact: true }).waitFor();
-  await mainArea.getByText("Mã giao dịch: " + wire.reference, { exact: true }).waitFor();
+  await mainArea.getByText(wire.reference, { exact: true }).waitFor();
   await capture(page, "04-receipt");
   const receipt = {
     sourceMasked: Boolean(wire.sourceMasked) && await mainArea.getByText(wire.sourceMasked, { exact: false }).count() > 0,

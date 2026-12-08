@@ -1,5 +1,7 @@
 # ADMIN-ROLES — Quản trị role và privilege
 
+> Trong bản FE-REL-V1-AUDIT-14, combobox nhân viên đích lấy staff directory phân trang. FE khóa lựa chọn khi BE từ chối và loại actor hiện tại khỏi danh sách.
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Phiên bản / ngày | 1.0 / 09/11/2026 |
@@ -46,13 +48,17 @@ FE-08-01-MOCK chỉ bổ sung preview. Phần chọn target từ user search, ca
 
 ## 9. Nhật ký
 
+03/12/2026 run-03: mở cùng workspace tại `/staff/maker-checker` bằng actor/CSRF v1 thật. Role form chỉ Admin; selector actor QA chỉ tồn tại ở preview mock. Payload đọc từ BE bỏ field optional null trước validate review; không đổi schema POST. [Evidence](../../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-03.md).
+
+03/12/2026 — P2 v1 preview mới: exact User ID QA, 4 operation, chỉ roleCode hoặc privilegeCode theo nhánh, reason, review rồi gửi; shared controller/step-up với FE-05. Maker không tự đề xuất cho chính mình; checker khác maker/target và có ADMIN + CHECKER. UI hiện hành ở `/?makerCheckerPreview=v1`; bản v2 bên trên giữ nguyên. [Run-02](../../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-02.md).
+
 - 21/11/2026: tạo preview theo yêu cầu người phụ trách FE trong chat; [[digitalbanking-docs/docs-frontend/evidence/FE-08-01-MOCK/2026-11-21-cd07f27/run-01.md]]. Chờ review UI.
 
-## VP-15 ngày 04/12/2026
+## FE-FND-03-UIUX — 04/12/2026
 
-Route QA /staff/roles dùng workspace v1, panel exact-ID, operation selector và vai trò khi phù hợp. Hộp review/OTP dùng chung với maker–checker hạn mức. Cờ QA chỉ có tác dụng ở dev; nguồn chọn production thuộc VP-23. [Phiếu VP-15](../../../integration-e2e-audit/evidence/VP-15/2026-12-04-220832-4a52adf/run.md).
+Shell staff/primitive/token chung được cải thiện; không đổi role/capability/CHECKER hoặc state machine. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
 
 
-## GO-LIVE — 05/12/2026
+## FE-FND-03-UI-REFRESH — 05/12/2026
 
-GO-LIVE / DEC-GOLIVE-002: RoleProposal dùng select Mã người dùng từ directory backend thật; option có ID/role/CHECKER, không username/contact. Trang20 nhân viên, nút về đầu/tiếp theo, lựa chọn clear khi chuyển trang. Loading/error và target ngoài trang khóa review. Option role chỉ STAFF roles; server vẫn authoritative. Bỏ cờ QA ở route production; giữ OTP/maker-checker, pending/idempotency và result như VP-15. FET-12/13 theo FE-GOLIVE.
+Role/privilege và maker–checker giữ policy/action/review/challenge hiện có; chỉ kế thừa shell/sidebar/token/card/controls sau đăng nhập. Không thêm role/privilege, không mở action từ thiết kế ảnh tĩnh. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.

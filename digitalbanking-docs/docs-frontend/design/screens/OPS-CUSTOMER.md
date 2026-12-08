@@ -1,5 +1,7 @@
 # OPS-CUSTOMER — Tra cứu và thao tác tài khoản tại quầy
 
+> Trong bản FE-REL-V1-AUDIT-14, Auditor có quyền đọc masked theo customerId exact ID, với gating và phạm vi do BE kiểm.
+
 > M4 v1 ngày 27/11/2026: shell staff sau login đã nối GET hồ sơ và tài khoản theo customerId từ `/api/v1`; Operations/Admin xem cả hai, Auditor chỉ đọc tài khoản. Tìm số điện thoại và thao tác ghi tiếp tục khóa. Browser QA toàn bộ M4 đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
 
 | Thuộc tính | Giá trị |
@@ -87,16 +89,15 @@ Ngày 21/11/2026: dòng phụ đề preview phân biệt rõ phạm vi đọc ex
 
 Source tham chiếu đã được khôi phục tại digitalbanking-frontend. Màn này có thể mở qua thanh Preview UI; APP-BOOTSTRAP dùng trạng thái Khôi phục phiên. Khung preview tại src/mocks/PreviewShell.tsx, adapter tại src/mocks/legacy-preview.ts. Đây là fixture chỉ xem được người phụ trách FE cho phép ngày 13/11/2026; thao tác thiếu contract bị khóa, không thay đặc tả nghiệp vụ đích. Các trạng thái sâu của form register/recovery/PIN chưa được mô phỏng. Task FE-FND-02-MOCK được người phụ trách FE duyệt UI/mock trong chat ngày 14/11/2026; nhiệm vụ đồng bộ contract và tích hợp vẫn mở; bằng chứng và giới hạn ở [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-MOCK/2026-11-13-c1760f1/run-01.md]].
 
-## VP-14 ngày 04/12/2026
+### P1 — Staff tra cứu / 03/12/2026
 
-Danh sách account exact-ID mở chi tiết qua getAccount tại /staff/accounts/:accountId. Dùng chung AccountDetail với customer, chỉ hiển thị mã khách, số tài khoản đã che, tiền và trạng thái. Auditor mở account nhưng không gọi GET hồ sơ. [Phiếu VP-14](../../../integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).
+Source v1 `src/features/staff/v1/StaffLookup.tsx` bổ sung account detail exact-ID và link từ danh sách account trong `V1StaffWorkspace.tsx`. Route `/staff/accounts` có form Account ID và nút Xem tài khoản; `/:accountId` tải GET getAccount sau validation. Chỉ có thành phần chỉ đọc: masked account, owner.customerId/status, account status, available/ledger balances, thời điểm tạo/cập nhật/asOf và link lịch sử. Không hiển thị owner.fullName ngoài schema v1. Loading/error/403/404 có thông báo an toàn, không giữ detail khi lỗi; API 403 không có nút gửi lại. Layout form flex-wrap/gap12; <=767px label full-width; Descriptions một cột. Keyboard qua label/form submit/link; responsive/focus browser chưa kiểm. [Phiếu chạy](../../evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/run-01.md).
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Shell staff dùng NavLink/aria-current, skip link và contrast/focus chung; StaffLookup CSS dùng token tương đương. Không đổi exact-ID lookup/masking/capability. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
 
 
-## GO-LIVE — 05/12/2026
+## FE-FND-03-UI-REFRESH — 05/12/2026
 
-GO-LIVE / DEC-GOLIVE-002: workspace v1 cho Operations/Admin/Auditor cùng đọc hồ sơ masked và accounts theo customerId. Form exact-ID có label và lời trợ giúp dùng mã khách hàng được cấp; không còn nội dung chờ BE/BA trong UI. Lookup phone/name không nằm trong release đầu; không mở full PII. Nguồn: feature-policy.ts, V1StaffWorkspace.tsx và V31; FE-GOLIVE giữ evidence mới.
-
-
-## GO-LIVE / Account status
-
-Staff account detail có AccountStatusProposal: chọn trạng thái khác hiện tại, mã lý do bounded, cảnh báo closure chỉ khi số dư0 và không thể mở lại; review trước shared OTP dialog. Account đã CLOSED chỉ thông báo terminal. Approval list/filter thêm ACCOUNT_STATUS_CHANGE; AccountStatusDecision hiển thị accountId/previousStatus→status/reasonCode, kiểm targetId khớp payload và role/checker/maker/status trước nút duyệt/từ chối. Route /staff/accounts/:id và /staff/approvals/:id giữ nguyên; không thêm screen hoặc quyền client. Async/error/focus theo ApprovalActionDialog hiện hữu.
+Staff customer/account lookup giữ scope/capability/masked response và rule exact ID; chỉ kế thừa sidebar trắng/card/type/control trong workspace. Không thêm search/profile quyền mới. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.

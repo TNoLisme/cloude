@@ -1,0 +1,24 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx (6 tests) 42864ms
+   ✓ reviews and submits the integrated M5 form once and shows an authoritative receipt  19555ms
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  1140ms
+   ✓ opens approved M3 history and limits screens through v1 reads  1974ms
+   ✓ reads masked v1 accounts, opens detail without inventing owner name, and reads profile  11220ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  8858ms
+ ✓ src/features/auth/v1/passcode.test.tsx (6 tests) 9271ms
+   ✓ logs in with a registered device context and preserves leading zeros without storing a credential  2682ms
+   ✓ explains invalid passcode input, focuses the field and does not send credentials  1854ms
+   ✓ does not offer passcode on an unregistered browser  475ms
+   ✓ enrolls through a fresh OTP, validates confirmation, sends CSRF and clears secret fields  3009ms
+   ✓ requires a password/OTP session before lifecycle actions  1244ms
+ ✓ src/shared/ui/FeatureBoundary.test.tsx (1 test) 606ms
+   ✓ keeps the host visible and offers recovery when a feature cannot render  604ms
+ ✓ src/shared/ui/feedback.test.tsx (1 test) 158ms
+
+ Test Files  4 passed (4)
+      Tests  14 passed (14)
+   Start at  15:30:50
+   Duration  117.41s (transform 1.44s, setup 0ms, collect 53.11s, tests 52.90s, environment 7.57s, prepare 981ms)
+

@@ -107,10 +107,16 @@ export function Heading({
   sub?: string;
   action?: ReactNode;
 }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus();
+  }, [title]);
   return (
     <div className="page-heading">
       <div>
-        <h1 tabIndex={-1}>{title}</h1>
+        <h1 ref={heading} tabIndex={-1}>
+          {title}
+        </h1>
         {sub && <p>{sub}</p>}
       </div>
       {action}
@@ -134,7 +140,7 @@ export function Panel({
       title={
         title ? (
           <div>
-            <h2>{title}</h2>
+            <h2 tabIndex={-1}>{title}</h2>
             {sub && <p className="muted small">{sub}</p>}
           </div>
         ) : undefined

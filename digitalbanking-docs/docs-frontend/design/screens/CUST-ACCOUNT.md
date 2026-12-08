@@ -77,3 +77,8 @@ Runtime v1 mở `/customer/accounts/:accountId` từ danh sách hoặc direct UR
 ### FE-BE-INT-10 & chốt UI M2 ngày 25/11/2026
 
 Sau sửa `INT-10`, Playwright browser E2E đã kiểm chứng luồng từ trang chủ vào `/customer/accounts/:accountId` (`Mã khách hàng`, số tài khoản mask, trạng thái) kèm screenshot `m2-customer-detail.png`, và người phụ trách FE đã chốt UI M2 ngày 25/11/2026. [[digitalbanking-docs/docs-frontend/evidence/FE-BE-INT-10/2026-11-24-ce0d36e/run-01.md]].
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+AccountDetail v1 giữ nguyên fields owner.customerId/masked account/Money/status/created/asOf và quyền API. Chỉ kế thừa shell trắng, panel radius16, body/control/type và responsive của BankingAppearance; không bỏ trạng thái/thời điểm ở detail khi yêu cầu05/12 chỉ nói home. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.

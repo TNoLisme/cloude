@@ -91,3 +91,5 @@ export function createV1CustomerReadApi(config: {
 export type V1CustomerProfile = z.infer<typeof profile>;
 export type V1AccountSummary = z.infer<typeof account>;
 export type V1AccountDetail = z.infer<typeof detail>;
+
+export const v1AccountDetailSchema = detail;

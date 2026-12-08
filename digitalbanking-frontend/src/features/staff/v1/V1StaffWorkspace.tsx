@@ -1,7 +1,7 @@
-import {
-  AccountStatusProposal,
-  AccountStatusDecision,
-} from "../../approvals/v1/AccountStatusActions";
+import { StaffAccountRead, StaffTransactionRead } from "./StaffLookup";
+import { AuditRead } from "../../audit/v1/AuditSearch";
+import { MakerCheckerWorkspace } from "../../approvals/v1/MakerCheckerWorkspace";
+import { AccountStatusDecision } from "../../approvals/v1/AccountStatusActions";
 import { RetentionDecision } from "../../approvals/v1/RetentionDecision";
 import type { ReactNode } from "react";
 import { useState } from "react";
@@ -11,7 +11,6 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import type { AuthResponse } from "../../../shared/auth/contracts";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
 import {
-  canExportAudit,
   canReadAdvisoryAssessments,
   canReadStaffCustomerAccounts,
   canReadStaffCustomerProfile,
@@ -21,13 +20,7 @@ import { isApiId } from "../../../shared/lib/id";
 import { formatMoney } from "../../../shared/lib/money";
 import { Brand, Heading, Panel, date } from "../../../components/shared";
 import { staffCustomerApi } from "../v2/staff-customer-api";
-import { AccountDetail } from "../../accounts/v1/AccountDetail";
-import { readAccountDetail } from "../../accounts/v1/customer-read-api";
-import {
-  isTransferReference,
-  readTransferStatus,
-} from "../../transfers/v1/transfer-status-api";
-import { approvalApi } from "../../approvals/v2/approval-api";
+import { v1ApprovalApi as approvalApi } from "../../approvals/v2/approval-api";
 import {
   LimitDecision,
   LimitProposal,
@@ -47,16 +40,6 @@ import {
   FraudReviewDialog,
   isReviewable,
 } from "../../fraud/v1/FraudReviewDialog";
-import { auditApi } from "../../audit/v2/audit-api";
-import { AuditExportAction } from "../../audit/v1/AuditExportAction";
-import {
-  auditFilterSearch,
-  readAuditFilters,
-  fromAuditInstant,
-  toAuditInstant,
-  validAuditFilters,
-  type AppliedAuditFilters,
-} from "../../audit/v1/audit-filters";
 import styles from "../../../layouts/AppLayout.module.css";
 
 type User = AuthResponse["user"];
@@ -66,6 +49,7 @@ type Props = {
   logout: () => Promise<void>;
   ending: boolean;
   securityTools?: ReactNode;
+  securitySettings?: boolean;
 };
 const staffKey = (user: User, ...parts: unknown[]) => [
   "staff-v1",
@@ -231,188 +215,6 @@ function CustomerRead({
             ) : (
               <p>Không có tài khoản trong phạm vi được phép.</p>
             ))}
-        </Panel>
-      )}
-    </>
-  );
-}
-
-function StaffAccountRead({
-  user,
-  client,
-  csrf,
-}: {
-  user: User;
-  client: ApiClient;
-  csrf: string;
-}) {
-  const { pathname, state } = useLocation();
-  const accountId = pathname.match(/^\/staff\/accounts\/([^/]+)$/)?.[1] ?? "";
-  const customerId = state?.customerId;
-  const valid = isApiId(accountId);
-  const detail = useQuery({
-    queryKey: staffKey(user, "account", accountId),
-    queryFn: ({ signal }) => readAccountDetail(client, accountId, signal),
-    enabled: valid,
-    ...queryOptions,
-  });
-  return (
-    <>
-      <Heading title="Chi tiết tài khoản" />
-      <Link
-        to={
-          typeof customerId === "string" && isApiId(customerId)
-            ? `/staff/customers/${customerId}`
-            : "/staff/customers"
-        }
-      >
-        Quay lại tra cứu khách hàng
-      </Link>
-      {!valid && <Alert type="warning" message="Mã tài khoản không hợp lệ." />}
-      {valid && detail.isPending && <Spin />}
-      {detail.isError && (
-        <Problem error={detail.error} retry={() => void detail.refetch()} />
-      )}
-      {detail.data && !detail.isError && (
-        <>
-          <AccountDetail account={detail.data} />
-          {detail.isSuccess && !detail.isFetching && (
-            <AccountStatusProposal
-              key={`${user.userId}:${accountId}:${detail.data.status}`}
-              user={user}
-              client={client}
-              csrf={csrf}
-              account={detail.data}
-            />
-          )}
-        </>
-      )}
-    </>
-  );
-}
-
-function StaffTransferLookup({
-  user,
-  client,
-}: {
-  user: User;
-  client: ApiClient;
-}) {
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
-  const reference =
-    pathname.match(/^\/staff\/transactions\/([^/]+)$/)?.[1] ?? "";
-  const [input, setInput] = useState(reference);
-  const valid = isTransferReference(reference);
-  const detail = useQuery({
-    queryKey: staffKey(user, "transfer", reference),
-    queryFn: ({ signal }) => readTransferStatus(client, reference, signal),
-    enabled: valid,
-    ...queryOptions,
-  });
-  const transfer = detail.isError ? undefined : detail.data;
-  return (
-    <>
-      <Heading title="Tra cứu giao dịch" />
-      <Panel title="Tra cứu theo mã tham chiếu">
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            const target = input.trim();
-            if (!isTransferReference(target)) return;
-            if (target === reference) void detail.refetch();
-            else void navigate(`/staff/transactions/${target}`);
-          }}
-        >
-          <label htmlFor="staff-transfer-reference">Mã tham chiếu</label>
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <Input
-              id="staff-transfer-reference"
-              value={input}
-              maxLength={31}
-              onChange={(event) => setInput(event.target.value)}
-              style={{ maxWidth: 360 }}
-            />
-            <Button
-              htmlType="submit"
-              type="primary"
-              disabled={!isTransferReference(input.trim())}
-              loading={detail.isFetching}
-            >
-              Tra cứu
-            </Button>
-          </div>
-        </form>
-        {reference && !valid && (
-          <Alert type="warning" message="Mã tham chiếu không hợp lệ." />
-        )}
-        {detail.isError && (
-          <Problem error={detail.error} retry={() => void detail.refetch()} />
-        )}
-      </Panel>
-      {transfer && (
-        <Panel title="Kết quả giao dịch">
-          <Descriptions
-            column={1}
-            items={[
-              {
-                key: "reference",
-                label: "Mã tham chiếu",
-                children: transfer.reference,
-              },
-              { key: "status", label: "Trạng thái", children: transfer.status },
-              {
-                key: "amount",
-                label: "Số tiền",
-                children: formatMoney(transfer.amount),
-              },
-              {
-                key: "source",
-                label: "Tài khoản nguồn",
-                children: (
-                  <Link
-                    to={`/staff/accounts/${transfer.sourceAccount.accountId}`}
-                  >
-                    {transfer.sourceAccount.accountNumberMasked}
-                  </Link>
-                ),
-              },
-              {
-                key: "destination",
-                label: "Tài khoản đích",
-                children: (
-                  <Link
-                    to={`/staff/accounts/${transfer.destinationAccount.accountId}`}
-                  >
-                    {transfer.destinationAccount.accountNumberMasked}
-                  </Link>
-                ),
-              },
-              {
-                key: "created",
-                label: "Tạo lúc",
-                children: date(transfer.createdAt),
-              },
-              ...(transfer.completedAt
-                ? [
-                    {
-                      key: "completed",
-                      label: "Hoàn tất lúc",
-                      children: date(transfer.completedAt),
-                    },
-                  ]
-                : []),
-              ...(transfer.failedAt
-                ? [
-                    {
-                      key: "failed",
-                      label: "Thất bại lúc",
-                      children: date(transfer.failedAt),
-                    },
-                  ]
-                : []),
-            ]}
-          />
         </Panel>
       )}
     </>
@@ -840,297 +642,13 @@ function FraudRead({
   );
 }
 
-function AuditRead({
-  user,
-  client,
-  ending,
-}: {
-  user: User;
-  client: ApiClient;
-  ending: boolean;
-}) {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const auditId = location.pathname.match(/^\/staff\/audit\/([^/]+)$/)?.[1];
-  const params = new URLSearchParams(location.search);
-  const pageParam = params.get("page") ?? "";
-  const page =
-    /^\d+$/.test(pageParam) && Number(pageParam) <= 2147483647
-      ? Number(pageParam)
-      : 0;
-  const filter = readAuditFilters(params);
-  const valid = validAuditFilters(filter);
-  const [draft, setDraft] = useState<AppliedAuditFilters>(() => ({
-    ...filter,
-    from: fromAuditInstant(filter.from),
-    to: fromAuditInstant(filter.to),
-  }));
-  const [failedValidation, setFailedValidation] = useState(false);
-  const list = useQuery({
-    queryKey: staffKey(user, "audit", page, filter),
-    queryFn: ({ signal }) =>
-      auditApi.search(client, { page, ...filter }, signal),
-    enabled: !auditId && valid,
-    ...queryOptions,
-  });
-  const detail = useQuery({
-    queryKey: staffKey(user, "audit-detail", auditId),
-    queryFn: ({ signal }) => auditApi.detail(client, auditId ?? "", signal),
-    enabled: !!auditId && isApiId(auditId),
-    ...queryOptions,
-  });
-  return (
-    <>
-      <Heading
-        title="Nhật ký kiểm toán"
-        sub="Tra cứu và xem chi tiết chỉ đọc theo quyền AUDIT_READ."
-      />
-      {auditId ? (
-        <Panel title="Chi tiết">
-          <Button
-            onClick={() =>
-              void navigate("/staff/audit" + auditFilterSearch(filter, page))
-            }
-          >
-            Về danh sách
-          </Button>
-          {!isApiId(auditId) && (
-            <Alert type="warning" message="Audit ID không hợp lệ." />
-          )}
-          {detail.isPending && isApiId(auditId) && <Spin />}
-          {detail.isError && (
-            <Problem error={detail.error} retry={() => void detail.refetch()} />
-          )}
-          {detail.data && (
-            <Descriptions
-              column={1}
-              items={[
-                { key: "id", label: "Audit ID", children: detail.data.auditId },
-                {
-                  key: "time",
-                  label: "Thời gian sự kiện",
-                  children: date(detail.data.occurredAt),
-                },
-                {
-                  key: "recorded",
-                  label: "Ghi lúc",
-                  children: date(detail.data.recordedAt),
-                },
-                ...(detail.data.amount
-                  ? [
-                      {
-                        key: "amount",
-                        label: "Số tiền",
-                        children: formatMoney(detail.data.amount),
-                      },
-                    ]
-                  : []),
-                ...(detail.data.requestId
-                  ? [
-                      {
-                        key: "request",
-                        label: "Request ID",
-                        children: detail.data.requestId,
-                      },
-                    ]
-                  : []),
-                ...(detail.data.afterState?.reasonCode
-                  ? [
-                      {
-                        key: "reason",
-                        label: "Mã lý do",
-                        children: detail.data.afterState.reasonCode,
-                      },
-                    ]
-                  : []),
-                {
-                  key: "hash",
-                  label: "Hash bản ghi",
-                  children: detail.data.recordHash,
-                },
-                {
-                  key: "hash-version",
-                  label: "Phiên bản hash",
-                  children: detail.data.hashVersion,
-                },
-                {
-                  key: "action",
-                  label: "Hành động",
-                  children: detail.data.action,
-                },
-                {
-                  key: "outcome",
-                  label: "Kết quả",
-                  children: detail.data.outcome,
-                },
-                {
-                  key: "actor",
-                  label: "Actor",
-                  children: [detail.data.actor.role, detail.data.actor.userId]
-                    .filter(Boolean)
-                    .join(" · "),
-                },
-                {
-                  key: "entity",
-                  label: "Đối tượng",
-                  children:
-                    detail.data.entity.type === "TRANSFER" &&
-                    isTransferReference(detail.data.entity.id) ? (
-                      <Link to={`/staff/transactions/${detail.data.entity.id}`}>
-                        {detail.data.entity.id}
-                      </Link>
-                    ) : (
-                      `${detail.data.entity.type} · ${detail.data.entity.id}`
-                    ),
-                },
-                {
-                  key: "correlation",
-                  label: "Correlation ID",
-                  children: validAuditFilters({
-                    correlationId: detail.data.correlationId,
-                  }) ? (
-                    <Link
-                      to={
-                        "/staff/audit" +
-                        auditFilterSearch(
-                          { correlationId: detail.data.correlationId },
-                          0,
-                        )
-                      }
-                    >
-                      {detail.data.correlationId}
-                    </Link>
-                  ) : (
-                    detail.data.correlationId
-                  ),
-                },
-              ]}
-            />
-          )}
-        </Panel>
-      ) : (
-        <>
-          <Panel title="Bộ lọc">
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                const input = {
-                  reference: draft.reference?.trim(),
-                  correlationId: draft.correlationId?.trim(),
-                  actorUserId: draft.actorUserId?.trim(),
-                  action: draft.action?.trim(),
-                  from: toAuditInstant(draft.from ?? ""),
-                  to: toAuditInstant(draft.to ?? ""),
-                };
-                setFailedValidation(!validAuditFilters(input));
-                if (validAuditFilters(input)) {
-                  const search = auditFilterSearch(input, 0);
-                  if (search === location.search) void list.refetch();
-                  else void navigate("/staff/audit" + search);
-                }
-              }}
-            >
-              {(
-                [
-                  ["reference", "Reference"],
-                  ["correlationId", "Correlation ID"],
-                  ["actorUserId", "Mã người thực hiện"],
-                  ["action", "Hành động"],
-                  ["from", "Từ thời điểm (giờ Việt Nam)"],
-                  ["to", "Đến thời điểm (giờ Việt Nam, không bao gồm)"],
-                ] as const
-              ).map(([name, label]) => (
-                <div key={name}>
-                  <label htmlFor={`audit-filter-${name}`}>{label}</label>
-                  <Input
-                    id={`audit-filter-${name}`}
-                    type={
-                      name === "from" || name === "to"
-                        ? "datetime-local"
-                        : "text"
-                    }
-                    value={draft[name] ?? ""}
-                    maxLength={name === "actorUserId" ? 19 : 64}
-                    onChange={(event) =>
-                      setDraft({ ...draft, [name]: event.target.value })
-                    }
-                    style={{ display: "block", maxWidth: 400, marginBottom: 8 }}
-                  />
-                </div>
-              ))}
-              <Button htmlType="submit" type="primary">
-                Tra cứu
-              </Button>
-            </form>
-            {(failedValidation || !valid) && (
-              <Alert
-                type="warning"
-                message="Bộ lọc chưa hợp lệ. Kiểm tra mã và khoảng thời gian tối đa 366 ngày."
-              />
-            )}
-            {!ending && valid && canExportAudit(user) && (
-              <AuditExportAction
-                key={user.userId}
-                client={client}
-                filters={filter}
-              />
-            )}
-          </Panel>
-          <Panel title="Danh sách">
-            {valid && list.isPending && <Spin />}
-            {list.isError && (
-              <Problem error={list.error} retry={() => void list.refetch()} />
-            )}
-            {list.data &&
-              (list.data.items.length ? (
-                <ul>
-                  {list.data.items.map((item) => (
-                    <li key={item.auditId}>
-                      <Link
-                        to={`/staff/audit/${item.auditId}${auditFilterSearch(filter, page)}`}
-                      >
-                        #{item.auditId}
-                      </Link>{" "}
-                      · {item.action} · {item.outcome} · {date(item.occurredAt)}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p>Không có bản ghi phù hợp.</p>
-              ))}
-            <Button
-              disabled={!page}
-              onClick={() =>
-                void navigate(
-                  "/staff/audit" + auditFilterSearch(filter, page - 1),
-                )
-              }
-            >
-              Trước
-            </Button>
-            <Button
-              disabled={!list.data || list.data.page.last}
-              onClick={() =>
-                void navigate(
-                  "/staff/audit" + auditFilterSearch(filter, page + 1),
-                )
-              }
-            >
-              Sau
-            </Button>
-          </Panel>
-        </>
-      )}
-    </>
-  );
-}
-
 export function V1StaffWorkspace({
   auth,
   client,
   logout,
   ending,
   securityTools,
+  securitySettings = false,
 }: Props) {
   const user = auth.user;
   const location = useLocation();
@@ -1147,25 +665,31 @@ export function V1StaffWorkspace({
   const mayAudit = mayFraud;
   const mayProposeRole = canManageRoles(user);
   const mayAdvisory = canReadAdvisoryAssessments(user);
-  const section = location.pathname.startsWith("/staff/customers")
-    ? "customers"
-    : /^\/staff\/accounts(?:\/|$)/.test(location.pathname)
-      ? "accounts"
-      : /^\/staff\/transactions(?:\/|$)/.test(location.pathname)
-        ? "transactions"
-        : location.pathname === "/staff/roles"
-          ? "roles"
-          : location.pathname.startsWith("/staff/approvals")
-            ? "approvals"
-            : location.pathname === "/staff/risk"
-              ? "risk"
-              : /^\/staff\/advisory(?:\/|$)/.test(location.pathname)
-                ? "advisory"
-                : location.pathname.startsWith("/staff/audit")
-                  ? "audit"
-                  : "unknown";
+  const section =
+    location.pathname === "/staff/maker-checker"
+      ? "maker-checker"
+      : location.pathname.startsWith("/staff/customers")
+        ? "customers"
+        : /^\/staff\/accounts(?:\/|$)/.test(location.pathname)
+          ? "accounts"
+          : /^\/staff\/transactions(?:\/|$)/.test(location.pathname)
+            ? "transactions"
+            : location.pathname === "/staff/roles"
+              ? "roles"
+              : location.pathname.startsWith("/staff/approvals")
+                ? "approvals"
+                : location.pathname === "/staff/risk"
+                  ? "risk"
+                  : /^\/staff\/advisory(?:\/|$)/.test(location.pathname)
+                    ? "advisory"
+                    : location.pathname.startsWith("/staff/audit")
+                      ? "audit"
+                      : "unknown";
   return (
-    <div className={styles.shell}>
+    <div className={`banking-shell ${styles.shell} ${styles.staffV1}`}>
+      <a className="skip-link" href="#staff-main">
+        Bỏ qua điều hướng
+      </a>
       <aside className={styles.sidebar}>
         <Brand compact />
         <nav className={styles.nav} aria-label="Điều hướng staff">
@@ -1181,6 +705,9 @@ export function V1StaffWorkspace({
           {mayProposeRole && (
             <NavLink to="/staff/roles">Quản trị vai trò</NavLink>
           )}
+          {mayApprovals && (
+            <NavLink to="/staff/maker-checker">Tạo và duyệt thay đổi</NavLink>
+          )}
           {mayFraud && <NavLink to="/staff/risk">Cờ rủi ro</NavLink>}
           {mayAdvisory && (
             <NavLink to="/staff/advisory">Truy vết advisory</NavLink>
@@ -1193,16 +720,25 @@ export function V1StaffWorkspace({
           <Brand compact />
           <span>{user.displayName}</span>
           {securityTools}
+          {securitySettings && <Link to="/security/devices">Bảo mật</Link>}
           <Button onClick={() => void logout()} loading={ending}>
             Đăng xuất
           </Button>
         </header>
-        <main className={styles.main}>
+        <main id="staff-main" tabIndex={-1} className={styles.main}>
           {section === "customers" && (mayProfile || mayAccounts) && (
             <CustomerRead
               user={user}
               client={client}
               csrf={auth.session.csrfToken}
+            />
+          )}
+          {section === "maker-checker" && mayApprovals && (
+            <MakerCheckerWorkspace
+              key={user.userId + auth.session.csrfToken}
+              actor={user}
+              client={client}
+              csrfToken={auth.session.csrfToken}
             />
           )}
           {section === "approvals" && mayApprovals && (
@@ -1217,13 +753,15 @@ export function V1StaffWorkspace({
               user={user}
               client={client}
               csrf={auth.session.csrfToken}
+              ending={ending}
             />
           )}
           {section === "transactions" && mayAccounts && (
-            <StaffTransferLookup
-              key={location.pathname}
+            <StaffTransactionRead
+              key={user.userId + location.pathname}
               user={user}
               client={client}
+              ending={ending}
             />
           )}
           {section === "roles" && mayProposeRole && (
@@ -1245,17 +783,13 @@ export function V1StaffWorkspace({
             <AdvisoryAssessmentTracePanel user={user} client={client} />
           )}
           {section === "audit" && mayAudit && (
-            <AuditRead
-              key={location.search}
-              user={user}
-              client={client}
-              ending={ending}
-            />
+            <AuditRead user={user} client={client} ending={ending} />
           )}
           {((section === "customers" && !mayProfile && !mayAccounts) ||
             ((section === "accounts" || section === "transactions") &&
               !mayAccounts) ||
             (section === "roles" && !mayProposeRole) ||
+            (section === "maker-checker" && !mayApprovals) ||
             (section === "approvals" && !mayApprovals) ||
             (section === "risk" && !mayFraud) ||
             (section === "advisory" && !mayAdvisory) ||

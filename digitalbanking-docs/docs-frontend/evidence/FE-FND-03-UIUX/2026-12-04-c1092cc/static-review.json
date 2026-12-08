@@ -1,0 +1,30 @@
+{
+  "cssFiles": 14,
+  "hexOccurrences": 61,
+  "variableUses": 253,
+  "nonThemeVariables": [
+    "icon-size",
+    "icon-url"
+  ],
+  "contrast": [
+    {
+      "name": "nav-normal",
+      "foreground": "#cad8e6",
+      "background": "#173b5e",
+      "ratio": 7.94
+    },
+    {
+      "name": "nav-active",
+      "foreground": "#ffffff",
+      "background": "#2868b2",
+      "ratio": 5.66
+    },
+    {
+      "name": "focus-on-white",
+      "foreground": "#2868b2",
+      "background": "#ffffff",
+      "ratio": 5.66
+    }
+  ],
+  "previewMarkerInProductionJS": false
+}

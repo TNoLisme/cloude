@@ -1,5 +1,7 @@
 # STAFF-APPROVAL-LIST — Danh sách yêu cầu phê duyệt
 
+> Trong bản FE-REL-V1-AUDIT-14, danh sách v1 đọc thêm metadata ACCOUNT_STATUS_CHANGE và RETENTION_HOLD.
+
 > M4 v1 ngày 27/11/2026: shell staff Operations/Admin đã nối GET `/api/v1/admin/approvals`, lọc requestType và phân trang; không có thao tác duyệt/từ chối. Browser và dữ liệu approval có item đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
 
 | Thuộc tính | Giá trị |
@@ -38,16 +40,15 @@ Mỗi item dẫn đến chi tiết qua `approvalId`; list loading/empty/error c�
 
 ## 9. Nhật ký
 
+03/12/2026 — P2 preview v1 riêng có filter requestType/status, page 0-based size 20, GET list/detail theo actor, chọn dòng; thao tác Đọc lại để đối chiếu + checkbox xác nhận mới mở intent tiếp. Xác nhận thủ công không là proof BE. Không lấy list rỗng để tự xóa guard. [Run-02](../../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-02.md).
+
 19/11/2026: bản demo đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-05-02-MOCK/2026-11-19-65bd72f/run-01.md]].
 
+## FE-FND-03-UIUX — 04/12/2026
 
-## Cập nhật FINAL — 05/12/2026
-
-FINAL thêm filter RETENTION_HOLD và target DATA_SCOPE; schema runtime/parser theo contract1.3.0. Không mở RETENTION_POLICY_CHANGE.
-
-Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].
+Shell staff navigation active/skip link/contrast; MakerCheckerWorkspace CSS lấy token tương đương. Maker/checker policy và mutation safeguards giữ nguyên. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
 
 
-## GO-LIVE / Account status
+## FE-FND-03-UI-REFRESH — 05/12/2026
 
-Staff account detail có AccountStatusProposal: chọn trạng thái khác hiện tại, mã lý do bounded, cảnh báo closure chỉ khi số dư0 và không thể mở lại; review trước shared OTP dialog. Account đã CLOSED chỉ thông báo terminal. Approval list/filter thêm ACCOUNT_STATUS_CHANGE; AccountStatusDecision hiển thị accountId/previousStatus→status/reasonCode, kiểm targetId khớp payload và role/checker/maker/status trước nút duyệt/từ chối. Route /staff/accounts/:id và /staff/approvals/:id giữ nguyên; không thêm screen hoặc quyền client. Async/error/focus theo ApprovalActionDialog hiện hữu.
+Approval metadata list và maker–checker entry kế thừa shell sáng, controls48/card16 và type/table scoped. Menu hiện đúng mayApprovals/capability cũ, trạng thái/mutation không thay. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.

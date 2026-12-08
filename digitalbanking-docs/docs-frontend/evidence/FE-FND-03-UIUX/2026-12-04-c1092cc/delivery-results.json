@@ -1,0 +1,38 @@
+{
+  "node": "v22.14.0",
+  "workingTree": true,
+  "results": [
+    {
+      "name": "lint-delivery",
+      "command": "node node_modules/eslint/bin/eslint.js . --max-warnings=0",
+      "startedAt": "2026-12-04T09:11:22.168Z",
+      "finishedAt": "2026-12-04T09:11:27.925Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "typecheck-final",
+      "command": "node node_modules/typescript/bin/tsc -b",
+      "startedAt": "2026-12-04T09:11:27.928Z",
+      "finishedAt": "2026-12-04T09:11:39.152Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "format-delivery",
+      "command": "node node_modules/prettier/bin/prettier.cjs --check src scripts vite.config.ts tsconfig.json package.json index.html eslint.config.js",
+      "startedAt": "2026-12-04T09:11:39.153Z",
+      "finishedAt": "2026-12-04T09:11:44.577Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "tests-delivery",
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=1 --minWorkers=1",
+      "startedAt": "2026-12-04T09:11:44.577Z",
+      "finishedAt": "2026-12-04T09:19:48.896Z",
+      "exitCode": 0,
+      "error": null
+    }
+  ]
+}

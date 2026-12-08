@@ -14,8 +14,8 @@ Chi tiết [phiếu M5 run-06](../evidence/FE-REL-V1-M5/2026-11-29-b368888/run-0
 
 | Lát | Nguồn đã có | Điểm còn mở |
 |---|---|---|
-| Audit export · FE-07 | Common §8.6.3, OpenAPI `exportAudit`, DEC-INT-020 và BE `AuditController` mô tả Auditor tải CSV/JSONL trực tiếp từ snapshot giới hạn. | DEC-INT-025 chốt tải trực tiếp cho M6, UI đã nối và QA HTTP đã kiểm quyền/413/file/hash/audit. Còn kiểm browser và review. |
-| Fraud review · FE-06 | Common §8.7.2 và OpenAPI `reviewFraudFlag` có bốn quyết định; BE matcher yêu cầu Operations/FRAUD_REVIEW. `BLOCK` đổi trạng thái flag, ledger đã hoàn tất giữ nguyên. | GAP-07/11 chốt phạm vi mở nút và review UI, đối chiếu FET-10/13 và audit atomic trước tích hợp. |
+| Audit export · FE-07 | Common §8.6.3, OpenAPI `exportAudit`, DEC-INT-020 và BE `AuditController` mô tả Auditor tải CSV/JSONL trực tiếp từ snapshot giới hạn. | DEC-INT-025, QA HTTP và browser đã đạt các ca ghi ở [M6 run-04](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-04.md) và M7 run-01. Còn review. |
+| Fraud review · FE-06 | Common §8.7.2 và OpenAPI `reviewFraudFlag` có bốn quyết định. BE matcher yêu cầu Operations/FRAUD_REVIEW. `BLOCK` đổi trạng thái cờ và giữ nguyên giao dịch, sổ cái. | FR-048 chốt tại DEC-INT-026. Chrome đã kiểm bốn quyết định và 409 sau khi API đổi cờ sang terminal. Còn review và FR-044–047. [M6 run-04](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-04.md). |
 | Hạn mức và phê duyệt · FE-05 | OpenAPI `createLimitChange`/`approveLimitChange` và BE có controller; quy trình maker khác checker. | GAP-07/08 xác nhận ngữ cảnh và quyền theo loại, binding step-up và retry tạo/duyệt, UI limit maker/checker cần duyệt. |
 | Vai trò và privilege · FE-08 | OpenAPI `createRoleChange`/`approveRoleChange` và BE có controller. | GAP-03 nguồn `targetUserId`, GAP-07/08 quyền, binding và tác động phiên sau APPLIED, UI FE-08 còn chờ. |
 

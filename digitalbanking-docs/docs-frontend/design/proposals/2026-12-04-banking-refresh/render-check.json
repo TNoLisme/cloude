@@ -1,0 +1,6 @@
+{
+  "geometryIssues": [],
+  "screens": 12,
+  "renderer": "System.Drawing, Segoe UI, native vector scene to PNG",
+  "scope": "Canvas bounds only; visual inspection required; not runtime/accessibility acceptance"
+}

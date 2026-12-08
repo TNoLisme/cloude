@@ -1,0 +1,9 @@
+{
+  "startedAt": "2026-12-04T19:01:52.181Z",
+  "finishedAt": "2026-12-04T19:01:53.116Z",
+  "command": "VITE_ENABLE_MOCKS=true node node_modules/vite/bin/vite.js build (child process env only)",
+  "exitCode": 1,
+  "guardPass": true,
+  "previewMarkersInProductionJS": false,
+  "contractSHA256": "40530cbf8933a46eaf112fe3a0b0b7ef1650af9be56f998a818501a90a5d010d"
+}

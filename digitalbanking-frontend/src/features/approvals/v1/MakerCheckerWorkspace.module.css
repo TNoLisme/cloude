@@ -1,0 +1,26 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-5);
+}
+.form {
+  display: grid;
+  gap: 14px;
+  max-width: 600px;
+}
+.field {
+  display: grid;
+  gap: 5px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block: 14px;
+}
+.review {
+  overflow-wrap: anywhere;
+}
+.code {
+  max-width: 260px;
+}

@@ -48,6 +48,8 @@ Infinite query nối pages/dedupe eventId. Table pending spinner; locale empty C
 
 ## 6. Responsive
 
+M7 v1 dùng điều hướng staff dạng hàng có xuống dòng đến 767 px. Thanh phiên cũng có thể xuống dòng. Nội dung Audit list và detail có thể ngắt dòng các mã/sự kiện dài để giữ chiều rộng trang. Phép đo trên bản build v1 ghi tại [M7 run-01](../../evidence/FE-REL-V1-M7/2026-11-29-c1092cc/run-01.md).
+
 Staff sidebar76 ở640–1023, dưới640 mở drawer nav. Bảng giữ scroll.x1200 kể cả mobile, filter full-width tối đa767. Drawer rộng tối đa viewport. Không có mobile cards cho audit trong source.
 
 ## 7. Accessibility và nội dung
@@ -88,6 +90,20 @@ Mở `/staff/audit?auditPreview=v2` để xem danh sách audit mock, bộ lọc 
 
 Source tham chiếu đã được khôi phục tại digitalbanking-frontend. Màn này có thể mở qua thanh Preview UI; APP-BOOTSTRAP dùng trạng thái Khôi phục phiên. Khung preview tại src/mocks/PreviewShell.tsx, adapter tại src/mocks/legacy-preview.ts. Đây là fixture chỉ xem được người phụ trách FE cho phép ngày 13/11/2026; thao tác thiếu contract bị khóa, không thay đặc tả nghiệp vụ đích. Các trạng thái sâu của form register/recovery/PIN chưa được mô phỏng. Task FE-FND-02-MOCK được người phụ trách FE duyệt UI/mock trong chat ngày 14/11/2026; nhiệm vụ đồng bộ contract và tích hợp vẫn mở; bằng chứng và giới hạn ở [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-MOCK/2026-11-13-c1760f1/run-01.md]].
 
-## VP-19 ngày 04/12/2026
+### P1 — UI v1 tìm kiếm / 03/12/2026
 
-V1 bố cục dùng panel bộ lọc, danh sách có phân trang và panel detail. Các mốc filter nhập theo giờ Việt Nam; URL áp dụng giữ UTC. Detail hiện mã hỗ trợ, actor, record hash/version và reason được schema cho phép. Hộp export CSV/JSONL giữ bộ lọc đã áp dụng và quyền Auditor. [Phiếu VP-19](../../../integration-e2e-audit/evidence/VP-19/2026-12-04-224530-99077fb/run.md).
+Source hiện hành: src/features/audit/v1/AuditSearch.tsx và AuditSearch.module.css, tách khỏi V1StaffWorkspace. Bổ sung bộ lọc correlation/reference, actor ID/type, action, entity type/ID, outcome và datetime-local có nhãn UTC inclusive/exclusive. Lưới tự xuống hàng, mỗi cột tối thiểu 240px hoặc 100% màn hẹp. Tra cứu áp dụng nháp, Xóa bộ lọc trả filter rỗng; size 20/50/100, Trước/Sau, số trang 1-based và asOf. Nháp không thay request/export.
+
+Danh sách read-only có link auditId, action/outcome/time/actor/entity/correlation. Detail render metadata trong allowlist và hash-chain fields dưới dạng text, không xác nhận chain hợp lệ. Error chặn render dữ liệu cũ; 403 ẩn export. Dialog export hiển thị snapshot của mọi bộ lọc đang áp dụng và gửi cùng snapshot không có page/size. Preview v2 giữ riêng. Chưa có browser/responsive/keyboard evidence mới hoặc review UI. [Phiếu](../../evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/run-01.md).
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Shell staff active/skip link/contrast; AuditSearch và AuditPreview dùng token màu/radius/spacing tương đương. Không thay filter/export/permission hoặc kết luận audit bền. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+AuditSearch chuyển list sang native table time/action+entity/correlation/actor/outcome, metadata vẫn theo allowlist; filter controls48 và card. Detail có navigation kết quả đã tải nếu còn query data, dùng route auditId như trước; deep link không tự GET thêm list. Export/quyền/403/UTC/filter snapshot không đổi. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.
+## Ghép MVP FE–BE ngày 08/12/2026
+
+Audit search mới giữ bộ lọc đã áp dụng, page và size trên URL để mở detail, quay lại và reload. Input thời gian ghi rõ UTC. Detail có reference sang tra soát giao dịch, amount và reasonCode theo allowlist, cùng chain/correlation metadata. Export dùng snapshot bộ lọc đã áp dụng. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].

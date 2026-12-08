@@ -1,0 +1,881 @@
+{
+  "checkedAt": "2026-12-04T19:02:51.410Z",
+  "workingTree": true,
+  "changedSinceTaskSnapshot": [
+    "digitalbanking-frontend/src/components/icons/catalog.ts",
+    "digitalbanking-frontend/src/features/accounts/v1/V1CustomerDashboard.test.tsx",
+    "digitalbanking-frontend/src/features/accounts/v1/V1CustomerDashboard.tsx",
+    "digitalbanking-frontend/src/features/accounts/v1/V1HomeOverview.module.css",
+    "digitalbanking-frontend/src/features/accounts/v1/V1HomeOverview.tsx",
+    "digitalbanking-frontend/src/features/audit/v1/AuditSearch.module.css",
+    "digitalbanking-frontend/src/features/audit/v1/AuditSearch.test.tsx",
+    "digitalbanking-frontend/src/features/audit/v1/AuditSearch.tsx",
+    "digitalbanking-frontend/src/features/auth/v1/AuthApiApp.tsx",
+    "digitalbanking-frontend/src/features/auth/v1/PasscodeSettings.module.css",
+    "digitalbanking-frontend/src/features/auth/v1/PasscodeSettings.tsx",
+    "digitalbanking-frontend/src/features/auth/v1/PasscodeWorkspace.tsx",
+    "digitalbanking-frontend/src/features/history/v2/HistoryView.module.css",
+    "digitalbanking-frontend/src/features/history/v2/HistoryView.tsx",
+    "digitalbanking-frontend/src/features/staff/v1/V1StaffWorkspace.tsx",
+    "digitalbanking-frontend/src/features/transfers/v1/M5TransferPage.tsx",
+    "digitalbanking-frontend/src/features/transfers/v1/RecipientResolvePanel.test.tsx",
+    "digitalbanking-frontend/src/features/transfers/v1/RecipientResolvePanel.tsx",
+    "digitalbanking-frontend/src/features/transfers/v1/TransferForm.module.css",
+    "digitalbanking-frontend/src/features/transfers/v1/TransferReceipt.tsx",
+    "digitalbanking-frontend/src/shared/ui/banking-appearance.css",
+    "digitalbanking-frontend/src/shared/ui/BankingAppearance.tsx"
+  ],
+  "protectedChecks": [
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v1/PasscodeLogin.tsx",
+      "sha256": "6d1bc3d281222c2e56e5017092e004b7039551f6d13b7bbdc2d2da6efaf83194",
+      "unchanged": true
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v2/AuthScreens.tsx",
+      "sha256": "432a98f5ee99f780a70ea78bf7981509acfc1b76cbdbcdee514f5fa54b7c52ac",
+      "unchanged": true
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v2/AuthFlow.tsx",
+      "sha256": "cb82800b920b72c05248808a10d8f5c30a8f3e78be9805d54a8b7ea03b77c671",
+      "unchanged": true
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v2/AuthSplitLayout.tsx",
+      "sha256": "214f91731cee2aa97880d5b6272c86deacca109a7f4c84673aea3f0527f05e49",
+      "unchanged": true
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v2/AuthSplitLayout.module.css",
+      "sha256": "6031bc2316ce4f7296b4dabcfd8b6707aca88ac2ee359cb297e0ca8311ada1eb",
+      "unchanged": true
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v2/OtpChallenge.module.css",
+      "sha256": "7b489aa5bdba82f3aab130969ddef2431bedc965ce176b70eb8eb1476649e6f1",
+      "unchanged": true
+    },
+    {
+      "file": "digitalbanking-frontend/src/styles.css",
+      "sha256": "445f92c715f016c7ba1e583dcdd4a290df0d6afec89a7d9f60055b7ccd9fda85",
+      "unchanged": true
+    },
+    {
+      "file": "digitalbanking-frontend/src/main.tsx",
+      "sha256": "e3ac761cbabff658e51d286139dd4f612be18d11e89cb91b68ddd93362ead0c8",
+      "unchanged": true
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/ui/theme.ts",
+      "sha256": "d7433cc593e2acb5e536a6cdfee71c57ccc065a226778ee6b1d688607d48e3de",
+      "unchanged": true
+    }
+  ],
+  "appearanceInsideAuthenticated": true,
+  "unscopedSelectorLines": [],
+  "docFilesChecked": 33,
+  "missingTargets": [],
+  "sourceManifest": [
+    {
+      "file": "digitalbanking-frontend/src/api/client.test.ts",
+      "sha256": "665c6465492997cadc5240d796b7c1abd88437db57b9dbe6eee5ea68b4064dd8"
+    },
+    {
+      "file": "digitalbanking-frontend/src/api/client.ts",
+      "sha256": "366941d76bba3ce6ed79fb48eada2f1f0acc78dfc487b1529e12e6153d99f0d8"
+    },
+    {
+      "file": "digitalbanking-frontend/src/api/generated/openapi.d.ts",
+      "sha256": "99ebac912554a40b5aa561d79249186d6e1efef85d349dd5904f0c4c35d34c50"
+    },
+    {
+      "file": "digitalbanking-frontend/src/app/App.tsx",
+      "sha256": "52318e4498761376ca5fbcd3e697a1b30449852771fbc931569fd4a4443d6906"
+    },
+    {
+      "file": "digitalbanking-frontend/src/app/query.ts",
+      "sha256": "6b9b3d2377a2629939664bebce70db841a5f6a6ee48b37b4a3fa7cf8f162ea38"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/feature/account.svg",
+      "sha256": "a06957b03d5f15c176b68de958e24fe84c30421a825e864e4887009e6a75456a"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/feature/profile.svg",
+      "sha256": "a3ffb8adeab4d3187e856a5d5451e9c84a1df7eafd9e35289daa18d8dd0849d5"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/illustration/empty-accounts.svg",
+      "sha256": "74de72ac78db04e8a5e150ea769800204661873876ca46f5bf5e5c269e498fb2"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/account.svg",
+      "sha256": "c5420813e34015da1f373f071e174930617b090a47a1f55ebe444fd95f77d294"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/arrow-down-left.svg",
+      "sha256": "2240c0441b23426614a0bd983c5061ed1bb0903b1c92485415f11abc46135f76"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/arrow-up-right.svg",
+      "sha256": "bcd51e518484cdba832087f5dc8a8de50621d395805da68dba7481e64c2d41b8"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/check.svg",
+      "sha256": "ad35a140b4137804fe50466eca4e2cc21345ad3afb2737a94da29bfacf646d8f"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/chevron-right.svg",
+      "sha256": "25eb85ee407f04c2edbe662a3b7f6982d40ec7f2f657af06bf26bc127fdff55d"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/close.svg",
+      "sha256": "615bcfef6856a76d0ffeeece59d1c9020a24364c1eb3bdfb68c27ce5f858d412"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/eye-off.svg",
+      "sha256": "49a741733cc49050c8ae48451af66d1d9bf706b2de77d6f7131c6755c7f06d07"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/eye.svg",
+      "sha256": "69e135935f4c1fc6135e9ecaf479b70302a35c4692c14a7ecd60eda45068544a"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/history.svg",
+      "sha256": "0412220e4e22998b30c311e5098a9950b1c83f8ace6337e2c737257a14b3c822"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/home.svg",
+      "sha256": "46ad2c2c66d32772a1da84c3e103577f481450c57a5fdec592d5a43b02b77599"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/limits.svg",
+      "sha256": "55291f44d988930c18d3db3cddb1a63ba3d00dffd731db3d7f6977dd84191c8e"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/profile.svg",
+      "sha256": "ea52fe552434fee8b5dc95aad610cebde6f9a3d46b6b8be2f92813fb48a7cb4b"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/question.svg",
+      "sha256": "142de7d67ff3be7c717b0b8a33ab0ab36ab253a2c5d0df4272376b6431e516bc"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/shield.svg",
+      "sha256": "aa4bf7b37164f5571fa00ead0c27acc2798e4543cdb418c2a55a54c19ce24f04"
+    },
+    {
+      "file": "digitalbanking-frontend/src/assets/icons/navigation/transfer.svg",
+      "sha256": "cc49727b34fa0eb451bfe0a62658378324f8863f484f830281cb1a39e7c0a778"
+    },
+    {
+      "file": "digitalbanking-frontend/src/components/icons/catalog.ts",
+      "sha256": "0c4e335b488b26b644a9f0124430c12abcb4ccff065a716d074d66cbe0e439a6"
+    },
+    {
+      "file": "digitalbanking-frontend/src/components/icons/Icons.module.css",
+      "sha256": "38949bbccdd5f77a069f3eef2b661d36f14698b36e889e66f14e2a0e5b70af23"
+    },
+    {
+      "file": "digitalbanking-frontend/src/components/icons/index.tsx",
+      "sha256": "20e29afd43fea29d8d250a52eb7adcf6f7f38133f7735dcafe0d7521ccdd0eed"
+    },
+    {
+      "file": "digitalbanking-frontend/src/components/shared.tsx",
+      "sha256": "8b7ff4f3974ae7ad8c02bae48cef06abb2a4974b2b306a2913153b8f5c6c69a7"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/AccountPages.tsx",
+      "sha256": "746baaaee0ee5f45b4d0f103120acddaa858736ecde3e1a12a4a5cc82b396896"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v1/customer-read-api.test.ts",
+      "sha256": "c129c1f7a7920882af2a519a2144711acdef1577773e543ae855aa4677c3bca5"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v1/customer-read-api.ts",
+      "sha256": "a825de056a7e561f243418258b36a5ab08d57fa436e5dbfd94c806e22a3139a7"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v1/customer-read-contract.test.mjs",
+      "sha256": "8ace94e6838a984df5f87cc768d7a4edfb61ee808ff2ff11997d5f1ca49a473e"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v1/HomeAccountSummary.tsx",
+      "sha256": "ff421ce5cd1d1d2a6ce96a645dc81a41625bf2abc31cfe363071fdbdf1858946"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v1/V1CustomerDashboard.test.tsx",
+      "sha256": "89e4fcd4a9b254f430f8e699598a4f149a5a63fc3704958feb07534bd4ce0995"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v1/V1CustomerDashboard.tsx",
+      "sha256": "27968e56c457998bb6ae9abf4682ecee645ca18d4112d60ee19ebf0e8b4ee20f"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v1/V1HomeOverview.module.css",
+      "sha256": "423d650901b8ba4337a63f2325abea07e7f8a8a0f03e83fcb14bf611080a264c"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v1/V1HomeOverview.tsx",
+      "sha256": "06f92b0ba34855875a87085b02ddaf0cfe1cb29589b9be743c65a3e3a7291b96"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v2/customer-api.test.ts",
+      "sha256": "5f7a679580c1d6b4413360307f2231fa7698aaa18c2940ea6731c4050558a49b"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v2/customer-api.ts",
+      "sha256": "93375a001935d449726ff28d898c246da91b74e8db4589c8e3f6d8b902a6a8ed"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v2/CustomerPanels.test.tsx",
+      "sha256": "a47bf04b8ee54b1d74b419fbbff870990f6db4a0996c335de2f17006c86d8c0a"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v2/CustomerPanels.tsx",
+      "sha256": "b369487f94db8ffd6fa7620c64dc746a62a0fbde8e67cc0ac026712cd442a419"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/approvals/v1/controller.test.ts",
+      "sha256": "611461f92e75423ce19b1a49a38da4b4f5b0b97dec5b8dd295791ef93cbae4c9"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/approvals/v1/controller.ts",
+      "sha256": "8b80f625c5820de409c4ca3cddd9eb8e4607474409187dc03ebcd3455ab222ff"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/approvals/v1/guard.test.ts",
+      "sha256": "07edab3ff3365a1c673784da6f38b96e34948bc89c702f95e4e5b0ba790357cb"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/approvals/v1/guard.ts",
+      "sha256": "6ca1ca6a64b66cf686057859939f796498d4dfc7ef81799df9e63a0873abec7d"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/approvals/v1/MakerCheckerWorkspace.module.css",
+      "sha256": "212fe3d43c4efef86527300df66b361cdc9c1fccb34fb25f59166e89701a968a"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/approvals/v1/MakerCheckerWorkspace.test.tsx",
+      "sha256": "649dc5829f468e00ff7bcc1742f01b1a430368b05b3d64f9f1e66082cc5972c9"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/approvals/v1/MakerCheckerWorkspace.tsx",
+      "sha256": "63e722dc4ee4958c9113c7ee93195ef8ada76524548c034677cd66a3d687027f"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/approvals/v1/model.ts",
+      "sha256": "25cc528e00bebf0d03b9f77ce86e3650c2eb28d141aabcd94cbe23adbc6b4244"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/approvals/v2/approval-api.test.ts",
+      "sha256": "cbbd3503c61c6078dbcd439e0886449c407e384eaf13889ae3d6c3ff473032bf"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/approvals/v2/approval-api.ts",
+      "sha256": "c7549227365d54bf46999930c8dbe93dab20f7cdde30b6120c91626e59e75d3a"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/audit/v1/audit-export.test.ts",
+      "sha256": "fab827756a4cad5604df60db5177b92d7e16210adbfd7fe49d206e76e6322405"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/audit/v1/audit-export.ts",
+      "sha256": "b9d6f3784ddfcf126b75740e67fcdf218068aceefb0974f492a06e701aa32b88"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/audit/v1/audit-search-api.ts",
+      "sha256": "d6abe2233600f3fb147e3a09f76203e04530cbc903db767d81317dcf8719dc03"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/audit/v1/AuditExportAction.tsx",
+      "sha256": "5043dcd0472d7b8d01ade18c5e8a9759c07787d03c9260410693f5ad87ee10de"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/audit/v1/AuditSearch.module.css",
+      "sha256": "14bd01aae0b4eb28a50820c212920e914931c6bdd085aa5b399bd47c715ef475"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/audit/v1/AuditSearch.test.tsx",
+      "sha256": "8feec0e9e6769020769021c1ee2e089c1f2d6b33d55b9e463bf1dd3a4d97f543"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/audit/v1/AuditSearch.tsx",
+      "sha256": "154237b9c80cfc79b921d221b64e7723c8cbb68e8c23051b6661074667bd4727"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/audit/v2/audit-api.ts",
+      "sha256": "c3363cafa1eb3b0d4ac1c83883b5d027217517fdefc69c6c206187d717c476b7"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/AuthPages.test.tsx",
+      "sha256": "b7a1b1113680823aa57484fccf9e45233d66005d3643c96c7bb7dea832d77415"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/AuthPages.tsx",
+      "sha256": "2a756436367588a5508dd63a0ac53912b4d728ea18092a58e06d60215cc24414"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v1/AuthApiApp.tsx",
+      "sha256": "72d08bda7b3ef70baad8faf76fa68634487b5b6c513bc921abf2aa1822d4cd94"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v1/passcode-api.ts",
+      "sha256": "29513517ba32d14522066846df211b9f3e2269d09a24040fde6b04475e2c57ca"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v1/passcode.test.tsx",
+      "sha256": "04a89284b179293f11682f05e54e163b5bf860cfe4589e3123fb77335681b943"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v1/PasscodeLogin.tsx",
+      "sha256": "6d1bc3d281222c2e56e5017092e004b7039551f6d13b7bbdc2d2da6efaf83194"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v1/PasscodeSettings.module.css",
+      "sha256": "dadb55fd1d38fef3bc185a119499dfa9bc6437efc451b77d6cb379089f68dae9"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v1/PasscodeSettings.tsx",
+      "sha256": "1753b0449958f0a3698cfabd090f1d5edd75bd95822752522f04a097793ce172"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v1/PasscodeWorkspace.tsx",
+      "sha256": "066e68f82977d98d622bf379bca66c3ff549041f21b0eb9e658ca1b4b29a2d9d"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v2/AuthFlow.test.tsx",
+      "sha256": "c2f460738a9043fda89adcfc62be12f3e1812b32ccc92e82d049c62f580d3c18"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v2/AuthFlow.tsx",
+      "sha256": "cb82800b920b72c05248808a10d8f5c30a8f3e78be9805d54a8b7ea03b77c671"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v2/AuthScreens.tsx",
+      "sha256": "432a98f5ee99f780a70ea78bf7981509acfc1b76cbdbcdee514f5fa54b7c52ac"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v2/AuthSplitLayout.module.css",
+      "sha256": "6031bc2316ce4f7296b4dabcfd8b6707aca88ac2ee359cb297e0ca8311ada1eb"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v2/AuthSplitLayout.tsx",
+      "sha256": "214f91731cee2aa97880d5b6272c86deacca109a7f4c84673aea3f0527f05e49"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v2/OtpChallenge.module.css",
+      "sha256": "7b489aa5bdba82f3aab130969ddef2431bedc965ce176b70eb8eb1476649e6f1"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v2/OtpCooldown.test.tsx",
+      "sha256": "6fefbca752f39ce74ecec069ae70aa7a77984b62659238a69ef1d7693ff998d7"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/fraud/v1/fraud-review-api.ts",
+      "sha256": "dc40fe6b9a7ab4fd8a9b18d59e7ec58999edafe2fdb0decf7b94f5f2a1754dfc"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/fraud/v1/FraudReviewAction.tsx",
+      "sha256": "e7f5c915dc2b5e975bd07fe6c49644e93a46162d0c7fc56d0665f2fc85ef45aa"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/fraud/v2/fraud-api.test.ts",
+      "sha256": "00ca43c1c3d56f3ba4873ea7b64a9814aba56b57c4d45fc34333943dc263baf5"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/fraud/v2/fraud-api.ts",
+      "sha256": "6a3702337d4f3a0426fa8d266ab6a2943c9f5bd6cb9802366a9eb0a40552830d"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/history/v1/history-read-api.test.ts",
+      "sha256": "5164d431a696701a32787e737e9a4a457172c24287f9a73649bf8d0e3310a88d"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/history/v1/history-read-api.ts",
+      "sha256": "c5392c7a40ce6fa5ee6ad19383ecbd7e9f6f44eef491fc94ba93620ef0e92d29"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/history/v2/history-api.ts",
+      "sha256": "8807450514a0a8a0495d8a1bada0ac21c4bd171f77bc2450dff56e0466212aeb"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/history/v2/HistoryView.module.css",
+      "sha256": "21ce8f1ff7b65d194d324b33c3e19c2cdabe88c7d6a3ccfd8664e24c328b2409"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/history/v2/HistoryView.tsx",
+      "sha256": "c573f595a3a2491e3b02c757e85cdec263ba0307deaa801b4abc0ee2897f9859"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/limits/v1/limits-read-api.test.ts",
+      "sha256": "55863ed404141d5ca4a7faa60f48ab825a8f9ab9622a4c15cc657c0abeac389a"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/limits/v1/limits-read-api.ts",
+      "sha256": "611e577b1159781b161036a6e27832da3b1f0feb58397d7571612c97a1b370c8"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/limits/v2/LimitsView.tsx",
+      "sha256": "b6dc729a728a6ff334ce8275a903d67ce4c97a2c45e91a561469d1970a139580"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/staff/OperatorPages.tsx",
+      "sha256": "cba0ac9f7c13be6a68911fb465eb4429f22908015e36078b8e9b281c4f7652fb"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/staff/ReadOnlyPages.tsx",
+      "sha256": "0e8dc69c6946fe71c48f60ec75a1b93dfdb7f0ba9b1b3419b069cffd5d437062"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/staff/v1/staff-lookup-api.ts",
+      "sha256": "c9c5ceba9fcf1140cb2d42f86e307f6ad214076c63ce65c3a7ee0f499e939c30"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/staff/v1/StaffLookup.module.css",
+      "sha256": "29a2a7354c7eb9882e4173227d01588c0cf0607e31cbaf4cf2520b1a54968e15"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/staff/v1/StaffLookup.test.tsx",
+      "sha256": "f20c27d8fab08ec524c0ad38c12e0ef84f9bfdbe6b83bfb1dc973823fa069104"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/staff/v1/StaffLookup.tsx",
+      "sha256": "9d7489dfe653a7550aa4e5cd165f99b3b380c469f18f44f760b396a3fd85a806"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/staff/v1/V1StaffWorkspace.test.tsx",
+      "sha256": "e9345c4f574147ccc1085e11581739347484d3448ec36ce5be491f7e53d21f04"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/staff/v1/V1StaffWorkspace.tsx",
+      "sha256": "c601dbf1a74ea6c351b5a335e9c5637874e06b7f3b7f39c75583493797b0fd45"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/staff/v2/staff-customer-api.ts",
+      "sha256": "6052e5c918e786e23c92e5a22520d6508a8c9444c3aea385f91912efab11c7b5"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/HistoryPages.tsx",
+      "sha256": "e21dc73b85e363bb6a708c1084fc559cecd60eec248baa6327772ad3377fdd41"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/TransferPage.test.tsx",
+      "sha256": "bc9a0490302b1b388f65a7dd0149733f00c2e947bb8b154479c8d37395014f55"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/TransferPage.tsx",
+      "sha256": "28cb3070691cc566f20208ff59317cf75d7e94531508b80f86b23bba2302c4c6"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/M5TransferPage.tsx",
+      "sha256": "7cdcce1772d52c5da67adc36e97d93552fcd6b9391cffd7a2fbb1bd3c367ec97"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/recipient-api.ts",
+      "sha256": "954edb5b208fee34031e334a1b94dd2508c23ea30f915600b84936c4d230b46e"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/RecipientResolvePanel.test.tsx",
+      "sha256": "b8a1b8184fa2f7d552c29512271f2052e89500afdc46ac05ad7b6d41f3009046"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/RecipientResolvePanel.tsx",
+      "sha256": "f560ea4f67b0c255b9afc67184a344f5ebb44e369777457a1182f482fee6d039"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/transfer-api.ts",
+      "sha256": "fc940e38044de6443e3e04c648f78f9dd0308cb87f2a2f7a60f1785a35417fb5"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/transfer-controller.test.ts",
+      "sha256": "b82d3d9f7d49f913e1acb92ab1e8a5735275f8fc798972562176d15b1142fa4b"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/transfer-controller.ts",
+      "sha256": "a1e4a3489210cf68c328072cf44fc32e280366111ada8c11c9a0aa37203fa18d"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/transfer-recovery.test.ts",
+      "sha256": "c6573c46bf94760b0347fc8fbfe6bd85ed6966ff23ef8bcfc427c87ac3518db2"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/transfer-recovery.ts",
+      "sha256": "1aedd79d999e5734804dcaf7dfb9d795397ef742fd3741b210ab384280c32a27"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/transfer-status-api.ts",
+      "sha256": "efb0ea7fb1f0969b0785f8d36438e1b7221d50971d8bee1237118516cd6ffa93"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/TransferForm.module.css",
+      "sha256": "2b81d528147ca2b8deb0fd5729a2ad9963a6cfc960abf6df8e1daae2de27a87f"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/TransferReceipt.test.tsx",
+      "sha256": "97937b24da4c2d7ec5c272e99791850b82acbf8e9b642cfdb1f40872bfd124bb"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/TransferReceipt.tsx",
+      "sha256": "94fc73f92be29acca6428782ef5d6aec3fcd20d569a6fe52d6c14da6f4308fd3"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/TransferRecoveryView.test.tsx",
+      "sha256": "a2c486184ad000319a99be4f28122b29117206e64320286356bcc0c9ff4541f2"
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/TransferRecoveryView.tsx",
+      "sha256": "d695a0789f0957771beb7d3c33ec58e821454186e2f0d3ba252bbca5efb70203"
+    },
+    {
+      "file": "digitalbanking-frontend/src/layouts/AppLayout.module.css",
+      "sha256": "4d36939bf5ea57c0188f83df06d9353570a52c4018dce17231ea457ae40838d4"
+    },
+    {
+      "file": "digitalbanking-frontend/src/layouts/Layouts.tsx",
+      "sha256": "dd0762718152cfbe3e4e28abcf3d6f7349c203f6d2384780c5a7335f57423992"
+    },
+    {
+      "file": "digitalbanking-frontend/src/main.tsx",
+      "sha256": "e3ac761cbabff658e51d286139dd4f612be18d11e89cb91b68ddd93362ead0c8"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/approval-fixtures.ts",
+      "sha256": "aa4bf600aa14a317993e7bba55cc3a53982a8f2f6016c21be4d25fe1ef7fc666"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/approval-handlers.ts",
+      "sha256": "f4b059aa3244218d6c5981828c4d040be508d32cf45a178bde44249510b678fd"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/ApprovalPreview.test.tsx",
+      "sha256": "df1097959f2150de7e40c263c9c9e65f4b41bd44aa2e0b371ce68320e478b76e"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/ApprovalPreview.tsx",
+      "sha256": "a3ba5f91f8ff48a67e5fe587e26463357790415c7a914937e27f584bddf2d262"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/audit-handlers.ts",
+      "sha256": "87cfb64da01e91332774bbc3d0b518b30f0b5a030a82bf171a3a427c2ce008fa"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/AuditPreview.module.css",
+      "sha256": "0c00588f485d3f1eac16b39f35712e934118613ec818505f5ea90e88cc972e75"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/AuditPreview.test.tsx",
+      "sha256": "2f0da6b7dc8673e5f10453bcd6ad2866a9632a4aefe36018319b42d260f24695"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/AuditPreview.tsx",
+      "sha256": "08168617155527c6e4b8eee411ead0604bfb3db090d265d6a9f22f397159fe46"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/AuthPreview.test.tsx",
+      "sha256": "03028a051013a373125d94895716dbf9302e7287117658f2b4d5c72f48e9e2e5"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/AuthPreview.tsx",
+      "sha256": "f732c1e886cb2831578ee7a028ecd47282e55e5e14b6d0bb246f0b3c4a1d7770"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/browser.ts",
+      "sha256": "ff2da8c0c61a5730332e8093e7a66daec741207f049c91f2b9f551313fb217d7"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/CustomerHome.module.css",
+      "sha256": "94263b35c38afed27efe0d0f2b5ac348ee4d2376510faa09563d0168be6c7dbf"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/CustomerPreview.test.tsx",
+      "sha256": "8c2b6b7a06f64cb93456da81d9c8de7c90ed3747ef2ecaf940ace5a0323c9399"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/CustomerPreview.tsx",
+      "sha256": "339debc348e7af31990a774e8c27039f0ff66a40ebabf8cccf14d7da847283d9"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/fixtures.ts",
+      "sha256": "67d47b236f89d20d437d9d93332f2a1b92f2f52708fd1823950a867c8f101988"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/fraud-fixtures.ts",
+      "sha256": "20d96f41140cdbf70bdb578f96b09b24acc82ee1035672393eabb0685b21a2d3"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/fraud-handlers.ts",
+      "sha256": "14561eeba52180febe3fde99aaa8f75fe9acfe0781c477797b34a50de2c4357d"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/FraudPreview.test.tsx",
+      "sha256": "5c47deed8f33c3bd07fb171ecfb31dcd5254e15558e54aa2614f934acc5fbd39"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/FraudPreview.tsx",
+      "sha256": "9c28dbc5a3a1ab8e939739021319d70738d41f4b24727b02f2983f609e247192"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/handlers.test.ts",
+      "sha256": "d0d2011baedbc92e16771edb9f19dc854168908de828fa97c4d0129bc4f12c4e"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/handlers.ts",
+      "sha256": "74db4edae8d81084ba6189dc1b89f9c4fc4d0249d9df43142ca25fba39d75732"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/history-fixtures.ts",
+      "sha256": "3e14a26932bfe5ed5fe62f157fc9ee2451f6e10e11d3587877bac3c48bf0c666"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/legacy-preview.test.ts",
+      "sha256": "1344005bba0b2722eab94cfa875f0bd7efd7b94e3b968b504692674b69b7d827"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/legacy-preview.ts",
+      "sha256": "89ecbe6e08798f8da450a0f4878973c85a8770df58d691f017ab7e2ecbc63e4f"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/limits-fixtures.ts",
+      "sha256": "20b7dab00fe4fcb44f75bc9950fd318a7b4e389df133a6752d4d02bb5a905606"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/maker-checker-handlers.ts",
+      "sha256": "4646eb366ecd0565b3d6f6e3b98d4b9757c02f2cd766efececa718afd86e4863"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/MakerCheckerPreview.tsx",
+      "sha256": "15f95f8db1be44d05b2ca5113d984314d03caf8d305ac577880ad05a2b952470"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/PreviewShell.tsx",
+      "sha256": "f08ddfb4f23354785aec50f33978eccc173581eb4d32888433331e6cc70b9c11"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/RolePreview.test.tsx",
+      "sha256": "f98bca7f56a6851f7ed7b34f0c338711087f1f7dfe026f351e6e86d5688db836"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/RolePreview.tsx",
+      "sha256": "cf5e059dd1e35ea9a561b152ed34872212a65f60c70c00fc65aa37ca9eba01fc"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/staff-customer-handlers.ts",
+      "sha256": "2732a463772ec6b01e87a35e7318c5e6482b23e38e91065433679024733a056c"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/StaffCustomerPreview.test.tsx",
+      "sha256": "76653bd6d138f0e2b4724b4726fce68be088c61f290ffdb246cba6456ef20b94"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/StaffCustomerPreview.tsx",
+      "sha256": "1f220f02594211fe18f0814ae037fb41d63e0b6709e32ed280bc46dd674e36f6"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/TransferPreview.test.tsx",
+      "sha256": "65f8eb80da5374dcb24a0cd66ab733fb01e4ace4f7c2fec2f4231e6191e8fe3a"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/TransferPreview.tsx",
+      "sha256": "63a7ca3f8ab7658984f5c2783287b48d6b2721ab07572f98d871ccec035dff70"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/UIUXPreview.tsx",
+      "sha256": "c2ed20d49c19adcbd2e1d496c1d3f90048bcdac99155cf9506e5f27964aa847a"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/v2-account-fixture.ts",
+      "sha256": "19a18cbc62ded3cc46b8c5c04e6d2589b8c3e35aef30d341b51664940f5699c9"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/v2-auth-persistence.test.ts",
+      "sha256": "8a69168a00422c8edce04733f86e5b7f0b0c477f99dd3089c721af300661441f"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/v2-auth.test.ts",
+      "sha256": "ab33171e491caf31e8586943e5cff5c3121d8a96e97b9f36137c2bed048f0a14"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/v2-auth.ts",
+      "sha256": "309937a8dd88be6ba6a014b8bb40d526b6b590a3e8db0f20089dcadd3b44f3fa"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/v2-customer.test.ts",
+      "sha256": "fb98ee79f05f94e13ffa1b48e3dfa5d0bb1156bc22bd68693c6c2f6b1b5043d6"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/wait-for-control.test.ts",
+      "sha256": "25fa01180485402369a3746beef66c6949b1ac4dcc0c1eaa08034572a501ea3b"
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/wait-for-control.ts",
+      "sha256": "18c35dbf33656c6cbaa8809be61914e6387f63084386c8804ca85ec99bd5e343"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/api/client.test.ts",
+      "sha256": "65835e6764f486338e38e3d85d6548d7a4c5db1fcecc914049ad942767a37ddc"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/api/client.ts",
+      "sha256": "6c7ce7f0aac65674ef71dc3d754cee7b04df5e7610553cba0ed957a4ffd8d2f2"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/api/contracts.test.mjs",
+      "sha256": "89a14655542f1454f9152be26f3559f4025b3a3df2be58e58bb3c9c4900961d5"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/api/generated/openapi.d.ts",
+      "sha256": "58800253b684931df31f78366f48df234d3c9e8fda50eca01802f4c9b9a4d123"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/api/generated/v2/openapi.d.ts",
+      "sha256": "9461672c572fda8cac10769ef77b10cb806cf365f509131e8510830cbe50a9c5"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/api/v1-transport.test.mjs",
+      "sha256": "d6b77cba6f328e26534a2f15055abf6db27999e1320d81499d1592253dc28aaf"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/contracts.ts",
+      "sha256": "890bf1380306911c806e8a5dcaa7844197916d0237a53215815b8dba1a9d0f68"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/feature-policy.test.ts",
+      "sha256": "9c1ba28b90e8366b33ec4fcce2a1e94044fecca1862aaed80da60adf796c0ec9"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/feature-policy.ts",
+      "sha256": "e3f7f6498654c208af14ba492594b5427e0f5639df32ad09392272a5a3fe0a93"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/mfa.test.ts",
+      "sha256": "a47bf4bdd342638064676d72735b0eba40b5642b9193097b63a19e60d5993858"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/multitab-logout.test.ts",
+      "sha256": "e1a027996cada6c1aae012d347d2a7946c97e4cf4cffa6397333c5cc0ed830be"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/session-coordination.ts",
+      "sha256": "1d5ac3845fed34a2aa74b16f1fd22c61595601c2056db680bc98c84ded3468be"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/session-sync.ts",
+      "sha256": "a79bab9dceb88e9fcb77ca0bd43272ef3e0d0544fae733b129dc3af5eb238acb"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/session.test.ts",
+      "sha256": "5f2bd5c3efff918ba55705027fe39878ea327ebda8b2c11a8328dde230a7419e"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/session.ts",
+      "sha256": "caee539170002bd728570f888c227d3733b12b8bfbea9689b714ee6a333aea1c"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/step-up.test.ts",
+      "sha256": "3e552c080d1ce0fcfa62e0faaaf2834679723f3d1b2da5e3db64749dd185464f"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/step-up.ts",
+      "sha256": "a3cf4c6462c8277b36e3a9f25cbb125dd7fc5392dc4f089f33aed33a4fbd3c2d"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/v1-contracts.ts",
+      "sha256": "3209e46c9420674edada511190d5f845e9bad3c1184dc36c8cea247ab437b1e2"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/v1-session.test.ts",
+      "sha256": "f3be35b16237d96843da1aedc43e05fa6435695d42d68239963d066cecd334f2"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/lib/id.test.ts",
+      "sha256": "5ddd60d277c29561b47f221d76758d517897895feebb20b01e25490210474b56"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/lib/id.ts",
+      "sha256": "a6b49f251ca60fadb6c1cfba8dbc54594fb9fb9cdb0255e391c1d0e878679e6f"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/lib/money.test.ts",
+      "sha256": "673ecb70fb40cb2191b525c1d23a8b36a6d0857406554a0c058cb1e78f60a20d"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/lib/money.ts",
+      "sha256": "09820605ee3b3a9eb920cd5f7b0a8b15af34dbcb794881cb6f29c16f5686a224"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/ui/banking-appearance.css",
+      "sha256": "141e9e8856f4285fb9196bec115e8bae53338fb16cd17d8d88f72e999d7d41b1"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/ui/BankingAppearance.tsx",
+      "sha256": "de13b224b0b9397dc7fd23fe5b266c95aa306099cb926aaf934e2c66239be71a"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/ui/FeatureBoundary.test.tsx",
+      "sha256": "79a81ec684cfee500d747c629ba9d849c93790da36a2688a852424ef8cb7c493"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/ui/FeatureBoundary.tsx",
+      "sha256": "89a8afc76be0ccd3d6a54a94e59c6c7f69ed0bb2a7ae5bbc8bacd0b795832515"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/ui/feedback.test.tsx",
+      "sha256": "75767ffa80fccf51c55efc21c5f4f346e55774006b183c8a4c4426aba3a52426"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/ui/feedback.tsx",
+      "sha256": "a46545786a4397c0f8267e57c217964738c22734d94ff9f87b6624985d463d01"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/ui/SecurityWorkspaceShell.tsx",
+      "sha256": "95f14aafca7267784582b1a423dd2e21fb6b60297f0164a09bbd88898b7a71d5"
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/ui/theme.ts",
+      "sha256": "d7433cc593e2acb5e536a6cdfee71c57ccc065a226778ee6b1d688607d48e3de"
+    },
+    {
+      "file": "digitalbanking-frontend/src/stores/notice.ts",
+      "sha256": "ecfab51b7918c41ab64fb231a6a1a3b6b9014ba820db4069339b2933880eb94d"
+    },
+    {
+      "file": "digitalbanking-frontend/src/stores/operator.ts",
+      "sha256": "b8a7310c50f1793e5cd2cfac1c26d699b8b500f9a7978661a5f84f2fa212ad2f"
+    },
+    {
+      "file": "digitalbanking-frontend/src/stores/session.test.ts",
+      "sha256": "5c124e6f2f943b96362f146edc3e9261fb8327cfbd7615ad71ab7bca7c8caef0"
+    },
+    {
+      "file": "digitalbanking-frontend/src/stores/session.ts",
+      "sha256": "c9758590afedff72efdbf328404574699a81ddd765c140441b66986c836a503c"
+    },
+    {
+      "file": "digitalbanking-frontend/src/stores/transfer.ts",
+      "sha256": "db67afaebf2f981038cea11963dbfb921ca9ea5b0a7fa812492b540e02873018"
+    },
+    {
+      "file": "digitalbanking-frontend/src/styles.css",
+      "sha256": "445f92c715f016c7ba1e583dcdd4a290df0d6afec89a7d9f60055b7ccd9fda85"
+    },
+    {
+      "file": "digitalbanking-frontend/src/test/setup-dom.ts",
+      "sha256": "341d13aeef026c992e526727c6b8fe00c1f0dbb9989e371d4a34c2596b6cedeb"
+    },
+    {
+      "file": "digitalbanking-frontend/scripts/api-smoke.mjs",
+      "sha256": "adb88db8cf71c421352b66d609f07c3135f0a2c17671d1ad5a4f2e1926abddf3"
+    },
+    {
+      "file": "digitalbanking-frontend/scripts/audit-ui-bundle.mjs",
+      "sha256": "b60c57009e120fe74822b49cede3e86fedca70e4f67b3c6e9365498469d3c7e9"
+    },
+    {
+      "file": "digitalbanking-frontend/scripts/check-api.mjs",
+      "sha256": "cc06354bd62c20fc46dea36d47df780446e43f3ed4fc0e2f7d883fec0c3a9ff2"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "screens": 12,
+  "contrast": [
+    {
+      "role": "Body",
+      "ratio": 12.69,
+      "pass": true
+    },
+    {
+      "role": "Secondary on background",
+      "ratio": 5.49,
+      "pass": true
+    },
+    {
+      "role": "Secondary on panel",
+      "ratio": 5.88,
+      "pass": true
+    },
+    {
+      "role": "Primary button",
+      "ratio": 5.66,
+      "pass": true
+    },
+    {
+      "role": "Selected navigation",
+      "ratio": 5.01,
+      "pass": true
+    },
+    {
+      "role": "Account card",
+      "ratio": 11.52,
+      "pass": true
+    },
+    {
+      "role": "Success badge",
+      "ratio": 4.82,
+      "pass": true
+    },
+    {
+      "role": "Warning text",
+      "ratio": 6.38,
+      "pass": true
+    },
+    {
+      "role": "Input border",
+      "ratio": 3.11,
+      "pass": true
+    }
+  ],
+  "missing": [],
+  "missingLinks": [],
+  "geometryIssues": []
+}

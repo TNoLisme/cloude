@@ -1,5 +1,7 @@
 # FE-05 — Hạn mức và quy trình phê duyệt
 
+> Trong bản FE-REL-V1-AUDIT-14, xử lý account đã chọn không còn hợp lệ khi đọc hạn mức. Approval v1 đọc thêm metadata Account Status và Retention Hold. Form ghi hiện có hỗ trợ Limit/Role qua OTP. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
+
 > M4 v1 ngày 27/11/2026: staff Operations/Admin đã có route list/detail approval chỉ đọc qua GET v1; UI chỉ render metadata có schema, không render payload/result và không gửi quyết định. Browser/detail có dữ liệu còn đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
 
 | Thuộc tính | Giá trị |
@@ -58,7 +60,7 @@ LimitSummary, LimitChangeForm, ApprovalList, ApprovalDetail, DecisionDialog. App
 
 | operationId | Method / path | Ghi chú |
 |---|---|---|
-| getLimits | GET /limits | Customer self, accountId tùy chọn. ID ngoài sở hữu trả 403, ID không tồn tại trả 404 `ACCOUNT_NOT_FOUND`. |
+| getLimits | GET /limits | Customer self, optional account scope theo YAML |
 | createLimitChange | POST /admin/limits | LimitChangeRequest |
 | approveLimitChange | POST /admin/limits/{id}/approve | id là approvalId LIMIT_CHANGE |
 | listApprovals | GET /admin/approvals | Filter/page theo YAML |
@@ -91,20 +93,13 @@ FE-05-02-MOCK mở phần list/detail chỉ đọc ngày 19/11/2026. User chốt
 
 ## 12. Vấn đề cần chốt
 
-GAP-07 về quyền/checker, GAP-08 về binding khi create và retry approval, GAP-11 về phạm vi milestone. DEC-AUDIT-002 đã chốt trần 50M/lệnh, 100M/ngày và mặc định CUSTOMER 5M/20M. API proposal/APPROVE trả `422 LIMIT_OUT_OF_POLICY` khi vượt trần, `503 SERVICE_UNAVAILABLE` khi policy thiếu hoặc cấu hình sai. REJECT và đọc hạn mức có hiệu lực tiếp tục theo hợp đồng. Tích hợp UI maker–checker theo VP-13.
+Chỉ đạo cuối 03/12/2026 cho phép tích hợp thật ngay, UI sẽ chốt tổng thể sau. Staff menu “Tạo và duyệt thay đổi” mở `/staff/maker-checker` dùng phiên/CSRF v1 thật. Không dùng actor fixture của preview. GET payload đọc nullable optional fields từ BE, vẫn strict POST và allowlist/target check. HTTP QA đã đạt role 4 operation + limit apply/reject/replay; browser critical flow và review/merge giữ mở. [Run-03](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-03.md). Nội dung “host API chưa mở write” bên dưới giữ lịch sử run-02.
 
-VP-13 đã đối chiếu GET approval v1 với UC-011 và §§7.2.14/8.8.4. FE chỉ đọc metadata đã duyệt. Payload hiện trả phẳng nên checker còn cần contract current/proposed cùng cách xác định quyền ghi. Lát QA có thể chuẩn bị approval qua API hiện có. [Phiếu VP-13](../../integration-e2e-audit/evidence/VP-13/2026-12-04-210822-4dd6c11/run.md).
+Chốt tiếp 03/12/2026: người điều hành đồng ý cả 5 phương án P2, mở preview v1 `/?makerCheckerPreview=v1`. Maker limit Operations/Admin; checker có CHECKER đúng loại, khác maker. Form/review, proposal PENDING, shared step-up, approve/reject nhận APPLIED/REJECTED từ response. Payload review chỉ chọn field khai báo theo loại và kiểm target mapping; thiếu/sai thì khóa quyết định. Retry thủ công 3 lần/15 phút, giữ key/body memory, không persist credential. Guard Web Locks + localStorage chỉ lưu `pending`; lỗi/unknown/reload phải đọc lại rồi xác nhận đối chiếu, danh sách rỗng không là bằng chứng chưa gửi. Host API thật chưa mở write. [Run-02](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-02.md). Các đoạn chờ chốt dưới đây là lịch sử trước quyết định mới; FET-09/12/13 tích hợp vẫn mở.
 
-Ngày 04/12/2026 VP-13 đã nối ghi hạn mức trên v1. Maker xác định customer exact-ID và chọn CUSTOMER hoặc account có trong kết quả GET đã được phép, nhập số tiền/lý do/mốc hiệu lực rồi review OTP. Checker xem current/proposed ở approval LIMIT_CHANGE PENDING, cần CHECKER và phải khác maker; BE gate per-request theo scope và authority thật. Mỗi intent giữ key/body trong bộ nhớ, chỉ retry thủ công sau lỗi chưa xác định; 409 stale yêu cầu tải lại. Chrome maker/checker, customer cutover và audit PostgreSQL đã kiểm trên fixture. [FET-09](../../integration-e2e-audit/evidence/VP-13/2026-12-04-212756-4dd6c11/run.md).
+P2 ngày 03/12/2026: v1 detail đã bổ sung checker/decidedAt/appliedAt/decisionNote và nút GET cập nhật trạng thái; dữ liệu null/missing không suy diễn. Mutation chưa mở: [readiness và câu hỏi P2](../management/22-p2-maker-checker-readiness.md), [evidence](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-01.md). Common 07 §5.6 đã có server idempotency/binding; phần cần chốt là policy FE admin và các mâu thuẫn nguồn, không phải thiếu toàn bộ contract BE. FET-09/12 đầy đủ tiếp tục mở.
 
+GAP-07 về quyền/checker, GAP-08 về binding khi create và retry approval, GAP-11 về phạm vi milestone. Policy max/default đang đề xuất ở 07 được chốt bởi BA/BE.
+## Ghép MVP FE–BE ngày 08/12/2026
 
-## Cập nhật FINAL — 05/12/2026
-
-FINAL v1: MaintenancePanel hiển thị preview/apply batch default5M/20M và customer activation; server recent MFA + permissions quyết định. Approval list/detail/filter thêm RETENTION_HOLD/DATA_SCOPE, checker UI qua RetentionDecision và shared ApprovalActionDialog/OTP. Không tự áp dụng policy ở browser.
-
-Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].
-
-
-## GO-LIVE / Account status maker-checker
-
-Account detail staff Operations/Admin mở đề xuất trạng thái và mã lý do allowlist, qua shared ApprovalActionDialog (OTP/key/replay/unknown-outcome giữ semantics). Proposal ACCOUNT_STATUS_CHANGE hiển thị trong list/filter/detail; detail kiểm target khớp payload, checker độc lập mới có nút duyệt/từ chối. Server quyết định permission/version/balance; CLOSED không mở lại. Không dùng form gọi mutation trực tiếp ngoài approval hoặc QA flag. FE schema status enum ACTIVE/LOCKED/CLOSED, lỗi/refetch không dùng stale detail để hiện mutation. Full6 gate285/285, browser và full freeze chờ gate cuối.
+Workspace hỗ trợ route maker-checker của FE cùng các thao tác status/hold/role/limit từ audit. Parser v1 nhận đủ loại phê duyệt, v2 preview giữ reader riêng. ApprovalActionDialog dùng option stepUpChallengeId của transport để gửi header proof đã kiểm. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].

@@ -74,7 +74,9 @@ function OwnedNationalId({ client, auth }: Props) {
       if (current === ticket.current && !controller.signal.aborted)
         setError(
           failure instanceof ApiError
-            ? failure.message
+            ? failure.code === "AUTH_REAUTH_REQUIRED"
+              ? "Hãy đăng xuất, đăng nhập bằng mật khẩu và OTP rồi thực hiện lại thao tác này."
+              : failure.message
             : "Chưa xác nhận được kết quả. Tải lại thông tin để kiểm tra.",
         );
     } finally {

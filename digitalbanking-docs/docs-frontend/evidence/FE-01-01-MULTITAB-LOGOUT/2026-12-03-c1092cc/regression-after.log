@@ -1,0 +1,69 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > revokes the shared session from a stale tab and clears both tabs without sending tokens in signals 66ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > waits for a peer bootstrap before refreshing CSRF and sending logout 61ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > does not publish refreshed authentication or revoke another actor's session 6ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 401 or invalid metadata 5ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 503 or invalid metadata 5ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 500 or invalid metadata 2ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 202 or invalid metadata 2ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > never reports revocation or automatically retries logout after HTTP 403 4ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > never reports revocation or automatically retries logout after HTTP 503 5ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > uses an exclusive, credential-free browser lock and releases it after an error 3ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > bootstraps anonymous, logs in without legacy token JSON, reloads metadata and logs out with CSRF/204 89ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > lowercases username and preserves password bytes 8ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > keeps LOGIN_MFA as pending challenge without authenticating 12ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > carries the previous session CSRF when a new login can have an ambient cookie 6ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > requires the explicit v2 base 2ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > rejects query/hash bases that only appear to end in v2 2ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > rejects legacy login DTO and unknown role before retaining a session 11ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > projects approved metadata only, stripping unexpected secret fields 3ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > distinguishes bootstrap network error from anonymous and permits explicit retry 7ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > clears local session/cache on offline logout and reports server outcome unconfirmed 14ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > does not let a delayed login restore data after logout 3ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > cannot let an old bootstrap overwrite a newer login 4ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > cannot let an old logout completion clear a newer login 3ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > clears the previous user's cache before a new login starts 12ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > retains an authenticated session for OTP 401 but clears for session expiry 2ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > returns unconfirmed logout for an already expired server session 4ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > rejects malformed challenge response without storing authentication 6ms
+ ✓ src/shared/auth/session.test.ts > v2 memory session with approved MSW handlers > disposal cancels requests and clears secret metadata 4ms
+ ✓ src/shared/auth/session.test.ts > tab invalidation signals > clears peers without sharing session data or producing an echo 10ms
+ ✓ src/shared/auth/session.test.ts > tab invalidation signals > browser adapter sends only a literal signal and ignores arbitrary incoming data 3ms
+ × src/shared/auth/v1-session.test.ts > BE v1.1.0 auth boundary > uses 202 LOGIN_NEW_DEVICE, OTP session, rotated CSRF and 204 logout 76ms
+   → expected [ '/api/v1/auth/login', …(4) ] to deeply equal [ '/api/v1/auth/login', …(3) ]
+ ✓ src/shared/auth/v1-session.test.ts > BE v1.1.0 auth boundary > rejects v2 login purpose and wrong base without retaining a session 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/shared/auth/v1-session.test.ts > BE v1.1.0 auth boundary > uses 202 LOGIN_NEW_DEVICE, OTP session, rotated CSRF and 204 logout
+AssertionError: expected [ '/api/v1/auth/login', …(4) ] to deeply equal [ '/api/v1/auth/login', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "/api/v1/auth/login",
+    "/api/v1/auth/otp/verify",
+    "/api/v1/auth/session",
++   "/api/v1/auth/session",
+    "/api/v1/auth/logout",
+  ]
+
+ ❯ src/shared/auth/v1-session.test.ts:87:45
+     85|       expect(await session.logout()).toEqual({ serverConfirmed: true }…
+     86|       expect(session.getSnapshot().phase).toBe("anonymous");
+     87|       expect(calls.map(({ path }) => path)).toEqual([
+       |                                             ^
+     88|         "/api/v1/auth/login",
+     89|         "/api/v1/auth/otp/verify",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 31 passed (32)
+   Start at  00:15:07
+   Duration  6.48s (transform 253ms, setup 0ms, collect 3.19s, tests 463ms, environment 1ms, prepare 552ms)
+

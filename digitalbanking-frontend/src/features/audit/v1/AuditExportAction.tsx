@@ -1,3 +1,4 @@
+import type { AuditSearchFilters } from "./audit-search-api";
 import { useEffect, useRef, useState } from "react";
 import { Alert, Button, Form, InputNumber, Modal, Radio } from "antd";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
@@ -6,8 +7,6 @@ import {
   MAX_AUDIT_EXPORT_ROWS,
   type AuditExportFormat,
 } from "./audit-export";
-import type { AppliedAuditFilters } from "./audit-filters";
-import { date } from "../../../components/shared";
 
 function saveFile(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -51,9 +50,9 @@ export function AuditExportAction({
   filters,
 }: {
   client: ApiClient;
-  filters: AppliedAuditFilters;
+  filters: AuditSearchFilters;
 }) {
-  const [snapshot, setSnapshot] = useState<AppliedAuditFilters | null>(null);
+  const [snapshot, setSnapshot] = useState<AuditSearchFilters | null>(null);
   const [format, setFormat] = useState<AuditExportFormat>("CSV");
   const [maxRows, setMaxRows] = useState<number | null>(MAX_AUDIT_EXPORT_ROWS);
   const [busy, setBusy] = useState(false);
@@ -103,7 +102,6 @@ export function AuditExportAction({
     setFailure(undefined);
     try {
       const file = await exportAudit(client, {
-        reference: snapshot.reference ?? "",
         filters: snapshot,
         format,
         maxRows,
@@ -179,15 +177,14 @@ export function AuditExportAction({
             ? `Reference đang áp dụng: ${snapshot.reference}`
             : "Không lọc theo reference."}
         </p>
-        {snapshot?.correlationId && (
-          <p>Correlation ID: {snapshot.correlationId}</p>
-        )}
-        {snapshot?.actorUserId && (
-          <p>Mã người thực hiện: {snapshot.actorUserId}</p>
-        )}
-        {snapshot?.action && <p>Hành động: {snapshot.action}</p>}
-        {snapshot?.from && <p>Từ: {date(snapshot.from)}</p>}
-        {snapshot?.to && <p>Đến (không bao gồm): {date(snapshot.to)}</p>}
+        {snapshot &&
+          Object.entries(snapshot)
+            .filter(([key]) => key !== "reference")
+            .map(([key, value]) => (
+              <p key={key}>
+                {key}: {value}
+              </p>
+            ))}
         <Form layout="vertical" component="div">
           <Form.Item label="Định dạng">
             <Radio.Group

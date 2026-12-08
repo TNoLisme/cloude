@@ -1,0 +1,56 @@
+
+ RUN  v3.2.4 C:/Users/ADMIN/.codex/worktrees/fe-be-mvp-merge/cloude/digitalbanking-frontend
+
+ ✓ src/features/staff/v1/StaffLookup.test.tsx (17 tests) 3738ms
+   ✓ allows OPERATIONS to list, filter, page, open detail and return with filters  1299ms
+   ✓ allows ADMIN to list, filter, page, open detail and return with filters  794ms
+   ✓ allows AUDITOR to list, filter, page, open detail and return with filters  807ms
+stderr | src/features/audit/v1/AuditSearch.test.tsx > applies all filters only on submit, resets page/size and exports the applied snapshot
+Error: Not implemented: window.getComputedStyle(elt, pseudoElt)
+    at module.exports (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at window.getComputedStyle (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\jsdom\lib\jsdom\browser\Window.js:895:7)
+    at measureScrollbarSize (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\rc-util\lib\getScrollBarSize.js:35:32)
+    at getTargetScrollBarSize (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\rc-util\lib\getScrollBarSize.js:83:10)
+    at C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\@rc-component\portal\lib\useScrollLocker.js:27:72
+    at C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\rc-util\lib\hooks\useLayoutEffect.js:18:12
+    at Object.react-stack-bottom-frame (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\react-dom\cjs\react-dom-client.development.js:23949:20)
+    at runWithFiberInDEV (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\react-dom\cjs\react-dom-client.development.js:1522:13)
+    at commitHookEffectListMount (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\react-dom\cjs\react-dom-client.development.js:11905:29)
+    at commitHookPassiveMountEffects (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\react-dom\cjs\react-dom-client.development.js:12028:11) undefined
+
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx (8 tests) 31205ms
+   ✓ integrated M5 form: validation/review  5399ms
+   ✓ integrated M5 form: submit/receipt  3710ms
+   ✓ integrated M5 form: submit/receipt-completed  3253ms
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  604ms
+   ✓ opens approved M3 history and limits screens through v1 reads  1376ms
+   ✓ reads masked v1 accounts, opens detail without inventing owner name, and reads profile  9811ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  6941ms
+ ✓ src/features/audit/v1/AuditSearch.test.tsx (18 tests) 23944ms
+   ✓ applies all filters only on submit, resets page/size and exports the applied snapshot  6255ms
+   ✓ blocks invalid Actor user ID before requesting  2963ms
+   ✓ blocks invalid Reference before requesting  3032ms
+   ✓ blocks invalid Từ (UTC, bao gồm) before requesting  3091ms
+   ✓ handles detail HTTP 403 with safe feedback  552ms
+   ✓ handles detail HTTP 404 with safe feedback  538ms
+   ✓ handles detail HTTP 503 with safe feedback  483ms
+   ✓ shows empty results and hides export for operations  1020ms
+   ✓ removes previous results after a forbidden search and does not retry automatically  3516ms
+   ✓ rejects an invalid detail ID without requesting it  395ms
+   ✓ removes cached result navigation when opening a forbidden detail  1973ms
+ ✓ src/features/approvals/v1/AccountStatusActions.test.tsx (4 tests) 1202ms
+   ✓ reviews the account target and sends only canonical status/reason to its route  454ms
+   ✓ returns focus to the status proposal trigger after cancelling its conditional dialog  398ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx (10 tests) 18570ms
+   ✓ blocks an auditor's direct approval URL without requesting approval data  492ms
+   ✓ shows only server decision metadata for a APPLIED limit approval  393ms
+   ✓ shows export HTTP 413 without downloading or retrying  2474ms
+   ✓ shows export HTTP 403 without downloading or retrying  5050ms
+   ✓ shows export HTTP 429 without downloading or retrying  5246ms
+   ✓ hands a successful export to the browser once and releases its object URL  4431ms
+
+ Test Files  5 passed (5)
+      Tests  57 passed (57)
+   Start at  22:18:28
+   Duration  76.66s (transform 1.42s, setup 0ms, collect 41.69s, tests 78.66s, environment 6.32s, prepare 910ms)
+
