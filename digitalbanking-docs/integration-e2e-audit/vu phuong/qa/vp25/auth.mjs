@@ -169,7 +169,11 @@ try {
   await customer.page.waitForURL(url => url.pathname === "/login");
   await second.waitForURL(url => url.pathname === "/login");
   const logoutStatuses = report.network.slice(start).filter(row => row.path === "/api/v1/auth/logout").map(row => row.status);
-  assert.deepEqual(logoutStatuses, [403, 204]);
+  assert.deepEqual(logoutStatuses, [204]);
+  const lifecycle = report.network.slice(start);
+  const refreshed = lifecycle.findIndex(row => row.path === "/api/v1/auth/session" && row.status === 200);
+  const revoked = lifecycle.findIndex(row => row.path === "/api/v1/auth/logout");
+  assert(refreshed >= 0 && refreshed < revoked, "Refresh CSRF before the single logout POST");
   const statuses = await Promise.all([customer.page, second].map(page => page.evaluate(async () => (await fetch("/api/v1/auth/session")).status)));
   assert.deepEqual(statuses, [401, 401]);
   await capture(customer.page, "04-multitab-confirmed-logout");
