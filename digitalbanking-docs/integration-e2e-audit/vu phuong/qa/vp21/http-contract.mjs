@@ -149,7 +149,12 @@ try {
     assert.equal(runtimeDoc.servers[0].url, prefix);
     const yamlResponse = await http("/v3/api-docs.yaml");
     assert.equal(yamlResponse.status, 200);
-    assert.deepEqual(yamlResponse.bytes, definition);
+    // Git normalizes text to LF. A JAR built from a Windows checkout can retain CRLF.
+    const normalizedYaml = Buffer.from(yamlResponse.bytes.toString("utf8").replaceAll("\r\n", "\n"));
+    const normalizedDefinition = Buffer.from(definition.toString("utf8").replaceAll("\r\n", "\n"));
+    assert(normalizedYaml.equals(normalizedDefinition), "Published YAML content must match canonical contract");
+    report.published.yamlCanonicalSha256 = digest(normalizedYaml);
+    report.published.yamlLineEndings = yamlResponse.bytes.includes(Buffer.from("\r\n")) ? "CRLF" : "LF";
     const config = await http("/v3/runtime-api-docs/swagger-config");
     assert.equal(config.status, 200);
     assert.equal(config.json().url, "/v3/api-docs");
