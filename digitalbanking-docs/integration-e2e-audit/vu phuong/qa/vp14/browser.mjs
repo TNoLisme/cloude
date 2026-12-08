@@ -46,6 +46,10 @@ function observe(status, label, response, data) {
   report.checks.push({ label, status, correlationId: response.headers()["x-correlation-id"], ...data });
 }
 
+function waitGetLogout(page) {
+  return page.waitForResponse(r => new URL(r.url()).pathname === prefix + "/auth/logout" && r.request().method() === "POST");
+}
+
 async function login(username, suffix, context, existingPage) {
   const session = context ?? await browser.newContext({ locale: "vi-VN", timezoneId: report.timezone, viewport: { width: 1440, height: 900 } });
   const page = existingPage ?? await session.newPage();
@@ -182,7 +186,8 @@ try {
   assert.equal((await read(a, "/transactions/" + transfer.reference, 200)).direction, "DEBIT");
 
   report.phase = "customer A to B";
-  await a.page.getByRole("button", { name: "Đăng xuất", exact: true }).click();
+  const [aLogout] = await Promise.all([waitGetLogout(a.page), a.page.getByRole("button", { name: "Đăng xuất", exact: true }).click()]);
+  assert.equal(aLogout.status(), 204);
   await a.page.waitForURL("**/login");
   const b = await login(...actors.receiver, a.context, a.page);
   assert.equal((await open(b, "/customer/history/" + transfer.reference, "/transactions/" + transfer.reference)).data.direction, "CREDIT");
@@ -251,7 +256,8 @@ try {
   await read(staff.auditor, "/admin/approvals", 403);
 
   report.phase = "staff session switch";
-  await checker.page.getByRole("button", { name: "Đăng xuất", exact: true }).click();
+  const [checkerLogout] = await Promise.all([waitGetLogout(checker.page), checker.page.getByRole("button", { name: "Đăng xuất", exact: true }).click()]);
+  assert.equal(checkerLogout.status(), 204);
   await checker.page.waitForURL("**/login");
   const switched = await login(...actors.auditor, checker.context, checker.page);
   const forbiddenPath = "/admin/approvals/" + limit.approvalId;
