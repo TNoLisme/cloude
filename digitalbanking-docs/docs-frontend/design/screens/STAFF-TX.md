@@ -57,3 +57,6 @@ Shell staff có active navigation cho list/detail và skip link; StaffLookup CSS
 ## FE-FND-03-UI-REFRESH — 05/12/2026
 
 V1 staff transaction read kế thừa shell trắng, table/control/card/font và focus scoped. Policy user/session/filters/exact lookup/read-only và endpoint hiện có không đổi. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.
+## Ghép MVP FE–BE ngày 08/12/2026
+
+Staff tra cứu bằng bộ lọc/page hoặc reference qua StaffLookup mới. Account detail giữ dữ liệu masked và thao tác đề xuất trạng thái của audit theo quyền. API read và mutation tiếp tục được tách theo thao tác người dùng. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].

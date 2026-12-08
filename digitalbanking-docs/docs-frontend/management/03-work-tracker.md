@@ -479,7 +479,6 @@ Xử lý xung đột yuiyL/audit-E2E, giữ guard và route staff đã audit. Ex
 ## PR #21 — sửa CI và đường liên kết advisory
 
 Chuẩn hóa cấu hình và fixture, phục hồi ranh giới công khai Transfer–Fraud, chuyển việc ghép mã giao dịch sang projection đọc V39. [Kế hoạch, phạm vi và kết quả kiểm](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-93f0a5c/run-01.md).
-
 ## Ghép MVP FE–BE ngày 08/12/2026
 
-Người dùng yêu cầu merge vào nhánh tích hợp trong chat 08/12/2026. Bản ghép dùng FE frontend@01ec3d1b và BE audit-E2E@016a0a74, OpenAPI 1.5.0/Flyway V39. Giao diện customer Banking Essential có mục đích chuyển tiền và panel advisory, giữ mã nháp cùng intent. Staff dùng các thao tác account status, legal hold, role, limit, fraud, audit và maintenance từ bản audit, bổ sung route maker-checker của FE. Shell áp dụng theme mới. API v1 tiếp tục cookie/CSRF và quyền server, preview MSW theo cờ dev/test. Toolchain Node22/pnpm10.34.9; CI thêm nhánh codex/fe-be-v1-integration. Kết quả kiểm chứng và trạng thái merge tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].
+Thực hiện yêu cầu merge vào codex/fe-be-v1-integration trong chat 08/12/2026. FE frontend@01ec3d1b và BE audit-E2E@016a0a74 đã ghép trong PR #22. Kết quả kiểm, SHA và trạng thái merge tại phiếu dưới đây. FE-REL-V1-M7 và mốc main tiếp tục theo phạm vi review, FET và Cloud riêng. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].

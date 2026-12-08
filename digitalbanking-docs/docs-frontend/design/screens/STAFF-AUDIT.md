@@ -104,3 +104,6 @@ Shell staff active/skip link/contrast; AuditSearch và AuditPreview dùng token 
 ## FE-FND-03-UI-REFRESH — 05/12/2026
 
 AuditSearch chuyển list sang native table time/action+entity/correlation/actor/outcome, metadata vẫn theo allowlist; filter controls48 và card. Detail có navigation kết quả đã tải nếu còn query data, dùng route auditId như trước; deep link không tự GET thêm list. Export/quyền/403/UTC/filter snapshot không đổi. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.
+## Ghép MVP FE–BE ngày 08/12/2026
+
+Audit search mới giữ bộ lọc đã áp dụng, page và size trên URL để mở detail, quay lại và reload. Input thời gian ghi rõ UTC. Detail có reference sang tra soát giao dịch, amount và reasonCode theo allowlist, cùng chain/correlation metadata. Export dùng snapshot bộ lọc đã áp dụng. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].

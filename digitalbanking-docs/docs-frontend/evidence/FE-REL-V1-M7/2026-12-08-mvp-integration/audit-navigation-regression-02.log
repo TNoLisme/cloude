@@ -1,0 +1,34 @@
+
+ RUN  v3.2.4 C:/Users/ADMIN/.codex/worktrees/fe-be-mvp-merge/cloude/digitalbanking-frontend
+
+stderr | src/features/audit/v1/AuditSearch.test.tsx > applies all filters only on submit, resets page/size and exports the applied snapshot
+Error: Not implemented: window.getComputedStyle(elt, pseudoElt)
+    at module.exports (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at window.getComputedStyle (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\jsdom\lib\jsdom\browser\Window.js:895:7)
+    at measureScrollbarSize (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\rc-util\lib\getScrollBarSize.js:35:32)
+    at getTargetScrollBarSize (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\rc-util\lib\getScrollBarSize.js:83:10)
+    at C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\@rc-component\portal\lib\useScrollLocker.js:27:72
+    at C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\rc-util\lib\hooks\useLayoutEffect.js:18:12
+    at Object.react-stack-bottom-frame (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\react-dom\cjs\react-dom-client.development.js:23949:20)
+    at runWithFiberInDEV (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\react-dom\cjs\react-dom-client.development.js:1522:13)
+    at commitHookEffectListMount (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\react-dom\cjs\react-dom-client.development.js:11905:29)
+    at commitHookPassiveMountEffects (C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-frontend\node_modules\react-dom\cjs\react-dom-client.development.js:12028:11) undefined
+
+ ✓ src/features/audit/v1/AuditSearch.test.tsx (19 tests) 15830ms
+   ✓ applies all filters only on submit, resets page/size and exports the applied snapshot  3700ms
+   ✓ blocks invalid Actor user ID before requesting  1875ms
+   ✓ blocks invalid Reference before requesting  1797ms
+   ✓ blocks invalid Từ (UTC, bao gồm) before requesting  1986ms
+   ✓ handles detail HTTP 403 with safe feedback  451ms
+   ✓ handles detail HTTP 404 with safe feedback  344ms
+   ✓ handles detail HTTP 503 with safe feedback  484ms
+   ✓ shows empty results and hides export for operations  572ms
+   ✓ removes previous results after a forbidden search and does not retry automatically  2234ms
+   ✓ removes cached result navigation when opening a forbidden detail  1250ms
+   ✓ restores applied audit filters from the URL on mount  772ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  22:35:23
+   Duration  23.02s (transform 553ms, setup 0ms, collect 5.97s, tests 15.83s, environment 693ms, prepare 123ms)
+
