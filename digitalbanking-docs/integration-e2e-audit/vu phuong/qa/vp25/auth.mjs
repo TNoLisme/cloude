@@ -120,7 +120,7 @@ try {
     await customer.page.locator(".ant-select-dropdown:visible .ant-select-item-option-content").filter({ hasText: text }).click();
   }
   await customer.page.getByLabel("Số tiền (VND)", { exact: true }).fill("2000.50");
-  await customer.page.getByRole("button", { name: "Xem lại giao dịch", exact: true }).click();
+  await customer.page.getByRole("button", { name: "Tiếp tục", exact: true }).click();
   const created = await click(customer.page, "/transfers", "Xác nhận chuyển tiền");
   assert.equal(created.status(), 201);
   const receipt = await created.json();

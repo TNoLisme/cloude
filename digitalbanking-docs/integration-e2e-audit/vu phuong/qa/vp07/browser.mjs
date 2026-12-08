@@ -98,8 +98,12 @@ async function form(page, amount, description) {
   await page.getByLabel("Số tiền (VND)", { exact: true }).fill(amount);
   await page.getByLabel("Nội dung", { exact: true }).fill(description);
   await page.getByLabel("Số tài khoản người nhận", { exact: true }).fill("000000000012");
-  assert.equal((await clickFor(page, "/transfer-recipients/resolve", "Xác minh người nhận")).status(), 200);
-  await page.getByRole("button", { name: "Xem lại giao dịch", exact: true }).click();
+  const [recipient] = await Promise.all([
+    page.waitForResponse(r => new URL(r.url()).pathname === "/api/v1/transfer-recipients/resolve" && r.request().method() === "POST"),
+    page.getByLabel("Số tài khoản người nhận", { exact: true }).blur(),
+  ]);
+  assert.equal(recipient.status(), 200);
+  await page.getByRole("button", { name: "Tiếp tục", exact: true }).click();
 }
 function binding(id, start) {
   const posts = rawPosts.slice(start);
@@ -184,7 +188,7 @@ async function main() {
   const completed = page.waitForResponse((r) => new URL(r.url()).pathname === "/api/v1/transfers" && r.status() === 201);
   check("OTP verified", (await clickFor(page, "/auth/step-up/verify", "Xác minh OTP")).status() === 200);
   const body = await (await completed).json();
-  await page.getByText("Mã giao dịch: " + body.reference, { exact: true }).waitFor();
+  await page.getByText(body.reference, { exact: true }).waitFor();
   binding("428 continuation keeps actor/key/body", start);
   check("Double click creates only one initial POST", rawPosts.length - start === 2);
   reconcile("Step-up", before, snapshot("stepup-after", body.reference), "10000000.00");
@@ -198,7 +202,7 @@ async function main() {
   const replay = await clickFor(page, "/transfers", "Gửi lại cùng lệnh");
   check("Exact terminal replay after dropped committed response", replay.status() === 201 && await replay.headerValue("idempotent-replayed") === "true"
     && JSON.stringify(await replay.json()) === JSON.stringify(lost));
-  await page.getByText("Mã giao dịch: " + lost.reference, { exact: true }).waitFor();
+  await page.getByText(lost.reference, { exact: true }).waitFor();
   binding("Lost response retry keeps key/body", start);
   reconcile("Lost response retry", lostBefore, snapshot("lost-after", lost.reference), "2000.01");
   await capture(page, "04-replay-completed");

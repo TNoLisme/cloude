@@ -282,11 +282,13 @@ async function main() {
   await page.getByLabel("Nội dung", { exact: true }).fill("VP-03 smoke");
   await page.getByLabel("Số tài khoản người nhận", { exact: true }).fill("000000000012");
   step = "resolve recipient";
-  const resolved = await clickFor(page, "POST", "/transfer-recipients/resolve",
-    page.getByRole("button", { name: "Xác minh người nhận", exact: true }));
+  const [resolved] = await Promise.all([
+    page.waitForResponse(r => new URL(r.url()).pathname === "/api/v1/transfer-recipients/resolve" && r.request().method() === "POST"),
+    page.getByLabel("Số tài khoản người nhận", { exact: true }).blur(),
+  ]);
   requireCheck("Recipient resolution", resolved.status() === 200, { status: resolved.status() });
   step = "review and submit";
-  await page.getByRole("button", { name: "Xem lại giao dịch", exact: true }).click();
+  await page.getByRole("button", { name: "Tiếp tục", exact: true }).click();
   await capture(page, "03-transfer-review");
   const created = await clickFor(page, "POST", "/transfers",
     page.getByRole("button", { name: "Xác nhận chuyển tiền", exact: true }));

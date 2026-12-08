@@ -140,7 +140,7 @@ try {
   await open(a, "/customer", "/accounts");
   const [accountResponse] = await Promise.all([
     waitGet(a.page, "/accounts/" + source.accountId),
-    a.page.getByRole("button", { name: "Xem chi tiết tài khoản", exact: true }).first().click(),
+    a.page.getByRole("button", { name: source.accountNumberMasked, exact: true }).first().click(),
   ]);
   assert.equal(accountResponse.status(), 200);
   const aAccount = await accountResponse.json();
@@ -171,7 +171,7 @@ try {
   await screenshot(a.page, "02-history-page-2");
   const selected = second.items[0].reference;
   const [historyItem] = await Promise.all([waitGet(a.page, "/transactions/" + selected),
-    a.page.getByRole("button", { name: /3\.002,00/ }).click()]);
+    a.page.getByRole("button", { name: new RegExp(selected) }).click()]);
   assert.equal((await historyItem.json()).reference, selected);
   assert.equal((await Promise.all([waitGet(a.page, "/transactions/" + selected), a.page.reload()]))[0].status(), 200);
   await Promise.all([waitGet(a.page, "/transactions"), a.page.goBack()]);
@@ -213,9 +213,9 @@ try {
     const [reloaded] = await Promise.all([waitGet(actor.page, "/accounts/" + source.accountId), actor.page.reload()]);
     assert.equal(reloaded.status(), 200);
     await actor.page.getByRole("link", { name: "Tra cứu giao dịch" }).click();
-    await actor.page.getByLabel("Mã tham chiếu", { exact: true }).fill(transfer.reference);
+    await actor.page.getByLabel("Mã giao dịch", { exact: true }).fill(transfer.reference);
     const [looked] = await Promise.all([waitGet(actor.page, "/transfers/" + transfer.reference),
-      actor.page.getByRole("button", { name: "Tra cứu", exact: true }).click()]);
+      actor.page.getByRole("button", { name: "Xem giao dịch", exact: true }).click()]);
     assert.equal(looked.status(), 200);
     const result = await looked.json();
     assert.equal(result.amount, transfer.amount);
