@@ -199,7 +199,7 @@ async function main() {
   start = rawPosts.length;
   const lost = await loseCommittedResponse(page, "03-lost");
   check("Unknown persists only generic warning", await page.evaluate((key) => localStorage.getItem(key), flag) === "1");
-  const replay = await clickFor(page, "/transfers", "Gửi lại cùng lệnh");
+  const replay = await clickFor(page, "/transfers", "Thử lại giao dịch");
   check("Exact terminal replay after dropped committed response", replay.status() === 201 && await replay.headerValue("idempotent-replayed") === "true"
     && JSON.stringify(await replay.json()) === JSON.stringify(lost));
   await page.getByText(lost.reference, { exact: true }).waitFor();
