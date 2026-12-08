@@ -139,3 +139,8 @@ Chưa đủ điều kiện kết luận “task đã hoàn thành” hoặc merg
 - Frontend, thư mục `digitalbanking-frontend`, dùng Node 22 đã cache: `node_modules/vitest/vitest.mjs run src/features/transfers/v1/PreTransferAdvisoryPanel.test.tsx src/features/accounts/v1/customer-read-contract.test.mjs --maxWorkers=2`. Kết quả 9/9 pass. Không chạy browser hay SystemOne hosted ở lượt rà soát này.
 - `git -c core.safecrlf=false diff --check` exit 0. Đây là kiểm tra whitespace của tracked diff, không kiểm chứng nội dung untracked. Docker daemon có phản hồi, nhưng PostgreSQL integration không chạy lại trong lượt này; giữ nguyên kết quả E04 và retest đã ghi ở trên.
 - Đã bổ sung cảnh báo tài liệu ML cũ không thể chạy lại sau khi xóa code và mô tả giới hạn của gateway SystemOne ngoài repo. Tình trạng `Request Changes`, cổng review và nghiệm thu không đổi.
+
+
+## PR #21 — Kiểm chứng bản sửa ngày 08/12/2026
+
+ADV-REV-01 và ADV-REV-02 ở các mục trên là finding của bản ban đầu. Bản sửa V39 đưa liên kết sang truy vấn đọc, giữ trace đến muộn tra được theo reference khi khớp duy nhất. PostgreSQL regression kiểm rõ hai trường hợp và cả quyền SELECT-only của projection khi role ứng dụng có default grants. Details, các lượt chạy và giới hạn bằng chứng được ghi trong [phiếu PR #21](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-93f0a5c/run-01.md).

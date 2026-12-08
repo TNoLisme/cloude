@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory.ClassifierStatus;
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory.Reason;
 import com.sun.net.httpserver.HttpServer;
 import java.math.BigDecimal;
 import java.net.InetSocketAddress;
@@ -37,7 +39,7 @@ class SystemOneAdvisoryClientTest {
                     URI.create("http://127.0.0.1:" + server.getAddress().getPort()), "synthetic-key",
                     "test-model", Duration.ofSeconds(1));
             var outcome = client.scoreWithOutcome(FEATURES, null, Duration.ofMillis(80));
-            assertThat(outcome.status()).isEqualTo(AdvisoryClassifier.ClassifierStatus.TIMEOUT);
+            assertThat(outcome.status()).isEqualTo(ClassifierStatus.TIMEOUT);
             assertThat(requests.get()).isZero();
         } finally {
             server.stop(0);
@@ -284,12 +286,12 @@ class SystemOneAdvisoryClientTest {
                     "scenarios-qa-v1", "C5", 0, BigDecimal.ZERO, null, null, 0, 0, null, null, 0, BigDecimal.ZERO,
                     false, true, 1, Boolean.TRUE, Boolean.FALSE);
             var rule = new PreTransferRuleScorer.Result(PreTransferRuleScorer.Status.WARNING,
-                    java.util.List.of(PreTransferRuleScorer.Reason.UNUSUAL_TRANSFER_BURST));
+                    java.util.List.of(Reason.UNUSUAL_TRANSFER_BURST));
             var client = new SystemOneAdvisoryClient(MAPPER,
                     URI.create("http://127.0.0.1:" + server.getAddress().getPort()), "unit-test-key",
                     "test-model", Duration.ofSeconds(3));
             var outcome = client.scoreWithOutcome(FEATURES, rule, scenario, Duration.ofSeconds(3));
-            assertThat(outcome.status()).isEqualTo(AdvisoryClassifier.ClassifierStatus.SUCCESS);
+            assertThat(outcome.status()).isEqualTo(ClassifierStatus.SUCCESS);
             var state = MAPPER.readTree(body.get()).path("state");
             assertThat(state.path("rule_policy_version").asText()).isEqualTo("scenarios-qa-v1");
             assertThat(state.path("selected_case").asText()).isEqualTo("C5");

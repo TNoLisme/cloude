@@ -1,5 +1,6 @@
 package com.simulatedbank.banking.fraud.domain;
 
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory.ClassifierStatus;
 import java.time.Duration;
 import java.util.OptionalDouble;
 
@@ -56,8 +57,6 @@ public interface AdvisoryClassifier {
             }
         };
     }
-
-    enum ClassifierStatus { DISABLED, SKIPPED, SUCCESS, TIMEOUT, HTTP_ERROR, INVALID_RESPONSE }
 
     record ClassifierOutcome(ClassifierStatus status, OptionalDouble score, String model,
                              String promptVersion, Integer httpStatus) {

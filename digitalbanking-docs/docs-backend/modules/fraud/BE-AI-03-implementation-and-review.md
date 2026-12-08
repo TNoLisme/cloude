@@ -13,7 +13,7 @@ Hoàn thiện cảnh báo trước xác nhận chuyển tiền nội bộ, kết
 | Chỉ rule + SystemOne | User bỏ ML/training; không cần pretrained weights hoặc dataset cho runtime |
 | Rule trước, SystemOne nhận thêm kết quả rule | Hai lượt FE, OR, không hạ cảnh báo; không coi nguồn độc lập |
 | Dữ liệu hai phía | User cho dùng dữ liệu user; backend chỉ gửi aggregate/enum tối thiểu |
-| Purpose lưu cùng transfer | User chọn hiển thị review/history; V29, hash/OTP/replay được cập nhật |
+| Purpose lưu cùng transfer | User chọn hiển thị review/history; V36, hash/OTP/replay được cập nhật |
 | Velocity cùng đích 24h | Tổng tiền đạt 3×median hoặc projected count đạt6; cần đủ nền nguồn |
 | Burst toàn customer10 phút | User duyệt bộ khởi điểm; count vượt nền nhịp và tổng >=3×median nguồn, từ lượt2 |
 | Advisory Extension | Giữ CON-010 của MVP; xác nhận chính thức PO/BA/Security còn mở |
@@ -27,9 +27,9 @@ Các thí nghiệm ML, Qwen/Ollama, score prompt cũ hoặc ba mức HIGH/MEDIUM
 |---|---|---|
 | P0 — Khảo sát | Đối chiếu BRD CON-010, fraud T2, dữ liệu và nhãn; loại ML khỏi runtime | Quyết định user đã có; không công bố precision/FPR |
 | P1 — Rule advisory | Endpoint riêng, ownership, aggregate nguồn, rule/response bốn status, FE panel | Đã có source/tests; browser acceptance còn mở |
-| P2 — SystemOne | Client budget/fallback/validation, OR, threshold DB có version V27 | Đã nối; hosted smoke ở run-08/09, chưa load test |
-| P3 — Feature và purpose | Account age/same-owner, sender/receiver24h, burst10m, policy V30, purpose V29 xuyên transfer | Đã triển khai; review ngưỡng và mục đích tự khai còn cần owner |
-| P4 — Trace và staff | V31, async writer, link draft→transfer, GET staff, màn /staff/advisory | Source và test có; finding link muộn/độ trễ chưa đóng |
+| P2 — SystemOne | Client budget/fallback/validation, OR, threshold DB có version V34 | Đã nối; hosted smoke ở run-08/09, chưa load test |
+| P3 — Feature và purpose | Account age/same-owner, sender/receiver24h, burst10m, policy V37, purpose V36 xuyên transfer | Đã triển khai; review ngưỡng và mục đích tự khai còn cần owner |
+| P4 — Trace và staff | V38 ghi nền, V39 ghép reference terminal khi staff đọc, màn /staff/advisory | Test riêng cho thứ tự ghi và phản hồi khi bảng trace khóa |
 | P5 — Hồ sơ và regression | Common design, mapping quyết định/cases, verification, sửa test schema cũ | Lượt này thực hiện; xem kết quả riêng |
 | P6 — Review và phát hành | Review owner, browser thật, latency/load, retention/provider, CI theo commit | Chưa đóng; không coi tài liệu này là sign-off |
 
@@ -58,7 +58,7 @@ flowchart TD
 | TransactionHistory | Transfer sở hữu SQL, sample/window và aggregate; Fraud không đọc trực tiếp bảng transfer để tính feature |
 | Fraud domain | Rule, OR và client SystemOne; không sửa số dư/ledger |
 | AdvisoryThresholdQuery | Đọc rule policy và classifier threshold/version đang hiệu lực |
-| AdvisoryAssessmentTracePort | Cross-module qua fraud.api; recordAsync và linkTransfer |
+| PreTransferAdvisory / AdvisoryAssessmentTracePort | Public Fraud API cho đánh giá và ghi trace nền |
 | AdvisoryAssessmentQuery | Read model staff, explanation/masking/filter/pagination |
 | Transfer create | Purpose trong payload/hash/persistence; advisoryDraftId là metadata liên kết sau commit |
 | FE | Hiện rule sớm, bỏ kết quả nháp cũ, mục đích trên review/history và màn staff |
@@ -84,11 +84,11 @@ flowchart TD
 
 | Migration | Mục đích | Review nâng cấp |
 |---|---|---|
-| V27 | advisory_config, threshold SYSTEM_ONE_NOUL v1=0.400 | Version/effective dates, seed actor dùng principal V21; không sửa checksum DB đã apply |
-| V28 | Partial COMPLETED indexes | Kế hoạch query và write cost dưới tải thực |
-| V29 | transfer.purpose_category, default UNKNOWN, bất biến | Backfill/tương thích dữ liệu cũ và hash legacy |
-| V30 | advisory_rule_config v1=3×/5/6/2 | Cửa sổ cố định theo feature version, policy thiếu/chồng |
-| V31 | advisory_assessment + index/privilege | INSERT/SELECT và UPDATE riêng cột link; retention và queue loss |
+| V34 | advisory_config, threshold SYSTEM_ONE_NOUL v1=0.400 | Version/effective dates, seed actor dùng principal V21; không sửa checksum DB đã apply |
+| V35 | Partial COMPLETED indexes | Kế hoạch query và write cost dưới tải thực |
+| V36 | transfer.purpose_category, default UNKNOWN, bất biến | Backfill/tương thích dữ liệu cũ và hash legacy |
+| V37 | advisory_rule_config v1=3×/5/6/2 | Cửa sổ cố định theo feature version, policy thiếu/chồng |
+| V38 | advisory_assessment + index/privilege | INSERT/SELECT và UPDATE riêng cột link; retention và queue loss |
 
 Không rollback chức năng bằng cách xóa dữ liệu giao dịch hoặc DROP migration. Tắt route/classifier qua cờ; purpose đã lưu vẫn đọc được. Bảng trace là best-effort, không thay audit bắt buộc.
 
@@ -98,7 +98,7 @@ API customer chỉ nhận thông tin nháp, purposeCategory, includeClassifier, 
 
 Kết quả WARNING/NO_WARNING/INSUFFICIENT_HISTORY/UNAVAILABLE và năm reason theo common design/06. Config rule không đọc được trả UNAVAILABLE. Config classifier không có/lỗi chạy rule-only. Provider timeout/HTTP/invalid output không tạo score=0. Startup fail khi cấu hình SystemOne enabled nhưng thiếu bắt buộc.
 
-Trace enqueue thất bại không hủy request, metric dropped/failed. Link fail không rollback T2. Tuy nhiên link hiện gọi đồng bộ và có wait150 ms; fail-open không chứng minh response không chậm.
+Trace enqueue thất bại ghi metric dropped/failed. Giao dịch trả kết quả sau settlement mà không gọi kho trace. Nhân viên đọc liên kết xác định với projection V39.
 
 ## 6. Tiêu chí cục bộ để review Extension
 
@@ -125,7 +125,7 @@ Theo yêu cầu tiếp theo của người dùng, toàn bộ thư mục `digital
 
 Một gateway SystemOne do người dùng triển khai bên ngoài repo đã qua smoke test synthetic: model cho phép 200, đường dẫn và model bị chặn 403, token sai 401. Đây không chứng minh gateway đủ an toàn hoặc sẵn sàng xử lý dữ liệu thật. Ranh giới secret, giới hạn abuse và các bước Security/Ops review được ghi trong [cấu hình triển khai](../../deployment/configuration.md#431-gateway-systemone-cho-qa).
 
-Xem ADV-REV-01..05 trong verification. Rà soát source đã xác nhận link đồng bộ150 ms và race insert muộn, partial unique chỉ chặn các version mở, trace early return chưa đầy đủ và timer không phải toàn request. Các điểm này được mô tả đúng hiện trạng, chưa được ghi “đã sửa”.
+Xem báo cáo verification để phân biệt review gốc với lượt sửa ADV-REV-01/02. Partial unique chỉ chặn các version mở, trace early return chưa đầy đủ và timer chưa phản ánh toàn request.
 
 | Vai trò review | Cần đánh giá | Trạng thái |
 |---|---|---|

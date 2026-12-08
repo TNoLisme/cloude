@@ -4,7 +4,7 @@ import com.simulatedbank.banking.account.api.AccountQuery;
 import com.simulatedbank.banking.common.error.BankingBusinessException;
 import com.simulatedbank.banking.common.error.ErrorCode;
 import com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort;
-import com.simulatedbank.banking.fraud.domain.PreTransferAdvisoryService;
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory;
 import com.simulatedbank.banking.transfer.application.TransactionHistory;
 import com.simulatedbank.banking.transfer.application.TransferActor;
 import com.simulatedbank.banking.transfer.application.TransferRequestHash.Destination;
@@ -31,28 +31,28 @@ public final class TransferRiskAssessment {
     static final Duration DEFAULT_BUDGET = Duration.ofMillis(2000);
     /** Tail kept back from the classifier so the rule answer can still be returned. */
     private static final Duration RESERVE = Duration.ofMillis(100);
-    private static final PreTransferAdvisoryService.Result UNAVAILABLE = new PreTransferAdvisoryService.Result(
-            PreTransferAdvisoryService.Status.UNAVAILABLE, OptionalDouble.empty(), List.of(), List.of());
+    private static final PreTransferAdvisory.Result UNAVAILABLE = new PreTransferAdvisory.Result(
+            PreTransferAdvisory.Status.UNAVAILABLE, OptionalDouble.empty(), List.of(), List.of());
     private final Semaphore capacity = new Semaphore(2);
     private final AccountQuery accounts;
     private final TransactionHistory history;
     private final Clock clock;
-    private final PreTransferAdvisoryService advisory;
+    private final PreTransferAdvisory advisory;
     private final Duration budget;
     private final AdvisoryAssessmentTracePort tracePort;
 
     public TransferRiskAssessment(AccountQuery accounts, TransactionHistory history, Clock clock,
-                                 PreTransferAdvisoryService advisory) {
+                                 PreTransferAdvisory advisory) {
         this(accounts, history, clock, advisory, DEFAULT_BUDGET, AdvisoryAssessmentTracePort.NO_OP);
     }
 
     public TransferRiskAssessment(AccountQuery accounts, TransactionHistory history, Clock clock,
-                                 PreTransferAdvisoryService advisory, Duration budget) {
+                                 PreTransferAdvisory advisory, Duration budget) {
         this(accounts, history, clock, advisory, budget, AdvisoryAssessmentTracePort.NO_OP);
     }
 
     public TransferRiskAssessment(AccountQuery accounts, TransactionHistory history, Clock clock,
-                                 PreTransferAdvisoryService advisory, Duration budget,
+                                 PreTransferAdvisory advisory, Duration budget,
                                  AdvisoryAssessmentTracePort tracePort) {
         this.accounts = Objects.requireNonNull(accounts);
         this.history = Objects.requireNonNull(history);
@@ -62,9 +62,9 @@ public final class TransferRiskAssessment {
         this.tracePort = Objects.requireNonNull(tracePort);
     }
 
-    public record ScenarioResult(String status, com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Decision decision,
+    public record ScenarioResult(String status, PreTransferAdvisory.ScenarioDecision decision,
                                  boolean reviewRecommended, List<String> reasons) {
-        public ScenarioResult(String status, com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Decision decision,
+        public ScenarioResult(String status, PreTransferAdvisory.ScenarioDecision decision,
                               boolean reviewRecommended) {
             this(status, decision, reviewRecommended, List.of());
         }
@@ -72,20 +72,20 @@ public final class TransferRiskAssessment {
 
     public ScenarioResult assessScenario(
             TransferActor actor, String sourceId, Destination destination, BigDecimal amount,
-            String purpose, String draftId, com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config config) {
+            String purpose, String draftId, PreTransferAdvisory.ScenarioConfig config) {
         return assessScenario(actor, sourceId, destination, amount, purpose, draftId, config, false, false);
     }
 
     public ScenarioResult assessScenario(
             TransferActor actor, String sourceId, Destination destination, BigDecimal amount,
-            String purpose, String draftId, com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config config,
+            String purpose, String draftId, PreTransferAdvisory.ScenarioConfig config,
             boolean includeClassifier) {
         return assessScenario(actor, sourceId, destination, amount, purpose, draftId, config, includeClassifier, false);
     }
 
     public ScenarioResult assessScenario(
             TransferActor actor, String sourceId, Destination destination, BigDecimal amount,
-            String purpose, String draftId, com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config config,
+            String purpose, String draftId, PreTransferAdvisory.ScenarioConfig config,
             boolean includeClassifier, boolean includeCustomerBurst) {
         if (actor.customerId() == null || !actor.hasAuthority("ROLE_CUSTOMER") || !actor.hasAuthority("TRANSFER_CREATE")) {
             throw new BankingBusinessException(ErrorCode.AUTH_FORBIDDEN);
@@ -108,18 +108,19 @@ public final class TransferRiskAssessment {
                     config.burstWindow(), new BigDecimal("0.10"));
             if (opt.isEmpty() || deadline - System.nanoTime() <= 0) throw new IllegalStateException("Scenario facts unavailable");
             var x = opt.get();
-            var pair = new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Pair(x.pairComplete(),
+            var pair = new PreTransferAdvisory.ScenarioPair(x.pairComplete(),
                     x.pairRecentCount(), x.pairRecentSum(), x.latestAgeSeconds() == null ? null : Duration.ofSeconds(x.latestAgeSeconds()),
                     x.latestAmount(), x.pairBaselineCount(), x.pairBaselineDays(), x.pairMedian(),
                     x.pairMedianGapSeconds() == null ? null : Duration.ofSeconds(x.pairMedianGapSeconds()),
                     x.burstCount(), x.burstSum());
             boolean same = target.customerId() == actor.customerId();
             // In this simulated bank customer IDs identify distinct counterparties.
-            var incoming = new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Incoming(x.incomingComplete(),
+            var incoming = new PreTransferAdvisory.ScenarioIncoming(x.incomingComplete(),
                     x.incomingMatches(), x.distinctCounterparty(), x.incomingSameCustomer(), same);
-            var decision = new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy(config).evaluate(
-                    new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Facts(amount, x.sourceMedian(),
-                            x.sourceCount(), x.recipientCount(), same, pair, incoming));
+            var decision = advisory.evaluateScenario(
+                    new PreTransferAdvisory.ScenarioFacts(amount, x.sourceMedian(),
+                            x.sourceCount(), x.recipientCount(), same, pair, incoming),
+                    config);
             String status = decision.isPresent() ? "WARNING"
                     : !x.pairComplete() || !x.incomingComplete()
                             || (x.incomingMatches() == 1 && (x.distinctCounterparty() == null || x.incomingSameCustomer() == null))
@@ -127,9 +128,9 @@ public final class TransferRiskAssessment {
                     : x.sourceCount() < config.minimumSourceCount() || x.sourceMedian() == null ? "INSUFFICIENT_HISTORY"
                     : "NO_WARNING";
             int ruleMs = (int) Duration.ofNanos(System.nanoTime() - start).toMillis();
-            PreTransferAdvisoryService.DetailedResult crossCheck = null;
-            var features = new PreTransferAdvisoryService.Features(amount, x.sourceMedian(), x.sourceCount(),
-                    x.recipientCount(), PreTransferAdvisoryService.Context.unknown(), purpose);
+            PreTransferAdvisory.DetailedResult crossCheck = null;
+            var features = new PreTransferAdvisory.Features(amount, x.sourceMedian(), x.sourceCount(),
+                    x.recipientCount(), PreTransferAdvisory.Context.unknown(), purpose);
             boolean burstTriggered = false;
             boolean burstEvaluationRequired = includeCustomerBurst && "NO_WARNING".equals(status);
             boolean burstEvaluated = !burstEvaluationRequired;
@@ -145,7 +146,7 @@ public final class TransferRiskAssessment {
                                 .filter(opened -> !opened.isAfter(now))
                                 .map(opened -> Duration.between(opened, now).toDays()).orElse(null) : null;
                         if (activity != null) {
-                            features = new PreTransferAdvisoryService.Features(amount, x.sourceMedian(),
+                            features = new PreTransferAdvisory.Features(amount, x.sourceMedian(),
                                     x.sourceCount(), x.recipientCount(), context(same, age, activity), purpose);
                             burstEvaluated = includeCustomerBurst && "NO_WARNING".equals(status);
                             if (burstEvaluationRequired && x.sourceMedian() != null && x.sourceCount() >= config.minimumSourceCount()
@@ -165,7 +166,7 @@ public final class TransferRiskAssessment {
                             var scorerReasons = scenarioScorerReasons(decision.orElse(null), burstTriggered);
                             var scenarioContext = scenarioContext(decision.orElse(null), x);
                             ruleMs = (int) Duration.ofNanos(System.nanoTime() - start).toMillis();
-                            crossCheck = advisory.crossCheck(features, PreTransferAdvisoryService.Status.valueOf(status),
+                            crossCheck = advisory.crossCheck(features, PreTransferAdvisory.Status.valueOf(status),
                                     scorerReasons, scenarioContext,
                                     Duration.ofNanos(Math.max(0, deadline - System.nanoTime() - RESERVE.toNanos())));
                         }
@@ -182,7 +183,7 @@ public final class TransferRiskAssessment {
             }
             List<String> reasons = burstTriggered ? List.of("UNUSUAL_TRANSFER_BURST") : List.of();
             boolean recommended = (decision.isPresent() || burstTriggered) && crossCheck != null
-                    && crossCheck.trace().classifierStatus() == com.simulatedbank.banking.fraud.domain.AdvisoryClassifier.ClassifierStatus.SUCCESS
+                    && crossCheck.trace().classifierStatus() == PreTransferAdvisory.ClassifierStatus.SUCCESS
                     && crossCheck.trace().classifierThreshold() != null
                     && crossCheck.result().systemOneScore().orElse(-1) >= crossCheck.trace().classifierThreshold();
             recordScenarioTrace(actor, source, target.accountId(), same, amount, purpose, draftId,
@@ -197,28 +198,28 @@ public final class TransferRiskAssessment {
         }
     }
 
-    private static List<com.simulatedbank.banking.fraud.domain.PreTransferRuleScorer.Reason> scenarioScorerReasons(
-            com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Decision decision, boolean burstTriggered) {
+    private static List<PreTransferAdvisory.Reason> scenarioScorerReasons(
+            PreTransferAdvisory.ScenarioDecision decision, boolean burstTriggered) {
         if (burstTriggered) {
-            return List.of(com.simulatedbank.banking.fraud.domain.PreTransferRuleScorer.Reason.UNUSUAL_TRANSFER_BURST);
+            return List.of(PreTransferAdvisory.Reason.UNUSUAL_TRANSFER_BURST);
         }
         if (decision == null) {
             return List.of();
         }
         return switch (decision.scenario()) {
             case C1 -> List.of(
-                    com.simulatedbank.banking.fraud.domain.PreTransferRuleScorer.Reason.NEW_RECIPIENT,
-                    com.simulatedbank.banking.fraud.domain.PreTransferRuleScorer.Reason.AMOUNT_ABOVE_BASELINE);
+                    PreTransferAdvisory.Reason.NEW_RECIPIENT,
+                    PreTransferAdvisory.Reason.AMOUNT_ABOVE_BASELINE);
             // Pair and incoming scenarios have their own case code and cannot be expressed as baseline reasons.
             case C2, C3, C4, C5 -> List.of();
         };
     }
 
-    private static com.simulatedbank.banking.fraud.domain.AdvisoryClassifier.ScenarioContext scenarioContext(
-            com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Decision decision,
+    private static PreTransferAdvisory.ScenarioContext scenarioContext(
+            PreTransferAdvisory.ScenarioDecision decision,
             TransactionHistory.ScenarioFacts facts) {
-        return new com.simulatedbank.banking.fraud.domain.AdvisoryClassifier.ScenarioContext(
-                com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.POLICY_VERSION,
+        return new PreTransferAdvisory.ScenarioContext(
+                PreTransferAdvisory.SCENARIO_POLICY_VERSION,
                 decision == null ? null : decision.scenario().name(),
                 facts.pairRecentCount(), facts.pairRecentSum(), facts.latestAgeSeconds(), facts.latestAmount(),
                 facts.pairBaselineCount(), facts.pairBaselineDays(), facts.pairMedian(), facts.pairMedianGapSeconds(),
@@ -227,18 +228,18 @@ public final class TransferRiskAssessment {
     }
 
     private void recordScenarioTrace(TransferActor actor, long source, long destination, boolean same, BigDecimal amount,
-            String purpose, String draftId, com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Decision decision,
+            String purpose, String draftId, PreTransferAdvisory.ScenarioDecision decision,
             String status, List<String> reasons, java.time.Instant now, int ruleMs, int elapsedMs,
-            com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config config, boolean combined,
-            boolean includeCustomerBurst, PreTransferAdvisoryService.DetailedResult crossCheck,
-            PreTransferAdvisoryService.Features features, boolean recommended, TransactionHistory.ScenarioFacts facts) {
+            PreTransferAdvisory.ScenarioConfig config, boolean combined,
+            boolean includeCustomerBurst, PreTransferAdvisory.DetailedResult crossCheck,
+            PreTransferAdvisory.Features features, boolean recommended, TransactionHistory.ScenarioFacts facts) {
         try {
             var policy = new LinkedHashMap<String, Object>();
-            policy.put("policyVersion", com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.POLICY_VERSION);
+            policy.put("policyVersion", PreTransferAdvisory.SCENARIO_POLICY_VERSION);
             policy.put("capability", includeCustomerBurst ? "scenarios-v3" : (combined ? "scenarios-v2" : "scenarios-v1"));
-            policy.put("providerPromptVersion", com.simulatedbank.banking.fraud.domain.SystemOneAdvisoryClient.PROMPT_VERSION);
-            policy.put("providerFeatureVersion", com.simulatedbank.banking.fraud.domain.SystemOneAdvisoryClient.FEATURE_VERSION);
-            policy.put("providerScenarioFactsVersion", com.simulatedbank.banking.fraud.domain.SystemOneAdvisoryClient.SCENARIO_FACTS_VERSION);
+            policy.put("providerPromptVersion", PreTransferAdvisory.PROVIDER_PROMPT_VERSION);
+            policy.put("providerFeatureVersion", PreTransferAdvisory.PROVIDER_FEATURE_VERSION);
+            policy.put("providerScenarioFactsVersion", PreTransferAdvisory.SCENARIO_FACTS_VERSION);
             policy.put("caseCode", decision == null ? "NONE" : decision.scenario().name());
             policy.put("minimumAmount", config.minimumAmount());
             policy.put("minimumJump", config.minimumJump());
@@ -288,7 +289,7 @@ public final class TransferRiskAssessment {
             tracePort.recordAsync(new AdvisoryAssessmentTracePort.TraceRecord(
                     draftId == null ? UUID.randomUUID().toString() : draftId, combined ? "COMBINED" : "RULE_ONLY", actor.customerId(), actor.userId(),
                     source, destination, same, amount, "VND", purpose,
-                    com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.POLICY_VERSION,
+                    PreTransferAdvisory.SCENARIO_POLICY_VERSION,
                     featureMap, status, reasons, null, policy,
                     classifierTrace == null ? "SKIPPED" : classifierTrace.classifierStatus().name(),
                     classifierTrace == null ? null : classifierTrace.classifierModel(),
@@ -306,34 +307,34 @@ public final class TransferRiskAssessment {
         }
     }
 
-    private static PreTransferAdvisoryService.Context context(boolean same, Long age,
+    private static PreTransferAdvisory.Context context(boolean same, Long age,
             TransactionHistory.AdvisoryActivity a) {
-        return new PreTransferAdvisoryService.Context(same, age, a.transfersToRecipient(), a.amountToRecipient(),
+        return new PreTransferAdvisory.Context(same, age, a.transfersToRecipient(), a.amountToRecipient(),
                 a.incomingCount(), a.distinctSenders(), a.incomingAmount(), a.customerCount10m(),
                 a.customerAmount10m(), a.distinctRecipients10m(), a.historicalMaxCount10m());
     }
 
-    public PreTransferAdvisoryService.Result assess(TransferActor actor, String sourceId,
+    public PreTransferAdvisory.Result assess(TransferActor actor, String sourceId,
                                                     String destinationId, BigDecimal amount) {
         return assess(actor, sourceId, new Destination(DestinationType.ACCOUNT_ID, destinationId), amount);
     }
 
-    public PreTransferAdvisoryService.Result assess(TransferActor actor, String sourceId,
+    public PreTransferAdvisory.Result assess(TransferActor actor, String sourceId,
                                                     Destination destination, BigDecimal amount) {
         return assess(actor, sourceId, destination, amount, true);
     }
 
-    public PreTransferAdvisoryService.Result assess(TransferActor actor, String sourceId,
+    public PreTransferAdvisory.Result assess(TransferActor actor, String sourceId,
             Destination destination, BigDecimal amount, boolean includeClassifier) {
         return assess(actor, sourceId, destination, amount, includeClassifier, "UNKNOWN");
     }
 
-    public PreTransferAdvisoryService.Result assess(TransferActor actor, String sourceId,
+    public PreTransferAdvisory.Result assess(TransferActor actor, String sourceId,
             Destination destination, BigDecimal amount, boolean includeClassifier, String purposeCategory) {
         return assess(actor, sourceId, destination, amount, includeClassifier, purposeCategory, null);
     }
 
-    public PreTransferAdvisoryService.Result assess(TransferActor actor, String sourceId,
+    public PreTransferAdvisory.Result assess(TransferActor actor, String sourceId,
             Destination destination, BigDecimal amount, boolean includeClassifier, String purposeCategory,
             String draftId) {
         com.simulatedbank.banking.transfer.domain.TransferPurpose.valueOf(purposeCategory);
@@ -356,7 +357,7 @@ public final class TransferRiskAssessment {
         }
     }
 
-    private PreTransferAdvisoryService.Result assessWithinBudget(TransferActor actor, long source,
+    private PreTransferAdvisory.Result assessWithinBudget(TransferActor actor, long source,
             Destination destination, BigDecimal amount, long deadline, boolean includeClassifier,
             String purposeCategory, String draftId) {
         accounts.assertOwnership(source, actor.customerId(), actor.correlationId());
@@ -379,7 +380,7 @@ public final class TransferRiskAssessment {
         if (deadline - System.nanoTime() <= 0) return UNAVAILABLE;
         var activity = facts.activity();
         boolean sameCustomer = destinationAccount.customerId() == actor.customerId();
-        var context = new PreTransferAdvisoryService.Context(sameCustomer,
+        var context = new PreTransferAdvisory.Context(sameCustomer,
                 ageDays, activity == null ? null : activity.transfersToRecipient(),
                 activity == null ? null : activity.amountToRecipient(),
                 activity == null ? null : activity.incomingCount(),
@@ -389,7 +390,7 @@ public final class TransferRiskAssessment {
                 activity == null ? null : activity.customerAmount10m(),
                 activity == null ? null : activity.distinctRecipients10m(),
                 activity == null ? null : activity.historicalMaxCount10m());
-        var features = new PreTransferAdvisoryService.Features(amount, facts.medianAmount(),
+        var features = new PreTransferAdvisory.Features(amount, facts.medianAmount(),
                 facts.historyCount(), facts.recipientTransferCount(), context, purposeCategory);
         // The classifier gets only what is left of the advisory budget, less a tail reserved for
         // building and returning the answer. Without the reserve, an external call that burns the
@@ -409,8 +410,8 @@ public final class TransferRiskAssessment {
 
     private void recordTraceFailOpen(TransferActor actor, long sourceId, long destinationId, boolean sameCustomer,
             BigDecimal amount, String purposeCategory, String draftId, boolean includeClassifier,
-            PreTransferAdvisoryService.Features features, PreTransferAdvisoryService.Result result,
-            PreTransferAdvisoryService.TraceDetails trace, java.time.Instant now) {
+            PreTransferAdvisory.Features features, PreTransferAdvisory.Result result,
+            PreTransferAdvisory.TraceDetails trace, java.time.Instant now) {
         try {
             var featureMap = new LinkedHashMap<String, Object>();
             featureMap.put("historyCount", features.historyCount());
@@ -459,7 +460,7 @@ public final class TransferRiskAssessment {
                     amount,
                     "VND",
                     purposeCategory,
-                    PreTransferAdvisoryService.FEATURE_VERSION,
+                    PreTransferAdvisory.FEATURE_VERSION,
                     featureMap,
                     trace.ruleStatus().name(),
                     trace.ruleReasons().stream().map(Enum::name).toList(),

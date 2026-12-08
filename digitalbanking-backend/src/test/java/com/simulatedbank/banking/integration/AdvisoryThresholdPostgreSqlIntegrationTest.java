@@ -27,7 +27,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 /**
  * Proves the advisory threshold really is versioned in PostgreSQL, not just in Java.
  *
- * <p>Runs against a real PostgreSQL with the canonical migrations, so it also proves V27 applies
+ * <p>Runs against a real PostgreSQL with the canonical migrations, so it also proves V34 applies
  * cleanly and that the partial unique index enforces "at most one open-ended enabled version".
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)

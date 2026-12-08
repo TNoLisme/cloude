@@ -1,11 +1,10 @@
 package com.simulatedbank.banking.fraud.adapter.in;
 
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory;
 import com.simulatedbank.banking.common.config.ApiPage;
 import com.simulatedbank.banking.common.error.BankingBusinessException;
 import com.simulatedbank.banking.common.error.ErrorCode;
 import com.simulatedbank.banking.fraud.application.port.AdvisoryAssessmentQuery;
-import com.simulatedbank.banking.fraud.domain.AdvisoryClassifier;
-import com.simulatedbank.banking.fraud.domain.PreTransferAdvisoryService;
 import java.time.Clock;
 import java.time.Instant;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -33,8 +32,8 @@ public class AdvisoryAssessmentController {
 
     @GetMapping
     public ApiPage<AdvisoryAssessmentQuery.Summary> list(
-            @RequestParam(required = false) PreTransferAdvisoryService.Status status,
-            @RequestParam(required = false) AdvisoryClassifier.ClassifierStatus classifierStatus,
+            @RequestParam(required = false) PreTransferAdvisory.Status status,
+            @RequestParam(required = false) PreTransferAdvisory.ClassifierStatus classifierStatus,
             @RequestParam(required = false) String evaluationPhase,
             @RequestParam(required = false) Long customerId,
             @RequestParam(required = false) Long assessmentId,

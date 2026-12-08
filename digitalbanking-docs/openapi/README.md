@@ -2,7 +2,7 @@
 
 > **Dự án:** Digital Banking MVP
 > **Tệp:** `digital-banking-v1.yaml`
-> **Phiên bản hiện hành:** 1.8.0 — bản review bổ sung scenarios-v2 Rule + SystemOne và capability additive scenarios-v3 cho cảnh báo customer-wide; không thay nghiệm thu MVP
+> **Phiên bản hiện hành:** 1.8.0 — bản review bổ sung scenarios-v2 Rule + SystemOne và capability additive scenarios-v3 cho cảnh báo customer-wide trên nền contract audit 1.5.0; không thay nghiệm thu MVP
 > **Trạng thái:** Baseline backend bàn giao QA theo DEC-INT-020. Điều kiện cấu hình của từng phương thức Auth ghi bên dưới.
 > **Cập nhật:** 20/11/2026
 
@@ -117,6 +117,6 @@ Một hợp đồng canonical duy nhất ở YAML này; không tạo spec Identi
 
 Theo quyết định người phụ trách FE, v2 dùng SESSION_TOKEN/Path=/api/LOGIN_MFA, giữ v1. Tách version vì đây là thay đổi breaking; không sửa evidence/DDL cũ. Cookie header, DB purpose, coexistence và routing v2 phải được BE/Security/DB kiểm chứng trước tích hợp thật. Generated types v1/v2 tách riêng; api:check kiểm tra cả hai.
 
-## Bổ sung v1.4.0 ngày 05/12/2026
+## Bổ sung v1.5.0 — advisory trước chuyển tiền
 
 DEC-AI-03 và 07 §8.3.3 bổ sung purposeCategory tùy chọn trong create/advisory, trả trong receipt/history, includeClassifier boolean cho hai lượt kiểm tra và thêm ba reason advisory. Mục đích UNKNOWN giữ canonical hash legacy, mục đích khác được bind với OTP/key. Generated types được đồng bộ. [Phiếu run-08](../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md)

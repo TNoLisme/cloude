@@ -1,6 +1,6 @@
 package com.simulatedbank.banking.fraud.domain;
 
-import java.math.BigDecimal;
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -14,8 +14,7 @@ import java.util.OptionalDouble;
  * there is nothing to present as a fraud probability. A missing classifier never suppresses a rule
  * warning and is never turned into a zero score.
  */
-public final class PreTransferAdvisoryService {
-    public static final String FEATURE_VERSION = "internal-advisory-v2";
+public final class PreTransferAdvisoryService implements PreTransferAdvisory {
 
     private final PreTransferRuleScorer rules;
     private final AdvisoryClassifier classifier;
@@ -80,6 +79,7 @@ public final class PreTransferAdvisoryService {
         return assessDetailed(features, remaining, includeClassifier).result();
     }
 
+    @Override
     public DetailedResult assessDetailed(Features features, java.time.Duration remaining, boolean includeClassifier) {
         Objects.requireNonNull(features);
         Objects.requireNonNull(remaining);
@@ -93,7 +93,7 @@ public final class PreTransferAdvisoryService {
             int totalMs = elapsedMs(totalStart);
             var res = new Result(Status.UNAVAILABLE, OptionalDouble.empty(), List.of(), List.of());
             var trace = new TraceDetails(Status.UNAVAILABLE, List.of(), null,
-                    AdvisoryClassifier.ClassifierStatus.SKIPPED, null, null, null, null, null,
+                    ClassifierStatus.SKIPPED, null, null, null, null, null,
                     ruleMs, null, totalMs);
             return new DetailedResult(res, trace);
         }
@@ -109,10 +109,10 @@ public final class PreTransferAdvisoryService {
         AdvisoryClassifier.ClassifierOutcome outcome;
         if (!classifierAllowed) {
             outcome = new AdvisoryClassifier.ClassifierOutcome(
-                    AdvisoryClassifier.ClassifierStatus.DISABLED, OptionalDouble.empty(), null, null, null);
+                    ClassifierStatus.DISABLED, OptionalDouble.empty(), null, null, null);
         } else if (!includeClassifier || rule.status() == PreTransferRuleScorer.Status.INSUFFICIENT_HISTORY) {
             outcome = new AdvisoryClassifier.ClassifierOutcome(
-                    AdvisoryClassifier.ClassifierStatus.SKIPPED, OptionalDouble.empty(), null, null, null);
+                    ClassifierStatus.SKIPPED, OptionalDouble.empty(), null, null, null);
         } else {
             long clsStart = System.nanoTime();
             outcome = safeScoreWithOutcome(features, rule,
@@ -149,12 +149,55 @@ public final class PreTransferAdvisoryService {
         return new DetailedResult(result, trace);
     }
 
-    /** Cross-checks an already selected scenario; the classifier cannot invent or suppress a case. */
-    public DetailedResult crossCheck(Features features, Status ruleStatus, java.time.Duration remaining) {
-        return crossCheck(features, ruleStatus, List.of(), null, remaining);
+    /** Evaluates deterministic scenarios (C1-C5) using Fraud-owned policy rules. */
+    @Override
+    public java.util.Optional<ScenarioDecision> evaluateScenario(ScenarioFacts facts, ScenarioConfig config) {
+        Objects.requireNonNull(facts);
+        Objects.requireNonNull(config);
+        var policyConfig = new AdvisoryScenarioPolicy.Config(
+                config.minimumSourceCount(), config.sourceMultiplier(), config.minimumAmount(),
+                config.jumpMultiplier(), config.minimumJump(), config.recentWindow(),
+                config.burstCount(), config.burstSum(), config.burstWindow(),
+                config.baselineCount(), config.baselineDays(), config.pairMultiplier(),
+                config.rhythmMultiplier());
+        var pair = facts.pair() == null ? null : new AdvisoryScenarioPolicy.Pair(
+                facts.pair().complete(), facts.pair().recentCount(), facts.pair().recentSum(),
+                facts.pair().latestAge(), facts.pair().latestAmount(), facts.pair().baselineCount(),
+                facts.pair().baselineDays(), facts.pair().baselineMedian(), facts.pair().baselineMedianGap(),
+                facts.pair().burstPriorCount(), facts.pair().burstPriorSum());
+        var incoming = facts.incoming() == null ? null : new AdvisoryScenarioPolicy.Incoming(
+                facts.incoming().complete(), facts.incoming().matchingCount(),
+                facts.incoming().distinctCounterparty(), facts.incoming().senderSameCustomer(),
+                facts.incoming().destinationSameCustomer());
+        return new AdvisoryScenarioPolicy(policyConfig)
+                .evaluate(new AdvisoryScenarioPolicy.Facts(
+                        facts.amount(), facts.sourceMedian(), facts.sourceCount(),
+                        facts.recipientSampleCount(), facts.sameCustomer(), pair, incoming))
+                .map(decision -> new ScenarioDecision(
+                        Scenario.valueOf(decision.scenario().name()),
+                        decision.question() == null ? null : Question.valueOf(decision.question().name())));
     }
 
-    public DetailedResult crossCheck(Features features, Status ruleStatus, List<PreTransferRuleScorer.Reason> ruleReasons,
+    /** Cross-checks an already selected scenario; the classifier cannot invent or suppress a case. */
+    public DetailedResult crossCheck(Features features, Status ruleStatus, java.time.Duration remaining) {
+        return crossCheck(features, ruleStatus, List.of(), (AdvisoryClassifier.ScenarioContext) null, remaining);
+    }
+
+    @Override
+    public DetailedResult crossCheck(Features features, Status ruleStatus, List<Reason> ruleReasons,
+            ScenarioContext scenario, java.time.Duration remaining) {
+        var mapped = scenario == null ? null : new AdvisoryClassifier.ScenarioContext(
+                scenario.policyVersion(), scenario.caseCode(), scenario.pairRecentCount(),
+                scenario.pairRecentSum(), scenario.pairLatestAgeSeconds(), scenario.pairLatestAmount(),
+                scenario.pairBaselineCount(), scenario.pairBaselineDays(), scenario.pairBaselineMedian(),
+                scenario.pairBaselineMedianGapSeconds(), scenario.pairBurstPriorCount(),
+                scenario.pairBurstPriorSum(), scenario.pairComplete(), scenario.incomingComplete(),
+                scenario.incomingMatchingCount(), scenario.incomingDistinctCounterparty(),
+                scenario.incomingSenderSameCustomer());
+        return crossCheck(features, ruleStatus, ruleReasons, mapped, remaining);
+    }
+
+    public DetailedResult crossCheck(Features features, Status ruleStatus, List<Reason> ruleReasons,
             AdvisoryClassifier.ScenarioContext scenario, java.time.Duration remaining) {
         long start = System.nanoTime();
         var config = resolveClassifierConfig();
@@ -162,11 +205,11 @@ public final class PreTransferAdvisoryService {
         sources.add("RULE");
         AdvisoryClassifier.ClassifierOutcome outcome;
         if (config.isEmpty()) {
-            outcome = new AdvisoryClassifier.ClassifierOutcome(AdvisoryClassifier.ClassifierStatus.DISABLED,
+            outcome = new AdvisoryClassifier.ClassifierOutcome(ClassifierStatus.DISABLED,
                     OptionalDouble.empty(), null, null, null);
         } else if (features.medianAmount() == null || ruleStatus == Status.UNAVAILABLE
                 || ruleStatus == Status.INSUFFICIENT_HISTORY) {
-            outcome = new AdvisoryClassifier.ClassifierOutcome(AdvisoryClassifier.ClassifierStatus.SKIPPED,
+            outcome = new AdvisoryClassifier.ClassifierOutcome(ClassifierStatus.SKIPPED,
                     OptionalDouble.empty(), null, null, null);
         } else {
             outcome = safeScoreWithOutcome(features,
@@ -201,18 +244,18 @@ public final class PreTransferAdvisoryService {
             java.time.Duration remaining, List<String> sources) {
         if (remaining.isZero() || remaining.isNegative()) {
             return new AdvisoryClassifier.ClassifierOutcome(
-                    AdvisoryClassifier.ClassifierStatus.SKIPPED, OptionalDouble.empty(), null, null, null);
+                    ClassifierStatus.SKIPPED, OptionalDouble.empty(), null, null, null);
         }
         try {
             var outcome = Objects.requireNonNull(scenario == null
                     ? classifier.scoreWithOutcome(features, rule, remaining)
                     : classifier.scoreWithOutcome(features, rule, scenario, remaining));
-            if (outcome.status() == AdvisoryClassifier.ClassifierStatus.SUCCESS) {
+            if (outcome.status() == ClassifierStatus.SUCCESS) {
                 OptionalDouble score = outcome.score();
                 if (score.isEmpty() || !Double.isFinite(score.getAsDouble())
                         || score.getAsDouble() < 0 || score.getAsDouble() > 1) {
                     return new AdvisoryClassifier.ClassifierOutcome(
-                            AdvisoryClassifier.ClassifierStatus.INVALID_RESPONSE, OptionalDouble.empty(),
+                            ClassifierStatus.INVALID_RESPONSE, OptionalDouble.empty(),
                             outcome.model(), outcome.promptVersion(), outcome.httpStatus());
                 }
                 sources.add("SYSTEMONE");
@@ -220,74 +263,11 @@ public final class PreTransferAdvisoryService {
             return outcome;
         } catch (RuntimeException ignored) {
             return new AdvisoryClassifier.ClassifierOutcome(
-                    AdvisoryClassifier.ClassifierStatus.HTTP_ERROR, OptionalDouble.empty(), null, null, null);
+                    ClassifierStatus.HTTP_ERROR, OptionalDouble.empty(), null, null, null);
         }
     }
 
     private static int elapsedMs(long startNanos) {
         return (int) Math.max(0L, (System.nanoTime() - startNanos) / 1_000_000L);
     }
-
-    public record Features(BigDecimal amount, BigDecimal medianAmount, int historyCount,
-                           int recipientTransferCount, Context context, String purposeCategory) {
-        public Features(BigDecimal amount, BigDecimal medianAmount, int historyCount, int recipientTransferCount) {
-            this(amount, medianAmount, historyCount, recipientTransferCount, Context.unknown(), "UNKNOWN");
-        }
-
-        public Features {
-            Objects.requireNonNull(amount);
-            Objects.requireNonNull(context);
-            Objects.requireNonNull(purposeCategory);
-            if (amount.signum() <= 0 || historyCount < 0 || recipientTransferCount < 0
-                    || recipientTransferCount > historyCount
-                    || (medianAmount != null && medianAmount.signum() <= 0)) {
-                throw new IllegalArgumentException("Invalid advisory features");
-            }
-        }
-    }
-
-    /** Minimized bank-derived context. Null aggregates mean unknown, never zero activity. */
-    public record Context(Boolean sameCustomer, Long destinationAgeDays, Integer transfersToRecipient24h,
-                          BigDecimal amountToRecipient24h, Integer incomingCount24h,
-                          Integer distinctSenders24h, BigDecimal incomingAmount24h,
-                          Integer customerCount10m, BigDecimal customerAmount10m, Integer distinctRecipients10m,
-                          Integer historicalMaxCount10m) {
-        public Context {
-            if ((destinationAgeDays != null && destinationAgeDays < 0)
-                    || (transfersToRecipient24h != null && transfersToRecipient24h < 0)
-                    || (incomingCount24h != null && incomingCount24h < 0)
-                    || (distinctSenders24h != null && distinctSenders24h < 0)
-                    || (amountToRecipient24h != null && amountToRecipient24h.signum() < 0)
-                    || (incomingAmount24h != null && incomingAmount24h.signum() < 0)
-                    || (transfersToRecipient24h != null && amountToRecipient24h == null)
-                    || (customerCount10m != null && (customerCount10m < 0 || customerAmount10m == null
-                        || customerAmount10m.signum() < 0 || historicalMaxCount10m == null
-                        || historicalMaxCount10m < 0))
-                    || (distinctRecipients10m != null && distinctRecipients10m < 0)) {
-                throw new IllegalArgumentException("Invalid advisory context");
-            }
-        }
-
-        public static Context unknown() {
-            return new Context(null, null, null, null, null, null, null, null, null, null, null);
-        }
-    }
-
-    public enum Status { WARNING, NO_WARNING, INSUFFICIENT_HISTORY, UNAVAILABLE }
-    public record Result(Status status, OptionalDouble systemOneScore, List<String> sources,
-                         List<PreTransferRuleScorer.Reason> reasons) { }
-    public record TraceDetails(
-            Status ruleStatus,
-            List<PreTransferRuleScorer.Reason> ruleReasons,
-            com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.RulePolicy rulePolicy,
-            AdvisoryClassifier.ClassifierStatus classifierStatus,
-            String classifierModel,
-            String promptVersion,
-            Integer classifierConfigVersion,
-            Double classifierThreshold,
-            Integer classifierHttpStatus,
-            int ruleDurationMs,
-            Integer classifierDurationMs,
-            int totalDurationMs) { }
-    public record DetailedResult(Result result, TraceDetails trace) { }
 }

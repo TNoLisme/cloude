@@ -247,19 +247,6 @@ Backend `.env` local/ignored của project banking-qa-m5 phải có `APP_CORS_AL
 3. Đặt giới hạn 1 với bộ lọc khớp ít nhất hai bản ghi để kiểm hướng dẫn 413. Mở lại bằng `qa-admin` để kiểm nút xuất không xuất hiện. Nếu BE trả 429, chờ đến mốc hiển thị theo `Retry-After` rồi thử lại.
 4. Từ thư mục backend, `node scripts/qa-m6-audit-export.mjs <reference-QA>` kiểm CSV/JSONL, hash C2, 413/400 và Admin 403 qua API. Mỗi lần chạy dùng hạn mức xuất của user QA. [Phiếu M6 run-02](../evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md).
 
-## QA rule và SystemOne theo DEC-AI-03
-
-Mở http://127.0.0.1:5184/login, dùng qa-sender và fixture mật khẩu/OTP của môi trường local. Chọn tài khoản nguồn đuôi 0011, đích 000000000014, số tiền 350000.00 và mục đích tùy chọn. Review hiện cảnh báo rule trước lượt bổ sung SystemOne. Muốn xem bỏ cảnh báo, sửa amount thành 150000.00, quan sát kết quả rule và lượt SystemOne bổ sung. Chuyển hoàn tất tới đích này khiến nó thành đích quen cho lượt sau. Mục đích của giao dịch đã tạo được xem ở lịch sử/chi tiết.
-
-Stack run-08 dùng advisory-v2-postgres tại 25542, advisory-v2-sms tại 28181 và backend 28180. Config QA vẫn ở build/advisory-llm/local-qa để dùng lại fixture. Key SystemOne lấy từ backend/.env đã gitignore. Tên thư mục là dấu vết của lần thử trước. [Phiếu run-08](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md)
-
-### Truy vết Advisory cho Admin/Staff (`/staff/advisory`)
-
-1. Sau khi `qa-sender` mở màn xem lại giao dịch (hoặc xác nhận một giao dịch và bỏ dở/sửa một nháp khác), đăng xuất và đăng nhập `qa-admin` (OTP từ SMS QA `0900000021` hoặc user admin QA tương ứng).
-2. Mở `/staff/advisory` (menu **Truy vết advisory**, tách biệt với **Cờ rủi ro**).
-3. Lọc theo `assessmentId`, `draftId`, `customerId`, `status`, `classifierStatus`, `evaluationPhase`, `correlationId`, `transferReference` hoặc khoảng thời gian UTC.
-4. Chọn một bản ghi để đối chiếu hai lượt `RULE_ONLY` và `COMBINED` cùng `draftId`, snapshot ngưỡng/policy/model/prompt, mục đích tự khai (`SELF_DECLARED`), thời gian xử lý vs thời điểm đánh giá, lý do kết luận và liên kết giao dịch (nếu nháp đã xác nhận thành công).
-
 ## GO-LIVE security dependencies — 05/12/2026
 
 React Router DOM7.18.5 là pin runtime hiện hành thay7.6.2, cùng React Router7.18.5; Node22/pnpm10 giữ nguyên. Native production audit và full frontend6 gate279/279 đạt sau cập nhật. Nguồn upstream: [release notes](https://github.com/remix-run/react-router/releases/tag/react-router%407.18.5). Lockfile được pnpm sinh, không sửa tay; full browser/contract trên bản cuối ở evidence GO-LIVE. Các cập nhật toolchain khác được ghi trong commit/evidence tương ứng, không coi production audit là audit toàn dev graph.
@@ -272,3 +259,15 @@ TypeScript-ESLint8.74.0 thay8.72.2, giữ TypeScript5.8/Node22/ESLint10 trong pe
 
 
 ws8.23.0 thay8.22.2 trong dải dependency jsdom; pnpm cập nhật lockfile, không thêm ws trực tiếp hoặc override. Native audit toàn graph442 dependency đạt0 advisory; full6 gate282/282 sau bổ sung CCCD (frontend-national-id-01). Production audit trước đó0 được kiểm lại trên bản freeze cuối.
+## QA rule và SystemOne theo DEC-AI-03
+
+Mở http://127.0.0.1:5184/login, dùng qa-sender và fixture mật khẩu/OTP của môi trường local. Chọn tài khoản nguồn đuôi 0011, đích 000000000014, số tiền 350000.00 và mục đích tùy chọn. Review hiện cảnh báo rule trước lượt bổ sung SystemOne. Muốn xem bỏ cảnh báo, sửa amount thành 150000.00, quan sát kết quả rule và lượt SystemOne bổ sung. Chuyển hoàn tất tới đích này khiến nó thành đích quen cho lượt sau. Mục đích của giao dịch đã tạo được xem ở lịch sử/chi tiết.
+
+Stack run-08 dùng advisory-v2-postgres tại 25542, advisory-v2-sms tại 28181 và backend 28180. Config QA vẫn ở build/advisory-llm/local-qa để dùng lại fixture. Key SystemOne lấy từ backend/.env đã gitignore. Tên thư mục là dấu vết của lần thử trước. [Phiếu run-08](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md)
+
+### Truy vết Advisory cho Admin/Staff (`/staff/advisory`)
+
+1. Sau khi `qa-sender` mở màn xem lại giao dịch (hoặc xác nhận một giao dịch và bỏ dở/sửa một nháp khác), đăng xuất và đăng nhập `qa-admin` (OTP từ SMS QA `0900000021` hoặc user admin QA tương ứng).
+2. Mở `/staff/advisory` (menu **Truy vết advisory**, tách biệt với **Cờ rủi ro**).
+3. Lọc theo `assessmentId`, `draftId`, `customerId`, `status`, `classifierStatus`, `evaluationPhase`, `correlationId`, `transferReference` hoặc khoảng thời gian UTC.
+4. Chọn một bản ghi để đối chiếu hai lượt `RULE_ONLY` và `COMBINED` cùng `draftId`, snapshot ngưỡng/policy/model/prompt, mục đích tự khai (`SELF_DECLARED`), thời gian xử lý vs thời điểm đánh giá, lý do kết luận và liên kết giao dịch (nếu nháp đã xác nhận thành công).

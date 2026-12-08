@@ -1,5 +1,7 @@
 package com.simulatedbank.banking.fraud.domain;
 
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory;
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory.ClassifierStatus;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -58,7 +60,7 @@ class AdvisoryAssessmentTraceUnitTest {
         var service = new PreTransferAdvisoryService(defaultRules(), AdvisoryClassifier.disabled(), configSupplier, true);
         var pass1 = service.assessDetailed(warningFeatures(), Duration.ofSeconds(2), false);
         assertThat(pass1.result().status()).isEqualTo(PreTransferAdvisoryService.Status.WARNING);
-        assertThat(pass1.trace().classifierStatus()).isEqualTo(AdvisoryClassifier.ClassifierStatus.SKIPPED);
+        assertThat(pass1.trace().classifierStatus()).isEqualTo(PreTransferAdvisory.ClassifierStatus.SKIPPED);
         assertThat(pass1.result().systemOneScore()).isEmpty();
         assertThat(pass1.trace().rulePolicy().version()).isEqualTo(1);
         assertThat(pass1.trace().classifierConfigVersion()).isEqualTo(2);
@@ -69,7 +71,7 @@ class AdvisoryAssessmentTraceUnitTest {
                 Optional::empty, true);
         var disabled = disabledService.assessDetailed(benignFeatures(), Duration.ofSeconds(2), true);
         assertThat(disabled.result().status()).isEqualTo(PreTransferAdvisoryService.Status.NO_WARNING);
-        assertThat(disabled.trace().classifierStatus()).isEqualTo(AdvisoryClassifier.ClassifierStatus.DISABLED);
+        assertThat(disabled.trace().classifierStatus()).isEqualTo(PreTransferAdvisory.ClassifierStatus.DISABLED);
 
         // Classifier timeout preserves rule warning and returns empty score (never 0)
         AdvisoryClassifier timeoutClassifier = new AdvisoryClassifier() {
@@ -82,7 +84,7 @@ class AdvisoryAssessmentTraceUnitTest {
         var timeoutRes = timeoutService.assessDetailed(warningFeatures(), Duration.ofSeconds(2), true);
         assertThat(timeoutRes.result().status()).isEqualTo(PreTransferAdvisoryService.Status.WARNING);
         assertThat(timeoutRes.result().systemOneScore()).isEmpty();
-        assertThat(timeoutRes.trace().classifierStatus()).isEqualTo(AdvisoryClassifier.ClassifierStatus.TIMEOUT);
+        assertThat(timeoutRes.trace().classifierStatus()).isEqualTo(PreTransferAdvisory.ClassifierStatus.TIMEOUT);
     }
 
     @Test
@@ -122,26 +124,26 @@ class AdvisoryAssessmentTraceUnitTest {
             var okClient = new SystemOneAdvisoryClient(mapper, URI.create("http://127.0.0.1:" + port + "/ok"),
                     "key", "clef-omni", Duration.ofSeconds(2));
             var ok = okClient.scoreWithOutcome(benignFeatures(), rule, Duration.ofSeconds(2));
-            assertThat(ok.status()).isEqualTo(AdvisoryClassifier.ClassifierStatus.SUCCESS);
+            assertThat(ok.status()).isEqualTo(PreTransferAdvisory.ClassifierStatus.SUCCESS);
             assertThat(ok.score()).hasValue(0.8123);
 
             var errClient = new SystemOneAdvisoryClient(mapper, URI.create("http://127.0.0.1:" + port + "/err"),
                     "key", "clef-omni", Duration.ofSeconds(2));
             var err = errClient.scoreWithOutcome(benignFeatures(), rule, Duration.ofSeconds(2));
-            assertThat(err.status()).isEqualTo(AdvisoryClassifier.ClassifierStatus.HTTP_ERROR);
+            assertThat(err.status()).isEqualTo(PreTransferAdvisory.ClassifierStatus.HTTP_ERROR);
             assertThat(err.httpStatus()).isEqualTo(502);
             assertThat(err.score()).isEmpty();
 
             var invalidClient = new SystemOneAdvisoryClient(mapper, URI.create("http://127.0.0.1:" + port + "/invalid"),
                     "key", "clef-omni", Duration.ofSeconds(2));
             var invalid = invalidClient.scoreWithOutcome(benignFeatures(), rule, Duration.ofSeconds(2));
-            assertThat(invalid.status()).isEqualTo(AdvisoryClassifier.ClassifierStatus.INVALID_RESPONSE);
+            assertThat(invalid.status()).isEqualTo(PreTransferAdvisory.ClassifierStatus.INVALID_RESPONSE);
             assertThat(invalid.score()).isEmpty();
 
             var slowClient = new SystemOneAdvisoryClient(mapper, URI.create("http://127.0.0.1:" + port + "/slow"),
                     "key", "clef-omni", Duration.ofMillis(100));
             var slow = slowClient.scoreWithOutcome(benignFeatures(), rule, Duration.ofMillis(100));
-            assertThat(slow.status()).isEqualTo(AdvisoryClassifier.ClassifierStatus.TIMEOUT);
+            assertThat(slow.status()).isEqualTo(PreTransferAdvisory.ClassifierStatus.TIMEOUT);
             assertThat(slow.score()).isEmpty();
         } finally {
             server.stop(0);

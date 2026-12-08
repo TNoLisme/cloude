@@ -41,8 +41,7 @@ public class TransferCreateIntegrationConfiguration {
             TransferLimits limits, TransferLimitAdapter limitAdapter, TransferPersistence persistence,
             StepUpChallengePort identity, TransferAuditAdapter audit, PlatformTransactionManager transactions,
             TransferTelemetry telemetry, PostCommitSettlement settlement, ZoneId businessZoneId,
-            AppProperties properties, ObjectMapper objectMapper, JcsCanonicalizer canonicalizer,
-            org.springframework.beans.factory.ObjectProvider<com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort> advisoryTrace) {
+            AppProperties properties, ObjectMapper objectMapper, JcsCanonicalizer canonicalizer) {
         var challenges = new TransferIdentityAdapter(identity);
         var thresholds = properties.security().stepUp();
         var single = thresholds.singleAmountVnd().stripTrailingZeros();
@@ -51,7 +50,7 @@ public class TransferCreateIntegrationConfiguration {
         var policy = new TransferLimits.StepUpPolicy("amount-v1:" + single + ":" + daily, single, daily);
         var adapter = new TransferCreateAdapters(accounts, customers, limits, limitAdapter, persistence, challenges,
                 audit, transactions, telemetry, settlement, businessZoneId, properties.transfer().idempotencyTtlHours(),
-                policy, advisoryTrace.getIfAvailable(() -> com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort.NO_OP));
+                policy);
         var preflight = new TransferPreflightCandidate(adapter,
                 new TransferRequestHash(objectMapper, canonicalizer), telemetry);
         return new TransferCreateOrchestrator(preflight, challenges);

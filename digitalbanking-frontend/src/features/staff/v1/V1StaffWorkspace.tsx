@@ -1145,8 +1145,8 @@ export function V1StaffWorkspace({
       ["OPERATIONS", "ADMIN", "AUDITOR"].includes(role),
     );
   const mayAudit = mayFraud;
-  const mayAdvisory = canReadAdvisoryAssessments(user);
   const mayProposeRole = canManageRoles(user);
+  const mayAdvisory = canReadAdvisoryAssessments(user);
   const section = location.pathname.startsWith("/staff/customers")
     ? "customers"
     : /^\/staff\/accounts(?:\/|$)/.test(location.pathname)
@@ -1159,7 +1159,7 @@ export function V1StaffWorkspace({
             ? "approvals"
             : location.pathname === "/staff/risk"
               ? "risk"
-              : location.pathname.startsWith("/staff/advisory")
+              : /^\/staff\/advisory(?:\/|$)/.test(location.pathname)
                 ? "advisory"
                 : location.pathname.startsWith("/staff/audit")
                   ? "audit"
@@ -1181,10 +1181,10 @@ export function V1StaffWorkspace({
           {mayProposeRole && (
             <NavLink to="/staff/roles">Quản trị vai trò</NavLink>
           )}
+          {mayFraud && <NavLink to="/staff/risk">Cờ rủi ro</NavLink>}
           {mayAdvisory && (
             <NavLink to="/staff/advisory">Truy vết advisory</NavLink>
           )}
-          {mayFraud && <NavLink to="/staff/risk">Cờ rủi ro</NavLink>}
           {mayAudit && <NavLink to="/staff/audit">Nhật ký kiểm toán</NavLink>}
         </nav>
       </aside>

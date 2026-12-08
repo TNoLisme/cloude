@@ -5,6 +5,7 @@ import static org.mockito.Mockito.mock;
 
 import com.simulatedbank.banking.account.api.AccountQuery;
 import com.simulatedbank.banking.common.config.AppProperties;
+import com.simulatedbank.banking.fraud.config.FraudAdvisoryConfiguration;
 import com.simulatedbank.banking.fraud.domain.PreTransferRuleScorer;
 import com.simulatedbank.banking.transfer.application.TransactionHistory;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -17,7 +18,7 @@ import org.springframework.context.annotation.Configuration;
 /** Proves the advisory bean graph exists only when the feature flag is explicitly enabled. */
 class TransferAdvisoryConfigurationTest {
     private final ApplicationContextRunner runner = new ApplicationContextRunner()
-            .withUserConfiguration(Properties.class, TransferAdvisoryConfiguration.class)
+            .withUserConfiguration(Properties.class, TransferAdvisoryConfiguration.class, FraudAdvisoryConfiguration.class)
             .withBean(AccountQuery.class, () -> mock(AccountQuery.class))
             .withBean(TransactionHistory.class, () -> mock(TransactionHistory.class))
             .withBean(ObjectMapper.class, ObjectMapper::new)

@@ -47,6 +47,19 @@ public class JdbcAdvisoryAssessmentRepository
     private static final Logger LOG = LoggerFactory.getLogger(JdbcAdvisoryAssessmentRepository.class);
     private static final int DEFAULT_QUEUE_CAPACITY = 256;
 
+    private static final String ASSESSMENT_FROM = """
+            FROM banking.advisory_assessment a
+            LEFT JOIN LATERAL (
+                SELECT CASE WHEN count(*) = 1 THEN min(t.reference_no) END AS transfer_reference
+                FROM banking.transfer_advisory_reference t
+                WHERE t.customer_id = a.customer_id AND t.draft_id = a.draft_id
+                  AND t.source_account_id = a.source_account_id
+                  AND t.destination_account_id = a.destination_account_id
+                  AND t.amount = a.amount AND t.currency = a.currency
+                  AND t.purpose_category = a.purpose_category
+            ) linked ON a.transfer_reference IS NULL
+            """;
+
     private static final String SUMMARY_SELECT = """
             SELECT a.assessment_id, a.draft_id, a.evaluation_phase, a.customer_id,
                    a.source_account_id, src.account_no_last4 AS source_last4,
@@ -55,8 +68,9 @@ public class JdbcAdvisoryAssessmentRepository
                    a.final_status, a.rule_status, a.rule_reasons::text AS rule_reasons,
                    a.classifier_status, a.classifier_score,
                    a.contributing_sources::text AS contributing_sources,
-                   a.total_duration_ms, a.assessed_at, a.correlation_id, a.transfer_reference
-            FROM banking.advisory_assessment a
+                   a.total_duration_ms, a.assessed_at, a.correlation_id,
+                   COALESCE(a.transfer_reference, linked.transfer_reference) AS transfer_reference
+            """ + ASSESSMENT_FROM + """
             JOIN banking.account src ON src.account_id = a.source_account_id
             LEFT JOIN banking.account dst ON dst.account_id = a.destination_account_id
             """;
@@ -69,14 +83,15 @@ public class JdbcAdvisoryAssessmentRepository
                    a.final_status, a.rule_status, a.rule_reasons::text AS rule_reasons,
                    a.classifier_status, a.classifier_score,
                    a.contributing_sources::text AS contributing_sources,
-                   a.total_duration_ms, a.assessed_at, a.correlation_id, a.transfer_reference,
+                   a.total_duration_ms, a.assessed_at, a.correlation_id,
+                   COALESCE(a.transfer_reference, linked.transfer_reference) AS transfer_reference,
                    a.actor_user_id, a.request_id, a.destination_same_customer,
                    a.feature_version, a.feature_snapshot::text AS feature_snapshot,
                    a.rule_policy_version, a.rule_policy_snapshot::text AS rule_policy_snapshot,
                    a.classifier_model, a.prompt_version, a.classifier_config_version,
                    a.classifier_threshold, a.classifier_http_status,
                    a.rule_duration_ms, a.classifier_duration_ms
-            FROM banking.advisory_assessment a
+            """ + ASSESSMENT_FROM + """
             JOIN banking.account src ON src.account_id = a.source_account_id
             LEFT JOIN banking.account dst ON dst.account_id = a.destination_account_id
             """;
@@ -164,7 +179,6 @@ public class JdbcAdvisoryAssessmentRepository
     }
 
     void insertRecord(TraceRecord record) {
-        lockDraft(record.customerId(), record.draftId());
         String featureJson = writeJson(record.featureSnapshot());
         String reasonsJson = writeJson(record.ruleReasons());
         String policyJson = record.rulePolicySnapshot() == null ? null : writeJson(record.rulePolicySnapshot());
@@ -225,60 +239,6 @@ public class JdbcAdvisoryAssessmentRepository
                     :finalStatus, CAST(:contributingSources AS jsonb), :correlationId, :requestId, :assessedAt
                 )
                 """, params);
-        applyStoredLink(record.customerId(), record.draftId());
-    }
-
-    @Override
-    public void linkTransfer(TransferLinkCommand command) {
-        if (command == null || command.draftId() == null || command.draftId().isBlank()) return;
-        enqueue("TRANSFER_LINK", command.transferReference(), () -> {
-            lockDraft(command.customerId(), command.draftId());
-            jdbc.update("""
-                    INSERT INTO banking.advisory_transfer_link
-                        (customer_id, draft_id, source_account_id, destination_account_id, amount,
-                         currency, purpose_category, transfer_id, transfer_reference)
-                    SELECT :customerId, :draftId, :sourceAccountId, :destinationAccountId, :amount,
-                           :currency, :purposeCategory, :transferId, :transferReference
-                    FROM banking.transfer_advisory_link_context t
-                    WHERE t.transfer_id = :transferId AND t.reference_no = :transferReference
-                      AND t.customer_id = :customerId AND t.source_account_id = :sourceAccountId
-                      AND t.destination_account_id = :destinationAccountId AND t.amount = :amount
-                      AND t.currency = :currency AND t.purpose_category = :purposeCategory
-                    ON CONFLICT DO NOTHING
-                    """, new MapSqlParameterSource()
-                    .addValue("transferId", command.transferId())
-                    .addValue("transferReference", command.transferReference())
-                    .addValue("customerId", command.customerId())
-                    .addValue("draftId", command.draftId())
-                    .addValue("sourceAccountId", command.sourceAccountId())
-                    .addValue("destinationAccountId", command.destinationAccountId())
-                    .addValue("amount", command.amount())
-                    .addValue("currency", command.currency())
-                    .addValue("purposeCategory", command.purposeCategory()));
-            applyStoredLink(command.customerId(), command.draftId());
-        });
-    }
-
-    private void lockDraft(long customerId, String draftId) {
-        if (writeTx == null) return;
-        jdbc.getJdbcTemplate().execute("SET LOCAL statement_timeout = '1500ms'");
-        jdbc.getJdbcTemplate().execute("SET LOCAL lock_timeout = '250ms'");
-        jdbc.queryForObject("SELECT pg_advisory_xact_lock(hashtextextended(:binding, 0))",
-                Map.of("binding", customerId + ":" + draftId), Object.class);
-    }
-
-    private void applyStoredLink(long customerId, String draftId) {
-        jdbc.update("""
-                UPDATE banking.advisory_assessment a
-                SET transfer_id = l.transfer_id, transfer_reference = l.transfer_reference
-                FROM banking.advisory_transfer_link l
-                WHERE a.customer_id = :customerId AND a.draft_id = :draftId
-                  AND l.customer_id = a.customer_id AND l.draft_id = a.draft_id
-                  AND l.source_account_id = a.source_account_id
-                  AND l.destination_account_id = a.destination_account_id
-                  AND l.amount = a.amount AND l.currency = a.currency
-                  AND l.purpose_category = a.purpose_category AND a.transfer_id IS NULL
-                """, Map.of("customerId", customerId, "draftId", draftId));
     }
 
     public boolean awaitIdle(Duration timeout) {
@@ -319,7 +279,8 @@ public class JdbcAdvisoryAssessmentRepository
             add(conditions, params, "a.assessment_id", "assessmentId", filter.assessmentId());
             add(conditions, params, "a.draft_id", "draftId", filter.draftId());
             add(conditions, params, "a.correlation_id", "correlationId", filter.correlationId());
-            add(conditions, params, "a.transfer_reference", "transferReference", filter.transferReference());
+            add(conditions, params, "COALESCE(a.transfer_reference, linked.transfer_reference)",
+                    "transferReference", filter.transferReference());
         }
         String order = switch (sort) {
             case "assessedAt,asc" -> "a.assessed_at ASC, a.assessment_id ASC";
@@ -327,7 +288,7 @@ public class JdbcAdvisoryAssessmentRepository
             default -> throw new BankingBusinessException(ErrorCode.VALIDATION_ERROR);
         };
         long total = Objects.requireNonNull(jdbc.queryForObject(
-                "SELECT count(*) FROM banking.advisory_assessment a" + conditions, params, Long.class));
+                "SELECT count(*) " + ASSESSMENT_FROM + conditions, params, Long.class));
         var items = jdbc.query(SUMMARY_SELECT + conditions + " ORDER BY " + order + " LIMIT :limit OFFSET :offset",
                 params, this::mapSummary);
         return ApiPage.of(items, total, window);

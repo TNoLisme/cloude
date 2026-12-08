@@ -5,23 +5,13 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Public Fraud API for recording pre-transfer advisory traces and deterministically binding them
- * to a confirmed transfer. Always fail-open for customer-facing paths.
- */
+/** Fraud-owned asynchronous writer for advisory traces. */
+@FunctionalInterface
 public interface AdvisoryAssessmentTracePort {
 
-    AdvisoryAssessmentTracePort NO_OP = new AdvisoryAssessmentTracePort() {
-        @Override
-        public void recordAsync(TraceRecord record) { }
-
-        @Override
-        public void linkTransfer(TransferLinkCommand command) { }
-    };
+    AdvisoryAssessmentTracePort NO_OP = record -> { };
 
     void recordAsync(TraceRecord record);
-
-    void linkTransfer(TransferLinkCommand command);
 
     record TraceRecord(
             String draftId,
@@ -55,15 +45,4 @@ public interface AdvisoryAssessmentTracePort {
             String correlationId,
             String requestId,
             Instant assessedAt) { }
-
-    record TransferLinkCommand(
-            long customerId,
-            String draftId,
-            long sourceAccountId,
-            long destinationAccountId,
-            BigDecimal amount,
-            String currency,
-            String purposeCategory,
-            long transferId,
-            String transferReference) { }
 }

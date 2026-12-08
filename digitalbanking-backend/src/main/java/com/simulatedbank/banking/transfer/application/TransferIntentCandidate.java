@@ -156,10 +156,11 @@ public final class TransferIntentCandidate {
 
     public record Command(TransferIdentity identity, TransferAmount amount, String description,
                           String correlationId, String idempotencyKey, String requestHash, UUID verifiedChallengeRef,
-                          String purposeCategory) {
+                          String purposeCategory, String advisoryDraftId) {
         public Command(TransferIdentity identity, TransferAmount amount, String description, String correlationId,
                        String idempotencyKey, String requestHash, UUID verifiedChallengeRef) {
-            this(identity, amount, description, correlationId, idempotencyKey, requestHash, verifiedChallengeRef, "UNKNOWN");
+            this(identity, amount, description, correlationId, idempotencyKey, requestHash, verifiedChallengeRef,
+                    "UNKNOWN", null);
         }
 
         public Command {

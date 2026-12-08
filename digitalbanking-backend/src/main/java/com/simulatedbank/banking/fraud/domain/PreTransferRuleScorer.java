@@ -1,5 +1,6 @@
 package com.simulatedbank.banking.fraud.domain;
 
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory.Reason;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -80,8 +81,6 @@ public final class PreTransferRuleScorer {
     }
 
     public enum Status { WARNING, NO_WARNING, INSUFFICIENT_HISTORY }
-    public enum Reason { NEW_RECIPIENT, AMOUNT_ABOVE_BASELINE, RECIPIENT_CUMULATIVE_AMOUNT,
-        RECIPIENT_HIGH_FREQUENCY, UNUSUAL_TRANSFER_BURST }
     public record Result(Status status, List<Reason> reasons) { }
     public record DetailedResult(Result result, RulePolicy policy) { }
 }

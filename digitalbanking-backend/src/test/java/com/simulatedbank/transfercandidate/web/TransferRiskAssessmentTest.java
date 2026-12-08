@@ -14,6 +14,7 @@ import static org.mockito.Mockito.when;
 
 import com.simulatedbank.banking.account.api.AccountQuery;
 import com.simulatedbank.banking.common.error.BankingBusinessException;
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory;
 import com.simulatedbank.banking.fraud.domain.PreTransferAdvisoryService;
 import com.simulatedbank.banking.fraud.domain.PreTransferRuleScorer;
 import com.simulatedbank.banking.transfer.application.TransactionHistory;
@@ -116,7 +117,7 @@ class TransferRiskAssessmentTest {
                 0, 0, null, null, 1, new BigDecimal("100000"), true, 0, null, null);
         when(history.advisoryScenarioFacts(anyLong(), anyLong(), anyLong(), any(), any(), any(), any(), any(), any(), any()))
                 .thenReturn(Optional.of(facts));
-        var config = new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(
+        var config = new PreTransferAdvisory.ScenarioConfig(
                 5, new BigDecimal("3"), new BigDecimal("1000000"), new BigDecimal("3"),
                 new BigDecimal("500000"), java.time.Duration.ofHours(24), 3, new BigDecimal("3000000"),
                 java.time.Duration.ofMinutes(30), 3, 2, new BigDecimal("3"), new BigDecimal("2"));
@@ -144,7 +145,7 @@ class TransferRiskAssessmentTest {
         var trace = mock(com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort.class);
         when(accounts.findAccount(20L)).thenReturn(Optional.of(new AccountQuery.AccountSnapshot(
                 20L, 3L, AccountQuery.Status.ACTIVE, "VND", "**** **** 1234", "1234")));
-        var config = new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(
+        var config = new PreTransferAdvisory.ScenarioConfig(
                 5, new BigDecimal("3"), new BigDecimal("1000000"), new BigDecimal("3"),
                 new BigDecimal("500000"), java.time.Duration.ofHours(24), 3, new BigDecimal("3000000"),
                 java.time.Duration.ofMinutes(30), 3, 2, new BigDecimal("3"), new BigDecimal("2"));

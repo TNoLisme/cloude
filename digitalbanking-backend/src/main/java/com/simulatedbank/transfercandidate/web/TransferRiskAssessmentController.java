@@ -8,8 +8,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.simulatedbank.banking.common.error.BankingBusinessException;
 import com.simulatedbank.banking.common.error.ErrorCode;
-import com.simulatedbank.banking.fraud.domain.PreTransferAdvisoryService;
-import com.simulatedbank.banking.fraud.domain.PreTransferRuleScorer;
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory;
 import com.simulatedbank.banking.transfer.application.TransferActor;
 import com.simulatedbank.banking.transfer.application.TransferRequestHash.Destination;
 import com.simulatedbank.banking.transfer.application.TransferRequestHash.DestinationType;
@@ -52,10 +51,10 @@ public class TransferRiskAssessmentController {
     private final TransferRiskAssessment assessment;
     private final int maxBodyBytes;
     private boolean scenarioEnabled;
-    private com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config scenarioConfig;
+    private PreTransferAdvisory.ScenarioConfig scenarioConfig;
 
     public void setScenarioEnabled(boolean enabled) { this.scenarioEnabled = enabled; }
-    public void setScenarioConfig(com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config config) {
+    public void setScenarioConfig(PreTransferAdvisory.ScenarioConfig config) {
         this.scenarioConfig = java.util.Objects.requireNonNull(config);
     }
 
@@ -132,8 +131,8 @@ public class TransferRiskAssessmentController {
      * {@code NEW_RECIPIENT} is repeated as {@code INSUFFICIENT_HISTORY} context only when the rule
      * itself reported a short history; the two states stay distinct in {@code status}.
      */
-    static List<String> reasonCodes(PreTransferAdvisoryService.Result result) {
-        return result.reasons().stream().map(PreTransferRuleScorer.Reason::name).toList();
+    static List<String> reasonCodes(PreTransferAdvisory.Result result) {
+        return result.reasons().stream().map(PreTransferAdvisory.Reason::name).toList();
     }
 
     private Draft parse(byte[] body) {

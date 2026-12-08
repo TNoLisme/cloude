@@ -314,13 +314,6 @@ FE-06-02 và GAP-11 có báo cáo Chrome/API QA, MSW tắt. Checklist 3 Pass, 3 
 
 Đã chuẩn bị project riêng `banking-qa-vp01` trên `audit-E2E@bdee2c9`: Node22.14.0/pnpm10.34.9, Java21, PostgreSQL16/V26; FE API mode5181, MSW tắt. `pnpm check` exit0, 43 file/252 test; HTTP smoke 6 actor đạt; Chromium login→OTP→accounts→reload đạt và 6 correlation/request ID khớp log BE. Chỉ kiểm chuẩn bị QA, không đóng FE-01/02, các GAP/review đang mở hay D1–D5. Policy Fraud/Limit mới vẫn cần triển khai riêng. [Phiếu VP-01](../../integration-e2e-audit/evidence/VP-01/2026-12-03-184921-bdee2c9/run.md), [hướng dẫn tái lập](<../../integration-e2e-audit/vu phuong/qa/README.md>).
 
-Rà soát 05/12/2026 theo yêu cầu người điều hành xác nhận source advisory đã có SystemOne runtime, kết hợp OR với rule, bảng ngưỡng V27. Dòng tiến độ trên phản ánh run-06, cần đối chiếu bổ sung [run-07](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-07.md). Lượt này chạy 64 test backend đạt, bao gồm PostgreSQL và migration. Đề xuất BE-AI-02 còn mâu thuẫn về cùng chủ, mức cảnh báo và độ tin cậy mục đích tự khai. Dữ liệu bên nhận, purpose và velocity 24h chưa triển khai. Hosted SystemOne/browser/load chưa được chạy lại trong lượt rà soát.
-
-DEC-AI-03 ngày 05/12/2026 triển khai rule và SystemOne với aggregate hai phía, purpose lưu cùng transfer/history, policy version V30 và hai lượt advisory để hiện rule sớm. Bộ rule khởi điểm chuỗi 10 phút được người điều hành duyệt trong chat. [Phiếu run-08](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md) ghi kết quả kiểm chứng và các mốc nghiệm thu còn mở.
-
-## Hồ sơ review advisory mới nhất — 05/12/2026
-
-[Run-10](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-10.md) đối chiếu source và hoàn thiện docs-common/backend. Nguồn hiện hành [design/06](../../docs-common/design/06.%20transfer-advisory.md) và [BE-AI-03 verification](../../docs-backend/modules/fraud/BE-AI-03-verification-report.md). Dữ liệu hai phía/purpose/velocity/SystemOne và staff trace đã có source. Các đoạn run-06/07 nói chưa triển khai là lịch sử. Task cha giữ mở: browser thật, owner review và ADV-REV về độ trễ/liên kết trace muộn chưa đóng. Không đồng nhất component/API smoke với FE-TEST-03.
 ## Runner VP-03 ngày 04/12/2026
 
 Smoke trên `952044a` kiểm phần FET-01/03/04/08 qua Chrome, BE QA thật và MSW tắt. Login OTP, chuyển nội bộ khác chủ, đối soát ledger, history hai phía và logout có bằng chứng. Biên nhận thiếu thời điểm và hai tài khoản đã che, giữ Fail tại VP-06. Runner chờ review, trạng thái tích hợp FE-01/03/04 vẫn theo từng task. [Phiếu VP-03](../../integration-e2e-audit/evidence/VP-03/2026-12-04-145514-952044a/run.md)
@@ -422,3 +415,18 @@ Axe accessibility-browser-04:15 states,0 WCAG2A/AA/2.1AA violations. Earlier01�
 Gate kỹ thuật ngoài cloud/AI đạt trên frozen application f06c50a: backend2520/2520,line coverage90.35%/branch72.88%;frontend6gate286/286;16/16original journeys;FIDO/default/hold15checks,CCCD/Account9checks;axe15states0violations,native200%/keyboard/focus với bounds và stable CDP surfaces;slow Notification50SENT/0FAILED;recovery full+precommit,HTTPS/DR và20RPS600s+mixed/reconciliation đạt. All/prod FE audit0,127JAR libs0OSV advisory. Các Should hoãn chỉ theo DEC-GOLIVE-006; không giảm Must.
 
 Kết quả hiện hành: [digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/run.md](../../integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/run.md). Đây là kết luận kỹ thuật Single-bank/Core Simulated/synthetic, không human sign-off, cloud/AI acceptance hoặc actual deployment. Các báo cáo NO-GO/Blocked cũ giữ nguyên theo revision và được thay bằng matrix/evidence mới trong phạm vi đã xử lý.
+Rà soát 05/12/2026 theo yêu cầu người điều hành xác nhận source advisory đã có SystemOne runtime, kết hợp OR với rule, bảng ngưỡng V27. Dòng tiến độ trên phản ánh run-06, cần đối chiếu bổ sung [run-07](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-07.md). Lượt này chạy 64 test backend đạt, bao gồm PostgreSQL và migration. Đề xuất BE-AI-02 còn mâu thuẫn về cùng chủ, mức cảnh báo và độ tin cậy mục đích tự khai. Dữ liệu bên nhận, purpose và velocity 24h chưa triển khai. Hosted SystemOne/browser/load chưa được chạy lại trong lượt rà soát.
+
+DEC-AI-03 ngày 05/12/2026 triển khai rule và SystemOne với aggregate hai phía, purpose lưu cùng transfer/history, policy version V30 và hai lượt advisory để hiện rule sớm. Bộ rule khởi điểm chuỗi 10 phút được người điều hành duyệt trong chat. [Phiếu run-08](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md) ghi kết quả kiểm chứng và các mốc nghiệm thu còn mở.
+
+## Hồ sơ review advisory mới nhất — 05/12/2026
+
+[Run-10](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-10.md) đối chiếu source và hoàn thiện docs-common/backend. Nguồn hiện hành [design/06](../../docs-common/design/06.%20transfer-advisory.md) và [BE-AI-03 verification](../../docs-backend/modules/fraud/BE-AI-03-verification-report.md). Dữ liệu hai phía/purpose/velocity/SystemOne và staff trace đã có source. Các đoạn run-06/07 nói chưa triển khai là lịch sử. Task cha giữ mở: browser thật, owner review và ADV-REV về độ trễ/liên kết trace muộn chưa đóng. Không đồng nhất component/API smoke với FE-TEST-03.
+
+## PR #21 — đồng bộ advisory với audit-E2E ngày 08/12/2026
+
+Xử lý xung đột yuiyL/audit-E2E, giữ guard và route staff đã audit. Extension dùng migration V34–V38 sau baseline V1–V33 và hợp đồng v1.5.0. Kết quả chạy mới và phạm vi chưa nghiệm thu ở [phiếu PR #21](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-b6f220f/run-01.md).
+
+## PR #21 — sửa CI và đường liên kết advisory
+
+Chuẩn hóa cấu hình và fixture, phục hồi ranh giới công khai Transfer–Fraud, chuyển việc ghép mã giao dịch sang projection đọc V39. [Kế hoạch, phạm vi và kết quả kiểm](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-93f0a5c/run-01.md).

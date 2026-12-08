@@ -386,7 +386,6 @@ class TransferT2PostgreSqlIntegrationTest {
 
     @Test
     void commitsMoneyLedgerBothScopesAuditAndOutboxThenReplaysExactBody() throws Exception {
-        flyway.validate();
         CanonicalMigrationAssertions.assertCurrent(flyway);
         Actor a = actor();
         Actor b = actor();
@@ -2052,6 +2051,37 @@ class TransferT2PostgreSqlIntegrationTest {
                 com.simulatedbank.banking.transfer.application.TransactionHistory.Item::purposeCategory).isEqualTo("INVOICE");
         assertThatThrownBy(() -> observer.update("UPDATE banking.transfer SET purpose_category='SALARY' WHERE transfer_id=?",
                 id(invoice))).isInstanceOf(org.springframework.dao.DataIntegrityViolationException.class);
+    }
+
+    @Test
+    void transferWithAdvisoryDraftCompletesWhileTraceTableIsLocked() throws Exception {
+        Actor sender = actor();
+        Actor receiver = actor();
+        Order initial = order(sender, receiver, "2000.00");
+        String draftId = UUID.randomUUID().toString();
+        var body = (com.fasterxml.jackson.databind.node.ObjectNode) json.readTree(initial.body).deepCopy();
+        body.put("advisoryDraftId", draftId);
+        Order draftOrder = new Order(initial.key, json.writeValueAsString(body));
+
+        try (var worker = Executors.newSingleThreadExecutor();
+                var blockedTrace = observer.getDataSource().getConnection();
+                var lock = blockedTrace.createStatement()) {
+            blockedTrace.setAutoCommit(false);
+            lock.execute("LOCK TABLE banking.advisory_assessment IN ACCESS EXCLUSIVE MODE");
+            try {
+                var result = worker.submit(() -> mvc.perform(post(sender, draftOrder, "locked-advisory-trace"))
+                        .andExpect(status().isCreated())
+                        .andReturn());
+                result.get(15, TimeUnit.SECONDS);
+            } finally {
+                blockedTrace.rollback();
+            }
+        }
+
+        assertThat(observer.queryForObject("""
+                SELECT draft_id FROM banking.transfer_advisory_reference
+                 WHERE customer_id = ? AND reference_no = (SELECT reference_no FROM banking.transfer WHERE transfer_id = ?)
+                """, String.class, sender.customer, id(draftOrder))).isEqualTo(draftId);
     }
 
     private MockHttpServletRequestBuilder post(Actor a, Order order, String correlation) {

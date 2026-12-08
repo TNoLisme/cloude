@@ -12,6 +12,8 @@ import static org.mockito.Mockito.when;
 import com.simulatedbank.banking.account.api.AccountQuery;
 import com.simulatedbank.banking.common.error.BankingBusinessException;
 import com.simulatedbank.banking.common.error.ErrorCode;
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory;
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory.ClassifierStatus;
 import com.simulatedbank.banking.fraud.domain.PreTransferAdvisoryService;
 import com.simulatedbank.banking.fraud.domain.PreTransferRuleScorer;
 import com.simulatedbank.banking.transfer.application.TransactionHistory;
@@ -59,7 +61,7 @@ class TransferRiskAssessmentControllerTest {
     @Test
     void capabilityOnEmitsOnlyRuleOwnedQuestion() {
         controller.setScenarioEnabled(true);
-        controller.setScenarioConfig(new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(
+        controller.setScenarioConfig(new PreTransferAdvisory.ScenarioConfig(
                 5, new BigDecimal("3"), new BigDecimal("100"), new BigDecimal("3"), new BigDecimal("100"),
                 java.time.Duration.ofHours(2), 3, new BigDecimal("500"), java.time.Duration.ofMinutes(30),
                 3, 3, new BigDecimal("3"), new BigDecimal("2")));
@@ -80,7 +82,7 @@ class TransferRiskAssessmentControllerTest {
     @Test
     void incompleteFactsDoNotBecomeNoWarning() {
         controller.setScenarioEnabled(true);
-        controller.setScenarioConfig(new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(
+        controller.setScenarioConfig(new PreTransferAdvisory.ScenarioConfig(
                 5, new BigDecimal("3"), new BigDecimal("100"), new BigDecimal("3"), new BigDecimal("100"),
                 java.time.Duration.ofHours(2), 3, new BigDecimal("500"), java.time.Duration.ofMinutes(30),
                 3, 3, new BigDecimal("3"), new BigDecimal("2")));
@@ -99,7 +101,7 @@ class TransferRiskAssessmentControllerTest {
     @Test
     void scenarioTimeoutReturnsUnavailableWithoutLeakingFacts() {
         controller.setScenarioEnabled(true);
-        controller.setScenarioConfig(new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(
+        controller.setScenarioConfig(new PreTransferAdvisory.ScenarioConfig(
                 5, new BigDecimal("3"), new BigDecimal("100"), new BigDecimal("3"), new BigDecimal("100"),
                 java.time.Duration.ofHours(2), 3, new BigDecimal("500"), java.time.Duration.ofMinutes(30),
                 3, 3, new BigDecimal("3"), new BigDecimal("2")));
@@ -117,7 +119,7 @@ class TransferRiskAssessmentControllerTest {
     @Test
     void combinedHistoryTimeoutDoesNotExposeWarning() {
         controller.setScenarioEnabled(true);
-        controller.setScenarioConfig(new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(
+        controller.setScenarioConfig(new PreTransferAdvisory.ScenarioConfig(
                 5, new BigDecimal("3"), new BigDecimal("100"), new BigDecimal("3"), new BigDecimal("100"),
                 java.time.Duration.ofHours(2), 3, new BigDecimal("500"), java.time.Duration.ofMinutes(30),
                 3, 3, new BigDecimal("3"), new BigDecimal("2")));
@@ -143,7 +145,7 @@ class TransferRiskAssessmentControllerTest {
             var local = new TransferRiskAssessmentController(
                     new TransferRiskAssessment(accounts, history, Clock.systemUTC(), service), MAX_BODY);
             local.setScenarioEnabled(true);
-            local.setScenarioConfig(new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(
+            local.setScenarioConfig(new PreTransferAdvisory.ScenarioConfig(
                     5, new BigDecimal("3"), new BigDecimal("100"), new BigDecimal("3"), new BigDecimal("100"),
                     java.time.Duration.ofHours(2), 3, new BigDecimal("500"), java.time.Duration.ofMinutes(30),
                     3, 3, new BigDecimal("3"), new BigDecimal("2")));
@@ -162,7 +164,7 @@ class TransferRiskAssessmentControllerTest {
     @Test
     void distinctCustomerIdentityEnablesC5() {
         controller.setScenarioEnabled(true);
-        controller.setScenarioConfig(new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(
+        controller.setScenarioConfig(new PreTransferAdvisory.ScenarioConfig(
                 5, new BigDecimal("3"), new BigDecimal("100"), new BigDecimal("3"), new BigDecimal("100"),
                 java.time.Duration.ofHours(2), 3, new BigDecimal("500"), java.time.Duration.ofMinutes(30),
                 3, 3, new BigDecimal("3"), new BigDecimal("2")));
@@ -209,7 +211,7 @@ class TransferRiskAssessmentControllerTest {
             var local = new TransferRiskAssessmentController(new TransferRiskAssessment(accounts, history,
                     Clock.systemUTC(), service, java.time.Duration.ofSeconds(3), trace), MAX_BODY);
             local.setScenarioEnabled(true);
-            local.setScenarioConfig(new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(
+            local.setScenarioConfig(new PreTransferAdvisory.ScenarioConfig(
                     5, new BigDecimal("3"), new BigDecimal("100"), new BigDecimal("3"), new BigDecimal("100"),
                     java.time.Duration.ofHours(2), 3, new BigDecimal("500"), java.time.Duration.ofMinutes(30),
                     3, 3, new BigDecimal("3"), new BigDecimal("2")));
@@ -249,7 +251,7 @@ class TransferRiskAssessmentControllerTest {
 
     @Test
     void v3CreatesCustomerWideBurstWithoutCaseAndV2RemainsUnchanged() {
-        var config = new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(
+        var config = new PreTransferAdvisory.ScenarioConfig(
                 5, new BigDecimal("3"), new BigDecimal("1000000"), new BigDecimal("3"), new BigDecimal("500000"),
                 java.time.Duration.ofHours(24), 2, new BigDecimal("3000000"), java.time.Duration.ofMinutes(10),
                 3, 3, new BigDecimal("3"), new BigDecimal("2"));
@@ -298,7 +300,7 @@ class TransferRiskAssessmentControllerTest {
         for (double score : new double[]{0.9, 0.2, Double.NaN}) {
             var classifier = mock(com.simulatedbank.banking.fraud.domain.AdvisoryClassifier.class);
             var outcome = new com.simulatedbank.banking.fraud.domain.AdvisoryClassifier.ClassifierOutcome(
-                    com.simulatedbank.banking.fraud.domain.AdvisoryClassifier.ClassifierStatus.SUCCESS,
+                    ClassifierStatus.SUCCESS,
                     OptionalDouble.of(score), "synthetic-model", "fixture-prompt", 200);
             when(classifier.scoreWithOutcome(any(), any(), any(), any())).thenReturn(outcome);
             var service = new PreTransferAdvisoryService(new PreTransferRuleScorer(new BigDecimal("3"), 5), classifier, 0.6);
@@ -306,7 +308,7 @@ class TransferRiskAssessmentControllerTest {
             var local = new TransferRiskAssessmentController(new TransferRiskAssessment(accounts, history,
                     Clock.systemUTC(), service, java.time.Duration.ofSeconds(2), traces), MAX_BODY);
             local.setScenarioEnabled(true);
-            local.setScenarioConfig(new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(
+            local.setScenarioConfig(new PreTransferAdvisory.ScenarioConfig(
                     5, new BigDecimal("3"), new BigDecimal("100"), new BigDecimal("3"), new BigDecimal("100"),
                     java.time.Duration.ofHours(2), 3, new BigDecimal("500"), java.time.Duration.ofMinutes(30),
                     3, 3, new BigDecimal("3"), new BigDecimal("2")));
@@ -341,7 +343,7 @@ class TransferRiskAssessmentControllerTest {
     @Test
     void c5FailsClosedWhenCounterpartyIdentityMissing() {
         controller.setScenarioEnabled(true);
-        controller.setScenarioConfig(new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(
+        controller.setScenarioConfig(new PreTransferAdvisory.ScenarioConfig(
                 5, new BigDecimal("3"), new BigDecimal("100"), new BigDecimal("3"), new BigDecimal("100"),
                 java.time.Duration.ofHours(2), 3, new BigDecimal("500"), java.time.Duration.ofMinutes(30),
                 3, 3, new BigDecimal("3"), new BigDecimal("2")));
@@ -448,7 +450,7 @@ class TransferRiskAssessmentControllerTest {
         var burstController = new TransferRiskAssessmentController(
                 new TransferRiskAssessment(accounts, history, Clock.systemUTC(), burstAdvisory), MAX_BODY);
         burstController.setScenarioEnabled(true);
-        burstController.setScenarioConfig(new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(
+        burstController.setScenarioConfig(new PreTransferAdvisory.ScenarioConfig(
                 5, new BigDecimal("3"), new BigDecimal("1000000"), new BigDecimal("3"), new BigDecimal("500000"),
                 java.time.Duration.ofHours(24), 3, new BigDecimal("3000000"), java.time.Duration.ofMinutes(30),
                 3, 2, new BigDecimal("3"), new BigDecimal("2")));

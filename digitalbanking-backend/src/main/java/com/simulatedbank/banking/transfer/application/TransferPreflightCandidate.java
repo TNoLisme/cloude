@@ -78,16 +78,6 @@ public final class TransferPreflightCandidate {
         telemetry.idempotency(IdempotencyDecision.NEW);
         // The settlement adapter must claim a durable fence and return only after T2 commit.
         Settlement settlement = Objects.requireNonNull(ports.settleCreated(transferId), "T2 settlement");
-        String linkedReference = settlement.committed() != null
-                ? settlement.committed().reference()
-                : (settlement.receipt() != null ? settlement.receipt().reference() : null);
-        if (request.advisoryDraftId() != null && linkedReference != null) {
-            try {
-                ports.linkAdvisoryTrace(request, destinationId, transferId, linkedReference);
-            } catch (RuntimeException ignored) {
-                // Advisory trace linking is strictly fail-open.
-            }
-        }
         return new Settled(transferId, settlement);
     }
 
@@ -125,6 +115,7 @@ public final class TransferPreflightCandidate {
                 || command.identity().destinationAccountId() != destinationId
                 || !command.amount().equals(request.payload().amount())
                 || !command.purposeCategory().equals(request.payload().purposeCategory())
+                || !Objects.equals(command.advisoryDraftId(), request.advisoryDraftId())
                 || !Objects.toString(command.description(), "").equals(request.payload().description())) {
             throw new IllegalStateException("Preflight command binding mismatch");
         }
@@ -146,7 +137,6 @@ public final class TransferPreflightCandidate {
         /** Claim a durable attempt and execute T2; return the terminal outcome and masked receipt only
          * after commit. Unknown commit and other errors propagate. */
         Settlement settleCreated(long transferId);
-        default void linkAdvisoryTrace(Request request, long destinationId, long transferId, String transferReference) { }
     }
 
     public record Payload(long sourceAccountId, Destination destination, TransferAmount amount, String description,

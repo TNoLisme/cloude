@@ -21,6 +21,7 @@ import com.simulatedbank.banking.identity.api.StepUpChallengePort;
 import com.simulatedbank.banking.identity.api.StepUpChallengePort.TransferBinding;
 import com.simulatedbank.banking.limit.api.TransferLimits;
 import com.simulatedbank.banking.notification.api.OtpGateway;
+import com.simulatedbank.banking.testsupport.CanonicalMigrationAssertions;
 import com.simulatedbank.banking.testsupport.PostgreSqlIntegrationTestSupport;
 import com.simulatedbank.banking.transfer.adapter.out.integration.TransferAuditAdapter;
 import com.simulatedbank.banking.transfer.adapter.out.integration.TransferCreateAdapters;
@@ -142,8 +143,7 @@ class TransferT0T1PostgreSqlIntegrationTest {
 
     @Test
     void httpAuthorizationOwnershipAndTtlBeforeHandoff() throws Exception {
-        flyway.validate();
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("39");
+        CanonicalMigrationAssertions.assertCurrent(flyway);
         Actor owner = actor();
         Actor other = actor();
         String key = key();

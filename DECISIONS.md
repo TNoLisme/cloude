@@ -1082,20 +1082,6 @@ Kết quả của hai quyết định ở mục này được ghi tại DEC-INT-
 - **Trạng thái:** OI-API-05 đã được chốt về giá trị và cách cấp mặc định ở mức quyết định. Wiring cấu hình, provisioning/backfill, fail-closed, đồng bộ đường policy và chứng minh FE/BE vẫn là đầu việc triển khai. Không sửa expected của bằng chứng cũ để biến Fail thành Pass.
 - **Nguồn và ảnh hưởng:** BRD/SRS; API contracts §5.6/§8.5 và OpenAPI v1; Modules contract §10; tài liệu Limit/configuration; E2E-CUST-03 và E2E-ADM-01. Đồng bộ baseline nghiệp vụ trước khi cập nhật generated types và chạy contract/integration tests.
 
-### Bổ sung 05/12/2026 · Chốt phạm vi rule + SystemOne, bỏ ML và LLM cục bộ
-
-- **Quyết định của người điều hành trong chat 05/12/2026:** không huấn luyện lại ML, không dùng LLM cục bộ trong đường chuyển tiền. Phạm vi chốt là **rule-based + SystemOne**.
-- **Đã gỡ khỏi runtime:** bean/cấu hình/lời gọi Qwen–Ollama và bộ trọng số ba nguồn `0.40/0.35/0.25`. Lý do loại bỏ trọng số: chúng là tham số khởi điểm của thiết kế ba nguồn cũ, chưa hiệu chuẩn, và khi chỉ còn hai tín hiệu thì một điểm trọng số không còn ý nghĩa. `AdvisoryScoreCombiner` và test của nó đã bị xóa.
-- **Quyết định mới (monotone OR):** `WARNING` khi rule cảnh báo **hoặc** điểm SystemOne `noul` ≥ ngưỡng (mặc định `0.6`). Không tạo điểm tổng hợp, không hiệu chuẩn, không công bố xác suất gian lận. `INSUFFICIENT_HISTORY` được kiểm tra trước nên không bao giờ bị điểm ngoài ghi đè thành cảnh báo hay thành "an toàn".
-- **Classifier vắng/lỗi/ngoài `[0,1]`** được coi là "không có tín hiệu" (`OptionalDouble.empty()`), không phải điểm 0. Vì vậy rule-only trả `NO_WARNING`/`WARNING` một cách trung thực thay vì `UNAVAILABLE` như hành vi cũ.
-- **Ngân sách thời gian:** classifier chỉ nhận phần thời gian còn lại của ngân sách 500 ms **trừ 100 ms dự trữ**, để SystemOne chậm không biến một cảnh báo rule đã có thành `UNAVAILABLE`. Dưới 60 ms còn lại thì bỏ qua lời gọi mạng.
-- **Dữ liệu rời khỏi tiến trình:** chỉ `data_origin`, `currency`, `amount`, `history_count`, `history_median_amount`, `recipient_is_new`, `prior_recipient_transfers`. Không tên, số tài khoản, customer/account id, OTP, token, mật khẩu, mô tả hay lịch sử thô. API key không vào log; `toString()` che key; thân phản hồi bị giới hạn 8 KiB.
-- **Mặc định tắt và fail-closed:** `app.transfer.advisory.system-one.enabled` mặc định `false`. Nếu bật mà thiếu `base-url`/`api-key`/`model`, ứng dụng **dừng khởi động** thay vì âm thầm chạy rule-only khiến người vận hành tưởng SystemOne đang bảo vệ giao dịch.
-- **Chưa có kết quả từ SystemOne thật:** máy phát triển không có `SYSTEM_ONE_API_KEY`/`SYSTEM_ONE_MODEL`. Việc nối runtime được kiểm chứng bằng một stub cục bộ đúng contract `POST /systemone` → `answers.<id>.{type,noul}`; stub **không phải** mô hình gian lận và số của nó không mang ý nghĩa nghiệp vụ. Chưa có phê duyệt privacy/security để gửi dữ liệu thật ra dịch vụ ngoài.
-
-## Hồ sơ nghiệp vụ và review trước PR — 05/12/2026
-
-Theo yêu cầu người điều hành trong chat, bổ sung DESIGN-ADV-06 và BE-AI-03 implementation/verification làm chỉ dẫn hiện hành cho Extension Rule + SystemOne. Bảo toàn các quyết định user trước đó; không thêm thuật toán/ngưỡng mới, không tự ký nghiệm thu owner. Các số đo/payload ML hoặc prompt cũ giữ lịch sử và được đánh dấu không dùng làm mô tả runtime. Inspection phát hiện link trace đồng bộ có wait150 ms, race với insert muộn, early returns thiếu trace và giới hạn unique interval; ghi finding mở thay vì coi đã đạt. Lượt này không commit/push/merge.
 - **Cập nhật VP-10 ngày 04/12/2026:** Người dùng xác nhận trong chat “à tôi prompt nhầm. Vp07 xong rồi,. Giờ chỉ chạy vp10 thôi”. VP-10 dùng một policy startup cho các đường ghi Limit; chạy lại trên PostgreSQL đã đạt và đang chờ review. Phạm vi provisioning/backfill theo VP-11. [Phiếu VP-10](digitalbanking-docs/integration-e2e-audit/evidence/VP-10/2026-12-04-200928-276cdf1/run.md).
 
 ### VP-11 — Lần cấp hạn mức CUSTOMER đầu tiên
@@ -1210,3 +1196,27 @@ Người điều hành yêu cầu trong chat: “Chạy tiếp, chạy xong nh�
 ### DEC-GOLIVE-007 — người điều hành tự push, 05/12/2026
 
 Người điều hành đổi chỉ đạo trong chat: “commit đi tôi tự push”. Codex hoàn tất gate/tài liệu và commit local nhánh `audit-E2E`; không push, merge hoặc deploy. Chỉ đạo này thay yêu cầu Codex push trước đó. Việc kiểm tra kết nối/plugin/GitHub Desktop trước đó chỉ là chuẩn bị; chưa có remote write. Giữ URL origin và nhánh/worktree dữ liệu của người dùng.
+## DEC-AI-01 — Bổ sung lịch sử thiết kế
+
+### Bổ sung 05/12/2026 · Chốt phạm vi rule + SystemOne, bỏ ML và LLM cục bộ
+
+- **Quyết định của người điều hành trong chat 05/12/2026:** không huấn luyện lại ML, không dùng LLM cục bộ trong đường chuyển tiền. Phạm vi chốt là **rule-based + SystemOne**.
+- **Đã gỡ khỏi runtime:** bean/cấu hình/lời gọi Qwen–Ollama và bộ trọng số ba nguồn `0.40/0.35/0.25`. Lý do loại bỏ trọng số: chúng là tham số khởi điểm của thiết kế ba nguồn cũ, chưa hiệu chuẩn, và khi chỉ còn hai tín hiệu thì một điểm trọng số không còn ý nghĩa. `AdvisoryScoreCombiner` và test của nó đã bị xóa.
+- **Quyết định mới (monotone OR):** `WARNING` khi rule cảnh báo **hoặc** điểm SystemOne `noul` ≥ ngưỡng (mặc định `0.6`). Không tạo điểm tổng hợp, không hiệu chuẩn, không công bố xác suất gian lận. `INSUFFICIENT_HISTORY` được kiểm tra trước nên không bao giờ bị điểm ngoài ghi đè thành cảnh báo hay thành "an toàn".
+- **Classifier vắng/lỗi/ngoài `[0,1]`** được coi là "không có tín hiệu" (`OptionalDouble.empty()`), không phải điểm 0. Vì vậy rule-only trả `NO_WARNING`/`WARNING` một cách trung thực thay vì `UNAVAILABLE` như hành vi cũ.
+- **Ngân sách thời gian:** classifier chỉ nhận phần thời gian còn lại của ngân sách 500 ms **trừ 100 ms dự trữ**, để SystemOne chậm không biến một cảnh báo rule đã có thành `UNAVAILABLE`. Dưới 60 ms còn lại thì bỏ qua lời gọi mạng.
+- **Dữ liệu rời khỏi tiến trình:** chỉ `data_origin`, `currency`, `amount`, `history_count`, `history_median_amount`, `recipient_is_new`, `prior_recipient_transfers`. Không tên, số tài khoản, customer/account id, OTP, token, mật khẩu, mô tả hay lịch sử thô. API key không vào log; `toString()` che key; thân phản hồi bị giới hạn 8 KiB.
+- **Mặc định tắt và fail-closed:** `app.transfer.advisory.system-one.enabled` mặc định `false`. Nếu bật mà thiếu `base-url`/`api-key`/`model`, ứng dụng **dừng khởi động** thay vì âm thầm chạy rule-only khiến người vận hành tưởng SystemOne đang bảo vệ giao dịch.
+- **Chưa có kết quả từ SystemOne thật:** máy phát triển không có `SYSTEM_ONE_API_KEY`/`SYSTEM_ONE_MODEL`. Việc nối runtime được kiểm chứng bằng một stub cục bộ đúng contract `POST /systemone` → `answers.<id>.{type,noul}`; stub **không phải** mô hình gian lận và số của nó không mang ý nghĩa nghiệp vụ. Chưa có phê duyệt privacy/security để gửi dữ liệu thật ra dịch vụ ngoài.
+
+## Hồ sơ nghiệp vụ và review trước PR — 05/12/2026
+
+Theo yêu cầu người điều hành trong chat, bổ sung DESIGN-ADV-06 và BE-AI-03 implementation/verification làm chỉ dẫn hiện hành cho Extension Rule + SystemOne. Bảo toàn các quyết định user trước đó; không thêm thuật toán/ngưỡng mới, không tự ký nghiệm thu owner. Các số đo/payload ML hoặc prompt cũ giữ lịch sử và được đánh dấu không dùng làm mô tả runtime. Inspection phát hiện link trace đồng bộ có wait150 ms, race với insert muộn, early returns thiếu trace và giới hạn unique interval; ghi finding mở thay vì coi đã đạt. Lượt này không commit/push/merge.
+
+## PR #21 — thứ tự migration khi đồng bộ audit-E2E, 08/12/2026
+
+Người điều hành yêu cầu resolve xung đột PR #21 trong chat. Baseline audit V1–V33 giữ nguyên byte. Năm migration advisory V27–V31 trên nhánh PR chưa ghép được đánh số V34–V38, giữ thứ tự và nội dung SQL. Bản QA dùng schema advisory cũ cần dựng lại từ dữ liệu tổng hợp hoặc đối chiếu kế hoạch chuyển tiếp riêng trước khi mở rộng phạm vi. Xác nhận merge, triển khai và review owner tiếp tục theo quy trình. [Phiếu kiểm](digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-b6f220f/run-01.md).
+
+## PR #21 — tra liên kết advisory qua projection terminal, 08/12/2026
+
+Người điều hành yêu cầu “Lên plan và xử lý cho tôi!” và ghi kết quả vào docs. Phạm vi gồm sáu ca CI đã tái hiện và ADV-REV-01/02, trên nhánh PR. Giữ nguyên tài liệu nghiệp vụ về cảnh báo, scope và quyền. Dùng V39 lưu mã nháp tùy chọn trong lần INSERT Transfer, sau đó staff tra liên kết chính xác qua projection terminal. Trường hợp nhiều giao dịch cùng khớp trả reference rỗng. Quyết định kỹ thuật của lượt xử lý chưa thay xác nhận của owner hoặc quyết định merge. [Phiếu kế hoạch và kiểm thử](digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-93f0a5c/run-01.md).
