@@ -165,7 +165,7 @@ async function setup(enabled: boolean) {
   fireEvent.change(screen.getByLabelText("Tài khoản nguồn"), {
     target: { value: "3001" },
   });
-  fireEvent.change(screen.getByLabelText("Loại chuyển tiền"), {
+  fireEvent.change(screen.getByLabelText("Hình thức chuyển"), {
     target: { value: "own" },
   });
   fireEvent.change(screen.getByLabelText("Tài khoản nhận"), {
