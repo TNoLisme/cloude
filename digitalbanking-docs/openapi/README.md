@@ -2,11 +2,13 @@
 
 > **Dự án:** Digital Banking MVP
 > **Tệp:** `digital-banking-v1.yaml`
-> **Phiên bản hiện hành:** 1.8.0 — bản review bổ sung scenarios-v2 Rule + SystemOne và capability additive scenarios-v3 cho cảnh báo customer-wide trên nền contract audit 1.5.0; không thay nghiệm thu MVP
+> **Phiên bản hiện hành:** 1.9.0 — bản review bổ sung capability additive `scenarios-v4` (Provider-led two-tier warning với rule làm input & fallback) trên nền `scenarios-v3` (1.8.0) và contract audit 1.5.0; không thay nghiệm thu MVP
 > **Trạng thái:** Baseline backend bàn giao QA theo DEC-INT-020. Điều kiện cấu hình của từng phương thức Auth ghi bên dưới.
 > **Cập nhật:** 20/11/2026
 
 ## 1. Mục đích
+
+**Cập nhật 08/12/2026 — scenarios-v4 (DEC-AI-04):** `X-Advisory-Capability: scenarios-v4` chuyển sang cơ chế Provider-led hai ngưỡng (`0.70` / `0.90`), trả về `warningLevel` (`NONE` / `YELLOW` / `RED`) và bỏ `reviewRecommended`; rule C1–C5 + `UNUSUAL_TRANSFER_BURST` đóng vai trò input cho SystemOne và fallback khi provider lỗi/timeout. `scenarios-v1`/`v2`/`v3` và baseline giữ tương thích.
 
 **Cập nhật07/12/2026 — scenarios-v3:** `X-Advisory-Capability: scenarios-v3` giữ C1–C5 và thêm customer-wide `UNUSUAL_TRANSFER_BURST`; response sáu trường với burst `WARNING`, reason riêng, case/question null, không câu hỏi. V2 không đổi. OpenAPI 1.8.0 và generated types đã kiểm tra bằng `api:check`; runtime QA mới/browser/owner review còn mở.
 

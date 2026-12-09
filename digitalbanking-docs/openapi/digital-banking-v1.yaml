@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Digital Banking API
-  version: 1.8.0
+  version: 1.9.0
   summary: Hợp đồng API MVP cho Digital Banking
   description: >-
     Hợp đồng máy đọc được của Digital Banking MVP. Tài liệu ngữ nghĩa và quy tắc
@@ -792,14 +792,13 @@ paths:
         Endpoint mặc định tắt (app.transfer.advisory.enabled=false); khi tắt,
         client nhận 404 và luồng chuyển tiền hiện tại không đổi.
 
-        Bản review Extension 1.8.0: `X-Advisory-Capability=scenarios-v1` chọn
-        response scenario năm trường theo rule-only semantics. Chỉ C2/C5 có
-        questionCode. `scenarios-v2` giữ nguyên C1–C5 combined (reasons rỗng).
-        `scenarios-v3` mở rộng tương thích: giữ nguyên C1–C5 và bổ sung cảnh
-        báo chuỗi toàn khách 10 phút (`reasons=[UNUSUAL_TRANSFER_BURST]`,
-        `caseCode=null`, `questionCode=null`). Provider chỉ bổ sung lời nhắc
-        cho WARNING khi SUCCESS đạt threshold DB, không tạo/hạ case hoặc
-        question. Lỗi/timeout giữ kết quả rule. Score/provider text không trả client.
+        Bản review Extension 1.9.0: `X-Advisory-Capability=scenarios-v4` bổ
+        sung chế độ Provider-led hai ngưỡng (`warningLevel`: `NONE` / `YELLOW` /
+        `RED`, bỏ `reviewRecommended`); rule C1–C5 và `UNUSUAL_TRANSFER_BURST`
+        làm đầu vào cho SystemOne và làm dự phòng khi provider lỗi/timeout hoặc
+        thiếu cấu hình ngưỡng kép. `scenarios-v3` giữ `UNUSUAL_TRANSFER_BURST` và
+        `reviewRecommended`; `scenarios-v2` giữ C1–C5 combined; `scenarios-v1`
+        chọn response scenario năm trường theo rule-only semantics.
         Không có header hoặc capability khác giữ response baseline ba trường.
       parameters:
         - $ref: '#/components/parameters/CorrelationId'
@@ -807,7 +806,7 @@ paths:
         - in: header
           name: X-Advisory-Capability
           required: false
-          description: scenarios-v1 chọn năm trường cũ; scenarios-v2 giữ C1–C5 combined; scenarios-v3 thêm UNUSUAL_TRANSFER_BURST; giá trị khác dùng baseline.
+          description: scenarios-v4 chọn Provider-led hai ngưỡng (warningLevel, không reviewRecommended); scenarios-v3 thêm UNUSUAL_TRANSFER_BURST; scenarios-v2 giữ C1–C5 combined; scenarios-v1 chọn năm trường cũ; giá trị khác dùng baseline.
           schema:
             type: string
             example: scenarios-v1
@@ -835,6 +834,7 @@ paths:
                   - $ref: '#/components/schemas/TransferScenarioAssessmentResponse'
                   - $ref: '#/components/schemas/TransferCombinedScenarioAssessmentResponse'
                   - $ref: '#/components/schemas/TransferScenarioV3AssessmentResponse'
+                  - $ref: '#/components/schemas/TransferScenarioV4AssessmentResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -4438,6 +4438,28 @@ components:
               type: 'null'
             reviewRecommended:
               const: false
+    TransferScenarioV4AssessmentResponse:
+      type: object
+      additionalProperties: false
+      required: [status, warningLevel, reasons, correlationId, caseCode, questionCode]
+      properties:
+        status:
+          enum: [WARNING, NO_WARNING, INSUFFICIENT_HISTORY, UNAVAILABLE]
+        warningLevel:
+          enum: [NONE, YELLOW, RED]
+        reasons:
+          type: array
+          maxItems: 1
+          items:
+            enum: [UNUSUAL_TRANSFER_BURST]
+        correlationId:
+          type: string
+        caseCode:
+          type: [string, 'null']
+          enum: [C1, C2, C3, C4, C5, null]
+        questionCode:
+          type: [string, 'null']
+          enum: [SECOND_TRANSFER_ESCALATION, RECENT_INCOMING_FORWARD, null]
     TransferResponse:
       type: object
       required:
@@ -5128,6 +5150,12 @@ components:
           type: string
         transferReference:
           type: [string, 'null']
+        warningLevel:
+          type: [string, 'null']
+          enum: [NONE, YELLOW, RED, null]
+        decisionSource:
+          type: [string, 'null']
+          enum: [PROVIDER, RULE, NONE, null]
     AdvisoryAssessmentDetail:
       allOf:
         - $ref: '#/components/schemas/AdvisoryAssessmentSummary'
@@ -5163,6 +5191,8 @@ components:
             classifierConfigVersion:
               type: [integer, 'null']
             classifierThreshold:
+              type: [number, 'null']
+            classifierRedThreshold:
               type: [number, 'null']
             classifierHttpStatus:
               type: [integer, 'null']

@@ -21,7 +21,8 @@ Thư mục này chứa các thiết kế kỹ thuật chuyên sâu, nối yêu c
 | 03 | [[digitalbanking-docs/docs-common/design/03. fraud-detection-rules.md]] | `DESIGN-FRD-03` | Rule gian lận, ngưỡng, flag/auto-block, fail-open | Hoàn thành — v1.0 |
 | 04 | [[digitalbanking-docs/docs-common/design/04. security.md]] | `DESIGN-SEC-04` | Threat model, authn/authz, mã hóa, bảo mật dữ liệu | Hoàn thành — v1.0 |
 | 05 | [[digitalbanking-docs/docs-common/design/05. Modules contract.md]] | `DESIGN-MOD-05` | Hợp đồng nội bộ, ranh giới, tích hợp và kiểm thử 11 module | Hoàn thành — v1.0 |
-| 06 | [Cảnh báo trước chuyển tiền và truy vết](06.%20transfer-advisory.md) | DESIGN-ADV-06 | Rule + SystemOne, dữ liệu hai phía, purpose, latency, trace | Review Extension |
+| 06 | [Cảnh báo trước chuyển tiền và truy vết](06.%20transfer-advisory.md) | DESIGN-ADV-06 | Rule + SystemOne v4, dữ liệu, purpose, latency, trace | Draft — chờ review |
+| 07 | [Ma trận kiểm chứng advisory](07.%20transfer-advisory-scenarios-acceptance.md) | DESIGN-ADV-07 | Case/provider/FE/trace và tiêu chí nghiệm thu Extension | Draft — chờ review |
 
 ## 3. Thứ tự đọc và quan hệ
 
@@ -88,6 +89,7 @@ Một tài liệu thiết kế nên có các phần sau (có thể gộp nếu p
 ## 6. Trạng thái hoàn thiện
 
 - Toàn bộ các tài liệu thiết kế từ `01` đến `05` đã đạt trạng thái **Hoàn thành — v1.0**.
+- Extension advisory `06`–`07` là **Draft — chờ review**; trạng thái baseline trên không thay nghiệm thu Extension, E2E hoặc owner sign-off.
 
 ## 7. Liên kết nhanh
 
