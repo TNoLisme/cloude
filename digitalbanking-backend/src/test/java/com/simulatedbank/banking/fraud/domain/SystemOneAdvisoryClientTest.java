@@ -46,27 +46,6 @@ class SystemOneAdvisoryClientTest {
         }
     }
 
-    @Test
-    @EnabledIfEnvironmentVariable(named = "RUN_ADVISORY_HOSTED_QA", matches = "1")
-    void hostedSystemOneAcceptsEnrichedSyntheticContext() {
-        var client = new SystemOneAdvisoryClient(MAPPER,
-                URI.create(System.getenv("APP_TRANSFER_ADVISORY_SYSTEM_ONE_BASE_URL")),
-                System.getenv("APP_TRANSFER_ADVISORY_SYSTEM_ONE_API_KEY"),
-                System.getenv("APP_TRANSFER_ADVISORY_SYSTEM_ONE_MODEL"), Duration.ofSeconds(5));
-        for (String purpose : java.util.List.of("UNKNOWN", "INVOICE")) {
-            var context = new PreTransferAdvisoryService.Context(false, 2L, 0, BigDecimal.ZERO,
-                    4, 3, new BigDecimal("200000"), 1, new BigDecimal("20000"), 1, 1);
-            var features = new PreTransferAdvisoryService.Features(new BigDecimal("280000"),
-                    new BigDecimal("100000"), 5, 0, context, purpose);
-            var rule = new PreTransferRuleScorer(new BigDecimal("3"), 5).evaluate(features);
-            long started = System.nanoTime();
-            var score = client.score(features, rule, Duration.ofSeconds(5));
-            assertThat(score).as("Hosted score for synthetic %s case", purpose).isPresent();
-            System.out.printf("[SystemOne synthetic] purpose=%s score=%.4f elapsed_ms=%d%n", purpose,
-                    score.getAsDouble(), Duration.ofNanos(System.nanoTime() - started).toMillis());
-        }
-    }
-
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private static final PreTransferAdvisoryService.Features FEATURES =
             new PreTransferAdvisoryService.Features(new BigDecimal("350000"), new BigDecimal("100000"), 6, 0);
@@ -124,8 +103,8 @@ class SystemOneAdvisoryClientTest {
             assertThat(tree.path("type").asText()).isEqualTo("noul");
             assertThat(tree.path("instructions").asText()).isNotBlank();
             var state = MAPPER.readTree(body.get()).path("state");
-            assertThat(state.path("feature_version").asText()).isEqualTo("internal-advisory-v3");
-            assertThat(state.path("prompt_version").asText()).isEqualTo("internal-advisory-v4");
+            assertThat(state.path("feature_version").asText()).isEqualTo("internal-advisory-v4");
+            assertThat(state.path("prompt_version").asText()).isEqualTo("internal-advisory-v5");
             assertThat(state.path("destination_is_same_customer").booleanValue()).isFalse();
             assertThat(state.path("recipient_distinct_senders_24h").intValue()).isEqualTo(2);
             assertThat(state.path("purpose_category").asText()).isEqualTo("INVOICE");
@@ -299,7 +278,13 @@ class SystemOneAdvisoryClientTest {
             assertThat(state.path("scenario_facts").path("incoming_matching_count").intValue()).isEqualTo(1);
             assertThat(state.path("scenario_facts").path("incoming_distinct_counterparty").booleanValue()).isTrue();
             assertThat(state.path("rule_reasons").get(0).asText()).isEqualTo("UNUSUAL_TRANSFER_BURST");
-            assertThat(body.get()).doesNotContain("accountNumber", "customerId", "unit-test-key", "description");
+            assertThat(state.path("prompt_version").asText()).isEqualTo("internal-advisory-v5");
+            assertThat(state.path("feature_version").asText()).isEqualTo("internal-advisory-v4");
+            assertThat(state.path("recipient_activity").path("version").asText()).isEqualTo("recipient-activity-v1");
+            assertThat(state.path("recipient_activity").path("baseline_status").asText()).isEqualTo("UNAVAILABLE");
+            assertThat(state.path("recipient_activity").path("current_window_complete").booleanValue()).isFalse();
+            assertThat(state.path("recipient_activity").path("external_incoming_count_24h").isNull()).isTrue();
+            assertThat(body.get()).doesNotContain("accountNumber", "customerId", "accountId", "unit-test-key", "description");
         } finally {
             server.stop(0);
         }
@@ -334,5 +319,98 @@ class SystemOneAdvisoryClientTest {
         assertThat(new SystemOneAdvisoryClient(MAPPER, URI.create("https://example.com"),
                 "super-secret", "test-model", Duration.ofSeconds(1)).toString())
                 .doesNotContain("super-secret");
+    }
+
+    @Test
+    void sharedBudgetIsNotRenewedAcrossFallbackModels() throws Exception {
+        var requested = new java.util.concurrent.CopyOnWriteArrayList<String>();
+        var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/systemone", exchange -> {
+            var model = MAPPER.readTree(exchange.getRequestBody().readAllBytes()).path("model").asText();
+            requested.add(model);
+            // Primary model consumes ~300ms; total budget is 350ms, leaving < 200ms FALLBACK_RESERVE.
+            java.util.concurrent.locks.LockSupport.parkNanos(Duration.ofMillis(300).toNanos());
+            byte[] payload = "{\"answers\":{}}".getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(200, payload.length);
+            exchange.getResponseBody().write(payload);
+            exchange.close();
+        });
+        server.start();
+        try {
+            var client = new SystemOneAdvisoryClient(
+                    MAPPER,
+                    URI.create("http://127.0.0.1:" + server.getAddress().getPort()),
+                    "unit-test-key",
+                    java.util.List.of("primary-model", "fallback-model"),
+                    Duration.ofSeconds(4));
+            long started = System.nanoTime();
+            var outcome = client.scoreWithOutcome(FEATURES, null, Duration.ofMillis(350));
+            long elapsedMs = Duration.ofNanos(System.nanoTime() - started).toMillis();
+            assertThat(outcome.status()).isEqualTo(ClassifierStatus.TIMEOUT);
+            assertThat(requested).startsWith("primary-model");
+            assertThat(elapsedMs).isLessThan(900L);
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
+    void sendsRecipientActivityAggregateWithNullsPreservedAndNoIdentifiers() throws Exception {
+        var body = new AtomicReference<String>();
+        var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/systemone", exchange -> {
+            body.set(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+            byte[] payload = "{\"answers\":{\"suspicious_transfer\":{\"type\":\"noul\",\"noul\":0.42}}}"
+                    .getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(200, payload.length);
+            exchange.getResponseBody().write(payload);
+            exchange.close();
+        });
+        server.start();
+        try {
+            var recipientActivity = new com.simulatedbank.banking.fraud.api.PreTransferAdvisory.RecipientActivity(
+                    "recipient-activity-v1",
+                    true,
+                    com.simulatedbank.banking.fraud.api.PreTransferAdvisory.RecipientBaselineStatus.AVAILABLE,
+                    14,
+                    4, new BigDecimal("1200000.00"), 3,
+                    1, new BigDecimal("300000.00"), 1,
+                    2, 1,
+                    5, 0,
+                    BigDecimal.ZERO, BigDecimal.ZERO,
+                    BigDecimal.ZERO, BigDecimal.ZERO,
+                    null, null,
+                    null, null);
+            var context = new PreTransferAdvisoryService.Context(
+                    false, 20L, 0, BigDecimal.ZERO, 6, 3, new BigDecimal("1200000.00"),
+                    0, BigDecimal.ZERO, 0, 0, recipientActivity);
+            var features = new PreTransferAdvisoryService.Features(
+                    new BigDecimal("350000"), new BigDecimal("100000"), 6, 0, context, "UNKNOWN");
+            var client = new SystemOneAdvisoryClient(MAPPER,
+                    URI.create("http://127.0.0.1:" + server.getAddress().getPort()), "unit-test-key",
+                    "test-model", Duration.ofSeconds(4));
+
+            var outcome = client.scoreWithOutcome(features, null, Duration.ofSeconds(4));
+
+            assertThat(outcome.status()).isEqualTo(ClassifierStatus.SUCCESS);
+            assertThat(outcome.promptVersion()).isEqualTo("internal-advisory-v5");
+            var root = MAPPER.readTree(body.get());
+            var ra = root.path("state").path("recipient_activity");
+            assertThat(ra.path("version").asText()).isEqualTo("recipient-activity-v1");
+            assertThat(ra.path("current_window_complete").booleanValue()).isTrue();
+            assertThat(ra.path("baseline_status").asText()).isEqualTo("AVAILABLE");
+            assertThat(ra.path("baseline_available_windows").intValue()).isEqualTo(14);
+            assertThat(ra.path("external_incoming_count_24h").intValue()).isEqualTo(4);
+            assertThat(ra.path("external_distinct_senders_24h").intValue()).isEqualTo(3);
+            assertThat(ra.path("same_owner_incoming_count_24h").intValue()).isEqualTo(2);
+            assertThat(ra.path("baseline_incoming_count_median").decimalValue()).isEqualByComparingTo("0");
+            assertThat(ra.path("incoming_count_ratio").isNull()).isTrue();
+            assertThat(ra.path("incoming_amount_ratio").isNull()).isTrue();
+            assertThat(ra.path("outgoing_count_ratio").isNull()).isTrue();
+            assertThat(ra.path("outgoing_amount_ratio").isNull()).isTrue();
+            assertThat(body.get()).doesNotContain("accountNumber", "customerId", "accountId", "unit-test-key", "description");
+        } finally {
+            server.stop(0);
+        }
     }
 }

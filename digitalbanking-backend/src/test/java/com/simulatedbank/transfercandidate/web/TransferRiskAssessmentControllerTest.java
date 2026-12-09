@@ -21,6 +21,7 @@ import com.simulatedbank.banking.transfer.application.TransferActor;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
+import java.util.List;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.Set;
@@ -480,6 +481,148 @@ class TransferRiskAssessmentControllerTest {
         assertThat(v3.caseCode()).isNull();
         assertThat(v3.questionCode()).isNull();
         assertThat(v3.reviewRecommended()).isTrue();
+    }
+
+    @Test
+    void scenariosV4AppliesProviderLedThresholdsAndRuleFallbackMatrix() {
+        var customer = new TransferActor(1, 2L, Set.of("ROLE_CUSTOMER", "TRANSFER_CREATE"), "correlation", "request");
+        when(accounts.findAccount(20L)).thenReturn(Optional.of(snapshot(20L, AccountQuery.Status.ACTIVE)));
+        var config = new PreTransferAdvisory.ScenarioConfig(
+                5, new BigDecimal("3"), new BigDecimal("1000000"), new BigDecimal("3"), new BigDecimal("500000"),
+                java.time.Duration.ofHours(24), 3, new BigDecimal("3000000"), java.time.Duration.ofMinutes(30),
+                3, 2, new BigDecimal("3"), new BigDecimal("2"));
+        String requestJson = """
+                {"sourceAccountId":"10","destination":{"accountId":"20"},"amount":"1000000.00","currency":"VND","includeClassifier":true}
+                """;
+        var c1Facts = new TransactionHistory.ScenarioFacts(6, 0, new BigDecimal("100000"),
+                true, 0, BigDecimal.ZERO, null, null, 0, 0, null, null,
+                0, BigDecimal.ZERO, true, 0, null, null);
+        var clearFacts = new TransactionHistory.ScenarioFacts(6, 2, new BigDecimal("500000"),
+                true, 0, BigDecimal.ZERO, null, null, 2, 2, new BigDecimal("500000"), 86400L,
+                0, BigDecimal.ZERO, true, 0, null, null);
+        var activity = new TransactionHistory.AdvisoryFeatures(new BigDecimal("100000"), 6, 0,
+                new TransactionHistory.AdvisoryActivity(0, BigDecimal.ZERO, 0, 0, BigDecimal.ZERO,
+                        0, BigDecimal.ZERO, 0, 1));
+
+        // Helper-like matrix over (ruleMatches, classifierStatus, score)
+        record Case(boolean ruleWarn, ClassifierStatus status, double score, boolean dualConfigPresent,
+                    String expectedStatus, String expectedLevel, String expectedCase, String expectedSource) {}
+        var matrix = List.of(
+                new Case(true, ClassifierStatus.SUCCESS, 0.699999, true, "NO_WARNING", "NONE", null, "PROVIDER"),
+                new Case(false, ClassifierStatus.SUCCESS, 0.699999, true, "NO_WARNING", "NONE", null, "PROVIDER"),
+                new Case(false, ClassifierStatus.SUCCESS, 0.70, true, "WARNING", "YELLOW", null, "PROVIDER"),
+                new Case(false, ClassifierStatus.SUCCESS, 0.899999, true, "WARNING", "YELLOW", null, "PROVIDER"),
+                new Case(false, ClassifierStatus.SUCCESS, 0.90, true, "WARNING", "RED", null, "PROVIDER"),
+                new Case(true, ClassifierStatus.SUCCESS, 0.92, true, "WARNING", "RED", "C1", "PROVIDER"),
+                new Case(true, ClassifierStatus.TIMEOUT, Double.NaN, true, "WARNING", "YELLOW", "C1", "RULE"),
+                new Case(false, ClassifierStatus.HTTP_ERROR, Double.NaN, true, "NO_WARNING", "NONE", null, "RULE"),
+                new Case(true, ClassifierStatus.INVALID_RESPONSE, Double.NaN, true, "WARNING", "YELLOW", "C1", "RULE"),
+                new Case(true, ClassifierStatus.DISABLED, Double.NaN, false, "WARNING", "YELLOW", "C1", "RULE")
+        );
+
+        for (var entry : matrix) {
+            when(history.advisoryScenarioFacts(eq(2L), eq(10L), eq(20L), any(), any(), any(), any(), any(), any(), any()))
+                    .thenReturn(Optional.of(entry.ruleWarn() ? c1Facts : clearFacts));
+            when(history.advisory(eq(2L), eq(10L), eq(20L), any(), any(), any())).thenReturn(activity);
+
+            var traces = mock(com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort.class);
+            var classifier = mock(com.simulatedbank.banking.fraud.domain.AdvisoryClassifier.class);
+            if (entry.dualConfigPresent()) {
+                var outcome = new com.simulatedbank.banking.fraud.domain.AdvisoryClassifier.ClassifierOutcome(
+                        entry.status(),
+                        entry.status() == ClassifierStatus.SUCCESS ? OptionalDouble.of(entry.score()) : OptionalDouble.empty(),
+                        "clef-omni", "internal-advisory-v4",
+                        entry.status() == ClassifierStatus.SUCCESS ? 200 : null);
+                when(classifier.scoreWithOutcome(any(), any(), any(), any())).thenReturn(outcome);
+            }
+            var service = new PreTransferAdvisoryService(
+                    new PreTransferRuleScorer(new BigDecimal("3"), 5),
+                    classifier,
+                    () -> Optional.empty(),
+                    () -> entry.dualConfigPresent()
+                            ? Optional.of(new com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.DualClassifierConfig(2, 0.70, 0.90))
+                            : Optional.empty());
+            var local = new TransferRiskAssessmentController(
+                    new TransferRiskAssessment(accounts, history, Clock.systemUTC(), service,
+                            java.time.Duration.ofSeconds(4), traces), MAX_BODY);
+            local.setScenarioEnabled(true);
+            local.setScenarioConfig(config);
+
+            var response = (TransferRiskAssessmentController.ScenarioV4Response) local.assess(
+                    customer, body(requestJson), "scenarios-v4");
+            assertThat(response.status()).isEqualTo(entry.expectedStatus());
+            assertThat(response.warningLevel()).isEqualTo(entry.expectedLevel());
+            assertThat(response.caseCode()).isEqualTo(entry.expectedCase());
+
+            var record = org.mockito.ArgumentCaptor.forClass(
+                    com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort.TraceRecord.class);
+            verify(traces).recordAsync(record.capture());
+            assertThat(record.getValue().warningLevel()).isEqualTo(entry.expectedLevel());
+            assertThat(record.getValue().decisionSource()).isEqualTo(entry.expectedSource());
+            if (entry.dualConfigPresent()) {
+                assertThat(record.getValue().classifierThreshold()).isEqualTo(0.70);
+                assertThat(record.getValue().classifierRedThreshold()).isEqualTo(0.90);
+            } else {
+                assertThat(record.getValue().classifierRedThreshold()).isNull();
+            }
+        }
+    }
+
+    @Test
+    void scenariosV4RecordsRecipientActivityInTraceAndKeepsRuleFallbackWhenProjectionFails() {
+        var requestJson = "{\"sourceAccountId\":\"10\",\"destination\":{\"accountId\":\"20\"},\"amount\":\"450000.00\",\"currency\":\"VND\",\"includeClassifier\":true}";
+        var config = new PreTransferAdvisory.ScenarioConfig(
+                3, new BigDecimal("3"), new BigDecimal("300000"), new BigDecimal("5"), new BigDecimal("500000"),
+                java.time.Duration.ofHours(24), 3, new BigDecimal("500000"), java.time.Duration.ofMinutes(10),
+                2, 7, new BigDecimal("2"), new BigDecimal("2"));
+        when(accounts.findAccount(20L)).thenReturn(Optional.of(snapshot(20L, AccountQuery.Status.ACTIVE)));
+        when(accounts.findAccountOpenedAt(20L)).thenReturn(Optional.of(java.time.Instant.now().minus(java.time.Duration.ofDays(20))));
+        var c1Facts = new TransactionHistory.ScenarioFacts(
+                5, 0, new BigDecimal("100000"),
+                true, 0, BigDecimal.ZERO, null, null, 0, 0, null, null,
+                0, BigDecimal.ZERO, true, 0, null, null);
+        when(history.advisoryScenarioFacts(eq(2L), eq(10L), eq(20L), any(), any(), any(), any(), any(), any(), any()))
+                .thenReturn(Optional.of(c1Facts));
+        when(history.advisory(eq(2L), eq(10L), eq(20L), any(), any(), any()))
+                .thenReturn(new TransactionHistory.AdvisoryFeatures(new BigDecimal("100000"), 6, 0,
+                        new TransactionHistory.AdvisoryActivity(0, BigDecimal.ZERO, 0, 0, BigDecimal.ZERO,
+                                0, BigDecimal.ZERO, 0, 1)));
+        when(history.advisoryRecipientActivity(eq(20L), eq(3L), any(), any(), any()))
+                .thenThrow(new IllegalStateException("projection timeout"));
+
+        var traces = mock(com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort.class);
+        var classifier = mock(com.simulatedbank.banking.fraud.domain.AdvisoryClassifier.class);
+        when(classifier.scoreWithOutcome(any(), any(), any(), any())).thenReturn(
+                new com.simulatedbank.banking.fraud.domain.AdvisoryClassifier.ClassifierOutcome(
+                        ClassifierStatus.TIMEOUT, OptionalDouble.empty(), "clef-omni", "internal-advisory-v5", null));
+
+        var service = new PreTransferAdvisoryService(
+                new PreTransferRuleScorer(new BigDecimal("3"), 5),
+                classifier,
+                Optional::empty,
+                () -> Optional.of(new com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.DualClassifierConfig(2, 0.70, 0.90)));
+        var local = new TransferRiskAssessmentController(
+                new TransferRiskAssessment(accounts, history, Clock.systemUTC(), service,
+                        java.time.Duration.ofSeconds(4), traces), MAX_BODY);
+        local.setScenarioEnabled(true);
+        local.setScenarioConfig(config);
+
+        var response = (TransferRiskAssessmentController.ScenarioV4Response) local.assess(
+                customer, body(requestJson), "scenarios-v4");
+
+        assertThat(response.status()).isEqualTo("WARNING");
+        assertThat(response.warningLevel()).isEqualTo("YELLOW");
+        assertThat(response.caseCode()).isEqualTo("C1");
+
+        var record = org.mockito.ArgumentCaptor.forClass(
+                com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort.TraceRecord.class);
+        verify(traces).recordAsync(record.capture());
+        @SuppressWarnings("unchecked")
+        var raSnapshot = (java.util.Map<String, Object>) record.getValue().featureSnapshot().get("recipientActivity");
+        assertThat(raSnapshot).isNotNull();
+        assertThat(raSnapshot.get("version")).isEqualTo("recipient-activity-v1");
+        assertThat(raSnapshot.get("currentWindowComplete")).isEqualTo(false);
+        assertThat(raSnapshot.get("baselineStatus")).isEqualTo("UNAVAILABLE");
     }
 
     private TransferRiskAssessment assessment() {

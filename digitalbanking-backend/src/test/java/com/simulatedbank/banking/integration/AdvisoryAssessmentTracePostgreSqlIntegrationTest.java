@@ -156,6 +156,35 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
     }
 
     @Test
+    void scenariosV4PersistsWarningLevelDecisionSourceAndDualThresholds() throws Exception {
+        String draftId = "v4-" + UUID.randomUUID();
+        var customer = sessionAuth(customerUserId, customerId, Set.of("ROLE_CUSTOMER", "TRANSFER_CREATE"));
+        mvc.perform(post("/api/v1/transfer-risk-assessment").with(customer)
+                        .header("X-Advisory-Capability", "scenarios-v4")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"sourceAccountId":"%d","destination":{"accountId":"%d"},
+                                 "amount":"500000.00","currency":"VND","purposeCategory":"INVOICE",
+                                 "includeClassifier":true,"draftId":"%s"}
+                                """.formatted(sourceAccountId, destAccountId, draftId)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("INSUFFICIENT_HISTORY"))
+                .andExpect(jsonPath("$.warningLevel").value("NONE"))
+                .andExpect(jsonPath("$.score").doesNotExist())
+                .andExpect(jsonPath("$.decisionSource").doesNotExist());
+        assertThat(repository.awaitIdle(Duration.ofSeconds(3))).isTrue();
+        var row = superDb.queryForMap("SELECT * FROM banking.advisory_assessment WHERE draft_id=?", draftId);
+        assertThat(row.get("warning_level")).isEqualTo("NONE");
+        assertThat(row.get("decision_source")).isEqualTo("NONE");
+        long id = ((Number) row.get("assessment_id")).longValue();
+        var staff = sessionAuth(9001L, null, Set.of("ROLE_ADMIN", "FRAUD_READ"));
+        mvc.perform(get("/api/v1/admin/advisory-assessments/" + id).with(staff))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.warningLevel").value("NONE"))
+                .andExpect(jsonPath("$.decisionSource").value("NONE"));
+    }
+
+    @Test
     void transferProjectionAllowsReadOnlyDespiteDefaultTableGrants() {
         assertThat(superDb.queryForObject("""
                 SELECT has_table_privilege('banking_app', 'banking.transfer_advisory_reference', 'SELECT')

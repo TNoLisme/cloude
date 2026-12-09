@@ -41,4 +41,35 @@ class JdbcAdvisoryExplanationTest {
                 summary("NO_WARNING", "SUCCESS", .9, "WARNING"), .4, "internal-advisory-v2", Map.of());
         assertThat(result.finalDecisionBasis()).isEqualTo("OR_SYSTEMONE_SCORE_EXCEEDED_THRESHOLD");
     }
+
+    @Test
+    void scenariosV4ExplainsProviderDecisionAndRuleFallback() {
+        var red = new Summary("1", "draft", "COMBINED", "1", "2", "masked", "3", "masked",
+                "1000000.00", "VND", "UNKNOWN", true, "WARNING", "NO_WARNING", List.of(), "SUCCESS",
+                0.91, List.of("SYSTEMONE"), 1, Instant.EPOCH, "correlation", null, "RED", "PROVIDER");
+        assertThat(JdbcAdvisoryAssessmentRepository.buildExplanation(
+                red, 0.70, "scenarios-qa-v1", Map.of("capability", "scenarios-v4")).finalDecisionBasis())
+                .isEqualTo("PROVIDER_SCORE_AT_OR_ABOVE_RED_THRESHOLD");
+
+        var yellow = new Summary("1", "draft", "COMBINED", "1", "2", "masked", "3", "masked",
+                "1000000.00", "VND", "UNKNOWN", true, "WARNING", "NO_WARNING", List.of(), "SUCCESS",
+                0.75, List.of("SYSTEMONE"), 1, Instant.EPOCH, "correlation", null, "YELLOW", "PROVIDER");
+        assertThat(JdbcAdvisoryAssessmentRepository.buildExplanation(
+                yellow, 0.70, "scenarios-qa-v1", Map.of("capability", "scenarios-v4")).finalDecisionBasis())
+                .isEqualTo("PROVIDER_SCORE_IN_YELLOW_BAND");
+
+        var low = new Summary("1", "draft", "COMBINED", "1", "2", "masked", "3", "masked",
+                "1000000.00", "VND", "UNKNOWN", true, "NO_WARNING", "WARNING", List.of(), "SUCCESS",
+                0.55, List.of("RULE", "SYSTEMONE"), 1, Instant.EPOCH, "correlation", null, "NONE", "PROVIDER");
+        assertThat(JdbcAdvisoryAssessmentRepository.buildExplanation(
+                low, 0.70, "scenarios-qa-v1", Map.of("capability", "scenarios-v4")).finalDecisionBasis())
+                .isEqualTo("PROVIDER_SCORE_BELOW_YELLOW_THRESHOLD");
+
+        var fallback = new Summary("1", "draft", "COMBINED", "1", "2", "masked", "3", "masked",
+                "1000000.00", "VND", "UNKNOWN", true, "WARNING", "WARNING", List.of(), "TIMEOUT",
+                null, List.of("RULE"), 1, Instant.EPOCH, "correlation", null, "YELLOW", "RULE");
+        assertThat(JdbcAdvisoryAssessmentRepository.buildExplanation(
+                fallback, 0.70, "scenarios-qa-v1", Map.of("capability", "scenarios-v4")).finalDecisionBasis())
+                .isEqualTo("PROVIDER_UNAVAILABLE_FALLBACK_TO_RULE_WARNING");
+    }
 }
