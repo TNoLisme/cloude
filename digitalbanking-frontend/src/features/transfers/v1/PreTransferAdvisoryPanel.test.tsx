@@ -15,6 +15,7 @@ import {
   advisoryTimeoutMs,
   responseSchemaV2,
   responseSchemaV3,
+  responseSchemaV4,
   type AdvisoryMemory,
 } from "./PreTransferAdvisoryPanel";
 
@@ -29,14 +30,18 @@ const response = (
   caseCode: string | null,
   questionCode: string | null = null,
   status = caseCode ? "WARNING" : "NO_WARNING",
+  warningLevel: "NONE" | "YELLOW" | "RED" = status === "WARNING"
+    ? "YELLOW"
+    : "NONE",
+  reasons: string[] = [],
 ) =>
   Response.json({
     status,
-    reasons: [],
+    warningLevel,
+    reasons,
     correlationId: "fixture",
     caseCode,
     questionCode,
-    reviewRecommended: false,
   });
 const client = (fetcher: typeof fetch) =>
   createApiClient({ baseUrl: "/api/v1", fetch: fetcher });
@@ -78,22 +83,22 @@ it.each([
     await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1));
     const options = fetcher.mock.calls[0][1]!;
     expect(new Headers(options.headers).get("X-Advisory-Capability")).toBe(
-      "scenarios-v3",
+      "scenarios-v4",
     );
     expect(JSON.parse(String(options.body))).not.toHaveProperty("description");
     expect(JSON.parse(String(options.body)).includeClassifier).toBe(true);
   },
 );
 
-it("renders UNUSUAL_TRANSFER_BURST banner without question and supports reviewRecommended", async () => {
+it("renders UNUSUAL_TRANSFER_BURST banner without question and supports RED warning level", async () => {
   const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
     Response.json({
       status: "WARNING",
+      warningLevel: "RED",
       reasons: ["UNUSUAL_TRANSFER_BURST"],
       correlationId: "fixture",
       caseCode: null,
       questionCode: null,
-      reviewRecommended: true,
     }),
   );
   render(
@@ -104,7 +109,10 @@ it("renders UNUSUAL_TRANSFER_BURST banner without question and supports reviewRe
     />,
   );
   expect(
-    await screen.findByText(
+    await screen.findByText(/giao dịch có dấu hiệu bất thường/i),
+  ).toBeTruthy();
+  expect(
+    screen.getByText(
       /nhiều giao dịch với tổng số tiền lớn trong thời gian ngắn/i,
     ),
   ).toBeTruthy();
@@ -164,7 +172,9 @@ it("keeps a neutral caution when the customer answers Không", async () => {
   ).toBeTruthy();
   expect(screen.queryByText(/hoàn tiền/i)).toBeNull();
   expect(screen.queryByText(/an toàn/i)).toBeNull();
-  expect(screen.getByText(/hãy kiểm tra giao dịch trước/i)).toBeTruthy();
+  expect(
+    screen.getByText(/bạn nên kiểm tra kỹ thông tin người nhận/i),
+  ).toBeTruthy();
 });
 
 it("never opens an AI-only or combined question", async () => {
@@ -181,7 +191,7 @@ it("never opens an AI-only or combined question", async () => {
   ).toBeTruthy();
   await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1));
   expect(screen.queryByText(/chuyển tiền vừa nhận/i)).toBeNull();
-  expect(screen.queryByText(/hãy kiểm tra giao dịch trước/i)).toBeNull();
+  expect(screen.queryByText(/dấu hiệu bất thường/i)).toBeNull();
 });
 
 it("rejects missing fields or inconsistent question/case", async () => {
@@ -279,28 +289,48 @@ it("times out without blocking", async () => {
   expect(screen.getByText(/chưa thể đánh giá/i)).toBeTruthy();
 });
 
-it("uses the combined recommendation without adding a second question or request", async () => {
-  const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
-    Response.json({
+it("renders generic YELLOW and RED provider warnings without jargon", async () => {
+  expect(advisoryTimeoutMs).toBe(5000);
+  expect(
+    responseSchemaV4.safeParse({
       status: "WARNING",
+      warningLevel: "RED",
       reasons: [],
-      correlationId: "combined-fixture",
-      caseCode: "C1",
+      correlationId: "v4-red",
+      caseCode: null,
       questionCode: null,
-      reviewRecommended: true,
-    }),
+    }).success,
+  ).toBe(true);
+
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(response(null, null, "WARNING", "YELLOW", []))
+    .mockResolvedValueOnce(response(null, null, "WARNING", "RED", []));
+  const api = client(fetcher);
+  const view = render(
+    <PreTransferAdvisoryPanel client={api} csrfToken="fixture" draft={draft} />,
   );
-  render(
+  expect(
+    await screen.findByText(/bạn nên kiểm tra kỹ thông tin người nhận/i),
+  ).toBeTruthy();
+  expect(screen.queryByRole("group")).toBeNull();
+  expect(document.body.textContent).not.toMatch(
+    /SystemOne|fallback|timeout|clef|score/i,
+  );
+
+  view.rerender(
     <PreTransferAdvisoryPanel
-      client={client(fetcher)}
+      client={api}
       csrfToken="fixture"
-      draft={draft}
+      draft={{ ...draft, amount: "7000.00" }}
     />,
   );
   expect(
-    await screen.findByText(/bạn nên xác minh yêu cầu qua một kênh/i),
+    await screen.findByText(/giao dịch có dấu hiệu bất thường/i),
   ).toBeTruthy();
-  expect(screen.getByText(/đối chiếu tên/i)).toBeTruthy();
-  expect(screen.queryByRole("group")).toBeNull();
-  expect(fetcher).toHaveBeenCalledTimes(1);
+  expect(screen.getByText(/kênh liên hệ độc lập/i)).toBeTruthy();
+  expect(fetcher).toHaveBeenCalledTimes(2);
+  expect(document.body.textContent).not.toMatch(
+    /SystemOne|fallback|timeout|clef|score/i,
+  );
 });

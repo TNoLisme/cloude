@@ -17,9 +17,42 @@ const scenarios = [
   { label: "Chưa đủ lịch sử", id: "3003", status: "INSUFFICIENT_HISTORY" },
   { label: "Phản hồi chậm (quá hạn chờ)", id: "3004", status: "WARNING" },
   { label: "Không đánh giá được", id: "3006", status: "UNAVAILABLE" },
+  {
+    label: "C2 — Chuyển ít rồi yêu cầu chuyển thêm",
+    id: "3007",
+    status: "WARNING",
+  },
+  {
+    label: "C3 — Dồn nhiều khoản tới cùng người nhận",
+    id: "3008",
+    status: "WARNING",
+  },
+  {
+    label: "C4 — Tiền và nhịp chuyển lệch lịch sử",
+    id: "3009",
+    status: "WARNING",
+  },
+  {
+    label: "C5 — Nhận tiền rồi được yêu cầu chuyển tiếp",
+    id: "3010",
+    status: "WARNING",
+  },
+  {
+    label: "Burst — Nhiều giao dịch, đổi người nhận",
+    id: "3011",
+    status: "WARNING",
+  },
+  { label: "Đỏ — Cần dừng lại xác minh", id: "3012", status: "WARNING" },
 ] as const;
 const amount = "350000.00";
 const sourceAccountId = "3001";
+const caseByDestination: Record<string, Assessment["caseCode"]> = {
+  "3002": "C1",
+  "3007": "C2",
+  "3008": "C3",
+  "3009": "C4",
+  "3010": "C5",
+};
 
 export const advisoryPreviewHandler = http.post(
   "*/api/v1/transfer-risk-assessment",
@@ -70,11 +103,21 @@ export const advisoryPreviewHandler = http.post(
       );
     const response: Assessment = {
       status: scenario.status,
-      reasons: [],
+      warningLevel:
+        scenario.id === "3012"
+          ? "RED"
+          : scenario.status === "WARNING"
+            ? "YELLOW"
+            : "NONE",
+      reasons: scenario.id === "3011" ? ["UNUSUAL_TRANSFER_BURST"] : [],
       correlationId: "advisory-preview",
-      caseCode: scenario.status === "WARNING" ? "C1" : null,
-      questionCode: null,
-      reviewRecommended: false,
+      caseCode: caseByDestination[scenario.id] ?? null,
+      questionCode:
+        scenario.id === "3007"
+          ? "SECOND_TRANSFER_ESCALATION"
+          : scenario.id === "3010"
+            ? "RECENT_INCOMING_FORWARD"
+            : null,
     };
     return HttpResponse.json(response);
   },

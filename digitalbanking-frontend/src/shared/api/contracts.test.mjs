@@ -27,6 +27,9 @@ describe("advisory capability payload contract", () => {
   const v3 = z.fromJSONSchema(
     v1.components.schemas.TransferScenarioV3AssessmentResponse,
   );
+  const v4 = z.fromJSONSchema(
+    v1.components.schemas.TransferScenarioV4AssessmentResponse,
+  );
   const base = {
     status: "WARNING",
     reasons: [],
@@ -78,6 +81,36 @@ describe("advisory capability payload contract", () => {
     );
   });
 
+  it("supports Provider-led warningLevel in scenarios-v4 without reviewRecommended", () => {
+    const v4Red = {
+      ...base,
+      warningLevel: "RED",
+      caseCode: null,
+      questionCode: null,
+    };
+    const v4None = {
+      ...base,
+      status: "NO_WARNING",
+      warningLevel: "NONE",
+      caseCode: null,
+      questionCode: null,
+    };
+    expect(v4.safeParse(v4Red).success).toBe(true);
+    expect(v4.safeParse(v4None).success).toBe(true);
+    expect(
+      v4.safeParse({
+        ...base,
+        warningLevel: "YELLOW",
+        caseCode: "C2",
+        questionCode: "SECOND_TRANSFER_ESCALATION",
+      }).success,
+    ).toBe(true);
+    expect(v4.safeParse({ ...v4Red, reviewRecommended: true }).success).toBe(
+      false,
+    );
+    expect(v4.safeParse({ ...v4Red, score: 0.92 }).success).toBe(false);
+  });
+
   it.each([
     ["C1", null],
     ["C2", "SECOND_TRANSFER_ESCALATION"],
@@ -127,8 +160,8 @@ describe("advisory capability payload contract", () => {
   );
 });
 describe("separate v1/v2 contracts", () => {
-  it("preserves v1 session and masked account owner in the additive v1.8.0 contract", () => {
-    expect(v1.info.version).toBe("1.8.0");
+  it("preserves v1 session and masked account owner in the additive v1.9.0 contract", () => {
+    expect(v1.info.version).toBe("1.9.0");
     expect(v1.components.securitySchemes.sessionCookie.name).toBe("DB_SESSION");
     expect(v1.components.schemas.ChallengePurpose.enum).toContain(
       "LOGIN_NEW_DEVICE",

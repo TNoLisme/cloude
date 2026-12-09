@@ -104,11 +104,11 @@ vi.mock("./RecipientResolvePanel", () => ({
 
 const scenario = {
   status: "WARNING",
+  warningLevel: "YELLOW",
   reasons: [],
   correlationId: "fixture",
   caseCode: "C2",
   questionCode: "SECOND_TRANSFER_ESCALATION",
-  reviewRecommended: false,
 };
 afterEach(() => {
   cleanup();
