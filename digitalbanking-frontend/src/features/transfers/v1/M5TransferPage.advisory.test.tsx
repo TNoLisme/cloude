@@ -58,8 +58,15 @@ vi.mock("antd", () => ({
       </div>
     ),
   },
-  Input: (props: React.InputHTMLAttributes<HTMLInputElement>) => (
-    <input {...props} />
+  Input: Object.assign(
+    (props: React.InputHTMLAttributes<HTMLInputElement>) => (
+      <input {...props} />
+    ),
+    {
+      TextArea: (props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) => (
+        <textarea {...props} />
+      ),
+    },
   ),
   Select: ({
     id,
