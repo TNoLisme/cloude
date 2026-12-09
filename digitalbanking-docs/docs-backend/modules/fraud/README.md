@@ -1,8 +1,8 @@
 # Module `fraud` — Chỉ mục & Đặc tả Kỹ thuật
 
-> **Mốc run-04 mới hơn:** [BE-AI-05](BE-AI-05-integrated-systemone.md) triển khai một assessment scenarios-v2 dùng cả rule và SystemOne. QA SystemOne **ON**, gọi hosted thật SUCCESS/TIMEOUT, không đổi ngưỡng để tạo cảnh báo. V32 xử lý link worker/late trace; nhóm cuối77pass/1hosted-opt-in-skip, FE34pass/gates đạt. API transfer/replay/link/audit đạt; browser cuối cần login lại, SLA cold transfer và owner/privacy/retention/merge còn mở. [Evidence run-04](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-04.md). Run-03 phía dưới là lịch sử trước bật provider.
+Demo Transfer Advisory: [case, công thức và thao tác](BE-AI-07-cases-and-demo.md), [run-06 kiểm chứng ngoài E2E](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md). Phiên demo dùng DB mới/seed chính thức, không xóa lịch sử cũ.
 
-> **Advisory hiện hành07/12 run-03:** đã deploy fixture history; API/browser C3/C4 và đối chứng dưới floor đạt trước deadline, full runtime audit chain đạt. Browser sau sửa còn kiểm subset C1/C5/neutral copy. SystemOne QA OFF, task/owner review/merge chưa đóng. [Runtime verification](BE-AI-04-runtime-verification-2026-12-07.md) và [run-03](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-03.md) ghi image/source/deadline/test, phân biệt lịch sử prototype với kết quả mới.
+> **Hiện hành 09/12/2026:** scenarios-v4 / OpenAPI 1.9.0, SystemOne quyết định mức NONE/YELLOW/RED khi có điểm hợp lệ; thiếu kết quả thì dùng rule. QA V40 đã có kết quả API/FE từng phần, chưa đóng browser và runtime acceptance. Xem [thiết kế và trạng thái](BE-AI-05-integrated-systemone.md), [chỉ mục bằng chứng](BE-AI-verification-index.md).
 
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-MOD-FRAUD-00`

@@ -12,6 +12,8 @@
 | Source UI | 9e09a71fd2c79c0486c4ee958e02fa2ef884314e |
 | Owner | Frontend |
 
+> **Thiết kế Advisory v4: Draft — chờ review.** Metadata Hoàn thành của baseline không nghiệm thu UI/browser/E2E của Extension. Chi tiết ở mục Advisory; [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md|demo API thật/preview và deadline]].
+
 ## 1. Nguồn UI và phạm vi
 
 [Source frontend/src/features/transfers/TransferPage.tsx dòng 43–178](https://github.com/TNoLisme/cloude/blob/9e09a71fd2c79c0486c4ee958e02fa2ef884314e/frontend/src/features/transfers/TransferPage.tsx#L43-L178)
@@ -86,19 +88,15 @@ Khi UI đổi, cập nhật component/selector và nội dung tại file này c�
 
 Source mới src/features/transfers/v1/RecipientResolvePanel.tsx và recipient-api.ts, được mở từ dashboard v1 tại /customer/transfers/new. Dùng layout/tokens Ant hiện hành, không đổi preview legacy/v2. Panel gồm input số nhận, nút Xác minh, tên đầy đủ từ response + số che, nút Xem lại người nhận và Gửi lệnh disabled. Chưa có dữ liệu xác minh khóa xem lại; input đổi xóa kết quả ngay, abort/bỏ response cũ. Status quota có thời gian chờ; 422 chung không tiết lộ trạng thái nội bộ. Tên chỉ component memory, xóa khi rời màn/đổi phiên. Đây là lát GAP-02, không là hoàn tất form submit/OTP/result của M5. Người dùng chọn full name và quota qua chat 28/11; browser/manual review vẫn cần kết quả thực tế.
 
-### Advisory trong review v1 · 05/12/2026
+### Advisory trong review v1 — scenarios-v4, 09/12/2026
 
-**Run-04 ngày07/12, thay mô tả RULE_ONLY run-03:** một request scenarios-v2/includeClassifier=true. Vẫn giữ các banner/câu hỏi C1–C5; reviewRecommended chỉ thêm câu “Bạn nên xác minh yêu cầu qua một kênh liên hệ độc lập trước khi chuyển tiền.” khi provider SUCCESS đạt ngưỡng cho case rule. Không có thêm câu hỏi hoặc score. Đang chờ/lỗi vẫn confirm được, rời review bỏ phản hồi. Server không streaming; FE chờ tối đa2.5s cho kết quả cuối. Xem [run-04](../../evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-04.md), không đồng nhất component/API với browser hoặc UI review.
+PreTransferAdvisoryPanel nằm dưới tóm tắt nháp, trước Sửa thông tin/Xác nhận chuyển tiền. Một combined request, timeout UI 5000ms; nút xác nhận không chờ assessment. Không có lượt rule sớm rồi gọi SystemOne bổ sung.
 
-**Cập nhật hiện hành07/12 theo DEC-ADV-20261207-C:** panel giữ vị trí dưới review/trước các nút, một request RULE_ONLY; mô tả hai lượt bên dưới là lịch sử. C1/C3/C4 chỉ banner, C2/C5 có tối đa một câu hỏi. Chọn Không hiện “Bạn vẫn nên kiểm tra lại thông tin người nhận và mục đích chuyển tiền.”, banner không mất. Không cảnh báo/thiếu lịch sử/lỗi-quá hạn có câu riêng; feature off không render giả đã kiểm. Confirm không phụ thuộc advisory/đáp án. Cùng draft không hỏi lại sau back/review, đáp án/guidance bỏ khi rời review; đổi draft reset. [run-03](../../evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-03.md) ghi subset browser sau sửa; UI review vẫn mở.
+Banner vàng nhắc kiểm tra người nhận/yêu cầu; đỏ khuyên dừng lại và xác minh độc lập. Chỉ C2/C5 có một câu hỏi khi final warning giữ case; Có/Không chắc có hướng dẫn xác minh, Không vẫn có nhắc kiểm tra. Không có cảnh báo không diễn giải an toàn. Thiếu lịch sử/không khả dụng có copy trung tính riêng; feature off không hiện giả đã kiểm. Không lộ score/model/provider/error kỹ thuật.
 
-`PreTransferAdvisoryPanel` nằm dưới tóm tắt nháp, trước các nút “Sửa thông tin” và “Xác nhận chuyển tiền”. Cảnh báo giải thích tín hiệu từ lịch sử và đề nghị xác minh độc lập khi bị thúc giục. Trạng thái thiếu lịch sử dùng câu riêng với lỗi dịch vụ. Khi đổi nháp, panel huỷ request cũ và chỉ hiển thị kết quả khớp nháp hiện tại. Nút xác nhận vẫn do luồng chuyển tiền điều phối. Mức hiện tại là test thành phần và smoke mở trang đăng nhập QA, chờ review UI và browser có phiên CUSTOMER. [Phiếu kiểm chứng](../../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-02.md)
+Đổi nháp hoặc rời review hủy/bỏ response cũ. Cùng nháp không hỏi lại sau back/review; đáp án/guidance không lưu bền. Mục đích tùy chọn hiển thị cùng tóm tắt nháp và đọc lại ở history/receipt. Logic case/provider ở [[digitalbanking-docs/docs-common/design/06. transfer-advisory.md|design/06]], kết quả [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|run-06]]. Component/API pass không thay browser/UI review.
 
-Phác thảo demo ca đã duyệt đề xuất lời nhắc nội tuyến, xác minh qua kênh chính thức, giữ nguyên vị trí nút khi trạng thái đổi và không hiện cảnh báo đến muộn sau khi đã xác nhận. [Copy đề xuất, trình tự và test](../../../docs-backend/modules/fraud/BE-AI-01-advisory-implementation-status.md#8-kế-hoạch-be-fe-cho-ca-giả-danh-ngân-hàng)
-
-Demo v1 (`run-04`, lịch sử) từng hiển thị lời nhắc nội tuyến với lý do allowlist, dùng live region cho trạng thái và báo không thể đánh giá sau 700 ms; ở bản hiện hành (`run-08`), FE gọi hai lượt (rule trước, SystemOne sau) với deadline 2.500 ms và hỗ trợ `purposeCategory` tùy chọn. Trình duyệt đã kiểm cảnh báo, thiếu lịch sử, quá hạn và xác nhận giả lập. Cần duyệt UI riêng và kiểm hành trình browser với backend QA trước nghiệm thu tích hợp. [Phiếu run-04](../../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-04.md)
-
-Môi trường QA API mode `5184` cung cấp kịch bản thật với tài khoản tổng hợp. Trong test DOM gọi API thật, nháp 350.000 VND đến đích chưa xuất hiện nhận `WARNING`, đổi nháp còn 150.000 VND bỏ cảnh báo cũ. Lời nhắc đến từ rule BE. QA đã bỏ phụ thuộc LLM cục bộ. [Phiếu run-06](../../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-06.md)
+Preview riêng có đủ case/màu/neutral/slow/error và confirm chỉ nội bộ; xem [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md|guide demo]]. Các mốc UI 700ms/2.5s/hai POST/RULE_ONLY được giữ trong [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-verification-index.md|evidence lịch sử]], không phải thiết kế hiện tại.
 
 ### Step-up 428 trước create theo contract mới
 
@@ -113,7 +111,7 @@ Browser 22/11/2026 đã xem form, review và kịch bản tài khoản rỗng; n
 ## Bổ sung preview ngày 13/11/2026 — được duyệt UI/mock ngày 14/11/2026
 
 Source tham chiếu đã được khôi phục tại digitalbanking-frontend. Màn này có thể mở qua thanh Preview UI; APP-BOOTSTRAP dùng trạng thái Khôi phục phiên. Khung preview tại src/mocks/PreviewShell.tsx, adapter tại src/mocks/legacy-preview.ts. Đây là fixture chỉ xem được người phụ trách FE cho phép ngày 13/11/2026; thao tác thiếu contract bị khóa, không thay đặc tả nghiệp vụ đích. Các trạng thái sâu của form register/recovery/PIN chưa được mô phỏng. Task FE-FND-02-MOCK được người phụ trách FE duyệt UI/mock trong chat ngày 14/11/2026; nhiệm vụ đồng bộ contract và tích hợp vẫn mở; bằng chứng và giới hạn ở [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-MOCK/2026-11-13-c1760f1/run-01.md]].
-# Trạng thái v1 mới nhất — M5 ngày 28/11/2026
+## Mốc tích hợp v1 — M5 ngày 28/11/2026
 
 Lát v1 `/customer/transfers/new` nay dùng M5TransferPage, thay panel recipient độc lập bằng form/review/OTP/submit/result. Đây là wiring M5 user cho phép, chưa duyệt thiết kế cuối; preview mock v2/legacy bên dưới giữ nguyên. Form nguồn ACTIVE/VND, loại own/intra-bank, destination own accountId hoặc resolver embedded, Money hai số lẻ dương, nội dung255 và hạn mức server. Review khóa sửa khi bắt đầu intent. OTP/resend/cooldown theo BE; không FIDO/PASSCODE. Unknown hiện cùng-key retry có giới hạn và kiểm tra reference; không có nút tạo key thay thế. Chi tiết DEC-INT-024, management/18 và run-04; browser critical flow còn mở.
 
@@ -121,4 +119,4 @@ Lát v1 `/customer/transfers/new` nay dùng M5TransferPage, thay panel recipient
 
 ## Bổ sung DEC-AI-03 ngày 05/12/2026
 
-Form chọn mục đích tùy chọn bên cạnh nội dung hiện hành, review hiển thị nhãn danh mục. Backend lưu mục đích, lịch sử và chi tiết đọc lại đúng danh mục. Panel có thêm lý do tổng tiền 24h, tần suất 24h và chuỗi 10 phút toàn customer. Rule hiện trước, SystemOne bổ sung sau. Cảnh báo của cùng nháp được giữ khi request sau lỗi. Đổi purpose/source/destination/amount/session hủy luồng đánh giá cũ. [Phiếu run-08](../../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md)
+Form chọn mục đích tùy chọn cạnh nội dung, review hiển thị danh mục; history/receipt đọc lại đúng mục đích đã lưu. Flow hai lượt của [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md|run-08 ngày 05/12]] là lịch sử; semantics cảnh báo hiện tại theo phần scenarios-v4 phía trên.

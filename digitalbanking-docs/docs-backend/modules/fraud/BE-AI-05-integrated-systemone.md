@@ -1,67 +1,122 @@
-# BE-AI-05 — Assessment Rule + SystemOne dùng được từ FE
+# BE-AI-05 — Transfer Advisory: thiết kế hiện hành và mức kiểm chứng
 
-> **Tích hợp audit 08/12/2026:** V32 binding trong các đoạn lịch sử bên dưới là version của QA cũ. Trên chuỗi tích hợp mới, audit V1–V33 được giữ nguyên và binding advisory là V39 sau V38. Không áp chuỗi này trực tiếp vào DB QA cũ; kết quả kiểm thử và các giới hạn của revision tích hợp xem [phiếu mới](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-a79025eb/run-01.md).
+> **Dự án / mã:** Digital Banking MVP / BE-AI-05
+> **Phiên bản / ngày:** 2.0 draft / 09/12/2026
+> **Trạng thái:** Draft — chờ review; checks ngoài E2E đạt không thay nghiệm thu task cha
+> **Owner / reviewer:** Fraud/Transfer theo phân công dự án; review chuyên môn chưa hoàn tất
 
-## Bổ sung run-07 — scenarios-v3 additive, 07/12/2026
+Ngày cập nhật: 09/12/2026. Phạm vi Extension QA, không phải nghiệm thu production. Source: HEAD `6503c165` + working tree chưa commit; HEAD không đại diện toàn bộ source đã kiểm. Quyết định hiện hành: DEC-AI-04/05.
 
-Theo quyết định người dùng, `X-Advisory-Capability: scenarios-v3` giữ nguyên C1–C5 và thêm customer-wide `UNUSUAL_TRANSFER_BURST` sau ưu tiên C1–C5. Burst trả WARNING với case/question null; không hỏi. Scenarios-v2 vẫn không nhận burst. Không có AI-only warning; SystemOne chỉ tạo `reviewRecommended` khi rule đã WARNING và score SUCCESS đạt threshold. Provider gửi feature `internal-advisory-v3`, prompt `internal-advisory-v4`, policy `scenarios-qa-v1` và `scenario-facts-v2` là các version riêng.
+Nguồn ngữ nghĩa chung là [DESIGN-ADV-06](../../../docs-common/design/06.%20transfer-advisory.md) và [API §8.3.3.4](../../../docs-common/07.%20API%20contracts.md#8334-capability-scenarios-v4--provider-led-level-và-rule-fallback). Tài liệu này mô tả hiện thực backend và mức kiểm chứng; đọc [chỉ mục evidence](BE-AI-verification-index.md) cho lịch sử, revision và kết quả từng lượt. [BE-AI-07](BE-AI-07-cases-and-demo.md) giải thích từng case/công thức/copy và cách tạo phiên demo. Không dùng mô tả v2/v3 hoặc DB QA cũ để kết luận trạng thái v4.
 
-SystemOne nhận `rule_status`, `rule_reasons` allowlist, `selected_case`, policy/facts version và snapshot aggregate cặp/incoming gồm completeness, counts/sums/median/gap/latest facts. Không gửi raw history, account/customer ID, tên, description, OTP hoặc câu trả lời FE. C5 incoming aggregate nói về tiền vào nguồn đang xét, không gửi identifier. Test payload local kiểm version/facts và PII allowlist; chưa gọi hosted provider sau khi thêm v3.
+## 1. Quyết định cảnh báo hiện tại
 
-Controller regression xác nhận v3 burst Warning/no case/no question và v2 cùng facts No warning. Cần còn kiểm integration HTTP thật, SystemOne hosted synthetic, trace persistence/staff UI và acceptance browser trên image mới.
+Rule C1–C5 và customer-wide burst cung cấp kết quả/facts cho SystemOne. Không có ML/training, thang điểm rule hoặc weighted fusion.
 
-
-> Review tiếp nối07/12 khoảng19:20: [run-06](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-06.md) ghi counterexample chuỗi đổi đích giữa scorer cũ và policy FE v2, thiếu actual facts C2–C5 trong trace/provider, explanation admin còn semantics OR baseline và các section docs cần đồng bộ. Targeted tests81backend pass/1skip,37FEpass, API generated check đạt; flag QA SystemOne true. Đây là review, không nghiệm thu các finding hoặc browser/SLA.
-
-Ngày07/12/2026 Asia/Bangkok; HEAD6b1ada9c + working tree chưa commit. Tiếp tục BE-AI-04 theo yêu cầu người điều hành “thực hiện hết đi cho t”. Không có model ML hoặc training. Đây là Extension QA, chưa ký nghiệm thu production/BA/Risk/Security.
-
-## 1. Vấn đề và lựa chọn
-
-Scenarios-v1 cấp C1–C5 ở rule-only nhưng lượt combined cũ chạy provider rồi trả UNAVAILABLE/null. FE bỏ request thứ hai theo DEC-ADV-20261207-C, khiến SystemOne không còn tham gia luồng khách hàng. Bật flag đơn thuần không giải quyết việc này.
-
-Scenarios-v2 là capability mới, giữ nguyên baseline và v1. Một request includeClassifier=true đánh giá rule C1–C5, rồi cross-check SystemOne bằng aggregate backend và rule status trong ngân sách còn lại. Chỉ khi có case rule WARNING và provider SUCCESS/score hợp lệ đạt threshold DB mới trả reviewRecommended=true. FE dùng cờ để thêm câu xác minh độc lập; không thêm câu hỏi, không nâng điểm thành kết luận gian lận. Provider thấp/lỗi/quá hạn không xóa case hoặc tự tạo case. NO_WARNING/INSUFFICIENT_HISTORY/UNAVAILABLE luôn false. Không sửa ngưỡng để có demo AI dương tính.
-
-Response sáu trường: status/reasons/correlationId/caseCode/questionCode/reviewRecommended. Score/model/raw history/provider text không trả cho khách. C2/C5 vẫn hỏi tối đa một câu; đáp án FE không ra provider/audit/hash. Nút confirm không đợi assessment; rời review hủy/bỏ phản hồi. Response là JSON cuối, không streaming rule sớm: panel có thể loading tối đa2.5s. Tiền vẫn được kiểm riêng bởi POST transfers.
-
-## 2. Kiến trúc và module
-
-1. Controller parse strict/kiểm role CUSTOMER/TRANSFER_CREATE; v2 opt-in rõ ràng, capability cũ giữ nguyên semantics.
-2. TransferRiskAssessment kiểm ownership nguồn, resolve đích, đọc ScenarioFacts cùng mốc t, chọn C5→C2→C3→C4→C1; capacity2 không queue.
-3. Trong phần budget còn lại, đọc advisory aggregate hai phía và tuổi đích từ port hiện có. Query lỗi thì giữ rule. Không giữ transaction/connection DB trong thời gian HTTP provider.
-4. PreTransferAdvisoryService.crossCheck nhận Features và trạng thái rule đã chọn, resolve classifier config có version từ advisory_config, gọi adapter an toàn. Classifier không được thay rule result.
-5. SystemOneAdvisoryClient gửi numeric/enum minimized, same-owner đã xác minh, purpose tự khai và rule status. Không account/customer ID, tên, description, OTP/key/password hoặc raw history. HTTPS, không redirect, response cap8192bytes, validate score hữu hạn[0,1]. Deadline HTTP trừ cả serialize/request setup, không cấp lại ngân sách sau chuẩn bị payload.
-6. Một trace COMBINED best-effort: snapshot aggregate/policy/case/reviewRecommended, classifier outcome/model/prompt/config version/threshold/score/HTTP status/latency và kết quả cuối. Staff FRAUD_READ xem qua API/UI hiện có; CUSTOMER403.
-
-Clock t chung không có nghĩa hai projection cùng repeatable-read snapshot; không tuyên bố snapshot tuyệt đối dưới concurrent writes. Threshold/prompt/feature và QA policy là các version riêng. Ngưỡng C1–C5 hiện có trong QA config; chưa hiệu chuẩn production.
-
-## 3. Phase và trạng thái
-
-| Phase | Đầu ra | Trạng thái |
+| Điều kiện | Kết quả khách hàng | Decision source trong trace |
 |---|---|---|
-| Contract | API07 §8.3.3.2 → OpenAPI1.7.0 draft → generated types; strict case/question/recommendation | Đã triển khai, chờ review semantics |
-| BE | V2 orchestration, monotone rule, cross-check, trace và budget | Đã triển khai; tests mục tiêu có bằng chứng run-04 |
-| FE | Một request v2, dùng recommendation, không chặn confirm, stale/timeout/reset/feature-off | Đã triển khai; component/contract/gates đạt trước sửa deadline adapter |
-| QA | Bật provider qua cấu hình local/proxy đã duyệt, giữ DB/volume/credentials | Image89f30dcb… đã deploy,914class vàV32khớp source; provider thật SUCCESS/TIMEOUT, audit/ledger/link qua restart đạt |
-| Acceptance | Browser, bounded burst, staff trace/RBAC, audit/balance, giới hạn và PR dossier | Theo run-04, không tự đóng owner/merge |
+| Provider SUCCESS, score >= red threshold | WARNING / RED | PROVIDER |
+| Provider SUCCESS, yellow <= score < red | WARNING / YELLOW | PROVIDER |
+| Provider SUCCESS, score < yellow | NO_WARNING / NONE; bỏ case/câu hỏi cảnh báo cũ | PROVIDER |
+| Provider không có kết quả hợp lệ, rule WARNING | WARNING / YELLOW theo rule | RULE |
+| Provider không có kết quả hợp lệ, rule NO_WARNING | NO_WARNING / NONE | RULE |
+| Rule thiếu dữ liệu hoặc không khả dụng và không có provider hợp lệ | Giữ INSUFFICIENT_HISTORY hoặc UNAVAILABLE, level NONE | NONE |
 
-## 4. Cấu hình và vận hành
+Ngưỡng seed V40/config v2 là yellow0.700/red0.900, đọc từ `banking.advisory_config` theo version/effective time. Đây là tham số QA chưa hiệu chuẩn, không phải xác suất gian lận. Thiếu/overlap/invalid config không được thành ngưỡng0. Source hiện bỏ provider khi thiếu median nguồn hoặc rule UNAVAILABLE; không hứa SystemOne đánh giá được mọi nháp.
 
-`Deploy-AdvisoryQa.ps1 -Image digitalbanking-backend:advisory-scenarios-qa-history-systemone-6b1ada9c -EnableSystemOne` nạp đúng bốn biến provider từ backend.env local (`.env`), whitelist HTTPS host sys1-proxy.uaiymygf.workers.dev và dùng key có sẵn. Key không ra output. DPAPI credentials/PII/HMAC vẫn dùng file cũ; chỉ recreate BE/SMS, giữ PostgreSQL/DB cũ/volume. Bỏ switch là tắt SystemOne, không phải reset dữ liệu.
+SystemOne có thể cảnh báo dù rule chưa chọn case; khi không có case thì dùng banner chung, không tự bịa C1–C5. Rule WARNING có thể bị thay bằng NO_WARNING khi provider SUCCESS dưới yellow; chỉ fallback rule nếu không có kết quả provider hợp lệ. Semantics này thay thế monotone OR/cross-check của các capability cũ.
 
-QA budget2000ms, HTTP timeout2s, FE2500ms. Cold/JIT/scheduling/pool/SQL có thể thêm overhead; không tuyên bố hard real-time. Test chậm chỉ chứng minh fallback; số đo bounded burst không thay production load/p95/SLA. Không có quyền gửi dữ liệu thật ra proxy theo phê duyệt fixture tổng hợp.
+C2/C5 tối đa một câu hỏi khi cảnh báo tương ứng được hiển thị. Đáp án chỉ ở FE, không gửi provider/audit/hash. Khách không thấy score, model, timeout hoặc nguồn fallback. Confirm không bị assessment khóa; advisory không quyết định OTP/limit/settlement/ledger.
 
-`Test-AdvisoryQaAccess.ps1 -VerifyCombined` kiểm C4 hiện hữu, trace và burst12 request rule-only; `-CombinedCase C1 -SkipBurst` kiểm nháp8M từ nguồn0016 tới0015 không gửi tiền. Mỗi run tối đa4 provider calls, giữ mọi outcome; không retry vô hạn. Kiểm thành công provider khác với kiểm recommendation=true.
+## 2. Contract và tương thích
 
-`-ConfirmLinkedFixture` đã ghi một transfer QA1M theo key/draft cố định qa-systemone-confirm-20261207-1, refTXN23417730JP9D01P1VLQ9. Sau restart, chạy lại replay cùngref/khôngdebitthêm, assessment mới tự ghép từ bindingV32. Source hiện16.3M, đích0018 hiện1.4M. Đây là activity mới qua API thật; không sửa9timestamp seed. Lượt tạo đầu8608ms, replay154ms; replay không thay benchmark tạo mới hoặc chứng minh SLA. Read-only probe kiểm toànchain/account-ledger đều đạt.
+- OpenAPI1.9.0; endpoint vẫn `POST /api/v1/transfer-risk-assessment`.
+- FE hiện gửi `X-Advisory-Capability: scenarios-v4` và `includeClassifier=true`.
+- Response khách v4 đúng sáu trường: `status`, `warningLevel`, `reasons`, `correlationId`, `caseCode`, `questionCode`. `decisionSource`/score/threshold/model thuộc staff trace, không thuộc response khách.
+- Baseline/v1/v2/v3 giữ semantics riêng. V2/v3 chỉ cho SystemOne bổ sung recommendation vào warning rule; v3 thêm burst không case/question. Không dùng response/validator v4 cho client cũ.
+- V4 là JSON cuối, không streaming rule sớm. Rời review/đổi nháp phải abort hoặc bỏ kết quả cũ.
 
-## 5. Verification và review còn mở
+Nguồn ngữ nghĩa: [API contracts](../../../docs-common/07.%20API%20contracts.md), [design advisory](../../../docs-common/design/06.%20transfer-advisory.md), [OpenAPI](../../../openapi/digital-banking-v1.yaml).
 
-FE DOM integration opt-in với API thật đã đạt lúc15:13:57: login/password/OTP/session/CSRF, một POST scenarios-v2 cho mỗi nháp, C4 ở1M và đối chứng NO_WARNING ở999999; không tạo transfer. File `PreTransferAdvisoryPanel.live.test.tsx` mặc định skip, dùng credential QA tạm từ DPAPI, không mock response. Typecheck/lint/format của thay đổi mới đạt. Đây không thay browser acceptance: công cụ browser lỗi khởi tạo kernel assets (os error3), reset/retry một lần vẫn lỗi. Browser cuối và cold-transfer SLA vẫn mở, không phải đang chờ quyền gọi SystemOne.
+## 3. Kiến trúc và dữ liệu
 
-[run-04](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-04.md) là nguồn kết quả thực tế theo từng revision/image; run-03 giữ bằng chứng C3/C4 trước deadline, không refresh timestamp. Không gộp số test từ nhiều lượt thành số test độc nhất.
+Transfer kiểm actor/ownership nguồn, resolve đích rồi lấy projections read-only tại cùng mốc T. Fraud public API `PreTransferAdvisory` sở hữu đánh giá scenario/provider; caller Transfer không phụ thuộc Fraud domain/config trực tiếp. Rule ưu tiên C5→C2→C3→C4→C1; burst toàn customer được xét theo capability. Không giữ DB transaction trong lúc gọi provider.
 
-ADV-REV-01/02 được khắc phục trong source bằng V32: bỏ wait150ms/UPDATE đồng bộ khỏi caller; worker persist binding exact-match đã đối chiếu Transfer-owned view. Link và trace insert cùng khóa customer/draft; on-insert lookup ghép COMBINED đến muộn, kể cả khi tạo lại writer. PostgreSQL tests kiểm DB lock không kéo dài caller, late insert, wrong binding/RBAC. Chỉ coi khắc phục đã kiểm chứng sau kết quả test/run-04, không giả durable outbox: queue vẫn best-effort và process có thể chết trước worker commit. Binding đã commit mới bền vững. Dữ liệu binding chia sẻ lớp retention/privacy của trace; chưa có lịch purge được owner duyệt.
+Provider nhận aggregate nguồn/đích, purpose tự khai, cùng chủ đã xác minh, case/reasons và pair/incoming/customer-wide facts. Không gửi tên, account/customer ID, số tài khoản, description, OTP/key hoặc raw history. C5 incoming facts nói về tiền vào tài khoản nguồn, khác recipient incoming của tài khoản đích.
 
-ADV-REV-03: classifier có nhiều config active thì query trả empty, không tự chọn version; rule vẫn chạy. Test guard có trong JdbcAdvisoryThresholdQueryTest. Không tuyên bố database ngăn mọi interval overlap. ADV-REV-04/05: capacity/early failure có thể không có trace, queue best-effort có loss; thiếu record không có nghĩa không đánh giá. V2 totalDuration đo cả orchestration, rule/SQL và provider, còn HTTP round-trip đo riêng ở QA. Giới hạn telemetry/privacy/retention/rollout và owner sign-off vẫn phải ghi rõ.
+Version hiện tại: provider feature `internal-advisory-v4`, prompt `internal-advisory-v5`, scenario facts `scenario-facts-v2`, recipient activity `recipient-activity-v1`, rule policy `scenarios-qa-v1`. Các version độc lập, không gộp làm một.
 
-Trước PR phải đọc các finding mở, chọn phạm vi chấp nhận/khắc phục bằng quyết định có căn cứ; chưa tự stage/commit/push/merge. Chưa có tập nhãn độc lập, không công bố precision/recall/FPR, xác suất gian lận hoặc SystemOne tốt hơn rule trên nghiệp vụ thật.
+### Hoạt động người nhận
+
+Phạm vi chỉ tài khoản đích R, không phải toàn bộ tài khoản cùng chủ. Chỉ COMPLETED/VND theo completed_at; không đếm ledger legs.
+
+- W0=[T-24h,T).
+- Wi=[T-(i+1)×24h,T-i×24h), i=1..30: tối đa31ngày lookback, không trùng W0.
+- Current: external incoming/outgoing count, amount, distinct counterparty customers; same-owner incoming/outgoing counts tách riêng.
+- Một cửa sổ nền chỉ hợp lệ khi biết opened_at và opened_at<=start(Wi). Cửa sổ đầy đủ không có activity vẫn giữ0.
+- Có ít nhất7full windows: tính4median bằng BigDecimal và4ratio current/median, HALF_UP6decimal. Median0=>ratio null; thiếu nền=>median/ratio null.
+- Không rõ owner/query lỗi=>unknown/completeness false, không ép0. Thiếu recipient activity không được xóa kết quả rule có sẵn.
+- Không suy rằng khoản tiền vừa nhận chính là khoản đã chuyển tiếp; không thêm rule/case riêng từ dữ liệu này.
+
+Snapshot tương ứng được lưu trong trace/admin. Khách không được xem lịch sử chi tiết của bên nhận.
+
+## 4. Timeout, cấu hình và vận hành
+
+| Lớp | Giá trị hiện hành | Giới hạn |
+|---|---|---|
+| Provider |4s| min(configured timeout, budget còn lại) |
+| Assessment backend |4500ms| Trừ query/enrichment/config/setup/reserve; không là hard deadline mọi pool wait |
+| FE |5000ms| Abort/bỏ stale result; nếu không có response thì neutral fallback |
+| Model fallback | Chung deadline | Không có thêm4s mỗi model |
+| Capacity |2/instance, không chờ semaphore| Quá tải có thể UNAVAILABLE; chưa là load/SLA proof |
+
+Spring Boot không tự đọc .env. Backend trực tiếp cần environment/property rõ ràng; Compose phải truyền biến vào service. QA scripts dùng credentials DPAPI/whitelist theo nguồn hiện có; không in .env hoặc container secret. Timeout override cần recreate đúng backend image, không chỉ restart mù quáng.
+
+Không áp chuỗi mới lên DB QA cũ có Flyway history khác. Audit V1–V33 giữ nguyên; advisory V34–V38; V39 hiện là `transfer_advisory_reference` (read-only projection, revoke DML), V40 thêm dual threshold và trace columns. V32/worker binding trong run07/12 chỉ là lịch sử, không phải cơ chế hiện hành.
+
+## 5. Trace, RBAC và giới hạn
+
+Trace lưu kết quả rule/provider, facts/completeness, policy/threshold versions, model/prompt, timing, warning level và decision source. App không có API sửa đánh giá.
+
+Transfer lưu advisory draft metadata tại T1; staff query resolve liên kết qua Transfer-owned read-only projection và exact binding. Không dùng lại worker link/update/bảng binding cũ. Trace enqueue vẫn best-effort; thiếu trace/link không chứng minh khách chưa chuyển tiền. Related passes chỉ là các record đã lưu, không bảo đảm đúng hai lượt.
+
+Staff cần FRAUD_READ/FRAUD_REVIEW; customer bị403. Retention/purge, production rollout và owner review chưa tự được đóng bởi quyền triển khai QA.
+
+## 6. Bằng chứng theo lượt chạy
+
+Mốc checks ngoài E2E mới nhất là [run-06](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md): FE cuối 338 pass/2 live skip, các gate build/static và BE targeted đạt, combined live sau selector pass, demo DB mới kiểm C1/burst/C3/C4. Không phải kết quả browser. Các snapshot run-01…04 dưới đây được giữ theo revision để đối chiếu, không gọi run-04 là runtime active hiện tại.
+
+[Run-04 API/FE](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-04-api-fe-integration.md) ghi:
+
+- QA image `advisory-scenarios-qa-history-6503c165`, digest `sha256:c687017f7783df6ed6b4ec2c116dbd85a3e7fc09badcfb446cdc5c8bef4fa4ca`, DB `advisory_scenarios_qa_20261209`, V39/V40 đã áp.
+- 3combined assessment SUCCESS với score0.1303/0.1285/0.1242, đều NONE/PROVIDER.
+- 2rule-only: C1 YELLOW và negative NONE; customer403, balance không đổi.
+- 2FE combined lượt đầu qua customer/schema/trace/403 nhưng fail selector staff. Sau sửa, staff read-only rerun assessment3 pass; không phải combined end-to-end rerun mới.
+- FE regression21/21 và checks mục tiêu đạt; không submit transfer.
+
+Đây là kết quả tại mốc run-04, không phải health/source parity được kiểm lại khi đọc tài liệu. Metadata PostgreSQL có StartedAt thay đổi ngoài thao tác agent; run-04 ghi giới hạn cụ thể.
+
+[Run-03 timeout sync](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-03-timeout-sync.md): binding/default/override tests, FE16/16 và hosted adapter SUCCESS3096ms tại4s. Lượt này còn dùng image/DB cũ trước deploy V40.
+
+[Run-02 diagnosis](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-6503c165/run-02-hosted-diagnosis.md): hai hosted request HTTP200/score hợp lệ. Lượt FAILED cũ chỉ có OptionalDouble rỗng nên nguyên nhân chưa xác định, không thể kết luận timeout.
+
+Các test/gates v4 và recipient activity nằm trong [run-01](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-6503c165/run-01.md). Không cộng các lượt/suite chồng nhau thành số test độc nhất.
+
+## 7. Acceptance còn mở
+
+User ngày 09/12 yêu cầu bàn giao code/docs/demo để commit cho người khác audit, để lại E2E. [Run-06](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md) bổ sung kết quả mới: test HTTP provider cục bộ qua adapter/Fraud/controller/JSON/trace, tests PostgreSQL và combined live FE→BE→staff sau sửa selector; demo seed mới kiểm C1/burst/C3/C4. Các mức chứng minh này không thay thế browser hoặc money-flow E2E. Không còn xem run-04 là lượt mới nhất.
+
+Mốc bàn giao ngoài E2E: checks FE cuối 338 pass/2 live skip, lint/type/API/format/build đạt; BE targeted và demo wrapper đạt. Code/docs/demo sẵn sàng để review/stage/commit cho audit. Full FE có lượt fail timeout trước đó khi chạy đồng thời; đã giữ lịch sử và rerun cuối đạt, không tăng timeout để che lỗi. Runtime active là DB demo từ manifest, không mặc định DB run-04.
+
+| Gate | Còn thiếu |
+|---|---|
+| Provider levels | Local HTTP adapter→Fraud→controller/trace và FE component đã kiểm; browser/full bank HTTP tại biên thuộc E2E còn lại, không ép điểm hosted |
+| Provider failure | Local HTTP timeout/HTTP_ERROR/invalid qua adapter→controller đã kiểm; deployed failure injection/full journey còn cho E2E |
+| Combined live | Rerun sau selector đã PASS trong run-06; vẫn không phải native browser |
+| Browser | Native cookie/CORS, pending confirm, stale/back/reset, staff route và các case phù hợp |
+| Money flow | Giao dịch mới/OTP nếu cần, trace reference, history, replay/conflict và ledger/audit trên revision này |
+| Performance | Assessment/recipient queries/new transfer/replay có đối chứng, không gọi vài mẫu là p95/SLA |
+| Demo | Script phiên mới/seed chính thức và C1/burst/C3/C4 đã kiểm; C2/C5 transfer journey cần người kiểm chạy E2E theo guide |
+| Release | Threshold chưa hiệu chuẩn; privacy/retention/owner/production review chưa nghiệm thu |
+
+Không tự tạo fixture bằng cách sửa timestamp/balance hoặc hạ threshold. Không đưa thông tin kỹ thuật provider lên FE khách. Không coi scope source/test đã đạt là toàn task hoàn thành.
