@@ -223,6 +223,134 @@ public class JdbcTransactionHistory implements TransactionHistory {
     }
 
     @Override
+    @Transactional(readOnly = true, propagation = Propagation.REQUIRES_NEW)
+    public java.util.Optional<RecipientActivityProjection> advisoryRecipientActivity(
+            long recipientAccountId, long recipientOwnerId, Instant openedAt,
+            Instant evaluationTime, Duration statementBudget) {
+        if (recipientAccountId <= 0 || recipientOwnerId <= 0 || evaluationTime == null
+                || statementBudget == null || statementBudget.isZero() || statementBudget.isNegative()) {
+            throw new IllegalArgumentException("Invalid recipient activity query");
+        }
+        jdbc.getJdbcOperations().query("SELECT set_config('statement_timeout', ?, true)",
+                rs -> null, Math.max(1, statementBudget.toMillis()) + "ms");
+        var lookbackFrom = evaluationTime.minus(Duration.ofHours(31L * 24L));
+        var args = new MapSqlParameterSource()
+                .addValue("recipient", recipientAccountId)
+                .addValue("owner", recipientOwnerId)
+                .addValue("openedAt", openedAt == null ? null : Timestamp.from(openedAt))
+                .addValue("lookbackFrom", Timestamp.from(lookbackFrom))
+                .addValue("to", Timestamp.from(evaluationTime));
+        var rows = jdbc.query("""
+                WITH windows AS (
+                    SELECT idx,
+                           (CAST(:to AS timestamptz) - ((idx + 1) * INTERVAL '24 hours')) AS w_start,
+                           (CAST(:to AS timestamptz) - (idx * INTERVAL '24 hours')) AS w_end
+                    FROM generate_series(0, 30) AS idx
+                    WHERE idx = 0
+                       OR (CAST(:openedAt AS timestamptz) IS NOT NULL
+                           AND CAST(:openedAt AS timestamptz) <= (CAST(:to AS timestamptz) - ((idx + 1) * INTERVAL '24 hours')))
+                ),
+                incoming AS (
+                    SELECT t.transfer_id, t.customer_id AS sender_customer_id, t.amount, t.completed_at
+                    FROM banking.transfer t
+                    WHERE t.destination_account_id = :recipient
+                      AND t.status = 'COMPLETED'
+                      AND t.currency = 'VND'
+                      AND t.completed_at >= :lookbackFrom
+                      AND t.completed_at < :to
+                ),
+                outgoing AS (
+                    SELECT t.transfer_id, d.customer_id AS recipient_customer_id, t.amount, t.completed_at
+                    FROM banking.transfer t
+                    LEFT JOIN banking.account_history_participant d ON d.account_id = t.destination_account_id
+                    WHERE t.source_account_id = :recipient
+                      AND t.status = 'COMPLETED'
+                      AND t.currency = 'VND'
+                      AND t.completed_at >= :lookbackFrom
+                      AND t.completed_at < :to
+                ),
+                in_agg AS (
+                    SELECT w.idx,
+                           COUNT(*) FILTER (WHERE i.sender_customer_id <> :owner)::int AS ext_in_count,
+                           COALESCE(SUM(i.amount) FILTER (WHERE i.sender_customer_id <> :owner), 0) AS ext_in_amount,
+                           COUNT(DISTINCT i.sender_customer_id) FILTER (WHERE i.sender_customer_id <> :owner)::int AS ext_in_senders,
+                           COUNT(*) FILTER (WHERE i.sender_customer_id = :owner)::int AS same_in_count
+                    FROM windows w
+                    LEFT JOIN incoming i ON i.completed_at >= w.w_start AND i.completed_at < w.w_end
+                    GROUP BY w.idx
+                ),
+                out_agg AS (
+                    SELECT w.idx,
+                           COUNT(*) FILTER (WHERE o.recipient_customer_id IS NOT NULL AND o.recipient_customer_id <> :owner)::int AS ext_out_count,
+                           COALESCE(SUM(o.amount) FILTER (WHERE o.recipient_customer_id IS NOT NULL AND o.recipient_customer_id <> :owner), 0) AS ext_out_amount,
+                           COUNT(DISTINCT o.recipient_customer_id) FILTER (WHERE o.recipient_customer_id IS NOT NULL AND o.recipient_customer_id <> :owner)::int AS ext_out_recipients,
+                           COUNT(*) FILTER (WHERE o.recipient_customer_id = :owner)::int AS same_out_count,
+                           COUNT(*) FILTER (WHERE o.transfer_id IS NOT NULL AND o.recipient_customer_id IS NULL)::int AS unverified_out_count
+                    FROM windows w
+                    LEFT JOIN outgoing o ON o.completed_at >= w.w_start AND o.completed_at < w.w_end
+                    GROUP BY w.idx
+                )
+                SELECT w.idx,
+                       i.ext_in_count, i.ext_in_amount, i.ext_in_senders, i.same_in_count,
+                       o.ext_out_count, o.ext_out_amount, o.ext_out_recipients, o.same_out_count,
+                       o.unverified_out_count
+                FROM windows w
+                JOIN in_agg i ON i.idx = w.idx
+                JOIN out_agg o ON o.idx = w.idx
+                ORDER BY w.idx ASC
+                """, args, (rs, rowNum) -> new Object[]{
+                rs.getInt("idx"),
+                rs.getInt("ext_in_count"),
+                rs.getBigDecimal("ext_in_amount"),
+                rs.getInt("ext_in_senders"),
+                rs.getInt("same_in_count"),
+                rs.getInt("ext_out_count"),
+                rs.getBigDecimal("ext_out_amount"),
+                rs.getInt("ext_out_recipients"),
+                rs.getInt("same_out_count"),
+                rs.getInt("unverified_out_count")
+        });
+        RecipientCurrentWindow24h currentWindow = null;
+        boolean currentComplete = false;
+        boolean baselineComplete = true;
+        var baselineWindows = new java.util.ArrayList<RecipientBaselineWindow24h>();
+        for (var row : rows) {
+            int idx = (Integer) row[0];
+            int unverified = (Integer) row[9];
+            if (idx == 0) {
+                if (unverified == 0) {
+                    currentComplete = true;
+                    currentWindow = new RecipientCurrentWindow24h(
+                            (Integer) row[1],
+                            (java.math.BigDecimal) row[2],
+                            (Integer) row[3],
+                            (Integer) row[5],
+                            (java.math.BigDecimal) row[6],
+                            (Integer) row[7],
+                            (Integer) row[4],
+                            (Integer) row[8]);
+                }
+            } else {
+                if (unverified > 0) {
+                    baselineComplete = false;
+                } else {
+                    baselineWindows.add(new RecipientBaselineWindow24h(
+                            idx,
+                            (Integer) row[1],
+                            (java.math.BigDecimal) row[2],
+                            (Integer) row[5],
+                            (java.math.BigDecimal) row[6]));
+                }
+            }
+        }
+        return java.util.Optional.of(new RecipientActivityProjection(
+                currentComplete,
+                currentWindow,
+                baselineComplete,
+                baselineComplete ? java.util.List.copyOf(baselineWindows) : java.util.List.of()));
+    }
+
+    @Override
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public ApiPage<Item> list(Filter filter) {
         var window = filter.window();

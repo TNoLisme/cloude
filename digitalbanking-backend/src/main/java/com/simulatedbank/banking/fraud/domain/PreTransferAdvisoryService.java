@@ -9,16 +9,18 @@ import java.util.OptionalDouble;
 /**
  * Runs the advisory outside transfer T1/T2.
  *
- * <p>The decision is a monotone OR of a deterministic rule and one
- * external classifier (SystemOne). No weighted score and no calibrated probability is produced, so
- * there is nothing to present as a fraud probability. A missing classifier never suppresses a rule
- * warning and is never turned into a zero score.
+ * <p>Legacy assessment combines rule/classifier by monotone OR; scenarios-v2/v3 cross-check a
+ * selected rule case. Scenarios-v4 supplies rule facts and the versioned dual-threshold outcome to
+ * TransferRiskAssessment, which selects the final provider-led level or rule fallback.
+ * No weighted rule score or calibrated fraud probability is produced. A missing classifier is never
+ * turned into a zero score.
  */
 public final class PreTransferAdvisoryService implements PreTransferAdvisory {
 
     private final PreTransferRuleScorer rules;
     private final AdvisoryClassifier classifier;
     private final java.util.function.Supplier<java.util.Optional<com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.ClassifierConfig>> systemOneConfig;
+    private final java.util.function.Supplier<java.util.Optional<com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.DualClassifierConfig>> dualSystemOneConfig;
 
     public PreTransferAdvisoryService(PreTransferRuleScorer rules, AdvisoryClassifier classifier,
                                       double systemOneThreshold) {
@@ -46,9 +48,18 @@ public final class PreTransferAdvisoryService implements PreTransferAdvisory {
             AdvisoryClassifier classifier,
             java.util.function.Supplier<java.util.Optional<com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.ClassifierConfig>> systemOneConfig,
             boolean marker) {
+        this(rules, classifier, systemOneConfig, java.util.Optional::empty);
+    }
+
+    public PreTransferAdvisoryService(
+            PreTransferRuleScorer rules,
+            AdvisoryClassifier classifier,
+            java.util.function.Supplier<java.util.Optional<com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.ClassifierConfig>> systemOneConfig,
+            java.util.function.Supplier<java.util.Optional<com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.DualClassifierConfig>> dualSystemOneConfig) {
         this.rules = Objects.requireNonNull(rules);
         this.classifier = Objects.requireNonNull(classifier);
         this.systemOneConfig = Objects.requireNonNull(systemOneConfig);
+        this.dualSystemOneConfig = Objects.requireNonNull(dualSystemOneConfig);
     }
 
     private static double validated(double threshold) {
@@ -224,9 +235,54 @@ public final class PreTransferAdvisoryService implements PreTransferAdvisory {
                         outcome.httpStatus(), 0, elapsed, elapsed));
     }
 
+    @Override
+    public DetailedResult crossCheckDual(Features features, Status ruleStatus, List<Reason> ruleReasons,
+            ScenarioContext scenario, java.time.Duration remaining) {
+        long start = System.nanoTime();
+        var config = resolveDualClassifierConfig();
+        var sources = new ArrayList<String>();
+        sources.add("RULE");
+        AdvisoryClassifier.ClassifierOutcome outcome;
+        if (config.isEmpty()) {
+            outcome = new AdvisoryClassifier.ClassifierOutcome(ClassifierStatus.DISABLED,
+                    OptionalDouble.empty(), null, null, null);
+        } else if (features.medianAmount() == null || ruleStatus == Status.UNAVAILABLE) {
+            outcome = new AdvisoryClassifier.ClassifierOutcome(ClassifierStatus.SKIPPED,
+                    OptionalDouble.empty(), null, null, null);
+        } else {
+            var mapped = scenario == null ? null : new AdvisoryClassifier.ScenarioContext(
+                    scenario.policyVersion(), scenario.caseCode(), scenario.pairRecentCount(),
+                    scenario.pairRecentSum(), scenario.pairLatestAgeSeconds(), scenario.pairLatestAmount(),
+                    scenario.pairBaselineCount(), scenario.pairBaselineDays(), scenario.pairBaselineMedian(),
+                    scenario.pairBaselineMedianGapSeconds(), scenario.pairBurstPriorCount(),
+                    scenario.pairBurstPriorSum(), scenario.pairComplete(), scenario.incomingComplete(),
+                    scenario.incomingMatchingCount(), scenario.incomingDistinctCounterparty(),
+                    scenario.incomingSenderSameCustomer());
+            outcome = safeScoreWithOutcome(features,
+                    new PreTransferRuleScorer.Result(PreTransferRuleScorer.Status.valueOf(ruleStatus.name()), ruleReasons),
+                    mapped, remaining.minusNanos(System.nanoTime() - start), sources);
+        }
+        int elapsed = elapsedMs(start);
+        return new DetailedResult(new Result(ruleStatus, outcome.score(), List.copyOf(sources), ruleReasons),
+                new TraceDetails(ruleStatus, ruleReasons, null, outcome.status(), outcome.model(), outcome.promptVersion(),
+                        config.map(com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.DualClassifierConfig::version).orElse(null),
+                        config.map(com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.DualClassifierConfig::yellowThreshold).orElse(null),
+                        config.map(com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.DualClassifierConfig::redThreshold).orElse(null),
+                        outcome.httpStatus(), 0, elapsed, elapsed));
+    }
+
     private java.util.Optional<com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.ClassifierConfig> resolveClassifierConfig() {
         try {
             var config = systemOneConfig.get();
+            return config == null ? java.util.Optional.empty() : config;
+        } catch (RuntimeException unavailable) {
+            return java.util.Optional.empty();
+        }
+    }
+
+    private java.util.Optional<com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.DualClassifierConfig> resolveDualClassifierConfig() {
+        try {
+            var config = dualSystemOneConfig.get();
             return config == null ? java.util.Optional.empty() : config;
         } catch (RuntimeException unavailable) {
             return java.util.Optional.empty();

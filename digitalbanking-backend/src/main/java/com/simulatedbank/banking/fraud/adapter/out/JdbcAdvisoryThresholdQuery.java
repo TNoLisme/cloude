@@ -66,13 +66,31 @@ public class JdbcAdvisoryThresholdQuery implements AdvisoryThresholdQuery {
         return java.util.Optional.of(new ClassifierConfig(row.getVersion(), score.getAsDouble()));
     }
 
+    @Override
+    public java.util.Optional<DualClassifierConfig> activeDualClassifierConfig(String configCode, Instant at) {
+        if (configCode == null || configCode.isBlank() || at == null) return java.util.Optional.empty();
+        var rows = configurations.findActive(configCode, at);
+        if (rows.size() != 1) return java.util.Optional.empty();
+        var row = rows.get(0);
+        var yellow = toScore(row.getScoreThreshold());
+        var red = toScore(row.getRedScoreThreshold());
+        if (yellow.isEmpty() || red.isEmpty() || yellow.getAsDouble() >= red.getAsDouble()) {
+            return java.util.Optional.empty();
+        }
+        return java.util.Optional.of(
+                new DualClassifierConfig(row.getVersion(), yellow.getAsDouble(), red.getAsDouble()));
+    }
+
     /** Convenience for callers that only know "now". */
     public OptionalDouble activeThresholdNow(String configCode) {
         return activeThreshold(configCode, clock.instant());
     }
 
     private static OptionalDouble toScore(AdvisoryConfigEntity row) {
-        var value = row.getScoreThreshold();
+        return toScore(row.getScoreThreshold());
+    }
+
+    private static OptionalDouble toScore(java.math.BigDecimal value) {
         if (value == null) return OptionalDouble.empty();
         double score = value.doubleValue();
         if (!Double.isFinite(score) || score < 0 || score > 1) return OptionalDouble.empty();

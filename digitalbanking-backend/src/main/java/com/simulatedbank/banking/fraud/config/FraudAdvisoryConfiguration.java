@@ -42,7 +42,14 @@ public class FraudAdvisoryConfiguration {
                     } catch (RuntimeException unavailable) {
                         return java.util.Optional.empty();
                     }
-                }, true);
+                },
+                () -> {
+                    try {
+                        return thresholds.activeDualClassifierConfig("SYSTEM_ONE_NOUL", clock.instant());
+                    } catch (RuntimeException unavailable) {
+                        return java.util.Optional.empty();
+                    }
+                });
     }
 
     /**

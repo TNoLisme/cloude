@@ -5,6 +5,7 @@ import com.simulatedbank.banking.transfer.domain.TransferStatus;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 
 /** Read-only history projection. The HTTP use case resolves scope before calling the port. */
 public interface TransactionHistory {
@@ -66,6 +67,39 @@ public interface TransactionHistory {
             Long pairMedianGapSeconds, int burstCount, BigDecimal burstSum,
             boolean incomingComplete, int incomingMatches, Boolean incomingSameCustomer,
             Boolean distinctCounterparty) { }
+
+    /** Exact completed 24h recipient activity in W0 = [T - 24h, T) split by verified ownership. */
+    record RecipientCurrentWindow24h(
+            int externalIncomingCount24h,
+            BigDecimal externalIncomingAmount24h,
+            int externalDistinctSenders24h,
+            int externalOutgoingCount24h,
+            BigDecimal externalOutgoingAmount24h,
+            int externalDistinctRecipients24h,
+            int sameOwnerIncomingCount24h,
+            int sameOwnerOutgoingCount24h) { }
+
+    /** One eligible full 24h baseline window Wi = [T - (i+1)*24h, T - i*24h) where openedAt <= start(Wi). */
+    record RecipientBaselineWindow24h(
+            int windowIndex,
+            int externalIncomingCount,
+            BigDecimal externalIncomingAmount,
+            int externalOutgoingCount,
+            BigDecimal externalOutgoingAmount) { }
+
+    /** Bounded projection for recipient W0 and up to 30 prior full 24h windows (read-only). */
+    record RecipientActivityProjection(
+            boolean currentWindowComplete,
+            RecipientCurrentWindow24h currentWindow,
+            boolean baselineQueryComplete,
+            List<RecipientBaselineWindow24h> baselineWindows) { }
+
+    /** Read-only recipient activity projection scoped to remaining advisory budget. */
+    default java.util.Optional<RecipientActivityProjection> advisoryRecipientActivity(
+            long recipientAccountId, long recipientOwnerId, Instant openedAt,
+            Instant evaluationTime, Duration statementBudget) {
+        return java.util.Optional.empty();
+    }
 
     enum Direction { DEBIT, CREDIT, INTERNAL }
 

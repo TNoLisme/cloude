@@ -72,6 +72,7 @@ public class TransferRiskAssessmentController {
     }
 
     Object assess(TransferActor actor, byte[] body, String capability) {
+        if ("scenarios-v4".equals(capability)) return assessProviderLedScenario(actor, body);
         if ("scenarios-v3".equals(capability)) return assessCombinedScenario(actor, body, true);
         if ("scenarios-v2".equals(capability)) return assessCombinedScenario(actor, body, false);
         if (!"scenarios-v1".equals(capability)) return assess(actor, body);
@@ -115,6 +116,27 @@ public class TransferRiskAssessmentController {
                     result.reviewRecommended());
         } catch (org.springframework.dao.DataAccessException | IllegalStateException unavailable) {
             return new CombinedScenarioResponse("UNAVAILABLE", List.of(), actor.correlationId(), null, null, false);
+        }
+    }
+
+    private ScenarioV4Response assessProviderLedScenario(TransferActor actor, byte[] body) {
+        Draft draft = parse(body);
+        if (actor.customerId() == null || !actor.hasAuthority("ROLE_CUSTOMER") || !actor.hasAuthority("TRANSFER_CREATE")) {
+            throw new BankingBusinessException(ErrorCode.AUTH_FORBIDDEN);
+        }
+        if (!scenarioEnabled || scenarioConfig == null) {
+            return new ScenarioV4Response("UNAVAILABLE", "NONE", List.of(), actor.correlationId(), null, null);
+        }
+        try {
+            var result = assessment.assessScenarioV4(actor, draft.sourceAccountId(), draft.destination(), draft.amount(),
+                    draft.purposeCategory(), draft.draftId(), scenarioConfig, draft.includeClassifier());
+            var decision = result.decision();
+            return new ScenarioV4Response(result.status(), result.warningLevel().name(), result.reasons(),
+                    actor.correlationId(),
+                    decision == null ? null : decision.scenario().name(),
+                    decision == null || decision.question() == null ? null : decision.question().name());
+        } catch (org.springframework.dao.DataAccessException | IllegalStateException unavailable) {
+            return new ScenarioV4Response("UNAVAILABLE", "NONE", List.of(), actor.correlationId(), null, null);
         }
     }
 
@@ -216,6 +238,8 @@ public class TransferRiskAssessmentController {
                                    String caseCode, String questionCode) { }
     public record CombinedScenarioResponse(String status, List<String> reasons, String correlationId,
                                            String caseCode, String questionCode, boolean reviewRecommended) { }
+    public record ScenarioV4Response(String status, String warningLevel, List<String> reasons, String correlationId,
+                                     String caseCode, String questionCode) { }
 
     private record Draft(String sourceAccountId, Destination destination, BigDecimal amount,
                          boolean includeClassifier, String purposeCategory, String draftId) { }

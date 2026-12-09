@@ -41,8 +41,8 @@ public class TransferAdvisoryConfiguration {
             Clock clock, PreTransferAdvisory advisory, AppProperties properties,
             org.springframework.beans.factory.ObjectProvider<com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort> tracePort) {
         long budgetMillis = properties.transfer().advisory().budgetMillis();
-        if (budgetMillis < 50 || budgetMillis > 5000) {
-            throw new IllegalStateException("app.transfer.advisory.budget-millis must be between 50 and 5000");
+        if (budgetMillis < 50 || budgetMillis > 10000) {
+            throw new IllegalStateException("app.transfer.advisory.budget-millis must be between 50 and 10000");
         }
         return new TransferRiskAssessment(accounts, history, clock, advisory,
                 Duration.ofMillis(budgetMillis),
