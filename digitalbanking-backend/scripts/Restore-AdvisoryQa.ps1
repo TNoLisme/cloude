@@ -1,6 +1,14 @@
 #Requires -Version 5.1
 [CmdletBinding()]
-param([string] $DatabaseName = 'advisory_scenarios_qa_20261207')
+param(
+    [Parameter(Mandatory = $true)]
+    [ValidatePattern('^advisory_scenarios_qa_[a-z0-9_]{1,32}$')]
+    [string] $DatabaseName,
+    [Parameter(Mandatory = $true)]
+    [ValidatePattern('^digitalbanking-backend:advisory-scenarios-qa-history-[a-z0-9-]+$')]
+    [string] $Image,
+    [switch] $EnableSystemOne
+)
 
 $ErrorActionPreference = 'Stop'
 if ($DatabaseName -notmatch '^advisory_scenarios_qa_[a-z0-9_]{1,32}$') { throw 'Unexpected QA database name.' }
@@ -8,6 +16,20 @@ $backendRoot = Split-Path -Parent $PSScriptRoot
 $credentialPath = Join-Path $backendRoot 'build\advisory-qa\credentials.clixml'
 if (!(Test-Path -LiteralPath $credentialPath)) { throw 'Create the protected QA credential file first.' }
 $credentials = Import-Clixml -LiteralPath $credentialPath
+
+function Get-QaPostgresDataVolumeName([string] $MountsJson) {
+    # Windows PowerShell 5.1 emits the JSON array as one pipeline object. Assign first,
+    # then enumerate mounts so Where-Object tests each destination individually.
+    $mounts = ConvertFrom-Json -InputObject $MountsJson -ErrorAction Stop
+    $dataMounts = @($mounts | Where-Object { $_.Destination -eq '/var/lib/postgresql/data' })
+    if ($dataMounts.Count -ne 1) { throw 'Expected exactly one PostgreSQL data mount.' }
+    $dataMount = $dataMounts[0]
+    if ($dataMount.Type -ne 'volume' -or $dataMount.Name -isnot [string] -or
+        [string]::IsNullOrWhiteSpace($dataMount.Name)) {
+        throw 'PostgreSQL data mount must be a named volume.'
+    }
+    return $dataMount.Name
+}
 
 function Unprotect([Security.SecureString] $Value) {
     $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($Value)
@@ -48,14 +70,39 @@ $oldDatabase = (& docker exec advisory-shadow-qa-backend-1 printenv DB_NAME).Tri
 if ($LASTEXITCODE -ne 0 -or $oldDatabase -notmatch '^[a-z][a-z0-9_]{0,62}$' -or $oldDatabase -eq $DatabaseName) {
     throw 'Cannot establish a distinct old QA database; nothing was changed.'
 }
-$project = (& docker inspect advisory-shadow-qa-postgres-1 --format '{{index .Config.Labels "com.docker.compose.project"}}').Trim()
-if ($LASTEXITCODE -ne 0 -or $project -ne 'advisory-shadow-qa') { throw 'Unexpected PostgreSQL project.' }
-$volume = (& docker inspect advisory-shadow-qa-postgres-1 --format '{{range .Mounts}}{{if eq .Destination "/var/lib/postgresql/data"}}{{.Name}}{{end}}{{end}}').Trim()
+$labelsJson = & docker inspect advisory-shadow-qa-postgres-1 --format '{{json .Config.Labels}}'
+if ($LASTEXITCODE -ne 0 -or !$labelsJson) { throw 'Cannot inspect PostgreSQL project; nothing changed.' }
+$project = ($labelsJson | ConvertFrom-Json).'com.docker.compose.project'
+if ($project -ne 'advisory-shadow-qa') { throw 'Unexpected PostgreSQL project.' }
+$mountsJson = & docker inspect advisory-shadow-qa-postgres-1 --format '{{json .Mounts}}'
+if ($LASTEXITCODE -ne 0 -or !$mountsJson) { throw 'Cannot inspect PostgreSQL volume; nothing changed.' }
+$volume = Get-QaPostgresDataVolumeName $mountsJson
 if ($volume -ne 'advisory-shadow-qa_postgres-data') { throw 'Unexpected PostgreSQL volume.' }
-$image = & docker image inspect digitalbanking-backend:advisory-scenarios-qa-third-6b1ada9c --format '{{.Id}}'
-if ($LASTEXITCODE -ne 0) { throw 'The tested QA image is not available.' }
+$pgBefore = & docker inspect advisory-shadow-qa-postgres-1 --format '{{.Id}}|{{.State.StartedAt}}'
+if ($LASTEXITCODE -ne 0 -or !$pgBefore) { throw 'Cannot capture PostgreSQL identity; nothing changed.' }
+$imageId = & docker image inspect $Image --format '{{.Id}}'
+if ($LASTEXITCODE -ne 0 -or !$imageId -or $imageId -notmatch '^sha256:[a-f0-9]{64}$') {
+    throw 'The explicitly selected QA image is not available; nothing changed.'
+}
 $origins = (& docker exec advisory-shadow-qa-backend-1 printenv APP_CORS_ALLOWED_ORIGINS).Trim()
 if ($LASTEXITCODE -ne 0 -or !$origins) { throw 'Cannot preserve the existing public CORS configuration.' }
+
+# Validate provider settings before creating a database or stopping a service.
+$provider = @{}
+if ($EnableSystemOne) {
+    foreach ($line in (Get-Content -LiteralPath (Join-Path $backendRoot '.env'))) {
+        if ($line -match '^\s*(APP_TRANSFER_ADVISORY_SYSTEM_ONE_(BASE_URL|API_KEY|MODEL|FALLBACK_MODELS))\s*=(.*)$') {
+            $provider[$Matches[1]] = $Matches[3].Trim().Trim('"').Trim("'")
+        }
+    }
+    $endpoint = [Uri]$provider.APP_TRANSFER_ADVISORY_SYSTEM_ONE_BASE_URL
+    if (!$endpoint.IsAbsoluteUri -or $endpoint.Scheme -ne 'https' -or
+        $endpoint.Host -ne 'sys1-proxy.uaiymygf.workers.dev' -or
+        $endpoint.UserInfo -or $endpoint.Query -or $endpoint.Fragment -or
+        !$provider.APP_TRANSFER_ADVISORY_SYSTEM_ONE_API_KEY -or !$provider.APP_TRANSFER_ADVISORY_SYSTEM_ONE_MODEL) {
+        throw 'SystemOne requires the approved synthetic-QA proxy and nonempty local credentials; nothing changed.'
+    }
+}
 
 # Validate all three configured credentials before creating a database or stopping a service.
 if ((Invoke-QaSql 'postgres' 'postgres' 'SELECT current_user;' $credentials.PostgresPassword) -ne 'postgres') { throw 'Admin identity mismatch.' }
@@ -85,7 +132,11 @@ $settings = @{
     BACKEND_PORT = '18083'
     POSTGRES_PORT = '15434'
     QA_SMS_PORT = '18084'
+    ADVISORY_QA_IMAGE = $Image
+    APP_TRANSFER_ADVISORY_SYSTEM_ONE_ENABLED = $(if ($EnableSystemOne) { 'true' } else { 'false' })
 }
+foreach ($name in $provider.Keys) { $settings[$name] = $provider[$name] }
+$provider.Clear()
 $previous = @{}
 Push-Location $backendRoot
 try {
@@ -93,11 +144,25 @@ try {
         $previous[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
         [Environment]::SetEnvironmentVariable($name, $settings[$name], 'Process')
     }
-    & docker compose -p advisory-shadow-qa --env-file docker/qa/no-default-env.env -f compose.yaml -f compose.qa.yaml -f compose.advisory-scenarios.qa.yaml up -d --no-deps --no-build --wait backend sms
+    & docker compose -p advisory-shadow-qa --env-file docker/qa/no-default-env.env -f compose.yaml -f compose.qa.yaml -f compose.advisory-scenarios.qa.yaml up -d --no-deps --no-build --pull never --force-recreate --wait backend sms
     if ($LASTEXITCODE -ne 0) { throw 'Deployment failed. The old and new databases remain; do not delete them or rerun this script blindly.' }
-    Write-Host 'QA backend/SMS switched; PostgreSQL was not recreated. Browser login still requires verification.'
+    $actualImage = & docker inspect advisory-shadow-qa-backend-1 --format '{{.Image}}'
+    if ($LASTEXITCODE -ne 0 -or $actualImage -ne $imageId) { throw 'QA backend image verification failed.' }
+    $actualDatabase = & docker exec advisory-shadow-qa-backend-1 printenv DB_NAME
+    if ($LASTEXITCODE -ne 0 -or $actualDatabase -ne $DatabaseName) { throw 'QA backend database verification failed.' }
+    $budget = & docker exec advisory-shadow-qa-backend-1 printenv APP_TRANSFER_ADVISORY_BUDGET_MILLIS
+    if ($LASTEXITCODE -ne 0 -or $budget -ne '4500') { throw 'QA assessment budget verification failed.' }
+    $timeout = & docker exec advisory-shadow-qa-backend-1 printenv APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS
+    if ($LASTEXITCODE -ne 0 -or $timeout -ne '4') { throw 'QA provider timeout verification failed.' }
+    $pgAfter = & docker inspect advisory-shadow-qa-postgres-1 --format '{{.Id}}|{{.State.StartedAt}}'
+    if ($LASTEXITCODE -ne 0 -or $pgAfter -ne $pgBefore) { throw 'PostgreSQL preservation check failed.' }
+    $mountsAfterJson = & docker inspect advisory-shadow-qa-postgres-1 --format '{{json .Mounts}}'
+    if ($LASTEXITCODE -ne 0 -or !$mountsAfterJson) { throw 'Cannot verify PostgreSQL volume after deployment.' }
+    $volumeAfter = Get-QaPostgresDataVolumeName $mountsAfterJson
+    if ($volumeAfter -ne $volume) { throw 'PostgreSQL volume preservation check failed.' }
+    Write-Host "QA switched to $Image on new database $DatabaseName; old database $oldDatabase and PostgreSQL volume preserved. API/browser verification is still required."
 } finally {
-    foreach ($name in $settings.Keys) { [Environment]::SetEnvironmentVariable($name, $previous[$name], 'Process') }
+    foreach ($name in $previous.Keys) { [Environment]::SetEnvironmentVariable($name, $previous[$name], 'Process') }
     $settings.Clear()
     Pop-Location
 }
