@@ -9,6 +9,12 @@ const statusByDestination: Record<string, string> = {
   "3005": "NO_WARNING",
   "3003": "INSUFFICIENT_HISTORY",
   "3006": "UNAVAILABLE",
+  "3007": "WARNING",
+  "3008": "WARNING",
+  "3009": "WARNING",
+  "3010": "WARNING",
+  "3011": "WARNING",
+  "3012": "WARNING",
 };
 
 /**
@@ -56,11 +62,33 @@ function stubAdvisoryFetch() {
     return new Response(
       JSON.stringify({
         status,
+        warningLevel:
+          body.destination?.accountId === "3012"
+            ? "RED"
+            : status === "WARNING"
+              ? "YELLOW"
+              : "NONE",
         reasons:
-          status === "WARNING"
-            ? ["NEW_RECIPIENT", "AMOUNT_ABOVE_BASELINE"]
+          body.destination?.accountId === "3011"
+            ? ["UNUSUAL_TRANSFER_BURST"]
             : [],
         correlationId: "advisory-preview",
+        caseCode:
+          (
+            {
+              "3002": "C1",
+              "3007": "C2",
+              "3008": "C3",
+              "3009": "C4",
+              "3010": "C5",
+            } as Record<string, string>
+          )[body.destination?.accountId ?? ""] ?? null,
+        questionCode:
+          body.destination?.accountId === "3007"
+            ? "SECOND_TRANSFER_ESCALATION"
+            : body.destination?.accountId === "3010"
+              ? "RECENT_INCOMING_FORWARD"
+              : null,
       }),
       { status: 200, headers: { "Content-Type": "application/json" } },
     );
@@ -84,11 +112,42 @@ function renderWithScenario(label: string) {
   };
 }
 
+it.each([
+  ["3007", /kiểm tra yêu cầu chuyển thêm tiền/i, true],
+  ["3008", /đối chiếu tổng tiền/i, false],
+  ["3009", /đối chiếu số tiền trong đợt/i, false],
+  ["3010", /kiểm tra yêu cầu chuyển tiếp tiền/i, true],
+  ["3011", /nhiều giao dịch với tổng số tiền lớn/i, false],
+  ["3012", /nên dừng lại và xác minh/i, false],
+])(
+  "demonstrates %s without submitting a transfer",
+  async (id, message, question) => {
+    const view = renderWithScenario(id as string);
+    try {
+      expect(await screen.findByText(message as RegExp)).toBeTruthy();
+      expect(screen.queryAllByRole("radio")).toHaveLength(question ? 3 : 0);
+      fireEvent.click(
+        screen.getByRole("button", { name: "Xác nhận chuyển tiền" }),
+      );
+      expect(
+        screen.getByText(/Không có lệnh chuyển tiền nào được gửi/),
+      ).toBeTruthy();
+      expect(
+        view.fetcher.mock.calls.every(([url]) =>
+          String(url).endsWith("/transfer-risk-assessment"),
+        ),
+      ).toBe(true);
+    } finally {
+      view.close();
+    }
+  },
+);
+
 it("renders a warning from the v1 mock and simulates confirmation locally", async () => {
   const fetcher = stubAdvisoryFetch();
   try {
     render(<AdvisoryPreview />);
-    expect(await screen.findByText(/tự xưng là ngân hàng/i)).toBeTruthy();
+    expect(await screen.findByText(/đối chiếu tên/i)).toBeTruthy();
     fireEvent.click(
       screen.getByRole("button", { name: "Xác nhận chuyển tiền" }),
     );
@@ -98,7 +157,6 @@ it("renders a warning from the v1 mock and simulates confirmation locally", asyn
       ),
     ).toBeTruthy();
     expect(fetcher.mock.calls.map(([url]) => url)).toEqual([
-      "/api/v1/transfer-risk-assessment",
       "/api/v1/transfer-risk-assessment",
     ]);
   } finally {
@@ -111,9 +169,9 @@ it("shows a neutral no-warning note that does not claim the transfer is safe", a
   const view = renderWithScenario("3005");
   try {
     expect(
-      await screen.findByText(/không đảm bảo giao dịch an toàn/i),
+      await screen.findByText(/chưa ghi nhận dấu hiệu cần cảnh báo/i),
     ).toBeTruthy();
-    expect(screen.queryByText(/tự xưng là ngân hàng/i)).toBeNull();
+    expect(screen.queryByText(/đối chiếu tên/i)).toBeNull();
   } finally {
     view.close();
   }
@@ -123,7 +181,7 @@ it("shows cannot-assess on a server error instead of a green state", async () =>
   const view = renderWithScenario("3006");
   try {
     expect(
-      await screen.findByText(/không thể đánh giá giao dịch lúc này/i),
+      await screen.findByText(/hiện chưa thể đánh giá giao dịch/i),
     ).toBeTruthy();
     expect(screen.queryByText(/không đảm bảo giao dịch an toàn/i)).toBeNull();
   } finally {

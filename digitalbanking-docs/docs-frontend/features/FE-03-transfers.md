@@ -11,6 +11,8 @@
 | Baseline đã chốt | Nội dung trước phần bổ sung design được người phụ trách FE xác nhận ngày 09/11/2026 |
 | Owner / reviewer | Frontend / Backend, QA |
 
+> **Advisory v4 (09/12/2026): Draft — chờ review.** Phê duyệt baseline trong bảng trên không nghiệm thu Extension/browser/E2E. Đặc tả hiện hành ở mục Advisory phía dưới; [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md|hướng dẫn demo]], [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|checks ngoài E2E]].
+
 ## 1. Mục tiêu và phạm vi
 
 Customer chuyển giữa tài khoản cùng chủ hoặc đến tài khoản khác trong hệ thống. FE thu thập thông tin, review, step-up khi server yêu cầu, gửi đúng intent/key và theo dõi kết quả. Biên nhận thể hiện reference/status/amount/time/correlation, thông báo kết quả theo FR-041/043.
@@ -19,7 +21,7 @@ Customer chuyển giữa tài khoản cùng chủ hoặc đến tài khoản kh�
 
 Yêu cầu tại [[digitalbanking-docs/docs-common/03. SRS.md]], API tại [[digitalbanking-docs/docs-common/07. API contracts.md]] và [[digitalbanking-docs/openapi/digital-banking-v1.yaml]].
 
-FR-013–026/034/038/041/043–046, UC-005–008/014–015, AC-006–014/018/022/025–026/033–034. Contract 07 §5/6/8.3 và [[04-transfer-and-ledger]].
+FR-013–026/034/038/041/043–046, UC-005–008/014–015, AC-006–014/018/022/025–026/033–034. Contract 07 §5/6/8.3 và [[digitalbanking-docs/docs-backend/modules/_overview/04-transfer.md]], [[digitalbanking-docs/docs-backend/modules/_overview/05-ledger.md]].
 
 [[digitalbanking-docs/docs-frontend/standards/03-api-and-data.md#API-IDEM-01 — Transfer intent]], [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md#FE-AUTH-03 — Challenge và step-up dùng chung]], [[digitalbanking-docs/docs-frontend/standards/03-api-and-data.md#API-DATA-01 — Kiểu dữ liệu và định dạng]].
 
@@ -114,23 +116,21 @@ Mô tả 200 replay ở mục 4 phản ánh baseline YAML trước audit. Main 0
 ## 14. FE-03-01-MOCK ngày 21/11/2026
 
 Theo yêu cầu tiếp tục task, preview độc lập `/customer/transfers/new?transferPreview=v2` chỉ làm form và bước kiểm tra. Tài khoản nguồn đọc từ `GET /api/v2/accounts` fixture tổng hợp, chỉ cho chọn account ACTIVE/VND. Destination là accountNumber theo schema 6–20 chữ số; Money phải đúng hai số lẻ và >0 theo FE-03, description tối đa255; không áp min/max cũ. Review hiển thị dữ liệu người dùng nhập và nhãn người nhận **chưa xác minh**. Nút gửi bị khóa; không có POST `/transfers`, key, OTP, 428, result hay recovery mock. GAP-02/08/09 và bản handoff BE v1/v2 còn mở; preview không chứng minh ownership, balance/limit hoặc ledger. [[digitalbanking-docs/docs-frontend/evidence/FE-03-01-MOCK/2026-11-21-fb0db95/run-01.md]].
-# Cập nhật tích hợp M5 — 28/11/2026
+## Cập nhật tích hợp M5 — 28/11/2026
 
 DEC-INT-024 / management/18 là trạng thái mới hơn những ghi chú trước đó về gửi lệnh còn khóa ở v1. Dashboard API v1 đã nối M5TransferPage: own/intra-bank, recipient resolve, GET accounts/limits, review, POST, 428 OTP, same-key continuation/retry, terminal receipt và GAP-09 guard/GET. Mock v2/legacy không đổi phạm vi.
 
 Retry chỉ thủ công tối đa 3 lần/15 phút monotonic; OTP continuation không tính retry lỗi. Không thêm ngưỡng tiền FE; server quyết định eligibility/limit/fraud. Unknown/reload không tạo key mới, không persist PII/key/body/reference/OTP. `202` chỉ phòng vệ, runtime chưa phát. Tiêu chí đóng FE-03-01/02/M5 vẫn cần browser critical flow, invariant và review; không suy API hoặc component pass thành nghiệm thu. Kết quả/lệnh thực tế tại evidence FE-REL-V1-M5/2026-11-28-b368888/run-04.md.
 
-## Advisory trước xác nhận chuyển tiền · 05/12/2026
+## Advisory trước xác nhận chuyển tiền — scenarios-v4, 09/12/2026
 
-**Trạng thái hiện hành theo DEC-AI-03 và OpenAPI 1.4.0.** Form có purposeCategory tùy chọn, mặc định UNKNOWN, hiển thị ở review và lưu cùng giao dịch/receipt/history. Mục đích khác UNKNOWN được bind với key/hash/OTP. FE gọi advisory hai lượt cùng nháp, includeClassifier=false trả rule trước, sau đó true bổ sung SystemOne. Nút xác nhận hoạt động trong cả hai lượt. Quá 2.500 ms dừng chờ, giữ cảnh báo rule của cùng nháp. Đổi mục đích cũng loại phản hồi cũ. Năm reason được allowlist. Hành vi này thay các đoạn mô tả runtime cũ trong mục này. [Phiếu run-08](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md)
+Một request POST /transfer-risk-assessment, includeClassifier=true, X-Advisory-Capability=scenarios-v4, session/CSRF. Contract v4 trả status/warningLevel/reasons/correlationId/caseCode/questionCode; không trả score/model/provider diagnostics. FE chờ tối đa 5000ms; Confirm chuyển tiền độc lập, không streaming rule trước rồi gọi provider sau.
 
-Trong review v1, panel gọi `assessTransferRisk` (`POST /api/v1/transfer-risk-assessment`) với nháp hiện tại, session/CSRF. Các tín hiệu hiện hành được backend tính theo rule từ lịch sử đã hoàn tất. Đổi nguồn, đích, số tiền hoặc currency thì yêu cầu đánh giá mới, kết quả cũ bị bỏ. UI phân biệt cảnh báo, thiếu lịch sử và không đánh giá được. Người dùng có thể sửa nháp hoặc xác nhận qua luồng transfer riêng. Endpoint mặc định tắt, chỉ kiểm chứng tại QA cô lập. Chưa có nghiệm thu UI/browser cho advisory và chưa có model trong runtime. [Phiếu kiểm chứng](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-02.md)
+Backend chọn C1–C5/burst làm context, provider SUCCESS quyết định NONE/YELLOW/RED theo ngưỡng DB; điểm thấp bỏ case/câu hỏi/lý do rule. Khi không có điểm hợp lệ, rule fallback có thể warning vàng. FE không tiết lộ SystemOne/timeout/fallback. Không cảnh báo, thiếu lịch sử và không đánh giá được có copy trung tính riêng; feature off không giả đã kiểm. C2/C5 tối đa một câu hỏi nếu final warning giữ case; các case khác không hỏi.
 
-Người điều hành duyệt ca giả danh ngân hàng ngày 05/12/2026. Kế hoạch demo đề xuất mở review ngay, gọi advisory trong nền, bỏ phản hồi sau khi xác nhận và đo ảnh hưởng của advisory lên latency transfer. Copy, thời hạn chờ và căn cứ phát hành ML vẫn chờ theo các mốc review. [Kế hoạch BE/FE](../../docs-backend/modules/fraud/BE-AI-01-advisory-implementation-status.md#8-kế-hoạch-be-fe-cho-ca-giả-danh-ngân-hàng)
+Đổi nguồn/đích/amount/currency/purpose/session hoặc rời review phải loại kết quả cũ. Đáp án chỉ ở component memory; không gửi backend hoặc lưu bền. Quay lại nháp không đổi không hỏi lại. Purpose tùy chọn default UNKNOWN, hiển thị review/receipt/history; purpose khác UNKNOWN được bind vào hash/OTP/idempotency theo API. Không thêm thang điểm rule/ML.
 
-Lượt triển khai đã thêm cảnh báo xác minh qua kênh chính thức và deadline UI 700 ms cho advisory. Khi người dùng xác nhận, màn review rời phase `idle`, panel bị unmount và FE huỷ request đang chờ; `POST /transfers` dùng controller cũ. Có dev preview riêng cho warning, thiếu lịch sử và API chậm. Bản xem thử chỉ mô phỏng xác nhận tại FE. [Phiếu run-04](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-04.md)
-
-QA Vite API mode `5184` kết nối backend `28180` và PostgreSQL fixture. Test chạy FE `AuthApiApp` với API thật qua login/OTP, xác minh người nhận và hiển thị cảnh báo trong review. Rule BE cung cấp kết quả cho UI. Theo quyết định 05/12/2026, đã gỡ LLM cục bộ, SystemOne được kiểm chứng riêng trước khi nối vào API advisory. [Phiếu run-06](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-06.md)
+Nguồn nghiệp vụ: [[digitalbanking-docs/docs-common/design/06. transfer-advisory.md|design/06]], [[digitalbanking-docs/docs-common/design/07. transfer-advisory-scenarios-acceptance.md|acceptance]], OpenAPI 1.9.0. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|Run-06]] ghi checks ngoài E2E; [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md|demo guide]] tách API thật và preview. Browser/money-flow E2E và review tích hợp vẫn mở. Các flow 700ms/2.5s/hai POST/RULE_ONLY/v2/v3 nằm trong [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-verification-index.md|chỉ mục lịch sử]], không phải yêu cầu hiện hành.
 
 29/11/2026 — form v1 hướng dẫn định dạng Money tại ô số tiền và báo lỗi sau khi rời ô. FET-04 bao gồm thao tác nhập `20000`, thấy lỗi và nút xem lại khóa, sau đó sửa thành số tiền hợp lệ với hai chữ số thập phân. Evidence M5 `2026-11-29-b368888/run-06.md`.
 

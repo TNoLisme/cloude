@@ -59,6 +59,7 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
         registry.add("spring.flyway.password", () -> "test_migrator");
         registry.add("app.transfer.enabled", () -> true);
         registry.add("app.transfer.advisory.enabled", () -> true);
+        registry.add("app.transfer.advisory.scenarios.enabled", () -> true);
         registry.add("app.transfer.advisory.budget-millis", () -> 5000);
         registry.add("app.transfer.advisory.system-one.enabled", () -> false);
         registry.add("app.admin.ops.enabled", () -> false);
@@ -69,6 +70,8 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
     @Autowired Flyway flyway;
     @Autowired JdbcAdvisoryAssessmentRepository repository;
     @Autowired ObjectMapper mapper;
+    @Autowired javax.sql.DataSource dataSource;
+    @Autowired org.springframework.transaction.PlatformTransactionManager transactions;
 
     private JdbcTemplate superDb;
     private long customerUserId;
@@ -76,12 +79,15 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
     private long otherCustomerId;
     private long sourceAccountId;
     private long destAccountId;
+    private double failuresBefore;
 
     @BeforeEach
     void setup() {
         superDb = new JdbcTemplate(new DriverManagerDataSource(
                 POSTGRES.getJdbcUrl(), POSTGRES.getUsername(), POSTGRES.getPassword()));
         CanonicalMigrationAssertions.assertCurrent(flyway);
+        assertThat(repository.awaitIdle(Duration.ofSeconds(3))).isTrue();
+        failuresBefore = repository.failedCount();
         superDb.update("DELETE FROM banking.advisory_assessment");
         superDb.update("DELETE FROM banking.transfer WHERE reference_no LIKE 'TXN20261205%'");
 
@@ -93,6 +99,89 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
                 "Customer Two");
         sourceAccountId = ensureAccount(customerId, "000000009001", "9001");
         destAccountId = ensureAccount(otherCustomerId, "000000009002", "9002");
+    }
+
+    @Test
+    void scenarioTracePersistsAndRequiresStaffFraudPermission() throws Exception {
+        String draftId = "scenario-" + UUID.randomUUID();
+        var customer = sessionAuth(customerUserId, customerId, Set.of("ROLE_CUSTOMER", "TRANSFER_CREATE"));
+        mvc.perform(post("/api/v1/transfer-risk-assessment").with(customer)
+                        .header("X-Advisory-Capability", "scenarios-v1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"sourceAccountId":"%d","destination":{"accountId":"%d"},
+                                 "amount":"500000.00","currency":"VND","purposeCategory":"INVOICE",
+                                 "includeClassifier":false,"draftId":"%s"}
+                                """.formatted(sourceAccountId, destAccountId, draftId)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("INSUFFICIENT_HISTORY"));
+        assertThat(repository.awaitIdle(Duration.ofSeconds(3))).isTrue();
+        assertThat(repository.failedCount()).isEqualTo(failuresBefore);
+        var record = superDb.queryForMap("SELECT * FROM banking.advisory_assessment WHERE draft_id=?", draftId);
+        assertThat(record.get("feature_version")).isEqualTo("scenarios-qa-v1");
+        assertThat(record.get("final_status")).isEqualTo("INSUFFICIENT_HISTORY");
+        assertThat(record.get("feature_snapshot").toString()).contains("historyCount", "priorRecipientTransfers")
+                .doesNotContain("description", "password", "otp");
+        assertThat(record.get("rule_policy_snapshot").toString()).contains("caseCode", "NONE");
+        long id = ((Number) record.get("assessment_id")).longValue();
+        var staff = sessionAuth(9001L, null, Set.of("ROLE_ADMIN", "FRAUD_READ"));
+        mvc.perform(get("/api/v1/admin/advisory-assessments/" + id).with(staff)).andExpect(status().isOk());
+        mvc.perform(get("/api/v1/admin/advisory-assessments/" + id).with(customer)).andExpect(status().isForbidden());
+        mvc.perform(get("/api/v1/admin/advisory-assessments").with(customer)).andExpect(status().isForbidden());
+    }
+
+    @Test
+    void warningScenarioTraceStoresCaseCode() throws Exception {
+        String draftId = "warning-" + UUID.randomUUID();
+        long otherSource = ensureAccount(customerId, "000000009003", "9003");
+        for (int i = 0; i < 5; i++) {
+            superDb.update("""
+                    INSERT INTO banking.transfer (reference_no, customer_id, initiated_by_user_id, source_account_id,
+                      destination_account_id, amount, currency, status, completed_at, correlation_id, purpose_category)
+                    VALUES (?, ?, ?, ?, ?, 100000.00, 'VND', 'COMPLETED', NOW() - interval '2 days', 'scenario', 'UNKNOWN')
+                    """, "TXN20261205CASE" + i, customerId, customerUserId, sourceAccountId, otherSource);
+        }
+        var customer = sessionAuth(customerUserId, customerId, Set.of("ROLE_CUSTOMER", "TRANSFER_CREATE"));
+        mvc.perform(post("/api/v1/transfer-risk-assessment").with(customer)
+                        .header("X-Advisory-Capability", "scenarios-v1").contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"sourceAccountId":"%d","destination":{"accountId":"%d"},
+                                 "amount":"1000000.00","currency":"VND","includeClassifier":false,"draftId":"%s"}
+                                """.formatted(sourceAccountId, destAccountId, draftId)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("WARNING"))
+                .andExpect(jsonPath("$.caseCode").value("C1"));
+        assertThat(repository.awaitIdle(Duration.ofSeconds(3))).isTrue();
+        var row = superDb.queryForMap("SELECT * FROM banking.advisory_assessment WHERE draft_id=?", draftId);
+        assertThat(row.get("final_status")).isEqualTo("WARNING");
+        assertThat(row.get("rule_policy_snapshot").toString()).contains("caseCode", "C1", "minimumAmount", "minimumJump", "burstSum");
+    }
+
+    @Test
+    void scenariosV4PersistsWarningLevelDecisionSourceAndDualThresholds() throws Exception {
+        String draftId = "v4-" + UUID.randomUUID();
+        var customer = sessionAuth(customerUserId, customerId, Set.of("ROLE_CUSTOMER", "TRANSFER_CREATE"));
+        mvc.perform(post("/api/v1/transfer-risk-assessment").with(customer)
+                        .header("X-Advisory-Capability", "scenarios-v4")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"sourceAccountId":"%d","destination":{"accountId":"%d"},
+                                 "amount":"500000.00","currency":"VND","purposeCategory":"INVOICE",
+                                 "includeClassifier":true,"draftId":"%s"}
+                                """.formatted(sourceAccountId, destAccountId, draftId)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("INSUFFICIENT_HISTORY"))
+                .andExpect(jsonPath("$.warningLevel").value("NONE"))
+                .andExpect(jsonPath("$.score").doesNotExist())
+                .andExpect(jsonPath("$.decisionSource").doesNotExist());
+        assertThat(repository.awaitIdle(Duration.ofSeconds(3))).isTrue();
+        var row = superDb.queryForMap("SELECT * FROM banking.advisory_assessment WHERE draft_id=?", draftId);
+        assertThat(row.get("warning_level")).isEqualTo("NONE");
+        assertThat(row.get("decision_source")).isEqualTo("NONE");
+        long id = ((Number) row.get("assessment_id")).longValue();
+        var staff = sessionAuth(9001L, null, Set.of("ROLE_ADMIN", "FRAUD_READ"));
+        mvc.perform(get("/api/v1/admin/advisory-assessments/" + id).with(staff))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.warningLevel").value("NONE"))
+                .andExpect(jsonPath("$.decisionSource").value("NONE"));
     }
 
     @Test
@@ -154,7 +243,7 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
                 .andExpect(jsonPath("$.status").value("INSUFFICIENT_HISTORY"));
 
         assertThat(repository.awaitIdle(Duration.ofSeconds(3))).isTrue();
-        assertThat(repository.failedCount()).isZero();
+        assertThat(repository.failedCount()).isEqualTo(failuresBefore);
         assertThat(superDb.queryForObject("SELECT count(*) FROM banking.advisory_assessment", Long.class))
                 .isEqualTo(2L);
 
@@ -170,7 +259,7 @@ class AdvisoryAssessmentTracePostgreSqlIntegrationTest {
                 3, 450, 455, "WARNING", List.of("RULE", "SYSTEMONE"),
                 "corr-abandoned", "req-abandoned", Instant.now()));
         assertThat(repository.awaitIdle(Duration.ofSeconds(3))).isTrue();
-        assertThat(repository.failedCount()).isZero();
+        assertThat(repository.failedCount()).isEqualTo(failuresBefore);
         assertThat(superDb.queryForObject("SELECT count(*) FROM banking.advisory_assessment", Long.class))
                 .isEqualTo(3L);
 

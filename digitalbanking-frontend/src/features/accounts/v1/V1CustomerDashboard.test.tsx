@@ -24,13 +24,17 @@ import { historyItems } from "../../../mocks/history-fixtures";
 import { limitsFixture } from "../../../mocks/limits-fixtures";
 import { V1CustomerDashboard } from "./V1CustomerDashboard";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+});
 
 it.each([
   "validation/review",
   "submit/receipt",
   "submit/receipt-completed",
 ] as const)("integrated M5 form: %s", async (scenario) => {
+  vi.stubEnv("VITE_ADVISORY_SCENARIOS", "true");
   const completedAt =
     scenario === "submit/receipt-completed" ? "2026-12-05T10:02:00Z" : null;
   const timeLabel = completedAt ? "Thời điểm hoàn tất" : "Thời điểm tạo";

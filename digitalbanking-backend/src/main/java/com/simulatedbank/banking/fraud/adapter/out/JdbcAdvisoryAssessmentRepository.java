@@ -69,7 +69,8 @@ public class JdbcAdvisoryAssessmentRepository
                    a.classifier_status, a.classifier_score,
                    a.contributing_sources::text AS contributing_sources,
                    a.total_duration_ms, a.assessed_at, a.correlation_id,
-                   COALESCE(a.transfer_reference, linked.transfer_reference) AS transfer_reference
+                   COALESCE(a.transfer_reference, linked.transfer_reference) AS transfer_reference,
+                   a.warning_level, a.decision_source
             """ + ASSESSMENT_FROM + """
             JOIN banking.account src ON src.account_id = a.source_account_id
             LEFT JOIN banking.account dst ON dst.account_id = a.destination_account_id
@@ -85,11 +86,12 @@ public class JdbcAdvisoryAssessmentRepository
                    a.contributing_sources::text AS contributing_sources,
                    a.total_duration_ms, a.assessed_at, a.correlation_id,
                    COALESCE(a.transfer_reference, linked.transfer_reference) AS transfer_reference,
+                   a.warning_level, a.decision_source,
                    a.actor_user_id, a.request_id, a.destination_same_customer,
                    a.feature_version, a.feature_snapshot::text AS feature_snapshot,
                    a.rule_policy_version, a.rule_policy_snapshot::text AS rule_policy_snapshot,
                    a.classifier_model, a.prompt_version, a.classifier_config_version,
-                   a.classifier_threshold, a.classifier_http_status,
+                   a.classifier_threshold, a.classifier_red_threshold, a.classifier_http_status,
                    a.rule_duration_ms, a.classifier_duration_ms
             """ + ASSESSMENT_FROM + """
             JOIN banking.account src ON src.account_id = a.source_account_id
@@ -123,6 +125,7 @@ public class JdbcAdvisoryAssessmentRepository
         if (txManager != null) {
             var template = new TransactionTemplate(txManager);
             template.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+            template.setTimeout(2);
             this.writeTx = template;
         } else {
             this.writeTx = null;
@@ -148,19 +151,23 @@ public class JdbcAdvisoryAssessmentRepository
     @Override
     public void recordAsync(TraceRecord record) {
         if (record == null) return;
+        enqueue(record.evaluationPhase(), record.correlationId(), () -> insertRecord(record));
+    }
+
+    private void enqueue(String phase, String correlation, Runnable operation) {
         try {
             inFlight.incrementAndGet();
             writerPool.execute(() -> {
                 try {
                     if (writeTx != null) {
-                        writeTx.executeWithoutResult(status -> insertRecord(record));
+                        writeTx.executeWithoutResult(status -> operation.run());
                     } else {
-                        insertRecord(record);
+                        operation.run();
                     }
                 } catch (RuntimeException ex) {
                     failedCounter.increment();
                     LOG.warn("ADVISORY_TRACE_WRITE_FAILED phase={} correlationId={} reason={}",
-                            record.evaluationPhase(), record.correlationId(), ex.getClass().getSimpleName());
+                            phase, correlation, ex.getClass().getSimpleName());
                 } finally {
                     inFlight.decrementAndGet();
                 }
@@ -169,7 +176,7 @@ public class JdbcAdvisoryAssessmentRepository
             inFlight.decrementAndGet();
             droppedCounter.increment();
             LOG.warn("ADVISORY_TRACE_DROPPED phase={} correlationId={}",
-                    record.evaluationPhase(), record.correlationId());
+                    phase, correlation);
         }
     }
 
@@ -200,6 +207,7 @@ public class JdbcAdvisoryAssessmentRepository
                 .addValue("promptVersion", record.promptVersion())
                 .addValue("classifierConfigVersion", record.classifierConfigVersion())
                 .addValue("classifierThreshold", record.classifierThreshold())
+                .addValue("classifierRedThreshold", record.classifierRedThreshold())
                 .addValue("classifierHttpStatus", record.classifierHttpStatus())
                 .addValue("classifierScore", record.classifierScore())
                 .addValue("ruleDurationMs", record.ruleDurationMs())
@@ -209,7 +217,9 @@ public class JdbcAdvisoryAssessmentRepository
                 .addValue("contributingSources", sourcesJson)
                 .addValue("correlationId", record.correlationId())
                 .addValue("requestId", record.requestId())
-                .addValue("assessedAt", Timestamp.from(record.assessedAt()));
+                .addValue("assessedAt", Timestamp.from(record.assessedAt()))
+                .addValue("warningLevel", record.warningLevel())
+                .addValue("decisionSource", record.decisionSource());
 
         jdbc.update("""
                 INSERT INTO banking.advisory_assessment (
@@ -219,9 +229,11 @@ public class JdbcAdvisoryAssessmentRepository
                     feature_version, feature_snapshot,
                     rule_status, rule_reasons, rule_policy_version, rule_policy_snapshot,
                     classifier_status, classifier_model, prompt_version,
-                    classifier_config_version, classifier_threshold, classifier_http_status, classifier_score,
+                    classifier_config_version, classifier_threshold, classifier_red_threshold,
+                    classifier_http_status, classifier_score,
                     rule_duration_ms, classifier_duration_ms, total_duration_ms,
-                    final_status, contributing_sources, correlation_id, request_id, assessed_at
+                    final_status, contributing_sources, correlation_id, request_id, assessed_at,
+                    warning_level, decision_source
                 ) VALUES (
                     :draftId, :evaluationPhase, :customerId, :actorUserId,
                     :sourceAccountId, :destinationAccountId, :destinationSameCustomer,
@@ -229,9 +241,11 @@ public class JdbcAdvisoryAssessmentRepository
                     :featureVersion, CAST(:featureSnapshot AS jsonb),
                     :ruleStatus, CAST(:ruleReasons AS jsonb), :rulePolicyVersion, CAST(:rulePolicySnapshot AS jsonb),
                     :classifierStatus, :classifierModel, :promptVersion,
-                    :classifierConfigVersion, :classifierThreshold, :classifierHttpStatus, :classifierScore,
+                    :classifierConfigVersion, :classifierThreshold, :classifierRedThreshold,
+                    :classifierHttpStatus, :classifierScore,
                     :ruleDurationMs, :classifierDurationMs, :totalDurationMs,
-                    :finalStatus, CAST(:contributingSources AS jsonb), :correlationId, :requestId, :assessedAt
+                    :finalStatus, CAST(:contributingSources AS jsonb), :correlationId, :requestId, :assessedAt,
+                    :warningLevel, :decisionSource
                 )
                 """, params);
     }
@@ -315,8 +329,9 @@ public class JdbcAdvisoryAssessmentRepository
                 detail.featureVersion(), detail.featureSnapshot(),
                 detail.rulePolicyVersion(), detail.rulePolicySnapshot(),
                 detail.classifierModel(), detail.promptVersion(), detail.classifierConfigVersion(),
-                detail.classifierThreshold(), detail.classifierHttpStatus(),
+                detail.classifierThreshold(), detail.classifierRedThreshold(), detail.classifierHttpStatus(),
                 detail.ruleDurationMs(), detail.classifierDurationMs(),
+                detail.warningLevel(), detail.decisionSource(),
                 detail.explanation(), siblings);
     }
 
@@ -351,13 +366,16 @@ public class JdbcAdvisoryAssessmentRepository
                 row.getInt("total_duration_ms"),
                 row.getTimestamp("assessed_at").toInstant(),
                 row.getString("correlation_id"),
-                row.getString("transfer_reference"));
+                row.getString("transfer_reference"),
+                row.getString("warning_level"),
+                row.getString("decision_source"));
     }
 
     private Detail mapDetail(ResultSet row, int index) throws SQLException {
         Summary summary = mapSummary(row, index);
         Double threshold = toDouble(row.getBigDecimal("classifier_threshold"));
-        var explanation = buildExplanation(summary, threshold);
+        var explanation = buildExplanation(summary, threshold, row.getString("feature_version"),
+                readNullableMap(row.getString("rule_policy_snapshot")));
         return new Detail(
                 summary.assessmentId(), summary.draftId(), summary.evaluationPhase(), summary.customerId(),
                 summary.sourceAccountId(), summary.sourceAccountMasked(),
@@ -377,20 +395,58 @@ public class JdbcAdvisoryAssessmentRepository
                 row.getString("prompt_version"),
                 row.getObject("classifier_config_version", Integer.class),
                 threshold,
+                toDouble(row.getBigDecimal("classifier_red_threshold")),
                 row.getObject("classifier_http_status", Integer.class),
                 row.getInt("rule_duration_ms"),
                 row.getObject("classifier_duration_ms", Integer.class),
+                summary.warningLevel(),
+                summary.decisionSource(),
                 explanation,
                 List.of());
     }
 
-    static Explanation buildExplanation(Summary summary, Double threshold) {
+    static Explanation buildExplanation(Summary summary, Double threshold, String featureVersion,
+            Map<String, Object> policySnapshot) {
+        boolean v4 = summary.warningLevel() != null
+                || summary.decisionSource() != null
+                || (policySnapshot != null && "scenarios-v4".equals(policySnapshot.get("capability")));
+        boolean v2 = "COMBINED".equals(summary.evaluationPhase())
+                && ("scenarios-qa-v1".equals(featureVersion)
+                || (policySnapshot != null && "scenarios-qa-v1".equals(policySnapshot.get("policyVersion"))));
         boolean ruleEvaluated = !"UNAVAILABLE".equals(summary.ruleStatus());
         boolean classifierParticipated = "SUCCESS".equals(summary.classifierStatus());
         boolean classifierTriggered = classifierParticipated
                 && summary.classifierScore() != null
                 && threshold != null
                 && summary.classifierScore() >= threshold;
+        if (v4) {
+            String summaryCode = switch (summary.finalStatus()) {
+                case "INSUFFICIENT_HISTORY" -> "RULE_INSUFFICIENT_HISTORY";
+                case "UNAVAILABLE" -> "ASSESSMENT_UNAVAILABLE";
+                case "WARNING" -> "PROVIDER".equals(summary.decisionSource())
+                        ? ("RED".equals(summary.warningLevel()) ? "PROVIDER_RED_WARNING" : "PROVIDER_YELLOW_WARNING")
+                        : "RULE_FALLBACK_WARNING";
+                default -> "PROVIDER".equals(summary.decisionSource())
+                        ? "PROVIDER_NO_WARNING"
+                        : "RULE_FALLBACK_NO_WARNING";
+            };
+            String basis = switch (summaryCode) {
+                case "RULE_INSUFFICIENT_HISTORY" -> "SENDER_HISTORY_BELOW_MINIMUM";
+                case "ASSESSMENT_UNAVAILABLE" -> "POLICY_OR_BUDGET_UNAVAILABLE";
+                case "PROVIDER_RED_WARNING" -> "PROVIDER_SCORE_AT_OR_ABOVE_RED_THRESHOLD";
+                case "PROVIDER_YELLOW_WARNING" -> "PROVIDER_SCORE_IN_YELLOW_BAND";
+                case "PROVIDER_NO_WARNING" -> "PROVIDER_SCORE_BELOW_YELLOW_THRESHOLD";
+                case "RULE_FALLBACK_WARNING" -> "PROVIDER_UNAVAILABLE_FALLBACK_TO_RULE_WARNING";
+                default -> "PROVIDER_UNAVAILABLE_FALLBACK_TO_RULE_NO_WARNING";
+            };
+            return new Explanation(
+                    summaryCode,
+                    ruleEvaluated,
+                    summary.ruleReasons(),
+                    classifierParticipated,
+                    classifierTriggered,
+                    basis);
+        }
         String summaryCode = switch (summary.finalStatus()) {
             case "INSUFFICIENT_HISTORY" -> "RULE_INSUFFICIENT_HISTORY";
             case "UNAVAILABLE" -> "ASSESSMENT_UNAVAILABLE";
@@ -400,14 +456,22 @@ public class JdbcAdvisoryAssessmentRepository
                 if (ruleWarn) yield "RULE_WARNING_PRESERVED";
                 yield "CLASSIFIER_WARNING";
             }
-            default -> classifierParticipated ? "RULE_AND_CLASSIFIER_NO_WARNING" : "RULE_NO_WARNING";
+            default -> v2 ? classifierParticipated ? "SCENARIO_RULE_AND_SYSTEMONE_NO_CASE"
+                    : "SCENARIO_RULE_NO_CASE" : classifierParticipated
+                    ? "RULE_AND_CLASSIFIER_NO_WARNING" : "RULE_NO_WARNING";
         };
         String basis = switch (summaryCode) {
             case "RULE_INSUFFICIENT_HISTORY" -> "SENDER_HISTORY_BELOW_MINIMUM";
             case "ASSESSMENT_UNAVAILABLE" -> "POLICY_OR_BUDGET_UNAVAILABLE";
-            case "RULE_AND_CLASSIFIER_WARNING" -> "OR_BOTH_RULE_AND_SYSTEMONE_TRIGGERED";
-            case "RULE_WARNING_PRESERVED" -> "OR_RULE_TRIGGERED_KEPT_INDEPENDENTLY";
+            case "RULE_AND_CLASSIFIER_WARNING" -> v2 ? "SCENARIO_RULE_WARNING_SYSTEMONE_CROSS_CHECKED"
+                    : "OR_BOTH_RULE_AND_SYSTEMONE_TRIGGERED";
+            case "RULE_WARNING_PRESERVED" -> v2 ? "SCENARIO_RULE_WARNING_SYSTEMONE_NOT_TRIGGERED"
+                    : "OR_RULE_TRIGGERED_KEPT_INDEPENDENTLY";
             case "CLASSIFIER_WARNING" -> "OR_SYSTEMONE_SCORE_EXCEEDED_THRESHOLD";
+            case "SCENARIO_RULE_AND_SYSTEMONE_NO_CASE" -> classifierTriggered
+                    ? "SCENARIO_RULE_NO_CASE_SYSTEMONE_SCORE_ABOVE_THRESHOLD_NON_CONTRIBUTING"
+                    : "SCENARIO_RULE_NO_CASE_SYSTEMONE_BELOW_THRESHOLD";
+            case "SCENARIO_RULE_NO_CASE" -> "SCENARIO_RULE_NO_CASE_SYSTEMONE_" + summary.classifierStatus();
             case "RULE_AND_CLASSIFIER_NO_WARNING" -> "NEITHER_RULE_NOR_SYSTEMONE_TRIGGERED";
             default -> "RULE_CLEAR_CLASSIFIER_" + summary.classifierStatus();
         };

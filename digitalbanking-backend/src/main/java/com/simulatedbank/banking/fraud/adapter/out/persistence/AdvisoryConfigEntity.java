@@ -27,6 +27,9 @@ public class AdvisoryConfigEntity {
     @Column(name = "score_threshold", nullable = false, precision = 4, scale = 3)
     private BigDecimal scoreThreshold;
 
+    @Column(name = "red_score_threshold", precision = 4, scale = 3)
+    private BigDecimal redScoreThreshold;
+
     @Column(name = "enabled", nullable = false)
     private boolean enabled;
 
@@ -41,6 +44,7 @@ public class AdvisoryConfigEntity {
     public String getConfigCode() { return configCode; }
     public int getVersion() { return version; }
     public BigDecimal getScoreThreshold() { return scoreThreshold; }
+    public BigDecimal getRedScoreThreshold() { return redScoreThreshold; }
     public boolean isEnabled() { return enabled; }
     public Instant getEffectiveFrom() { return effectiveFrom; }
     public Instant getEffectiveTo() { return effectiveTo; }

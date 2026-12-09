@@ -257,6 +257,8 @@ Script [qa-m6-browser.mjs](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/qa-m6-bro
 
 ### QA M7 trên artifact production cục bộ
 
+## GO-LIVE security dependencies — 05/12/2026
+
 Dựng project Compose `banking-qa-m7` với BE/SMS/PostgreSQL ở cổng 18090/18091/15439 và origin được phép `http://127.0.0.1:5178`. Build frontend production, đặt `API_PROXY_TARGET=http://127.0.0.1:18090` rồi chạy `vite preview --host 127.0.0.1 --port 5178 --strictPort`. Chạy `qa-api-smoke.py` với `QA_API_BASE` và `QA_SMS_BASE` trỏ đúng project mới để tạo fixture. Truyền `QA_PLAYWRIGHT_MODULE` tới entry ESM của Playwright đã cài và chạy `node qa-m7-browser.mjs` theo [phiếu M7](../evidence/FE-REL-V1-M7/2026-11-29-c1092cc/run-01.md). Mật khẩu QA và token mailbox lấy từ kênh riêng. Script xác nhận review flag và tải CSV, nên mỗi lượt cần fixture disposable còn cờ OPEN và còn quota export.
 
 Để xem bố cục OTP mới, mở `http://127.0.0.1:5178/login` và đăng nhập bằng tài khoản QA. Sau challenge, Chrome hiển thị nửa phải mới với đồng hồ và dãy ô OTP. Mã lấy từ SMS mailbox QA cổng 18091 theo [hướng dẫn BE](../../docs-backend/deployment/qa-backend-local.md). [Ảnh và kiểm chứng desktop/mobile](../evidence/FE-01-01-OTP-UI/2026-11-29-c1092cc/run-01.md).
@@ -323,7 +325,6 @@ Nếu pnpm shim gặp `ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY` và gọi ins
 
 
 ws8.23.0 thay8.22.2 trong dải dependency jsdom; pnpm cập nhật lockfile, không thêm ws trực tiếp hoặc override. Native audit toàn graph442 dependency đạt0 advisory; full6 gate282/282 sau bổ sung CCCD (frontend-national-id-01). Production audit trước đó0 được kiểm lại trên bản freeze cuối.
-
 ## QA rule và SystemOne theo DEC-AI-03
 
 Mở http://127.0.0.1:5184/login, dùng qa-sender và fixture mật khẩu/OTP của môi trường local. Chọn tài khoản nguồn đuôi 0011, đích 000000000014, số tiền 350000.00 và mục đích tùy chọn. Review hiện cảnh báo rule trước lượt bổ sung SystemOne. Muốn xem bỏ cảnh báo, sửa amount thành 150000.00, quan sát kết quả rule và lượt SystemOne bổ sung. Chuyển hoàn tất tới đích này khiến nó thành đích quen cho lượt sau. Mục đích của giao dịch đã tạo được xem ở lịch sử/chi tiết.

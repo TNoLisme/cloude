@@ -13,7 +13,8 @@ if len(TOKEN) < 16:
 
 MESSAGES = collections.deque(maxlen=100)
 LOCK = threading.Lock()
-PHONES = {"0900000011", "0900000012", "0900000021", "0900000022", "0900000023", "0900000024"}
+PHONES = {"0900000011", "0900000012", "0900000013", "0900000014", "0900000015",
+          "0900000021", "0900000022", "0900000023", "0900000024"}
 
 
 class Mailbox(http.server.BaseHTTPRequestHandler):

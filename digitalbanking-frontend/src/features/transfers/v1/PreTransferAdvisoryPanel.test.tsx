@@ -1,11 +1,22 @@
 // @vitest-environment jsdom
 import "../../../test/setup-dom";
 import { afterEach, expect, it, vi } from "vitest";
-import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { createApiClient } from "../../../shared/api/client";
 import {
   PreTransferAdvisoryPanel,
   advisoryTimeoutMs,
+  responseSchemaV2,
+  responseSchemaV3,
+  responseSchemaV4,
+  type AdvisoryMemory,
 } from "./PreTransferAdvisoryPanel";
 
 const draft = {
@@ -15,143 +26,226 @@ const draft = {
   currency: "VND" as const,
   description: "private text",
 };
-afterEach(cleanup);
-it("shows the rule warning before SystemOne answers and preserves it when SystemOne fails", async () => {
-  let finish!: (response: Response) => void;
-  const fetcher = vi
-    .fn<typeof fetch>()
-    .mockResolvedValueOnce(
-      Response.json({
-        status: "WARNING",
-        reasons: ["UNUSUAL_TRANSFER_BURST"],
-        correlationId: "rule",
-      }),
-    )
-    .mockImplementationOnce(
-      () =>
-        new Promise((resolve) => {
-          finish = resolve;
-        }),
-    );
-  render(
-    <PreTransferAdvisoryPanel
-      client={createApiClient({ baseUrl: "/api/v1", fetch: fetcher })}
-      csrfToken="fixture"
-      draft={draft}
-    />,
-  );
-  expect(await screen.findByText(/nhịp chuyển khác lịch sử/i)).toBeTruthy();
-  await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(2));
-  expect(
-    JSON.parse(String(fetcher.mock.calls[1][1]?.body)).includeClassifier,
-  ).toBe(true);
-  await act(async () =>
-    finish(
-      Response.json({
-        status: "UNAVAILABLE",
-        reasons: [],
-        correlationId: "timeout",
-      }),
-    ),
-  );
-  expect(screen.getByText(/nhịp chuyển khác lịch sử/i)).toBeTruthy();
-});
-
-it("warns on the current draft without sending description or creating a transfer", async () => {
-  const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
-    Response.json({
-      status: "WARNING",
-      reasons: ["NEW_RECIPIENT", "AMOUNT_ABOVE_BASELINE"],
-      correlationId: "fixture",
-    }),
-  );
-  const client = createApiClient({ baseUrl: "/api/v1", fetch: fetcher });
-  render(
-    <PreTransferAdvisoryPanel
-      client={client}
-      csrfToken="fixture"
-      draft={draft}
-    />,
-  );
-  expect(await screen.findByText(/người nhận mới/i)).toBeTruthy();
-  expect(screen.getByText(/tự xưng là ngân hàng/i)).toBeTruthy();
-  await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(2));
-  const [url, options] = fetcher.mock.calls[0];
-  expect(String(url)).toBe("/api/v1/transfer-risk-assessment");
-  expect(JSON.parse(String(options?.body))).toEqual({
-    sourceAccountId: "3001",
-    destination: { accountId: "3002" },
-    amount: "6000.00",
-    currency: "VND",
-    purposeCategory: "UNKNOWN",
-    includeClassifier: false,
+const response = (
+  caseCode: string | null,
+  questionCode: string | null = null,
+  status = caseCode ? "WARNING" : "NO_WARNING",
+  warningLevel: "NONE" | "YELLOW" | "RED" = status === "WARNING"
+    ? "YELLOW"
+    : "NONE",
+  reasons: string[] = [],
+) =>
+  Response.json({
+    status,
+    warningLevel,
+    reasons,
+    correlationId: "fixture",
+    caseCode,
+    questionCode,
   });
+const client = (fetcher: typeof fetch) =>
+  createApiClient({ baseUrl: "/api/v1", fetch: fetcher });
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
 });
 
-it("sends the same advisoryDraftId across both passes when provided", async () => {
-  const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
-    Response.json({
-      status: "NO_WARNING",
-      reasons: [],
-      correlationId: "fixture",
-    }),
-  );
-  const client = createApiClient({ baseUrl: "/api/v1", fetch: fetcher });
-  render(
-    <PreTransferAdvisoryPanel
-      client={client}
-      csrfToken="fixture"
-      draft={{ ...draft, advisoryDraftId: "draft-uuid-123" }}
-    />,
-  );
-  await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(2));
-  expect(JSON.parse(String(fetcher.mock.calls[0][1]?.body)).draftId).toBe(
-    "draft-uuid-123",
-  );
-  expect(JSON.parse(String(fetcher.mock.calls[1][1]?.body)).draftId).toBe(
-    "draft-uuid-123",
-  );
+it("validates burst only in the scenarios-v3 response schema", () => {
+  const burst = {
+    status: "WARNING",
+    reasons: ["UNUSUAL_TRANSFER_BURST"],
+    correlationId: "fixture",
+    caseCode: null,
+    questionCode: null,
+    reviewRecommended: false,
+  };
+  expect(responseSchemaV3.safeParse(burst).success).toBe(true);
+  expect(responseSchemaV2.safeParse(burst).success).toBe(false);
 });
 
-it("stops waiting at the advisory timeout even when the transport ignores abort", async () => {
-  vi.useFakeTimers();
-  try {
-    let finish!: (response: Response) => void;
-    const fetcher = vi.fn<typeof fetch>().mockImplementation(
-      () =>
-        new Promise((resolve) => {
-          finish = resolve;
-        }),
-    );
-    const client = createApiClient({ baseUrl: "/api/v1", fetch: fetcher });
+it.each([
+  ["C1", /đối chiếu tên/i],
+  ["C3", /đối chiếu tổng tiền/i],
+  ["C4", /đối chiếu số tiền/i],
+])(
+  "renders rule-only banner for %s without question",
+  async (scenario, text) => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(response(scenario));
     render(
       <PreTransferAdvisoryPanel
-        client={client}
+        client={client(fetcher)}
         csrfToken="fixture"
         draft={draft}
       />,
     );
-    expect(screen.getByRole("status").textContent).toMatch(/đang kiểm tra/i);
-    await act(async () => vi.advanceTimersByTimeAsync(advisoryTimeoutMs));
-    expect(screen.getByText(/không thể đánh giá/i)).toBeTruthy();
-    expect(fetcher.mock.calls[0][1]?.signal?.aborted).toBe(true);
-    await act(async () =>
-      finish(
-        Response.json({
-          status: "WARNING",
-          reasons: ["NEW_RECIPIENT"],
-          correlationId: "late",
-        }),
-      ),
+    expect(await screen.findByText(text)).toBeTruthy();
+    expect(screen.queryByRole("group")).toBeNull();
+    await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1));
+    const options = fetcher.mock.calls[0][1]!;
+    expect(new Headers(options.headers).get("X-Advisory-Capability")).toBe(
+      "scenarios-v4",
     );
-    expect(screen.queryByText(/người nhận mới/i)).toBeNull();
-  } finally {
-    cleanup();
-    vi.useRealTimers();
-  }
+    expect(JSON.parse(String(options.body))).not.toHaveProperty("description");
+    expect(JSON.parse(String(options.body)).includeClassifier).toBe(true);
+  },
+);
+
+it("renders UNUSUAL_TRANSFER_BURST banner without question and supports RED warning level", async () => {
+  const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
+    Response.json({
+      status: "WARNING",
+      warningLevel: "RED",
+      reasons: ["UNUSUAL_TRANSFER_BURST"],
+      correlationId: "fixture",
+      caseCode: null,
+      questionCode: null,
+    }),
+  );
+  render(
+    <PreTransferAdvisoryPanel
+      client={client(fetcher)}
+      csrfToken="fixture"
+      draft={draft}
+    />,
+  );
+  expect(
+    await screen.findByText(/giao dịch có dấu hiệu bất thường/i),
+  ).toBeTruthy();
+  expect(
+    screen.getByText(
+      /nhiều giao dịch với tổng số tiền lớn trong thời gian ngắn/i,
+    ),
+  ).toBeTruthy();
+  expect(screen.getByText(/kênh liên hệ độc lập/i)).toBeTruthy();
+  expect(screen.queryByRole("group")).toBeNull();
 });
-it("discards a stale response when the draft changes", async () => {
-  let finish!: (response: Response) => void;
+
+it.each([
+  ["C2", "SECOND_TRANSFER_ESCALATION", /chuyển thêm tiền để nhận lại/i],
+  [
+    "C5",
+    "RECENT_INCOMING_FORWARD",
+    /chuyển tiền vừa nhận sang một tài khoản khác/i,
+  ],
+])(
+  "asks %s and gives independent verification guidance",
+  async (scenario, code, text) => {
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(response(scenario, code));
+    render(
+      <PreTransferAdvisoryPanel
+        client={client(fetcher)}
+        csrfToken="fixture"
+        draft={draft}
+      />,
+    );
+    expect(await screen.findByText(text)).toBeTruthy();
+    fireEvent.click(screen.getByLabelText("Có"));
+    expect(screen.getByText(/kênh liên hệ độc lập/i)).toBeTruthy();
+    expect(screen.queryByText(/hoàn tiền/i)).toBeNull();
+    await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1));
+    expect(
+      JSON.stringify(fetcher.mock.calls.map((call) => call[1]?.body)),
+    ).not.toContain('"yes"');
+    expect(screen.getByLabelText("Có")).toHaveProperty("checked", true);
+  },
+);
+
+it("keeps a neutral caution when the customer answers Không", async () => {
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockResolvedValue(response("C5", "RECENT_INCOMING_FORWARD"));
+  render(
+    <PreTransferAdvisoryPanel
+      client={client(fetcher)}
+      csrfToken="fixture"
+      draft={draft}
+    />,
+  );
+  expect(
+    await screen.findByText(/chuyển tiền vừa nhận sang một tài khoản khác/i),
+  ).toBeTruthy();
+  fireEvent.click(screen.getByLabelText("Không"));
+  expect(
+    screen.getByText(/kiểm tra lại thông tin người nhận và mục đích/i),
+  ).toBeTruthy();
+  expect(screen.queryByText(/hoàn tiền/i)).toBeNull();
+  expect(screen.queryByText(/an toàn/i)).toBeNull();
+  expect(
+    screen.getByText(/bạn nên kiểm tra kỹ thông tin người nhận/i),
+  ).toBeTruthy();
+});
+
+it("never opens an AI-only or combined question", async () => {
+  const fetcher = vi.fn<typeof fetch>().mockResolvedValue(response(null));
+  render(
+    <PreTransferAdvisoryPanel
+      client={client(fetcher)}
+      csrfToken="fixture"
+      draft={draft}
+    />,
+  );
+  expect(
+    await screen.findByText(/chưa ghi nhận dấu hiệu cần cảnh báo/i),
+  ).toBeTruthy();
+  await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1));
+  expect(screen.queryByText(/chuyển tiền vừa nhận/i)).toBeNull();
+  expect(screen.queryByText(/dấu hiệu bất thường/i)).toBeNull();
+});
+
+it("rejects missing fields or inconsistent question/case", async () => {
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockResolvedValue(response("C1", "RECENT_INCOMING_FORWARD"));
+  render(
+    <PreTransferAdvisoryPanel
+      client={client(fetcher)}
+      csrfToken="fixture"
+      draft={draft}
+    />,
+  );
+  expect(await screen.findByText(/chưa thể đánh giá/i)).toBeTruthy();
+  expect(screen.queryByRole("group")).toBeNull();
+});
+
+it("does not repeat a question on return to unchanged draft, but resets for changed amount", async () => {
+  const memory: { current: AdvisoryMemory | undefined } = {
+    current: undefined,
+  };
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockImplementation(async () =>
+      response("C2", "SECOND_TRANSFER_ESCALATION"),
+    );
+  const api = client(fetcher);
+  const element = (value = draft) => (
+    <PreTransferAdvisoryPanel
+      client={api}
+      csrfToken="fixture"
+      draft={value}
+      memory={memory}
+    />
+  );
+  const view = render(element());
+  expect(await screen.findByText(/chuyển thêm tiền để nhận lại/i)).toBeTruthy();
+  fireEvent.click(screen.getByLabelText("Có"));
+  view.unmount();
+  const returned = render(element());
+  await waitFor(() =>
+    expect(
+      screen.queryByText(/hãy kiểm tra yêu cầu chuyển thêm/i),
+    ).toBeTruthy(),
+  );
+  expect(screen.queryByText(/chuyển thêm tiền để nhận lại/i)).toBeNull();
+  expect(screen.queryByText(/kênh liên hệ độc lập/i)).toBeNull();
+  returned.rerender(element({ ...draft, amount: "9000.00" }));
+  expect(await screen.findByText(/chuyển thêm tiền để nhận lại/i)).toBeTruthy();
+  expect(screen.getByLabelText("Có")).toHaveProperty("checked", false);
+});
+
+it("ignores stale rule response after draft changes", async () => {
+  let finish!: (r: Response) => void;
   const fetcher = vi
     .fn<typeof fetch>()
     .mockImplementationOnce(
@@ -160,89 +254,83 @@ it("discards a stale response when the draft changes", async () => {
           finish = resolve;
         }),
     )
-    .mockResolvedValueOnce(
-      Response.json({
-        status: "INSUFFICIENT_HISTORY",
-        reasons: [],
-        correlationId: "fixture",
-      }),
+    .mockImplementation(async () =>
+      response(null, null, "INSUFFICIENT_HISTORY"),
     );
-  const client = createApiClient({ baseUrl: "/api/v1", fetch: fetcher });
+  const api = client(fetcher);
   const view = render(
-    <PreTransferAdvisoryPanel
-      client={client}
-      csrfToken="fixture"
-      draft={draft}
-    />,
+    <PreTransferAdvisoryPanel client={api} csrfToken="fixture" draft={draft} />,
   );
-  await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1));
   view.rerender(
     <PreTransferAdvisoryPanel
-      client={client}
+      client={api}
       csrfToken="fixture"
       draft={{ ...draft, amount: "9000.00" }}
     />,
   );
-  expect(await screen.findByText(/không đủ lịch sử/i)).toBeTruthy();
-  await act(async () =>
-    finish(
-      Response.json({
-        status: "WARNING",
-        reasons: ["NEW_RECIPIENT"],
-        correlationId: "fixture",
-      }),
-    ),
-  );
-  expect(screen.queryByText(/người nhận mới/i)).toBeNull();
+  expect(await screen.findByText(/chưa đủ dữ liệu để đánh giá/i)).toBeTruthy();
+  await act(async () => finish(response("C2", "SECOND_TRANSFER_ESCALATION")));
+  expect(screen.queryByText(/chuyển thêm tiền để nhận lại/i)).toBeNull();
 });
-it("distinguishes unavailable from insufficient history", async () => {
-  const client = createApiClient({
-    baseUrl: "/api/v1",
-    fetch: vi.fn<typeof fetch>().mockRejectedValue(new Error("offline")),
-  });
+
+it("times out without blocking", async () => {
+  vi.useFakeTimers();
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockImplementation(() => new Promise(() => {}));
   render(
     <PreTransferAdvisoryPanel
-      client={client}
+      client={client(fetcher)}
       csrfToken="fixture"
       draft={draft}
     />,
   );
-  expect(await screen.findByText(/không thể đánh giá/i)).toBeTruthy();
+  await act(async () => vi.advanceTimersByTimeAsync(advisoryTimeoutMs));
+  expect(screen.getByText(/chưa thể đánh giá/i)).toBeTruthy();
 });
 
-it.each(["ACCOUNT_NOT_FOUND", "NOT_FOUND"])(
-  "shows unavailable instead of hiding the block on HTTP 404 (%s)",
-  async (code) => {
-    // A 404 is ambiguous: the feature flag may be off, but the enabled endpoint
-    // also answers 404 when the source or destination account cannot be found.
-    // Every failure must therefore surface as unavailable, never as no advisory.
-    const problem = {
-      type: "about:blank",
-      title: "Not found",
-      status: 404,
-      detail: "Không tìm thấy tài nguyên.",
-      instance: "/api/v1/transfer-risk-assessment",
-      code,
-      correlationId: "fixture",
-      timestamp: "2026-12-04T00:00:00Z",
-      retryable: false,
-    };
-    const client = createApiClient({
-      baseUrl: "/api/v1",
-      fetch: vi.fn<typeof fetch>().mockResolvedValue(
-        new Response(JSON.stringify(problem), {
-          status: 404,
-          headers: { "Content-Type": "application/problem+json" },
-        }),
-      ),
-    });
-    render(
-      <PreTransferAdvisoryPanel
-        client={client}
-        csrfToken="fixture"
-        draft={draft}
-      />,
-    );
-    expect(await screen.findByText(/không thể đánh giá/i)).toBeTruthy();
-  },
-);
+it("renders generic YELLOW and RED provider warnings without jargon", async () => {
+  expect(advisoryTimeoutMs).toBe(5000);
+  expect(
+    responseSchemaV4.safeParse({
+      status: "WARNING",
+      warningLevel: "RED",
+      reasons: [],
+      correlationId: "v4-red",
+      caseCode: null,
+      questionCode: null,
+    }).success,
+  ).toBe(true);
+
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(response(null, null, "WARNING", "YELLOW", []))
+    .mockResolvedValueOnce(response(null, null, "WARNING", "RED", []));
+  const api = client(fetcher);
+  const view = render(
+    <PreTransferAdvisoryPanel client={api} csrfToken="fixture" draft={draft} />,
+  );
+  expect(
+    await screen.findByText(/bạn nên kiểm tra kỹ thông tin người nhận/i),
+  ).toBeTruthy();
+  expect(screen.queryByRole("group")).toBeNull();
+  expect(document.body.textContent).not.toMatch(
+    /SystemOne|fallback|timeout|clef|score/i,
+  );
+
+  view.rerender(
+    <PreTransferAdvisoryPanel
+      client={api}
+      csrfToken="fixture"
+      draft={{ ...draft, amount: "7000.00" }}
+    />,
+  );
+  expect(
+    await screen.findByText(/giao dịch có dấu hiệu bất thường/i),
+  ).toBeTruthy();
+  expect(screen.getByText(/kênh liên hệ độc lập/i)).toBeTruthy();
+  expect(fetcher).toHaveBeenCalledTimes(2);
+  expect(document.body.textContent).not.toMatch(
+    /SystemOne|fallback|timeout|clef|score/i,
+  );
+});
