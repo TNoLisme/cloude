@@ -17,6 +17,11 @@
   },
   "backend": {
     "job": 148381041578,
-    "status": "in_progress"
-  }
+    "status": "success",
+    "gates": [
+      "Gradle clean check",
+      "Docker build"
+    ]
+  },
+  "status": "PASS"
 }

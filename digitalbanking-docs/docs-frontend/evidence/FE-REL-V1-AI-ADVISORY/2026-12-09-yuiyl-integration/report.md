@@ -4,7 +4,7 @@ Ngày 09/12/2026, Asia/Bangkok. User yêu cầu merge AI mới từ yuiyL, test 
 
 ## Phạm vi và kết luận kỹ thuật hiện tại
 
-C1–C5 và burst đã quan sát qua API và Chrome thật với backend/PostgreSQL/SMS QA; MSW tắt. Provider biên điểm/lỗi dùng HTTP double điều khiển được, không phải SystemOne hosted. Native password/OTP/cookie/CSRF/transfer/replay và exact trace binding được kiểm thật trong môi trường HTTP local. Full FE CI #20 đạt 434 tests PASS, 2 live opt-in SKIP; lint/typecheck/API drift/format/production build đạt. Full BE và Docker build CI #20 đang chạy. Chưa merge main hoặc ghi human/BA/Risk/Security sign-off.
+C1–C5 và burst đã quan sát qua API và Chrome thật với backend/PostgreSQL/SMS QA; MSW tắt. Provider biên điểm/lỗi dùng HTTP double điều khiển được, không phải SystemOne hosted. Native password/OTP/cookie/CSRF/transfer/replay và exact trace binding được kiểm thật trong môi trường HTTP local. Full FE CI #20 đạt 434 tests PASS, 2 live opt-in SKIP; lint/typecheck/API drift/format/production build đạt. Full BE và Docker build CI #20 đã hoàn tất SUCCESS. Chưa merge main hoặc ghi human/BA/Risk/Security sign-off.
 
 ## Môi trường và định danh
 
@@ -160,4 +160,20 @@ Sau full gates đạt, merge PR #23 vào codex/fe-be-v1-integration theo chỉ �
 
 ## Browser bổ sung và CI cuối
 
-Bốn ca Chrome bổ sung PASS: chọn Có rồi quay lại nháp không đổi không hỏi lại; đổi amount hỏi lại; bỏ phản hồi cũ sau sửa input; staff lọc draft và xem detail/reference thật. [browser-edge-results.json](browser-edge-results.json). Tổng browser của phiên gồm9case chính+2money/OTP+4edge, không tính lặp thành case khác. Hai FE live opt-in mặc định được skip trong full suite; browser thật ở phiên này được chạy riêng và có ảnh/log. Full BE/Docker CI #20 vẫn chờ kết quả.
+Bốn ca Chrome bổ sung PASS: chọn Có rồi quay lại nháp không đổi không hỏi lại; đổi amount hỏi lại; bỏ phản hồi cũ sau sửa input; staff lọc draft và xem detail/reference thật. [browser-edge-results.json](browser-edge-results.json). Tổng browser của phiên gồm9case chính+2money/OTP+4edge, không tính lặp thành case khác. Hai FE live opt-in mặc định được skip trong full suite; browser thật ở phiên này được chạy riêng và có ảnh/log. Full BE/Docker CI #20 đã đạt.
+
+## Tái lập và kiểm tra số liệu
+
+Ma trận59 có expected literal và input độc lập trong [[digitalbanking-backend/src/test/java/com/simulatedbank/banking/fraud/domain/AdvisoryV4AcceptanceMatrixTest.java]]. Chạy từ backend bằng Java21: `./gradlew.bat test --tests "*AdvisoryV4AcceptanceMatrixTest" --max-workers=1 --console=plain`. Kết quả59/59 trong phiếu là test factory thật; không đếm22architecture rerun vào59.
+
+Runtime rule-only ngay sau seed: history-sender nguồn0016 →0015/8000000(C1), →0017/1000000(C3), →0018/1000000(C4), →0018/999999(burst). C2 vàC5 dùng transfer thật như bảng trên. Source scripts phiên này ở [qa/README.md](qa/README.md), toàn bộ log chọn ở logs/. Đừng tái lập bằng cách ghi đè DB/timestamp đã chạy; dùng phiên QA mới và giữ dữ liệu cũ.
+
+## Đối chiếu toàn bộ giao dịch của phiên
+
+SQL READ ONLY kiểm cả4transfer QA phát sinh trong phiên: tất cả COMPLETED, mỗi transfer đúng2ledger entry, tổng debit/credit cân bằng và có durable audit. Replay không tạo dòng transfer/ledger thứ hai. [all-qa-transfer-ledger-audit.json](all-qa-transfer-ledger-audit.json). Không tính các giao dịch lịch sử fixture thành giao dịch mới của lượt kiểm. Collector đầu chỉ đọc dòng JSON đầu nên lỗi parse json_agg nhiều dòng; lượt sau đọc toàn bộ JSON, giữ nguyên oracle4transfer/cân bằng/audit.
+
+## Full CI cuối và kết luận trước merge
+
+CI #20 run48325887857 trên PR head0ffb9d13 hoàn tất SUCCESS cả changes/frontend/backend; backend gồm Gradle clean check và Docker build, FE434pass/2live opt-in skip cùng production build. [CI](https://github.com/TNoLisme/cloude/actions/runs/48325887857). Các ca mục tiêu,29API/security/trace/ledger checks và15Chrome checks ở trên đạt trong phạm vi synthetic/local HTTP/provider double; không cộng các nhóm unit rerun thành số case duy nhất. Hosted chưa chạy do thiếu cấu hình; không gọi bằng chứng double là hosted.
+
+Đã dừng riêng FE test và4container thuộc project cloude-ai-v4-20261209 sau khi hoàn tất, giữ nguyên volume/dữ liệu và các stack QA có sẵn. Gate kỹ thuật cho merge mốc integration đạt. Receipt remote sẽ ghi sau thao tác thực tế.
