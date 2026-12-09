@@ -15,7 +15,10 @@ import {
   type TransferInput,
 } from "./transfer-api";
 import { createTransferController } from "./transfer-controller";
-import { PreTransferAdvisoryPanel } from "./PreTransferAdvisoryPanel";
+import {
+  PreTransferAdvisoryPanel,
+  type AdvisoryMemory,
+} from "./PreTransferAdvisoryPanel";
 import { purposeLabels, type TransferPurpose } from "./transfer-purpose";
 import { transferRecovery } from "./transfer-recovery";
 import { TransferReceipt } from "./TransferReceipt";
@@ -80,6 +83,7 @@ export function M5TransferPage({
   const [purposeCategory, setPurposeCategory] =
     useState<TransferPurpose>("UNKNOWN");
   const [review, setReview] = useState<TransferInput>();
+  const advisoryMemory = useRef<AdvisoryMemory | undefined>(undefined);
   const [otp, setOtp] = useState("");
   const accounts = useQuery({
     queryKey: ["v1", userId, "transfer-accounts"],
@@ -421,18 +425,24 @@ export function M5TransferPage({
                   Mục đích chuyển tiền:{" "}
                   {purposeLabels[review.purposeCategory ?? "UNKNOWN"]}
                 </p>
-                <PreTransferAdvisoryPanel
-                  client={reader.client}
-                  csrfToken={csrfToken}
-                  draft={review}
-                />
+                {import.meta.env.VITE_ADVISORY_SCENARIOS === "true" && (
+                  <PreTransferAdvisoryPanel
+                    client={reader.client}
+                    csrfToken={csrfToken}
+                    draft={review}
+                    memory={advisoryMemory}
+                  />
+                )}
                 <div className={styles.reviewActions}>
                   <Button onClick={() => setReview(undefined)}>
                     Sửa thông tin
                   </Button>
                   <Button
                     type="primary"
-                    onClick={() => controller.start(review)}
+                    onClick={() => {
+                      advisoryMemory.current = undefined;
+                      controller.start(review);
+                    }}
                   >
                     Xác nhận chuyển tiền
                   </Button>

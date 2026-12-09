@@ -133,6 +133,161 @@ class JdbcTransactionHistoryPostgreSqlIntegrationTest {
     }
 
     @Test
+    void shadowPairFeaturesRespectScopeWindowAndDecay() {
+        insert("recent-pair", CUSTOMER, SOURCE, KNOWN_RECIPIENT, "100000.00", "COMPLETED", 5);
+        insert("old-pair-1", CUSTOMER, SOURCE, KNOWN_RECIPIENT, "50000.00", "COMPLETED", 2880);
+        insert("old-pair-2", CUSTOMER, SOURCE, KNOWN_RECIPIENT, "70000.00", "COMPLETED", 4320);
+        insert("other-recipient", CUSTOMER, SOURCE, OTHER_RECIPIENT, "900000.00", "COMPLETED", 1);
+        insert("pending-pair", CUSTOMER, SOURCE, KNOWN_RECIPIENT, "700000.00", "PENDING", 2);
+        var pair = reads.execute(tx -> history.advisoryPairShadow(CUSTOMER, SOURCE, KNOWN_RECIPIENT,
+                TO.minus(Duration.ofDays(90)), TO, Duration.ofSeconds(2))).orElseThrow();
+        assertThat(pair.priorCount24h()).isEqualTo(1);
+        assertThat(pair.priorSum24h()).isEqualByComparingTo("100000.00");
+        assertThat(pair.weightedCount24h()).isBetween(0.97, 0.98);
+        assertThat(pair.latestAgeSeconds()).isEqualTo(300L);
+        assertThat(pair.latestAmount()).isEqualByComparingTo("100000.00");
+        assertThat(pair.baselineCount()).isEqualTo(2);
+        assertThat(pair.baselineDays()).isEqualTo(2);
+        assertThat(pair.baselineMedian()).isEqualByComparingTo("60000.00");
+    }
+
+    @Test
+    void scenarioFactsUseOneSnapshotAndIndependentCompleteness() {
+        insert("scenario-pair", CUSTOMER, SOURCE, 99L, "100000.00", "COMPLETED", 5);
+        insert("scenario-incoming", 12L, 99L, SOURCE, "400000.00", "COMPLETED", 10);
+        var result = reads.execute(tx -> history.advisoryScenarioFacts(CUSTOMER, SOURCE, 99L,
+                new BigDecimal("400000"), TO.minus(Duration.ofDays(90)), TO, Duration.ofSeconds(2),
+                Duration.ofHours(12), Duration.ofMinutes(30), new BigDecimal("0.10"))).orElseThrow();
+        assertThat(result.pairComplete()).isTrue();
+        assertThat(result.pairRecentCount()).isEqualTo(1);
+        assertThat(result.burstCount()).isEqualTo(1);
+        assertThat(result.incomingComplete()).isTrue();
+        assertThat(result.incomingMatches()).isEqualTo(1);
+        assertThat(result.incomingSameCustomer()).isFalse();
+        assertThat(result.distinctCounterparty()).isFalse();
+    }
+
+    @Test
+    void scenarioTruncationIsIndependentAcrossPairAndIncoming() {
+        for (int i = 1; i <= 501; i++) {
+            insert("scenario-in-" + i, 12L, 99L, SOURCE, "400000.00", "COMPLETED", i);
+        }
+        insert("scenario-out", CUSTOMER, SOURCE, 99L, "100000.00", "COMPLETED", 5);
+        var result = reads.execute(tx -> history.advisoryScenarioFacts(CUSTOMER, SOURCE, 99L,
+                new BigDecimal("400000"), TO.minus(Duration.ofDays(90)), TO, Duration.ofSeconds(3),
+                Duration.ofHours(12), Duration.ofMinutes(30), new BigDecimal("0.10"))).orElseThrow();
+        assertThat(result.incomingComplete()).isFalse();
+        assertThat(result.pairComplete()).isTrue();
+        assertThat(result.pairRecentCount()).isEqualTo(1);
+    }
+
+    @Test
+    void c3UsesTheBurstWindowAndKeepsRecentTransfersOutOfHistoricalRhythm() {
+        for (int day = 2; day <= 4; day++) {
+            insert("c3-baseline-" + day, CUSTOMER, SOURCE, 99L, "1000000.00", "COMPLETED", day * 1440);
+        }
+        insert("c3-older-current-day", CUSTOMER, SOURCE, 99L, "40000000.00", "COMPLETED", 120);
+        insert("c3-burst-boundary", CUSTOMER, SOURCE, 99L, "1400000.00", "COMPLETED", 30);
+        insert("c3-burst-latest", CUSTOMER, SOURCE, 99L, "1400000.00", "COMPLETED", 10);
+        var facts = scenarioFacts("1000000.00");
+        assertThat(facts.burstCount()).isEqualTo(2);
+        assertThat(facts.burstSum()).isEqualByComparingTo("2800000.00");
+        assertThat(facts.pairRecentSum()).isEqualByComparingTo("42800000.00");
+        assertThat(facts.pairMedianGapSeconds()).isEqualTo(86400L);
+        assertThat(scenarioDecision(facts, "1000000.00").orElseThrow().scenario())
+                .isEqualTo(com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Scenario.C3);
+    }
+
+    @Test
+    void aLargeOlderTransferDoesNotCreateC3WhenTheBurstCountIsBelowThreshold() {
+        for (int day = 2; day <= 4; day++) {
+            insert("c3-control-base-" + day, CUSTOMER, SOURCE, 99L, "1000000.00", "COMPLETED", day * 1440);
+        }
+        insert("c3-outside-burst", CUSTOMER, SOURCE, 99L, "1400000.00", "COMPLETED", 31);
+        insert("c3-inside-burst", CUSTOMER, SOURCE, 99L, "1400000.00", "COMPLETED", 10);
+        var facts = scenarioFacts("1000000.00");
+        assertThat(facts.pairRecentCount()).isEqualTo(2);
+        assertThat(facts.burstCount()).isEqualTo(1);
+        assertThat(scenarioDecision(facts, "1000000.00")).isEmpty();
+    }
+
+    @Test
+    void c4RequiresAnAmountDeviationAndAMeasurableHistoricalRhythm() {
+        for (int day = 2; day <= 4; day++) {
+            insert("c4-baseline-" + day, CUSTOMER, SOURCE, 99L, "100000.00", "COMPLETED", day * 1440);
+        }
+        insert("c4-latest", CUSTOMER, SOURCE, 99L, "100000.00", "COMPLETED", 10);
+        var facts = scenarioFacts("1000000.00");
+        assertThat(facts.pairBaselineCount()).isEqualTo(3);
+        assertThat(facts.pairBaselineDays()).isEqualTo(3);
+        assertThat(facts.pairMedian()).isEqualByComparingTo("100000.00");
+        assertThat(facts.pairMedianGapSeconds()).isEqualTo(86400L);
+        assertThat(scenarioDecision(facts, "1000000.00").orElseThrow().scenario())
+                .isEqualTo(com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Scenario.C4);
+    }
+
+    private com.simulatedbank.banking.transfer.application.TransactionHistory.ScenarioFacts scenarioFacts(String amount) {
+        return reads.execute(tx -> history.advisoryScenarioFacts(CUSTOMER, SOURCE, 99L,
+                new BigDecimal(amount), TO.minus(Duration.ofDays(90)), TO, Duration.ofSeconds(3),
+                Duration.ofHours(12), Duration.ofMinutes(30), new BigDecimal("0.10"))).orElseThrow();
+    }
+
+    private java.util.Optional<com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Decision> scenarioDecision(
+            com.simulatedbank.banking.transfer.application.TransactionHistory.ScenarioFacts facts, String amount) {
+        var policy = new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy(
+                new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Config(5, new BigDecimal("3"),
+                        new BigDecimal("1000000"), new BigDecimal("3"), new BigDecimal("500000"), Duration.ofHours(2),
+                        3, new BigDecimal("3000000"), Duration.ofMinutes(30), 3, 3, new BigDecimal("3"), new BigDecimal("2")));
+        var pair = new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Pair(facts.pairComplete(),
+                facts.pairRecentCount(), facts.pairRecentSum(), Duration.ofSeconds(facts.latestAgeSeconds()),
+                facts.latestAmount(), facts.pairBaselineCount(), facts.pairBaselineDays(), facts.pairMedian(),
+                Duration.ofSeconds(facts.pairMedianGapSeconds()), facts.burstCount(), facts.burstSum());
+        var incoming = new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Incoming(facts.incomingComplete(),
+                facts.incomingMatches(), facts.distinctCounterparty(), facts.incomingSameCustomer(), false);
+        return policy.evaluate(new com.simulatedbank.banking.fraud.domain.AdvisoryScenarioPolicy.Facts(new BigDecimal(amount),
+                facts.sourceMedian(), facts.sourceCount(), facts.recipientCount(), false, pair, incoming));
+    }
+
+    @Test
+    void incomingBoundaryAndMatchingAreScopedAndCompleted() {
+        insert("incoming-boundary", 12L, 99L, SOURCE, "360000.00", "COMPLETED", 720);
+        insert("incoming-outside", 12L, 99L, SOURCE, "400000.00", "COMPLETED", 721);
+        insert("incoming-pending", 12L, 99L, SOURCE, "400000.00", "PENDING", 1);
+        var result = reads.execute(tx -> history.advisoryScenarioFacts(CUSTOMER, SOURCE, OTHER_RECIPIENT,
+                new BigDecimal("400000"), TO.minus(Duration.ofDays(90)), TO, Duration.ofSeconds(2),
+                Duration.ofHours(12), Duration.ofMinutes(30), new BigDecimal("0.10"))).orElseThrow();
+        assertThat(result.incomingMatches()).isEqualTo(1);
+        assertThat(result.incomingSameCustomer()).isFalse();
+        assertThat(result.distinctCounterparty()).isTrue();
+    }
+
+    @Test
+    void c5RecognizesDifferentAccountsOfSameCounterpartyAndAmbiguousMatches() {
+        insert("incoming-same-customer-a", CUSTOMER, 20L, SOURCE, "400000.00", "COMPLETED", 5);
+        var first = reads.execute(tx -> history.advisoryScenarioFacts(CUSTOMER, SOURCE, OTHER_RECIPIENT,
+                new BigDecimal("400000"), TO.minus(Duration.ofDays(90)), TO, Duration.ofSeconds(2),
+                Duration.ofHours(12), Duration.ofMinutes(30), new BigDecimal("0.10"))).orElseThrow();
+        assertThat(first.incomingMatches()).isEqualTo(1);
+        assertThat(first.incomingSameCustomer()).isTrue();
+        assertThat(first.distinctCounterparty()).isFalse();
+        insert("incoming-another", 12L, 99L, SOURCE, "400000.00", "COMPLETED", 6);
+        var second = reads.execute(tx -> history.advisoryScenarioFacts(CUSTOMER, SOURCE, OTHER_RECIPIENT,
+                new BigDecimal("400000"), TO.minus(Duration.ofDays(90)), TO, Duration.ofSeconds(2),
+                Duration.ofHours(12), Duration.ofMinutes(30), new BigDecimal("0.10"))).orElseThrow();
+        assertThat(second.incomingMatches()).isEqualTo(2);
+    }
+
+    @Test
+    void shadowDoesNotTreatTruncatedHistoryAsComplete() {
+        for (int i = 1; i <= 501; i++) {
+            insert("shadow-" + i, CUSTOMER, SOURCE, KNOWN_RECIPIENT, "100.00", "COMPLETED", i);
+        }
+        var result = reads.execute(tx -> history.advisoryPairShadow(CUSTOMER, SOURCE, KNOWN_RECIPIENT,
+                TO.minus(Duration.ofDays(90)), TO, Duration.ofSeconds(3)));
+        assertThat(result).isEmpty();
+    }
+
+    @Test
     void postgresqlCancelsABlockedAdvisoryStatement() throws SQLException {
         migrator.setAutoCommit(false);
         try (Statement lock = migrator.createStatement()) {

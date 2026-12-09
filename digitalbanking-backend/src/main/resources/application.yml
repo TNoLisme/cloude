@@ -151,10 +151,10 @@ app:
       # Advisory-only endpoint (POST /transfer-risk-assessment); never affects POST /transfers.
       enabled: ${APP_TRANSFER_ADVISORY_ENABLED:false}
       # SystemOne's threshold is read from the active banking.advisory_config row.
-      # Total advisory budget in ms. The remote classifier needs 0.5-2 s per answer, so this must be
-      # above a few hundred ms or SystemOne can never contribute. The confirm button is never gated
-      # on this call: a slow advisory costs latency only.
-      budget-millis: ${APP_TRANSFER_ADVISORY_BUDGET_MILLIS:2000}
+      # Total advisory budget in ms; rule/enrichment/config/setup consume the same budget.
+      # The provider receives only the remainder, capped by its own timeout. Confirm never waits
+      # for this advisory; DB/pool/scheduling overhead is not a hard real-time guarantee.
+      budget-millis: ${APP_TRANSFER_ADVISORY_BUDGET_MILLIS:4500}
       # External classifier, off by default. When enabled, base-url/api-key/model must all be set
       # or startup fails; failing is safer than silently running rule-only while operators believe
       # SystemOne is guarding transfers. Never send real customer data here without approval.
@@ -165,7 +165,7 @@ app:
         model: ${APP_TRANSFER_ADVISORY_SYSTEM_ONE_MODEL:}
         # Comma-separated, tried in order only when the primary model returns no score.
         fallback-models: ${APP_TRANSFER_ADVISORY_SYSTEM_ONE_FALLBACK_MODELS:}
-        timeout-seconds: ${APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS:2}
+        timeout-seconds: ${APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS:4}
     recovery:
       enabled: ${APP_TRANSFER_RECOVERY_ENABLED:false}
     min-amount-vnd: 2000

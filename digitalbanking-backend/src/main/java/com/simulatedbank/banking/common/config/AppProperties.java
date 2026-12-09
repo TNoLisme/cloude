@@ -123,7 +123,7 @@ public record AppProperties(
         /** Advisory-only pre-transfer warning. Never read by POST /transfers. */
         public record Advisory(
                 @DefaultValue("false") boolean enabled,
-                @DefaultValue("2000") long budgetMillis,
+                @DefaultValue("4500") long budgetMillis,
                 @DefaultValue SystemOne systemOne
         ) {
             /**
@@ -136,7 +136,7 @@ public record AppProperties(
                     @DefaultValue("") String apiKey,
                     @DefaultValue("") String model,
                     @DefaultValue List<String> fallbackModels,
-                    @DefaultValue("2") int timeoutSeconds
+                    @DefaultValue("4") int timeoutSeconds
             ) {
                 public SystemOne {
                     fallbackModels = fallbackModels == null ? List.of() : fallbackModels.stream()

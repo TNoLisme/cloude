@@ -9,7 +9,7 @@ on:
       - "digitalbanking-docs/openapi/**"
       - ".github/workflows/**"
   push:
-    branches: [main, audit-E2E, codex/fe-be-v1-integration]
+    branches: [main, audit-E2E, yuiyL, codex/fe-be-v1-integration]
     paths:
       - "digitalbanking-backend/**"
       - "digitalbanking-frontend/**"

@@ -4,6 +4,7 @@ import com.simulatedbank.banking.account.api.AccountQuery;
 import com.simulatedbank.banking.common.config.AppProperties;
 import com.simulatedbank.banking.fraud.api.PreTransferAdvisory;
 import com.simulatedbank.banking.transfer.application.TransactionHistory;
+import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -40,8 +41,8 @@ public class TransferAdvisoryConfiguration {
             Clock clock, PreTransferAdvisory advisory, AppProperties properties,
             org.springframework.beans.factory.ObjectProvider<com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort> tracePort) {
         long budgetMillis = properties.transfer().advisory().budgetMillis();
-        if (budgetMillis < 50 || budgetMillis > 5000) {
-            throw new IllegalStateException("app.transfer.advisory.budget-millis must be between 50 and 5000");
+        if (budgetMillis < 50 || budgetMillis > 10000) {
+            throw new IllegalStateException("app.transfer.advisory.budget-millis must be between 50 and 10000");
         }
         return new TransferRiskAssessment(accounts, history, clock, advisory,
                 Duration.ofMillis(budgetMillis),
@@ -50,8 +51,18 @@ public class TransferAdvisoryConfiguration {
 
     @Bean
     TransferRiskAssessmentController transferRiskAssessmentController(TransferRiskAssessment assessment,
-            AppProperties properties) {
-        return new TransferRiskAssessmentController(assessment,
+            AppProperties properties,
+            @org.springframework.beans.factory.annotation.Value("${app.transfer.advisory.scenarios.enabled:false}") boolean enabled,
+            @org.springframework.beans.factory.annotation.Value("${app.transfer.advisory.scenarios.minimum-amount:1000000}") BigDecimal floor,
+            @org.springframework.beans.factory.annotation.Value("${app.transfer.advisory.scenarios.minimum-jump:500000}") BigDecimal jump,
+            @org.springframework.beans.factory.annotation.Value("${app.transfer.advisory.scenarios.burst-sum:3000000}") BigDecimal burstSum) {
+        var controller = new TransferRiskAssessmentController(assessment,
                 properties.security().http().maxRequestBodyBytes());
+        controller.setScenarioEnabled(enabled);
+        if (enabled) controller.setScenarioConfig(new PreTransferAdvisory.ScenarioConfig(
+                5, new BigDecimal("3"), floor, new BigDecimal("3"),
+                jump, Duration.ofHours(2), 3, burstSum,
+                Duration.ofMinutes(30), 3, 3, new BigDecimal("3"), new BigDecimal("2")));
+        return controller;
     }
 }

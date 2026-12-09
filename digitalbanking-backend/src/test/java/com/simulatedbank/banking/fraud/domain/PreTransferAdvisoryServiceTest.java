@@ -13,6 +13,28 @@ import org.junit.jupiter.api.Test;
 class PreTransferAdvisoryServiceTest {
     private final PreTransferRuleScorer rules = new PreTransferRuleScorer(new BigDecimal("3"), 5);
 
+    @Test
+    void configurationLookupCannotRenewTheClassifierBudget() {
+        for (boolean scenario : new boolean[]{false, true}) {
+            var calls = new java.util.concurrent.atomic.AtomicInteger();
+            AdvisoryClassifier classifier = (features, remaining) -> {
+                calls.incrementAndGet();
+                return OptionalDouble.of(0.9);
+            };
+            var service = new PreTransferAdvisoryService(rules, classifier, () -> {
+                java.util.concurrent.locks.LockSupport.parkNanos(Duration.ofMillis(120).toNanos());
+                return 0.4;
+            });
+            var features = new PreTransferAdvisoryService.Features(new BigDecimal("900"), new BigDecimal("200"), 6, 0);
+            var result = scenario
+                    ? service.crossCheck(features, PreTransferAdvisoryService.Status.WARNING, Duration.ofMillis(80))
+                    : service.assessDetailed(features, Duration.ofMillis(80), true);
+            assertThat(calls.get()).isZero();
+            assertThat(result.result().status()).isEqualTo(PreTransferAdvisoryService.Status.WARNING);
+            assertThat(result.trace().classifierStatus()).isEqualTo(com.simulatedbank.banking.fraud.api.PreTransferAdvisory.ClassifierStatus.SKIPPED);
+        }
+    }
+
     private PreTransferAdvisoryService service(AdvisoryClassifier classifier) {
         return new PreTransferAdvisoryService(rules, classifier, 0.6);
     }
@@ -103,7 +125,7 @@ class PreTransferAdvisoryServiceTest {
 
         service.assess(new PreTransferAdvisoryService.Features(
                 new BigDecimal("200"), new BigDecimal("200"), 6, 2), Duration.ofMillis(120));
-        assertThat(seen.get()).isEqualTo(Duration.ofMillis(120));
+        assertThat(seen.get()).isGreaterThan(Duration.ZERO).isLessThanOrEqualTo(Duration.ofMillis(120));
 
         seen.set(null);
         var expired = service.assess(new PreTransferAdvisoryService.Features(
@@ -175,5 +197,67 @@ class PreTransferAdvisoryServiceTest {
         threshold.set(0.4);
         assertThat(service.assess(features).status())
                 .isEqualTo(PreTransferAdvisoryService.Status.WARNING);
+    }
+
+    @Test
+    void crossCheckDualScoresEvenWhenRuleIsNoWarning() {
+        var called = new java.util.concurrent.atomic.AtomicBoolean();
+        AdvisoryClassifier classifier = (features, remaining) -> {
+            called.set(true);
+            return OptionalDouble.of(0.82);
+        };
+        var service = new PreTransferAdvisoryService(
+                rules,
+                classifier,
+                java.util.Optional::empty,
+                () -> java.util.Optional.of(new com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.DualClassifierConfig(2, 0.70, 0.90)));
+        var features = new PreTransferAdvisoryService.Features(new BigDecimal("200"), new BigDecimal("200"), 6, 2);
+
+        var outcome = service.crossCheckDual(
+                features,
+                PreTransferAdvisory.Status.NO_WARNING,
+                java.util.List.of(),
+                null,
+                Duration.ofSeconds(4));
+
+        assertThat(called).isTrue();
+        assertThat(outcome.trace().classifierStatus()).isEqualTo(PreTransferAdvisory.ClassifierStatus.SUCCESS);
+        assertThat(outcome.result().systemOneScore()).hasValue(0.82);
+        assertThat(outcome.trace().classifierThreshold()).isEqualTo(0.70);
+        assertThat(outcome.trace().classifierRedThreshold()).isEqualTo(0.90);
+    }
+
+    @Test
+    void crossCheckDualSkipsWhenMedianIsMissingOrDualConfigIsEmpty() {
+        var calls = new java.util.concurrent.atomic.AtomicInteger();
+        AdvisoryClassifier classifier = (features, remaining) -> {
+            calls.incrementAndGet();
+            return OptionalDouble.of(0.95);
+        };
+        var serviceWithoutConfig = new PreTransferAdvisoryService(
+                rules, classifier, java.util.Optional::empty, java.util.Optional::empty);
+        var featuresWithMedian = new PreTransferAdvisoryService.Features(new BigDecimal("200"), new BigDecimal("200"), 6, 2);
+        var missingConfigOutcome = serviceWithoutConfig.crossCheckDual(
+                featuresWithMedian,
+                PreTransferAdvisory.Status.WARNING,
+                java.util.List.of(),
+                null,
+                Duration.ofSeconds(4));
+        assertThat(missingConfigOutcome.trace().classifierStatus()).isEqualTo(PreTransferAdvisory.ClassifierStatus.DISABLED);
+
+        var serviceWithConfig = new PreTransferAdvisoryService(
+                rules,
+                classifier,
+                java.util.Optional::empty,
+                () -> java.util.Optional.of(new com.simulatedbank.banking.fraud.api.AdvisoryThresholdQuery.DualClassifierConfig(2, 0.70, 0.90)));
+        var noMedianFeatures = new PreTransferAdvisoryService.Features(new BigDecimal("200"), null, 0, 0);
+        var noMedianOutcome = serviceWithConfig.crossCheckDual(
+                noMedianFeatures,
+                PreTransferAdvisory.Status.INSUFFICIENT_HISTORY,
+                java.util.List.of(),
+                null,
+                Duration.ofSeconds(4));
+        assertThat(noMedianOutcome.trace().classifierStatus()).isEqualTo(PreTransferAdvisory.ClassifierStatus.SKIPPED);
+        assertThat(calls.get()).isZero();
     }
 }

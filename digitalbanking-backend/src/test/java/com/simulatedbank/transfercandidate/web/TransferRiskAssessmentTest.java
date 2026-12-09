@@ -14,6 +14,7 @@ import static org.mockito.Mockito.when;
 
 import com.simulatedbank.banking.account.api.AccountQuery;
 import com.simulatedbank.banking.common.error.BankingBusinessException;
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory;
 import com.simulatedbank.banking.fraud.domain.PreTransferAdvisoryService;
 import com.simulatedbank.banking.fraud.domain.PreTransferRuleScorer;
 import com.simulatedbank.banking.transfer.application.TransactionHistory;
@@ -102,6 +103,98 @@ class TransferRiskAssessmentTest {
         var result = assessment.assess(actor, "10", "20", new BigDecimal("900.00"));
         assertThat(budget.get()).isLessThanOrEqualTo(TransferRiskAssessment.DEFAULT_BUDGET);
         assertThat(result.status()).isEqualTo(PreTransferAdvisoryService.Status.WARNING);
+    }
+
+    @Test
+    void scenarioTraceCapturesDecisionFactsAndPolicyVersion() {
+        var accounts = mock(AccountQuery.class);
+        var history = mock(TransactionHistory.class);
+        var trace = mock(com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort.class);
+        when(accounts.findAccount(20L)).thenReturn(Optional.of(new AccountQuery.AccountSnapshot(
+                20L, 3L, AccountQuery.Status.ACTIVE, "VND", "**** **** 1234", "1234")));
+        var facts = new TransactionHistory.ScenarioFacts(6, 0, new BigDecimal("500000"),
+                true, 1, new BigDecimal("100000"), 120L, new BigDecimal("100000"),
+                0, 0, null, null, 1, new BigDecimal("100000"), true, 0, null, null);
+        when(history.advisoryScenarioFacts(anyLong(), anyLong(), anyLong(), any(), any(), any(), any(), any(), any(), any()))
+                .thenReturn(Optional.of(facts));
+        var config = new PreTransferAdvisory.ScenarioConfig(
+                5, new BigDecimal("3"), new BigDecimal("1000000"), new BigDecimal("3"),
+                new BigDecimal("500000"), java.time.Duration.ofHours(24), 3, new BigDecimal("3000000"),
+                java.time.Duration.ofMinutes(30), 3, 2, new BigDecimal("3"), new BigDecimal("2"));
+        var assessment = new TransferRiskAssessment(accounts, history, Clock.systemUTC(), advisory(),
+                java.time.Duration.ofSeconds(2), trace);
+        var actor = new TransferActor(1, 2L, Set.of("ROLE_CUSTOMER", "TRANSFER_CREATE"), "correlation", "request");
+        var result = assessment.assessScenario(actor, "10",
+                new com.simulatedbank.banking.transfer.application.TransferRequestHash.Destination(
+                        com.simulatedbank.banking.transfer.application.TransferRequestHash.DestinationType.ACCOUNT_ID, "20"),
+                new BigDecimal("1000000"), "UNKNOWN", "draft", config);
+        assertThat(result.decision().scenario().name()).isEqualTo("C2");
+        var captured = org.mockito.ArgumentCaptor.forClass(com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort.TraceRecord.class);
+        verify(trace).recordAsync(captured.capture());
+        assertThat(captured.getValue().featureSnapshot()).containsEntry("pairRecentCount", 1)
+                .containsEntry("pairLatestAgeSeconds", 120L).containsEntry("incomingComplete", true)
+                .containsEntry("incomingMatchingCount", 0).containsEntry("pairBaselineCount", 0);
+        assertThat(captured.getValue().rulePolicySnapshot()).containsEntry("policyVersion", "scenarios-qa-v1")
+                .containsEntry("caseCode", "C2");
+    }
+
+    @Test
+    void scenarioTraceCapturesC3C4C5BurstAndIncompleteFacts() {
+        var accounts = mock(AccountQuery.class);
+        var history = mock(TransactionHistory.class);
+        var trace = mock(com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort.class);
+        when(accounts.findAccount(20L)).thenReturn(Optional.of(new AccountQuery.AccountSnapshot(
+                20L, 3L, AccountQuery.Status.ACTIVE, "VND", "**** **** 1234", "1234")));
+        var config = new PreTransferAdvisory.ScenarioConfig(
+                5, new BigDecimal("3"), new BigDecimal("1000000"), new BigDecimal("3"),
+                new BigDecimal("500000"), java.time.Duration.ofHours(24), 3, new BigDecimal("3000000"),
+                java.time.Duration.ofMinutes(30), 3, 2, new BigDecimal("3"), new BigDecimal("2"));
+        var assessment = new TransferRiskAssessment(accounts, history, Clock.systemUTC(), advisory(),
+                java.time.Duration.ofSeconds(2), trace);
+        var actor = new TransferActor(1, 2L, Set.of("ROLE_CUSTOMER", "TRANSFER_CREATE"), "correlation", "request");
+        var dest = new com.simulatedbank.banking.transfer.application.TransferRequestHash.Destination(
+                com.simulatedbank.banking.transfer.application.TransferRequestHash.DestinationType.ACCOUNT_ID, "20");
+
+        // C3
+        when(history.advisoryScenarioFacts(anyLong(), anyLong(), anyLong(), any(), any(), any(), any(), any(), any(), any()))
+                .thenReturn(Optional.of(new TransactionHistory.ScenarioFacts(6, 5, new BigDecimal("100000"),
+                        true, 2, new BigDecimal("2000000"), 600L, new BigDecimal("1000000"),
+                        3, 3, new BigDecimal("100000"), 86400L, 2, new BigDecimal("2000000"), true, 0, null, null)));
+        assertThat(assessment.assessScenario(actor, "10", dest, new BigDecimal("1000000"), "UNKNOWN", "d-c3", config)
+                .decision().scenario().name()).isEqualTo("C3");
+
+        // C4
+        when(history.advisoryScenarioFacts(anyLong(), anyLong(), anyLong(), any(), any(), any(), any(), any(), any(), any()))
+                .thenReturn(Optional.of(new TransactionHistory.ScenarioFacts(6, 5, new BigDecimal("100000"),
+                        true, 1, new BigDecimal("100000"), 3600L, new BigDecimal("100000"),
+                        3, 3, new BigDecimal("100000"), 86400L, 0, BigDecimal.ZERO, true, 0, null, null)));
+        assertThat(assessment.assessScenario(actor, "10", dest, new BigDecimal("1000000"), "UNKNOWN", "d-c4", config)
+                .decision().scenario().name()).isEqualTo("C4");
+
+        // C5
+        when(history.advisoryScenarioFacts(anyLong(), anyLong(), anyLong(), any(), any(), any(), any(), any(), any(), any()))
+                .thenReturn(Optional.of(new TransactionHistory.ScenarioFacts(1, 0, null,
+                        true, 0, BigDecimal.ZERO, null, null, 0, 0, null, null,
+                        0, BigDecimal.ZERO, true, 1, Boolean.FALSE, Boolean.TRUE)));
+        assertThat(assessment.assessScenario(actor, "10", dest, new BigDecimal("1000000"), "UNKNOWN", "d-c5", config)
+                .decision().scenario().name()).isEqualTo("C5");
+
+        // Incomplete pair -> UNAVAILABLE
+        when(history.advisoryScenarioFacts(anyLong(), anyLong(), anyLong(), any(), any(), any(), any(), any(), any(), any()))
+                .thenReturn(Optional.of(new TransactionHistory.ScenarioFacts(6, 0, new BigDecimal("500000"),
+                        false, 0, BigDecimal.ZERO, null, null, 0, 0, null, null,
+                        0, BigDecimal.ZERO, true, 0, null, null)));
+        assertThat(assessment.assessScenario(actor, "10", dest, new BigDecimal("1000000"), "UNKNOWN", "d-unavail", config)
+                .status()).isEqualTo("UNAVAILABLE");
+
+        var captor = org.mockito.ArgumentCaptor.forClass(com.simulatedbank.banking.fraud.api.AdvisoryAssessmentTracePort.TraceRecord.class);
+        verify(trace, org.mockito.Mockito.times(4)).recordAsync(captor.capture());
+        var records = captor.getAllValues();
+        assertThat(records.get(0).featureSnapshot()).containsEntry("pairBurstPriorCount", 2).containsEntry("pairBaselineCount", 3);
+        assertThat(records.get(1).featureSnapshot()).containsEntry("pairBaselineMedianGapSeconds", 86400L);
+        assertThat(records.get(2).featureSnapshot()).containsEntry("incomingMatchingCount", 1).containsEntry("incomingDistinctCounterparty", true);
+        assertThat(records.get(3).featureSnapshot()).containsEntry("pairComplete", false);
+        assertThat(records.get(3).finalStatus()).isEqualTo("UNAVAILABLE");
     }
 
     private static PreTransferAdvisoryService advisory() {

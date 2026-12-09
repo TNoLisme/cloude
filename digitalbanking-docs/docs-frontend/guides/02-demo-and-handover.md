@@ -8,9 +8,13 @@
 | Phê duyệt tài liệu | Người phụ trách Frontend xác nhận trong chat ngày 09/11/2026 |
 | Owner / reviewer | Frontend / QA, Backend, Cloud, người điều phối |
 
+## Transfer Advisory v4 — demo bổ sung, Draft — chờ review
+
+Đọc [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md|hướng dẫn case/demo]] cho seed DB mới, đăng nhập/OTP, C1–C5/burst, deadline và API thật/preview. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|Run-06]] ghi checks ngoài E2E; không nhận approval baseline thành approval advisory. Không xóa lịch sử/volume hoặc ép điểm hosted.
+
 ## 1. Điều kiện chuẩn bị
 
-Theo [[digitalbanking-docs/docs-common/10. Master timelines.md]], M4 xác nhận trước Cloud M5. Scope và GAP được duyệt, feature release có evidence mới, FE/BE/contract commit được ghi rõ. Dataset tổng hợp và tài khoản Customer/Operations/Admin/Auditor, maker/checker riêng được chuẩn bị qua kênh QA.
+Theo [[digitalbanking-docs/docs-common/10 Master timelines.md]], M4 xác nhận trước Cloud M5. Scope và GAP được duyệt, feature release có evidence mới, FE/BE/contract commit được ghi rõ. Dataset tổng hợp và tài khoản Customer/Operations/Admin/Auditor, maker/checker riêng được chuẩn bị qua kênh QA.
 
 Chỉ sử dụng chức năng và kênh OTP đã được xác nhận của môi trường demo. Secret cung cấp ngoài tài liệu/bằng chứng.
 

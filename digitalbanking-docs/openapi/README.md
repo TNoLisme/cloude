@@ -5,10 +5,16 @@
 > **Phiên bản:** 1.5.0 — contract audit và extension advisory trên /api/v1
 
 > **Phiên bản:** 1.4.0 — baseline ứng dụng BE audit trên /api/v1
+
+> **Phiên bản hiện hành:** 1.9.0 — bản review bổ sung capability additive `scenarios-v4` (Provider-led two-tier warning với rule làm input & fallback) trên nền `scenarios-v3` (1.8.0) và contract audit 1.5.0; không thay nghiệm thu MVP
 > **Trạng thái:** Baseline backend bàn giao QA theo DEC-INT-020. Điều kiện cấu hình của từng phương thức Auth ghi bên dưới.
 > **Cập nhật:** 07/12/2026
 
 ## 1. Mục đích
+
+**Cập nhật 08/12/2026 — scenarios-v4 (DEC-AI-04):** `X-Advisory-Capability: scenarios-v4` chuyển sang cơ chế Provider-led hai ngưỡng (`0.70` / `0.90`), trả về `warningLevel` (`NONE` / `YELLOW` / `RED`) và bỏ `reviewRecommended`; rule C1–C5 + `UNUSUAL_TRANSFER_BURST` đóng vai trò input cho SystemOne và fallback khi provider lỗi/timeout. `scenarios-v1`/`v2`/`v3` và baseline giữ tương thích.
+
+**Cập nhật07/12/2026 — scenarios-v3:** `X-Advisory-Capability: scenarios-v3` giữ C1–C5 và thêm customer-wide `UNUSUAL_TRANSFER_BURST`; response sáu trường với burst `WARNING`, reason riêng, case/question null, không câu hỏi. V2 không đổi. OpenAPI 1.8.0 và generated types đã kiểm tra bằng `api:check`; runtime QA mới/browser/owner review còn mở.
 
 **Cập nhật 04/12/2026:** thêm operation `assessTransferRisk` tại POST /transfer-risk-assessment (operation thứ 32), schema `TransferRiskAssessmentRequest`/`TransferRiskAssessmentResponse` và hai error status 409 `ACCOUNT_INACTIVE`, 503 `SERVICE_UNAVAILABLE`. Đây là bổ sung additive, giữ contract 31 operation cũ; `info.version` tăng lên `1.3.0`. Endpoint advisory thuần đọc, mặc định tắt bằng `app.transfer.advisory.enabled=false`, không tạo intent/idempotency/OTP/transfer/ledger và không ảnh hưởng POST /transfers. Response không có score hay xác suất, chỉ trạng thái và mã lý do allowlist. Request đã đăng nhập dùng bucket advisory riêng (30/phút, chặt hơn quota đọc chung) và không tiêu quota đọc chung.
 

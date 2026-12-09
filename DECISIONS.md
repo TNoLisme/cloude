@@ -1,5 +1,51 @@
 # Quyết định dự án
 
+## Hợp nhất audit-E2E ngày 08/12/2026
+
+**Bối cảnh lịch sử trước stash pop:** User yêu cầu “thực hiện merge đi”, sau đó xác nhận giữ stash AI, xử lý merge hiện tại để user commit trước rồi mới pop stash. Lượt đó không apply/pop/drop stash, không tự commit/push. Audit V1–V33 giữ nguyên; migration advisory baseline chuyển V34–V38 để tránh trùng version. Sau stash pop, binding AI chuyển V32→V39; tích hợp và test revision mới được theo dõi riêng. DB advisory cũ không áp chuỗi mới trực tiếp; kiểm bằng DB test cô lập. Mapping và giới hạn tại [hồ sơ merge](digitalbanking-docs/docs-backend/modules/fraud/advisory-audit-merge-2026-12-08.md). Những mốc migration trong evidence lịch sử không bị viết lại thành kết quả mới.
+
+## DEC-ADV-20261207-E — Cảnh báo customer-wide scenarios-v3
+
+Nguồn: yêu cầu người dùng ngày 07/12/2026 duyệt cảnh báo riêng `UNUSUAL_TRANSFER_BURST`, không câu hỏi, giữ nguyên C1–C5 và tương thích validator `scenarios-v2`. Từ giao dịch thứ hai, tổng gồm nháp đạt 3 lần median nguồn và projected count vượt historical max 10 phút dương. Response v3 là `WARNING`, reason riêng, case/question null; không gán C3/C6. Không dùng AI-only warning hoặc hạ threshold provider.
+
+Đây là quyết định triển khai/QA của người dùng, không thay phê duyệt BA/Risk/Security/Privacy hoặc nghiệm thu production. OpenAPI 1.8.0 draft; tình trạng test và gate thực tế tại `digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-08.md`.
+
+## DEC-ADV-20261207-D — Hoàn thiện Rule + SystemOne theo yêu cầu người điều hành
+
+Nguồn chat07/12/2026: user xác nhận đã cho phép chạy SystemOne, sau danh sách công việc tiếp theo yêu cầu “thực hiện hết đi cho t”. Đây là quyền triển khai/kiểm thử trên fixture tổng hợp và proxy đã duyệt; không thay owner sign-off/production/merge.
+
+Triển khai chọn capability additive scenarios-v2 trên /api/v1, OpenAPI1.7.0 draft: một request, case/question vẫn do rule C1–C5; SystemOne chỉ bật reviewRecommended khi case WARNING và SUCCESS đạt ngưỡng DB. FE dùng cờ cho lời nhắc xác minh độc lập, không hiển thị score hay tạo AI-only case. Timeout/lỗi giữ rule; confirm không chờ. Hành vi một RULE_ONLY request ở DEC-ADV-20261207-C là mốc run-03 trước tích hợp; không quay lại hai POST/bỏ kết quả.
+
+V32 bổ sung binding metadata trong worker để bỏ wait150ms/SQL link đồng bộ khỏi response, ghép trace đến muộn bằng exact-match và Transfer-owned view. Enqueue vẫn best-effort trước commit, chưa thành durable outbox. Runtime từ chối tự chọn giữa nhiều config classifier active; đọc config và chuẩn bị HTTP phải trừ vào budget. Đây là lựa chọn triển khai để review, không ghi user/BA/Security đã ký riêng mọi chi tiết kỹ thuật. [BE-AI-05](digitalbanking-docs/docs-backend/modules/fraud/BE-AI-05-integrated-systemone.md), [run-04](digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-04.md).
+
+## DEC-ADV-20261207-C — Fixture lịch sử và hành vi advisory (mốc run-03, đã superseded bởi DEC-ADV-20261207-D)
+
+Ngày 07/12/2026, người điều hành quyết định trong chat; không thay phê duyệt BA/Risk/Security/Privacy hoặc nghiệm thu production.
+
+1. Fixture C3/C4 có hiệu lực theo cửa sổ thực tế, không phải cả ngày. Kiểm ngay và ghi mốc hết hiệu lực; không sửa timestamp để gia hạn. Khi cần chạy dài hạn, tạo bộ fixture mới nhất quán và giữ bộ cũ.
+2. Duyệt `qa-history-sender` (user `9000000000000014`, phone `0900000014`, account `000000000016`) và `qa-history-receiver` (user `9000000000000015`, phone `0900000015`, account `000000000017`/`000000000018` cùng chủ), kiểm không trùng trước tạo.
+3. Duyệt build và restart BE/SMS có gián đoạn ngắn, giữ DB, volume và credentials hiện tại.
+4. Duyệt thêm audit synthetic vĩnh viễn trong DB QA; `occurred_at` phản ánh lúc seed thật, thời điểm lịch sử ghi riêng trong state. Không giả audit đã tồn tại trong quá khứ.
+5. Khi chọn Không hiển thị “Bạn vẫn nên kiểm tra lại thông tin người nhận và mục đích chuyển tiền.” Giữ banner, không kết luận an toàn.
+6. Phân biệt: không cảnh báo — “Chưa ghi nhận dấu hiệu cần cảnh báo trong phạm vi kiểm tra. Bạn vẫn nên kiểm tra thông tin giao dịch.”; thiếu lịch sử — “Chưa đủ dữ liệu để đánh giá giao dịch này.”; lỗi/quá hạn — “Hiện chưa thể đánh giá giao dịch. Bạn hãy kiểm tra kỹ thông tin trước khi tiếp tục.” Feature tắt không hiển thị giả đã kiểm tra.
+7. Bỏ POST thứ hai bị bỏ kết quả; runtime hiện tại một assessment rule mỗi draft. Nếu bật SystemOne sau này phải có một luồng dùng kết quả và timeout rõ ràng, không request ngầm chỉ sinh trace. Quyết định này thay thế hành vi FE hai lượt nêu tại DEC-AI-03; không loại bỏ khả năng backend combined API.
+
+- **Mốc lịch sử run-03, đã superseded bởi DEC-ADV-20261207-D:** FE gọi một lượt `includeClassifier=false`, chỉ lưu kết quả RULE_ONLY; khi đó SystemOne runtime QA tắt. Không suy diễn mốc cũ thành trạng thái hiện hành. DEC-ADV-20261207-D ở trên chọn flow combined scenarios-v2 một request, SystemOne QA bật và kết quả được sử dụng qua `reviewRecommended`.
+
+Bằng chứng và trạng thái thực hiện: [run-02](digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-02.md), [run-03](digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-03.md), [fixture](digitalbanking-docs/docs-backend/modules/fraud/BE-AI-04-historical-fixture-proposal.md). Run-03 đã build/deploy history vào DB QA hiện có, giữ PG/volume/credentials; C3/C4 API và browser positive/negative trước deadline, audit chain thật đạt. Đây là kết quả kỹ thuật, không thêm phê duyệt owner hay sửa quyết định.
+
+## DEC-AI-QA-20261207-B — SystemOne synthetic và fixture lịch sử
+
+- User duyệt endpoint `https://sys1-proxy.uaiymygf.workers.dev` cho fixture tổng hợp và API key tại cấu hình local; không thay phê duyệt Security/Privacy hay cho phép gửi dữ liệu thật. Theo bàn giao, hosted test đã chạy riêng; QA bank runtime vẫn tắt SystemOne.
+- User duyệt mở rộng fixture lịch sử QA theo [proposal](digitalbanking-docs/docs-backend/modules/fraud/BE-AI-04-historical-fixture-proposal.md), giữ DB/volume và fixture cũ. Phê duyệt không phải bằng chứng seed hay nghiệm thu; cần kiểm PostgreSQL cô lập, transaction, ledger, audit, limit và guard trước khi áp QA.
+
+## DEC-AI-QA-20261207 — Giữ DB cũ, khôi phục QA bằng DB mới và fixture thứ ba
+
+- User chọn trong chat ngày07/12/2026: “Duyệt DB mới cùng stack và fixture thứ ba (đề xuất)”, sau đó “t cho bạn chạy đó”. Giữ project `advisory-shadow-qa`, PostgreSQL/container/volume và DB cũ; tạo DB mới qua quản trị có xác thực và seed chuẩn, không reset volume hoặc sửa hash để lấy lại quyền.
+- Đã tạo DB `advisory_scenarios_qa_20261207`, giữ `digital_banking` và volume cũ. Fixture `qa-forward` là customer thứ ba cho A→U→B; account0013/0014 của receiver không đại diện đối tác khác. Seed tùy chọn có guard và không rotate credential sẵn có.
+- Agent được cho chạy thiết lập: DB credential lấy cấu hình dự án và chỉ thử đúng giá trị cấu hình bằng password authentication; QA password/token mới tạo và lưu DPAPI ở đường gitignore trước khi dùng, không lấy secret container hoặc in giá trị. Không thêm public auth/reset flow.
+- Dùng FE localhost5173 đã nằm trong CORS allowlist; không mở rộng allowlist hoặc bỏ CSRF/TLS. Bốn actor login/OTP HTTP và C5 fixture đã đạt; browser/production acceptance còn mở. [Bằng chứng](digitalbanking-docs/docs-backend/modules/fraud/BE-AI-04-runtime-verification-2026-12-07.md).
+
 ## DEC-AI-03 — Rule và SystemOne, dữ liệu hai phía và mục đích chuyển tiền
 
 - Ngày 05/12/2026, người điều hành chốt trong chat “t kh muốn dùng ml nữa mà chỉ cần rule base và sys1”, cho phép dùng dữ liệu user. Phạm vi triển khai dùng đặc trưng tổng hợp tối thiểu của người gửi/người nhận qua backend và SystemOne. Quyền dùng dữ liệu được ghi theo người điều hành, không ghi thay chữ ký Security/Privacy.
@@ -1103,7 +1149,7 @@ Theo quyền DEC-FINAL-001, cho phép SYSTEM cấp duy nhất baseline CUSTOMER 
 - Hold có scope CUSTOMER/ACCOUNT/TRANSFER/AUDIT_LOG/DATA_SCOPE. Để không bỏ sót quan hệ dữ liệu khi chưa có provider phân giải toàn bộ graph, **bất kỳ hold ACTIVE nào chặn toàn bộ archive** (bảo toàn dư, không lọt dữ liệu). Không cần module khác ghi bảng Audit hoặc Audit đọc trực tiếp bảng nghiệp vụ. Gỡ hold phải là approval riêng, không cho maker tự duyệt.
 - Archive audit là bản sao mã hóa AES-256-GCM vào volume ngoài DB, manifest ký HMAC-SHA256 bằng khóa riêng; kiểm lại bản sao trước checkpoint và audit. DB gốc/chuỗi genesis giữ nguyên, truy vấn hiện tại không mất dữ liệu. Job chỉ bật khi khai báo đường dẫn và các khóa độc lập; không suy khóa archive từ khóa PII hoặc dùng khóa fallback.
 - Runbook purge tiền tố cũ được giữ như thiết kế tương lai, chưa được triển khai/bật bằng quyết định này. Không tuyên bố đã chứng minh DR/cloud/KMS từ bài kiểm thử filesystem local.
-# DEC-GOLIVE-001–007 — đóng gate kỹ thuật ngoài cloud/AI, 05/12/2026
+## DEC-GOLIVE-001–007 — đóng gate kỹ thuật ngoài cloud/AI, 05/12/2026
 
 - **Nguồn/quyền:** người điều hành yêu cầu trong chat: “Fix hết các mục còn chặn go-live ngoài cloud và AI giúp tôi. Bạn có quyền chốt phương án phù hợp nhất, cập nhật tài liệu và chạy lại đầy đủ kiểm thử trên bản cuối.” Quyền này thay các quyết định tạm giữ mở ở VP-23/24/25 trong phạm vi dưới đây. Không giả chữ ký BA/Security/DevOps hoặc phép triển khai, merge/push. Sản phẩm vẫn Single-bank/Core Simulated, dữ liệu synthetic theo NFR-032.
 - **001 / Account:** dùng canonical `approval_request`, không tạo workflow approval riêng. Operations/Admin có `ACCOUNT_MANAGE` đề xuất; checker độc lập có cùng quyền + `CHECKER`, OTP binding cho cả proposal/decision. ACTIVE↔LOCKED; ACTIVE/LOCKED→CLOSED chỉ khi cả hai balance bằng0. CLOSED terminal, không reopen; cùng trạng thái không là mutation. `status_version` tăng riêng cho lifecycle, expectedVersion chống stale/ABA. Row lock Account chung với T2, không network trong transaction. Provider Account sở hữu mutation; Admin điều phối; C2 cuối transaction rollback cả proof/approval/status khi lỗi. Không tự thêm lifecycle mở tài khoản/tiền đầu vào ngoài phạm vi sản phẩm.
@@ -1150,7 +1196,6 @@ Người điều hành yêu cầu trong chat: “Chạy tiếp, chạy xong nh�
 ### DEC-GOLIVE-007 — người điều hành tự push, 05/12/2026
 
 Người điều hành đổi chỉ đạo trong chat: “commit đi tôi tự push”. Codex hoàn tất gate/tài liệu và commit local nhánh `audit-E2E`; không push, merge hoặc deploy. Chỉ đạo này thay yêu cầu Codex push trước đó. Việc kiểm tra kết nối/plugin/GitHub Desktop trước đó chỉ là chuẩn bị; chưa có remote write. Giữ URL origin và nhánh/worktree dữ liệu của người dùng.
-
 ## DEC-AI-01 — Bổ sung lịch sử thiết kế
 
 ### Bổ sung 05/12/2026 · Chốt phạm vi rule + SystemOne, bỏ ML và LLM cục bộ
@@ -1259,3 +1304,29 @@ Nguồn chat: “thực hiện fe cho phù hợp với BE mới nhất, sau đó
 Chat người dùng ngày 08/12/2026: “thực hiện merge vào nhánh tích hợp giúp tôi, có vấn đề gì cần chốt thì đưa câu hỏi tôi trả lơid”. Cho thực hiện mốc tích hợp FE frontend và BE audit-E2E theo kế hoạch. Bản ghép giữ luồng audit và đưa giao diện FE đã công bố vào nhánh tích hợp. Các kết quả, SHA và phần kiểm chứng còn mở ghi trong [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].
 
 Kết quả thực thi mốc tích hợp trong cùng chat08/12/2026 — PR22 merged tại320af77775365928943f9d3e27e6b7401989593e sau CI15 FE/BE/Docker đạt và16/16 browser/API synthetic. Nhánh codex/fe-be-v1-integration nhận cả FE và BE đã chốt; QA/evidence bổ sung theo cây ứng dụng đã kiểm. Chưa có chỉ đạo merge main hoặc human UI/UAT/Cloud sign-off mới. Phiếu FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md ghi phạm vi và receipt.
+
+## DEC-AI-04 — Provider-led two-tier warning với rule input & fallback, 08/12/2026
+
+- **Nguồn quyết định:** Chỉ đạo của người điều hành trong chat ngày 08/12/2026; **thay thế** thiết kế cũ “rule quyết định cảnh báo; SystemOne chỉ thêm câu nhắc” và điều kiện “cả rule và SystemOne đều đạt ngưỡng mới cảnh báo”.
+- **Nguyên tắc kết hợp:** Không ML/training, không tạo thang điểm hoặc trọng số cho rule. Rule đánh giá các dấu hiệu (`C1–C5` theo ưu tiên `C5→C2→C3→C4→C1` và customer-wide `UNUSUAL_TRANSFER_BURST`) rồi truyền kết quả/case/reasons kèm dữ liệu tổng hợp backend làm input cho SystemOne.
+- **Quyết định mức cảnh báo (`scenarios-v4`):**
+  - Khi SystemOne `SUCCESS` và điểm hữu hạn thuộc `[0, 1]`: `score >= 0.90` → cảnh báo đỏ (`RED`); `0.70 <= score < 0.90` → cảnh báo vàng (`YELLOW`); `score < 0.70` → không cảnh báo (`NONE`, không giữ banner/câu hỏi từ kết quả rule cũ).
+  - Khi SystemOne timeout/lỗi/invalid/disabled/skipped hoặc thiếu/hỏng config: fallback về kết quả rule đã tính (`WARNING` → `YELLOW`, `NO_WARNING` → `NONE`, `INSUFFICIENT_HISTORY`/`UNAVAILABLE` → `NONE` trung tính).
+  - Không coi timeout/unknown là score `0`; không dùng score từ nháp khác; không hạ ngưỡng để ép demo; ngưỡng `0.70`/`0.90` là ngưỡng thử nghiệm QA chưa hiệu chuẩn và không phải xác suất gian lận.
+- **Contract & Versioning:** Bổ sung capability `X-Advisory-Capability: scenarios-v4` với `warningLevel` (`NONE` | `YELLOW` | `RED`), không trả score/model/provider status/fallback reason cho khách hàng. Giữ tương thích `scenarios-v2` và `scenarios-v3`.
+- **Schema & Budget:** `V40__advisory_dual_thresholds.sql` bổ sung `red_score_threshold` (`0 <= yellow < red <= 1`) trong `banking.advisory_config` (version 2: `0.700`/`0.900`) và `warning_level`, `decision_source`, `classifier_red_threshold` trong `banking.advisory_assessment`. Timeout khởi điểm: SystemOne `4s` (dùng chung cho model fallback), tổng assessment backend `4.5s`, FE `5s`. Confirm chuyển tiền không chờ assessment và không lộ thuật ngữ kỹ thuật cho khách hàng.
+
+## DEC-AI-05 — Lịch sử hoạt động người nhận cho SystemOne & trace (`recipient-activity-v1`), 08/12/2026
+
+- **Phạm vi tài khoản:** Chỉ tính cho tài khoản đích `R` của nháp chuyển tiền hiện tại; chưa gộp các tài khoản khác cùng chủ của người nhận. Owner của `R` và `opened_at` lấy từ `AccountQuery` sau khi đã kiểm quyền người gửi và ownership tài khoản nguồn; không nhận `customerId`/`owner`/features từ client và không mở API cho khách xem lịch sử người nhận.
+- **Tách cùng chủ / khác chủ (`external_*` vs `same_owner_*`):** Chỉ giao dịch `COMPLETED`, `currency = 'VND'`, theo `completed_at` (không đếm hai ledger legs, không dùng `PENDING`/`FAILED`/`created_at`). Cùng chủ khi `sender_customer_id = owner(R)` (vào) hoặc `recipient_customer_id = owner(R)` (ra); khác chủ chỉ khi đã xác minh hai `customer_id` khác nhau. Nếu thiếu owner (`account_history_participant` khuyết) không coi mặc định là khác chủ mà đánh dấu `currentWindowComplete = false` / `UNAVAILABLE`. Giữ nguyên semantics các field legacy `recipient_incoming_*_24h` trong `state`.
+- **Cửa sổ `W0` và 30 cửa sổ nền `Wi`:** Chốt một `Instant T` từ `Clock` backend cho toàn assessment. `W0 = [T - 24h, T)`, `Wi = [T - (i+1)*24h, T - i*24h)` với `i = 1..30` (rolling 24h, lookback tối đa 31 ngày, không đưa `W0` vào nền). Chỉ tính `Wi` vào nền khi biết `opened_at` và `opened_at <= start(Wi)`; cửa sổ hợp lệ không có giao dịch vẫn giữ giá trị `0` trong mẫu.
+- **Trung vị, tỷ lệ & quy tắc `null`:** Tính hoàn toàn bằng `BigDecimal` (`RecipientActivityMetrics`), không dùng trung bình, không làm tròn tiền nền trước khi chia; tỷ lệ làm tròn `HALF_UP` 6 chữ số thập phân. Mẫu số bằng `0` → tỷ lệ `null` (giữ nguyên median `0`, current thực tế và số active windows). Tối thiểu `7` full windows là điều kiện đủ dữ liệu cho prototype (`< 7` hoặc không biết `opened_at` → `INSUFFICIENT_HISTORY`, medians & ratios `null`, không biến unknown thành `0`).
+- **Không thêm rule mới & versioning:** Dữ liệu mới chỉ làm input/context cho SystemOne (`recipient_activity`, `activityVersion = "recipient-activity-v1"`, `feature_version = "internal-advisory-v4"`, `prompt_version = "internal-advisory-v5"`) và lưu vào `feature_snapshot` trong trace admin + hiển thị tại Staff Detail (`AdvisoryAssessmentTracePanel`). Không thêm case/rule cảnh báo mới hay ngưỡng cố định từ lịch sử người nhận; giữ nguyên quyết định hai ngưỡng `scenarios-v4`.
+
+## DEC-AI-06 — Bàn giao để commit/audit và demo, 09/12/2026
+
+- Nguồn: user trong chat yêu cầu thực hiện để “done hết trừ cái test e2e” và chuẩn bị commit cho người khác audit/test, giải thích rõ case/cảnh báo và hướng dẫn demo. Đây là phạm vi thực hiện, không phải chữ ký nghiệm thu E2E/production/PO/BA/Security.
+- Hoàn thiện kiểm thử không browser, docs và công cụ demo; để lại browser/chuỗi giao dịch end-to-end cho người kiểm. Giữ staging có sẵn, không tự commit/push.
+- Demo tái lập dùng seed chính thức trên DB mới của stack QA, giữ DB/volume cũ; không xóa giao dịch/audit hoặc dịch timestamp để làm mới. C3/C4 có deadline thực, ghi từ dữ liệu đã lưu. SystemOne hosted không bị ép điểm; preview dev/mock trình diễn đủ UX phải được ghi rõ là mô phỏng.
+- Snapshot mới có thể khớp customer-wide burst ngay với nháp dưới sàn C1–C5; không dùng “dưới 1 triệu” làm điều kiện an toàn. Chi tiết điều kiện và thao tác ở BE-AI-07-cases-and-demo.md.

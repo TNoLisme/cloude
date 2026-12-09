@@ -4,6 +4,7 @@
 
 > M4 v1 ngày 27/11/2026: khu vực staff đã nối GET customer/accounts exact ID và GET fraud list; Auditor chỉ đọc account, fraud detail lấy item list, phone search/review mutation khóa. QA browser và dữ liệu có flag đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
 
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-06 |
@@ -13,6 +14,10 @@
 | Baseline đã chốt | Nội dung trước phần bổ sung design được người phụ trách FE xác nhận ngày 09/11/2026 |
 | Owner / reviewer | Frontend / Backend, QA |
 
+> **Advisory staff v4: Draft — chờ review.** Baseline/staff audit không thay review trace/privacy/E2E của Extension. Chi tiết ở mục Truy vết Advisory phía dưới; [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|run-06]].
+
+> M4 v1 ngày 27/11/2026: khu vực staff đã nối GET customer/accounts exact ID và GET fraud list; Auditor chỉ đọc account, fraud detail lấy item list, phone search/review mutation khóa. QA browser và dữ liệu có flag đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
+
 ## 1. Mục tiêu và phạm vi
 
 Staff đọc customer/account và giao dịch trong scope, xem fraud flags và ghi quyết định review khi được quyền. UI ghi rõ đây là dấu hiệu cần rà soát và quyết định review. Tác động BLOCK lên giao dịch/khách hàng phải theo ngữ nghĩa BE đã chốt.
@@ -21,7 +26,7 @@ Staff đọc customer/account và giao dịch trong scope, xem fraud flags và g
 
 Yêu cầu tại [[digitalbanking-docs/docs-common/03. SRS.md]], API tại [[digitalbanking-docs/docs-common/07. API contracts.md]] và [[digitalbanking-docs/openapi/digital-banking-v1.yaml]].
 
-FR-039–040/044–049, UC-010, AC-023–024/026–027. Contract 07 §8.2/8.7, [[03-customer-and-account]], [[07-fraud-and-notification]] và [[digitalbanking-docs/docs-common/design/03. fraud-detection-rules.md]].
+FR-039–040/044–049, UC-010, AC-023–024/026–027. Contract 07 §8.2/8.7; [[digitalbanking-docs/docs-backend/modules/_overview/02-customer.md]], [[digitalbanking-docs/docs-backend/modules/_overview/03-account.md]], [[digitalbanking-docs/docs-backend/modules/_overview/08-fraud.md]], [[digitalbanking-docs/docs-backend/modules/_overview/09-notification.md]] và [[digitalbanking-docs/docs-common/design/03. fraud-detection-rules.md]].
 
 [[digitalbanking-docs/docs-frontend/standards/03-api-and-data.md#API-PAGE-01 — Filter và phân trang]], [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md#FE-AUTH-02 — CSRF và quyền]].
 
@@ -119,12 +124,11 @@ VP-17 nối Operations review ALLOW/BLOCK/ESCALATE/CLOSE qua API v1. Admin/Audit
 ## GO-LIVE — 05/12/2026
 
 GO-LIVE / DEC-GOLIVE-002: v1 staff profile exact-ID đã mở cho AUDITOR theo SRS và V31; account read giữ nguyên. FE không suy authority từ dữ liệu nhập. Single-bank masked scope, không full PII; phone/name search không nằm trong release đầu. Đây là policy hiện hành thay các đoạn lịch sử chờ GAP-03/07; kết quả browser/API mới ở FE-GOLIVE.
-
-### Truy vết Advisory Rule + SystemOne (OpenAPI 1.5.0)
+### Truy vết Advisory Rule + SystemOne (OpenAPI 1.9.0, scenarios-v4)
 
 - Route `/staff/advisory` trong `V1StaffWorkspace` hiển thị màn **Truy vết advisory Rule + SystemOne** (`AdvisoryAssessmentTracePanel`), tách biệt hoàn toàn với màn **Cờ rủi ro** (`GET /fraud-flags`) của luồng fraud giao dịch.
 - Chỉ đọc (`read-only`): gọi `GET /api/v1/admin/advisory-assessments` (`listAdvisoryAssessments`) và `GET /api/v1/admin/advisory-assessments/{id}` (`getAdvisoryAssessment`). Backend enforce quyền `FRAUD_READ` (`ADMIN`, `AUDITOR`) và `FRAUD_REVIEW` (`OPERATIONS`); `CUSTOMER` bị `403`.
-- Hiển thị hai lượt `RULE_ONLY` và `COMBINED` liên kết theo `draftId`, phân biệt thời điểm đánh giá với thời gian xử lý rule/classifier/toàn lượt, hiển thị version policy/model/prompt, trạng thái classifier (`DISABLED`, `SKIPPED`, `SUCCESS`, `TIMEOUT`, `HTTP_ERROR`, `INVALID_RESPONSE`), giải thích có cấu trúc, dữ liệu đã mask theo quyền và liên kết giao dịch khi đã gán xác định. Chưa có thao tác sửa điểm hay chặn giao dịch.
+- FE scenarios-v4 gọi một lượt `COMBINED`; `RULE_ONLY` vẫn dùng cho probe/client tương thích. Không mặc định mỗi nháp có hai lượt. Trace best-effort hiển thị rule/final status, warningLevel/decisionSource, outcome/score, policy/config/model/prompt versions, pair/incoming/customer-wide và recipient-activity-v1/completeness, timing và reference qua projection V39. Provider điểm thấp có thể làm final NONE dù rule WARNING; score cao có thể generic warning không case/question. Không sửa điểm hoặc điều khiển tiền. Chưa liên kết không chứng minh chưa chuyển tiền.
 
 ### PR #21 ngày 08/12/2026
 
@@ -134,3 +138,5 @@ Danh sách account của customer trong shell v1 có link account detail `/staff
 ## Ghép MVP FE–BE ngày 08/12/2026
 
 Dùng StaffLookup mới cho list/filter/page/detail và tra theo reference. Chi tiết account giữ AccountStatusProposal của audit. Staff giữ role proposal, legal hold, fraud review, audit, advisory trace và maintenance. /staff/roles được giữ qua bootstrap. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].
+
+Route /staff/advisory được giữ khi khôi phục phiên staff. Có thể mở trực tiếp hoặc tải lại trang và lọc trace theo mã giao dịch. Backend thực thi phạm vi quyền và masking như trước. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-93f0a5c/run-01.md|Phiếu kiểm]].

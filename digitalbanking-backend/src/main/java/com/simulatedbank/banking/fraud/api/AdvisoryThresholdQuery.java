@@ -26,6 +26,10 @@ public interface AdvisoryThresholdQuery {
                 : java.util.Optional.empty();
     }
 
+    default java.util.Optional<DualClassifierConfig> activeDualClassifierConfig(String configCode, Instant at) {
+        return java.util.Optional.empty();
+    }
+
     default java.util.Optional<RulePolicy> activeRulePolicy(Instant at) {
         return java.util.Optional.empty();
     }
@@ -34,6 +38,15 @@ public interface AdvisoryThresholdQuery {
         public ClassifierConfig {
             if (version < 1 || !Double.isFinite(threshold) || threshold < 0 || threshold > 1) {
                 throw new IllegalArgumentException("Invalid advisory classifier config");
+            }
+        }
+    }
+
+    record DualClassifierConfig(int version, double yellowThreshold, double redThreshold) {
+        public DualClassifierConfig {
+            if (version < 1 || !Double.isFinite(yellowThreshold) || !Double.isFinite(redThreshold)
+                    || yellowThreshold < 0 || yellowThreshold >= redThreshold || redThreshold > 1) {
+                throw new IllegalArgumentException("Invalid dual advisory classifier config");
             }
         }
     }
