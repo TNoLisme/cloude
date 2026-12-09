@@ -41,6 +41,16 @@ const basisDescriptions: Record<string, string> = {
     "Case Rule đã cảnh báo; SystemOne đạt ngưỡng và chỉ bổ sung lời nhắc xác minh.",
   SCENARIO_RULE_WARNING_SYSTEMONE_NOT_TRIGGERED:
     "Case Rule đã cảnh báo; SystemOne không bổ sung tín hiệu, cảnh báo Rule vẫn được giữ.",
+  PROVIDER_SCORE_AT_OR_ABOVE_RED_THRESHOLD:
+    "SystemOne trả kết quả hợp lệ đạt hoặc vượt ngưỡng đỏ; mức cảnh báo đỏ do provider quyết định.",
+  PROVIDER_SCORE_IN_YELLOW_BAND:
+    "SystemOne trả kết quả hợp lệ nằm trong ngưỡng vàng; mức cảnh báo vàng do provider quyết định.",
+  PROVIDER_SCORE_BELOW_YELLOW_THRESHOLD:
+    "SystemOne trả kết quả hợp lệ dưới ngưỡng vàng; không hiện cảnh báo rủi ro (kể cả khi rule có dấu hiệu).",
+  PROVIDER_UNAVAILABLE_FALLBACK_TO_RULE_WARNING:
+    "SystemOne không trả kết quả hợp lệ; fallback dùng cảnh báo vàng từ Rule hiện tại.",
+  PROVIDER_UNAVAILABLE_FALLBACK_TO_RULE_NO_WARNING:
+    "SystemOne không trả kết quả hợp lệ; fallback dùng kết quả không cảnh báo từ Rule hiện tại.",
 };
 
 function Problem({ error, retry }: { error: unknown; retry: () => void }) {
@@ -70,6 +80,63 @@ function toIsoEnd(localDate: string): string | undefined {
   if (!localDate) return undefined;
   const parsed = new Date(`${localDate}T23:59:59.999Z`);
   return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
+}
+
+function formatMetric(value: unknown, suffix = ""): string {
+  if (value === null || value === undefined) {
+    return "Không xác định";
+  }
+  return `${String(value)}${suffix}`;
+}
+
+function renderRecipientActivitySummary(ra: Record<string, unknown>) {
+  return (
+    <div style={{ display: "grid", gap: 4 }}>
+      <div>
+        <strong>Phiên bản:</strong> {formatMetric(ra.version)} ·{" "}
+        <strong>Cửa sổ 24h:</strong>{" "}
+        {ra.currentWindowComplete === true ? "Đầy đủ" : "Không đầy đủ"} ·{" "}
+        <strong>Nền:</strong> {formatMetric(ra.baselineStatus)} (
+        {formatMetric(ra.baselineAvailableWindows)}/30 cửa sổ đầy đủ)
+      </div>
+      <div>
+        <strong>24h vào (khác chủ):</strong>{" "}
+        {formatMetric(ra.externalIncomingCount24h)} GD ·{" "}
+        {formatMetric(ra.externalIncomingAmount24h, " VND")} ·{" "}
+        {formatMetric(ra.externalDistinctSenders24h)} người gửi khác nhau
+      </div>
+      <div>
+        <strong>24h ra (khác chủ):</strong>{" "}
+        {formatMetric(ra.externalOutgoingCount24h)} GD ·{" "}
+        {formatMetric(ra.externalOutgoingAmount24h, " VND")} ·{" "}
+        {formatMetric(ra.externalDistinctRecipients24h)} người nhận khác nhau
+      </div>
+      <div>
+        <strong>24h cùng chủ:</strong> Vào{" "}
+        {formatMetric(ra.sameOwnerIncomingCount24h)} GD · Ra{" "}
+        {formatMetric(ra.sameOwnerOutgoingCount24h)} GD
+      </div>
+      <div>
+        <strong>Cửa sổ nền có hoạt động:</strong> Vào{" "}
+        {formatMetric(ra.baselineIncomingActiveWindows)} · Ra{" "}
+        {formatMetric(ra.baselineOutgoingActiveWindows)}
+      </div>
+      <div>
+        <strong>Trung vị &amp; tỷ lệ vào (SL / Tiền):</strong>{" "}
+        {formatMetric(ra.baselineIncomingCountMedian)} /{" "}
+        {formatMetric(ra.baselineIncomingAmountMedian, " VND")} · Tỷ lệ:{" "}
+        {formatMetric(ra.incomingCountRatio)} /{" "}
+        {formatMetric(ra.incomingAmountRatio)}
+      </div>
+      <div>
+        <strong>Trung vị &amp; tỷ lệ ra (SL / Tiền):</strong>{" "}
+        {formatMetric(ra.baselineOutgoingCountMedian)} /{" "}
+        {formatMetric(ra.baselineOutgoingAmountMedian, " VND")} · Tỷ lệ:{" "}
+        {formatMetric(ra.outgoingCountRatio)} /{" "}
+        {formatMetric(ra.outgoingAmountRatio)}
+      </div>
+    </div>
+  );
 }
 
 export function AdvisoryAssessmentTracePanel({
@@ -341,8 +408,25 @@ export function AdvisoryAssessmentTracePanel({
                     #{item.assessmentId}
                   </Button>{" "}
                   · <Tag>{item.evaluationPhase}</Tag> ·{" "}
-                  <strong>{item.finalStatus}</strong> · SystemOne:{" "}
-                  <span>{item.classifierStatus}</span>
+                  <strong>{item.finalStatus}</strong>
+                  {item.warningLevel ? (
+                    <>
+                      {" "}
+                      <Tag
+                        color={
+                          item.warningLevel === "RED"
+                            ? "red"
+                            : item.warningLevel === "YELLOW"
+                              ? "gold"
+                              : "default"
+                        }
+                      >
+                        {item.warningLevel}
+                      </Tag>
+                    </>
+                  ) : null}
+                  {item.decisionSource ? ` (${item.decisionSource})` : ""} ·
+                  SystemOne: <span>{item.classifierStatus}</span>
                   {item.classifierScore != null
                     ? ` (${item.classifierScore.toFixed(4)})`
                     : " (Không có điểm)"}{" "}
@@ -428,7 +512,15 @@ export function AdvisoryAssessmentTracePanel({
                   {
                     key: "final",
                     label: "Kết luận cuối & Nguồn đóng góp",
-                    children: `${detail.data.finalStatus} · Nguồn: ${
+                    children: `${detail.data.finalStatus}${
+                      detail.data.warningLevel
+                        ? ` · Mức: ${detail.data.warningLevel}`
+                        : ""
+                    }${
+                      detail.data.decisionSource
+                        ? ` · Quyết định bởi: ${detail.data.decisionSource}`
+                        : ""
+                    } · Nguồn: ${
                       detail.data.contributingSources.length
                         ? detail.data.contributingSources.join(", ")
                         : "Không có"
@@ -472,7 +564,9 @@ export function AdvisoryAssessmentTracePanel({
                       detail.data.classifierConfigVersion ?? "—"
                     }: ${
                       detail.data.classifierThreshold != null
-                        ? detail.data.classifierThreshold
+                        ? detail.data.classifierRedThreshold != null
+                          ? `vàng ${detail.data.classifierThreshold} / đỏ ${detail.data.classifierRedThreshold}`
+                          : detail.data.classifierThreshold
                         : "—"
                     } · Model: ${detail.data.classifierModel ?? "—"} · Prompt: ${
                       detail.data.promptVersion ?? "—"
@@ -481,6 +575,20 @@ export function AdvisoryAssessmentTracePanel({
                         ? ` · HTTP ${detail.data.classifierHttpStatus}`
                         : ""
                     }`,
+                  },
+                  {
+                    key: "recipientActivity",
+                    label: "Hoạt động người nhận (24h & nền 30 cửa sổ)",
+                    children:
+                      detail.data.featureSnapshot &&
+                      typeof detail.data.featureSnapshot.recipientActivity ===
+                        "object" &&
+                      detail.data.featureSnapshot.recipientActivity !== null
+                        ? renderRecipientActivitySummary(
+                            detail.data.featureSnapshot
+                              .recipientActivity as Record<string, unknown>,
+                          )
+                        : "Không có dữ liệu hoạt động người nhận",
                   },
                   {
                     key: "features",

@@ -24,6 +24,9 @@ export const classifierStatuses = [
 
 export const evaluationPhases = ["RULE_ONLY", "COMBINED"] as const;
 
+export const warningLevels = ["NONE", "YELLOW", "RED"] as const;
+export const decisionSources = ["PROVIDER", "RULE", "NONE"] as const;
+
 const summarySchema = z.object({
   assessmentId: id,
   draftId: z.string(),
@@ -47,6 +50,8 @@ const summarySchema = z.object({
   assessedAt: instant,
   correlationId: z.string(),
   transferReference: z.string().nullable().optional(),
+  warningLevel: z.enum(warningLevels).nullable().optional(),
+  decisionSource: z.enum(decisionSources).nullable().optional(),
 });
 
 const explanationSchema = z.object({
@@ -70,6 +75,7 @@ const detailSchema = summarySchema.extend({
   promptVersion: z.string().nullable().optional(),
   classifierConfigVersion: z.number().int().nullable().optional(),
   classifierThreshold: z.number().nullable().optional(),
+  classifierRedThreshold: z.number().nullable().optional(),
   classifierHttpStatus: z.number().int().nullable().optional(),
   ruleDurationMs: z.number().int().nonnegative(),
   classifierDurationMs: z.number().int().nonnegative().nullable().optional(),

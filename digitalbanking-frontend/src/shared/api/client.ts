@@ -129,7 +129,11 @@ type Options = {
   csrfToken?: string;
   idempotencyKey?: string;
   stepUpChallenge?: string;
-  advisoryCapability?: "scenarios-v1" | "scenarios-v2" | "scenarios-v3";
+  advisoryCapability?:
+    | "scenarios-v1"
+    | "scenarios-v2"
+    | "scenarios-v3"
+    | "scenarios-v4";
 };
 export type ApiClient = ReturnType<typeof createApiClient>;
 

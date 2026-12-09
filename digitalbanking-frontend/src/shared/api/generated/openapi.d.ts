@@ -297,7 +297,7 @@ export interface paths {
          * @description CUSTOMER với TRANSFER_CREATE đánh giá nháp chuyển tiền hiện tại trước khi xác nhận. Chỉ nhận sourceAccountId, destination, amount, currency; mọi đặc trưng lịch sử do Backend tự tính từ giao dịch COMPLETED của chính customer và tài khoản nguồn trong cửa sổ gần đây. Không nhận customerId, feature, score hay identity từ client.
          *     Đây là cảnh báo, không phải kết luận gian lận, không phải xác suất và không phải quyết định thanh toán. Không tạo intent, idempotency record, OTP challenge, transfer row, ledger entry hay audit money event; POST /transfers không phụ thuộc kết quả này. Thiếu lịch sử trả INSUFFICIENT_HISTORY, không được hiểu là an toàn. Khi scorer chưa được tích hợp hoặc lỗi, trả UNAVAILABLE thay vì điểm 0.
          *     Endpoint mặc định tắt (app.transfer.advisory.enabled=false); khi tắt, client nhận 404 và luồng chuyển tiền hiện tại không đổi.
-         *     Bản review Extension 1.8.0: `X-Advisory-Capability=scenarios-v1` chọn response scenario năm trường theo rule-only semantics. Chỉ C2/C5 có questionCode. `scenarios-v2` giữ nguyên C1–C5 combined (reasons rỗng). `scenarios-v3` mở rộng tương thích: giữ nguyên C1–C5 và bổ sung cảnh báo chuỗi toàn khách 10 phút (`reasons=[UNUSUAL_TRANSFER_BURST]`, `caseCode=null`, `questionCode=null`). Provider chỉ bổ sung lời nhắc cho WARNING khi SUCCESS đạt threshold DB, không tạo/hạ case hoặc question. Lỗi/timeout giữ kết quả rule. Score/provider text không trả client. Không có header hoặc capability khác giữ response baseline ba trường.
+         *     Bản review Extension 1.9.0: `X-Advisory-Capability=scenarios-v4` bổ sung chế độ Provider-led hai ngưỡng (`warningLevel`: `NONE` / `YELLOW` / `RED`, bỏ `reviewRecommended`); rule C1–C5 và `UNUSUAL_TRANSFER_BURST` làm đầu vào cho SystemOne và làm dự phòng khi provider lỗi/timeout hoặc thiếu cấu hình ngưỡng kép. `scenarios-v3` giữ `UNUSUAL_TRANSFER_BURST` và `reviewRecommended`; `scenarios-v2` giữ C1–C5 combined; `scenarios-v1` chọn response scenario năm trường theo rule-only semantics. Không có header hoặc capability khác giữ response baseline ba trường.
          */
         post: operations["assessTransferRisk"];
         delete?: never;
@@ -1523,6 +1523,18 @@ export interface components {
             /** @constant */
             reviewRecommended: false;
         };
+        TransferScenarioV4AssessmentResponse: {
+            /** @enum {unknown} */
+            status: "WARNING" | "NO_WARNING" | "INSUFFICIENT_HISTORY" | "UNAVAILABLE";
+            /** @enum {unknown} */
+            warningLevel: "NONE" | "YELLOW" | "RED";
+            reasons: "UNUSUAL_TRANSFER_BURST"[];
+            correlationId: string;
+            /** @enum {string|null} */
+            caseCode: "C1" | "C2" | "C3" | "C4" | "C5" | null;
+            /** @enum {string|null} */
+            questionCode: "SECOND_TRANSFER_ESCALATION" | "RECENT_INCOMING_FORWARD" | null;
+        };
         TransferResponse: {
             reference: components["schemas"]["Reference"];
             status: components["schemas"]["TransferStatus"];
@@ -1811,6 +1823,10 @@ export interface components {
             assessedAt: components["schemas"]["Instant"];
             correlationId: string;
             transferReference?: string | null;
+            /** @enum {string|null} */
+            warningLevel?: "NONE" | "YELLOW" | "RED" | null;
+            /** @enum {string|null} */
+            decisionSource?: "PROVIDER" | "RULE" | "NONE" | null;
         };
         AdvisoryAssessmentDetail: components["schemas"]["AdvisoryAssessmentSummary"] & {
             actorUserId: components["schemas"]["ID"];
@@ -1828,6 +1844,7 @@ export interface components {
             promptVersion?: string | null;
             classifierConfigVersion?: number | null;
             classifierThreshold?: number | null;
+            classifierRedThreshold?: number | null;
             classifierHttpStatus?: number | null;
             ruleDurationMs: number;
             classifierDurationMs?: number | null;
@@ -2621,7 +2638,7 @@ export interface operations {
                 "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
                 /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
                 "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
-                /** @description scenarios-v1 chọn năm trường cũ; scenarios-v2 giữ C1–C5 combined; scenarios-v3 thêm UNUSUAL_TRANSFER_BURST; giá trị khác dùng baseline. */
+                /** @description scenarios-v4 chọn Provider-led hai ngưỡng (warningLevel, không reviewRecommended); scenarios-v3 thêm UNUSUAL_TRANSFER_BURST; scenarios-v2 giữ C1–C5 combined; scenarios-v1 chọn năm trường cũ; giá trị khác dùng baseline. */
                 "X-Advisory-Capability"?: string;
             };
             path?: never;
@@ -2641,7 +2658,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TransferRiskAssessmentResponse"] | components["schemas"]["TransferScenarioAssessmentResponse"] | components["schemas"]["TransferCombinedScenarioAssessmentResponse"] | components["schemas"]["TransferScenarioV3AssessmentResponse"];
+                    "application/json": components["schemas"]["TransferRiskAssessmentResponse"] | components["schemas"]["TransferScenarioAssessmentResponse"] | components["schemas"]["TransferCombinedScenarioAssessmentResponse"] | components["schemas"]["TransferScenarioV3AssessmentResponse"] | components["schemas"]["TransferScenarioV4AssessmentResponse"];
                 };
             };
             400: components["responses"]["BadRequest"];
