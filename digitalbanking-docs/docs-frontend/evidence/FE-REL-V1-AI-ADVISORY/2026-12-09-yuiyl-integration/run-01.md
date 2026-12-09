@@ -23,3 +23,7 @@ Báo cáo này sẽ cập nhật kết quả thực. Chưa có human sign-off m�
 ## 6. Trạng thái
 
 Đang ghép và kiểm chứng, chưa merge remote.
+
+## Cập nhật kiểm chứng thực tế
+
+Các kết quả API/browser/unit thật và giới hạn ở [report.md](report.md). CI20 đang chạy; chưa merge remote. Source app c6d976d0 bằng0ffb9d13 theo Git scope, các commit sau sửa test.

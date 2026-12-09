@@ -1330,3 +1330,8 @@ Kết quả thực thi mốc tích hợp trong cùng chat08/12/2026 — PR22 mer
 - Hoàn thiện kiểm thử không browser, docs và công cụ demo; để lại browser/chuỗi giao dịch end-to-end cho người kiểm. Giữ staging có sẵn, không tự commit/push.
 - Demo tái lập dùng seed chính thức trên DB mới của stack QA, giữ DB/volume cũ; không xóa giao dịch/audit hoặc dịch timestamp để làm mới. C3/C4 có deadline thực, ghi từ dữ liệu đã lưu. SystemOne hosted không bị ép điểm; preview dev/mock trình diễn đủ UX phải được ghi rõ là mô phỏng.
 - Snapshot mới có thể khớp customer-wide burst ngay với nháp dưới sàn C1–C5; không dùng “dưới 1 triệu” làm điều kiện an toàn. Chi tiết điều kiện và thao tác ở BE-AI-07-cases-and-demo.md.
+
+
+## AI v4 — chỉ đạo tích hợp ngày09/12/2026
+
+Nguồn chat người dùng: “hiện tại trên nhánh yuiyL đã có cập nhật mới về AI hãy giúp tôi merge phần đó vào nhánh tích hợp để chốt dự án và đồng thời test tất cả các case cảnh báo luôn và đưa ra tài liệu về kết quả thực hiện các case đó”. Cho thực hiện merge mốc codex/fe-be-v1-integration và kiểm QA synthetic, báo cáo theo revision. Không ghi thành human/BA/Risk/Security sign-off hoặc cho phép merge main. Semantics v4 theo DEC-AI-06/design06/07, không tự đổi policy/threshold. Kết quả và giới hạn tại report FE-REL-V1-AI-ADVISORY/2026-12-09-yuiyl-integration.

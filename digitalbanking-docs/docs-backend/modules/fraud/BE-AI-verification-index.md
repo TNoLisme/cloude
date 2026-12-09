@@ -44,3 +44,8 @@ Source các lượt trên là HEAD6503c165 cộng working tree, chưa phải m�
 - Link repository dùng đường dẫn tương đối, không dùng file:/// hoặc đường dẫn máy cá nhân.
 - Không lưu secret, raw provider response hoặc thông tin khách hàng thật trong evidence.
 - Docs-only cleanup không chứng minh code/runtime mới được kiểm lại.
+
+
+## Tích hợp AI v4 ngày09/12/2026
+
+PR23 ghép yuiyL7363fc9b vào integrationf51b267a, giữ Banking Essential/OTP/CSRF và thêm v4/V40. Đã kiểm API20/20, Chrome9/9, native OTP/replay2/2, security/trace/ledger9/9 và59biên rule; provider double được ghi rõ, hosted chưa chạy. Full CI cuối và receipt merge đang theo dõi trong [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-yuiyl-integration/report.md]]. Không thay human/owner sign-off hoặc mốc main.

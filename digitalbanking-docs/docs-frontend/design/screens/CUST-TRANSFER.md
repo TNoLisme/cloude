@@ -166,3 +166,8 @@ M5TransferPage gom phần source/kind/destination/recipient/payment vào một c
 Form Banking Essential giữ purposeCategory, advisoryDraftId và panel cảnh báo của audit. Xác minh người nhận tự động khi rời input, nút Tiếp tục mở review. Step-up, key/body và retry theo server. Biên nhận hiển thị thời điểm hoàn tất khi có, dùng thời điểm tạo cho dữ liệu cũ. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].
 
 Form chọn mục đích tùy chọn cạnh nội dung, review hiển thị danh mục; history/receipt đọc lại đúng mục đích đã lưu. Flow hai lượt của [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md|run-08 ngày 05/12]] là lịch sử; semantics cảnh báo hiện tại theo phần scenarios-v4 phía trên.
+
+
+## Tích hợp AI v4 ngày09/12/2026
+
+PR23 ghép yuiyL7363fc9b vào integrationf51b267a, giữ Banking Essential/OTP/CSRF và thêm v4/V40. Đã kiểm API20/20, Chrome9/9, native OTP/replay2/2, security/trace/ledger9/9 và59biên rule; provider double được ghi rõ, hosted chưa chạy. Full CI cuối và receipt merge đang theo dõi trong [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-yuiyl-integration/report.md]]. Không thay human/owner sign-off hoặc mốc main.

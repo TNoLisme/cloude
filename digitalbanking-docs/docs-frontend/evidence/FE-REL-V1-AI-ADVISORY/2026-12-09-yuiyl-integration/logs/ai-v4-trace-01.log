@@ -1,0 +1,9 @@
+compatibility-baseline PASS
+compatibility-scenarios-v1 PASS
+compatibility-scenarios-v2 PASS
+compatibility-scenarios-v3 PASS
+compatibility-scenarios-v4 PASS
+advisory-staff-post-denied PASS
+advisory-rejects-client-score PASS
+trace-exact-native-transfer-binding PASS
+ledger-and-durable-audit PASS

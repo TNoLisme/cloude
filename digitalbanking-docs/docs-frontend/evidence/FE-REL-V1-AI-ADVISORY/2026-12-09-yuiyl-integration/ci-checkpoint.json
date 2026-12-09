@@ -1,0 +1,22 @@
+{
+  "run": 48325887857,
+  "source": "0ffb9d13bb3a7a82e0b8701f96c799615434be23",
+  "frontend": {
+    "job": 148381041461,
+    "status": "success",
+    "passed": 434,
+    "skipped": 2,
+    "gates": [
+      "lint",
+      "typecheck",
+      "api:check",
+      "format:check",
+      "test",
+      "build"
+    ]
+  },
+  "backend": {
+    "job": 148381041578,
+    "status": "in_progress"
+  }
+}

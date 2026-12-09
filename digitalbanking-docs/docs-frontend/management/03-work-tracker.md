@@ -520,3 +520,8 @@ Chuẩn hóa cấu hình và fixture, phục hồi ranh giới công khai Transf
 Thực hiện yêu cầu merge vào codex/fe-be-v1-integration trong chat 08/12/2026. FE frontend@01ec3d1b và BE audit-E2E@016a0a74 đã merge qua PR #22 tại320af77775365928943f9d3e27e6b7401989593e. CI15 FE/BE/Docker đạt; full FE397 passed,1 opt-in skip và16/16 API/browser synthetic đạt với cùng application tree. Kết quả kiểm, QA harness, SHA và receipt tại phiếu dưới đây. FE-REL-V1-M7 và mốc main tiếp tục theo phạm vi review, FET và Cloud riêng. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].
 
 Chuẩn hóa cấu hình và fixture, phục hồi ranh giới công khai Transfer–Fraud, chuyển việc ghép mã giao dịch sang projection đọc V39. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-93f0a5c/run-01.md|Kế hoạch, phạm vi và kết quả kiểm]].
+
+
+## Tích hợp AI v4 ngày09/12/2026
+
+PR23 ghép yuiyL7363fc9b vào integrationf51b267a, giữ Banking Essential/OTP/CSRF và thêm v4/V40. Đã kiểm API20/20, Chrome9/9, native OTP/replay2/2, security/trace/ledger9/9 và59biên rule; provider double được ghi rõ, hosted chưa chạy. Full CI cuối và receipt merge đang theo dõi trong [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-yuiyl-integration/report.md]]. Không thay human/owner sign-off hoặc mốc main.
