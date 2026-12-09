@@ -177,3 +177,9 @@ SQL READ ONLY kiểm cả4transfer QA phát sinh trong phiên: tất cả COMPLE
 CI #20 run48325887857 trên PR head0ffb9d13 hoàn tất SUCCESS cả changes/frontend/backend; backend gồm Gradle clean check và Docker build, FE434pass/2live opt-in skip cùng production build. [CI](https://github.com/TNoLisme/cloude/actions/runs/48325887857). Các ca mục tiêu,29API/security/trace/ledger checks và15Chrome checks ở trên đạt trong phạm vi synthetic/local HTTP/provider double; không cộng các nhóm unit rerun thành số case duy nhất. Hosted chưa chạy do thiếu cấu hình; không gọi bằng chứng double là hosted.
 
 Đã dừng riêng FE test và4container thuộc project cloude-ai-v4-20261209 sau khi hoàn tất, giữ nguyên volume/dữ liệu và các stack QA có sẵn. Gate kỹ thuật cho merge mốc integration đạt. Receipt remote sẽ ghi sau thao tác thực tế.
+
+## Receipt merge thực tế
+
+PR #23 đã chuyển ready rồi merge thành công vào codex/fe-be-v1-integration tại 114bfa005b5cde1d9fcdb0d176ac958411d4e8e2, expected head0ffb9d13bb3a7a82e0b8701f96c799615434be23. GitHub trả merged=true. Fetch remote và ghép thông thường vào branch chứa evidence; Git diff --exit-code theo FE/BE/OpenAPI giữa PR head và cây cuối đạt. Push descendant kế tiếp đưa hồ sơ và receipt lên cùng nhánh tích hợp, không force.
+
+Main vẫn a13155ee13a03f1d1f997a42b5499b56bb47fbb2; source yuiyL7363fc9b được giữ. Workspace gốc dirty không checkout/reset. Worktree kiểm chứng ở C:/Users/ADMIN/.codex/worktrees/ai-v4-integration/cloude. CI push sau merge là lượt tự động mới; gate trước merge đã đạt, không ghi lượt sau là PASS khi chưa có kết quả. Hosted/owner review/main giữ phạm vi riêng.

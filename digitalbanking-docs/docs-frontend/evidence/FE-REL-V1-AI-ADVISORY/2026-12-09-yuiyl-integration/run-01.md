@@ -1,5 +1,7 @@
 # Tích hợp AI v4 và kiểm thử cảnh báo
 
+> Kết quả cuối: PR #23 đã merge tại 114bfa005b5cde1d9fcdb0d176ac958411d4e8e2. Full CI #20, C1–C5/burst, API/browser và financial checks đạt trong phạm vi synthetic/provider double. Báo cáo hiện hành ở [report.md](report.md); các ghi chú Chưa chạy phía dưới là mốc mở phiếu.
+
 ## 1. Định danh
 
 09/12/2026 Asia/Bangkok. FE-REL-V1-AI-ADVISORY. Worktree sạch từ integration f51b267a tại C:/Users/ADMIN/.codex/worktrees/ai-v4-integration/cloude. Source yuiyL7363fc9b, merge base016a0a74. Workspace gốc dirty được giữ nguyên.
