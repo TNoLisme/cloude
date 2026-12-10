@@ -19,6 +19,8 @@ export const transferStatusSchema = z.object({
   destinationAccount: account,
   correlationId: z.string().min(1),
   createdAt: z.iso.datetime({ offset: true }),
+  completedAt: z.iso.datetime({ offset: true }).nullish().catch(undefined),
+  failedAt: z.iso.datetime({ offset: true }).nullish().catch(undefined),
 });
 export type TransferStatus = z.infer<typeof transferStatusSchema>;
 /** GET only, one call per user action. No lookup-by-key, automatic retry, or optimistic outcome. */

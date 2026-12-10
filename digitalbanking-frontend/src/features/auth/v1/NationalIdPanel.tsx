@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Alert, Button, Input, Modal, Space, Spin, type InputRef } from "antd";
 import { z } from "zod";
+import {
+  IdcardOutlined,
+  LockOutlined,
+  SafetyCertificateOutlined,
+  SaveOutlined,
+  ReloadOutlined,
+  ArrowRightOutlined,
+} from "@ant-design/icons";
+import styles from "./NationalIdPanel.module.css";
 import type { AuthResponse } from "../../../shared/auth/contracts";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
 
@@ -105,16 +114,25 @@ function OwnedNationalId({ client, auth }: Props) {
   return (
     <>
       <Button
+        type="primary"
+        className={styles.launchButton}
+        icon={<IdcardOutlined aria-hidden="true" />}
         onClick={() => {
           setValue("");
           setOpen(true);
           void run("GET");
         }}
       >
-        CCCD của tôi
+        CCCD của tôi <ArrowRightOutlined aria-hidden="true" />
       </Button>
       <Modal
-        title="Thông tin CCCD"
+        title={
+          <span className={styles.modalTitle}>
+            <IdcardOutlined aria-hidden="true" /> Thông tin CCCD
+          </span>
+        }
+        className={styles.modal}
+        width={600}
         open={open}
         onCancel={close}
         footer={null}
@@ -123,20 +141,33 @@ function OwnedNationalId({ client, auth }: Props) {
         maskClosable={false}
       >
         <div aria-busy={busy}>
-          {busy ? (
-            <Spin aria-label="Đang xử lý thông tin" />
-          ) : (
-            <p>CCCD đã lưu: {masked ?? "Chưa có thông tin"}</p>
-          )}
-          <p>
-            Thông tin tùy chọn, chỉ hiển thị bốn số cuối. Cập nhật yêu cầu xác
-            thực gần đây.
+          <div className={styles.hero}>
+            <span className={styles.heroIcon} aria-hidden="true">
+              <SafetyCertificateOutlined />
+            </span>
+            <div>
+              <span className={styles.eyebrow}>HỒ SƠ CÁ NHÂN</span>
+              <h3>Quản lý thông tin căn cước</h3>
+              <p>Bổ sung thông tin của bạn với dữ liệu được bảo vệ.</p>
+            </div>
+          </div>
+          <div className={styles.saved}>
+            {busy ? (
+              <Spin aria-label="Đang xử lý thông tin" />
+            ) : (
+              <p>CCCD đã lưu: {masked ?? "Chưa có thông tin"}</p>
+            )}
+          </div>
+          <p className={styles.note}>
+            <LockOutlined aria-hidden="true" /> Thông tin tùy chọn, chỉ hiển thị
+            bốn số cuối. Cập nhật yêu cầu xác thực gần đây.
           </p>
           {error && <Alert type="error" message={error} />}
           {saved && (
             <Alert type="success" message="Đã cập nhật thông tin đã che." />
           )}
           <form
+            className={styles.form}
             onSubmit={(event) => {
               event.preventDefault();
               if (pending.current || !/^[0-9]{12}$/.test(value)) return;
@@ -148,6 +179,8 @@ function OwnedNationalId({ client, auth }: Props) {
             <label htmlFor="customer-national-id">CCCD mới (12 chữ số)</label>
             <Input
               ref={input}
+              prefix={<IdcardOutlined aria-hidden="true" />}
+              placeholder="Nhập 12 chữ số CCCD"
               id="customer-national-id"
               type="password"
               inputMode="numeric"
@@ -164,8 +197,9 @@ function OwnedNationalId({ client, auth }: Props) {
               Nhập lại đầy đủ khi cần thay đổi. Nội dung nhập được xóa ngay khi
               gửi hoặc đóng cửa sổ.
             </p>
-            <Space wrap>
+            <Space wrap className={styles.actions}>
               <Button
+                icon={<SaveOutlined aria-hidden="true" />}
                 htmlType="submit"
                 type="primary"
                 disabled={busy || !/^[0-9]{12}$/.test(value)}
@@ -173,6 +207,7 @@ function OwnedNationalId({ client, auth }: Props) {
                 Lưu CCCD
               </Button>
               <Button
+                icon={<ReloadOutlined aria-hidden="true" />}
                 disabled={busy}
                 onClick={() => {
                   setValue("");

@@ -84,3 +84,10 @@ Sau sửa `INT-10`, Playwright browser E2E đã kiểm chứng `/customer/profil
 ## FE-FND-03-UI-REFRESH — 05/12/2026
 
 CustomerProfilePanel giữ dữ liệu masked và null labels; không đổi API hoặc quyền. Kế thừa shell trắng/sidebar240, card16px, controls48 và text trong authenticated theme. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.
+
+
+## FE-CUSTOMER-UI-REFINE — 10/12/2026
+
+Cập nhật customer runtime v1 theo chat10/12: Heading Hồ sơ có nút CCCD của tôi ở action bên phải, icon thẻ căn cước/mũi tên, gradient xanh và shadow nhẹ. CustomerProfileView riêng v1 thay CustomerProfilePanel v2 trên runtime; giữ preview v2 độc lập. Hai card thông tin cá nhân và tài khoản cá nhân chia hai cột, xếp dọc dưới900px. Bỏ trạng thái/ngày tham gia. Họ tên/điện thoại/email giữ nguồn profile, liên hệ masked/null fallback. Card tài khoản dùng listAccounts cùng scope user/customer, liệt kê accountNumberMasked và currency, link detail; loading/error/retry/empty độc lập, lỗi không xóa card cá nhân. Không thêm số dư hoặc dữ liệu account đầy đủ.
+
+Modal CCCD: width600/max-width browser, title có icon, hero gradient navy/xanh, card giá trị masked nền xanh nhạt, note khóa và vùng nhập có icon. Không dùng đồ họa chứng nhận đã KYC. Nội dung vẫn optional, masked last4, 12digits, clear-before-send/close, CSRF/fresh MFA, request cancellation/session isolation và no automatic POST retry. Nút Save/Reload giữ tên accessible, icon decorative aria-hidden. UIUXPreview dev/MSW bổ sung GET/POST đúng operation CCCD, chỉ giữ masked value trong memory, không chứng minh security BE. Source chưa commit trên nền8e7429e. [Run-01](../../evidence/FE-CUSTOMER-UI-REFINE/2026-12-10-8e7429e/run-01.md).

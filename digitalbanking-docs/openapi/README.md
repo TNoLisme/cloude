@@ -2,11 +2,21 @@
 
 > **Dự án:** Digital Banking MVP
 > **Tệp:** `digital-banking-v1.yaml`
+> **Phiên bản:** 1.5.0 — contract audit và extension advisory trên /api/v1
+
 > **Phiên bản:** 1.4.0 — baseline ứng dụng BE audit trên /api/v1
+
+> **Phiên bản hiện hành:** 1.9.0 — bản review bổ sung capability additive `scenarios-v4` (Provider-led two-tier warning với rule làm input & fallback) trên nền `scenarios-v3` (1.8.0) và contract audit 1.5.0; không thay nghiệm thu MVP
 > **Trạng thái:** Baseline backend bàn giao QA theo DEC-INT-020. Điều kiện cấu hình của từng phương thức Auth ghi bên dưới.
 > **Cập nhật:** 07/12/2026
 
 ## 1. Mục đích
+
+**Cập nhật 08/12/2026 — scenarios-v4 (DEC-AI-04):** `X-Advisory-Capability: scenarios-v4` chuyển sang cơ chế Provider-led hai ngưỡng (`0.70` / `0.90`), trả về `warningLevel` (`NONE` / `YELLOW` / `RED`) và bỏ `reviewRecommended`; rule C1–C5 + `UNUSUAL_TRANSFER_BURST` đóng vai trò input cho SystemOne và fallback khi provider lỗi/timeout. `scenarios-v1`/`v2`/`v3` và baseline giữ tương thích.
+
+**Cập nhật07/12/2026 — scenarios-v3:** `X-Advisory-Capability: scenarios-v3` giữ C1–C5 và thêm customer-wide `UNUSUAL_TRANSFER_BURST`; response sáu trường với burst `WARNING`, reason riêng, case/question null, không câu hỏi. V2 không đổi. OpenAPI 1.8.0 và generated types đã kiểm tra bằng `api:check`; runtime QA mới/browser/owner review còn mở.
+
+**Cập nhật 04/12/2026:** thêm operation `assessTransferRisk` tại POST /transfer-risk-assessment (operation thứ 32), schema `TransferRiskAssessmentRequest`/`TransferRiskAssessmentResponse` và hai error status 409 `ACCOUNT_INACTIVE`, 503 `SERVICE_UNAVAILABLE`. Đây là bổ sung additive, giữ contract 31 operation cũ; `info.version` tăng lên `1.3.0`. Endpoint advisory thuần đọc, mặc định tắt bằng `app.transfer.advisory.enabled=false`, không tạo intent/idempotency/OTP/transfer/ledger và không ảnh hưởng POST /transfers. Response không có score hay xác suất, chỉ trạng thái và mã lý do allowlist. Request đã đăng nhập dùng bucket advisory riêng (30/phút, chặt hơn quota đọc chung) và không tiêu quota đọc chung.
 
 **FE-REL-V1-AUDIT-14 / 07/12/2026:** YAML v1 khớp BE audit tại b6f220f2; endpoint tiếp tục dưới /api/v1. WebAuthn cho thiết bị tin cậy, OTP cho step-up; v2 preview giữ YAML riêng. Mô tả kể từ v1.3.0 bên dưới là lịch sử nhánh passcode cũ. [Đối chiếu và kiểm chứng](../docs-frontend/management/26-audit-be-v14-compatibility.md).
 
@@ -20,6 +30,8 @@ Thư mục này chứa hợp đồng API **máy đọc** của Digital Banking M
 - Nguồn ngữ nghĩa: [[digitalbanking-docs/docs-common/07. API contracts.md]]
 
 ## 2. Quan hệ với `07. API contracts`
+
+Profile BE `local` công bố YAML chuẩn ở `/v3/api-docs.yaml` và cùng nội dung dạng JSON ở `/v3/api-docs`. Swagger UI đọc bản công bố này và dùng server cùng origin mặc định. `/v3/runtime-api-docs` dùng để rà mapping MVC trong QA. Client và sinh SDK dùng YAML chuẩn trong repo hoặc bản công bố chính thức.
 
 | Nội dung | Nguồn |
 |---|---|
@@ -114,3 +126,7 @@ Một hợp đồng canonical duy nhất ở YAML này; không tạo spec Identi
 | [[digitalbanking-docs/openapi/digital-banking-v2.yaml]] | 2.0.0 /api/v2 | [[digitalbanking-docs/docs-common/07a. API contracts v2.md]] | Draft FE/mock, chờ BE/Security runtime |
 
 Theo quyết định người phụ trách FE, v2 dùng SESSION_TOKEN/Path=/api/LOGIN_MFA, giữ v1. Tách version vì đây là thay đổi breaking; không sửa evidence/DDL cũ. Cookie header, DB purpose, coexistence và routing v2 phải được BE/Security/DB kiểm chứng trước tích hợp thật. Generated types v1/v2 tách riêng; api:check kiểm tra cả hai.
+
+## Bổ sung v1.5.0 — advisory trước chuyển tiền
+
+DEC-AI-03 và 07 §8.3.3 bổ sung purposeCategory tùy chọn trong create/advisory, trả trong receipt/history, includeClassifier boolean cho hai lượt kiểm tra và thêm ba reason advisory. Mục đích UNKNOWN giữ canonical hash legacy, mục đích khác được bind với OTP/key. Generated types được đồng bộ. [Phiếu run-08](../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md)

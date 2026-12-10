@@ -1,3 +1,10 @@
+import {
+  SearchOutlined,
+  FilterOutlined,
+  UnorderedListOutlined,
+  FileSearchOutlined,
+} from "@ant-design/icons";
+import { AccountStatusProposal } from "../../approvals/v1/AccountStatusActions";
 import { useState } from "react";
 import { Alert, Button, Descriptions, Spin } from "antd";
 import { useQuery } from "@tanstack/react-query";
@@ -5,7 +12,11 @@ import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import type { AuthResponse } from "../../../shared/auth/contracts";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
 import { isApiId } from "../../../shared/lib/id";
-import { formatMoney } from "../../../shared/lib/money";
+import {
+  formatMoney,
+  wholeVndToMoney,
+  moneyToWholeVndInput,
+} from "../../../shared/lib/money";
 import { Heading, Panel, date } from "../../../components/shared";
 import {
   isStaffReference,
@@ -67,7 +78,12 @@ function ReadError({
     />
   );
 }
-export function StaffAccountRead({ user, client, ending }: Props) {
+export function StaffAccountRead({
+  user,
+  client,
+  ending,
+  csrf,
+}: Props & { csrf?: string }) {
   const location = useLocation();
   const navigate = useNavigate();
   const id = location.pathname.match(/^\/staff\/accounts\/([^/]+)$/)?.[1] ?? "";
@@ -86,7 +102,10 @@ export function StaffAccountRead({ user, client, ending }: Props) {
         title="Chi tiết tài khoản"
         sub="Tra cứu chỉ đọc theo Account ID."
       />
-      <Panel title="Tra cứu tài khoản">
+      <Panel
+        icon={<SearchOutlined aria-hidden="true" />}
+        title="Tra cứu tài khoản"
+      >
         <form
           className={styles.filters}
           onSubmit={(event) => {
@@ -168,6 +187,14 @@ export function StaffAccountRead({ user, client, ending }: Props) {
               },
             ]}
           />
+          {csrf && !ending && (
+            <AccountStatusProposal
+              account={data}
+              user={user}
+              client={client}
+              csrf={csrf}
+            />
+          )}
           <Link to={`/staff/transactions?accountId=${data.accountId}`}>
             Lịch sử tài khoản
           </Link>
@@ -191,8 +218,18 @@ function FilterForm({
       onSubmit={(event) => {
         event.preventDefault();
         const query = new URLSearchParams();
-        for (const [key, value] of new FormData(event.currentTarget))
-          if (String(value).trim()) query.set(key, String(value).trim());
+        for (const [key, value] of new FormData(event.currentTarget)) {
+          const text = String(value).trim();
+          if (!text) continue;
+          if (["minAmount", "maxAmount"].includes(key)) {
+            const money = wholeVndToMoney(text);
+            if (!money) {
+              setError("Nhập số tiền nguyên không âm, ví dụ 20000.");
+              return;
+            }
+            query.set(key, money);
+          } else query.set(key, text);
+        }
         try {
           const validated = staffFilters(query);
           validated.delete("size");
@@ -217,7 +254,14 @@ function FilterForm({
           {title}
           <input
             name={name}
-            defaultValue={params.get(name) ?? ""}
+            defaultValue={
+              ["minAmount", "maxAmount"].includes(name)
+                ? moneyToWholeVndInput(params.get(name) ?? "")
+                : (params.get(name) ?? "")
+            }
+            inputMode={
+              ["minAmount", "maxAmount"].includes(name) ? "numeric" : undefined
+            }
             placeholder={
               name === "from" || name === "to"
                 ? "2026-12-01T00:00:00+07:00"
@@ -299,7 +343,10 @@ export function StaffTransactionRead({ user, client, ending }: Props) {
         title="Tra soát giao dịch"
         sub="Chỉ đọc trong phạm vi quyền của phiên. Thời gian đến không bao gồm mốc đã nhập."
       />
-      <Panel title="Tra cứu theo mã">
+      <Panel
+        icon={<SearchOutlined aria-hidden="true" />}
+        title="Tra cứu theo mã"
+      >
         <form
           className={styles.filters}
           onSubmit={(event) => {
@@ -330,7 +377,7 @@ export function StaffTransactionRead({ user, client, ending }: Props) {
           Về danh sách giao dịch
         </Link>
       ) : (
-        <Panel title="Bộ lọc">
+        <Panel icon={<FilterOutlined aria-hidden="true" />} title="Bộ lọc">
           <fieldset disabled={ending}>
             <FilterForm
               key={location.search}
@@ -364,7 +411,11 @@ export function StaffTransactionRead({ user, client, ending }: Props) {
         />
       )}
       {!ref && !invalid && page && (
-        <Panel title="Danh sách giao dịch" sub={`Cập nhật: ${date(page.asOf)}`}>
+        <Panel
+          icon={<UnorderedListOutlined aria-hidden="true" />}
+          title="Danh sách giao dịch"
+          sub={`Cập nhật: ${date(page.asOf)}`}
+        >
           {page.items.length ? (
             <ul className={styles.items}>
               {page.items.map((item) => (
@@ -415,7 +466,10 @@ export function StaffTransactionRead({ user, client, ending }: Props) {
         </Panel>
       )}
       {ref && data && (
-        <Panel title="Thông tin giao dịch">
+        <Panel
+          icon={<FileSearchOutlined aria-hidden="true" />}
+          title="Thông tin giao dịch"
+        >
           <Descriptions
             column={1}
             items={[

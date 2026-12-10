@@ -1,0 +1,28 @@
+
+> digitalbanking-frontend@0.1.0 test C:\project\cloude\digitalbanking-frontend
+> vitest run "--maxWorkers=1" "--testTimeout=60000" "src/features/accounts/v1/V1CustomerDashboard.test.tsx" "src/features/auth/v1/NationalIdPanel.test.tsx" "src/mocks/CustomerPreview.test.tsx"
+
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx (8 tests) 31738ms
+   ✓ integrated M5 form: validation/review  5578ms
+   ✓ integrated M5 form: submit/receipt  4562ms
+   ✓ integrated M5 form: submit/receipt-completed  4125ms
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  949ms
+   ✓ opens approved M3 history and limits screens through v1 reads  2970ms
+   ✓ reads masked v1 accounts, opens account overview, and reads profile  9477ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  4013ms
+ ✓ src/mocks/CustomerPreview.test.tsx (9 tests) 15308ms
+   ✓ shows customer account, detail and masked profile through the v2 mock  3939ms
+   ✓ shows explicit forbidden and missing fixture outcomes  2785ms
+   ✓ opens customer history and a masked transaction detail without transfer actions  7278ms
+   ✓ shows customer limits, nullable empty state and service error from the mock  486ms
+ ✓ src/features/auth/v1/NationalIdPanel.test.tsx (3 tests) 840ms
+   ✓ clears the input before sending and only keeps a strictly masked response  459ms
+
+ Test Files  3 passed (3)
+      Tests  20 passed (20)
+   Start at  05:29:03
+   Duration  79.61s (transform 964ms, setup 0ms, collect 27.37s, tests 47.89s, environment 2.81s, prepare 490ms)
+

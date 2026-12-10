@@ -5,6 +5,7 @@ import viVN from "antd/locale/vi_VN";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./app/query";
 import "./styles.css";
+import "./shared/ui/staff-appearance.css";
 import { applyDesignTokens, bankingTheme } from "./shared/ui/theme";
 
 async function mount() {
@@ -65,6 +66,10 @@ async function mount() {
     mock && new URLSearchParams(location.search).get("transferPreview") === "v2"
       ? await import("./mocks/TransferPreview")
       : null;
+  const advisoryPreview =
+    mock && new URLSearchParams(location.search).get("advisoryPreview") === "v1"
+      ? await import("./mocks/AdvisoryPreview")
+      : null;
   const authPreview =
     mock && new URLSearchParams(location.search).get("authPreview") === "v2"
       ? await import("./mocks/AuthPreview")
@@ -80,13 +85,15 @@ async function mount() {
     !staffCustomerPreview &&
     !fraudPreview &&
     !auditPreview &&
+    !advisoryPreview &&
     !transferPreview
       ? (await import("./mocks/PreviewShell")).PreviewShell
       : null;
   if (mock) {
-    const { startMocks } = await import("./mocks/browser");
+    const { startMocks, worker } = await import("./mocks/browser");
     await startMocks();
-    if (uiuxPreview) uiuxPreview.prepareUIUXPreview();
+    if (advisoryPreview) worker.use(advisoryPreview.advisoryPreviewHandler);
+    else if (uiuxPreview) uiuxPreview.prepareUIUXPreview();
     else if (makerCheckerPreview)
       makerCheckerPreview.prepareMakerCheckerPreview();
     else if (rolePreview) rolePreview.prepareRolePreview();
@@ -104,7 +111,9 @@ async function mount() {
   const AuthApiApp = !mock
     ? (await import("./features/auth/v1/AuthApiApp")).AuthApiApp
     : null;
-  const app = uiuxPreview ? (
+  const app = advisoryPreview ? (
+    <advisoryPreview.AdvisoryPreview />
+  ) : uiuxPreview ? (
     <uiuxPreview.UIUXPreview />
   ) : makerCheckerPreview ? (
     <makerCheckerPreview.MakerCheckerPreview />

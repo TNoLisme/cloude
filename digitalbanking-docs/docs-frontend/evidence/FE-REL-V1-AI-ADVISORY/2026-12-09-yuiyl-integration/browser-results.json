@@ -1,0 +1,76 @@
+{
+  "transport": "real browser + local HTTP API, MSW off",
+  "provider": "controlled HTTP provider double",
+  "rows": [
+    {
+      "id": "browser-C3",
+      "status": "PASS",
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "RED",
+        "reasons": [],
+        "correlationId": "e18b0884-7332-4fbf-b3b6-2a18a6bc59d1",
+        "caseCode": "C3",
+        "questionCode": null
+      }
+    },
+    {
+      "id": "browser-C4",
+      "status": "PASS",
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "RED",
+        "reasons": [],
+        "correlationId": "43190e60-e45d-4ac2-b0e2-ae5befe3780f",
+        "caseCode": "C4",
+        "questionCode": null
+      }
+    },
+    {
+      "id": "browser-C1",
+      "status": "PASS",
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "RED",
+        "reasons": [],
+        "correlationId": "a5aa306c-c45b-4a7b-bdcf-82b47f8fc09a",
+        "caseCode": "C1",
+        "questionCode": null
+      }
+    },
+    {
+      "id": "browser-Burst",
+      "status": "PASS",
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "RED",
+        "reasons": [
+          "UNUSUAL_TRANSFER_BURST"
+        ],
+        "correlationId": "7d9c4276-ddac-4f7e-8df0-5e5daa2ba012",
+        "caseCode": null,
+        "questionCode": null
+      }
+    },
+    {
+      "id": "browser-responsive",
+      "status": "PASS"
+    },
+    {
+      "id": "browser-customer-staff-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "browser-C2-setup-new-pair",
+      "status": "PASS"
+    },
+    {
+      "id": "browser-C2-question",
+      "status": "PASS"
+    },
+    {
+      "id": "browser-C5-question",
+      "status": "PASS"
+    }
+  ]
+}

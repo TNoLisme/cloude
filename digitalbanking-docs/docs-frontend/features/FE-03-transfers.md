@@ -11,6 +11,8 @@
 | Baseline đã chốt | Nội dung trước phần bổ sung design được người phụ trách FE xác nhận ngày 09/11/2026 |
 | Owner / reviewer | Frontend / Backend, QA |
 
+> **Advisory v4 (09/12/2026): Draft — chờ review.** Phê duyệt baseline trong bảng trên không nghiệm thu Extension/browser/E2E. Đặc tả hiện hành ở mục Advisory phía dưới; [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md|hướng dẫn demo]], [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|checks ngoài E2E]].
+
 ## 1. Mục tiêu và phạm vi
 
 Customer chuyển giữa tài khoản cùng chủ hoặc đến tài khoản khác trong hệ thống. FE thu thập thông tin, review, step-up khi server yêu cầu, gửi đúng intent/key và theo dõi kết quả. Biên nhận thể hiện reference/status/amount/time/correlation, thông báo kết quả theo FR-041/043.
@@ -19,7 +21,7 @@ Customer chuyển giữa tài khoản cùng chủ hoặc đến tài khoản kh�
 
 Yêu cầu tại [[digitalbanking-docs/docs-common/03. SRS.md]], API tại [[digitalbanking-docs/docs-common/07. API contracts.md]] và [[digitalbanking-docs/openapi/digital-banking-v1.yaml]].
 
-FR-013–026/034/038/041/043–046, UC-005–008/014–015, AC-006–014/018/022/025–026/033–034. Contract 07 §5/6/8.3 và [[04-transfer-and-ledger]].
+FR-013–026/034/038/041/043–046, UC-005–008/014–015, AC-006–014/018/022/025–026/033–034. Contract 07 §5/6/8.3 và [[digitalbanking-docs/docs-backend/modules/_overview/04-transfer.md]], [[digitalbanking-docs/docs-backend/modules/_overview/05-ledger.md]].
 
 [[digitalbanking-docs/docs-frontend/standards/03-api-and-data.md#API-IDEM-01 — Transfer intent]], [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md#FE-AUTH-03 — Challenge và step-up dùng chung]], [[digitalbanking-docs/docs-frontend/standards/03-api-and-data.md#API-DATA-01 — Kiểu dữ liệu và định dạng]].
 
@@ -114,11 +116,21 @@ Mô tả 200 replay ở mục 4 phản ánh baseline YAML trước audit. Main 0
 ## 14. FE-03-01-MOCK ngày 21/11/2026
 
 Theo yêu cầu tiếp tục task, preview độc lập `/customer/transfers/new?transferPreview=v2` chỉ làm form và bước kiểm tra. Tài khoản nguồn đọc từ `GET /api/v2/accounts` fixture tổng hợp, chỉ cho chọn account ACTIVE/VND. Destination là accountNumber theo schema 6–20 chữ số; Money phải đúng hai số lẻ và >0 theo FE-03, description tối đa255; không áp min/max cũ. Review hiển thị dữ liệu người dùng nhập và nhãn người nhận **chưa xác minh**. Nút gửi bị khóa; không có POST `/transfers`, key, OTP, 428, result hay recovery mock. GAP-02/08/09 và bản handoff BE v1/v2 còn mở; preview không chứng minh ownership, balance/limit hoặc ledger. [[digitalbanking-docs/docs-frontend/evidence/FE-03-01-MOCK/2026-11-21-fb0db95/run-01.md]].
-# Cập nhật tích hợp M5 — 28/11/2026
+## Cập nhật tích hợp M5 — 28/11/2026
 
 DEC-INT-024 / management/18 là trạng thái mới hơn những ghi chú trước đó về gửi lệnh còn khóa ở v1. Dashboard API v1 đã nối M5TransferPage: own/intra-bank, recipient resolve, GET accounts/limits, review, POST, 428 OTP, same-key continuation/retry, terminal receipt và GAP-09 guard/GET. Mock v2/legacy không đổi phạm vi.
 
 Retry chỉ thủ công tối đa 3 lần/15 phút monotonic; OTP continuation không tính retry lỗi. Không thêm ngưỡng tiền FE; server quyết định eligibility/limit/fraud. Unknown/reload không tạo key mới, không persist PII/key/body/reference/OTP. `202` chỉ phòng vệ, runtime chưa phát. Tiêu chí đóng FE-03-01/02/M5 vẫn cần browser critical flow, invariant và review; không suy API hoặc component pass thành nghiệm thu. Kết quả/lệnh thực tế tại evidence FE-REL-V1-M5/2026-11-28-b368888/run-04.md.
+
+## Advisory trước xác nhận chuyển tiền — scenarios-v4, 09/12/2026
+
+Một request POST /transfer-risk-assessment, includeClassifier=true, X-Advisory-Capability=scenarios-v4, session/CSRF. Contract v4 trả status/warningLevel/reasons/correlationId/caseCode/questionCode; không trả score/model/provider diagnostics. FE chờ tối đa 5000ms; Confirm chuyển tiền độc lập, không streaming rule trước rồi gọi provider sau.
+
+Backend chọn C1–C5/burst làm context, provider SUCCESS quyết định NONE/YELLOW/RED theo ngưỡng DB; điểm thấp bỏ case/câu hỏi/lý do rule. Khi không có điểm hợp lệ, rule fallback có thể warning vàng. FE không tiết lộ SystemOne/timeout/fallback. Không cảnh báo, thiếu lịch sử và không đánh giá được có copy trung tính riêng; feature off không giả đã kiểm. C2/C5 tối đa một câu hỏi nếu final warning giữ case; các case khác không hỏi.
+
+Đổi nguồn/đích/amount/currency/purpose/session hoặc rời review phải loại kết quả cũ. Đáp án chỉ ở component memory; không gửi backend hoặc lưu bền. Quay lại nháp không đổi không hỏi lại. Purpose tùy chọn default UNKNOWN, hiển thị review/receipt/history; purpose khác UNKNOWN được bind vào hash/OTP/idempotency theo API. Không thêm thang điểm rule/ML.
+
+Nguồn nghiệp vụ: [[digitalbanking-docs/docs-common/design/06. transfer-advisory.md|design/06]], [[digitalbanking-docs/docs-common/design/07. transfer-advisory-scenarios-acceptance.md|acceptance]], OpenAPI 1.9.0. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|Run-06]] ghi checks ngoài E2E; [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md|demo guide]] tách API thật và preview. Browser/money-flow E2E và review tích hợp vẫn mở. Các flow 700ms/2.5s/hai POST/RULE_ONLY/v2/v3 nằm trong [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-verification-index.md|chỉ mục lịch sử]], không phải yêu cầu hiện hành.
 
 29/11/2026 — form v1 hướng dẫn định dạng Money tại ô số tiền và báo lỗi sau khi rời ô. FET-04 bao gồm thao tác nhập `20000`, thấy lỗi và nút xem lại khóa, sau đó sửa thành số tiền hợp lệ với hai chữ số thập phân. Evidence M5 `2026-11-29-b368888/run-06.md`.
 
@@ -152,3 +164,16 @@ Thông báo readiness cạnh Tiếp tục giải thích accounts/source/destinat
 ## FE-FND-03-UI-REFRESH — 05/12/2026
 
 Bố cục form một card, box Người nhận read-only tự wrap tên; xóa tên cũ khi edit/abort theo epoch như trước. Stepper, review editor hidden/card centered, challenge/result/unknown đồng bộ visual. Không thay Money, ready, idempotency/key/body/TTL/retry; không đưa số liệu hạn mức trở lại form theo quyết định30/11. Receipt chỉ hiện dữ liệu khớp server reference/status. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].
+## Ghép MVP FE–BE ngày 08/12/2026
+
+Ghép form/review/receipt mới với contract v1.5.0, purpose/advisory draft và panel advisory. Runner chuyển tiền theo blur xác minh người nhận, nút Tiếp tục và Thử lại giao dịch. Kiểm HTTP, key/body, ledger và reload giữ theo hành trình audit. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].
+
+
+## FE-03-01-TRANSFER-UI — bỏ liên kết cuối form, 10/12/2026
+
+Theo yêu cầu chat10/12, bỏ hai link thường trực “Đối chiếu kết quả / tra soát” và “Lịch sử giao dịch” ở cuối M5TransferPage. Import Link không còn dùng đã bỏ. Menu/route lịch sử, recovery có điều kiện khi cần xác định kết quả, guard/cùng-key retry/check/receipt và API giữ nguyên. Không xóa nghiệp vụ tra cứu theo FR023/UC008. [Phiếu chạy](../evidence/FE-03-01-TRANSFER-UI/2026-12-10-8e7429e/run-01.md). Chờ review UI, không đóng task cha.
+
+
+## FE-MONEY-INTEGER-UI — 10/12/2026
+
+Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên VND khi phần lẻ bằng00 (25.000.000 ₫); nếu API có phần lẻ khác0, giữ chính xác phần lẻ, không làm tròn/cắt. Đây là lựa chọn người dùng trả lời trực tiếp trong cùng chat. Ô nhập tiền nhận chữ số nguyên không âm (transfer/limit vẫn phải >0 và đúng trần/policy), placeholder/inputMode numeric; không chấp nhận dấu thập phân/âm/ký pháp khoa học. Helper wholeVndToMoney chuẩn hóa leading zeros, kiểm Money precision và thêm .00 cho request; schema/API/BE không đổi. Các filter URL/API vẫn canonical Money; hydrate input từ giá trị .00 thành số nguyên. Payload review/retry/idempotency dùng body đã canonical, không Number conversion. Formatter formatMoney/formatMinorUnits dùng BigInt, aggregate có thể vượt giới hạn một field Money. [Phiếu chạy](../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md). Chưa review UI cuối hoặc nghiệm thu API thật.

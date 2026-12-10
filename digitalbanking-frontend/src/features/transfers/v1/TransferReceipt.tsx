@@ -75,8 +75,14 @@ export function TransferReceipt({
                 },
                 {
                   key: "created",
-                  label: "Thời điểm tạo",
-                  children: date(result.createdAt),
+                  label: result.completedAt
+                    ? "Thời điểm hoàn tất"
+                    : "Thời điểm tạo",
+                  children: (
+                    <time dateTime={result.completedAt ?? result.createdAt}>
+                      {date(result.completedAt ?? result.createdAt)}
+                    </time>
+                  ),
                 },
               ]
             : []),

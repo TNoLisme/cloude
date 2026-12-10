@@ -106,3 +106,24 @@ Kiểm chứng và phần còn mở tại [run-01](../evidence/FE-04-01-STAFF-LO
 ## FE-FND-03-UI-REFRESH — 05/12/2026
 
 History list chuyển sang native semantic table với time/counterparty+masked account+reference/direction/Money/status, scroll trong region có tên và focus. Filter/page/URL/UTC/query giữ nguyên. Form danh sách không làm lộ PII hoặc thêm endpoint. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].
+
+
+## Điểm vào từ thông tin tài khoản — 10/12/2026
+
+CUST-ACCOUNT bổ sung form Số tài khoản/Khoảng thời gian/Truy vấn theo ảnh người dùng. Submit mở /customer/history với accountId và from/to UTC (từ inclusive, đến exclusive, UTC+07 như HistoryView), không tự điền mốc ngày hoặc thêm export. Kết quả và chi tiết vẫn dùng màn lịch sử hiện có; không thay endpoint/filter contract. [Phiếu UI](../evidence/FE-02-01-ACCOUNT-UI/2026-12-10-8e7429e/run-01.md).
+
+
+## FE-CUSTOMER-UI-REFINE — 10/12/2026
+
+Bộ lọc có icon/header xanh dương, nền nhập xanh nhạt/control trắng. Bỏ asOf khỏi panel danh sách; timestamp giao dịch và API/filter UTC giữ nguyên. Phạm vi bỏ trạng thái đang chờ câu trả lời của người dùng, không tự đổi contract. [Phiếu chạy](../evidence/FE-CUSTOMER-UI-REFINE/2026-12-10-8e7429e/run-01.md). Chờ review UI, không đóng task cha/integration.
+
+
+Bổ sung cùng lượt10/12: đã bỏ ô Trạng thái trong bộ lọc customer v1, là phần chung của cả hai cách hiểu đã hỏi. Không sửa query/schema/status giao dịch; cột kết quả và detail đang giữ nguyên, chờ người dùng chốt nếu muốn bỏ thêm cột. Preview v2 riêng giữ bộ lọc cũ.
+
+
+Chốt cuối trong chat10/12/2026: người dùng chọn “Chỉ bỏ ô Trạng thái trong bộ lọc; giữ trạng thái ở kết quả và chi tiết giao dịch”. Đã thực hiện đúng trên customer v1; câu hỏi phạm vi ở ghi chú trước đã đóng.
+
+
+## FE-MONEY-INTEGER-UI — 10/12/2026
+
+Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên VND khi phần lẻ bằng00 (25.000.000 ₫); nếu API có phần lẻ khác0, giữ chính xác phần lẻ, không làm tròn/cắt. Đây là lựa chọn người dùng trả lời trực tiếp trong cùng chat. Ô nhập tiền nhận chữ số nguyên không âm (transfer/limit vẫn phải >0 và đúng trần/policy), placeholder/inputMode numeric; không chấp nhận dấu thập phân/âm/ký pháp khoa học. Helper wholeVndToMoney chuẩn hóa leading zeros, kiểm Money precision và thêm .00 cho request; schema/API/BE không đổi. Các filter URL/API vẫn canonical Money; hydrate input từ giá trị .00 thành số nguyên. Payload review/retry/idempotency dùng body đã canonical, không Number conversion. Formatter formatMoney/formatMinorUnits dùng BigInt, aggregate có thể vượt giới hạn một field Money. [Phiếu chạy](../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md). Chưa review UI cuối hoặc nghiệm thu API thật.

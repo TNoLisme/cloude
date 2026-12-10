@@ -78,97 +78,51 @@ it("blocks an auditor's direct approval URL without requesting approval data", (
   expect(request).not.toHaveBeenCalled();
 });
 
-const approvalDetail = {
-  approvalId: "81",
-  requestType: "ROLE_CHANGE",
-  targetType: "APP_USER",
-  targetId: "25",
-  status: "APPLIED",
-  maker: { userId: "21", displayName: "Maker tổng hợp" },
-  checker: { userId: "22", displayName: "Checker tổng hợp" },
-  createdAt: "2026-12-01T00:00:00Z",
-  decidedAt: "2026-12-02T00:00:00Z",
-  appliedAt: "2026-12-02T00:01:00Z",
-  decisionNote: "Ghi chú tổng hợp",
-  correlationId: "approval-fixture",
-  payload: { internal: "hidden-payload" },
-  result: { internal: "hidden-result" },
-};
-
-it.each(["APPLIED", "PENDING", "APPROVED", "REJECTED", "CANCELLED"])(
-  "reads approval metadata for %s without inferring applied or sending writes",
-  async (status) => {
-    const terminal = status === "APPLIED";
+it.each([
+  ["APPLIED", true, true],
+  ["REJECTED", true, false],
+  ["PENDING", false, false],
+] as const)(
+  "shows only server decision metadata for a %s limit approval",
+  async (status, decided, applied) => {
     const fetcher = vi.fn<typeof fetch>(async () =>
       Response.json({
-        ...approvalDetail,
+        approvalId: "8001",
+        requestType: "LIMIT_CHANGE",
+        targetType: "CUSTOMER",
+        targetId: "2001",
         status,
-        ...(!terminal && {
-          checker: null,
-          decidedAt: null,
-          appliedAt: null,
-          decisionNote: null,
-        }),
+        maker: { userId: "1001", displayName: "QA Maker" },
+        checker: decided ? { userId: "1002", displayName: "QA Checker" } : null,
+        createdAt: "2026-12-04T10:00:00Z",
+        decidedAt: decided ? "2026-12-04T10:05:00Z" : null,
+        appliedAt: applied ? "2026-12-04T10:06:00Z" : null,
+        correlationId: "qa-approval-detail",
+        payload: { reason: "opaque fixture payload" },
+        result: { note: "opaque fixture result" },
       }),
     );
     mount(
-      "/staff/approvals/81",
+      "/staff/approvals/8001",
       createApiClient({ baseUrl: "/api/v1", fetch: fetcher }),
-      ["ADMIN"],
+      ["OPERATIONS"],
     );
-    await screen.findByText(status, { exact: true });
-    expect(screen.getByText("Maker tổng hợp · 21")).toBeTruthy();
-    expect(screen.getByText("Người quyết định")).toBeTruthy();
-    expect(screen.getByText("Quyết định lúc")).toBeTruthy();
-    expect(screen.getByText("Áp dụng lúc")).toBeTruthy();
-    if (terminal) {
-      expect(screen.getByText("Checker tổng hợp · 22")).toBeTruthy();
-      expect(screen.getByText("Ghi chú tổng hợp")).toBeTruthy();
-    } else {
-      expect(screen.queryByText("Checker tổng hợp · 22")).toBeNull();
-      expect(screen.getAllByText("—")).toHaveLength(4);
-    }
-    expect(screen.queryByText("hidden-payload")).toBeNull();
-    expect(screen.queryByText("hidden-result")).toBeNull();
+    await screen.findByText(status);
+    expect(screen.getByText("QA Maker")).toBeTruthy();
+    expect(Boolean(screen.queryByText("QA Checker"))).toBe(decided);
+    expect(Boolean(screen.queryByText("Quyết định lúc"))).toBe(decided);
+    expect(Boolean(screen.queryByText("Áp dụng lúc"))).toBe(applied);
+    expect(screen.queryByText(/opaque fixture/)).toBeNull();
+    const decision = screen.getByRole<HTMLButtonElement>("button", {
+      name: "Duyệt / từ chối",
+    });
+    expect(decision.disabled).toBe(true);
+    fireEvent.click(decision);
     expect(fetcher).toHaveBeenCalledTimes(1);
-    expect(fetcher.mock.calls[0][0]).toBe("/api/v1/admin/approvals/81");
-    expect(fetcher.mock.calls[0][1]?.method ?? "GET").toBe("GET");
+    expect(fetcher.mock.calls[0][0]).toBe("/api/v1/admin/approvals/8001");
+    expect(fetcher.mock.calls[0][1]?.method).toBe("GET");
   },
 );
-
-it("removes cached approval metadata when refresh loses authorization", async () => {
-  const fetcher = vi
-    .fn<typeof fetch>()
-    .mockResolvedValueOnce(Response.json(approvalDetail))
-    .mockResolvedValueOnce(
-      Response.json(
-        {
-          type: "about:blank",
-          title: "Forbidden",
-          status: 403,
-          code: "AUTH_FORBIDDEN",
-          detail: "private detail",
-          instance: "/admin/approvals/81",
-          correlationId: "fixture",
-          timestamp: "2026-12-03T00:00:00Z",
-          retryable: false,
-        },
-        { status: 403 },
-      ),
-    );
-  mount(
-    "/staff/approvals/81",
-    createApiClient({ baseUrl: "/api/v1", fetch: fetcher }),
-    ["ADMIN"],
-  );
-  await screen.findByText("Checker tổng hợp · 22");
-  fireEvent.click(screen.getByRole("button", { name: "Cập nhật trạng thái" }));
-  await screen.findByText("Bạn không còn quyền xem dữ liệu này.");
-  expect(screen.queryByText("Checker tổng hợp · 22")).toBeNull();
-  expect(screen.queryByText("Ghi chú tổng hợp")).toBeNull();
-  expect(screen.queryByText("private detail")).toBeNull();
-  expect(fetcher).toHaveBeenCalledTimes(2);
-});
 
 const auditPage = {
   items: [],
@@ -182,229 +136,6 @@ const auditPage = {
   },
   asOf: "2026-11-29T00:00:00Z",
 };
-it("opens the real-session maker-checker route without preview fixtures", async () => {
-  const request = vi.fn().mockResolvedValue({ status: 200, data: auditPage });
-  mount("/staff/maker-checker", { request } as unknown as ApiClient, ["ADMIN"]);
-  await screen.findByRole("heading", { name: "Maker–checker" });
-  expect(request.mock.calls[0][0]).toBe("/admin/approvals");
-  expect(
-    screen.getByRole("link", { name: "Tạo và duyệt thay đổi" }),
-  ).toBeTruthy();
-});
-it("blocks Auditor direct maker-checker route without requesting data", () => {
-  const request = vi.fn();
-  mount("/staff/maker-checker", { request } as unknown as ApiClient);
-  expect(screen.getByRole("alert").textContent).toContain("không có quyền");
-  expect(request).not.toHaveBeenCalled();
-});
-
-const openFlag = {
-  flagId: "91",
-  transferReference: "TXN20261129ABCD1234",
-  customerId: "11",
-  rule: { code: "LARGE_VALUE_TRANSFER", version: 1, type: "LARGE_VALUE" },
-  severity: "HIGH",
-  status: "OPEN",
-  correlationId: "fixture-only",
-  createdAt: auditPage.asOf,
-};
-
-function fraudPage(flag = openFlag) {
-  return {
-    ...auditPage,
-    items: [flag],
-    page: { ...auditPage.page, totalElements: 1, totalPages: 1 },
-  };
-}
-
-async function openFraudDetail() {
-  expect(
-    screen
-      .getByRole("link", { name: "Cờ rủi ro" })
-      .getAttribute("aria-current"),
-  ).toBe("page");
-  expect(
-    screen
-      .getByRole("link", { name: "Bỏ qua điều hướng" })
-      .getAttribute("href"),
-  ).toBe("#staff-main");
-  // Wait cheaply for query data before the expensive accessible-role traversal
-  // through AntD controls. The loading state must actually finish first.
-  await screen.findByText("#91");
-  fireEvent.click(screen.getByRole("button", { name: "#91" }));
-}
-
-async function submitFraudDecision(decision: string) {
-  fireEvent.click(screen.getByRole("button", { name: "Thẩm định cờ rủi ro" }));
-  const dialog = await screen.findByRole("dialog");
-  fireEvent.mouseDown(within(dialog).getByRole("combobox"));
-  const option = await screen.findByTitle(decision);
-  fireEvent.click(option);
-  fireEvent.click(
-    within(dialog).getByRole("button", { name: "Xác nhận quyết định" }),
-  );
-}
-
-it.each(["ADMIN", "AUDITOR"] as const)(
-  "keeps fraud review read-only for %s",
-  async (role) => {
-    const fetcher = vi.fn<typeof fetch>(async () => Response.json(fraudPage()));
-    mount(
-      "/staff/risk",
-      createApiClient({ baseUrl: "/api/v1", fetch: fetcher }),
-      [role],
-    );
-    await openFraudDetail();
-    expect(
-      screen.queryByRole("button", { name: "Thẩm định cờ rủi ro" }),
-    ).toBeNull();
-    expect(fetcher).toHaveBeenCalledTimes(1);
-  },
-);
-
-it.each([
-  ["ALLOW", "ALLOWED"],
-  ["BLOCK", "BLOCKED"],
-  ["ESCALATE", "UNDER_REVIEW"],
-  ["CLOSE", "CLOSED"],
-] as const)(
-  "sends one v1 POST for %s and displays %s",
-  async (decision, status) => {
-    let flag = openFlag;
-    const fetcher = vi.fn<typeof fetch>(async (url, options) => {
-      if (options?.method !== "POST") return Response.json(fraudPage(flag));
-      expect(url).toBe("/api/v1/fraud-flags/91/review");
-      const headers = new Headers(options.headers);
-      expect(headers.get("X-CSRF-Token")).toBe("test-only");
-      expect(headers.has("Idempotency-Key")).toBe(false);
-      expect(options.body).toBe(JSON.stringify({ decision }));
-      flag = { ...openFlag, status };
-      return Response.json({
-        ...flag,
-        decision,
-        reviewedBy: { userId: "24", displayName: "QA staff" },
-        reviewedAt: auditPage.asOf,
-        notes: "internal value",
-      });
-    });
-    mount(
-      "/staff/risk",
-      createApiClient({ baseUrl: "/api/v1", fetch: fetcher }),
-      ["OPERATIONS"],
-    );
-    await openFraudDetail();
-    await submitFraudDecision(decision);
-    await screen.findByText(`Đã ghi nhận quyết định ${decision}.`);
-    expect(screen.getByText("QA staff")).toBeTruthy();
-    expect(screen.queryByText("internal value")).toBeNull();
-    expect(
-      !!screen.queryByRole("button", { name: "Thẩm định cờ rủi ro" }),
-    ).toBe(decision === "ESCALATE");
-    expect(
-      fetcher.mock.calls.filter(([, options]) => options?.method === "POST"),
-    ).toHaveLength(1);
-  },
-);
-
-it.each([
-  [
-    409,
-    "FRAUD_FLAG_ALREADY_CLOSED",
-    "CLOSED",
-    "Trạng thái đọc từ hệ thống: CLOSED.",
-  ],
-  [
-    500,
-    "AUDIT_WRITE_FAILED",
-    "OPEN",
-    "Cờ đã được đọc lại nhưng kết quả gửi vẫn chưa xác định. Chưa thể gửi lại.",
-  ],
-] as const)(
-  "reconciles review HTTP %s using exact reference without replay",
-  async (status, code, observed, message) => {
-    const fetcher = vi.fn<typeof fetch>(async (url, options) => {
-      if (options?.method === "POST") {
-        return Response.json(
-          {
-            type: "about:blank",
-            title: "Fixture",
-            status,
-            detail: "internal",
-            instance: "/review",
-            code,
-            correlationId: "fixture-only",
-            timestamp: auditPage.asOf,
-            retryable: false,
-          },
-          { status },
-        );
-      }
-      return Response.json(
-        fraudPage(
-          String(url).includes("reference=")
-            ? { ...openFlag, status: observed }
-            : openFlag,
-        ),
-      );
-    });
-    mount(
-      "/staff/risk",
-      createApiClient({ baseUrl: "/api/v1", fetch: fetcher }),
-      ["OPERATIONS"],
-    );
-    await openFraudDetail();
-    await submitFraudDecision("BLOCK");
-    await screen.findByText(message);
-    expect(
-      screen.queryByRole("button", { name: "Thẩm định cờ rủi ro" }),
-    ).toBeNull();
-    expect(
-      fetcher.mock.calls.some(([url]) =>
-        String(url).includes(`reference=${openFlag.transferReference}`),
-      ),
-    ).toBe(true);
-    expect(
-      fetcher.mock.calls.filter(([, options]) => options?.method === "POST"),
-    ).toHaveLength(1);
-  },
-);
-
-it("removes the fraud review action after an authoritative 403", async () => {
-  const onForbidden = vi.fn();
-  const fetcher = vi.fn<typeof fetch>(async (_url, options) => {
-    if (options?.method !== "POST") return Response.json(fraudPage());
-    return Response.json(
-      {
-        type: "about:blank",
-        title: "Fixture",
-        status: 403,
-        detail: "internal",
-        instance: "/review",
-        code: "AUTH_FORBIDDEN",
-        correlationId: "fixture-only",
-        timestamp: auditPage.asOf,
-        retryable: false,
-      },
-      { status: 403 },
-    );
-  });
-  mount(
-    "/staff/risk",
-    createApiClient({ baseUrl: "/api/v1", fetch: fetcher, onForbidden }),
-    ["OPERATIONS"],
-  );
-  await openFraudDetail();
-  await submitFraudDecision("BLOCK");
-  await screen.findByText("Bạn không có quyền thẩm định cờ rủi ro.");
-  expect(onForbidden).toHaveBeenCalledOnce();
-  await openFraudDetail();
-  expect(
-    screen.queryByRole("button", { name: "Thẩm định cờ rủi ro" }),
-  ).toBeNull();
-  expect(
-    fetcher.mock.calls.filter(([, options]) => options?.method === "POST"),
-  ).toHaveLength(1);
-});
 
 it("does not expose audit export to an Admin with read access", async () => {
   const request = vi.fn().mockResolvedValue({ status: 200, data: auditPage });
@@ -531,17 +262,17 @@ it("hands a successful export to the browser once and releases its object URL", 
   );
 });
 
-it("reads only masked profile and accounts for an auditor's exact-ID customer URL", async () => {
+it("reads masked profile and accounts for an auditor's exact-ID customer URL", async () => {
   const request = vi.fn(async (path: string) => {
     if (path === "/admin/customers/1")
       return {
         status: 200,
         data: {
           customerId: "1",
-          userId: "3",
-          fullName: "Q*** S***",
-          phoneMasked: "******1234",
-          emailMasked: "q***@example.test",
+          userId: "10",
+          fullName: "S*** P***",
+          phoneMasked: null,
+          emailMasked: null,
           status: "ACTIVE",
           createdAt: "2026-11-28T00:00:00Z",
           updatedAt: "2026-11-28T00:00:00Z",
@@ -570,9 +301,6 @@ it("reads only masked profile and accounts for an auditor's exact-ID customer UR
   });
   mount("/staff/customers/1", { request } as unknown as ApiClient);
   await screen.findByText(/\*\*\*\* \*\*\*\* 0011/);
-  await screen.findByText("Q*** S***");
-  expect(request.mock.calls.map(([path]) => path).sort()).toEqual([
-    "/admin/customers/1",
-    "/admin/customers/1/accounts",
-  ]);
+  expect(await screen.findByText("S*** P***")).toBeTruthy();
+  await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
 });

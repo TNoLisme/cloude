@@ -184,6 +184,33 @@ Trong dev mock đã bật, mở `/staff/audit?auditPreview=v2`; bấm “Xem chi
 
 Trong dev mock đã bật, mở `/customer/transfers/new?transferPreview=v2`. Chọn tài khoản nguồn từ fixture, nhập số tài khoản nhận 6–20 chữ số và số tiền dạng `150000.00`, rồi bấm “Xem lại thông tin”. Cảnh báo người nhận chưa xác minh luôn hiển thị và nút Gửi lệnh bị khóa; không có request POST. Có kịch bản tài khoản rỗng/tải chậm/lỗi để xem UI. Đây là form demo, không tạo transfer hoặc xác nhận số dư/hạn mức. [[digitalbanking-docs/docs-frontend/evidence/FE-03-01-MOCK/2026-11-21-fb0db95/run-01.md]].
 
+## FE-REL-V1-AI-ADVISORY — xem cảnh báo v1
+
+Trong `digitalbanking-frontend`, chạy `pnpm dev:mock --port 5174`, mở `/customer/transfers/new?advisoryPreview=v1` trên origin Vite thông báo. Chọn **Số tiền cao, người nhận mới**, **Chưa đủ lịch sử** hoặc **Phản hồi chậm**. Kịch bản chậm trả mock sau 1.200 ms để thấy UI ngừng chờ sau 700 ms. **Xác nhận chuyển tiền** chỉ thay đổi UI bản xem thử và không gọi `POST /transfers`. Bản xem dùng MSW dev, không có route production riêng. [Phiếu run-04](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-04.md)
+
+## FE-REL-V1-AI-ADVISORY — QA API thật
+
+Stack riêng dùng `http://127.0.0.1:5184/login`, Vite API mode proxy Spring `28180`. Chế độ này dùng login/MFA, cookie và PostgreSQL thật với tài khoản tổng hợp. Sau khi đăng nhập `qa-sender`, mở **Chuyển tiền**, chọn nguồn đuôi **0011**, xác minh đích mới **000000000014**, nhập `350000.00` và bấm **Xem lại giao dịch**. Đổi nháp còn `150000.00` để so sánh. Dừng ở màn xem lại để giữ đích này là người nhận mới cho lượt demo tiếp theo. [Phiếu run-06](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-06.md)
+
+Backend QA dùng rule cho advisory. Tên thư mục fixture `build/advisory-llm` được giữ để dùng lại cấu hình và tài khoản QA hiện có. [Phiếu run-06](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-06.md)
+
+Để thao tác bằng trình duyệt, có thể sao chép mật khẩu QA từ file fixture gitignored vào clipboard mà không in ra terminal. Từ thư mục `digitalbanking-backend`, chạy hai phần ở đúng thời điểm sau đây. Ghi đè clipboard sau khi dán OTP.
+
+```powershell
+# Trước khi bấm Đăng nhập. Dán giá trị vừa sao chép vào trường Mật khẩu.
+$qaFixture = ConvertFrom-StringData (Get-Content -Raw -LiteralPath 'build/advisory-llm/local-qa/runtime.env')
+Set-Clipboard -Value $qaFixture.APP_QA_PASSWORD
+
+# Khi màn hình yêu cầu OTP. Dán giá trị mới vào trường Mã OTP.
+$headers = @{ 'X-QA-SMS-Token' = $qaFixture.QA_SMS_TOKEN }
+$messages = Invoke-RestMethod 'http://127.0.0.1:28181/messages?destination=0900000011' -Headers $headers
+$otp = $messages | Where-Object type -eq 'OTP' | Select-Object -First 1 -ExpandProperty otp
+if ($otp) { Set-Clipboard -Value $otp }
+Remove-Variable qaFixture,headers,messages,otp
+```
+
+Chạy `node scripts/qa-advisory-live.mjs` từ `digitalbanking-backend` để kiểm HTTP và seed/replay lịch sử QA bằng khoá idempotency ổn định. Chạy test FE `AuthApiApp.live-advisory.test.tsx` từ FE khi `RUN_LOCAL_ADVISORY_QA=1`, sau khi có dữ liệu seed. Vite và Spring phải là hai instance QA trên các cổng nêu trên.
+
 ## FE-08-01-MOCK — preview quản trị role/privilege
 
 Trong dev mock đã bật, mở `/admin/roles?rolePreview=v2`. Chọn một trong bốn thao tác role/privilege, đổi role hoặc xem đặc quyền CHECKER, nhập lý do và bấm “Kiểm tra yêu cầu”. `4002` là user ID tổng hợp cố định; nút “Tạo yêu cầu” bị khóa. Panel dưới dùng GET `listApprovals` lọc `ROLE_CHANGE` từ MSW, có chọn kịch bản dữ liệu mẫu/rỗng/chậm/lỗi và liên kết sang preview approval chỉ đọc. Không có POST role/approval hoặc fallback BE. Preview độc lập, không chứng minh quyền phiên hay step-up. [[digitalbanking-docs/docs-frontend/evidence/FE-08-01-MOCK/2026-11-21-cd07f27/run-01.md]].
@@ -229,6 +256,8 @@ Nếu hai phiên thẩm định cạnh tranh, kiểm UI đọc lại đúng cờ
 Script [qa-m6-browser.mjs](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/qa-m6-browser.mjs) tái lập JSONL/413 rồi đến Fraud Review trên stack riêng. Cổng, biến môi trường, fixture và cách chạy lại theo [M6 run-04](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-04.md).
 
 ### QA M7 trên artifact production cục bộ
+
+## GO-LIVE security dependencies — 05/12/2026
 
 Dựng project Compose `banking-qa-m7` với BE/SMS/PostgreSQL ở cổng 18090/18091/15439 và origin được phép `http://127.0.0.1:5178`. Build frontend production, đặt `API_PROXY_TARGET=http://127.0.0.1:18090` rồi chạy `vite preview --host 127.0.0.1 --port 5178 --strictPort`. Chạy `qa-api-smoke.py` với `QA_API_BASE` và `QA_SMS_BASE` trỏ đúng project mới để tạo fixture. Truyền `QA_PLAYWRIGHT_MODULE` tới entry ESM của Playwright đã cài và chạy `node qa-m7-browser.mjs` theo [phiếu M7](../evidence/FE-REL-V1-M7/2026-11-29-c1092cc/run-01.md). Mật khẩu QA và token mailbox lấy từ kênh riêng. Script xác nhận review flag và tải CSV, nên mỗi lượt cần fixture disposable còn cờ OPEN và còn quota export.
 
@@ -295,6 +324,32 @@ Từ frontend: `node node_modules/vitest/vitest.mjs run src/features/staff/v1/V1
 Nếu pnpm shim gặp `ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY` và gọi install dù node_modules đã có, có thể chạy trực tiếp công cụ local: `node node_modules/typescript/bin/tsc -b`, `node node_modules/eslint/bin/eslint.js . --max-warnings=0`, `node scripts/check-api.mjs`, `node node_modules/prettier/bin/prettier.cjs --check src scripts vite.config.ts tsconfig.json package.json index.html eslint.config.js`, `node node_modules/vitest/vitest.mjs run --maxWorkers=1 --minWorkers=1`, `node node_modules/vite/bin/vite.js build`. Không tự cài lại hoặc đổi lockfile chỉ để bỏ qua lỗi shim. Sau build, `node scripts/audit-ui-bundle.mjs` đo entry+auth+static JS và lazy features; không thay đo network/CWV. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
 
 
+ws8.23.0 thay8.22.2 trong dải dependency jsdom; pnpm cập nhật lockfile, không thêm ws trực tiếp hoặc override. Native audit toàn graph442 dependency đạt0 advisory; full6 gate282/282 sau bổ sung CCCD (frontend-national-id-01). Production audit trước đó0 được kiểm lại trên bản freeze cuối.
+## QA rule và SystemOne theo DEC-AI-03
+
+Mở http://127.0.0.1:5184/login, dùng qa-sender và fixture mật khẩu/OTP của môi trường local. Chọn tài khoản nguồn đuôi 0011, đích 000000000014, số tiền 350000.00 và mục đích tùy chọn. Review hiện cảnh báo rule trước lượt bổ sung SystemOne. Muốn xem bỏ cảnh báo, sửa amount thành 150000.00, quan sát kết quả rule và lượt SystemOne bổ sung. Chuyển hoàn tất tới đích này khiến nó thành đích quen cho lượt sau. Mục đích của giao dịch đã tạo được xem ở lịch sử/chi tiết.
+
+Stack run-08 dùng advisory-v2-postgres tại 25542, advisory-v2-sms tại 28181 và backend 28180. Config QA vẫn ở build/advisory-llm/local-qa để dùng lại fixture. Key SystemOne lấy từ backend/.env đã gitignore. Tên thư mục là dấu vết của lần thử trước. [Phiếu run-08](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md)
+
+### Truy vết Advisory cho Admin/Staff (`/staff/advisory`)
+
+1. Sau khi `qa-sender` mở màn xem lại giao dịch (hoặc xác nhận một giao dịch và bỏ dở/sửa một nháp khác), đăng xuất và đăng nhập `qa-admin` (OTP từ SMS QA `0900000021` hoặc user admin QA tương ứng).
+2. Mở `/staff/advisory` (menu **Truy vết advisory**, tách biệt với **Cờ rủi ro**).
+3. Lọc theo `assessmentId`, `draftId`, `customerId`, `status`, `classifierStatus`, `evaluationPhase`, `correlationId`, `transferReference` hoặc khoảng thời gian UTC.
+4. Chọn một bản ghi để đối chiếu hai lượt `RULE_ONLY` và `COMBINED` cùng `draftId`, snapshot ngưỡng/policy/model/prompt, mục đích tự khai (`SELF_DECLARED`), thời gian xử lý vs thời điểm đánh giá, lý do kết luận và liên kết giao dịch (nếu nháp đã xác nhận thành công).
+
 ## FE-FND-03-UI-REFRESH — 05/12/2026
 
 Preview UI refresh sau login tại http://127.0.0.1:5191/customer?uiuxPreview=v1 bằng node node_modules/vite/bin/vite.js --mode mock --host 127.0.0.1 --port 5191 --strictPort. Login preview giữ giao diện cũ. Không confirm transfer trên host uiuxPreview vì không có POST handler; dùng suite controller/component cho submit. DEV+explicit mocks, unhandled error không fallback BE. Lệnh/gates/browser blocker ghi trong evidence. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].
+## Ghép MVP FE–BE ngày 08/12/2026
+
+Bản tích hợp dùng OpenAPI 1.5.0 và Flyway V39. CI chạy trên codex/fe-be-v1-integration. Toolchain CI theo .node-version và pnpm10.34.9, lệnh cài pnpm install --frozen-lockfile và gate pnpm check. QA API/browser dùng MSW tắt và stack synthetic riêng. Đổi actor sau logout phải chờ xác nhận 204 từ BE trước khi reload để kiểm thu hồi phiên. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].
+
+
+## Đồng bộ workspace10/12/2026 — integration8e7429eb
+
+C:/project/cloude đã pull fast-forward tới8e7429eb, OpenAPI1.9.0/FlywayV1–V40. Các đoạn version1.5/V39 ở trên là nhật ký mốc trước. Xem [phiếu đồng bộ và bản sao công việc local](../evidence/FE-REL-V1-LOCAL-SYNC/2026-12-10-8e7429eb/run-01.md).
+
+Để test API thật, trong digitalbanking-frontend cài dependency theo frozen lockfile và dùng pnpm dev:api --host localhost; pnpm dev mặc định chạy mode mock. Dùng origin/CORS và API_PROXY_TARGET đúng môi trường được cấp. Rebuild/restart BE/FE đang chạy sau khi cập nhật source. Lượt đồng bộ này giữ .env, không khởi động lại runtime, chạy migration hoặc xác nhận manual test đạt.
+
+Toolchain Windows10/12/2026: đã cài pnpm10.34.9 tại user npm prefix; PowerShell mới dùng pnpm.cmd để gọi CLI. Frozen install đã đạt trên source8e7429eb, xem [phiếu pnpm](../evidence/FE-REL-V1-LOCAL-SYNC/2026-12-10-8e7429eb/run-02-pnpm.md). API_PROXY_TARGET dùng URL http://127.0.0.1:18080 không thêm dấu gạch chéo ngược.

@@ -1,0 +1,117 @@
+{
+  "command": "gradlew.bat test --tests '*Advisory*' --tests '*SystemOne*' --tests '*TransferRiskAssessment*' --tests '*JdbcTransactionHistory*' --tests '*LocalQaSeed*' --tests '*CanonicalMigrationChain*' bootJar --max-workers=2",
+  "totals": {
+    "tests": 123,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3
+  },
+  "suites": [
+    {
+      "file": "TEST-com.simulatedbank.banking.architecture.AuditBoundaryArchTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "TEST-com.simulatedbank.banking.architecture.ModuleBoundaryArchTest.xml",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "TEST-com.simulatedbank.banking.fraud.domain.SystemOneAdvisoryClientTest.xml",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "TEST-com.simulatedbank.banking.fraud.domain.SystemOneDiagnosticsTest.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    {
+      "file": "TEST-com.simulatedbank.banking.fraud.domain.SystemOneSyntheticClientTest.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "file": "TEST-com.simulatedbank.banking.fraud.domain.SystemOneSyntheticContractTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "TEST-com.simulatedbank.banking.migration.CanonicalMigrationChainPostgreSqlIntegrationTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "TEST-com.simulatedbank.banking.transfer.adapter.out.persistence.JdbcTransactionHistoryAdvisoryTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "TEST-com.simulatedbank.banking.transfer.adapter.out.persistence.JdbcTransactionHistoryPostgreSqlIntegrationTest.xml",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "TEST-com.simulatedbank.qafixture.LocalQaSeedPostgreSqlIntegrationTest.xml",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "TEST-com.simulatedbank.transfercandidate.web.SystemOneAdvisoryWiringTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "TEST-com.simulatedbank.transfercandidate.web.TransferAdvisoryConfigurationTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "TEST-com.simulatedbank.transfercandidate.web.TransferRiskAssessmentControllerTest.xml",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "TEST-com.simulatedbank.transfercandidate.web.TransferRiskAssessmentHttpTest.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "TEST-com.simulatedbank.transfercandidate.web.TransferRiskAssessmentTest.xml",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "note": "Counts are from testsuite XML attributes. Per-test names were not retained for this first run; do not infer distinct-case coverage from suite counts."
+}

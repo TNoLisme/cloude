@@ -24,23 +24,34 @@ import { historyItems } from "../../../mocks/history-fixtures";
 import { limitsFixture } from "../../../mocks/limits-fixtures";
 import { V1CustomerDashboard } from "./V1CustomerDashboard";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+});
 
-it.each(["validation/review", "submit/receipt"] as const)(
-  "integrated M5 form: %s",
-  async (scenario) => {
-    localStorage.clear();
-    Object.defineProperty(navigator, "locks", {
-      configurable: true,
-      value: {
-        request: async (
-          _name: string,
-          _options: unknown,
-          callback: (lock: object) => Promise<void>,
-        ) => callback({}),
-      },
-    });
-    const fetcher = vi.fn<typeof fetch>().mockImplementation(async (url) => {
+it.each([
+  "validation/review",
+  "submit/receipt",
+  "submit/receipt-completed",
+] as const)("integrated M5 form: %s", async (scenario) => {
+  vi.stubEnv("VITE_ADVISORY_SCENARIOS", "true");
+  const completedAt =
+    scenario === "submit/receipt-completed" ? "2026-12-05T10:02:00Z" : null;
+  const timeLabel = completedAt ? "Thời điểm hoàn tất" : "Thời điểm tạo";
+  localStorage.clear();
+  Object.defineProperty(navigator, "locks", {
+    configurable: true,
+    value: {
+      request: async (
+        _name: string,
+        _options: unknown,
+        callback: (lock: object) => Promise<void>,
+      ) => callback({}),
+    },
+  });
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockImplementation(async (url, options) => {
       const path = String(url);
       if (path === "/api/v1/accounts") return Response.json(accounts);
       if (path.startsWith("/api/v1/limits"))
@@ -52,6 +63,14 @@ it.each(["validation/review", "submit/receipt"] as const)(
           accountNumberLast4: "0012",
           correlationId: "fixture",
         });
+      if (path === "/api/v1/transfer-risk-assessment")
+        return new Promise((_resolve, reject) => {
+          options?.signal?.addEventListener(
+            "abort",
+            () => reject(new DOMException("Cancelled", "AbortError")),
+            { once: true },
+          );
+        });
       if (path === "/api/v1/transfers")
         return Response.json(
           {
@@ -59,7 +78,11 @@ it.each(["validation/review", "submit/receipt"] as const)(
             status: "COMPLETED",
             amount: "2000.00",
             currency: "VND",
-            sourceAccount: account,
+            sourceAccount: {
+              ...account,
+              accountNumberMasked: "**** **** 3141",
+              accountNumberLast4: "3141",
+            },
             destinationAccount: {
               ...account,
               accountId: "3002",
@@ -67,106 +90,103 @@ it.each(["validation/review", "submit/receipt"] as const)(
               accountNumberLast4: "0012",
             },
             createdAt: account.createdAt,
+            completedAt,
             correlationId: "original-fixture",
           },
-          { status: 201 },
+          { status: 201, headers: { "X-Correlation-ID": "request-fixture" } },
         );
       throw new Error("Unexpected test request");
     });
-    const unmount = mount("/customer/transfers/new", fetcher);
-    try {
-      fireEvent.mouseDown(await screen.findByLabelText("Tài khoản nguồn"));
-      fireEvent.click(
-        await screen.findByText("**** **** 3001 · 25.000.000,00 ₫"),
-      );
-      fireEvent.change(screen.getByLabelText("Số tài khoản người nhận"), {
-        target: { value: "000000000012" },
-      });
-      fireEvent.blur(screen.getByLabelText("Số tài khoản người nhận"));
-      await screen.findByText("Nguyễn Văn An Fixture");
-      const amount = screen.getByLabelText("Số tiền (VND)");
-      let review = screen.getByRole("button", { name: "Tiếp tục" });
-      expect(
-        screen.queryByText(
-          /Hạn mức mỗi giao dịch|còn lại trong ngày|BE kiểm tra/,
-        ),
-      ).toBeNull();
-      if (scenario === "validation/review") {
-        for (const invalid of [
-          "0",
-          "-1",
-          "1e3",
-          "1,000",
-          "999999999999999999",
-        ]) {
-          fireEvent.change(amount, { target: { value: invalid } });
-          fireEvent.blur(amount);
-          expect(amount.getAttribute("aria-invalid")).toBe("true");
-          // Avoid repeated full AntD accessibility traversals in this boundary loop.
-          expect(
-            screen
-              .getByText("Nhập số tiền hợp lệ lớn hơn 0, ví dụ 20000.")
-              .getAttribute("role"),
-          ).toBe("alert");
-          expect((review as HTMLButtonElement).disabled).toBe(true);
-        }
-        fireEvent.change(amount, { target: { value: "99999999999999999" } });
-        await waitFor(() =>
-          expect((review as HTMLButtonElement).disabled).toBe(false),
-        );
-        fireEvent.click(review);
-        expect(document.activeElement?.textContent).toBe("Xem lại giao dịch");
-        expect(screen.getByText("99.999.999.999.999.999,00 ₫")).toBeTruthy();
-        fireEvent.click(screen.getByRole("button", { name: "Sửa thông tin" }));
-        expect(document.activeElement).toBe(amount);
-        review = screen.getByRole("button", { name: "Tiếp tục" });
-        fireEvent.change(amount, { target: { value: "2000.50" } });
-        expect(amount.getAttribute("aria-invalid")).toBe("false");
+  const unmount = mount("/customer/transfers/new", fetcher);
+  try {
+    fireEvent.mouseDown(await screen.findByLabelText("Tài khoản nguồn"));
+    fireEvent.click(await screen.findByText("**** **** 3001 · 25.000.000 ₫"));
+    fireEvent.change(screen.getByLabelText("Số tài khoản người nhận"), {
+      target: { value: "000000000012" },
+    });
+    fireEvent.blur(screen.getByLabelText("Số tài khoản người nhận"));
+    await screen.findByText("Nguyễn Văn An Fixture");
+    const amount = screen.getByLabelText("Số tiền (VND)");
+    let review = screen.getByRole("button", { name: "Tiếp tục" });
+    expect(
+      screen.queryByText(
+        /Hạn mức mỗi giao dịch|còn lại trong ngày|BE kiểm tra/,
+      ),
+    ).toBeNull();
+    if (scenario === "validation/review") {
+      for (const invalid of ["0", "-1", "1e3", "1,000", "999999999999999999"]) {
+        fireEvent.change(amount, { target: { value: invalid } });
+        fireEvent.blur(amount);
+        expect(amount.getAttribute("aria-invalid")).toBe("true");
+        // Avoid repeated full AntD accessibility traversals in this boundary loop.
         expect(
-          fetcher.mock.calls.some(
-            ([url]) => String(url) === "/api/v1/transfers",
-          ),
-        ).toBe(false);
-        return;
+          screen
+            .getByText("Nhập số tiền hợp lệ lớn hơn 0, ví dụ 20000.")
+            .getAttribute("role"),
+        ).toBe("alert");
+        expect((review as HTMLButtonElement).disabled).toBe(true);
       }
-      fireEvent.change(amount, {
-        target: { value: "2000" },
-      });
-      fireEvent.blur(amount);
-      expect((amount as HTMLInputElement).value).toBe("2000");
-      expect(amount.getAttribute("aria-invalid")).toBe("false");
+      fireEvent.change(amount, { target: { value: "99999999999999999" } });
       await waitFor(() =>
         expect((review as HTMLButtonElement).disabled).toBe(false),
       );
       fireEvent.click(review);
-      const confirm = screen.getByRole("button", {
-        name: "Xác nhận chuyển tiền",
-      });
-      fireEvent.click(confirm);
-      fireEvent.click(confirm);
-      expect(await screen.findByText("Chuyển tiền thành công")).toBeTruthy();
-      expect(document.activeElement?.textContent).toBe(
-        "Chuyển tiền thành công",
-      );
-      const posts = fetcher.mock.calls.filter(
-        ([url]) => String(url) === "/api/v1/transfers",
-      );
-      expect(posts).toHaveLength(1);
-      expect(JSON.parse(String(posts[0][1]?.body)).amount).toBe("2000.00");
+      expect(document.activeElement?.textContent).toBe("Xem lại giao dịch");
+      expect(screen.getByText("99.999.999.999.999.999 ₫")).toBeTruthy();
+      fireEvent.click(screen.getByRole("button", { name: "Sửa thông tin" }));
+      expect(document.activeElement).toBe(amount);
+      review = screen.getByRole("button", { name: "Tiếp tục" });
+      fireEvent.change(amount, { target: { value: "2000.50" } });
+      expect(amount.getAttribute("aria-invalid")).toBe("true");
+      expect((review as HTMLButtonElement).disabled).toBe(true);
       expect(
-        new Headers(posts[0][1]?.headers).get("Idempotency-Key"),
-      ).toBeTruthy();
-      expect(new Headers(posts[0][1]?.headers).get("X-CSRF-Token")).toBe(
-        authFixture().session.csrfToken,
-      );
-      expect(localStorage.getItem("db.transfer-review-required.v1")).toBeNull();
-    } finally {
-      unmount();
-      Reflect.deleteProperty(navigator, "locks");
-      localStorage.clear();
+        fetcher.mock.calls.some(([url]) => String(url) === "/api/v1/transfers"),
+      ).toBe(false);
+      return;
     }
-  },
-);
+    fireEvent.change(amount, {
+      target: { value: "2000" },
+    });
+    fireEvent.blur(amount);
+    expect((amount as HTMLInputElement).value).toBe("2000");
+    expect(amount.getAttribute("aria-invalid")).toBe("false");
+    await waitFor(() =>
+      expect((review as HTMLButtonElement).disabled).toBe(false),
+    );
+    fireEvent.click(review);
+    const advisory = fetcher.mock.calls.find(
+      ([url]) => String(url) === "/api/v1/transfer-risk-assessment",
+    );
+    expect(advisory?.[1]?.signal?.aborted).toBe(false);
+    const confirm = screen.getByRole("button", {
+      name: "Xác nhận chuyển tiền",
+    });
+    fireEvent.click(confirm);
+    fireEvent.click(confirm);
+    expect(await screen.findByText("Chuyển tiền thành công")).toBeTruthy();
+    expect(advisory?.[1]?.signal?.aborted).toBe(true);
+    const timestamp = screen.getByText(new RegExp(timeLabel));
+    expect(
+      timestamp.closest("tr")?.querySelector("time")?.getAttribute("datetime"),
+    ).toBe(completedAt ?? account.createdAt);
+    const posts = fetcher.mock.calls.filter(
+      ([url]) => String(url) === "/api/v1/transfers",
+    );
+    expect(posts).toHaveLength(1);
+    expect(JSON.parse(String(posts[0][1]?.body)).amount).toBe("2000.00");
+    expect(
+      new Headers(posts[0][1]?.headers).get("Idempotency-Key"),
+    ).toBeTruthy();
+    expect(new Headers(posts[0][1]?.headers).get("X-CSRF-Token")).toBe(
+      authFixture().session.csrfToken,
+    );
+    expect(localStorage.getItem("db.transfer-review-required.v1")).toBeNull();
+  } finally {
+    unmount();
+    Reflect.deleteProperty(navigator, "locks");
+    localStorage.clear();
+  }
+});
 
 it("opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation", async () => {
   const fetcher = vi.fn<typeof fetch>().mockImplementation(async (url) =>
@@ -252,6 +272,8 @@ it("opens approved M3 history and limits screens through v1 reads", async () => 
   });
   const unmount = mount("/customer/history", fetcher);
   expect(await screen.findByText("Giao dịch của tôi")).toBeTruthy();
+  expect(screen.queryByRole("combobox", { name: "Trạng thái" })).toBeNull();
+  expect(screen.queryByText(/^Cập nhật:/)).toBeNull();
   expect(
     screen
       .getByRole("link", { name: "Lịch sử giao dịch" })
@@ -270,7 +292,7 @@ it("opens approved M3 history and limits screens through v1 reads", async () => 
   unmount();
 });
 
-it("reads masked v1 accounts, opens detail without inventing owner name, and reads profile", async () => {
+it("reads masked v1 accounts, opens account overview, and reads profile", async () => {
   const fetcher = vi.fn<typeof fetch>().mockImplementation(async (url) => {
     if (url === "/api/v1/accounts") return Response.json(accounts);
     if (String(url).startsWith("/api/v1/limits?"))
@@ -303,13 +325,13 @@ it("reads masked v1 accounts, opens detail without inventing owner name, and rea
   );
   expect(screen.queryByText("Đang hoạt động")).toBeNull();
   expect(screen.queryByText(/^Cập nhật:/)).toBeNull();
-  expect(await screen.findByText("17.500.000,00 ₫")).toBeTruthy();
+  expect(await screen.findByText("17.500.000 ₫")).toBeTruthy();
   expect(screen.getByLabelText("Số dư đang được che")).toBeTruthy();
-  expect(screen.queryByText("25.000.000,00 ₫")).toBeNull();
+  expect(screen.queryByText("25.000.000 ₫")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Hiện số dư" }));
-  expect(screen.getByText("25.000.000,00 ₫")).toBeTruthy();
+  expect(screen.getByText("25.000.000 ₫")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Ẩn số dư" }));
-  expect(screen.queryByText("25.000.000,00 ₫")).toBeNull();
+  expect(screen.queryByText("25.000.000 ₫")).toBeNull();
   expect(await screen.findByText("Nguyễn Thị B")).toBeTruthy();
   fireEvent.click(
     screen.getByRole("button", { name: "Xem 5 giao dịch nhận tiền gần nhất" }),
@@ -321,12 +343,26 @@ it("reads masked v1 accounts, opens detail without inventing owner name, and rea
   fireEvent.click(
     screen.getByRole("button", { name: /\*\*\*\* \*\*\*\* 3001/ }),
   );
-  expect(await screen.findByText("Mã khách hàng")).toBeTruthy();
-  expect(screen.getByText("2001")).toBeTruthy();
+  expect(await screen.findByText("1 tài khoản")).toBeTruthy();
+  for (const label of [
+    "Mã khách hàng",
+    "Ngày mở",
+    "Cập nhật",
+    "Trạng thái",
+    "Tải về",
+    "PDF",
+  ])
+    expect(screen.queryByText(label)).toBeNull();
+  expect(
+    screen.getByRole("heading", { name: "Truy vấn lịch sử giao dịch" }),
+  ).toBeTruthy();
   expect(screen.queryByText("Chủ tài khoản")).toBeNull();
   fireEvent.click(screen.getByRole("link", { name: "Hồ sơ của tôi" }));
   expect(await screen.findByText("*******123")).toBeTruthy();
   expect(screen.getByText("n***@example.test")).toBeTruthy();
+  expect(screen.queryByText("Ngày tham gia")).toBeNull();
+  expect(screen.queryByText("Trạng thái")).toBeNull();
+  expect(await screen.findByText("**** **** 3001")).toBeTruthy();
   expect(
     fetcher.mock.calls
       .map(([url]) => url)
@@ -335,7 +371,9 @@ it("reads masked v1 accounts, opens detail without inventing owner name, and rea
     "/api/v1/accounts",
     "/api/v1/limits?accountId=3001",
     "/api/v1/accounts/3001",
+    "/api/v1/accounts",
     "/api/v1/customers/me",
+    "/api/v1/accounts",
   ]);
   unmount();
 });

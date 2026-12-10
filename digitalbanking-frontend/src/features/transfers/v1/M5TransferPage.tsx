@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
 import { Alert, Button, Descriptions, Form, Input, Select } from "antd";
 import { Heading, Panel, date } from "../../../components/shared";
-import { formatMoney } from "../../../shared/lib/money";
+import { formatMoney, wholeVndToMoney } from "../../../shared/lib/money";
 import styles from "./TransferForm.module.css";
 import type { createV1CustomerReadApi } from "../../accounts/v1/customer-read-api";
 import type { createV1LimitsReadApi } from "../../limits/v1/limits-read-api";
@@ -15,6 +14,11 @@ import {
   type TransferInput,
 } from "./transfer-api";
 import { createTransferController } from "./transfer-controller";
+import {
+  PreTransferAdvisoryPanel,
+  type AdvisoryMemory,
+} from "./PreTransferAdvisoryPanel";
+import { purposeLabels, type TransferPurpose } from "./transfer-purpose";
 import { transferRecovery } from "./transfer-recovery";
 import { TransferReceipt } from "./TransferReceipt";
 import { Icon } from "../../../components/icons";
@@ -75,7 +79,10 @@ export function M5TransferPage({
   const [amount, setAmount] = useState("");
   const [amountTouched, setAmountTouched] = useState(false);
   const [description, setDescription] = useState("");
+  const [purposeCategory, setPurposeCategory] =
+    useState<TransferPurpose>("UNKNOWN");
   const [review, setReview] = useState<TransferInput>();
+  const advisoryMemory = useRef<AdvisoryMemory | undefined>(undefined);
   const [otp, setOtp] = useState("");
   const accounts = useQuery({
     queryKey: ["v1", userId, "transfer-accounts"],
@@ -94,9 +101,7 @@ export function M5TransferPage({
     ) ?? [];
   const editing = state.phase === "idle" && !review;
   // Keep the user's input separate from the exact Money string sent to the API.
-  const apiAmount = /^[0-9]+$/.test(amount)
-    ? `${amount.replace(/^0+(?=\d)/, "")}.00`
-    : amount;
+  const apiAmount = wholeVndToMoney(amount) ?? "";
   const amountInvalid =
     amountTouched && !transferAmountSchema.safeParse(apiAmount).success;
   const parsed = transferInputSchema.safeParse({
@@ -107,6 +112,7 @@ export function M5TransferPage({
     amount: apiAmount,
     currency: "VND",
     description: description.trim(),
+    ...(purposeCategory === "UNKNOWN" ? {} : { purposeCategory }),
   });
   const ready =
     parsed.success &&
@@ -184,7 +190,7 @@ export function M5TransferPage({
           <Input
             id="transfer-amount"
             aria-required="true"
-            inputMode="decimal"
+            inputMode="numeric"
             suffix="VND"
             placeholder="20000"
             aria-describedby={
@@ -197,6 +203,21 @@ export function M5TransferPage({
             onChange={(event) => setAmount(event.target.value)}
           />
         </Form.Item>
+      </div>
+      <div className={styles.field}>
+        <label htmlFor="transfer-purpose">
+          Mục đích chuyển tiền (tùy chọn)
+        </label>
+        <Select
+          id="transfer-purpose"
+          value={purposeCategory}
+          disabled={!editing}
+          onChange={setPurposeCategory}
+          options={Object.entries(purposeLabels).map(([value, label]) => ({
+            value,
+            label,
+          }))}
+        />
       </div>
       <div className={styles.field}>
         <label htmlFor="transfer-description">Nội dung</label>
@@ -227,7 +248,11 @@ export function M5TransferPage({
             disabled={!ready}
             aria-describedby="transfer-readiness"
             onClick={() => {
-              if (parsed.success && ready) setReview(parsed.data);
+              if (parsed.success && ready)
+                setReview({
+                  ...parsed.data,
+                  advisoryDraftId: crypto.randomUUID(),
+                });
             }}
           >
             Tiếp tục
@@ -393,13 +418,28 @@ export function M5TransferPage({
                     },
                   ]}
                 />
+                <p>
+                  Mục đích chuyển tiền:{" "}
+                  {purposeLabels[review.purposeCategory ?? "UNKNOWN"]}
+                </p>
+                {import.meta.env.VITE_ADVISORY_SCENARIOS === "true" && (
+                  <PreTransferAdvisoryPanel
+                    client={reader.client}
+                    csrfToken={csrfToken}
+                    draft={review}
+                    memory={advisoryMemory}
+                  />
+                )}
                 <div className={styles.reviewActions}>
                   <Button onClick={() => setReview(undefined)}>
                     Sửa thông tin
                   </Button>
                   <Button
                     type="primary"
-                    onClick={() => controller.start(review)}
+                    onClick={() => {
+                      advisoryMemory.current = undefined;
+                      controller.start(review);
+                    }}
                   >
                     Xác nhận chuyển tiền
                   </Button>
@@ -521,12 +561,6 @@ export function M5TransferPage({
           Về form chuyển tiền
         </Button>
       )}
-      <p>
-        <Link to="/customer/transfers/recovery">
-          Đối chiếu kết quả / tra soát
-        </Link>{" "}
-        · <Link to="/customer/history">Lịch sử giao dịch</Link>
-      </p>
     </div>
   );
 }

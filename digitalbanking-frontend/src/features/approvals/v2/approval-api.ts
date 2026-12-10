@@ -72,7 +72,11 @@ function createApprovalReader<S, D>(
       filters: {
         page: number;
         size?: number;
-        requestType?: "LIMIT_CHANGE" | "ROLE_CHANGE";
+        requestType?: S extends {
+          requestType: infer RequestType extends string;
+        }
+          ? RequestType
+          : never;
         status?: z.infer<typeof summary>["status"];
       },
       signal: AbortSignal,

@@ -43,3 +43,13 @@ Loading/empty/error và thử lại; toolbar dev/test chọn default/empty/slow/
 19/11/2026: demo mock tại [[digitalbanking-docs/docs-frontend/evidence/FE-05-01-MOCK/2026-11-19-b9ba604/run-01.md]]. Thiết kế cuối chờ vòng review UI sau các task demo.
 
 30/11/2026 — phụ đề đổi thành “Hạn mức chuyển tiền của bạn.”, bỏ cách mô tả “theo dữ liệu trả về”. Việc ẩn số hạn mức của yêu cầu sửa form chuyển tiền được áp dụng tại form; màn Hạn mức riêng tiếp tục phục vụ chức năng đã có. [Phiếu chỉnh UI/copy](../../evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-01.md).
+
+
+## FE-CUSTOMER-UI-REFINE — 10/12/2026
+
+Toolbar tài khoản nền xanh xám; hai box ngang bằng nhau trên desktop: Hạn mức hiệu lực bên trái và Cấu hình hạn mức bên phải. Xếp dọc dưới900px để nội dung đọc được. Card hiệu lực bỏ Ngày sử dụng/Cập nhật, hai giá trị mỗi giao dịch/còn lại được nhấn bằng chữ lớn nền xanh rất nhạt. Cấu hình giữ toàn bộ CUSTOMER/ACCOUNT items, dùng article/h3 trong cùng card phải; không bỏ thông tin cấu hình khi có nhiều items. Query/null/error/404 account/fallback và currency/Money giữ nguyên. Không hứa tất cả items luôn vừa viewport khi server trả nhiều cấu hình. Source LimitsView.tsx + module CSS, nền8e7429e chưa commit. [Run-01](../../evidence/FE-CUSTOMER-UI-REFINE/2026-12-10-8e7429e/run-01.md).
+
+
+## FE-MONEY-INTEGER-UI — 10/12/2026
+
+Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên VND khi phần lẻ bằng00 (25.000.000 ₫); nếu API có phần lẻ khác0, giữ chính xác phần lẻ, không làm tròn/cắt. Đây là lựa chọn người dùng trả lời trực tiếp trong cùng chat. Ô nhập tiền nhận chữ số nguyên không âm (transfer/limit vẫn phải >0 và đúng trần/policy), placeholder/inputMode numeric; không chấp nhận dấu thập phân/âm/ký pháp khoa học. Helper wholeVndToMoney chuẩn hóa leading zeros, kiểm Money precision và thêm .00 cho request; schema/API/BE không đổi. Các filter URL/API vẫn canonical Money; hydrate input từ giá trị .00 thành số nguyên. Payload review/retry/idempotency dùng body đã canonical, không Number conversion. Formatter formatMoney/formatMinorUnits dùng BigInt, aggregate có thể vượt giới hạn một field Money. [Phiếu chạy](../../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md). Chưa review UI cuối hoặc nghiệm thu API thật.

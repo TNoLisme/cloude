@@ -97,3 +97,6 @@ Host v1 nạp customer/staff theo role bằng lazy import, hiển thị loading 
 ## FE-FND-03-UI-REFRESH — 05/12/2026
 
 PasscodeWorkspace dùng SecurityWorkspaceShell theo user/capability hiện có; PasscodeSettings đưa thiết bị trước setup, setup+lưu ý2cột desktop/1cột mobile. Bỏ câu phụ thuộc quyền/trạng thái trong lưu ý, giữ câu cảnh báo hậu quả reset, canManage/busy/OTP/TTL/retry/secret clearing. Login và login OTP không nằm trong BankingAppearance, chưa redesign. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.
+## Ghép MVP FE–BE ngày 08/12/2026
+
+Host authenticated dùng Banking Essential và DeviceWorkspace. Staff giữ /staff/roles và /staff/advisory sau bootstrap, có lối vào maintenance và quản lý thiết bị. Quyền được kiểm lại tại workspace và API. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].

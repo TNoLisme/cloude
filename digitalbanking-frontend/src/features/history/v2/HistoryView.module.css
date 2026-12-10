@@ -1,3 +1,39 @@
+.filterBox {
+  border: 1px solid #cbdcf0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #edf4fd;
+  margin-bottom: 24px;
+}
+.filterHeader {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 20px 24px;
+  color: #fff;
+  background: linear-gradient(115deg, #1e4f89, #286eb0);
+}
+.filterHeader > span {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff40;
+  background: #ffffff14;
+  border-radius: 12px;
+  font-size: 23px;
+  flex-shrink: 0;
+}
+.filterHeader h2 {
+  color: #fff;
+  font-size: 19px;
+  margin: 0;
+}
+.filterHeader p {
+  color: #e0edff;
+  font-size: 13px;
+  margin: 5px 0 0;
+}
 .filters {
   display: grid;
   grid-template-columns:
@@ -6,14 +42,13 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-bottom: var(--space-5);
+  margin-bottom: 0;
   padding: 24px;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  background: white;
+  background: #edf4fd;
 }
 .filters label {
   font-weight: 600;
+  color: #264b74;
 }
 .filters input,
 .filters select {
@@ -21,7 +56,7 @@
   border: 1px solid #8294a8;
   border-radius: 10px;
   padding: 10px 12px;
-  background: var(--color-surface);
+  background: #fff;
   color: var(--color-text);
 }
 .filters [role="alert"] {

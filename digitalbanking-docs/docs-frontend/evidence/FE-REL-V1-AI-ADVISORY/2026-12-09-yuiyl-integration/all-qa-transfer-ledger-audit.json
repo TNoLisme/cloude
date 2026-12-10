@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "query": "READ ONLY, QA-only descriptions and exact native draft",
+  "rows": [
+    {
+      "reference_no": "TXN7071174602QKU2TF4VYE",
+      "status": "COMPLETED",
+      "amount": 1000000,
+      "ledger_count": 2,
+      "ledger_net": 0,
+      "audit_count": 2
+    },
+    {
+      "reference_no": "TXN13057566AKDPD9E0KKSB",
+      "status": "COMPLETED",
+      "amount": 10000001,
+      "ledger_count": 2,
+      "ledger_net": 0,
+      "audit_count": 2
+    },
+    {
+      "reference_no": "TXN58921582ZH8C9ALEHYKA",
+      "status": "COMPLETED",
+      "amount": 100000,
+      "ledger_count": 2,
+      "ledger_net": 0,
+      "audit_count": 2
+    },
+    {
+      "reference_no": "TXN60529187XZNLFXKOWCE5",
+      "status": "COMPLETED",
+      "amount": 100000,
+      "ledger_count": 2,
+      "ledger_net": 0,
+      "audit_count": 2
+    }
+  ]
+}

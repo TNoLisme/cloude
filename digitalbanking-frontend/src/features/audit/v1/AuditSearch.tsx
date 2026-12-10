@@ -1,4 +1,11 @@
-import { useState } from "react";
+import {
+  FilterOutlined,
+  AuditOutlined,
+  UnorderedListOutlined,
+} from "@ant-design/icons";
+import { isTransferReference } from "../../transfers/v1/transfer-status-api";
+import { formatMoney } from "../../../shared/lib/money";
+import { useEffect, useMemo, useState } from "react";
 import { Alert, Button, Descriptions, Spin } from "antd";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -10,6 +17,7 @@ import { Heading, Panel, date } from "../../../components/shared";
 import {
   auditApi,
   auditFilterSchema,
+  auditFilterQuery,
   outcomes,
   type AuditSearchFilters,
 } from "./audit-search-api";
@@ -71,10 +79,43 @@ export function AuditRead({
   const location = useLocation();
   const navigate = useNavigate();
   const auditId = location.pathname.match(/^\/staff\/audit\/([^/]+)$/)?.[1];
+  const searchState = useMemo(() => {
+    const query = new URLSearchParams(location.search);
+    const parsed = auditFilterSchema.safeParse(Object.fromEntries(query));
+    const page = Number(query.get("page") ?? "0");
+    const size = Number(query.get("size") ?? "20");
+    return {
+      filters: parsed.success ? parsed.data : {},
+      page,
+      size,
+      valid:
+        parsed.success &&
+        Number.isInteger(page) &&
+        page >= 0 &&
+        Number.isInteger(size) &&
+        size >= 1 &&
+        size <= 100,
+    };
+  }, [location.search]);
+  const { filters, page, size } = searchState;
   const [draft, setDraft] = useState(empty);
-  const [filters, setFilters] = useState<AuditSearchFilters>({});
-  const [page, setPage] = useState(0);
-  const [size, setSize] = useState(20);
+  useEffect(() => {
+    const next = { ...empty, ...searchState.filters };
+    for (const key of ["from", "to"] as const) {
+      if (next[key]) next[key] = new Date(next[key]).toISOString().slice(0, 16);
+    }
+    setDraft(next);
+  }, [searchState]);
+  function applyFilters(
+    next: AuditSearchFilters,
+    nextPage = 0,
+    nextSize = size,
+  ) {
+    const query = auditFilterQuery(next);
+    query.set("page", String(nextPage));
+    query.set("size", String(nextSize));
+    void navigate("/staff/audit?" + query.toString());
+  }
   const [invalid, setInvalid] = useState(false);
   const scope = [
     "staff-v1",
@@ -87,7 +128,7 @@ export function AuditRead({
     queryKey: [...scope, filters, page, size],
     queryFn: ({ signal }) =>
       auditApi.search(client, { ...filters, page, size }, signal),
-    enabled: !auditId && !ending,
+    enabled: !auditId && !ending && searchState.valid,
     ...options,
   });
   const detail = useQuery({
@@ -141,7 +182,7 @@ export function AuditRead({
               {result.items.map((item) => (
                 <Link
                   key={item.auditId}
-                  to={`/staff/audit/${item.auditId}`}
+                  to={`/staff/audit/${item.auditId}${location.search}`}
                   aria-current={auditId === item.auditId ? "page" : undefined}
                 >
                   #{item.auditId} · {item.action}
@@ -149,8 +190,10 @@ export function AuditRead({
               ))}
             </aside>
           ) : null}
-          <Panel title="Chi tiết">
-            <Button onClick={() => void navigate("/staff/audit")}>
+          <Panel icon={<AuditOutlined aria-hidden="true" />} title="Chi tiết">
+            <Button
+              onClick={() => void navigate("/staff/audit" + location.search)}
+            >
               Về danh sách
             </Button>
             {!isApiId(auditId) && (
@@ -168,6 +211,24 @@ export function AuditRead({
                 column={1}
                 items={[
                   { key: "id", label: "Audit ID", children: record.auditId },
+                  ...(record.amount
+                    ? [
+                        {
+                          key: "amount",
+                          label: "Số tiền",
+                          children: formatMoney(record.amount),
+                        },
+                      ]
+                    : []),
+                  ...(record.afterState?.reasonCode
+                    ? [
+                        {
+                          key: "reason",
+                          label: "Mã lý do",
+                          children: record.afterState.reasonCode,
+                        },
+                      ]
+                    : []),
                   {
                     key: "occurred",
                     label: "Thời gian",
@@ -191,7 +252,15 @@ export function AuditRead({
                   {
                     key: "entity",
                     label: "Đối tượng",
-                    children: `${record.entity.type} · ${record.entity.id}`,
+                    children:
+                      record.entity.type === "TRANSFER" &&
+                      isTransferReference(record.entity.id) ? (
+                        <Link to={`/staff/transactions/${record.entity.id}`}>
+                          {record.entity.id}
+                        </Link>
+                      ) : (
+                        `${record.entity.type} · ${record.entity.id}`
+                      ),
                   },
                   {
                     key: "outcome",
@@ -230,15 +299,14 @@ export function AuditRead({
         </div>
       ) : (
         <>
-          <Panel title="Bộ lọc">
+          <Panel icon={<FilterOutlined aria-hidden="true" />} title="Bộ lọc">
             <form
               className={styles.filters}
               onSubmit={(event) => {
                 event.preventDefault();
                 if (ending) return;
                 try {
-                  setFilters(parseAuditDraft(draft));
-                  setPage(0);
+                  applyFilters(parseAuditDraft(draft));
                   setInvalid(false);
                 } catch {
                   setInvalid(true);
@@ -300,7 +368,7 @@ export function AuditRead({
                   onChange={(e) => setDraft({ ...draft, to: e.target.value })}
                 />
               </label>
-              {invalid && (
+              {(invalid || !searchState.valid) && (
                 <Alert
                   role="alert"
                   type="warning"
@@ -314,8 +382,7 @@ export function AuditRead({
                 disabled={ending}
                 onClick={() => {
                   setDraft(empty);
-                  setFilters({});
-                  setPage(0);
+                  applyFilters({});
                   setInvalid(false);
                 }}
               >
@@ -330,7 +397,10 @@ export function AuditRead({
               />
             )}
           </Panel>
-          <Panel title="Danh sách">
+          <Panel
+            icon={<UnorderedListOutlined aria-hidden="true" />}
+            title="Danh sách"
+          >
             {list.isFetching && <Spin />}
             {list.isError && problem(list.error, () => void list.refetch())}
             {result && (
@@ -356,7 +426,9 @@ export function AuditRead({
                         {result.items.map((item) => (
                           <tr key={item.auditId}>
                             <td>
-                              <Link to={`/staff/audit/${item.auditId}`}>
+                              <Link
+                                to={`/staff/audit/${item.auditId}${location.search}`}
+                              >
                                 #{item.auditId}
                               </Link>
                               <small>{date(item.occurredAt)}</small>
@@ -398,8 +470,7 @@ export function AuditRead({
                 <select
                   value={size}
                   onChange={(e) => {
-                    setSize(Number(e.target.value));
-                    setPage(0);
+                    applyFilters(filters, 0, Number(e.target.value));
                   }}
                 >
                   <option>20</option>
@@ -410,7 +481,7 @@ export function AuditRead({
               <span>Trang {page + 1}</span>
               <Button
                 disabled={ending || list.isFetching || !page}
-                onClick={() => setPage(page - 1)}
+                onClick={() => applyFilters(filters, page - 1)}
               >
                 Trước
               </Button>
@@ -418,7 +489,7 @@ export function AuditRead({
                 disabled={
                   ending || list.isFetching || !result || result.page.last
                 }
-                onClick={() => setPage(page + 1)}
+                onClick={() => applyFilters(filters, page + 1)}
               >
                 Sau
               </Button>

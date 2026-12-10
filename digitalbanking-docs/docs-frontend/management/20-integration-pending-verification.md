@@ -17,3 +17,13 @@ Review revision và xác nhận merge `main` là mốc riêng. Các lỗi, phầ
 ### Passcode / full regression30/11/2026
 
 Chạy `gradlew.bat check` trong lượt triển khai passcode:2446 tests,78 failures, lưu snapshot thật. Đã sửa và kiểm lại nhóm Identity/migration/MVC isolation bị ảnh hưởng:745 tests đạt, không coi là full repo đạt. 49 failures thuộc8 suites từ snapshot cũ chưa sửa/retest (Admin/Transfer/Notification/readiness/TransferBoundary), phân loại và đầu việc tại [regression open items](../evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/regression-open-items.md). Không thay nghiệm thu M7 hoặc quyền nghiệp vụ để làm xanh test. Passcode browser credential lifecycle cũng còn mở; nguồn thực hiện và handoff BE/Security theo [result](../evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/result.md).
+
+## Lịch sử kiểm chứng trên nhánh audit-E2E
+
+Các mục dưới đây ghi kết quả lịch sử của từng revision trên audit-E2E. Phạm vi FE của bản tích hợp lấy theo bản đã công bố trên nhánh frontend.
+
+### GO-LIVE final — frozen application f06c50a
+
+Gate kỹ thuật ngoài cloud/AI đạt trên frozen application f06c50a: backend2520/2520,line coverage90.35%/branch72.88%;frontend6gate286/286;16/16original journeys;FIDO/default/hold15checks,CCCD/Account9checks;axe15states0violations,native200%/keyboard/focus với bounds và stable CDP surfaces;slow Notification50SENT/0FAILED;recovery full+precommit,HTTPS/DR và20RPS600s+mixed/reconciliation đạt. All/prod FE audit0,127JAR libs0OSV advisory. Các Should hoãn chỉ theo DEC-GOLIVE-006; không giảm Must.
+
+Kết quả hiện hành: [digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/run.md](../../integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/run.md). Đây là kết luận kỹ thuật Single-bank/Core Simulated/synthetic, không human sign-off, cloud/AI acceptance hoặc actual deployment. Các báo cáo NO-GO/Blocked cũ giữ nguyên theo revision và được thay bằng matrix/evidence mới trong phạm vi đã xử lý.

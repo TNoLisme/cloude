@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "date": "2026-12-10T04:49:37.196Z",
+  "mode": "MSW synthetic",
+  "viewport": 1440,
+  "checks": [
+    "recipient form renders",
+    "no permanent recovery/history links in main",
+    "history remains in navigation"
+  ]
+}

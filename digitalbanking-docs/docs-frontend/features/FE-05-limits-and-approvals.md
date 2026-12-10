@@ -100,3 +100,21 @@ Chốt tiếp 03/12/2026: người điều hành đồng ý cả 5 phương án 
 P2 ngày 03/12/2026: v1 detail đã bổ sung checker/decidedAt/appliedAt/decisionNote và nút GET cập nhật trạng thái; dữ liệu null/missing không suy diễn. Mutation chưa mở: [readiness và câu hỏi P2](../management/22-p2-maker-checker-readiness.md), [evidence](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-01.md). Common 07 §5.6 đã có server idempotency/binding; phần cần chốt là policy FE admin và các mâu thuẫn nguồn, không phải thiếu toàn bộ contract BE. FET-09/12 đầy đủ tiếp tục mở.
 
 GAP-07 về quyền/checker, GAP-08 về binding khi create và retry approval, GAP-11 về phạm vi milestone. Policy max/default đang đề xuất ở 07 được chốt bởi BA/BE.
+## Ghép MVP FE–BE ngày 08/12/2026
+
+Workspace hỗ trợ route maker-checker của FE cùng các thao tác status/hold/role/limit từ audit. Parser v1 nhận đủ loại phê duyệt, v2 preview giữ reader riêng. ApprovalActionDialog dùng option stepUpChallengeId của transport để gửi header proof đã kiểm. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].
+
+
+## FE-CUSTOMER-UI-REFINE — 10/12/2026
+
+Customer LimitsView hiển thị hai box hiệu lực/cấu hình cạnh nhau trên desktop, stack dưới900px. Hiệu lực bỏ usageDate/asOf khỏi hiển thị; response/schema giữ nguyên. Cấu hình CUSTOMER/ACCOUNT và null effective values giữ đủ; không thay maker/checker hoặc policy. [Phiếu chạy](../evidence/FE-CUSTOMER-UI-REFINE/2026-12-10-8e7429e/run-01.md). Chờ review UI, không đóng task cha/integration.
+
+
+## FE-MONEY-INTEGER-UI — 10/12/2026
+
+Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên VND khi phần lẻ bằng00 (25.000.000 ₫); nếu API có phần lẻ khác0, giữ chính xác phần lẻ, không làm tròn/cắt. Đây là lựa chọn người dùng trả lời trực tiếp trong cùng chat. Ô nhập tiền nhận chữ số nguyên không âm (transfer/limit vẫn phải >0 và đúng trần/policy), placeholder/inputMode numeric; không chấp nhận dấu thập phân/âm/ký pháp khoa học. Helper wholeVndToMoney chuẩn hóa leading zeros, kiểm Money precision và thêm .00 cho request; schema/API/BE không đổi. Các filter URL/API vẫn canonical Money; hydrate input từ giá trị .00 thành số nguyên. Payload review/retry/idempotency dùng body đã canonical, không Number conversion. Formatter formatMoney/formatMinorUnits dùng BigInt, aggregate có thể vượt giới hạn một field Money. [Phiếu chạy](../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md). Chưa review UI cuối hoặc nghiệm thu API thật.
+
+
+## UI staff — 10/12/2026
+
+Thiết kế lại card/form/button/icon theo yêu cầu người dùng, chỉ trình bày. Hành vi nghiệp vụ và contract không đổi. Shared và screen design ghi phạm vi; [phiếu thực thi](../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md). Chờ review UI.

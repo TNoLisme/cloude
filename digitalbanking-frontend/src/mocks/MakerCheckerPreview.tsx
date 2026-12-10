@@ -13,7 +13,7 @@ export function MakerCheckerPreview() {
   const [actor, setActor] = useState(p2Actors[0]);
   const [client] = useState(() => createApiClient({ baseUrl: "/api/v1" }));
   return (
-    <main style={{ padding: 24 }}>
+    <main className="staff-workspace staff-preview" style={{ padding: 24 }}>
       <Alert
         type="warning"
         message="P2 UI/mock v1 — dữ liệu tổng hợp. Không chứng minh quyền, cookie, ledger hoặc audit BE. OTP mẫu: 123456; user đích QA: 4002; customer QA: 2001."

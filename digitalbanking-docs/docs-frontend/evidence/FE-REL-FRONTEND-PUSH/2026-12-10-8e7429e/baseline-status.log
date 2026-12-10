@@ -1,0 +1,86 @@
+ M DECISIONS.md
+ M digitalbanking-docs/docs-frontend/design/screens/ADMIN-ROLES.md
+ M digitalbanking-docs/docs-frontend/design/screens/CUST-ACCOUNT.md
+ M digitalbanking-docs/docs-frontend/design/screens/CUST-HISTORY.md
+ M digitalbanking-docs/docs-frontend/design/screens/CUST-HOME.md
+ M digitalbanking-docs/docs-frontend/design/screens/CUST-LIMITS.md
+ M digitalbanking-docs/docs-frontend/design/screens/CUST-PROFILE.md
+ M digitalbanking-docs/docs-frontend/design/screens/CUST-TRANSFER.md
+ M digitalbanking-docs/docs-frontend/design/screens/CUST-TX.md
+ M digitalbanking-docs/docs-frontend/design/screens/OPS-CUSTOMER.md
+ M digitalbanking-docs/docs-frontend/design/screens/OPS-FRAUD.md
+ M digitalbanking-docs/docs-frontend/design/screens/STAFF-APPROVAL-DETAIL.md
+ M digitalbanking-docs/docs-frontend/design/screens/STAFF-APPROVAL-LIST.md
+ M digitalbanking-docs/docs-frontend/design/screens/STAFF-AUDIT.md
+ M digitalbanking-docs/docs-frontend/design/screens/STAFF-LIMIT.md
+ M digitalbanking-docs/docs-frontend/design/screens/STAFF-TX.md
+ M digitalbanking-docs/docs-frontend/design/shared/01-foundations-and-components.md
+ M digitalbanking-docs/docs-frontend/design/shared/02-layouts-and-navigation.md
+ M digitalbanking-docs/docs-frontend/design/shared/03-iconography.md
+ M digitalbanking-docs/docs-frontend/features/FE-02-customer-and-accounts.md
+ M digitalbanking-docs/docs-frontend/features/FE-03-transfers.md
+ M digitalbanking-docs/docs-frontend/features/FE-04-transaction-history.md
+ M digitalbanking-docs/docs-frontend/features/FE-05-limits-and-approvals.md
+ M digitalbanking-docs/docs-frontend/features/FE-06-operations-and-fraud.md
+ M digitalbanking-docs/docs-frontend/features/FE-07-audit.md
+ M digitalbanking-docs/docs-frontend/features/FE-08-administration.md
+ M digitalbanking-docs/docs-frontend/guides/01-local-development.md
+ M digitalbanking-docs/docs-frontend/management/03-work-tracker.md
+ M digitalbanking-docs/docs-frontend/standards/02-ui-and-design-system.md
+ M digitalbanking-docs/docs-frontend/standards/03-api-and-data.md
+ M digitalbanking-frontend/src/components/shared.tsx
+ M digitalbanking-frontend/src/features/accounts/v1/V1CustomerDashboard.test.tsx
+ M digitalbanking-frontend/src/features/accounts/v1/V1CustomerDashboard.tsx
+ M digitalbanking-frontend/src/features/accounts/v2/CustomerPanels.test.tsx
+ M digitalbanking-frontend/src/features/approvals/v1/LimitApprovalActions.test.tsx
+ M digitalbanking-frontend/src/features/approvals/v1/LimitApprovalActions.tsx
+ M digitalbanking-frontend/src/features/approvals/v1/MakerCheckerWorkspace.module.css
+ M digitalbanking-frontend/src/features/approvals/v1/MakerCheckerWorkspace.test.tsx
+ M digitalbanking-frontend/src/features/approvals/v1/MakerCheckerWorkspace.tsx
+ M digitalbanking-frontend/src/features/approvals/v1/RoleApprovalActions.tsx
+ M digitalbanking-frontend/src/features/audit/v1/AuditSearch.tsx
+ M digitalbanking-frontend/src/features/auth/v1/AuthApiApp.live-advisory.test.tsx
+ M digitalbanking-frontend/src/features/auth/v1/NationalIdPanel.tsx
+ M digitalbanking-frontend/src/features/history/v2/HistoryView.module.css
+ M digitalbanking-frontend/src/features/history/v2/HistoryView.tsx
+ M digitalbanking-frontend/src/features/limits/v2/LimitsView.tsx
+ M digitalbanking-frontend/src/features/staff/v1/AdvisoryAssessmentTracePanel.tsx
+ M digitalbanking-frontend/src/features/staff/v1/MaintenancePanel.tsx
+ M digitalbanking-frontend/src/features/staff/v1/StaffLookup.module.css
+ M digitalbanking-frontend/src/features/staff/v1/StaffLookup.test.tsx
+ M digitalbanking-frontend/src/features/staff/v1/StaffLookup.tsx
+ M digitalbanking-frontend/src/features/staff/v1/V1StaffWorkspace.tsx
+ M digitalbanking-frontend/src/features/transfers/v1/M5TransferPage.advisory.test.tsx
+ M digitalbanking-frontend/src/features/transfers/v1/M5TransferPage.tsx
+ M digitalbanking-frontend/src/main.tsx
+ M digitalbanking-frontend/src/mocks/ApprovalPreview.tsx
+ M digitalbanking-frontend/src/mocks/AuditPreview.tsx
+ M digitalbanking-frontend/src/mocks/CustomerPreview.test.tsx
+ M digitalbanking-frontend/src/mocks/FraudPreview.tsx
+ M digitalbanking-frontend/src/mocks/MakerCheckerPreview.tsx
+ M digitalbanking-frontend/src/mocks/RolePreview.tsx
+ M digitalbanking-frontend/src/mocks/StaffCustomerPreview.tsx
+ M digitalbanking-frontend/src/mocks/TransferPreview.test.tsx
+ M digitalbanking-frontend/src/mocks/TransferPreview.tsx
+ M digitalbanking-frontend/src/mocks/UIUXPreview.tsx
+ M digitalbanking-frontend/src/shared/lib/money.test.ts
+ M digitalbanking-frontend/src/shared/lib/money.ts
+?? .pnpm-store/
+?? .tmp/
+?? digitalbanking-backend/bin/
+?? digitalbanking-docs/docs-frontend/evidence/FE-02-01-ACCOUNT-UI/
+?? digitalbanking-docs/docs-frontend/evidence/FE-03-01-TRANSFER-UI/2026-12-10-8e7429e/
+?? digitalbanking-docs/docs-frontend/evidence/FE-CUSTOMER-UI-REFINE/
+?? digitalbanking-docs/docs-frontend/evidence/FE-MONEY-INTEGER-UI/
+?? digitalbanking-docs/docs-frontend/evidence/FE-REL-FRONTEND-PUSH/2026-12-10-8e7429e/
+?? digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-LOCAL-SYNC/
+?? digitalbanking-docs/docs-frontend/evidence/FE-STAFF-UI-PREVIEW/
+?? digitalbanking-docs/docs-frontend/evidence/FE-STAFF-UI-REFINE/
+?? digitalbanking-frontend/src/features/accounts/v1/AccountInformation.module.css
+?? digitalbanking-frontend/src/features/accounts/v1/AccountInformation.test.tsx
+?? digitalbanking-frontend/src/features/accounts/v1/AccountInformation.tsx
+?? digitalbanking-frontend/src/features/accounts/v1/CustomerProfileView.module.css
+?? digitalbanking-frontend/src/features/accounts/v1/CustomerProfileView.tsx
+?? digitalbanking-frontend/src/features/auth/v1/NationalIdPanel.module.css
+?? digitalbanking-frontend/src/features/limits/v2/LimitsView.module.css
+?? digitalbanking-frontend/src/shared/ui/staff-appearance.css

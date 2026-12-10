@@ -1,3 +1,21 @@
+import {
+  AuditOutlined,
+  CheckSquareOutlined,
+  DatabaseOutlined,
+  FileSearchOutlined,
+  LogoutOutlined,
+  SafetyOutlined,
+  SearchOutlined,
+  TeamOutlined,
+  UserOutlined,
+  ControlOutlined,
+} from "@ant-design/icons";
+import { StaffAccountRead, StaffTransactionRead } from "./StaffLookup";
+import { AuditRead } from "../../audit/v1/AuditSearch";
+import { MakerCheckerWorkspace } from "../../approvals/v1/MakerCheckerWorkspace";
+import { AccountStatusDecision } from "../../approvals/v1/AccountStatusActions";
+import { RetentionDecision } from "../../approvals/v1/RetentionDecision";
+import type { ReactNode } from "react";
 import { useState } from "react";
 import { Alert, Button, Descriptions, Input, Select, Spin } from "antd";
 import { useQuery } from "@tanstack/react-query";
@@ -5,29 +23,36 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import type { AuthResponse } from "../../../shared/auth/contracts";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
 import {
+  canReadAdvisoryAssessments,
   canReadStaffCustomerAccounts,
   canReadStaffCustomerProfile,
-  canReviewFraud,
-  canReadStaffTransactions,
 } from "../../../shared/auth/feature-policy";
+import { AdvisoryAssessmentTracePanel } from "./AdvisoryAssessmentTracePanel";
 import { isApiId } from "../../../shared/lib/id";
 import { formatMoney } from "../../../shared/lib/money";
 import { Brand, Heading, Panel, date } from "../../../components/shared";
 import { staffCustomerApi } from "../v2/staff-customer-api";
-import { v1ApprovalApi } from "../../approvals/v2/approval-api";
-import { fraudSeverities, fraudStatuses } from "../../fraud/v2/fraud-api";
+import { v1ApprovalApi as approvalApi } from "../../approvals/v2/approval-api";
 import {
-  FraudReviewAction,
-  type ReviewGuard,
-} from "../../fraud/v1/FraudReviewAction";
+  LimitDecision,
+  LimitProposal,
+} from "../../approvals/v1/LimitApprovalActions";
 import {
-  fraudReviewApi,
-  type ReviewFlag,
-} from "../../fraud/v1/fraud-review-api";
-import { AuditRead } from "../../audit/v1/AuditSearch";
+  canManageRoles,
+  RoleProposal,
+  RoleDecision,
+} from "../../approvals/v1/RoleApprovalActions";
+import {
+  fraudApi,
+  fraudSeverities,
+  fraudStatuses,
+  type FraudFlag,
+} from "../../fraud/v2/fraud-api";
+import {
+  FraudReviewDialog,
+  isReviewable,
+} from "../../fraud/v1/FraudReviewDialog";
 import styles from "../../../layouts/AppLayout.module.css";
-import { StaffAccountRead, StaffTransactionRead } from "./StaffLookup";
-import { MakerCheckerWorkspace } from "../../approvals/v1/MakerCheckerWorkspace";
 
 type User = AuthResponse["user"];
 type Props = {
@@ -35,6 +60,7 @@ type Props = {
   client: ApiClient;
   logout: () => Promise<void>;
   ending: boolean;
+  securityTools?: ReactNode;
   securitySettings?: boolean;
 };
 const staffKey = (user: User, ...parts: unknown[]) => [
@@ -62,7 +88,15 @@ function Problem({ error, retry }: { error: unknown; retry: () => void }) {
   );
 }
 
-function CustomerRead({ user, client }: { user: User; client: ApiClient }) {
+function CustomerRead({
+  user,
+  client,
+  csrf,
+}: {
+  user: User;
+  client: ApiClient;
+  csrf: string;
+}) {
   const location = useLocation();
   const navigate = useNavigate();
   const customerId =
@@ -91,10 +125,14 @@ function CustomerRead({ user, client }: { user: User; client: ApiClient }) {
         title="Thông tin khách hàng"
         sub="Tra cứu chỉ đọc theo customerId trong phạm vi quyền của phiên."
       />
-      <Panel title="Tra cứu theo ID">
+      <Panel
+        icon={<SearchOutlined aria-hidden="true" />}
+        title="Tra cứu theo ID"
+      >
         <label htmlFor="staff-customer-id">Customer ID</label>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <Input
+            prefix={<UserOutlined aria-hidden="true" />}
             id="staff-customer-id"
             value={inputId}
             onChange={(event) => setInputId(event.target.value)}
@@ -102,13 +140,14 @@ function CustomerRead({ user, client }: { user: User; client: ApiClient }) {
           />
           <Button
             type="primary"
+            icon={<SearchOutlined aria-hidden="true" />}
             disabled={!isApiId(inputId)}
             onClick={() => void navigate(`/staff/customers/${inputId}`)}
           >
             Xem
           </Button>
         </div>
-        <p role="note">Tìm theo số điện thoại chờ contract BE/BA.</p>
+        <p role="note">Dùng mã khách hàng được cấp cho công việc tra soát.</p>
       </Panel>
       {customerId && !valid && (
         <Alert
@@ -118,7 +157,7 @@ function CustomerRead({ user, client }: { user: User; client: ApiClient }) {
         />
       )}
       {valid && mayProfile && (
-        <Panel title="Hồ sơ">
+        <Panel icon={<UserOutlined aria-hidden="true" />} title="Hồ sơ">
           {profile.isPending && <Spin />}
           {profile.isError && (
             <Problem
@@ -155,8 +194,19 @@ function CustomerRead({ user, client }: { user: User; client: ApiClient }) {
           )}
         </Panel>
       )}
+      {profile.data &&
+        !profile.isError &&
+        profile.data.customerId === customerId && (
+          <LimitProposal
+            key={customerId}
+            customerId={customerId}
+            accounts={accounts.isError ? [] : (accounts.data?.items ?? [])}
+            client={client}
+            csrf={csrf}
+          />
+        )}
       {valid && mayAccounts && (
-        <Panel title="Tài khoản">
+        <Panel icon={<DatabaseOutlined aria-hidden="true" />} title="Tài khoản">
           {accounts.isPending && <Spin />}
           {accounts.isError && (
             <Problem
@@ -169,7 +219,10 @@ function CustomerRead({ user, client }: { user: User; client: ApiClient }) {
               <ul>
                 {accounts.data.items.map((item) => (
                   <li key={item.accountId}>
-                    <Link to={`/staff/accounts/${item.accountId}`}>
+                    <Link
+                      to={`/staff/accounts/${item.accountId}`}
+                      state={{ customerId }}
+                    >
                       {item.accountNumberMasked}
                     </Link>{" "}
                     · {formatMoney(item.availableBalance)} · {item.status}
@@ -185,7 +238,15 @@ function CustomerRead({ user, client }: { user: User; client: ApiClient }) {
   );
 }
 
-function ApprovalRead({ user, client }: { user: User; client: ApiClient }) {
+function ApprovalRead({
+  user,
+  client,
+  csrf,
+}: {
+  user: User;
+  client: ApiClient;
+  csrf: string;
+}) {
   const location = useLocation();
   const navigate = useNavigate();
   const approvalId = location.pathname.match(
@@ -193,19 +254,23 @@ function ApprovalRead({ user, client }: { user: User; client: ApiClient }) {
   )?.[1];
   const [page, setPage] = useState(0);
   const [requestType, setRequestType] = useState<
-    "LIMIT_CHANGE" | "ROLE_CHANGE" | undefined
+    | "LIMIT_CHANGE"
+    | "ROLE_CHANGE"
+    | "RETENTION_HOLD"
+    | "ACCOUNT_STATUS_CHANGE"
+    | undefined
   >();
   const list = useQuery({
     queryKey: staffKey(user, "approvals", page, requestType),
     queryFn: ({ signal }) =>
-      v1ApprovalApi.list(client, { page, requestType }, signal),
+      approvalApi.list(client, { page, requestType }, signal),
     enabled: !approvalId,
     ...queryOptions,
   });
   const detail = useQuery({
     queryKey: staffKey(user, "approval", approvalId),
     queryFn: ({ signal }) =>
-      v1ApprovalApi.detail(client, approvalId ?? "", signal),
+      approvalApi.detail(client, approvalId ?? "", signal),
     enabled: !!approvalId && isApiId(approvalId),
     ...queryOptions,
   });
@@ -213,18 +278,15 @@ function ApprovalRead({ user, client }: { user: User; client: ApiClient }) {
     <>
       <Heading
         title={approvalId ? "Chi tiết yêu cầu phê duyệt" : "Yêu cầu phê duyệt"}
-        sub="Chỉ hiển thị metadata được phép; thao tác duyệt/từ chối thuộc task sau."
+        sub="Theo dõi trạng thái và lịch sử xử lý yêu cầu."
       />
       {approvalId ? (
-        <Panel title="Chi tiết">
+        <Panel
+          icon={<FileSearchOutlined aria-hidden="true" />}
+          title="Chi tiết"
+        >
           <Button onClick={() => void navigate("/staff/approvals")}>
             Về danh sách
-          </Button>
-          <Button
-            disabled={!isApiId(approvalId) || detail.isFetching}
-            onClick={() => void detail.refetch()}
-          >
-            Cập nhật trạng thái
           </Button>
           {!isApiId(approvalId) && (
             <Alert type="warning" message="Approval ID không hợp lệ." />
@@ -233,7 +295,7 @@ function ApprovalRead({ user, client }: { user: User; client: ApiClient }) {
           {detail.isError && (
             <Problem error={detail.error} retry={() => void detail.refetch()} />
           )}
-          {detail.data && !detail.isError && (
+          {detail.data && (
             <Descriptions
               column={1}
               items={[
@@ -260,39 +322,40 @@ function ApprovalRead({ user, client }: { user: User; client: ApiClient }) {
                 {
                   key: "maker",
                   label: "Người tạo",
-                  children: `${detail.data.maker.displayName} · ${detail.data.maker.userId}`,
-                },
-                {
-                  key: "checker",
-                  label: "Người quyết định",
-                  children: detail.data.checker
-                    ? `${detail.data.checker.displayName} · ${detail.data.checker.userId}`
-                    : "—",
+                  children: detail.data.maker.displayName,
                 },
                 {
                   key: "created",
                   label: "Tạo lúc",
                   children: date(detail.data.createdAt),
                 },
-                {
-                  key: "decided",
-                  label: "Quyết định lúc",
-                  children: detail.data.decidedAt
-                    ? date(detail.data.decidedAt)
-                    : "—",
-                },
-                {
-                  key: "applied",
-                  label: "Áp dụng lúc",
-                  children: detail.data.appliedAt
-                    ? date(detail.data.appliedAt)
-                    : "—",
-                },
-                {
-                  key: "note",
-                  label: "Ghi chú quyết định",
-                  children: detail.data.decisionNote || "—",
-                },
+                ...(detail.data.checker
+                  ? [
+                      {
+                        key: "checker",
+                        label: "Người xử lý",
+                        children: detail.data.checker.displayName,
+                      },
+                    ]
+                  : []),
+                ...(detail.data.decidedAt
+                  ? [
+                      {
+                        key: "decided",
+                        label: "Quyết định lúc",
+                        children: date(detail.data.decidedAt),
+                      },
+                    ]
+                  : []),
+                ...(detail.data.appliedAt
+                  ? [
+                      {
+                        key: "applied",
+                        label: "Áp dụng lúc",
+                        children: date(detail.data.appliedAt),
+                      },
+                    ]
+                  : []),
                 {
                   key: "correlation",
                   label: "Correlation ID",
@@ -301,17 +364,70 @@ function ApprovalRead({ user, client }: { user: User; client: ApiClient }) {
               ]}
             />
           )}
-          <Button disabled>Duyệt / từ chối · chờ task ghi</Button>
+          {detail.data &&
+            !detail.isError &&
+            detail.data.requestType === "LIMIT_CHANGE" && (
+              <LimitDecision
+                key={detail.data.approvalId}
+                detail={detail.data}
+                user={user}
+                client={client}
+                csrf={csrf}
+                onRefresh={() => void detail.refetch()}
+              />
+            )}
+          {detail.data &&
+            detail.isSuccess &&
+            !detail.isFetching &&
+            detail.data.requestType === "ACCOUNT_STATUS_CHANGE" && (
+              <AccountStatusDecision
+                key={detail.data.approvalId}
+                detail={detail.data}
+                user={user}
+                client={client}
+                csrf={csrf}
+                onRefresh={() => void detail.refetch()}
+              />
+            )}
+          {detail.data &&
+            !detail.isError &&
+            detail.data.requestType === "RETENTION_HOLD" && (
+              <RetentionDecision
+                detail={detail.data}
+                user={user}
+                client={client}
+                csrf={csrf}
+                onRefresh={() => void detail.refetch()}
+              />
+            )}
+          {detail.data &&
+            !detail.isError &&
+            detail.data.requestType === "ROLE_CHANGE" && (
+              <RoleDecision
+                key={detail.data.approvalId}
+                detail={detail.data}
+                user={user}
+                client={client}
+                csrf={csrf}
+                onRefresh={() => void detail.refetch()}
+              />
+            )}
         </Panel>
       ) : (
-        <Panel title="Danh sách">
+        <Panel
+          icon={<CheckSquareOutlined aria-hidden="true" />}
+          title="Danh sách"
+        >
           <Select
             aria-label="Loại yêu cầu"
             value={requestType ?? "ALL"}
             style={{ width: 200 }}
             onChange={(value) => {
               setRequestType(
-                value === "LIMIT_CHANGE" || value === "ROLE_CHANGE"
+                value === "LIMIT_CHANGE" ||
+                  value === "ROLE_CHANGE" ||
+                  value === "ACCOUNT_STATUS_CHANGE" ||
+                  value === "RETENTION_HOLD"
                   ? value
                   : undefined,
               );
@@ -321,6 +437,8 @@ function ApprovalRead({ user, client }: { user: User; client: ApiClient }) {
               { value: "ALL", label: "Tất cả" },
               { value: "LIMIT_CHANGE", label: "Hạn mức" },
               { value: "ROLE_CHANGE", label: "Vai trò" },
+              { value: "RETENTION_HOLD", label: "Legal hold" },
+              { value: "ACCOUNT_STATUS_CHANGE", label: "Trạng thái tài khoản" },
             ]}
           />
           {list.isPending && <Spin />}
@@ -361,21 +479,11 @@ function ApprovalRead({ user, client }: { user: User; client: ApiClient }) {
 function FraudRead({
   user,
   client,
-  csrfToken,
-  ending,
-  mayReview,
-  guards,
-  onGuard,
-  onDenied,
+  csrf,
 }: {
   user: User;
   client: ApiClient;
-  csrfToken: string;
-  ending: boolean;
-  mayReview: boolean;
-  guards: ReadonlyMap<string, ReviewGuard>;
-  onGuard: (flagId: string, guard?: ReviewGuard) => void;
-  onDenied: () => void;
+  csrf: string;
 }) {
   const [page, setPage] = useState(0);
   const [status, setStatus] = useState<
@@ -385,25 +493,35 @@ function FraudRead({
     (typeof fraudSeverities)[number] | undefined
   >();
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [observed, setObserved] = useState<ReviewFlag | null>(null);
+  const [updated, setUpdated] = useState<FraudFlag>();
+  const [review, setReview] = useState(false);
+  const mayReview =
+    user.userType === "STAFF" &&
+    user.roles.includes("OPERATIONS") &&
+    !user.roles.includes("CUSTOMER");
   const list = useQuery({
     queryKey: staffKey(user, "fraud", page, status, severity),
     queryFn: ({ signal }) =>
-      fraudReviewApi.list(client, { page, status, severity }, signal),
+      fraudApi.list(client, { page, status, severity }, signal),
     ...queryOptions,
   });
   const selected = list.isError
     ? undefined
-    : observed?.flagId === selectedId
-      ? observed
+    : updated?.flagId === selectedId
+      ? updated
       : list.data?.items.find((item) => item.flagId === selectedId);
+  function select(id: string | null) {
+    setSelectedId(id);
+    setUpdated(undefined);
+    setReview(false);
+  }
   return (
     <>
       <Heading
         title="Cờ rủi ro"
-        sub="Xem các cờ rủi ro và kết quả thẩm định."
+        sub="Tra cứu trạng thái cờ và kết quả thẩm định."
       />
-      <Panel title="Bộ lọc">
+      <Panel icon={<ControlOutlined aria-hidden="true" />} title="Bộ lọc">
         <Select
           aria-label="Trạng thái cờ"
           value={status ?? "ALL"}
@@ -411,7 +529,7 @@ function FraudRead({
           onChange={(value) => {
             setStatus(fraudStatuses.find((item) => item === value));
             setPage(0);
-            setSelectedId(null);
+            select(null);
           }}
           options={[
             { value: "ALL", label: "Tất cả" },
@@ -425,7 +543,7 @@ function FraudRead({
           onChange={(value) => {
             setSeverity(fraudSeverities.find((item) => item === value));
             setPage(0);
-            setSelectedId(null);
+            select(null);
           }}
           options={[
             { value: "ALL", label: "Tất cả" },
@@ -433,7 +551,10 @@ function FraudRead({
           ]}
         />
       </Panel>
-      <Panel title="Danh sách">
+      <Panel
+        icon={<CheckSquareOutlined aria-hidden="true" />}
+        title="Danh sách"
+      >
         {list.isPending && <Spin />}
         {list.isError && (
           <Problem error={list.error} retry={() => void list.refetch()} />
@@ -443,13 +564,7 @@ function FraudRead({
             <ul>
               {list.data.items.map((item) => (
                 <li key={item.flagId}>
-                  <Button
-                    type="link"
-                    onClick={() => {
-                      if (selectedId !== item.flagId) setObserved(null);
-                      setSelectedId(item.flagId);
-                    }}
-                  >
+                  <Button type="link" onClick={() => select(item.flagId)}>
                     #{item.flagId}
                   </Button>{" "}
                   · {item.rule.code} · {item.severity} · {item.status}
@@ -462,7 +577,7 @@ function FraudRead({
         <Button
           disabled={!page}
           onClick={() => {
-            setSelectedId(null);
+            select(null);
             setPage(page - 1);
           }}
         >
@@ -471,7 +586,7 @@ function FraudRead({
         <Button
           disabled={!list.data || list.data.page.last}
           onClick={() => {
-            setSelectedId(null);
+            select(null);
             setPage(page + 1);
           }}
         >
@@ -491,27 +606,6 @@ function FraudRead({
               { key: "rule", label: "Quy tắc", children: selected.rule.code },
               { key: "severity", label: "Mức độ", children: selected.severity },
               { key: "status", label: "Trạng thái", children: selected.status },
-              ...(selected.decision
-                ? [
-                    {
-                      key: "decision",
-                      label: "Quyết định",
-                      children: selected.decision,
-                    },
-                    {
-                      key: "reviewer",
-                      label: "Người thẩm định",
-                      children: selected.reviewedBy?.displayName ?? "—",
-                    },
-                    {
-                      key: "reviewedAt",
-                      label: "Thẩm định lúc",
-                      children: selected.reviewedAt
-                        ? date(selected.reviewedAt)
-                        : "—",
-                    },
-                  ]
-                : []),
               {
                 key: "created",
                 label: "Tạo lúc",
@@ -522,25 +616,49 @@ function FraudRead({
                 label: "Correlation ID",
                 children: selected.correlationId,
               },
+              ...(selected.reviewedBy
+                ? [
+                    {
+                      key: "reviewer",
+                      label: "Người thẩm định",
+                      children: selected.reviewedBy.displayName,
+                    },
+                  ]
+                : []),
+              ...(selected.reviewedAt
+                ? [
+                    {
+                      key: "reviewed",
+                      label: "Thẩm định lúc",
+                      children: date(selected.reviewedAt),
+                    },
+                  ]
+                : []),
+              ...(selected.decision
+                ? [
+                    {
+                      key: "decision",
+                      label: "Quyết định",
+                      children: selected.decision,
+                    },
+                  ]
+                : []),
             ]}
           />
-          {mayReview && (
-            <FraudReviewAction
-              key={selected.flagId}
+          {mayReview && isReviewable(selected) && (
+            <Button type="primary" onClick={() => setReview(true)}>
+              Thẩm định cờ
+            </Button>
+          )}
+          {mayReview && review && (
+            <FraudReviewDialog
               flag={selected}
               client={client}
-              csrfToken={csrfToken}
-              ending={ending}
-              guard={guards.get(selected.flagId)}
-              onGuard={(guard) => onGuard(selected.flagId, guard)}
-              onObserved={(flag) => {
-                setObserved(flag);
+              csrf={csrf}
+              onClose={() => setReview(false)}
+              onStatus={(current) => {
+                setUpdated(current);
                 void list.refetch();
-              }}
-              onDenied={() => {
-                setSelectedId(null);
-                setObserved(null);
-                onDenied();
               }}
             />
           )}
@@ -555,13 +673,10 @@ export function V1StaffWorkspace({
   client,
   logout,
   ending,
+  securityTools,
   securitySettings = false,
 }: Props) {
   const user = auth.user;
-  const [reviewDenied, setReviewDenied] = useState(false);
-  const [reviewGuards, setReviewGuards] = useState<
-    ReadonlyMap<string, ReviewGuard>
-  >(() => new Map());
   const location = useLocation();
   const mayProfile = canReadStaffCustomerProfile(user);
   const mayAccounts = canReadStaffCustomerAccounts(user);
@@ -574,25 +689,32 @@ export function V1StaffWorkspace({
       ["OPERATIONS", "ADMIN", "AUDITOR"].includes(role),
     );
   const mayAudit = mayFraud;
-  const mayTransactions = canReadStaffTransactions(user);
+  const mayProposeRole = canManageRoles(user);
+  const mayAdvisory = canReadAdvisoryAssessments(user);
   const section =
     location.pathname === "/staff/maker-checker"
       ? "maker-checker"
-      : location.pathname.startsWith("/staff/transactions")
-        ? "transactions"
-        : location.pathname.startsWith("/staff/accounts")
+      : location.pathname.startsWith("/staff/customers")
+        ? "customers"
+        : /^\/staff\/accounts(?:\/|$)/.test(location.pathname)
           ? "accounts"
-          : location.pathname.startsWith("/staff/customers")
-            ? "customers"
-            : location.pathname.startsWith("/staff/approvals")
-              ? "approvals"
-              : location.pathname === "/staff/risk"
-                ? "risk"
-                : location.pathname.startsWith("/staff/audit")
-                  ? "audit"
-                  : "unknown";
+          : /^\/staff\/transactions(?:\/|$)/.test(location.pathname)
+            ? "transactions"
+            : location.pathname === "/staff/roles"
+              ? "roles"
+              : location.pathname.startsWith("/staff/approvals")
+                ? "approvals"
+                : location.pathname === "/staff/risk"
+                  ? "risk"
+                  : /^\/staff\/advisory(?:\/|$)/.test(location.pathname)
+                    ? "advisory"
+                    : location.pathname.startsWith("/staff/audit")
+                      ? "audit"
+                      : "unknown";
   return (
-    <div className={`banking-shell ${styles.shell} ${styles.staffV1}`}>
+    <div
+      className={`banking-shell staff-workspace ${styles.shell} ${styles.staffV1}`}
+    >
       <a className="skip-link" href="#staff-main">
         Bỏ qua điều hướng
       </a>
@@ -600,67 +722,108 @@ export function V1StaffWorkspace({
         <Brand compact />
         <nav className={styles.nav} aria-label="Điều hướng staff">
           {(mayProfile || mayAccounts) && (
-            <p>
-              <NavLink to="/staff/customers">Khách hàng / tài khoản</NavLink>
-            </p>
+            <NavLink to="/staff/customers">
+              <TeamOutlined aria-hidden="true" />
+              Khách hàng / tài khoản
+            </NavLink>
+          )}
+          {mayApprovals && (
+            <NavLink to="/staff/approvals">
+              <CheckSquareOutlined aria-hidden="true" />
+              Yêu cầu phê duyệt
+            </NavLink>
           )}
           {mayAccounts && (
-            <p>
-              <NavLink to="/staff/accounts">Tra cứu tài khoản</NavLink>
-            </p>
+            <NavLink to="/staff/transactions">
+              <SearchOutlined aria-hidden="true" />
+              Tra cứu giao dịch
+            </NavLink>
           )}
-          {mayTransactions && (
-            <p>
-              <NavLink to="/staff/transactions">Tra soát giao dịch</NavLink>
-            </p>
-          )}
-          {mayApprovals && (
-            <p>
-              <NavLink to="/staff/approvals">Yêu cầu phê duyệt</NavLink>
-            </p>
+          {mayProposeRole && (
+            <NavLink to="/staff/roles">
+              <SafetyOutlined aria-hidden="true" />
+              Quản trị vai trò
+            </NavLink>
           )}
           {mayApprovals && (
-            <p>
-              <NavLink to="/staff/maker-checker">Tạo và duyệt thay đổi</NavLink>
-            </p>
+            <NavLink to="/staff/maker-checker">
+              <ControlOutlined aria-hidden="true" />
+              Tạo và duyệt thay đổi
+            </NavLink>
           )}
           {mayFraud && (
-            <p>
-              <NavLink to="/staff/risk">Cờ rủi ro</NavLink>
-            </p>
+            <NavLink to="/staff/risk">
+              <SafetyOutlined aria-hidden="true" />
+              Cờ rủi ro
+            </NavLink>
+          )}
+          {mayAdvisory && (
+            <NavLink to="/staff/advisory">
+              <FileSearchOutlined aria-hidden="true" />
+              Truy vết advisory
+            </NavLink>
           )}
           {mayAudit && (
-            <p>
-              <NavLink to="/staff/audit">Nhật ký kiểm toán</NavLink>
-            </p>
+            <NavLink to="/staff/audit">
+              <AuditOutlined aria-hidden="true" />
+              Nhật ký kiểm toán
+            </NavLink>
           )}
         </nav>
-        <div className="workspace-footer">
-          <strong>{user.displayName}</strong>Khu vực nhân viên
-        </div>
       </aside>
       <div className={styles.workspace}>
         <header className={styles.topbar}>
           <Brand compact />
-          <span>{user.displayName}</span>
+          <div className="staff-operator">
+            <UserOutlined aria-hidden="true" />
+            <span>
+              <strong>{user.displayName}</strong>
+              <small>Khu vực nhân viên</small>
+            </span>
+          </div>
+          {securityTools}
           {securitySettings && <Link to="/security/devices">Bảo mật</Link>}
-          <Button onClick={() => void logout()} loading={ending}>
+          <Button
+            className="banking-logout"
+            icon={<LogoutOutlined aria-hidden="true" />}
+            onClick={() => void logout()}
+            loading={ending}
+          >
             Đăng xuất
           </Button>
         </header>
         <main id="staff-main" tabIndex={-1} className={styles.main}>
           {section === "customers" && (mayProfile || mayAccounts) && (
-            <CustomerRead user={user} client={client} />
+            <CustomerRead
+              user={user}
+              client={client}
+              csrf={auth.session.csrfToken}
+            />
+          )}
+          {section === "maker-checker" && mayApprovals && (
+            <MakerCheckerWorkspace
+              key={user.userId + auth.session.csrfToken}
+              actor={user}
+              client={client}
+              csrfToken={auth.session.csrfToken}
+            />
+          )}
+          {section === "approvals" && mayApprovals && (
+            <ApprovalRead
+              user={user}
+              client={client}
+              csrf={auth.session.csrfToken}
+            />
           )}
           {section === "accounts" && mayAccounts && (
             <StaffAccountRead
-              key={user.userId + location.pathname}
               user={user}
               client={client}
+              csrf={auth.session.csrfToken}
               ending={ending}
             />
           )}
-          {section === "transactions" && mayTransactions && (
+          {section === "transactions" && mayAccounts && (
             <StaffTransactionRead
               key={user.userId + location.pathname}
               user={user}
@@ -668,66 +831,36 @@ export function V1StaffWorkspace({
               ending={ending}
             />
           )}
-          {section === "approvals" && mayApprovals && (
-            <ApprovalRead user={user} client={client} />
+          {section === "roles" && mayProposeRole && (
+            <RoleProposal
+              user={user}
+              client={client}
+              csrf={auth.session.csrfToken}
+            />
           )}
-          {section === "maker-checker" &&
-            mayApprovals &&
-            (ending ? (
-              <Spin />
-            ) : (
-              <MakerCheckerWorkspace
-                key={[
-                  user.userId,
-                  ...user.roles,
-                  ...user.privileges,
-                  auth.session.csrfToken,
-                ].join(":")}
-                actor={user}
-                client={client}
-                csrfToken={auth.session.csrfToken}
-              />
-            ))}
           {section === "risk" && mayFraud && (
-            <>
-              {reviewDenied && (
-                <Alert
-                  type="warning"
-                  message="Bạn không có quyền thẩm định cờ rủi ro."
-                />
-              )}
-              <FraudRead
-                user={user}
-                client={client}
-                csrfToken={auth.session.csrfToken}
-                ending={ending}
-                mayReview={canReviewFraud(user) && !reviewDenied}
-                guards={reviewGuards}
-                onGuard={(flagId, guard) =>
-                  setReviewGuards((current) => {
-                    const next = new Map(current);
-                    if (guard) next.set(flagId, guard);
-                    else next.delete(flagId);
-                    return next;
-                  })
-                }
-                onDenied={() => {
-                  setReviewGuards(new Map());
-                  setReviewDenied(true);
-                }}
-              />
-            </>
+            <FraudRead
+              key={staffKey(user).join("|")}
+              user={user}
+              client={client}
+              csrf={auth.session.csrfToken}
+            />
+          )}
+          {section === "advisory" && mayAdvisory && (
+            <AdvisoryAssessmentTracePanel user={user} client={client} />
           )}
           {section === "audit" && mayAudit && (
             <AuditRead user={user} client={client} ending={ending} />
           )}
           {((section === "customers" && !mayProfile && !mayAccounts) ||
-            (section === "approvals" && !mayApprovals) ||
+            ((section === "accounts" || section === "transactions") &&
+              !mayAccounts) ||
+            (section === "roles" && !mayProposeRole) ||
             (section === "maker-checker" && !mayApprovals) ||
+            (section === "approvals" && !mayApprovals) ||
             (section === "risk" && !mayFraud) ||
+            (section === "advisory" && !mayAdvisory) ||
             (section === "audit" && !mayAudit) ||
-            (section === "accounts" && !mayAccounts) ||
-            (section === "transactions" && !mayTransactions) ||
             section === "unknown") && (
             <Alert
               type="error"

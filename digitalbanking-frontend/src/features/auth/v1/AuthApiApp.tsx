@@ -1,3 +1,4 @@
+import { MaintenancePanel } from "../../staff/v1/MaintenancePanel";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter } from "react-router-dom";
 import { queryClient } from "../../../app/query";
@@ -142,6 +143,15 @@ export function AuthApiApp() {
                     <V1StaffWorkspace
                       auth={auth}
                       client={staff}
+                      securityTools={
+                        <MaintenancePanel
+                          key={
+                            auth.user.userId + auth.session.absoluteExpiresAt
+                          }
+                          client={staff}
+                          auth={auth}
+                        />
+                      }
                       logout={logout}
                       ending={ending}
                       securitySettings

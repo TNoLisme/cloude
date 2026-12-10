@@ -1,0 +1,96 @@
+{
+  "source": "c6d976d0 + test-only acceptance matrix",
+  "transport": "local HTTP",
+  "provider": "controlled HTTP double, not hosted SystemOne",
+  "rows": [
+    {
+      "id": "compatibility-baseline",
+      "status": "PASS",
+      "elapsedMs": 118,
+      "fields": [
+        "correlationId",
+        "reasons",
+        "status"
+      ]
+    },
+    {
+      "id": "compatibility-scenarios-v1",
+      "status": "PASS",
+      "elapsedMs": 87,
+      "fields": [
+        "caseCode",
+        "correlationId",
+        "questionCode",
+        "reasons",
+        "status"
+      ]
+    },
+    {
+      "id": "compatibility-scenarios-v2",
+      "status": "PASS",
+      "elapsedMs": 78,
+      "fields": [
+        "caseCode",
+        "correlationId",
+        "questionCode",
+        "reasons",
+        "reviewRecommended",
+        "status"
+      ]
+    },
+    {
+      "id": "compatibility-scenarios-v3",
+      "status": "PASS",
+      "elapsedMs": 102,
+      "fields": [
+        "caseCode",
+        "correlationId",
+        "questionCode",
+        "reasons",
+        "reviewRecommended",
+        "status"
+      ]
+    },
+    {
+      "id": "compatibility-scenarios-v4",
+      "status": "PASS",
+      "elapsedMs": 89,
+      "fields": [
+        "caseCode",
+        "correlationId",
+        "questionCode",
+        "reasons",
+        "status",
+        "warningLevel"
+      ]
+    },
+    {
+      "id": "advisory-staff-post-denied",
+      "status": "PASS",
+      "elapsedMs": 20
+    },
+    {
+      "id": "advisory-rejects-client-score",
+      "status": "PASS",
+      "elapsedMs": 33
+    },
+    {
+      "id": "trace-exact-native-transfer-binding",
+      "status": "PASS",
+      "elapsedMs": 135,
+      "reference": "TXN13057566AKDPD9E0KKSB",
+      "draftId": "a7fe2e0f-4608-4ee6-a671-e3bd7c9fa74b"
+    },
+    {
+      "id": "ledger-and-durable-audit",
+      "status": "PASS",
+      "elapsedMs": 473,
+      "ledgerCount": 2,
+      "debits": 1,
+      "credits": 1,
+      "debitAmount": 10000001,
+      "creditAmount": 10000001,
+      "auditCount": 2
+    }
+  ]
+}

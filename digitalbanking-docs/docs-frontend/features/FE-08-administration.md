@@ -96,3 +96,24 @@ GAP-03 tìm target user, GAP-07 matrix và session capability, GAP-08 binding/re
 Preview độc lập `/admin/roles?rolePreview=v2` trình bày bốn operation của `RoleChangeRequest`, chỉ chọn `RoleCode` khi assign/revoke role và chỉ hiện `CHECKER` khi grant/revoke privilege. `targetUserId=4002` là fixture tổng hợp, không phải kết quả tìm user hoặc xác nhận user đủ điều kiện. Lý do tối đa 500 ký tự; bước review không gửi dữ liệu. Danh sách yêu cầu `ROLE_CHANGE` chỉ đọc từ `listApprovals` v2 mock và liên kết tới preview FE-05-02; không render payload/result tự do.
 
 Không có handler POST `createRoleChange`, `approveRoleChange` hay step-up cho task con này. Nút tạo yêu cầu khóa cho đến khi GAP-03/07/08 và version runtime được chốt, rồi kiểm chứng FET-12/13 trên BE thật. Bản xem chưa phải UI cuối và không thay tiêu chí của FE-08-01.
+
+## VP-15 ngày 04/12/2026
+
+QA v1 dùng cờ VITE_QA_ROLE_EXACT_ID trên dev để nhập ID tổng hợp, xem lại payload discriminated và xác thực OTP trước proposal. Chi tiết ROLE_CHANGE hiển thị allowlist và chỉ mở quyết định ở ADMIN CHECKER khác maker/target. Frontend không tự gán quyền; server revoke phiên theo contract. Nguồn chọn target production thuộc VP-23. [Phiếu VP-15](../../integration-e2e-audit/evidence/VP-15/2026-12-04-220832-4a52adf/run.md).
+
+
+## Cập nhật FINAL — 05/12/2026
+
+FINAL v1: Admin có Vận hành dữ liệu, đề nghị PLACE/RELEASE legal hold, reason/scope allowlist, shared idempotency/OTP dialog; checker khác maker duyệt ở detail. Hiển thị hold ACTIVE và chặn CTA archive, server recheck dưới lock. Policy giữ nguồn/không purge được hiển thị rõ; không có raw-PIN setup trong actual v1 route.
+
+Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].
+
+
+## GO-LIVE — 05/12/2026
+
+GO-LIVE / DEC-GOLIVE-002: /staff/roles mở ở production v1 cho Admin, không cần VITE_QA_ROLE_EXACT_ID. Target là native select từ GET /admin/users, không nhập tùy ý: keyset20, về đầu/tiếp theo, clear lựa chọn khi đổi trang, loading/error khóa submit, không self/CUSTOMER. Hiển thị ID/roles/CHECKER, không PII. Shared OTP/idempotency/maker-checker giữ nguyên; snapshot stale vẫn do server kiểm version. Không mở v2 preview writes.
+
+
+## UI staff — 10/12/2026
+
+Thiết kế lại card/form/button/icon theo yêu cầu người dùng, chỉ trình bày. Hành vi nghiệp vụ và contract không đổi. Shared và screen design ghi phạm vi; [phiếu thực thi](../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md). Chờ review UI.

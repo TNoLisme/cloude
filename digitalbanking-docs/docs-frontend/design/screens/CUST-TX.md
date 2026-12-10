@@ -84,3 +84,8 @@ Các giá trị màu/radius/spacing chung trong HistoryView.module.css chuyển 
 ## FE-FND-03-UI-REFRESH — 05/12/2026
 
 HistoryView detail giữ fields/query/reference/return-list và Money/server data. Áp shell/card/type/control mới qua BankingAppearance; không thêm download/refund hoặc endpoint. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.
+
+
+## FE-MONEY-INTEGER-UI — 10/12/2026
+
+Các giá trị dùng formatter Money chung bỏ ,00 khi phần lẻ bằng0; giữ nguyên phần lẻ thực khác0 theo chốt người dùng trong chat. Không làm tròn/cắt, không đổi dữ liệu/schema/API. Shared design/standards và [phiếu chạy](../../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md) ghi chi tiết.
