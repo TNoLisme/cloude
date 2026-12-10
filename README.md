@@ -43,7 +43,7 @@ sequenceDiagram
     B->>R: Đọc feature và rule cho lượt này
     B->>S: Feature tối thiểu + rule context, trong budget
     S-->>B: Score hoặc lỗi/timeout
-    B-->>F: Rule OR classifier; warning / trạng thái
+    B-->>F: Rule OR classifier - warning / trạng thái
     U->>F: Xác nhận độc lập với advisory
     F->>B: POST /transfers theo flow hiện hành
     Note over F,B: Transfer không đọc kết quả advisory
