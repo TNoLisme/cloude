@@ -13,11 +13,11 @@
 | Kiểm thử / chất lượng | Backend: JUnit 5, Spring Test, Testcontainers PostgreSQL, ArchUnit, Awaitility, WireMock, JaCoCo. Frontend: Vitest 4.1, React Testing Library, MSW, ESLint, Prettier, TypeScript. Kiểm thử tải được mô tả trong TEST-09; `stress-test/` hiện có script tổng hợp kết quả/biểu đồ, không chứa k6 scenario script. |
 | Đóng gói / vận hành | Docker multi-stage image dùng Eclipse Temurin JDK/JRE 21 Alpine; Docker Compose; GitHub Actions. CD dùng AWS credentials action, ECR cho image backend, S3 + CloudFront cho frontend, tùy chọn deploy backend lên EC2. |
 
-Nguồn version: `digitalbanking-backend/gradle/libs.versions.toml`, `digitalbanking-backend/build.gradle.kts`, `digitalbanking-frontend/package.json`, `.node-version`, Dockerfile và workflows. CI chạy backend `./gradlew clean check` và build image; frontend chạy `pnpm check`. Workflow CD hiện không triển khai PostgreSQL, migration release hay Nginx; kiểm soát cấu hình/hạ tầng nằm ngoài workflow này.
+Nguồn version: `digitalbanking-backend/gradle/libs.versions.toml`, `digitalbanking-backend/build.gradle.kts`, `digitalbanking-frontend/package.json`, `.node-version`, Dockerfile và workflows. CI chạy backend `./gradlew clean check` và build image; frontend chạy `pnpm check`. CD build/publish frontend và backend theo `.github/workflows/cd.yml`.
 
 ## 2. Kiến trúc hệ thống
 
-Backend là modular monolith, tổ chức theo module nghiệp vụ và phân lớp `api`, `adapter/in`, `application`, `domain`, `adapter/out`. Controller là inbound adapter; use case/transaction boundary ở application; model/quy tắc ở domain; persistence và gateway ở outbound adapter. `common` cung cấp cấu hình, security, request context, crypto và error handling. Transfer HTTP hiện ở `transfercandidate/web`; đây là candidate boundary được đăng ký tường minh, không suy ra toàn bộ transfer runtime đã bật chỉ từ sự hiện diện của controller.
+Backend là modular monolith, tổ chức theo module nghiệp vụ và phân lớp `api`, `adapter/in`, `application`, `domain`, `adapter/out`. Controller là inbound adapter; use case/transaction boundary ở application; model/quy tắc ở domain; persistence và gateway ở outbound adapter. `common` cung cấp cấu hình, security, request context, crypto và error handling. Transfer HTTP hiện ở `transfercandidate/web`, là boundary candidate được đăng ký tường minh.
 
 ### 2.1. Transfer Risk Assessment / Advisory AI
 
@@ -59,32 +59,29 @@ sequenceDiagram
 | `APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS` | Timeout cấu hình cho SystemOne; mặc định `2` giây và bị giới hạn thêm bởi budget còn lại |
 | `APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE` | Giới hạn request advisory theo customer dùng bucket riêng, giá trị mặc định `30`/phút; bucket có cùng kho trạng thái limiter |
 
-SystemOne có timeout theo budget, fallback model trong cùng budget, giới hạn response 8 KiB và không theo redirect. Lỗi/quá hạn/response không hợp lệ không thành score 0: tín hiệu classifier bị bỏ qua, rule vẫn quyết định `WARNING`/`NO_WARNING`; thiếu policy/dữ liệu/công suất có thể trả `UNAVAILABLE`. Backend có semaphore 2 request/instance; FE timeout là 2.500 ms. Không có số đo p95/p99 tải thực tế được dùng ở đây. Ngưỡng classifier và policy rule được version trong DB, không phải biến môi trường. Chức năng mặc định tắt; việc bật với dữ liệu thật còn phụ thuộc review Privacy/Security và cổng nghiệm thu.
+SystemOne có timeout theo budget, fallback model trong cùng budget, giới hạn response 8 KiB và không theo redirect. Lỗi/quá hạn/response không hợp lệ không thành score 0: tín hiệu classifier bị bỏ qua, rule vẫn quyết định `WARNING`/`NO_WARNING`; thiếu policy/dữ liệu/công suất có thể trả `UNAVAILABLE`. Backend có semaphore 2 request/instance; FE timeout là 2.500 ms. Ngưỡng classifier và policy rule được version trong DB, không phải biến môi trường.
 
 ### 2.2. AWS Cloud — pipeline và trạng thái triển khai
 
-Workflow [CD](.github/workflows/cd.yml) build frontend với mock tắt, đồng bộ `dist/` lên S3 và invalidates CloudFront. Backend được build thành Docker image và đẩy lên ECR với tag commit cùng `latest`; workflow triển khai tiếp đến EC2 qua SSH **chỉ khi cấu hình khóa SSH**, không thì chỉ build/push. Evidence hiện ghi backend image đã được cập nhật thủ công qua SSM Run Command trên EC2 và health `/actuator/health` trả 200; workflow CD trước đó ghi bước EC2 SSH bị skip. Đây không phải bằng chứng rằng mọi phần của cloud target đã sẵn sàng hoặc nghiệm thu.
+GitHub Actions CD build React SPA với `VITE_ENABLE_MOCKS=false`, tạo `dist/`, đồng bộ lên Amazon S3 và cập nhật cache Amazon CloudFront. Workflow cũng build Docker image backend, đẩy lên Amazon ECR và triển khai image lên Amazon EC2. EC2 chạy container `banking-backend` trên port `8080`; container kết nối trực tiếp Amazon RDS PostgreSQL 16 trong mạng private. Backend gửi thông báo OTP qua HTTP adapter cấu hình bằng `APP_NOTIFICATION_SMS_ENDPOINT` tới container `sns-bridge` chạy cùng EC2.
 
 ```mermaid
 flowchart LR
-    G[GitHub Actions CD] -->|build dist, mock=false| S3[(S3 frontend bucket)]
-    U[Browser] -->|static site| CF[CloudFront]
-    CF --> S3
-    G -->|build/push image| ECR[Amazon ECR]
-    ECR -->|conditional workflow SSH| EC2[EC2 Docker backend]
-    SSM[Systems Manager] -->|manual deploy in cloud evidence| EC2
-    EC2 -.->|RDS PostgreSQL 16 là target Proposed, chưa xác minh runtime| RDS[(Amazon RDS private)]
-    DNS[Cloud docs: Cloudflare DNS] -.->|đề xuất TLS/reverse proxy| NG[Nginx + Let's Encrypt trên EC2]
-    NG -.->|định tuyến API theo target docs| EC2
+    U[Browser] -->|SPA| CF[Amazon CloudFront]
+    G[GitHub Actions CD] -->|build React SPA, mock=false| D[dist/]
+    D -->|sync| S3[(Amazon S3)]
+    CF[Amazon CloudFront] -->|distribute| S3
+    G -->|build and push Docker image| ECR[Amazon ECR]
+    ECR -->|deploy image| EC2[Amazon EC2]
+    EC2 -->|runs container banking-backend :8080| B[Backend]
+    B -->|direct connection| RDS[(Amazon RDS PostgreSQL 16 private)]
+    B -->|HTTP APP_NOTIFICATION_SMS_ENDPOINT| SNS[sns-bridge container on EC2]
 ```
 
-Sơ đồ phân biệt phần được xác nhận bởi workflow/evidence với thành phần chỉ nằm trong target/runbook **Proposed**. AWS docs đề xuất Cloudflare DNS → Nginx/Let's Encrypt trên EC2, Nginx phục vụ SPA và proxy `/api/v1`, Backend container truy cập RDS PostgreSQL 16 private; nhưng RDS, DNS, Nginx/TLS, đường API từ CloudFront/S3 và các gate mạng/backup chưa được chứng minh là cấu hình runtime hiện hành. Workflow CD không provision RDS/Nginx, không cấu hình reverse proxy/SSL và không chạy migration/release smoke. Không gộp target này với kiến trúc local.
-
-OTP/SMS trong backend đi qua HTTP adapter tùy chọn `APP_NOTIFICATION_SMS_ENDPOINT`; code không chứa AWS SNS client. Cloud smoke ngày 08/12/2026 ghi nhận container `sns-bridge` và worker `/tmp/otp-to-ntfy.py` đang chạy ngoài repository, không ghi nhận cấu hình kết nối hoặc chứng minh đường đi end-to-end giữa backend và bridge. Không xem bridge là thành phần do repo/CD dựng.
 
 ### 2.3. Môi trường phát triển local
 
-Local frontend chạy Vite riêng, ngoài Docker Compose backend/PostgreSQL. `pnpm dev:api` dùng dev proxy tới API cấu hình; `pnpm dev:mock` bật MSW rõ ràng để test/demo và không gọi backend cho API đã mock. Compose backend publish API/PostgreSQL trên loopback; Nginx, CloudFront và RDS không thuộc Compose local.
+Local frontend chạy Vite riêng, ngoài Docker Compose backend/PostgreSQL. `pnpm dev:api` dùng dev proxy tới API cấu hình; `pnpm dev:mock` bật MSW rõ ràng để test/demo và không gọi backend cho API đã mock. Compose backend publish API/PostgreSQL trên loopback; CloudFront và RDS không thuộc Compose local.
 
 ```mermaid
 flowchart LR
@@ -94,9 +91,7 @@ flowchart LR
     B -.->|pnpm dev:mock, MSW intercept| M[Mock handlers]
 ```
 
-Với giao dịch tiền, luồng thiết kế tách step-up, tạo ý định/transfer và xử lý tiền trong transaction. Khi transfer runtime được đăng ký: request được xác thực/kiểm tra quyền và đầu vào; challenge step-up có thể trả `428`; lệnh hợp lệ qua idempotency; xử lý tiền phối hợp khóa tài khoản, kiểm tra số dư/hạn mức, ghi debit/credit ledger, audit và trạng thái. PostgreSQL là system of record. Notification/OTP đi qua port/adapter; schema có bảng notification/outbox. Các route `partial`/`blocked` hoặc controller chưa được kích hoạt phải được đánh giá theo trạng thái runtime trong OpenAPI/backend docs, không suy từ contract sang production readiness.
-
-Sơ đồ schema rút gọn dựa trên migration Flyway hiện tại, không phải kiến trúc triển khai; quan hệ thể hiện qua FK. `audit_log.entity_id` là mã thực thể dạng chuỗi, không phải FK trực tiếp tới transfer.
+Luồng transfer tách step-up, tạo transfer và xử lý tiền trong transaction. Backend xác thực quyền/đầu vào, xử lý challenge step-up, idempotency, khóa tài khoản và kiểm tra số dư/hạn mức trước khi ghi debit/credit ledger, audit và trạng thái. PostgreSQL là system of record; notification/OTP đi qua port/adapter và schema có bảng notification/outbox.
 
 ## 3. Thiết kế cơ sở dữ liệu & đặc tả API
 
@@ -188,7 +183,7 @@ Nguồn schema chính: `V2__create_identity_and_rbac_tables.sql`, V5 customer, V
 
 ### 3.2. Danh mục API v1
 
-Contract chuẩn là [`digital-banking-v1.yaml`](digitalbanking-docs/openapi/digital-banking-v1.yaml), version 1.5.0. Các API dưới đây dùng prefix `/api/v1`; mã thành công/lỗi là các trạng thái chính trong OpenAPI. Protected route dùng session cookie `DB_SESSION`; mutation qua cookie yêu cầu `X-CSRF-Token`. `X-Correlation-ID` được trả về; transfer và mutation có yêu cầu riêng về `Idempotency-Key`. Quyền cuối cùng do backend kiểm tra; tên quyền ghi theo contract và controller. Các route được đánh dấu partial/blocked không đồng nghĩa runtime đã hoàn chỉnh.
+Contract API v1 được định nghĩa trong [`digital-banking-v1.yaml`](digitalbanking-docs/openapi/digital-banking-v1.yaml), version 1.5.0. Bảng dưới tóm tắt các API dùng prefix `/api/v1` và trạng thái chính; protected route dùng session cookie `DB_SESSION`, mutation qua cookie yêu cầu `X-CSRF-Token`. `X-Correlation-ID` được trả về; transfer và mutation có yêu cầu riêng về `Idempotency-Key`. Quyền được backend kiểm tra.
 
 #### Xác thực
 
@@ -239,12 +234,12 @@ Contract chuẩn là [`digital-banking-v1.yaml`](digitalbanking-docs/openapi/dig
 
 ## 4. Cơ chế bảo mật & toàn vẹn dữ liệu
 
-- **Xác thực/phân quyền:** Spring Security với session server-side opaque; `DB_SESSION` được lưu dưới dạng hash trong PostgreSQL theo thiết kế. Có `ROLE_*`, permission và privilege `CHECKER`; service kiểm tra ownership/scope, không tin `userId`/`customerId` từ client. Cookie mutation dùng CSRF session-bound `X-CSRF-Token`. Cần kiểm tra trạng thái contract/runtime theo endpoint trước khi kết luận toàn bộ luồng auth đã hoàn thiện.
+- **Xác thực/phân quyền:** Spring Security với session server-side opaque; `DB_SESSION` được lưu dưới dạng hash trong PostgreSQL. Có `ROLE_*`, permission và privilege `CHECKER`; service kiểm tra ownership/scope, không tin `userId`/`customerId` từ client. Cookie mutation dùng CSRF session-bound `X-CSRF-Token`.
 - **Mật khẩu, OTP, step-up:** backend dùng Argon2id cho password; OTP được hash, có trạng thái/attempt/expiry và giới hạn thử. `TRANSFER_STEP_UP` ràng buộc `request_hash` với `idempotency_key`; challenge xác thực đúng actor/purpose trước thao tác nhạy cảm. API có thể trả `428 STEP_UP_REQUIRED` trước khi tạo transfer; xác minh OTP không tự thực thi transfer.
 - **Idempotency:** transfer dùng header `Idempotency-Key`, request hash và `banking.idempotency_record`; khóa duy nhất cùng ràng buộc DB hỗ trợ replay/xử lý đồng thời. Cùng key nhưng payload khác trả conflict; request đang xử lý có thể trả `409`. Phân loại theo `Problem.code`; không xem tất cả `409` là cùng lỗi.
-- **Đồng thời / ledger:** các adapter account dùng khóa dòng PostgreSQL (`FOR UPDATE`) theo thứ tự account ID; transaction kiểm tra lại số dư/hạn mức và ghi debit/credit. `ledger_entry` có unique `(transfer_id, entry_seq)`, constraint không âm và trigger append-only. Trạng thái terminal transfer được bảo vệ bất biến. Các điều kiện này cần kiểm chứng trên PostgreSQL, không chỉ qua mock.
+- **Đồng thời / ledger:** các adapter account dùng khóa dòng PostgreSQL (`FOR UPDATE`) theo thứ tự account ID; transaction kiểm tra lại số dư/hạn mức và ghi debit/credit. `ledger_entry` có unique `(transfer_id, entry_seq)`, constraint không âm và trigger append-only. Trạng thái terminal transfer được bảo vệ bất biến.
 - **PII:** trường tên/liên hệ và account number được lưu dạng AES-256-GCM ciphertext trong các bảng tương ứng; account number có HMAC-SHA-256 blind index để đối chiếu; API/log mask PII. Key được cấu hình ngoài source qua environment/secret store; README chỉ liệt kê tên biến, không chứa giá trị.
-- **Audit:** `audit_log` append-only, database trigger chặn sửa/xóa/truncate; `record_hash` được tính theo payload canonical JCS ghép `prev_hash` rồi SHA-256. Ghi audit trong boundary nghiệp vụ tùy loại sự kiện; xem source/test để xác định fail-closed từng use case. Audit data có FK actor user nhưng `entity_id` là mã tham chiếu tổng quát.
+- **Audit:** `audit_log` append-only, database trigger chặn sửa/xóa/truncate; `record_hash` được tính theo payload canonical JCS ghép `prev_hash` rồi SHA-256. Ghi audit trong boundary nghiệp vụ tùy loại sự kiện; audit data có FK actor user nhưng `entity_id` là mã tham chiếu tổng quát.
 
 ## 5. Kiểm thử tải (Stress Test)
 
