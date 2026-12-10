@@ -17,27 +17,86 @@ Nguồn version: `digitalbanking-backend/gradle/libs.versions.toml`, `digitalban
 
 ## 2. Kiến trúc hệ thống
 
-Backend được cấu trúc theo nghiệp vụ với lớp `api`, `adapter/in`, `application`, `domain` và `adapter/out` trong các module. Đây là cách tổ chức theo package-by-feature kết hợp phân lớp/ports-and-adapters: controller là inbound adapter; use case và transaction boundary ở application; model/quy tắc nằm trong domain; persistence và gateway là outbound adapter được kết nối qua API/port. Module dùng chung `common` cung cấp cấu hình, security, request context, crypto và error handling. Transfer HTTP hiện ở `transfercandidate/web`; README backend và `TransferHttpConfiguration` xác định đây là candidate boundary được đăng ký tường minh, không coi riêng sự hiện diện của controller là bằng chứng runtime đã bật toàn bộ transfer.
+Backend là modular monolith, tổ chức theo module nghiệp vụ và phân lớp `api`, `adapter/in`, `application`, `domain`, `adapter/out`. Controller là inbound adapter; use case/transaction boundary ở application; model/quy tắc ở domain; persistence và gateway ở outbound adapter. `common` cung cấp cấu hình, security, request context, crypto và error handling. Transfer HTTP hiện ở `transfercandidate/web`; đây là candidate boundary được đăng ký tường minh, không suy ra toàn bộ transfer runtime đã bật chỉ từ sự hiện diện của controller.
+
+### 2.1. Transfer Risk Assessment / Advisory AI
+
+Advisory là cảnh báo rủi ro bất thường trước khi khách hàng xác nhận chuyển khoản. Đây là **advisory-only**: không tự chặn transfer, không quyết định thanh toán và không ghi ledger. `POST /api/v1/transfer-risk-assessment` là endpoint riêng; `POST /api/v1/transfers` không đọc kết quả advisory. Người dùng vẫn có thể xác nhận khi đánh giá đang chạy hoặc không khả dụng. Cảnh báo không phải kết luận gian lận hay xác suất đã hiệu chuẩn.
+
+Frontend đặt `PreTransferAdvisoryPanel` trong màn hình review phía trên nút xác nhận. Với bản nháp hợp lệ, FE gửi tuần tự hai request advisory: lượt đầu chỉ chạy rule (`includeClassifier=false`) để hiện kết quả sớm; lượt sau yêu cầu kết hợp classifier (`includeClassifier=true`). FE hủy và bỏ kết quả cũ khi bản nháp/phiên đổi, hoặc hết 2.500 ms; lỗi/quá hạn chỉ hiện trạng thái chưa đánh giá được, không khóa form hay nút xác nhận.
+
+Backend xác thực quyền/ownership, lấy aggregate lịch sử và áp rule đã version hóa trong PostgreSQL. Khi classifier được bật và có đủ lịch sử/ngân sách, backend gửi các feature đã giảm thiểu cùng kết quả rule đến SystemOne qua HTTP; provider chỉ trả score, backend quyết định WARNING theo OR: rule cảnh báo **hoặc** score vượt ngưỡng versioned trong `banking.advisory_config`. Không gửi tên, số tài khoản, ID khách hàng/tài khoản, OTP, token, mô tả tự do hay raw history tới SystemOne. Dữ liệu/trace được lưu tách khỏi luồng ghi tiền; trace staff là read-only.
+
+```mermaid
+sequenceDiagram
+    actor U as Khách hàng
+    participant F as Frontend review
+    participant B as Backend advisory API
+    participant R as Rule + PostgreSQL aggregates
+    participant S as SystemOne classifier
+    U->>F: Mở review bản nháp
+    F->>B: POST risk-assessment, includeClassifier=false
+    B->>R: Kiểm quyền/ownership, tính rule
+    R-->>B: Rule status + reasons
+    B-->>F: Kết quả rule-only
+    F->>B: POST risk-assessment, includeClassifier=true
+    B->>R: Đọc feature và rule cho lượt này
+    B->>S: Feature tối thiểu + rule context, trong budget
+    S-->>B: Score hoặc lỗi/timeout
+    B-->>F: Rule OR classifier; warning / trạng thái
+    U->>F: Xác nhận độc lập với advisory
+    F->>B: POST /transfers theo flow hiện hành
+    Note over F,B: Transfer không đọc kết quả advisory
+```
+
+| Cấu hình backend (không chứa giá trị bí mật) | Vai trò / mặc định trong source |
+|---|---|
+| `APP_TRANSFER_ADVISORY_ENABLED` | Bật endpoint advisory; mặc định `false` |
+| `APP_TRANSFER_ADVISORY_BUDGET_MILLIS` | Budget tổng backend; mặc định `2000` ms |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_ENABLED` | Bật classifier ngoài; mặc định `false`, chỉ dùng khi advisory bật |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_BASE_URL`, `APP_TRANSFER_ADVISORY_SYSTEM_ONE_API_KEY`, `APP_TRANSFER_ADVISORY_SYSTEM_ONE_MODEL` | Endpoint, credential và model; bật SystemOne mà thiếu cấu hình bắt buộc thì ứng dụng fail-fast |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_FALLBACK_MODELS` | Danh sách model fallback theo thứ tự khi model trước không trả score hợp lệ |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS` | Timeout cấu hình cho SystemOne; mặc định `2` giây và bị giới hạn thêm bởi budget còn lại |
+| `APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE` | Giới hạn request advisory theo customer dùng bucket riêng, giá trị mặc định `30`/phút; bucket có cùng kho trạng thái limiter |
+
+SystemOne có timeout theo budget, fallback model trong cùng budget, giới hạn response 8 KiB và không theo redirect. Lỗi/quá hạn/response không hợp lệ không thành score 0: tín hiệu classifier bị bỏ qua, rule vẫn quyết định `WARNING`/`NO_WARNING`; thiếu policy/dữ liệu/công suất có thể trả `UNAVAILABLE`. Backend có semaphore 2 request/instance; FE timeout là 2.500 ms. Không có số đo p95/p99 tải thực tế được dùng ở đây. Ngưỡng classifier và policy rule được version trong DB, không phải biến môi trường. Chức năng mặc định tắt; việc bật với dữ liệu thật còn phụ thuộc review Privacy/Security và cổng nghiệm thu.
+
+### 2.2. AWS Cloud — pipeline và trạng thái triển khai
+
+Workflow [CD](.github/workflows/cd.yml) build frontend với mock tắt, đồng bộ `dist/` lên S3 và invalidates CloudFront. Backend được build thành Docker image và đẩy lên ECR với tag commit cùng `latest`; workflow triển khai tiếp đến EC2 qua SSH **chỉ khi cấu hình khóa SSH**, không thì chỉ build/push. Evidence hiện ghi backend image đã được cập nhật thủ công qua SSM Run Command trên EC2 và health `/actuator/health` trả 200; workflow CD trước đó ghi bước EC2 SSH bị skip. Đây không phải bằng chứng rằng mọi phần của cloud target đã sẵn sàng hoặc nghiệm thu.
 
 ```mermaid
 flowchart LR
-    U[Trình duyệt / React SPA] -->|HTTPS, REST JSON /api/v1| N[Nginx hoặc dev proxy]
-    N --> C[Inbound adapter / REST controller]
-    C --> A[Application use case / transaction]
-    A --> D[Domain và module ports]
-    D --> P[Outbound adapter JPA/JDBC]
-    P --> DB[(PostgreSQL 16 · banking)]
-    D --> L[Ledger · account · limit · audit]
-    L --> DB
-    D -.-> O[Notification / OTP gateway adapter]
-    O -.-> S[SMS/OTP simulator hoặc provider cấu hình]
-    D -.-> F[Fraud rule engine trong tiến trình]
-    C --> M[Problem Details · correlation ID]
-    A --> M
-    M --> U
+    G[GitHub Actions CD] -->|build dist, mock=false| S3[(S3 frontend bucket)]
+    U[Browser] -->|static site| CF[CloudFront]
+    CF --> S3
+    G -->|build/push image| ECR[Amazon ECR]
+    ECR -->|conditional workflow SSH| EC2[EC2 Docker backend]
+    SSM[Systems Manager] -->|manual deploy in cloud evidence| EC2
+    EC2 -.->|RDS PostgreSQL 16 là target Proposed, chưa xác minh runtime| RDS[(Amazon RDS private)]
+    DNS[Cloud docs: Cloudflare DNS] -.->|đề xuất TLS/reverse proxy| NG[Nginx + Let's Encrypt trên EC2]
+    NG -.->|định tuyến API theo target docs| EC2
 ```
 
-Với giao dịch tiền, luồng thiết kế tách xác minh step-up, tạo ý định/transfer và xử lý tiền trong transaction. Khi transfer runtime được đăng ký: request được xác thực/kiểm tra quyền và đầu vào; challenge step-up có thể trả `428`; lệnh hợp lệ qua idempotency; xử lý tiền phối hợp khóa tài khoản, kiểm tra số dư/hạn mức, ghi debit/credit ledger, audit và trạng thái. PostgreSQL là system of record. OTP/notification đi qua port/adapter; schema có bảng notification/outbox. Không tìm thấy AWS SNS SDK/client trong backend, vì vậy không mô tả đây là tích hợp SNS đang chạy. Các route có đánh dấu `partial`/`blocked` hoặc controller chưa được kích hoạt phải được xem theo trạng thái runtime trong OpenAPI/backend docs, không suy từ contract sang tính sẵn sàng production.
+Sơ đồ phân biệt phần được xác nhận bởi workflow/evidence với thành phần chỉ nằm trong target/runbook **Proposed**. AWS docs đề xuất Cloudflare DNS → Nginx/Let's Encrypt trên EC2, Nginx phục vụ SPA và proxy `/api/v1`, Backend container truy cập RDS PostgreSQL 16 private; nhưng RDS, DNS, Nginx/TLS, đường API từ CloudFront/S3 và các gate mạng/backup chưa được chứng minh là cấu hình runtime hiện hành. Workflow CD không provision RDS/Nginx, không cấu hình reverse proxy/SSL và không chạy migration/release smoke. Không gộp target này với kiến trúc local.
+
+OTP/SMS trong backend đi qua HTTP adapter tùy chọn `APP_NOTIFICATION_SMS_ENDPOINT`; code không chứa AWS SNS client. Cloud smoke ngày 08/12/2026 ghi nhận container `sns-bridge` và worker `/tmp/otp-to-ntfy.py` đang chạy ngoài repository, không ghi nhận cấu hình kết nối hoặc chứng minh đường đi end-to-end giữa backend và bridge. Không xem bridge là thành phần do repo/CD dựng.
+
+### 2.3. Môi trường phát triển local
+
+Local frontend chạy Vite riêng, ngoài Docker Compose backend/PostgreSQL. `pnpm dev:api` dùng dev proxy tới API cấu hình; `pnpm dev:mock` bật MSW rõ ràng để test/demo và không gọi backend cho API đã mock. Compose backend publish API/PostgreSQL trên loopback; Nginx, CloudFront và RDS không thuộc Compose local.
+
+```mermaid
+flowchart LR
+    B[Browser] --> V[Vite React dev server]
+    V -->|pnpm dev:api, proxy API| API[Backend Docker Compose :18080]
+    API --> DB[(PostgreSQL Docker Compose :15432)]
+    B -.->|pnpm dev:mock, MSW intercept| M[Mock handlers]
+```
+
+Với giao dịch tiền, luồng thiết kế tách step-up, tạo ý định/transfer và xử lý tiền trong transaction. Khi transfer runtime được đăng ký: request được xác thực/kiểm tra quyền và đầu vào; challenge step-up có thể trả `428`; lệnh hợp lệ qua idempotency; xử lý tiền phối hợp khóa tài khoản, kiểm tra số dư/hạn mức, ghi debit/credit ledger, audit và trạng thái. PostgreSQL là system of record. Notification/OTP đi qua port/adapter; schema có bảng notification/outbox. Các route `partial`/`blocked` hoặc controller chưa được kích hoạt phải được đánh giá theo trạng thái runtime trong OpenAPI/backend docs, không suy từ contract sang production readiness.
+
+Sơ đồ schema rút gọn dựa trên migration Flyway hiện tại, không phải kiến trúc triển khai; quan hệ thể hiện qua FK. `audit_log.entity_id` là mã thực thể dạng chuỗi, không phải FK trực tiếp tới transfer.
 
 ## 3. Thiết kế cơ sở dữ liệu & đặc tả API
 
@@ -295,6 +354,9 @@ Các nhóm trên không thay thế configuration reference của từng môi tr�
 - [Frontend README](digitalbanking-frontend/README.md), [package.json](digitalbanking-frontend/package.json)
 - [OpenAPI v1](digitalbanking-docs/openapi/digital-banking-v1.yaml), [OpenAPI v2](digitalbanking-docs/openapi/digital-banking-v2.yaml)
 - [Technical stack](digitalbanking-docs/docs-common/05.%20Technical%20stack.md), [System architecture](digitalbanking-docs/docs-common/06.%20System%20architecture.md), [Database design](digitalbanking-docs/docs-common/04.%20Database%20design%20%26%20analysis.md), [Test plan](digitalbanking-docs/docs-common/09.%20Test%20plan.md)
+- [AI advisory design](digitalbanking-docs/docs-common/design/06.%20transfer-advisory.md), [BE AI verification](digitalbanking-docs/docs-backend/modules/fraud/BE-AI-03-verification-report.md), [FE transfer feature](digitalbanking-docs/docs-frontend/features/FE-03-transfers.md)
+- [AWS cloud deployment plan](digitalbanking-docs/docs-backend/deployment/cloud-deployment-plan.md), [AWS network/TLS decision](digitalbanking-docs/docs-backend/deployment/cloud-network-dns-tls.md), [AWS database decision](digitalbanking-docs/docs-backend/deployment/cloud-database-decision.md), [AWS runbook](digitalbanking-docs/docs-backend/deployment/cloud-runbook.md)
+- [Cloud smoke evidence](digitalbanking-docs/docs-frontend/evidence/FE-REL-03/2026-12-08-b6f220f/run-01.md), [Cloud runbook (common)](digitalbanking-docs/docs-common/12.%20Cloud%20Deployment%20%26%20Runbook.md)
 - [Frontend work tracker](digitalbanking-docs/docs-frontend/management/03-work-tracker.md), [task-run evidence](digitalbanking-docs/docs-frontend/evidence/README.md)
 - [CI](.github/workflows/ci.yml), [CD](.github/workflows/cd.yml), [stress plotting tool](stress-test/plot_stress.py), [stress report draft](stress-test/stress_report_draft.md)
 
