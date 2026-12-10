@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:46:45.885Z" hostname="MacBook-Pro-3.local" time="16.587">
+  <properties />
+  <testcase name="unsupportedMethodNeverUsesOtpOrMutatesChallenge()" classname="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" time="1.503" />
+  <testcase name="expiredProofReturns410()" classname="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" time="0.997" />
+  <testcase name="wrongOtpCommitsAttemptAndReturns401WithoutEchoingProof()" classname="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" time="1.103" />
+  <testcase name="validOtpVerifiesOnlyOwnedBoundRowAndReturnsExactSafeSchema()" classname="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" time="1.329" />
+  <testcase name="malformedOrIncompleteInputIsRejectedWithoutMutatingChallenge()" classname="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" time="1.0" />
+  <testcase name="foreignChallengeIsNotFoundAndClientActorHeadersCannotOverrideSession()" classname="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" time="1.636" />
+  <testcase name="testOnlyConsumerReturnsActual428EnvelopeForSentChallengeWithoutExecuting()" classname="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" time="0.907" />
+  <testcase name="authenticationAndCookieCsrfAreRequiredBeforeVerification()" classname="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" time="1.078" />
+  <testcase name="testOnlyConsumerClassifiesWrongBindingAndExpiryInsteadOf428()" classname="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" time="1.008" />
+  <testcase name="loginChallengeCannotBeUpgradedByAuthenticatedStepUpEndpoint()" classname="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" time="1.034" />
+  <testcase name="invalidMethodOrNestedProofIsBadRequestWithoutMutatingChallenge()" classname="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" time="0.969" />
+  <testcase name="sensitiveActionIsAnAllowedAuthenticatedPurpose()" classname="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" time="1.074" />
+  <testcase name="exceedingAttemptsLocksChallengeAndEvenCorrectProofCannotUpgradeIt()" classname="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" time="1.825" />
+  <testcase name="testOnlyConsumerExecutesOnceAndConsumedProofCannotBeVerifiedOrConsumedAgain()" classname="com.simulatedbank.banking.identity.StepUpVerificationHttpIntegrationTest" time="1.118" />
+  </testsuite>

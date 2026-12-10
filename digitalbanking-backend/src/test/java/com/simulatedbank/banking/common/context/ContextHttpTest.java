@@ -17,7 +17,7 @@ import java.util.concurrent.Callable;
 import org.junit.jupiter.api.Test;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
@@ -28,7 +28,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@WebMvcTest(controllers = ContextHttpTest.Fixture.class)
+@WebMvcTest(controllers = ContextHttpTest.Fixture.class, properties = "app.transfer.enabled=false")
 @Import({ContextHttpTest.Fixture.class, ContextHttpTest.SecurityHarness.class,
         RequestContextConfig.class, ProblemWriter.class, GlobalExceptionHandler.class})
 class ContextHttpTest {

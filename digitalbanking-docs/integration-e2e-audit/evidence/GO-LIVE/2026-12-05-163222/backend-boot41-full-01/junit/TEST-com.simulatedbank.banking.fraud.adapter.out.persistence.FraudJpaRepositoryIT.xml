@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.fraud.adapter.out.persistence.FraudJpaRepositoryIT" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T11:14:19.937Z" hostname="MacBook-Pro-3.local" time="1.093" originalXmlSha256="73dfea88d70cbf2acabe01b2d647d33194de1a0a56c6d99eace597acd819dd53">
+  <testcase name="insertRuleConfig preserves INSERT semantics: duplicate (ruleCode, version) throws DataIntegrityViolationException and leaves initial data unchanged" classname="com.simulatedbank.banking.fraud.adapter.out.persistence.FraudJpaRepositoryIT" time="1.025" />
+  <testcase name="FraudRuleConfig JPA entity correctly handles composite primary key and time-bound queries" classname="com.simulatedbank.banking.fraud.adapter.out.persistence.FraudJpaRepositoryIT" time="0.018" />
+  <testcase name="FraudFlag JPA entity correctly maps JSONB matched_value, enums, nullable review fields" classname="com.simulatedbank.banking.fraud.adapter.out.persistence.FraudJpaRepositoryIT" time="0.025" />
+  <testcase name="Fraud entities persist nullable fields and respect transaction rollback" classname="com.simulatedbank.banking.fraud.adapter.out.persistence.FraudJpaRepositoryIT" time="0.011" />
+  <testcase name="findActiveRules preserves ordering: ruleCode ASC, version DESC" classname="com.simulatedbank.banking.fraud.adapter.out.persistence.FraudJpaRepositoryIT" time="0.012" />
+  </testsuite>

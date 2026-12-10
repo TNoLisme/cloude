@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:28:32.247Z" hostname="MacBook-Pro-3.local" time="16.876">
+  <properties />
+  <testcase name="[1] gap=MOVEMENT" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.623" />
+  <testcase name="[2] gap=DUPLICATE_LEDGER" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.39" />
+  <testcase name="[3] gap=LIMIT_RELEASED" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.395" />
+  <testcase name="[4] gap=AUDIT" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.37" />
+  <testcase name="[5] gap=MODE" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.38" />
+  <testcase name="[6] gap=RESPONSE" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.491" />
+  <testcase name="[7] gap=RESPONSE_MISMATCH" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.437" />
+  <testcase name="[8] gap=READ_ERROR" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.384" />
+  <testcase name="expiredDirectClaimFencesDelayedWorkerAndNeedsManualReview()" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.421" />
+  <testcase name="reconcilesMatchedIncidentWithOriginalResponseAndSnapshotWithoutReposting()" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.393" />
+  <testcase name="busyCustomerGuardAndTransferRowAreSkippedWithoutCountingAnAttempt()" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.407" />
+  <testcase name="[1] fault=BEFORE_COMMIT" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.451" />
+  <testcase name="[2] fault=AFTER_COMMIT" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.457" />
+  <testcase name="recoveryBindsEachRecordAndRestoresOuterContextEvenOnFailure()" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.456" />
+  <testcase name="concurrentWorkerSkipsEvenWhenActiveWorkerLeaseExpiresUnderLock()" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="3.491" />
+  <testcase name="failureBeforeClaimCommitLeavesNoDurableAttempt()" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.38" />
+  <testcase name="cursorAdvancesPastBusyRowsInsteadOfRestartingAtTheOldest()" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="2.795" />
+  <testcase name="retryStopsAtFiveAttemptsOrFifteenMinutesAndWritesManualState()" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.697" />
+  <testcase name="auditFailureRollsBackTransferResponseAndReservation()" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.422" />
+  <testcase name="[1] state=SETTLED" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.39" />
+  <testcase name="[2] state=LEGACY_USAGE" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.439" />
+  <testcase name="purgeSkipsLockedRetryAndPendingRowsAndAllowsKeyReuseOnlyAfterDelete()" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.502" />
+  <testcase name="jobRequiresTrustedSystemContext()" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.345" />
+  <testcase name="staleEpochOrTokenCannotMatchNewClaimAfterConfirmedRollback()" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.475" />
+  <testcase name="pendingSnapshotIncludesManualRowsAndUsesPrimaryClock()" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.446" />
+  <testcase name="crashAfterT1ResumesOnlyAfterClaimCommitsAndRestartDoesNotRunAgain()" classname="com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest" time="0.431" />
+  </testsuite>

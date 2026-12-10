@@ -1,0 +1,855 @@
+[
+  {
+    "id": "FET-01",
+    "status": "Pass",
+    "part": "Login/session/reload/logout",
+    "tasks": "VP-04/05/24",
+    "evidence": [
+      "journeys-04/auth/observations/result.json",
+      "https-dr-02/d4/result.json"
+    ],
+    "limitations": "API thật; không signoff người.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "FET-02",
+    "status": "Blocked",
+    "part": "OTP đạt; trusted-device fallback chưa có",
+    "tasks": "VP-04/23C",
+    "evidence": [
+      "journeys-04/auth/observations/result.json",
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "Passcode/FIDO positive Must chưa kiểm được.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "FET-03",
+    "status": "Pass",
+    "part": "Profile/accounts masked ownership",
+    "tasks": "VP-14",
+    "evidence": [
+      "journeys-01/reads/observations/result.json"
+    ],
+    "limitations": "Không mở rộng quyền Auditor chưa chốt.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "FET-04",
+    "status": "Pass",
+    "part": "Own/intrabank validation/limit/receipt",
+    "tasks": "VP-06/10/12",
+    "evidence": [
+      "journeys-04/auth/observations/result.json",
+      "journeys-01/smoke/observations/result.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Default lifecycle táchFET09.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "FET-05",
+    "status": "Pass",
+    "part": "Step-up428/binding/continuation",
+    "tasks": "VP-07",
+    "evidence": [
+      "journeys-01/transfer/observations/result.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "T0không tạoT1.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "FET-06",
+    "status": "Pass",
+    "part": "Doubleclick/lostresponse/replay/conflict",
+    "tasks": "VP-07",
+    "evidence": [
+      "journeys-01/transfer/observations/result.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Giữ intent; mộtmoney effect.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "FET-07",
+    "status": "Pass",
+    "part": "PENDING/Unknown/restart/reconcile",
+    "tasks": "VP-09",
+    "evidence": [
+      "recovery-full-01/result.json",
+      "recovery-full-01/browser/result.json"
+    ],
+    "limitations": "ReloadkhôngPOST; mấtmemoryreference giữ Unknown cócảnhbáo.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "FET-08",
+    "status": "Pass",
+    "part": "History filter/page/UTC/read-only/detail",
+    "tasks": "VP-14",
+    "evidence": [
+      "journeys-01/reads/observations/result.json"
+    ],
+    "limitations": "Fixture history là đọc, không minh chứng settle các fixture rows.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "FET-09",
+    "status": "Blocked",
+    "part": "Current/cutover/makerchecker đạt; default còn mở",
+    "tasks": "VP-11/12/13/23F",
+    "evidence": [
+      "journeys-01/limits/observations/result.json",
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "Không coiQA seed là defaultdurable5M/20M.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "FET-10",
+    "status": "Blocked",
+    "part": "Staff scoped reads/fraud review đạt; profile scope mở",
+    "tasks": "VP-14/17/23A",
+    "evidence": [
+      "journeys-01/fraud-review/observations/result.json",
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "Phone search/Auditor profile cần owner.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "FET-11",
+    "status": "Blocked",
+    "part": "Audit filter/detail/export đạt; anonlookup conflict",
+    "tasks": "VP-19/25",
+    "evidence": [
+      "journeys-01/audit/observations/result.json",
+      "independent-review.md"
+    ],
+    "limitations": "R25-03 giaoBE/Security; R25-01 ghi ởSEC05.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "FET-12",
+    "status": "Blocked",
+    "part": "QA roleoperations đạt; target production chưa có",
+    "tasks": "VP-15/23B",
+    "evidence": [
+      "journeys-01/roles/observations/result.json",
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "Dev exactIDflag không phải nguồn staff production.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "FET-13",
+    "status": "Pass",
+    "part": "Cache/CSRF/directURL/logout đa tab",
+    "tasks": "VP-05/14",
+    "evidence": [
+      "journeys-04/auth/observations/result.json",
+      "journeys-01/reads/observations/result.json"
+    ],
+    "limitations": "403banđầu phải chờ204 thựctrước kếtluận.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "FET-14",
+    "status": "Blocked",
+    "part": "Viewportloaded/keyboard/CSSzoom có kiểm; nativezoom/review chưa có",
+    "tasks": "VP-25",
+    "evidence": [
+      "journeys-06/responsive/observations/result.json",
+      "journeys-04/auth/observations/result.json",
+      "frontend-full-01/invocation.json"
+    ],
+    "limitations": "Ảnh360auth04 là loading; ảnh loaded kiểm riêng. Chưa nativebrowserzoom/full focus-a11y; bundle>500kB warning.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "FET-15",
+    "status": "Pass",
+    "part": "Build/SPAdeeps/linkAPI/HTTPS/cookie",
+    "tasks": "VP-24/25",
+    "evidence": [
+      "frontend-full-01/invocation.json",
+      "https-dr-02/d4/result.json"
+    ],
+    "limitations": "DemoDockerloopback, không cloudprod.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "SEC-CHK-01",
+    "status": "Pass",
+    "part": "Password/OTP Argon2id và lockout",
+    "tasks": "VP-18/23",
+    "evidence": [
+      "backend-full-02/summary.json",
+      "journeys-01/lockout/result.json"
+    ],
+    "limitations": "Synthetic; tạm5lần10phút và lần3rolling24h khóa vôhạn.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "SEC-CHK-02",
+    "status": "Pass",
+    "part": "Session flags/CSRF",
+    "tasks": "VP-24",
+    "evidence": [
+      "https-dr-02/d4/result.json",
+      "journeys-04/auth/observations/result.json"
+    ],
+    "limitations": "Secure cookie kiểm dướiHTTPS, không suy từHTTPdev.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "SEC-CHK-03",
+    "status": "Pass",
+    "part": "Stepup binding/singleuse/noT1",
+    "tasks": "VP-07",
+    "evidence": [
+      "journeys-01/transfer/observations/result.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "OTP đường triển khai; FIDO device riêngAC002.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "SEC-CHK-04",
+    "status": "Pass",
+    "part": "Ownership403 và durable C3",
+    "tasks": "VP-18",
+    "evidence": [
+      "journeys-01/audit-denials/observations/result.json"
+    ],
+    "limitations": "Customeraccount/transfer/history vectors đã kiểm.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "SEC-CHK-05",
+    "status": "Fail",
+    "part": "RBAC chặn403/409 nhưng thiếu POSTAdmin C3",
+    "tasks": "VP-18/25",
+    "evidence": [
+      "journeys-05/admin-denials/observations/result.json"
+    ],
+    "limitations": "R25-01 High;4POST0row,GETcontrol1row.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "SEC-CHK-06",
+    "status": "Blocked",
+    "part": "PII hiện hữu mã hóa/mask đạt; CCCD còn mở",
+    "tasks": "VP-24",
+    "evidence": [
+      "backend-full-02/summary.json",
+      "https-dr-02/d4/result.json"
+    ],
+    "limitations": "CCCDkhôngschemaCUS-OI-01; userkhôngthêmtrongVP24. EmailPG riêng, không claimbrowserfixtureemail.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "SEC-CHK-07",
+    "status": "Pass",
+    "part": "Log/response secret hygiene trong phạm vi đã chạy",
+    "tasks": "VP-18/20/25",
+    "evidence": [
+      "journeys-01/audit-denials/observations/result.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Không là full penetration/supply-chain scan.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "SEC-CHK-08",
+    "status": "Pass",
+    "part": "Audit/ledger appendonly + canonicalchain",
+    "tasks": "VP-24",
+    "evidence": [
+      "https-dr-02/dr/restore.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Tamperchỉ DBclone; cleanrestorekiểmlạiPass.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "MONEY-01",
+    "status": "Pass",
+    "part": "Không số dư âm",
+    "tasks": "VP-07/08/09/18/24/25",
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Kết luận trên dữ liệu synthetic đã kiểm; MONEY10 không đóng CCCD SEC06 hoặc full retention.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "MONEY-02",
+    "status": "Pass",
+    "part": "Debit/credit nguyên tử",
+    "tasks": "VP-07/08/09/18/24/25",
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Kết luận trên dữ liệu synthetic đã kiểm; MONEY10 không đóng CCCD SEC06 hoặc full retention.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "MONEY-03",
+    "status": "Pass",
+    "part": "Đúng hai ledger cân bằng",
+    "tasks": "VP-07/08/09/18/24/25",
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Kết luận trên dữ liệu synthetic đã kiểm; MONEY10 không đóng CCCD SEC06 hoặc full retention.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "MONEY-04",
+    "status": "Pass",
+    "part": "FAILED/PENDING không money lệch",
+    "tasks": "VP-07/08/09/18/24/25",
+    "evidence": [
+      "backend-full-02/summary.json",
+      "recovery-precommit-01/snapshot-validation.json"
+    ],
+    "limitations": "Kết luận trên dữ liệu synthetic đã kiểm; MONEY10 không đóng CCCD SEC06 hoặc full retention.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "MONEY-05",
+    "status": "Pass",
+    "part": "Key/hash tối đa một effect",
+    "tasks": "VP-07/08/09/18/24/25",
+    "evidence": [
+      "backend-full-02/summary.json",
+      "journeys-01/transfer/observations/result.json"
+    ],
+    "limitations": "Kết luận trên dữ liệu synthetic đã kiểm; MONEY10 không đóng CCCD SEC06 hoặc full retention.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "MONEY-06",
+    "status": "Pass",
+    "part": "Terminal immutable",
+    "tasks": "VP-07/08/09/18/24/25",
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Kết luận trên dữ liệu synthetic đã kiểm; MONEY10 không đóng CCCD SEC06 hoặc full retention.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "MONEY-07",
+    "status": "Pass",
+    "part": "T1created/T2terminal C1 linkage",
+    "tasks": "VP-07/08/09/18/24/25",
+    "evidence": [
+      "backend-full-02/summary.json",
+      "recovery-full-01/snapshot-validation.json"
+    ],
+    "limitations": "Kết luận trên dữ liệu synthetic đã kiểm; MONEY10 không đóng CCCD SEC06 hoặc full retention.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "MONEY-08",
+    "status": "Pass",
+    "part": "Lostresponse retry không doubledebit",
+    "tasks": "VP-07/08/09/18/24/25",
+    "evidence": [
+      "recovery-full-01/snapshot-validation.json",
+      "journeys-01/transfer/observations/result.json"
+    ],
+    "limitations": "Kết luận trên dữ liệu synthetic đã kiểm; MONEY10 không đóng CCCD SEC06 hoặc full retention.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "MONEY-09",
+    "status": "Pass",
+    "part": "Ownership isolation",
+    "tasks": "VP-07/08/09/18/24/25",
+    "evidence": [
+      "journeys-01/audit-denials/observations/result.json"
+    ],
+    "limitations": "Kết luận trên dữ liệu synthetic đã kiểm; MONEY10 không đóng CCCD SEC06 hoặc full retention.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "MONEY-10",
+    "status": "Pass",
+    "part": "PII masking hiện hữu",
+    "tasks": "VP-07/08/09/18/24/25",
+    "evidence": [
+      "journeys-01/audit/observations/result.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Kết luận trên dữ liệu synthetic đã kiểm; MONEY10 không đóng CCCD SEC06 hoặc full retention.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "D1",
+    "status": "Pass",
+    "part": "Concurrent funded10/20, Postgres locks/rollback",
+    "tasks": "VP-08/09/22/24/25",
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Fresh fullgate;5roundstresshistoricalVP08không gọi thành5freshround.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "D2",
+    "status": "Pass",
+    "part": "Samekey replay/10concurrent/byteexact",
+    "tasks": "VP-08/09/22/24/25",
+    "evidence": [
+      "journeys-01/transfer/observations/result.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "HTTPbrowser+PG; mộtmoney effect.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "D3",
+    "status": "Pass",
+    "part": "Credit/auditfailure và JVMcrash/recovery",
+    "tasks": "VP-08/09/22/24/25",
+    "evidence": [
+      "backend-full-02/summary.json",
+      "recovery-full-01/result.json",
+      "recovery-precommit-01/result.json"
+    ],
+    "limitations": "HaiJVM/lease120s/poll60s thực.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "D4",
+    "status": "Fail",
+    "part": "11groupsdemođạt; mở rộngPOSTAdminC3fail",
+    "tasks": "VP-08/09/22/24/25",
+    "evidence": [
+      "https-dr-02/d4/result.json",
+      "https-dr-02/dr/restore.json",
+      "journeys-05/admin-denials/observations/result.json"
+    ],
+    "limitations": "D4runner11groupskhôngphủ4POSTAdminmới. SEC06CCCDcònmở.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "D5",
+    "status": "Pass",
+    "part": "Target20RPS600s + mixed + reconcile",
+    "tasks": "VP-08/09/22/24/25",
+    "evidence": [
+      "load-target-02/load.json",
+      "load-target-02/reconciliation.json",
+      "load-mixed-01/load.json",
+      "load-mixed-01/reconciliation.json"
+    ],
+    "limitations": "Nodeequivalentrunner, localDocker khôngbenchmarkcloud.",
+    "applicationRevision": "07112ff; see source manifest"
+  },
+  {
+    "id": "NFR-001",
+    "status": "Pass",
+    "part": "Transfer p95/p99",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "load-target-02/load.json"
+    ],
+    "limitations": "Target02 p95=46.25ms,p99=141.18ms,12000/12000response201 trong600s,0%error; khôngdùnglượt01hostsleep.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-002",
+    "status": "Pass",
+    "part": "History/status p95",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "load-mixed-01/load.json"
+    ],
+    "limitations": "Should; từng nhóm mixed, không suy từtransfer.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Should"
+  },
+  {
+    "id": "NFR-003",
+    "status": "Pass",
+    "part": "Auth/OTP p95",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "load-mixed-01/load.json"
+    ],
+    "limitations": "Should; sốmẫuAuthnhỏtrongmixed, khôngstressArgon2 riêng.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Should"
+  },
+  {
+    "id": "NFR-004",
+    "status": "Pass",
+    "part": "20RPS10min/error<1%",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "load-target-02/load.json"
+    ],
+    "limitations": "Target02 p95=46.25ms,p99=141.18ms,12000/12000response201 trong600s,0%error; khôngdùnglượt01hostsleep.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-005",
+    "status": "Chưa chạy",
+    "part": "99.9%availability toàn demo",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "https-dr-02/d4/result.json"
+    ],
+    "limitations": "Healthsmoke/DRkhôngchứngminh99.9%uptimewindow.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Should"
+  },
+  {
+    "id": "NFR-006",
+    "status": "Pass",
+    "part": "Recoverykhôngledgerinconsistency",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "recovery-full-01/result.json",
+      "recovery-precommit-01/snapshot-validation.json"
+    ],
+    "limitations": "Lease120s/poll60s, reconcile trong5phút.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-007",
+    "status": "Pass",
+    "part": "RTO/RPO demo",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "https-dr-02/dr/restore.json"
+    ],
+    "limitations": "LocalDocker;RPOcậntrên2.621s/1marker mấtchủđích.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Should"
+  },
+  {
+    "id": "NFR-008",
+    "status": "Fail",
+    "part": "Externalfailure khôngđảotiền; deliveryretrybịrỗng",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "backend-full-02/summary.json",
+      "slow-notification-03/result.json"
+    ],
+    "limitations": "Money/fraudfailopenđạt;R25-02 ảnhhưởngthôngbáo.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-009",
+    "status": "Pass",
+    "part": "Atomicity/no-negative",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "PostgreSQL16.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-010",
+    "status": "Pass",
+    "part": "Concurrency safety",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Funded10/20 và10samekey.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-011",
+    "status": "Pass",
+    "part": "TTL>=24h/noPendingpurge",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Thờiđiểm injectedClock/PGtests, khôngđợi24hwallclock.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-012",
+    "status": "Pass",
+    "part": "Terminal immutable",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "DBtriggers+application.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-013",
+    "status": "Pass",
+    "part": "TLS1.2/1.3",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "https-dr-02/d4/result.json"
+    ],
+    "limitations": "QA localhostCA pinned;legacyTLS/CBCrefused.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-014",
+    "status": "Blocked",
+    "part": "AES-GCM trườnghiệnhữu, CCCD mở",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "KhôngcoiCCCDkhôngtồntạilàđạt.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-015",
+    "status": "Pass",
+    "part": "Passwordstorage",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "Argon2idproviderthật; khôngplaintext.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-016",
+    "status": "Pass",
+    "part": "OTPsecurity",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "backend-full-02/summary.json",
+      "journeys-04/auth/observations/result.json"
+    ],
+    "limitations": "Hash/TTL/attempt/singleuse + cooldownquota.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-017",
+    "status": "Blocked",
+    "part": "RBAC hiện hành chặn; matrixprofilecòncontract",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md",
+      "journeys-01/reads/observations/result.json"
+    ],
+    "limitations": "Không tự cấpAuditorprofile.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-018",
+    "status": "Fail",
+    "part": "Websecurity/C3 thiếu",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "https-dr-02/d4/result.json",
+      "journeys-05/admin-denials/observations/result.json"
+    ],
+    "limitations": "CSRF/CSP/rateđạt,HighR25-01mở;chưa fullOWASPpentest.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-019",
+    "status": "Pass",
+    "part": "Secret qua runtime config",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "backend-full-02/summary.json",
+      "https-dr-02/d4/result.json"
+    ],
+    "limitations": "Review+logscanphạmviđãchạy; khôngVault/rotationprod.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-020",
+    "status": "Pass",
+    "part": "Mask PIIhiệnhữu",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "backend-full-02/summary.json",
+      "journeys-01/audit/observations/result.json"
+    ],
+    "limitations": "CCCDthiếutáchSEC06; khôngclaimPII chưa schema.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-021",
+    "status": "Pass",
+    "part": "Appendonly/tamperevident",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "https-dr-02/dr/restore.json",
+      "backend-full-02/summary.json"
+    ],
+    "limitations": "CanonicalJDBCverifier+clone tamper.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-022",
+    "status": "Fail",
+    "part": "Retention5năm/legalhold",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "Thiếuruntimearchive/hold/checkpoint.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-023",
+    "status": "Fail",
+    "part": "100%sensitiveaudited",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "journeys-05/admin-denials/observations/result.json"
+    ],
+    "limitations": "4POSTAdmin4030C3;moneyC1đạt.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-024",
+    "status": "Pass",
+    "part": "Demo20RPS/scale cơbản",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "load-target-02/load.json",
+      "recovery-full-01/result.json"
+    ],
+    "limitations": "2JVM recoverykhônglàbenchmarkscaleout.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Should"
+  },
+  {
+    "id": "NFR-025",
+    "status": "Pass",
+    "part": "Structuredlogs/metric/health",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "https-dr-02/d4/result.json",
+      "journeys-01/contract/result.json"
+    ],
+    "limitations": "CurrentmetricsvàD5samples; khôngclaimmọialertproduction.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-026",
+    "status": "Pass",
+    "part": "OpenAPI/versioning",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "journeys-01/contract/result.json",
+      "frontend-full-01/invocation.json"
+    ],
+    "limitations": "31operationv1metadatahashcontract.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Should"
+  },
+  {
+    "id": "NFR-027",
+    "status": "Pass",
+    "part": "Critical automated tests/coverage",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "backend-full-02/summary.json",
+      "backend-full-02/coverage.json",
+      "frontend-full-01/invocation.json"
+    ],
+    "limitations": "BEline90.349%>=80;branch73.828%;FE272tests nhưngkhôngthuFEcoveragereport.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Should"
+  },
+  {
+    "id": "NFR-028",
+    "status": "Pass",
+    "part": "Problem/errorsclarity",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "journeys-01/contract/result.json",
+      "journeys-04/auth/observations/result.json"
+    ],
+    "limitations": "Cócode/correlation/retryable trongvector;UXhumanreviewchưacó.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-029",
+    "status": "Pass",
+    "part": "TiếngViệt/VND/timezone",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "journeys-04/auth/observations/result.json",
+      "journeys-01/reads/observations/result.json"
+    ],
+    "limitations": "Receipt2000.50VND vàAsiaHoChiMinh/UTCboundaries.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-030",
+    "status": "Blocked",
+    "part": "Classification vàmatrixscope",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md",
+      "https-dr-02/d4/result.json"
+    ],
+    "limitations": "4cấpcóthiếtkế; quyềnprofileAuditorchưachốt.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-031",
+    "status": "Fail",
+    "part": "Retention/archive/hold",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "../../../vu phuong/tasks/VP-23-followups.md"
+    ],
+    "limitations": "Runtimechưacó; Mustkhôngdefer.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  },
+  {
+    "id": "NFR-032",
+    "status": "Pass",
+    "part": "Synthetic demo seed",
+    "tasks": "VP-01–25",
+    "evidence": [
+      "baseline.json",
+      "https-dr-02/d4/result.json"
+    ],
+    "limitations": "QAprovisionfixture,khôngdữliệukháchhàngthật.",
+    "applicationRevision": "07112ff; see source manifest",
+    "priority": "Must"
+  }
+]

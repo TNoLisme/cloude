@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:48:41.469Z" hostname="MacBook-Pro-3.local" time="1.012" originalXmlSha256="6486d4c5f10156cd96fcfb3555edb50bd4a20368b124b6ff5099e0ffe6ec2ca5">
+  <testcase name="SEC-01: disabled, expired and revoked sessions are rejected with 401" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.038" />
+  <testcase name="SEC-01: a checker without ROLE_MANAGE cannot approve a role change and changes nothing" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.028" />
+  <testcase name="SEC-01: a CUSTOMER actor is denied every Admin route with 403 and a C3 fact" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.097" />
+  <testcase name="SEC-01: missing or unverifiable credentials are 401, never 403 or 200" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.025" />
+  <testcase name="SEC-01: a maker cannot propose a role change for themselves" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.034" />
+  <testcase name="SEC-01: forged role/user headers and body claims never escalate an actor" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.271" />
+  <testcase name="SEC-01: AUDITOR keeps only its approved read permissions" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.069" />
+  <testcase name="SEC-01: a maker cannot approve their own request even with the CHECKER privilege" classname="com.simulatedbank.banking.admin.adapter.in.AdminSecurityMatrixPostgreSqlIntegrationTest" time="0.444" />
+  </testsuite>

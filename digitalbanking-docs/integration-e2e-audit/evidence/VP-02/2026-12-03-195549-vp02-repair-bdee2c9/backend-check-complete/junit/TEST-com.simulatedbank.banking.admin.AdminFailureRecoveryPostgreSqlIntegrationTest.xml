@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.AdminFailureRecoveryPostgreSqlIntegrationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-03T14:14:34.879Z" hostname="MacBook-Pro-3.local" time="8.251">
+  <properties />
+  <testcase name="TST-05: a retry runs in a new transaction, never inside the aborted one" classname="com.simulatedbank.banking.admin.AdminFailureRecoveryPostgreSqlIntegrationTest" time="1.714" />
+  <testcase name="TST-05: a connection failure inside the business transaction rolls back and the key retries" classname="com.simulatedbank.banking.admin.AdminFailureRecoveryPostgreSqlIntegrationTest" time="0.971" />
+  <testcase name="TST-05: an approval INSERT failure rolls back claim/challenge and the same proof retries once" classname="com.simulatedbank.banking.admin.AdminFailureRecoveryPostgreSqlIntegrationTest" time="0.523" />
+  <testcase name="TST-05: a database outage yields the documented error envelope, no partial state, and recovers" classname="com.simulatedbank.banking.admin.AdminFailureRecoveryPostgreSqlIntegrationTest" time="0.234" />
+  <testcase name="TST-05: an Identity provider lock timeout is a retryable 503 and leaves no effects" classname="com.simulatedbank.banking.admin.AdminFailureRecoveryPostgreSqlIntegrationTest" time="1.318" />
+  <testcase name="TST-05: non-retryable denials never open a decision transaction or create state" classname="com.simulatedbank.banking.admin.AdminFailureRecoveryPostgreSqlIntegrationTest" time="0.812" />
+  <testcase name="TST-05: an approval UPDATE failure rolls back provider, claim and challenge before retry" classname="com.simulatedbank.banking.admin.AdminFailureRecoveryPostgreSqlIntegrationTest" time="0.945" />
+  <testcase name="TST-05: a C2 audit failure rolls back approval/provider/claim/challenge, then retries once" classname="com.simulatedbank.banking.admin.AdminFailureRecoveryPostgreSqlIntegrationTest" time="0.886" />
+  <testcase name="TST-05: a commit whose response never reached the client replays without a second effect" classname="com.simulatedbank.banking.admin.AdminFailureRecoveryPostgreSqlIntegrationTest" time="0.842" />
+  </testsuite>

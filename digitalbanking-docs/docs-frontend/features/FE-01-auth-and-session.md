@@ -1,5 +1,7 @@
 # FE-01 — Xác thực và phiên
 
+> M4 v1 ngày 27/11/2026: phiên staff Operations/Admin/Auditor được điều hướng vào khu vực staff chỉ đọc; role ở FE chỉ quyết định menu/route, GET vẫn do BE gate. 403 từ BE loại cache staff, 401 quay lại đăng nhập; logout/đổi phiên xóa cache và hủy request. Browser M4 đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-01 |
@@ -11,13 +13,15 @@
 
 ## 1. Mục tiêu và phạm vi
 
-Cung cấp password login, challenge thiết bị mới, trusted-device passcode/FIDO, khôi phục phiên và logout cho mọi user class. Challenge primitive dùng lại cho FE-03/05/08 theo purpose. Phạm vi register/recovery/PIN được chốt tại GAP-01.
+Cung cấp password login, challenge thiết bị mới, trusted-device passcode/FIDO, khôi phục phiên và logout cho mọi user class. Challenge primitive dùng lại cho FE-03/05/08 theo purpose. Register/password recovery và PIN legacy chưa có phạm vi/contract common được duyệt; đối chiếu passcode common và câu hỏi GAP-01 tại [[digitalbanking-docs/docs-frontend/management/08-common-dev2-gap-final-review.md]].
 
 ## 2. Nguồn và phụ thuộc
 
 API tại [[digitalbanking-docs/docs-common/07. API contracts.md]] và [[digitalbanking-docs/openapi/digital-banking-v1.yaml]].
 
-FR-001–007, FR-026, FR-040, FR-042–043, UC-001–003/015, AC-001–004/019/024/033 trong [[digitalbanking-docs/docs-common/03. SRS.md]]. Contract 07 §3/6/8.1 và [[02-identity-and-auth]].
+BE v1.1.0 `dev2` mô tả password login hợp lệ đi qua MFA 202; mock v1 cũ trả session 200 ngay đã được bỏ handler để fail closed. Preview session fixture vẫn là dữ liệu chỉ xem, không chứng minh login. Ngày 23/11 người phụ trách FE chốt `/api/v1`, `DB_SESSION; Path=/`, `LOGIN_NEW_DEVICE` và yêu cầu nối auth. FE đã có entry auth v1; API/browser QA và review BE/Security còn mở ở GAP-05. [[digitalbanking-docs/docs-frontend/evidence/FE-01-01-V1-API/2026-11-23-c5469eb/run-01.md]].
+
+FR-001–007, FR-026, FR-040, FR-042–043, UC-001–003/015, AC-001–004/019/024/033 trong [[digitalbanking-docs/docs-common/03. SRS.md]]. Contract 07 §3/6/8.1 và [[digitalbanking-docs/docs-backend/modules/identity/README.md]].
 
 Quy tắc dùng chung tại [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md#FE-AUTH-01 — Session lifecycle]], [[digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md#FE-AUTH-03 — Challenge và step-up dùng chung]], [[digitalbanking-docs/docs-frontend/standards/03-api-and-data.md#API-ERR-01 — Lỗi và thông báo]].
 
@@ -83,9 +87,13 @@ Path tương đối với /api/v1. DTO và response theo OpenAPI.
 
 Username normalize theo 07, password giữ nguyên. OTP/passcode là string theo schema. 401 AUTH_OTP_INVALID ở challenge, 401 session expired ở session. 423/410/429 hiển thị theo API-ERR-01, attempts/TTL từ server.
 
+VP-04 tách thời hạn chờ theo `Retry-After` của verify và resend trong flow đăng nhập. Resend bị giới hạn vẫn cho phép xác minh mã còn hiệu lực. Verify bị giới hạn khóa nhập và xác minh tới mốc máy chủ trả về. Challenge terminal hoặc quá TTL dừng cả hai thao tác, còn đường đăng nhập lại.
+
 ## 9. Trường hợp đặc biệt
 
 Double submit bị khóa. Challenge context hết khi đổi user/purpose. Resend vô hiệu OTP nhập cũ. Tab sleep tính lại countdown. WebAuthn cancel/unsupported cho fallback được phép. Thay đổi phiên trong lúc request đang chạy loại response cũ. Logout offline báo kết quả server chưa xác nhận.
+
+VP-05 cho phép logout v1 lấy lại CSRF và gửi lại đúng một lần sau 403, nếu session vẫn khớp actor và thời điểm hết hạn tuyệt đối của phiên đang logout. Tín hiệu đa tab chỉ dùng để dọn phiên và cache local. Browser kiểm 204, 401 ở cả hai tab và lỗi mạng chưa xác nhận theo [phiếu VP-05](../../integration-e2e-audit/evidence/VP-05/2026-12-04-152109-952044a/run.md).
 
 ## 10. Tiêu chí nghiệm thu
 
@@ -128,3 +136,19 @@ User gửi ảnh và yêu cầu hai nửa hình/form, logo/tên dự án hiện 
 ### Cập nhật ngày 18/11/2026 — CUSTOMER sau đăng nhập
 
 Người phụ trách FE chốt trong chat: “tôi muốn sau khi đăng nhập thành công thì vào phần dashboard của customer, và trên màn hình chính của customer thì bỏ phần hiển thị trạng thái hoạt động của tài khoản ( đang hoạt động )”. Quyết định này thay thế phần giữ màn phiên chung sau login **đối với CUSTOMER**: trong preview auth v2, người dùng có userType và role CUSTOMER đến tổng quan `/customer?authPreview=v2`, dùng cùng controller phiên; không seed phiên customer riêng. Màn tổng quan không hiển thị status tài khoản; chi tiết vẫn đọc status theo contract. Vai trò khác giữ màn phiên chung; chưa chốt mapping GAP-07. Preview riêng vẫn tồn tại. Bản mock đang chờ review, không chứng minh runtime v2 hay quyền/ownership BE. Chi tiết: [[digitalbanking-docs/docs-frontend/evidence/FE-02-01/2026-11-18-b9ba604/run-03.md]].
+
+## VP-24 · Kiểm chứng trên demo HTTPS (05/12/2026)
+
+SPA đóng gói đã kiểm Chrome với API thật qua Nginx TLS: username/password → OTP → cookie `DB_SESSION` đủ flags/Max-Age → session reload/account deep link → logout và 401 sau thu hồi. CSRF sai/vắng bị chặn, không phát sinh transfer. Auth flow dùng CSP nonce cho CSS Ant Design và Zod `jitless`; không đổi contract auth v1. Gate review Security và phạm vi còn mở được tách trong [phiếu VP-24](../../integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md).
+
+
+## FINAL-2026-12-05 — Trusted credential (thiết kế đã chốt, kiểm chứng riêng)
+
+DEC-FINAL-002 mở enrollment/list/revoke và login native PIN/sinh trắc bằng WebAuthn UV. User vừa hoàn tất MFA (≤5 phút) chọn đăng ký, xác nhận bằng authenticator, nhận trust 30 ngày. Danh sách chỉ credential của actor; revoke thu hồi session gắn credential. Password+OTP giữ fallback. Legacy raw-PIN request không thể bypass proof. Hợp đồng API/OpenAPI v1 và FET-02/13 được mở rộng cùng implementation; không coi phần mô tả này là evidence PASS. Phiếu: `evidence/FE-FINAL-CREDENTIALS/2026-12-05-af35c5d/run-01.md`.
+
+
+## Cập nhật FINAL — 05/12/2026
+
+FINAL v1: nút native login và TrustedDevicePanel dùng WebAuthn browser thật, owner list/enroll/revoke, hủy ceremony khi đổi phiên, fallback password+OTP. Không truyền raw PIN. Public UUID hint được phép theo DEC-FINAL-002; xem source shared/auth/webauthn.ts và evidence FE-FINAL-CREDENTIALS.
+
+Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].

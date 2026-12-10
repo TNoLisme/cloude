@@ -1,0 +1,11 @@
+--- digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/application/OtpChallengeService.java
++++ digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/application/OtpChallengeService.java
+@@ -485,7 +485,7 @@
+         if (state == ChallengeState.LOCKED) {
+             throw locked();
+         }
+-        if (state == ChallengeState.CANCELLED || state == ChallengeState.CREATED) {
++        if (state == ChallengeState.CREATED) {
+             throw new BankingBusinessException(ErrorCode.OTP_DISPATCH_FAILED);
+         }
+         throw invalidTransition("Challenge không còn ở trạng thái có thể verify.");

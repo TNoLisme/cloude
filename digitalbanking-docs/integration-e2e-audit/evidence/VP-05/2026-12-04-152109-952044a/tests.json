@@ -1,0 +1,399 @@
+{
+  "fe": {
+    "suites": [
+      {
+        "class": "src/shared/api/client.test.ts",
+        "cases": [
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > notifies the staff host on a valid 403 without treating it as session expiry",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > preserves status and original body correlation separately from request headers",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > does not parse a 204 body",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > requires CSRF before protected POST but public login can explicitly omit it",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > does not invalidate session for AUTH_OTP_INVALID",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > does not invalidate session for AUTH_INVALID_CREDENTIALS",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > does not invalidate session for FUTURE_AUTH_CODE",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > invalidates only the current AUTH_SESSION_EXPIRED response",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > preserves error metadata, allows only known form fields, and renders safe messages",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > rejects invalid upstream response without treating it as a session expiry",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > rejects invalid upstream response without treating it as a session expiry",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > has no implicit retries even for retryable errors and Retry-After",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > rejects a non-JSON-serializable body before sending a request",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > keeps only trace metadata when an error is constructed from a response envelope",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > cancels an in-flight request through the caller signal",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > uses a safe fallback for unknown code __proto__",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > uses a safe fallback for unknown code constructor",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > blocks requests after client disposal",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > rejects a stale response even when a fetch implementation ignores cancellation",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > honors external cancellation, including already aborted signals",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > times out ordinary requests at 10 seconds without claiming server failure",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > rejects base escaping path https://elsewhere.test/",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > rejects base escaping path //elsewhere.test",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > rejects base escaping path /../auth/session",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > rejects base escaping path /%2e%2e/auth/session",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > rejects base escaping path / ../auth/session",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > rejects base escaping path /%2e%2e%2fauth/session",
+            "status": "Pass"
+          },
+          {
+            "name": "shared transport primitives (fetch doubles, no business handlers) > rejects base escaping path /a\\b",
+            "status": "Pass"
+          }
+        ]
+      },
+      {
+        "class": "src/shared/auth/session.test.ts",
+        "cases": [
+          {
+            "name": "v2 memory session with approved MSW handlers > bootstraps anonymous, logs in without legacy token JSON, reloads metadata and logs out with CSRF/204",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > lowercases username and preserves password bytes",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > keeps LOGIN_MFA as pending challenge without authenticating",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > carries the previous session CSRF when a new login can have an ambient cookie",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > requires the explicit v2 base",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > rejects query/hash bases that only appear to end in v2",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > rejects legacy login DTO and unknown role before retaining a session",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > projects approved metadata only, stripping unexpected secret fields",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > distinguishes bootstrap network error from anonymous and permits explicit retry",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > clears local session/cache on offline logout and reports server outcome unconfirmed",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > does not let a delayed login restore data after logout",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > cannot let an old bootstrap overwrite a newer login",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > cannot let an old logout completion clear a newer login",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > clears the previous user's cache before a new login starts",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > retains an authenticated session for OTP 401 but clears for session expiry",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > returns unconfirmed logout for an already expired server session",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > rejects malformed challenge response without storing authentication",
+            "status": "Pass"
+          },
+          {
+            "name": "v2 memory session with approved MSW handlers > disposal cancels requests and clears secret metadata",
+            "status": "Pass"
+          },
+          {
+            "name": "tab invalidation signals > clears peers without sharing session data or producing an echo",
+            "status": "Pass"
+          },
+          {
+            "name": "tab invalidation signals > browser adapter sends only a literal signal and ignores arbitrary incoming data",
+            "status": "Pass"
+          }
+        ]
+      },
+      {
+        "class": "src/shared/auth/v1-session.test.ts",
+        "cases": [
+          {
+            "name": "BE v1.1.0 auth boundary > uses 202 LOGIN_NEW_DEVICE, OTP session, rotated CSRF and 204 logout",
+            "status": "Pass"
+          },
+          {
+            "name": "BE v1.1.0 auth boundary > refreshes proof once on logout 403 without reattaching the cleared session",
+            "status": "Pass"
+          },
+          {
+            "name": "BE v1.1.0 auth boundary > does not retry logout against a different actor",
+            "status": "Pass"
+          },
+          {
+            "name": "BE v1.1.0 auth boundary > does not retry logout against a new session for the same actor",
+            "status": "Pass"
+          },
+          {
+            "name": "BE v1.1.0 auth boundary > does not loop when the refreshed proof is rejected again",
+            "status": "Pass"
+          },
+          {
+            "name": "BE v1.1.0 auth boundary > does not replay logout if a new login replaces its in-flight proof refresh",
+            "status": "Pass"
+          },
+          {
+            "name": "BE v1.1.0 auth boundary > rejects v2 login purpose and wrong base without retaining a session",
+            "status": "Pass"
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "Pass": 55,
+      "Fail": 0,
+      "Error": 0,
+      "Skip": 0
+    }
+  },
+  "beTargeted": {
+    "suites": [
+      {
+        "class": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+        "cases": [
+          {
+            "name": "id03_t06_t08_absoluteExpiredSessionRejectedWithoutExtension()",
+            "status": "Pass"
+          },
+          {
+            "name": "id03_t05_idleExpiredSessionRejectedWithoutRevival()",
+            "status": "Pass"
+          }
+        ]
+      },
+      {
+        "class": "com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest",
+        "cases": [
+          {
+            "name": "id04_csrf10_sessionRotationInvalidatesOldProofOnlyForItsSession()",
+            "status": "Pass"
+          },
+          {
+            "name": "id04_csrf05_validCsrfLogoutRevokesSessionAndTokenDies()",
+            "status": "Pass"
+          },
+          {
+            "name": "id04_csrf01_cookieMutationWithoutCsrfRejectedForAllUnsafeMethods()",
+            "status": "Pass"
+          },
+          {
+            "name": "id04_csrf02_invalidCsrfProofRejectedSessionIntact()",
+            "status": "Pass"
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "Pass": 6,
+      "Fail": 0,
+      "Error": 0,
+      "Skip": 0
+    }
+  },
+  "beArchitectureAddedByGradle": {
+    "suites": [
+      {
+        "class": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+        "cases": [
+          {
+            "name": "applicationMustNotDependOnOutboundAdapters",
+            "status": "Pass"
+          },
+          {
+            "name": "domainMustRemainFrameworkFree",
+            "status": "Pass"
+          },
+          {
+            "name": "externalModulesMustNotImportAuditInternals",
+            "status": "Pass"
+          }
+        ]
+      },
+      {
+        "class": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+        "cases": [
+          {
+            "name": "commonMustNotDependOnBusinessModules",
+            "status": "Pass"
+          },
+          {
+            "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+            "status": "Pass"
+          },
+          {
+            "name": "domainMustRemainFrameworkFree",
+            "status": "Pass"
+          },
+          {
+            "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+            "status": "Pass"
+          },
+          {
+            "name": "modulesMustBeFreeOfCycles",
+            "status": "Pass"
+          },
+          {
+            "name": "customerApiMustNotExposeEntitiesOrInternals",
+            "status": "Pass"
+          },
+          {
+            "name": "customerInternalsMustNotBeConsumedByOtherModules",
+            "status": "Pass"
+          },
+          {
+            "name": "customerMustNotReachCrossModuleInternals",
+            "status": "Pass"
+          },
+          {
+            "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+            "status": "Pass"
+          },
+          {
+            "name": "accountApiMustDependOnJdkOrCommonOnly",
+            "status": "Pass"
+          },
+          {
+            "name": "accountInternalsMustNotBeConsumedByOtherModules",
+            "status": "Pass"
+          },
+          {
+            "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+            "status": "Pass"
+          },
+          {
+            "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+            "status": "Pass"
+          },
+          {
+            "name": "customerApiMustNotCarryTextualPiiFields",
+            "status": "Pass"
+          },
+          {
+            "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+            "status": "Pass"
+          },
+          {
+            "name": "adminInternalsMustNotBeConsumedByOtherModules",
+            "status": "Pass"
+          },
+          {
+            "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+            "status": "Pass"
+          },
+          {
+            "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+            "status": "Pass"
+          },
+          {
+            "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+            "status": "Pass"
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "Pass": 22,
+      "Fail": 0,
+      "Error": 0,
+      "Skip": 0
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-03T12:25:57.596Z" hostname="MacBook-Pro-3.local" time="1.655">
+  <properties />
+  <testcase name="candidateChallengeAndAuditFailureLeaveNoBusinessRows()" classname="com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest" time="0.129" />
+  <testcase name="duplicateKeyAndMismatchedTransferLinkRollBackTogether()" classname="com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest" time="0.061" />
+  <testcase name="missingCustomerConfigurationAndGappedAccountHistoryFailClosed()" classname="com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest" time="0.068" />
+  <testcase name="checkAtDayBoundaryUsesFixedInstantAndRejectsBackwardClock()" classname="com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest" time="0.116" />
+  <testcase name="scheduledReplacementUsesOldConfigUpToCutoverAndPreservesUsage()" classname="com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest" time="0.1" />
+  <testcase name="settlesExactlyOnceAcrossAccountsAndReleasesOverLimit()" classname="com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest" time="0.093" />
+  <testcase name="firstAccountConfigurationStartsCountingAtActivationAndNeverResetsCustomerUsage()" classname="com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest" time="0.086" />
+  <testcase name="lockTimeoutRollsBackTheWaitingTransactionAndGuardIsReusable()" classname="com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest" time="0.169" />
+  <testcase name="recoveryDistinguishesAbsentPendingMismatchPartialAndDatabaseFailure()" classname="com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest" time="0.128" />
+  <testcase name="rejectsForeignTransactionRefsAndRollsBackSettlementOnDownstreamFailure()" classname="com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest" time="0.109" />
+  <testcase name="readUsesRealSessionOwnershipAndDoesNotCreateUsage()" classname="com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest" time="0.16" />
+  <testcase name="guardSerializesDifferentAccountsAndIncludesPendingFromYesterday()" classname="com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest" time="0.22" />
+  <testcase name="adminApprovalWaitsForT2AndSnapshotRemainsCoherent()" classname="com.simulatedbank.banking.limit.TransferLimitPostgreSqlIntegrationTest" time="0.213" />
+  </testsuite>

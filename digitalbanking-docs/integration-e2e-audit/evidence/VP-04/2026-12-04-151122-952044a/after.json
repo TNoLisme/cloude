@@ -1,0 +1,452 @@
+{
+  "mode": "after",
+  "actions": [
+    {
+      "phase": "after-customer-early-cooldown",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401,
+      "correlationId": "68add8e6-0b78-44af-a7a2-3a0747f46da9",
+      "serviceWorker": false
+    },
+    {
+      "phase": "after-customer-early-cooldown",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "correlationId": "245c3c67-f6c4-4ee3-8e71-9b5c75d06f60",
+      "serviceWorker": false,
+      "problem": "AUTH_CHALLENGE_REQUIRED"
+    },
+    {
+      "phase": "after-customer-early-cooldown",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/challenges/{challengeId}/resend",
+      "method": "POST",
+      "status": 429,
+      "correlationId": "fcba710a-0c0a-42b4-b09b-321068f15910",
+      "retryAfter": "60",
+      "serviceWorker": false,
+      "problem": "RATE_LIMITED"
+    },
+    {
+      "phase": "after-customer-early-cooldown",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "correlationId": "0c79df08-52ae-4467-893b-6b62181f16fe",
+      "serviceWorker": false
+    },
+    {
+      "phase": "after-customer-early-cooldown",
+      "source": "HTTP QA",
+      "label": "reuse OTP without session cookie",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 409,
+      "correlationId": "1efe8b51-41d3-484d-b9b4-c92394cec977",
+      "problem": "INVALID_STATE_TRANSITION"
+    },
+    {
+      "phase": "after-customer-early-cooldown",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "method": "GET",
+      "status": 200,
+      "correlationId": "374e9ab8-b6e3-461f-8d47-7fdbb509d450",
+      "serviceWorker": false
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401,
+      "correlationId": "5600c9b3-f052-450c-9e9b-47b7a6395e04",
+      "serviceWorker": false
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "correlationId": "ac11b3ba-d974-4b4b-8492-cc52a76752ce",
+      "serviceWorker": false,
+      "problem": "AUTH_CHALLENGE_REQUIRED"
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/challenges/{challengeId}/resend",
+      "method": "POST",
+      "status": 429,
+      "correlationId": "324ef7f1-43f9-46cf-82f6-c64b5531f785",
+      "retryAfter": "60",
+      "serviceWorker": false,
+      "problem": "RATE_LIMITED"
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/challenges/{challengeId}/resend",
+      "method": "POST",
+      "status": 202,
+      "correlationId": "3760c363-9b6c-4d1d-8ddf-ba3665aadaaf",
+      "serviceWorker": false,
+      "problem": "AUTH_CHALLENGE_REQUIRED"
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/challenges/{challengeId}/resend",
+      "method": "POST",
+      "status": 429,
+      "correlationId": "a9758565-8cf8-4a1c-9dce-05d5e4225cd2",
+      "retryAfter": "60",
+      "serviceWorker": false,
+      "problem": "RATE_LIMITED"
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/challenges/{challengeId}/resend",
+      "method": "POST",
+      "status": 202,
+      "correlationId": "2a93778a-36d2-48b2-a8b4-523138ef3ee1",
+      "serviceWorker": false,
+      "problem": "AUTH_CHALLENGE_REQUIRED"
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/challenges/{challengeId}/resend",
+      "method": "POST",
+      "status": 429,
+      "correlationId": "454ddac9-8445-4a43-89d0-bbbdf519ee8c",
+      "retryAfter": "60",
+      "serviceWorker": false,
+      "problem": "RATE_LIMITED"
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/challenges/{challengeId}/resend",
+      "method": "POST",
+      "status": 202,
+      "correlationId": "23f30eaa-8f60-421f-8b8f-cec2eac0735d",
+      "serviceWorker": false,
+      "problem": "AUTH_CHALLENGE_REQUIRED"
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 401,
+      "correlationId": "55453c1c-70ca-4da7-9401-18465c277e43",
+      "serviceWorker": false,
+      "problem": "AUTH_OTP_INVALID"
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/challenges/{challengeId}/resend",
+      "method": "POST",
+      "status": 429,
+      "correlationId": "3a1c8af7-0c58-4a5e-9641-897adc9c3dfd",
+      "retryAfter": "299",
+      "serviceWorker": false,
+      "problem": "RATE_LIMITED"
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "source": "Chrome",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "correlationId": "a91db8f9-1916-46a8-b443-80611bcde18f",
+      "serviceWorker": false
+    },
+    {
+      "phase": "after-lockout",
+      "source": "Chrome",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401,
+      "correlationId": "7d418d10-cbf6-471c-a1d7-94e3fd01e9e3",
+      "serviceWorker": false
+    },
+    {
+      "phase": "after-lockout",
+      "source": "Chrome",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "correlationId": "a0b33772-f739-4463-8396-c07ef2bc50f5",
+      "serviceWorker": false,
+      "problem": "AUTH_CHALLENGE_REQUIRED"
+    },
+    {
+      "phase": "after-lockout",
+      "source": "Chrome",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 401,
+      "correlationId": "2295206c-1090-44f8-81f7-acb5b3ef1edd",
+      "serviceWorker": false,
+      "problem": "AUTH_OTP_INVALID"
+    },
+    {
+      "phase": "after-lockout",
+      "source": "Chrome",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 401,
+      "correlationId": "5ee2e4b3-4923-4adc-a0e1-9cbfc087a5c9",
+      "serviceWorker": false,
+      "problem": "AUTH_OTP_INVALID"
+    },
+    {
+      "phase": "after-lockout",
+      "source": "Chrome",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 401,
+      "correlationId": "eeb27a15-0d96-42d3-a5f8-855798e1a43e",
+      "serviceWorker": false,
+      "problem": "AUTH_OTP_INVALID"
+    },
+    {
+      "phase": "after-lockout",
+      "source": "Chrome",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 401,
+      "correlationId": "c6097fc6-821c-440c-8727-8b3e1d7d45e1",
+      "serviceWorker": false,
+      "problem": "AUTH_OTP_INVALID"
+    },
+    {
+      "phase": "after-lockout",
+      "source": "Chrome",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 423,
+      "correlationId": "e9fc489e-d350-4a2f-a9af-78d731ee150b",
+      "serviceWorker": false,
+      "problem": "AUTH_CHALLENGE_LOCKED"
+    }
+  ],
+  "checks": [
+    {
+      "phase": "after-customer-early-cooldown",
+      "name": "MSW inactive",
+      "ok": true
+    },
+    {
+      "phase": "after-customer-early-cooldown",
+      "name": "cooldown metadata",
+      "ok": true,
+      "detail": {
+        "status": 429,
+        "retryAfter": "60",
+        "code": "RATE_LIMITED",
+        "expiry": "2026-12-04T08:18:52.814151Z",
+        "verifyEnabled": true,
+        "inputEnabled": true
+      }
+    },
+    {
+      "phase": "after-customer-early-cooldown",
+      "name": "current OTP can still be entered and submitted",
+      "ok": true
+    },
+    {
+      "phase": "after-customer-early-cooldown",
+      "name": "workspace visible after OTP",
+      "ok": true,
+      "detail": {
+        "route": "/customer"
+      }
+    },
+    {
+      "phase": "after-customer-early-cooldown",
+      "name": "double click sends one verify",
+      "ok": true,
+      "detail": {
+        "calls": 1
+      }
+    },
+    {
+      "phase": "after-customer-early-cooldown",
+      "name": "verified OTP stays single-use",
+      "ok": true,
+      "detail": {
+        "status": 409,
+        "code": "INVALID_STATE_TRANSITION"
+      }
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "name": "MSW inactive",
+      "ok": true
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "name": "BE initial resend cooldown",
+      "ok": true,
+      "detail": {
+        "status": 429,
+        "retryAfter": "60",
+        "code": "RATE_LIMITED",
+        "expiry": "2026-12-04T08:18:55.719055Z",
+        "verifyEnabled": true,
+        "inputEnabled": true
+      }
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "name": "accepted resend 1",
+      "ok": true,
+      "detail": {
+        "status": 202,
+        "expiry": "2026-12-04T08:19:58.277433Z"
+      }
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "name": "server cooldown after resend 1",
+      "ok": true,
+      "detail": {
+        "status": 429,
+        "retryAfter": "60",
+        "code": "RATE_LIMITED",
+        "expiry": "2026-12-04T08:19:58.277433Z",
+        "verifyEnabled": true,
+        "inputEnabled": true
+      }
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "name": "accepted resend 2",
+      "ok": true,
+      "detail": {
+        "status": 202,
+        "expiry": "2026-12-04T08:21:00.792212Z"
+      }
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "name": "server cooldown after resend 2",
+      "ok": true,
+      "detail": {
+        "status": 429,
+        "retryAfter": "60",
+        "code": "RATE_LIMITED",
+        "expiry": "2026-12-04T08:21:00.792212Z",
+        "verifyEnabled": true,
+        "inputEnabled": true
+      }
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "name": "accepted resend 3",
+      "ok": true,
+      "detail": {
+        "status": 202,
+        "expiry": "2026-12-04T08:22:03.257886Z"
+      }
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "name": "prior OTP rejected after resend",
+      "ok": true,
+      "detail": {
+        "status": 401,
+        "code": "AUTH_OTP_INVALID"
+      }
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "name": "BE rejects fourth resend",
+      "ok": true,
+      "detail": {
+        "status": 429,
+        "retryAfter": "299",
+        "code": "RATE_LIMITED",
+        "expiry": "2026-12-04T08:22:03.257886Z",
+        "verifyEnabled": true,
+        "inputEnabled": true
+      }
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "name": "resend quota exhausted and current verify enabled",
+      "ok": true,
+      "detail": {
+        "retryAfter": "299"
+      }
+    },
+    {
+      "phase": "after-staff-resend-quota",
+      "name": "workspace visible after OTP",
+      "ok": true,
+      "detail": {
+        "route": "/staff/approvals"
+      }
+    },
+    {
+      "phase": "after-lockout",
+      "name": "MSW inactive",
+      "ok": true
+    },
+    {
+      "phase": "after-lockout",
+      "name": "locked challenge disables both actions",
+      "ok": true,
+      "detail": {
+        "statuses": [
+          401,
+          401,
+          401,
+          401,
+          423
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "pageErrors": [],
+  "startedAt": "2026-12-04T08:13:51.602Z",
+  "browser": "152.0.7977.82",
+  "node": "v24.18.0",
+  "finishedAt": "2026-12-04T08:17:11.172Z"
+}

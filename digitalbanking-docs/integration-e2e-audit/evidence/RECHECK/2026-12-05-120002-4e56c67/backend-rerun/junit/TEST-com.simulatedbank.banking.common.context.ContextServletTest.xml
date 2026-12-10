@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.context.ContextServletTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:21:35.048Z" hostname="MacBook-Pro-3.local" time="0.015" originalXmlSha256="9e2ec5d01d7ae509b0f60246cfaf34e9d338aadc38b81a1f02e84b4965c082bc">
+  <testcase name="actualServletRegistrationRunsOnceBeforeProductionSecurityAndIgnoresForwardHeaders()" classname="com.simulatedbank.banking.common.context.ContextServletTest" time="0.015" />
+  </testsuite>

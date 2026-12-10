@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.OtpChallengeServiceTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-03T13:36:42.546Z" hostname="MacBook-Pro-3.local" time="4.984">
+  <properties />
+  <testcase name="dispatchCancellationDuringCorrectOtpVerificationStaysUnavailable()" classname="com.simulatedbank.banking.identity.OtpChallengeServiceTest" time="4.984">
+    <failure message="org.opentest4j.AssertionFailedError: &#10;expected: OTP_DISPATCH_FAILED&#10; but was: INVALID_STATE_TRANSITION" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: 
+expected: OTP_DISPATCH_FAILED
+ but was: INVALID_STATE_TRANSITION
+	at app//com.simulatedbank.banking.identity.OtpChallengeServiceTest.lambda$dispatchCancellationDuringCorrectOtpVerificationStaysUnavailable$39(OtpChallengeServiceTest.java:514)
+	at app//com.simulatedbank.banking.identity.OtpChallengeServiceTest.dispatchCancellationDuringCorrectOtpVerificationStaysUnavailable(OtpChallengeServiceTest.java:513)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  </testsuite>

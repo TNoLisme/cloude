@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.notification.adapter.out.persistence.NotificationJpaRepositoryIT" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:37:39.872Z" hostname="MacBook-Pro-3.local" time="0.856" originalXmlSha256="6f65d777c37ca6d30634a9ca3d5f347d047a13c9ee55de1469bca3f662e347a9">
+  <testcase name="JPA Entity correctly persists and maps JSONB, enums, timestamps, and lease fields on PostgreSQL" classname="com.simulatedbank.banking.notification.adapter.out.persistence.NotificationJpaRepositoryIT" time="0.823" />
+  <testcase name="JPA query methods findByCustomerId, findByTransferId, and countByStatusIn operate correctly" classname="com.simulatedbank.banking.notification.adapter.out.persistence.NotificationJpaRepositoryIT" time="0.024" />
+  <testcase name="JPA entity persists nullable fields and respects transaction rollback" classname="com.simulatedbank.banking.notification.adapter.out.persistence.NotificationJpaRepositoryIT" time="0.009" />
+  </testsuite>

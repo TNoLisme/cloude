@@ -1,0 +1,300 @@
+{
+  "transferAndDelivery": {
+    "B": {
+      "reference": "TXN986299402IN7VDFI98LH",
+      "httpStatus": 201,
+      "transfer": {
+        "id": "1",
+        "amount": "2000.01",
+        "status": "COMPLETED",
+        "failedAt": null,
+        "reference": "TXN986299402IN7VDFI98LH",
+        "completedAt": "2026-11-30T03:59:42.473544+00:00",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      },
+      "ledger": [
+        {
+          "id": "1",
+          "amount": "2000.01",
+          "accountId": "1",
+          "direction": "DEBIT",
+          "transferId": "1",
+          "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+          "balanceAfter": "49997999.99"
+        },
+        {
+          "id": "2",
+          "amount": "2000.01",
+          "accountId": "2",
+          "direction": "CREDIT",
+          "transferId": "1",
+          "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+          "balanceAfter": "2000.01"
+        }
+      ],
+      "audit": [
+        {
+          "id": "1",
+          "action": "TRANSFER_CREATED",
+          "entity": "TRANSFER",
+          "entityId": "TXN986299402IN7VDFI98LH",
+          "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+        },
+        {
+          "id": "2",
+          "action": "TRANSFER_COMPLETED",
+          "entity": "TRANSFER",
+          "entityId": "TXN986299402IN7VDFI98LH",
+          "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+        }
+      ],
+      "outbox": {
+        "id": "1",
+        "sentAt": "2026-11-30T03:59:43.432988+00:00",
+        "status": "SENT",
+        "channel": "SMS",
+        "failure": null,
+        "payload": {
+          "amount": 2000.01,
+          "outcome": "COMPLETED",
+          "currency": "VND",
+          "reference": "TXN986299402IN7VDFI98LH",
+          "maskedAccount": "**** **** 0012"
+        },
+        "attempts": 1,
+        "customer": "1",
+        "createdAt": "2026-11-30T03:59:42.580583+00:00",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "scheduledAt": "2026-11-30T04:00:13.419825+00:00"
+      },
+      "mailbox": {
+        "type": "TRANSFER_RESULT",
+        "channel": "SMS",
+        "actor": "qa-sender",
+        "routingMatches": true,
+        "otherActorReceivedSameReference": false,
+        "envelopeFields": [
+          "correlationId",
+          "destination",
+          "payload",
+          "template",
+          "type"
+        ],
+        "payload": {
+          "outcome": "COMPLETED",
+          "maskedAccount": "**** **** 0012",
+          "amount": 2000.01,
+          "reference": "TXN986299402IN7VDFI98LH",
+          "currency": "VND"
+        },
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "template": "TRANSFER_RESULT",
+        "masked": true,
+        "containsFixtureFullAccount": false,
+        "containsRawContactOrSecrets": false
+      },
+      "allCorrelationsMatch": true,
+      "payloadMatches": true
+    },
+    "C": {
+      "reference": "TXN18110677OCF88WVO5RYC",
+      "httpStatus": 201,
+      "transfer": {
+        "id": "2",
+        "amount": "2000.02",
+        "status": "COMPLETED",
+        "failedAt": null,
+        "reference": "TXN18110677OCF88WVO5RYC",
+        "completedAt": "2026-11-30T03:59:47.014281+00:00",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+      },
+      "ledger": [
+        {
+          "id": "3",
+          "amount": "2000.02",
+          "accountId": "1",
+          "direction": "DEBIT",
+          "transferId": "2",
+          "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+          "balanceAfter": "49995999.97"
+        },
+        {
+          "id": "4",
+          "amount": "2000.02",
+          "accountId": "2",
+          "direction": "CREDIT",
+          "transferId": "2",
+          "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+          "balanceAfter": "4000.03"
+        }
+      ],
+      "audit": [
+        {
+          "id": "3",
+          "action": "TRANSFER_CREATED",
+          "entity": "TRANSFER",
+          "entityId": "TXN18110677OCF88WVO5RYC",
+          "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+        },
+        {
+          "id": "4",
+          "action": "TRANSFER_COMPLETED",
+          "entity": "TRANSFER",
+          "entityId": "TXN18110677OCF88WVO5RYC",
+          "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+        }
+      ],
+      "outbox": {
+        "id": "2",
+        "sentAt": "2026-11-30T03:59:58.518663+00:00",
+        "status": "SENT",
+        "channel": "SMS",
+        "failure": "GATEWAY_TIMEOUT",
+        "payload": {
+          "amount": 2000.02,
+          "outcome": "COMPLETED",
+          "currency": "VND",
+          "reference": "TXN18110677OCF88WVO5RYC",
+          "maskedAccount": "**** **** 0012"
+        },
+        "attempts": 2,
+        "customer": "1",
+        "createdAt": "2026-11-30T03:59:47.033619+00:00",
+        "transferId": "2",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "scheduledAt": "2026-11-30T04:00:28.4745+00:00"
+      },
+      "mailbox": {
+        "type": "TRANSFER_RESULT",
+        "channel": "SMS",
+        "actor": "qa-sender",
+        "routingMatches": true,
+        "otherActorReceivedSameReference": false,
+        "envelopeFields": [
+          "correlationId",
+          "destination",
+          "payload",
+          "template",
+          "type"
+        ],
+        "payload": {
+          "outcome": "COMPLETED",
+          "maskedAccount": "**** **** 0012",
+          "amount": 2000.02,
+          "reference": "TXN18110677OCF88WVO5RYC",
+          "currency": "VND"
+        },
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "template": "TRANSFER_RESULT",
+        "masked": true,
+        "containsFixtureFullAccount": false,
+        "containsRawContactOrSecrets": false
+      },
+      "allCorrelationsMatch": true,
+      "payloadMatches": true
+    }
+  },
+  "retryAfterGatewayLoss": {
+    "failedAttempt": {
+      "id": "2",
+      "sentAt": null,
+      "status": "RETRYING",
+      "channel": "SMS",
+      "failure": "GATEWAY_TIMEOUT",
+      "payload": {
+        "amount": 2000.02,
+        "outcome": "COMPLETED",
+        "currency": "VND",
+        "reference": "TXN18110677OCF88WVO5RYC",
+        "maskedAccount": "**** **** 0012"
+      },
+      "attempts": 1,
+      "customer": "1",
+      "createdAt": "2026-11-30T03:59:47.033619+00:00",
+      "transferId": "2",
+      "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+      "scheduledAt": "2026-11-30T03:59:58.450682+00:00"
+    },
+    "sameBusinessState": {
+      "sameTransfer": true,
+      "sameLedger": true,
+      "sameBalances": true,
+      "sameTransferAudit": true
+    },
+    "outboxLoggerEntries": [],
+    "relatedBeLogEntries": [
+      {
+        "timestamp": "2026-11-30T03:59:47.041Z",
+        "logger": "com.simulatedbank.banking.common.context.HttpRequestLog",
+        "level": "INFO",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "correlation_id": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "request_id": "3c216d9b-fc84-4c01-9c96-2d7d46594c9b",
+        "route": "/api/v1/transfers",
+        "status": 201
+      }
+    ],
+    "logLineCount": 216,
+    "metricArtifact": "metrics.json"
+  },
+  "otp": {
+    "sent": {
+      "id": "3",
+      "actor": "qa-sender",
+      "expiry": "2026-11-30T04:04:39.837183+00:00",
+      "status": "SENT",
+      "purpose": "LOGIN_NEW_DEVICE",
+      "resends": 0,
+      "attempts": 0,
+      "createdAt": "2026-11-30T03:59:39.837689+00:00",
+      "consumedAt": null,
+      "maxAttempts": 5,
+      "hashIsArgon2id": true
+    },
+    "consumed": {
+      "id": "3",
+      "actor": "qa-sender",
+      "expiry": "2026-11-30T04:04:39.837183+00:00",
+      "status": "VERIFIED",
+      "purpose": "LOGIN_NEW_DEVICE",
+      "resends": 0,
+      "attempts": 2,
+      "createdAt": "2026-11-30T03:59:39.837689+00:00",
+      "consumedAt": "2026-11-30T03:59:40.680374+00:00",
+      "maxAttempts": 5,
+      "hashIsArgon2id": true
+    },
+    "locked": {
+      "id": "6",
+      "actor": "qa-receiver",
+      "expiry": "2026-11-30T04:05:01.975089+00:00",
+      "status": "LOCKED",
+      "purpose": "LOGIN_NEW_DEVICE",
+      "resends": 0,
+      "attempts": 5,
+      "createdAt": "2026-11-30T04:00:01.975704+00:00",
+      "consumedAt": null,
+      "maxAttempts": 5,
+      "hashIsArgon2id": true
+    },
+    "dispatchFailure": {
+      "id": "4",
+      "actor": "qa-receiver",
+      "expiry": "2026-11-30T04:04:48.824559+00:00",
+      "status": "CANCELLED",
+      "purpose": "LOGIN_NEW_DEVICE",
+      "resends": 0,
+      "attempts": 0,
+      "createdAt": "2026-11-30T03:59:48.825185+00:00",
+      "consumedAt": null,
+      "maxAttempts": 5,
+      "hashIsArgon2id": true
+    }
+  },
+  "sensitivePatternMatchesInStructuredLogs": {
+    "fixtureFullAccount": 0,
+    "fixtureFullPhone": 0,
+    "explicitOtpOrCredentialValueFields": 0
+  }
+}

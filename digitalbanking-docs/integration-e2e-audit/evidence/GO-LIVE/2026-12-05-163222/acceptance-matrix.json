@@ -1,0 +1,1319 @@
+[
+  {
+    "id": "AC-001",
+    "part": "Password, khóa tạm và escalation",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-AUTH-01/02",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-001, FR-005, FR-007",
+    "priorities": {
+      "FR-001": "Must",
+      "FR-005": "Must",
+      "FR-007": "Must"
+    },
+    "BR": [
+      "BR-001",
+      "BR-003",
+      "BR-005"
+    ],
+    "evidence": [
+      "final-journeys/lockout/result.json",
+      "final-https-dr/d4/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-001",
+      "FR-005",
+      "FR-007"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-002",
+    "part": "Trusted-device passcode/FIDO dương tính",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-AUTH-03",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-002, FR-003, FR-006",
+    "priorities": {
+      "FR-002": "Must",
+      "FR-003": "Must",
+      "FR-006": "Must"
+    },
+    "BR": [
+      "BR-001",
+      "BR-003"
+    ],
+    "evidence": [
+      "final-feature-lifecycle/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Real WebAuthn provider và signed assertion; CDP virtual UV authenticator mô phỏng thiết bị, SMS sink synthetic. Password/OTP fallback kiểm riêng.",
+    "FR": [
+      "FR-002",
+      "FR-003",
+      "FR-006"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-003",
+    "part": "OTP login/resend/TTL/attempts",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-AUTH-01;E2E-NOT-01A",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-004, FR-042, FR-043",
+    "priorities": {
+      "FR-004": "Must",
+      "FR-026": "Must",
+      "FR-042": "Must",
+      "FR-043": "Must"
+    },
+    "BR": [
+      "BR-002",
+      "BR-034"
+    ],
+    "evidence": [
+      "final-journeys/auth/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-004",
+      "FR-026",
+      "FR-042",
+      "FR-043"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-004",
+    "part": "Idle/absolute/logout và CSRF đa tab",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-AUTH-02C",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-006",
+    "priorities": {
+      "FR-006": "Must"
+    },
+    "BR": [
+      "BR-003"
+    ],
+    "evidence": [
+      "final-journeys/auth/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-006"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-005",
+    "part": "Profile/account/balance có scope",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-CUST-01",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-008 – FR-010, FR-039",
+    "priorities": {
+      "FR-008": "Must",
+      "FR-009": "Must",
+      "FR-010": "Must",
+      "FR-039": "Must"
+    },
+    "BR": [
+      "BR-006",
+      "BR-030"
+    ],
+    "evidence": [
+      "final-journeys/reads/observations/result.json",
+      "final-journeys/smoke/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-008",
+      "FR-009",
+      "FR-010",
+      "FR-039"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-006",
+    "part": "Validation trước/sauT1",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-TRF-01;T-CON-02",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-012, FR-015",
+    "priorities": {
+      "FR-012": "Must",
+      "FR-015": "Must"
+    },
+    "BR": [
+      "BR-008",
+      "BR-011"
+    ],
+    "evidence": [
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-012",
+      "FR-015"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-007",
+    "part": "Chuyển cùng chủ và receipt",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-TRF-02A",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-013, FR-018 – FR-023",
+    "priorities": {
+      "FR-013": "Must",
+      "FR-018": "Must",
+      "FR-019": "Must",
+      "FR-020": "Must",
+      "FR-021": "Must",
+      "FR-022": "Must",
+      "FR-023": "Must"
+    },
+    "BR": [
+      "BR-009",
+      "BR-013",
+      "BR-014",
+      "BR-015",
+      "BR-016",
+      "BR-017"
+    ],
+    "evidence": [
+      "final-journeys/auth/observations/result.json",
+      "final-journeys/auth/observations/own-transfer-after.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-013",
+      "FR-018",
+      "FR-019",
+      "FR-020",
+      "FR-021",
+      "FR-022",
+      "FR-023"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-008",
+    "part": "Chuyển khác chủ và receipt",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-TRF-02B",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-014, FR-018 – FR-023",
+    "priorities": {
+      "FR-014": "Must",
+      "FR-018": "Must",
+      "FR-019": "Must",
+      "FR-020": "Must",
+      "FR-021": "Must",
+      "FR-022": "Must",
+      "FR-023": "Must"
+    },
+    "BR": [
+      "BR-010",
+      "BR-013",
+      "BR-014",
+      "BR-015",
+      "BR-016",
+      "BR-017"
+    ],
+    "evidence": [
+      "final-journeys/smoke/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-014",
+      "FR-018",
+      "FR-019",
+      "FR-020",
+      "FR-021",
+      "FR-022",
+      "FR-023"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-009",
+    "part": "Enforce hạn mức lệnh/ngày",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-CUST-03;T-LIM",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-016",
+    "priorities": {
+      "FR-016": "Must"
+    },
+    "BR": [
+      "BR-012"
+    ],
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-journeys/cutover/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-016"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-010",
+    "part": "Replay byte-exact và một money effect",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-TRF-03/04;D2",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-017, FR-021",
+    "priorities": {
+      "FR-017": "Must",
+      "FR-021": "Must"
+    },
+    "BR": [
+      "BR-013",
+      "BR-015"
+    ],
+    "evidence": [
+      "final-journeys/transfer/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-017",
+      "FR-021"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-011",
+    "part": "Key conflict và audit",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "T-IDEM;E2E-TRF-05",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-017",
+    "priorities": {
+      "FR-017": "Must"
+    },
+    "BR": [
+      "BR-013"
+    ],
+    "evidence": [
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-017"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-012",
+    "part": "Credit failure/rollback/fence",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "T-CREDIT-FENCE;D3",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-019, FR-020",
+    "priorities": {
+      "FR-019": "Must",
+      "FR-020": "Must"
+    },
+    "BR": [
+      "BR-014",
+      "BR-015"
+    ],
+    "evidence": [
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-019",
+      "FR-020"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-013",
+    "part": "Restart JVM/scheduler thật",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-TRF-04/05;D3",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-022",
+    "priorities": {
+      "FR-022": "Must"
+    },
+    "BR": [
+      "BR-015"
+    ],
+    "evidence": [
+      "final-recovery-03/full/result.json",
+      "final-recovery-03/full/snapshot-validation.json",
+      "final-recovery-03/precommit/result.json",
+      "final-recovery-03/precommit/snapshot-validation.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-022"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-014",
+    "part": "Lookup/receipt masked time và reference",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-TRF-02A/B;E2E-OPS-01A",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-023, FR-024",
+    "priorities": {
+      "FR-023": "Must",
+      "FR-024": "Should"
+    },
+    "BR": [
+      "BR-014",
+      "BR-016"
+    ],
+    "evidence": [
+      "final-journeys/smoke/observations/result.json",
+      "final-journeys/auth/observations/result.json",
+      "final-journeys/reads/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-023",
+      "FR-024"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-015",
+    "part": "History filter/page/detail",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-CUST-02",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-027 – FR-029",
+    "priorities": {
+      "FR-027": "Must",
+      "FR-028": "Must",
+      "FR-029": "Should"
+    },
+    "BR": [
+      "BR-018",
+      "BR-019",
+      "BR-020"
+    ],
+    "evidence": [
+      "final-journeys/reads/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-027",
+      "FR-028",
+      "FR-029"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-016",
+    "part": "Read-only history",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-CUST-02C",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-030",
+    "priorities": {
+      "FR-030": "Must"
+    },
+    "BR": [
+      "BR-021"
+    ],
+    "evidence": [
+      "final-journeys/reads/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-030"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-017",
+    "part": "Current/remaining, cutover, maker/checker",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "FET-09;E2E-ADM-01",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-031 – FR-033, FR-051",
+    "priorities": {
+      "FR-031": "Should",
+      "FR-032": "Should",
+      "FR-033": "Must",
+      "FR-051": "Must"
+    },
+    "BR": [
+      "BR-022",
+      "BR-023",
+      "BR-039"
+    ],
+    "evidence": [
+      "final-journeys/limits/observations/result.json",
+      "final-journeys/cutover/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-031",
+      "FR-032",
+      "FR-033",
+      "FR-051"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-017",
+    "part": "Default durable5M/20M/lifecycle/backfill",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-CUST-03B",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-031 – FR-033, FR-051",
+    "priorities": {
+      "FR-033": "Must"
+    },
+    "BR": [
+      "BR-022",
+      "BR-023",
+      "BR-039"
+    ],
+    "evidence": [
+      "final-feature-lifecycle/observations/result.json",
+      "backend-final-full/summary.json",
+      "final-journeys/cutover/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-033"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-018",
+    "part": "C1 cho terminal và linkage",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "T-AUD;D1-D3",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-034",
+    "priorities": {
+      "FR-034": "Must"
+    },
+    "BR": [
+      "BR-024"
+    ],
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-journeys/smoke/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-034"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-019",
+    "part": "AUTH/login/lockout/logout, Limit/Role C2",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-AUD-01B",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-035",
+    "priorities": {
+      "FR-007": "Must",
+      "FR-035": "Must"
+    },
+    "BR": [
+      "BR-005",
+      "BR-025"
+    ],
+    "evidence": [
+      "final-journeys/audit-denials/observations/result.json",
+      "final-journeys/roles/observations/result.json",
+      "final-journeys/limits/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-007",
+      "FR-035"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-019",
+    "part": "Account status transition + C2",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-AUD-01B",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-035",
+    "priorities": {
+      "FR-007": "Must",
+      "FR-035": "Must"
+    },
+    "BR": [
+      "BR-005",
+      "BR-025"
+    ],
+    "evidence": [
+      "final-customer-account/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-007",
+      "FR-035"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-020",
+    "part": "Audit filter/detail/export và deny hiện có",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-AUD-01/02",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-036",
+    "priorities": {
+      "FR-036": "Must"
+    },
+    "BR": [
+      "BR-026"
+    ],
+    "evidence": [
+      "final-journeys/audit/observations/result.json",
+      "final-journeys/audit-denials/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-036"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-020",
+    "part": "Unknown username entityId lookup format",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "R25-03",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-036",
+    "priorities": {
+      "FR-036": "Must"
+    },
+    "BR": [
+      "BR-026"
+    ],
+    "evidence": [
+      "final-journeys/audit/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-036"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-021",
+    "part": "Append-only/chain/tamper",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-AUD-03A",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-037",
+    "priorities": {
+      "FR-037": "Must"
+    },
+    "BR": [
+      "BR-028"
+    ],
+    "evidence": [
+      "final-https-dr/dr/restore.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-037"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-022",
+    "part": "Correlation qua HTTP/providers và published API",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "CT-API;E2E-AUD-01B",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-038",
+    "priorities": {
+      "FR-038": "Must"
+    },
+    "BR": [
+      "BR-027"
+    ],
+    "evidence": [
+      "final-journeys/contract/result.json",
+      "final-journeys/audit-denials/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-038"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-023",
+    "part": "PII hiện hữu API/log/DB/SMS/export",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "CT-API-017",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-039, FR-043",
+    "priorities": {
+      "FR-010": "Must",
+      "FR-039": "Must",
+      "FR-043": "Must"
+    },
+    "BR": [
+      "BR-006",
+      "BR-030",
+      "BR-034"
+    ],
+    "evidence": [
+      "final-journeys/audit/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-010",
+      "FR-039",
+      "FR-043"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-024",
+    "part": "Customer ownership, read RBAC",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-CUST-01;E2E-OPS-01B",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-011, FR-040",
+    "priorities": {
+      "FR-011": "Must",
+      "FR-040": "Must"
+    },
+    "BR": [
+      "BR-004",
+      "BR-007"
+    ],
+    "evidence": [
+      "final-journeys/reads/observations/result.json",
+      "final-journeys/audit-denials/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-011",
+      "FR-040"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-024",
+    "part": "POST Admin403 phải có C3",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "R25-01",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-011, FR-040",
+    "priorities": {
+      "FR-040": "Must"
+    },
+    "BR": [
+      "BR-004",
+      "BR-007"
+    ],
+    "evidence": [
+      "final-journeys/admin-denials/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-040"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-024",
+    "part": "Quyền hồ sơ Auditor/search staff",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-OPS-01B",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-011, FR-040",
+    "priorities": {
+      "FR-011": "Must",
+      "FR-040": "Must"
+    },
+    "BR": [
+      "BR-004",
+      "BR-007"
+    ],
+    "evidence": [
+      "final-journeys/reads/observations/result.json",
+      "final-journeys/roles/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-011",
+      "FR-040"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-025",
+    "part": "Gateway lỗi/retry/restart không đảo tiền",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-NOT-01C",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-041 – FR-043",
+    "priorities": {
+      "FR-041": "Should",
+      "FR-043": "Must"
+    },
+    "BR": [
+      "BR-033",
+      "BR-034"
+    ],
+    "evidence": [
+      "final-journeys/notifications/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-041",
+      "FR-043"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-025",
+    "part": "Queue khỏe nhưng chậm4s/50row",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "R25-02",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-041 – FR-043",
+    "priorities": {
+      "FR-041": "Should"
+    },
+    "BR": [
+      "BR-033",
+      "BR-034"
+    ],
+    "evidence": [
+      "final-slow-notification/probe/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-041"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-025",
+    "part": "Inbox/email/channels ngoài SMS — hoãn Should",
+    "status": "Hoãn",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-SCOPE-01B",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-041 – FR-043",
+    "priorities": {
+      "FR-041": "Should"
+    },
+    "BR": [
+      "BR-033",
+      "BR-034"
+    ],
+    "evidence": [
+      "../../../../../DECISIONS.md"
+    ],
+    "limitations": "Should được ủy quyền hoãn theo DEC-GOLIVE-006; không dùng thay Must hoặc ghi là đã triển khai.",
+    "FR": [
+      "FR-041"
+    ],
+    "NFR": [],
+    "deferredBy": "DEC-GOLIVE-006"
+  },
+  {
+    "id": "AC-026",
+    "part": "LargeValue50M/high-frequency/block/failopen",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-FRD-01",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-044 – FR-048",
+    "priorities": {
+      "FR-044": "Must",
+      "FR-045": "Must",
+      "FR-046": "Must"
+    },
+    "BR": [
+      "BR-035",
+      "BR-036",
+      "BR-037",
+      "BR-038"
+    ],
+    "evidence": [
+      "final-journeys/fraud-boundary/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-044",
+      "FR-045",
+      "FR-046"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-026",
+    "part": "Bốn quyết định review",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-FRD-02",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-044 – FR-048",
+    "priorities": {
+      "FR-048": "Must"
+    },
+    "BR": [
+      "BR-035",
+      "BR-036",
+      "BR-037",
+      "BR-038"
+    ],
+    "evidence": [
+      "final-journeys/fraud-review/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-048"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-026",
+    "part": "Unusual device/time/recipient nâng cao — hoãn Should",
+    "status": "Hoãn",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "FR-047 Should",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-044 – FR-048",
+    "priorities": {
+      "FR-047": "Should"
+    },
+    "BR": [
+      "BR-035",
+      "BR-036",
+      "BR-037",
+      "BR-038"
+    ],
+    "evidence": [
+      "../../../../../DECISIONS.md"
+    ],
+    "limitations": "Should được ủy quyền hoãn theo DEC-GOLIVE-006; không dùng thay Must hoặc ghi là đã triển khai.",
+    "FR": [
+      "FR-047"
+    ],
+    "NFR": [],
+    "deferredBy": "DEC-GOLIVE-006"
+  },
+  {
+    "id": "AC-027",
+    "part": "Ops exact-ID/ref scoped read",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-OPS-01",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-049",
+    "priorities": {
+      "FR-048": "Must",
+      "FR-049": "Must"
+    },
+    "BR": [
+      "BR-037",
+      "BR-038"
+    ],
+    "evidence": [
+      "final-journeys/reads/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-048",
+      "FR-049"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-028",
+    "part": "Limit/Role propose/approve/reject/revoke",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-ADM-01/02",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-050, FR-051",
+    "priorities": {
+      "FR-033": "Must",
+      "FR-050": "Must",
+      "FR-051": "Must"
+    },
+    "BR": [
+      "BR-023",
+      "BR-039"
+    ],
+    "evidence": [
+      "final-journeys/roles/observations/result.json",
+      "final-journeys/limits/observations/result.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-033",
+      "FR-050",
+      "FR-051"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-028",
+    "part": "Nguồn target staff production",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-SCOPE-01B",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-050, FR-051",
+    "priorities": {
+      "FR-050": "Must"
+    },
+    "BR": [
+      "BR-023",
+      "BR-039"
+    ],
+    "evidence": [
+      "final-journeys/roles/observations/result.json",
+      "backend-final-full/summary.json",
+      "frontend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-050"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-029",
+    "part": "Retention/archival/legal hold/checkpoint/anchor",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-AUD-03B",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-052, FR-053",
+    "priorities": {
+      "FR-053": "Must"
+    },
+    "BR": [
+      "BR-040",
+      "BR-041"
+    ],
+    "evidence": [
+      "final-feature-lifecycle/observations/result.json",
+      "backend-final-full/summary.json",
+      "final-https-dr/dr/restore.json"
+    ],
+    "limitations": "Chứng minh policy retention≥5năm, hold/release, archive/checkpoint/anchor và rollback bằng thời điểm synthetic/PG tests; không tuyên bố đã quan sát5năm hoặc purge production.",
+    "FR": [
+      "FR-053"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-030",
+    "part": "Security ứng dụng/SEC-CHK-01–08 và native dependency inventories",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "SEC-CHK-01–08;R25-01",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "NFR-013 – NFR-020",
+    "priorities": {
+      "NFR-013": "Must",
+      "NFR-014": "Must",
+      "NFR-015": "Must",
+      "NFR-016": "Must",
+      "NFR-017": "Must",
+      "NFR-018": "Must",
+      "NFR-019": "Must",
+      "NFR-020": "Must"
+    },
+    "BR": [
+      "BR-029",
+      "BR-031",
+      "BR-032"
+    ],
+    "evidence": [
+      "backend-final-full/summary.json",
+      "final-journeys/admin-denials/observations/result.json",
+      "final-https-dr/d4/result.json",
+      "backend-final-dependency-audit/summary.json",
+      "frontend-final-dependency-audit/all.json",
+      "frontend-final-dependency-audit/production.json",
+      "technical-review.md"
+    ],
+    "limitations": "Không còn finding High/Critical xác định trong phạm vi review ứng dụng và inventories đã quét; zero advisory không là chứng minh không có lỗ hổng. Không quét host JDK/OS/container image/build/test-only dependencies; không chứng nhận compliance hoặc hạ tầng triển khai.",
+    "FR": [],
+    "NFR": [
+      "NFR-013",
+      "NFR-014",
+      "NFR-015",
+      "NFR-016",
+      "NFR-017",
+      "NFR-018",
+      "NFR-019",
+      "NFR-020"
+    ]
+  },
+  {
+    "id": "AC-031",
+    "part": "D5 target20/s600s + mixed + invariant",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-REL-02;D5",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "NFR-001 – NFR-004",
+    "priorities": {
+      "NFR-001": "Must",
+      "NFR-002": "Should",
+      "NFR-003": "Should",
+      "NFR-004": "Must"
+    },
+    "BR": [
+      "BR-042"
+    ],
+    "evidence": [
+      "final-load/target/load.json",
+      "final-load/target/reconciliation.json",
+      "final-load/mixed/load.json",
+      "final-load/mixed/reconciliation.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [],
+    "NFR": [
+      "NFR-001",
+      "NFR-002",
+      "NFR-003",
+      "NFR-004"
+    ]
+  },
+  {
+    "id": "AC-032",
+    "part": "Gói trace/evidence tái lập",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-REL-03",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "BR-042, NFR-025 – NFR-027",
+    "priorities": {
+      "NFR-025": "Must",
+      "NFR-026": "Should",
+      "NFR-027": "Should"
+    },
+    "BR": [
+      "BR-042"
+    ],
+    "evidence": [
+      "run.md"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [],
+    "NFR": [
+      "NFR-025",
+      "NFR-026",
+      "NFR-027"
+    ]
+  },
+  {
+    "id": "AC-033",
+    "part": "428/OTP/continuation/replay binding",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-TRF-03;FET-05",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-004, FR-026, FR-042",
+    "priorities": {
+      "FR-004": "Must",
+      "FR-026": "Must",
+      "FR-035": "Must",
+      "FR-042": "Must",
+      "FR-043": "Must"
+    },
+    "BR": [
+      "BR-002",
+      "BR-025",
+      "BR-034"
+    ],
+    "evidence": [
+      "final-journeys/transfer/observations/result.json",
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-004",
+      "FR-026",
+      "FR-035",
+      "FR-042",
+      "FR-043"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-034",
+    "part": "C1/audit failure rollback/unknown",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "T-AUD;D3",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-019, FR-034, FR-037",
+    "priorities": {
+      "FR-019": "Must",
+      "FR-034": "Must",
+      "FR-037": "Must"
+    },
+    "BR": [
+      "BR-014",
+      "BR-015",
+      "BR-024",
+      "BR-028"
+    ],
+    "evidence": [
+      "backend-final-full/summary.json"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-019",
+      "FR-034",
+      "FR-037"
+    ],
+    "NFR": []
+  },
+  {
+    "id": "AC-007",
+    "part": "DLP toàn văn mô tả — hoãn Should; validation/cảnh báo/no-log giữ nguyên",
+    "status": "Hoãn",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-TRF-02 / US-007",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-025; SRS§2/§11.1/US-007",
+    "priorities": {
+      "FR-025": "Should"
+    },
+    "BR": [
+      "BR-017"
+    ],
+    "evidence": [
+      "../../../../../DECISIONS.md",
+      "frontend-final-full/summary.json",
+      "backend-final-full/summary.json",
+      "final-journeys/smoke/observations/result.json"
+    ],
+    "limitations": "Should được ủy quyền hoãn theo DEC-GOLIVE-006; không dùng thay Must hoặc ghi là đã triển khai.",
+    "FR": [
+      "FR-025"
+    ],
+    "NFR": [],
+    "deferredBy": "DEC-GOLIVE-006"
+  },
+  {
+    "id": "AC-008",
+    "part": "DLP toàn văn mô tả — hoãn Should; validation/cảnh báo/no-log giữ nguyên",
+    "status": "Hoãn",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-TRF-02 / US-007",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-025; SRS§2/§11.1/US-007",
+    "priorities": {
+      "FR-025": "Should"
+    },
+    "BR": [
+      "BR-017"
+    ],
+    "evidence": [
+      "../../../../../DECISIONS.md",
+      "frontend-final-full/summary.json",
+      "backend-final-full/summary.json",
+      "final-journeys/smoke/observations/result.json"
+    ],
+    "limitations": "Should được ủy quyền hoãn theo DEC-GOLIVE-006; không dùng thay Must hoặc ghi là đã triển khai.",
+    "FR": [
+      "FR-025"
+    ],
+    "NFR": [],
+    "deferredBy": "DEC-GOLIVE-006"
+  },
+  {
+    "id": "AC-029",
+    "part": "Phân loại và quyền truy cập dữ liệu",
+    "status": "Pass",
+    "tasks": "GO-LIVE / DEC-GOLIVE-001–009",
+    "cases": "E2E-AUD-03B",
+    "applicationRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "sourceReferences": "FR-052, FR-053",
+    "priorities": {
+      "FR-052": "Must"
+    },
+    "BR": [
+      "BR-040"
+    ],
+    "evidence": [
+      "final-customer-account/observations/result.json",
+      "final-journeys/reads/observations/result.json",
+      "backend-final-full/summary.json",
+      "final-https-dr/d4/result.json",
+      "../../../../docs-common/design/05. Modules contract.md"
+    ],
+    "limitations": "Kiểm chứng kỹ thuật tự động trên dữ liệu synthetic; phạm vi Single-bank/Core Simulated, ngoài cloud/AI. Không giả human sign-off.",
+    "FR": [
+      "FR-052"
+    ],
+    "NFR": []
+  }
+]

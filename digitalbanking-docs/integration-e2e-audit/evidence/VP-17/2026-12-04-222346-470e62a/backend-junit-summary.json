@@ -1,0 +1,268 @@
+{
+  "counts": {
+    "tests": 51,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "applicationMustNotDependOnOutboundAdapters",
+          "seconds": 4.043
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.015
+        },
+        {
+          "name": "externalModulesMustNotImportAuditInternals",
+          "seconds": 0.413
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "commonMustNotDependOnBusinessModules",
+          "seconds": 0.052
+        },
+        {
+          "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+          "seconds": 0.005
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.005
+        },
+        {
+          "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+          "seconds": 0.007
+        },
+        {
+          "name": "modulesMustBeFreeOfCycles",
+          "seconds": 0.38
+        },
+        {
+          "name": "customerApiMustNotExposeEntitiesOrInternals",
+          "seconds": 0.002
+        },
+        {
+          "name": "customerInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.076
+        },
+        {
+          "name": "customerMustNotReachCrossModuleInternals",
+          "seconds": 0.009
+        },
+        {
+          "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.006
+        },
+        {
+          "name": "accountApiMustDependOnJdkOrCommonOnly",
+          "seconds": 0.003
+        },
+        {
+          "name": "accountInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.086
+        },
+        {
+          "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.003
+        },
+        {
+          "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+          "seconds": 0.012
+        },
+        {
+          "name": "customerApiMustNotCarryTextualPiiFields",
+          "seconds": 0.007
+        },
+        {
+          "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+          "seconds": 0.019
+        },
+        {
+          "name": "adminInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.08
+        },
+        {
+          "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+          "seconds": 0.003
+        },
+        {
+          "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+          "seconds": 0.002
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.fraud.adapter.out.persistence.FraudJpaRepositoryIT",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "insertRuleConfig preserves INSERT semantics: duplicate (ruleCode, version) throws DataIntegrityViolationException and leaves initial data unchanged",
+          "seconds": 3.206
+        },
+        {
+          "name": "FraudRuleConfig JPA entity correctly handles composite primary key and time-bound queries",
+          "seconds": 0.213
+        },
+        {
+          "name": "FraudFlag JPA entity correctly maps JSONB matched_value, enums, nullable review fields",
+          "seconds": 0.154
+        },
+        {
+          "name": "Fraud entities persist nullable fields and respect transaction rollback",
+          "seconds": 0.035
+        },
+        {
+          "name": "findActiveRules preserves ordering: ruleCode ASC, version DESC",
+          "seconds": 0.031
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.fraud.application.FraudFlagIT",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "3. Concurrent review on same flag: one terminal winner, second gets conflict",
+          "seconds": 2.051
+        },
+        {
+          "name": "A held row lock triggers the current NOWAIT conflict mapping",
+          "seconds": 0.055
+        },
+        {
+          "name": "6. reviewFlag validates reviewerId format rejecting null, zero, or negative ID (does not verify authenticated identity or RBAC)",
+          "seconds": 0.014
+        },
+        {
+          "name": "5. Direct insertFlag rejects unsafe matched_value at persistence boundary",
+          "seconds": 0.041
+        },
+        {
+          "name": "1. Composite foreign key constraint is enforced",
+          "seconds": 0.031
+        },
+        {
+          "name": "4. Savepoint isolation: error in optional evaluation rolls back savepoint, main transaction usable",
+          "seconds": 0.025
+        },
+        {
+          "name": "2. Unique flag constraint per transfer, rule_code, and rule_version",
+          "seconds": 0.029
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.fraud.application.ReviewFraudFlagRequestTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "Security boundary: client DTO cannot specify or inject reviewerId",
+          "seconds": 0.01
+        },
+        {
+          "name": "Valid request passes bean validation",
+          "seconds": 0.007
+        },
+        {
+          "name": "Notes exceeding 500 characters fails bean validation",
+          "seconds": 0.006
+        },
+        {
+          "name": "Null decision fails bean validation",
+          "seconds": 0.002
+        },
+        {
+          "name": "FraudReviewService validates trusted reviewerId format (> 0) when called with DTO (identity authentication & RBAC remain blocked)",
+          "seconds": 0.002
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.IdentityTransportSecurityIntegrationTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "tsec10_customerTokenDeniedAcrossAdministrativeSurface()",
+          "seconds": 2.275
+        },
+        {
+          "name": "tsec07_anonymousRequestsToProtectedEndpointsAreFailClosed()",
+          "seconds": 0.812
+        },
+        {
+          "name": "tsec05_nonBearerOrMalformedAuthorizationRejectedNoCookieFallback()",
+          "seconds": 1.104
+        },
+        {
+          "name": "tsec01_sessionCookieAttributesMatchDesignContract()",
+          "seconds": 1.12
+        },
+        {
+          "name": "tsec12_otpNeverAppearsInResponsesOrChallengePayload()",
+          "seconds": 1.267
+        },
+        {
+          "name": "tsec08_disabledUserForbiddenLockedUser423WithoutSessionOrChallenge()",
+          "seconds": 0.484
+        },
+        {
+          "name": "tsec09_massAssignmentFieldsRejectedAndChallengeUntouched()",
+          "seconds": 1.783
+        },
+        {
+          "name": "tsec03_forgedCredentialCannotRideOnValidOtherChannel()",
+          "seconds": 1.066
+        },
+        {
+          "name": "tsec04_duplicateCredentialsRejectedWithoutChoosingOne()",
+          "seconds": 1.785
+        },
+        {
+          "name": "tsec06_bearerMutationDoesNotRequireOrVerifyCsrfProof()",
+          "seconds": 2.866
+        },
+        {
+          "name": "tsec11_sessionViewNeverExposesSessionTokenOrHash()",
+          "seconds": 1.182
+        },
+        {
+          "name": "tsec02_combinedCookieAndBearerCredentialsAreRejectedFailClosed()",
+          "seconds": 2.001
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,825 @@
+{
+  "browser": "152.0.7977.82",
+  "checks": [
+    {
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "name": "storage persists only the warning for the intent",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "flag": "1",
+          "containsRef": false,
+          "containsKey": false,
+          "containsMemo": false
+        },
+        "expected": {
+          "flag": "1",
+          "containsRef": false,
+          "containsKey": false,
+          "containsMemo": false
+        }
+      }
+    },
+    {
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "name": "reload loses in-memory reference and retains warning",
+      "pass": true,
+      "observed": {
+        "actual": [
+          "",
+          "1"
+        ],
+        "expected": [
+          "",
+          "1"
+        ]
+      }
+    },
+    {
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "name": "404 cannot clear unknown",
+      "pass": true,
+      "observed": {
+        "actual": [
+          404,
+          "1"
+        ],
+        "expected": [
+          404,
+          "1"
+        ]
+      }
+    },
+    {
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "name": "terminal GET available but cannot auto-clear after reload",
+      "pass": true,
+      "observed": {
+        "actual": [
+          200,
+          "COMPLETED",
+          "1"
+        ],
+        "expected": [
+          200,
+          "COMPLETED",
+          "1"
+        ]
+      }
+    },
+    {
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "name": "fresh tab sees warning and real history",
+      "pass": true,
+      "observed": {
+        "actual": [
+          "1",
+          true
+        ],
+        "expected": [
+          "1",
+          true
+        ]
+      }
+    },
+    {
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "name": "logout after refresh in same tab",
+      "pass": true,
+      "observed": {
+        "actual": 204,
+        "expected": 204
+      }
+    },
+    {
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-receiver",
+      "name": "other session persists warning but BE denies A-only reference",
+      "pass": true,
+      "observed": {
+        "actual": [
+          403,
+          "1"
+        ],
+        "expected": [
+          403,
+          "1"
+        ]
+      }
+    },
+    {
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-receiver",
+      "name": "no auto POST after reload/tab/new session",
+      "pass": true,
+      "observed": {
+        "actual": 1,
+        "expected": 1
+      }
+    },
+    {
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-receiver",
+      "name": "unknown reload write balances and counts",
+      "pass": true,
+      "observed": {
+        "actual": {
+          "debit": 230000,
+          "credit": 230000,
+          "transfer": 1,
+          "idempotency": 1,
+          "ledgerCount": 2,
+          "usageEffect": 1
+        },
+        "expected": {
+          "debit": 230000,
+          "credit": 230000,
+          "transfer": 1,
+          "idempotency": 1,
+          "ledgerCount": 2,
+          "usageEffect": 1
+        }
+      }
+    },
+    {
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-receiver",
+      "name": "unknown reload write balanced ledger and durable audit",
+      "pass": true,
+      "observed": {
+        "ref": "TXN700086870EAQOPDMFMO6",
+        "status": "COMPLETED",
+        "amount": "2300.00",
+        "source": "1",
+        "destination": "3",
+        "createdAt": "2026-11-29T16:17:53.000706+00:00",
+        "completedAt": "2026-11-29T16:17:53.016349+00:00",
+        "correlationId": "764414bb-794e-4f66-8223-fad777671d52",
+        "ledger": [
+          {
+            "direction": "DEBIT",
+            "amount": "2300.00",
+            "accountId": "1"
+          },
+          {
+            "direction": "CREDIT",
+            "amount": "2300.00",
+            "accountId": "3"
+          }
+        ],
+        "audit": [
+          "TRANSFER_CREATED",
+          "TRANSFER_COMPLETED",
+          "SECURITY_ACCESS_DENIED"
+        ],
+        "outbox": 1
+      }
+    },
+    {
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "name": "quota 429 carries positive Retry-After and blocks resolve",
+      "pass": true,
+      "observed": {
+        "statuses": [
+          200,
+          422,
+          200,
+          422,
+          200,
+          422,
+          200,
+          422,
+          200,
+          422,
+          429
+        ],
+        "retryAfter": "2",
+        "code": "RATE_LIMITED"
+      }
+    },
+    {
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "name": "no MSW registered or serving",
+      "pass": true,
+      "observed": {
+        "controller": false,
+        "registrations": 0
+      }
+    }
+  ],
+  "browserCalls": [
+    {
+      "source": "Chrome UI",
+      "phase": "login-rerun",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 401,
+      "correlationId": "4fa60ca7-c0ef-45a4-ac66-15916709f221",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "login-rerun",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/login",
+      "query": {},
+      "method": "POST",
+      "status": 202,
+      "correlationId": "2ce1c5a5-3d14-4d8d-9a81-d1e7d6f7c6f3",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "login-rerun",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/otp/verify",
+      "query": {},
+      "method": "POST",
+      "status": 200,
+      "correlationId": "24a14d47-1955-4167-86c8-66d0f1be00d8",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "9e47a1c1-3b60-44b9-85be-d09ff5735a70",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "0a35a22c-b70d-4e60-adcb-234cd2fb19b8",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "47b1392a-f8ff-43b9-bebd-27b9c573f7b2",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "1"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "3e59a82f-1909-4bd4-8df9-69cd8757613d",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "BE response intercepted before delivery",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 201,
+      "correlationId": "764414bb-794e-4f66-8223-fad777671d52",
+      "result": {
+        "status": "COMPLETED",
+        "reference": "TXN700086870EAQOPDMFMO6",
+        "amount": "2300.00",
+        "currency": "VND",
+        "correlationId": "764414bb-794e-4f66-8223-fad777671d52",
+        "createdAt": "2026-11-29T16:17:53.000706Z",
+        "completedAt": "2026-11-29T16:17:53.016349Z",
+        "failedAt": null,
+        "failureCode": null,
+        "sourceAccount": {
+          "accountId": "1",
+          "mask": "**** **** 0011"
+        },
+        "destinationAccount": {
+          "accountId": "3",
+          "mask": "**** **** 0013"
+        }
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "8bb669b6-925d-456b-a7a0-1939650c99c5",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "a30f2418-c3da-41e3-9d75-ec5b156ec5c4",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers/TXN20261129QANOTFOUND03",
+      "query": {},
+      "method": "GET",
+      "status": 404,
+      "correlationId": "048fd8cb-43a8-45e5-9cfc-9275bfae2cb3, 048fd8cb-43a8-45e5-9cfc-9275bfae2cb3",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "TRANSFER_NOT_FOUND",
+        "status": 404,
+        "correlationId": "048fd8cb-43a8-45e5-9cfc-9275bfae2cb3"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers/TXN700086870EAQOPDMFMO6",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "a778e928-a3f1-4cb0-b6a1-4fb612808489",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "status": "COMPLETED",
+        "reference": "TXN700086870EAQOPDMFMO6",
+        "amount": "2300.00",
+        "currency": "VND",
+        "correlationId": "764414bb-794e-4f66-8223-fad777671d52",
+        "createdAt": "2026-11-29T16:17:53.000706Z",
+        "completedAt": "2026-11-29T16:17:53.016349Z",
+        "failedAt": null,
+        "failureCode": null,
+        "sourceAccount": {
+          "accountId": "1",
+          "mask": "**** **** 0011"
+        },
+        "destinationAccount": {
+          "accountId": "3",
+          "mask": "**** **** 0013"
+        }
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "735e260c-0234-4326-b174-369b210ee1ad",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "e124d87e-0874-4d04-98e3-a17cad850de6",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/transactions",
+      "query": {
+        "page": "0",
+        "size": "20"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "e8d12e5f-cd84-4561-9e04-7c92238369ef",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "1360812f-6ced-4015-a9e0-319e1771504f",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/logout",
+      "query": {},
+      "method": "POST",
+      "status": 204,
+      "correlationId": "2ef22e41-977f-4b39-8fb9-f19053c7117a",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/login",
+      "query": {},
+      "method": "POST",
+      "status": 202,
+      "correlationId": "060fd261-d757-487c-aae6-f9996f6d47e0",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/otp/verify",
+      "query": {},
+      "method": "POST",
+      "status": 200,
+      "correlationId": "05b06eff-a5f4-435b-8445-310b792dff20",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "c1fcb425-b0c6-4363-b697-95163777badd",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "04C-reload-new-tab-and-other-session",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfers/TXN700086870EAQOPDMFMO6",
+      "query": {},
+      "method": "GET",
+      "status": 403,
+      "correlationId": "7a6c3ef2-54b2-48c2-aeee-8f3028eab940, 7a6c3ef2-54b2-48c2-aeee-8f3028eab940",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "AUTH_FORBIDDEN",
+        "status": 403,
+        "correlationId": "7a6c3ef2-54b2-48c2-aeee-8f3028eab940"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/session",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "273d671e-a090-41fe-8967-27e8c4ab2c7c",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/accounts",
+      "query": {},
+      "method": "GET",
+      "status": 200,
+      "correlationId": "0d4e3c29-88c3-4aec-8a6f-26feb5f97a0e",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/limits",
+      "query": {
+        "accountId": "2"
+      },
+      "method": "GET",
+      "status": 200,
+      "correlationId": "afb2e6c4-5a18-49de-8f36-573935664b0c",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 200,
+      "correlationId": "feb57704-53c7-4bce-9477-1e76c9b51f49",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "correlationId": "feb57704-53c7-4bce-9477-1e76c9b51f49",
+        "accountNumberMasked": "**** **** 0011",
+        "accountNumberLast4": "0011",
+        "namePresent": true
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 422,
+      "correlationId": "86f53f3c-63b8-4bd2-8793-49ee3d9b4a73, 86f53f3c-63b8-4bd2-8793-49ee3d9b4a73",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "RECIPIENT_UNAVAILABLE",
+        "status": 422,
+        "correlationId": "86f53f3c-63b8-4bd2-8793-49ee3d9b4a73"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 200,
+      "correlationId": "1a379c65-0c5f-43d8-8757-0f9f4a891bfd",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "correlationId": "1a379c65-0c5f-43d8-8757-0f9f4a891bfd",
+        "accountNumberMasked": "**** **** 0011",
+        "accountNumberLast4": "0011",
+        "namePresent": true
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 422,
+      "correlationId": "3509ceea-3564-41c1-b193-d86fe59f59ad, 3509ceea-3564-41c1-b193-d86fe59f59ad",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "RECIPIENT_UNAVAILABLE",
+        "status": 422,
+        "correlationId": "3509ceea-3564-41c1-b193-d86fe59f59ad"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 200,
+      "correlationId": "c1ceac48-dc86-47eb-a870-6c2e6f09a596",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "correlationId": "c1ceac48-dc86-47eb-a870-6c2e6f09a596",
+        "accountNumberMasked": "**** **** 0011",
+        "accountNumberLast4": "0011",
+        "namePresent": true
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 422,
+      "correlationId": "de4500d9-aefa-4922-9abd-a08be745fbf5, de4500d9-aefa-4922-9abd-a08be745fbf5",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "RECIPIENT_UNAVAILABLE",
+        "status": 422,
+        "correlationId": "de4500d9-aefa-4922-9abd-a08be745fbf5"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 200,
+      "correlationId": "2af581fe-d3d3-470b-ac9e-9e87d9954831",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "correlationId": "2af581fe-d3d3-470b-ac9e-9e87d9954831",
+        "accountNumberMasked": "**** **** 0011",
+        "accountNumberLast4": "0011",
+        "namePresent": true
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 422,
+      "correlationId": "687e33b8-3f06-4d2e-b8f4-f82889b75a72, 687e33b8-3f06-4d2e-b8f4-f82889b75a72",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "RECIPIENT_UNAVAILABLE",
+        "status": 422,
+        "correlationId": "687e33b8-3f06-4d2e-b8f4-f82889b75a72"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 200,
+      "correlationId": "6fef8c83-b903-4ff9-815f-6661b23684c5",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store, no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "correlationId": "6fef8c83-b903-4ff9-815f-6661b23684c5",
+        "accountNumberMasked": "**** **** 0011",
+        "accountNumberLast4": "0011",
+        "namePresent": true
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 422,
+      "correlationId": "9100f2ec-a992-4ca2-8762-17d3056379e3, 9100f2ec-a992-4ca2-8762-17d3056379e3",
+      "retryAfter": null,
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "RECIPIENT_UNAVAILABLE",
+        "status": 422,
+        "correlationId": "9100f2ec-a992-4ca2-8762-17d3056379e3"
+      }
+    },
+    {
+      "source": "Chrome UI",
+      "phase": "01C-qa-user-quota",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "query": {},
+      "method": "POST",
+      "status": 429,
+      "correlationId": "58ca6ac8-8f65-4939-838a-5df6dca28c9a, 58ca6ac8-8f65-4939-838a-5df6dca28c9a",
+      "retryAfter": "2",
+      "replayed": null,
+      "cacheControl": "no-store",
+      "fromServiceWorker": false,
+      "result": {
+        "code": "RATE_LIMITED",
+        "status": 429,
+        "correlationId": "58ca6ac8-8f65-4939-838a-5df6dca28c9a"
+      }
+    }
+  ],
+  "failures": [],
+  "pageErrors": [],
+  "terminalRefs": {
+    "reload": "TXN700086870EAQOPDMFMO6"
+  }
+}

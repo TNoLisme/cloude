@@ -1,0 +1,37 @@
+{
+  "source": "build/reports/jacoco/test/jacocoTestReport.xml",
+  "sourceSha256": "d680188fec336bdc54d41e2d034d8ee558dce37a302d198845128706b5431060",
+  "frozenRevision": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+  "counters": {
+    "INSTRUCTION": {
+      "missed": 7770,
+      "covered": 70977,
+      "percent": 90.133
+    },
+    "BRANCH": {
+      "missed": 2148,
+      "covered": 5773,
+      "percent": 72.8822
+    },
+    "LINE": {
+      "missed": 1350,
+      "covered": 12642,
+      "percent": 90.3516
+    },
+    "COMPLEXITY": {
+      "missed": 2190,
+      "covered": 4758,
+      "percent": 68.4801
+    },
+    "METHOD": {
+      "missed": 254,
+      "covered": 2670,
+      "percent": 91.3133
+    },
+    "CLASS": {
+      "missed": 32,
+      "covered": 723,
+      "percent": 95.7616
+    }
+  }
+}

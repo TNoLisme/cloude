@@ -1,5 +1,7 @@
 # STAFF-AUDIT — Nhật ký kiểm toán
 
+> M4 v1 ngày 27/11/2026: shell staff đã nối GET danh sách và chi tiết `/api/v1/audit`; chỉ hiển thị metadata, export vẫn khóa. Browser, masking và correlation đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Phiên bản / ngày | 1.0 / 09/11/2026 |
@@ -70,6 +72,22 @@ Khi UI đổi, cập nhật component/selector và nội dung tại file này c�
 
 ### Trạng thái tải file và kết quả export
 
+### Audit Export M6 v1 · đã chốt ngày 29/11/2026
+
+Trên danh sách `/staff/audit`, action **Xuất nhật ký** dành cho `AUDITOR`. Hộp xác nhận hiển thị reference đang áp dụng, CSV/JSONL và số dòng tối đa từ 1 đến 10.000, mặc định 10.000. Export dùng filter đã áp dụng từ nút Tra cứu và bỏ tham số phân trang. Trong lúc tải, khóa nút gửi lại và cho dừng chờ. Khi nhận 413, giữ filter và hướng dẫn thu hẹp bộ lọc. Lỗi 403 khóa xuất trong màn hiện hành và hiện mã hỗ trợ, 429 có Retry-After khóa xác nhận đến thời điểm cho phép. FE chuyển file cho trình duyệt khi API trả đúng MIME và attachment có tên hợp lệ. Kết quả [M6 run-02](../../evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md).
+
+## FE-07-01-MOCK — preview audit ngày 21/11/2026
+
+Mở `/staff/audit?auditPreview=v2` để xem danh sách audit mock, bộ lọc actor/action/outcome/from/to, trạng thái rỗng/chậm/lỗi/403 và phân trang. Nút “Xem chi tiết” tới `/staff/audit/{auditId}?auditPreview=v2` gọi GET chi tiết, hiển thị ID/thời gian/actor/action/entity/outcome/correlation/request ID theo allowlist. Không render beforeState/afterState object tự do. Nút xuất file disabled, có nhãn chờ GAP-12. Layout này là demo, chưa chốt thiết kế cuối; preview độc lập với phiên staff. [[digitalbanking-docs/docs-frontend/evidence/FE-07-01-MOCK/2026-11-21-70eb0ea/run-01.md]].
+
+### Kiểm browser và sửa bộ lọc ngày 22/11/2026
+
+Ở viewport Chrome rộng 812 px, các ô lọc cũ chồng nhãn và input. Preview dùng lưới tự xuống hàng, mỗi control chiếm bề rộng cột; không đổi dữ liệu hay hành vi. Browser đã xem danh sách hai bản ghi fixture và chi tiết #8001 chỉ có metadata theo allowlist; export vẫn disabled. Kết quả và giới hạn tại [[digitalbanking-docs/docs-frontend/evidence/FE-07-01-MOCK/2026-11-22-07ccdaf/result.md]].
+
 ## Bổ sung preview ngày 13/11/2026 — được duyệt UI/mock ngày 14/11/2026
 
 Source tham chiếu đã được khôi phục tại digitalbanking-frontend. Màn này có thể mở qua thanh Preview UI; APP-BOOTSTRAP dùng trạng thái Khôi phục phiên. Khung preview tại src/mocks/PreviewShell.tsx, adapter tại src/mocks/legacy-preview.ts. Đây là fixture chỉ xem được người phụ trách FE cho phép ngày 13/11/2026; thao tác thiếu contract bị khóa, không thay đặc tả nghiệp vụ đích. Các trạng thái sâu của form register/recovery/PIN chưa được mô phỏng. Task FE-FND-02-MOCK được người phụ trách FE duyệt UI/mock trong chat ngày 14/11/2026; nhiệm vụ đồng bộ contract và tích hợp vẫn mở; bằng chứng và giới hạn ở [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-MOCK/2026-11-13-c1760f1/run-01.md]].
+
+## VP-19 ngày 04/12/2026
+
+V1 bố cục dùng panel bộ lọc, danh sách có phân trang và panel detail. Các mốc filter nhập theo giờ Việt Nam; URL áp dụng giữ UTC. Detail hiện mã hỗ trợ, actor, record hash/version và reason được schema cho phép. Hộp export CSV/JSONL giữ bộ lọc đã áp dụng và quyền Auditor. [Phiếu VP-19](../../../integration-e2e-audit/evidence/VP-19/2026-12-04-224530-99077fb/run.md).

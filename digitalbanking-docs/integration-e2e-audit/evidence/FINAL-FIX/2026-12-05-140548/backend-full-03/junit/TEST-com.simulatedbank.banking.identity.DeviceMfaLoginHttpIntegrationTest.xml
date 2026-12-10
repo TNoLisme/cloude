@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" tests="27" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:51:24.755Z" hostname="MacBook-Pro-3.local" time="42.421" originalXmlSha256="861f64c76e01c24d935ceb56512a0bc88e0fbeb819881e97434c9c5f798dce28">
+  <testcase name="exhaustingOtpAttemptsLocksProofAndCorrectOtpCannotIssueSessionAfterwards()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="2.166" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="1.751" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="6.135" />
+  <testcase name="gatewayFailureCannotIssueSessionOrAuthorizeCapturedUndeliveredProof()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="1.928" />
+  <testcase name="deviceStorageFailureFailsClosedWithoutSessionOrChallengeAndCanRetry()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="1.367" />
+  <testcase name="purposeAndMethodMismatchUnknownAndMalformedProofNeverIssueSession()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="1.329" />
+  <testcase name="copiedTrustedIdFingerprintAndUserAgentNeverBypassMfaOrChangeForeignDevice()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="3.454" />
+  <testcase name="proofsCannotBeSubstitutedBetweenDistinctAttemptsOrUsersAndHeadersCannotChooseActor()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="3.031" />
+  <testcase name="passwordOnlyAlwaysRequiresMfaAndChallengeCannotAuthenticateProtectedApi()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="0.801" />
+  <testcase name="successfulMfaDoesNotGrantOrExtendPersistedTrustEvenForPreviouslyTrustedMetadata()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="1.474" />
+  <testcase name="repetition 1 of 3" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="1.154" />
+  <testcase name="repetition 2 of 3" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="1.193" />
+  <testcase name="repetition 3 of 3" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="0.871" />
+  <testcase name="wrongOtpCommitsOnlyFailedAttemptAndCanThenSucceedWithOriginalProof()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="1.004" />
+  <testcase name="accountTemporarilyOrPermanentlyLockedAfterPasswordCannotCompleteMfa()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="0.935" />
+  <testcase name="deviceRevokedBetweenPasswordAndMfaCannotCompleteOrBeReactivatedByMetadata()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="1.419" />
+  <testcase name="primaryMfaIssuanceCommitsDeviceBeforeOwnChallengeInsideAmbientTransaction()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="0.752" />
+  <testcase name="accountDisabledAfterPasswordCannotCompleteMfa()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="0.743" />
+  <testcase name="insertSessionFailureRollsVerificationConsumptionLoginAndDeviceSeenBackThenSameProofCanRetry()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="1.121" />
+  <testcase name="unknownAndForeignReferencesWithoutFingerprintNeverAssociateAnotherUsersDevice()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="1.596" />
+  <testcase name="sessionAssociatedWithDeviceIsRejectedOnLaterRequestsAfterDatabaseRevocation()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="0.885" />
+  <testcase name="expiredProofIsDeniedWithoutSession()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="0.804" />
+  <testcase name="eachC2AuditFailureRollsBackAnActuallyInsertedSessionAndAllowsSameProofRetry()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="2.386" />
+  <testcase name="repetition 1 of 3" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="0.925" />
+  <testcase name="repetition 2 of 3" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="0.876" />
+  <testcase name="repetition 3 of 3" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="1.167" />
+  <testcase name="otpReturnsExactAuthResponseAndConsumesProofInSamePersistedSessionDeviceBoundary()" classname="com.simulatedbank.banking.identity.DeviceMfaLoginHttpIntegrationTest" time="1.112" />
+  </testsuite>

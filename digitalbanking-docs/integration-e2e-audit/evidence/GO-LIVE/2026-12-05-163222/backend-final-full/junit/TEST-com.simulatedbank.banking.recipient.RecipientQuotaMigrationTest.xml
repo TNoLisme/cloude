@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.recipient.RecipientQuotaMigrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:31:32.044Z" hostname="MacBook-Pro-3.local" time="0.586" originalXmlSha256="1efff374fdca52cee6c8a2ee3d0e4250b361f8912995d5ef7d3d9a6177561914">
+  <testcase name="v25UpgradeGrantsOnlyQuotaCrudAndPreservesBusinessData()" classname="com.simulatedbank.banking.recipient.RecipientQuotaMigrationTest" time="0.586" />
+  </testsuite>

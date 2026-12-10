@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.out.AdminPayloadJsonCodecTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:20:42.237Z" hostname="MacBook-Pro-3.local" time="0.003" originalXmlSha256="393bc458588c4a2a2cd0708b165a85c15f6e3867c8a649d28ddcd300300119a6">
+  <testcase name="publicRolePayloadOmitsServerCapturedVersionAndKeepsContractFields()" classname="com.simulatedbank.banking.admin.adapter.out.AdminPayloadJsonCodecTest" time="0.001" />
+  <testcase name="persistedRolePayloadRetainsExpectedVersion()" classname="com.simulatedbank.banking.admin.adapter.out.AdminPayloadJsonCodecTest" time="0.001" />
+  <testcase name="publicPayloadRedactsCredentialAssignmentsInFreeText()" classname="com.simulatedbank.banking.admin.adapter.out.AdminPayloadJsonCodecTest" time="0.0" />
+  <testcase name="limitPayloadUsesDecimalStringsAndIsoInstants()" classname="com.simulatedbank.banking.admin.adapter.out.AdminPayloadJsonCodecTest" time="0.0" />
+  <testcase name="canonicalJsonIsStableAndNeverContainsSecrets()" classname="com.simulatedbank.banking.admin.adapter.out.AdminPayloadJsonCodecTest" time="0.001" />
+  </testsuite>

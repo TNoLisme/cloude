@@ -1,0 +1,9 @@
+{
+  "originalSourceSha256": "ab2700eaef52f434f9cf912a540dda38afba90fcec4307aac0aeb481dc8aa569",
+  "privateRunnerSha256": "9fa0d9775cfc75f23c0a346b5d28fcc67bed6053d2971acf884737ecc8c53a68",
+  "applicationCodeChanged": false,
+  "repositoryRunnerChanged": false,
+  "assertionsChanged": false,
+  "change": "Match response query to all four current identity/action form filters; add read-only observations. Original items.length===2, exports, C2 fault and quota assertions stay intact.",
+  "rootCauseEvidence": "audit-diagnostic/audit/observations/filter-diagnostic.json"
+}

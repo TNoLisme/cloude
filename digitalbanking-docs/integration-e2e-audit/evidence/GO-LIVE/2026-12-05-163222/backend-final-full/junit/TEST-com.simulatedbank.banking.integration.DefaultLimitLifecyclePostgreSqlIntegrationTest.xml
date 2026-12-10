@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.DefaultLimitLifecyclePostgreSqlIntegrationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:27:26.769Z" hostname="MacBook-Pro-3.local" time="0.748" originalXmlSha256="fb1e0a0e035450ccd13c136d4bdde7e3a2a6747c4632bfee1ffb1bbba783e64c">
+  <testcase name="defaultAuditFailureRollsBackCustomerAndConfiguration()" classname="com.simulatedbank.banking.integration.DefaultLimitLifecyclePostgreSqlIntegrationTest" time="0.103" />
+  <testcase name="activationIsIdempotentAndAtomicWithDefaultAndC2()" classname="com.simulatedbank.banking.integration.DefaultLimitLifecyclePostgreSqlIntegrationTest" time="0.163" />
+  <testcase name="previewDoesNotWriteAndApplyDoesNotOverwriteHistory()" classname="com.simulatedbank.banking.integration.DefaultLimitLifecyclePostgreSqlIntegrationTest" time="0.073" />
+  <testcase name="concurrentProvisioningCreatesOnePolicyRowAndOneC2()" classname="com.simulatedbank.banking.integration.DefaultLimitLifecyclePostgreSqlIntegrationTest" time="0.084" />
+  <testcase name="newActiveCustomerHasDurableDefaultAndMoneyPathEnforcesIt()" classname="com.simulatedbank.banking.integration.DefaultLimitLifecyclePostgreSqlIntegrationTest" time="0.187" />
+  <testcase name="activationAuditFailureRollsBackBothStatusAndDefault()" classname="com.simulatedbank.banking.integration.DefaultLimitLifecyclePostgreSqlIntegrationTest" time="0.134" />
+  </testsuite>

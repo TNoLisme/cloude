@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:30:30.503Z" hostname="MacBook-Pro-3.local" time="0.97" originalXmlSha256="a4363b0a8ef1b58cbfb3c82a9791fe3a51dfcfa33e3ad1595d1932ddb3c588a1">
+  <testcase name="4. Expired or reclaimed workers cannot send or mark completion" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.78" />
+  <testcase name="3. Lease expiry allows reclaim by another worker" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.008" />
+  <testcase name="1. T2 rollback leaves zero notification rows" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.005" />
+  <testcase name="13. Repeated worker crash and lease expiry exceeding maxAttempts marks row FAILED and stops re-delivery" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.019" />
+  <testcase name="6. Gateway failure schedules retry with safe failure code" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.008" />
+  <testcase name="14. deliverItem rejects invocation when caller transaction is active and holding database lock" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.007" />
+  <testcase name="11. No OTP plaintext or raw credentials in payload, log or DB" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.005" />
+  <testcase name="8. Success then crash before SENT can duplicate; proves at-least-once duplicate window" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.013" />
+  <testcase name="10. No transfer or ledger mutation on T3 failure" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.011" />
+  <testcase name="5. Gateway success marks SENT with sent_at and clears lease" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.013" />
+  <testcase name="7. Retry reaches FAILED at configured max attempts" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.017" />
+  <testcase name="9. Batch bound is strictly respected" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.014" />
+  <testcase name="2. Two PostgreSQL connections cannot claim same active row (FOR UPDATE SKIP LOCKED)" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.011" />
+  <testcase name="Worker records fixed-cardinality delivery metrics" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.011" />
+  <testcase name="12. Worker rejects invocation from an active caller transaction" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.011" />
+  <testcase name="Worker delivery does not inherit request context from caller thread" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.008" />
+  <testcase name="waitingRowsDoNotSpendLeaseOrAttemptsWhileAnotherDeliveryIsBlocked()" classname="com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT" time="0.028" />
+  </testsuite>

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:38:33.019Z" hostname="MacBook-Pro-3.local" time="29.744" originalXmlSha256="bc0b10984888521d5b6ac809b1803e5b2db29cb828713a773bf2968932f52688">
+  <testcase name="INT-01: a second approved change supersedes version 1 with version 2" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="1.726" />
+  <testcase name="INT-01: a durable audit C2 failure rolls back the limit change and retries once" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="0.933" />
+  <testcase name="INT-01: proposal persists approval + PENDING_APPROVAL limit and one C2 audit row" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="0.417" />
+  <testcase name="customerDefaultFixtureIsVisibleOnlyAfterAuditedApproval(JdbcTemplate)" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="0.886" />
+  <testcase name="earlierPolicyDoesNotAuthorizeApprovalAfterCeilingIsLowered(JdbcTemplate)" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="1.661" />
+  <testcase name="INT-01: rejection marks the pending configuration REJECTED and keeps the effective limit" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="1.635" />
+  <testcase name="INT-01: approval activates the pending version once and records C2 evidence" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="0.827" />
+  <testcase name="INT-01: a stale expected version is 409 ROLE_CONFLICT and never applies" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="1.704" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="0.42" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="0.416" />
+  <testcase name="INT-01: a checker without the Limit permission is denied before any state change" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="0.426" />
+  <testcase name="policyCeilingsAreInclusiveAtProposalAndApproval(JdbcTemplate)" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="0.807" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="3.209" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="3.219" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="3.301" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="3.206" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="3.223" />
+  <testcase name="scheduledApprovalKeepsPreviousLimitEffectiveAndReplaysTheCutover(JdbcTemplate, TransferLimits)" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="1.687" />
+  </testsuite>

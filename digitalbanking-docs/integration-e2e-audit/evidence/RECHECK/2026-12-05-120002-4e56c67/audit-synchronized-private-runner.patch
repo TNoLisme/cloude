@@ -1,0 +1,42 @@
+--- vp19/browser.mjs
++++ private/audit-diagnostic.mjs
+@@ -148,7 +148,20 @@
+     ["Từ thời điểm (giờ Việt Nam)", from], ["Đến thời điểm (giờ Việt Nam, không bao gồm)", to]]) {
+     await page.getByLabel(label, { exact: true }).fill(value);
+   }
+-  const search = () => Promise.all([wait(page, "/audit"), page.getByRole("button", { name: "Tra cứu", exact: true }).click()]);
++  const search = async () => {
++    const expected = {};
++    for (const [key, label] of [["reference", "Reference"], ["correlationId", "Correlation ID"],
++      ["actorUserId", "Mã người thực hiện"], ["action", "Hành động"]])
++      expected[key] = (await page.getByLabel(label, { exact: true }).inputValue()).trim();
++    return Promise.all([
++      page.waitForResponse(r => {
++        const url = new URL(r.url());
++        return url.pathname === prefix + "/audit" && r.request().method() === "GET"
++          && Object.entries(expected).every(([key, value]) => (url.searchParams.get(key) ?? "") === value);
++      }),
++      page.getByRole("button", { name: "Tra cứu", exact: true }).click()
++    ]);
++  };
+   const [list] = await search();
+   assert.equal(list.status(), 200);
+   const record = (await list.json()).items[0];
+@@ -171,6 +184,17 @@
+   const applied = Object.fromEntries([...new URL(changed.url()).searchParams].filter(([key]) => !["page","size"].includes(key)));
+   assert.equal(applied.from, new Date(from + ":00+07:00").toISOString());
+   assert.equal(applied.to, new Date(to + ":00+07:00").toISOString());
++  const diagnosticItems = (await changed.json()).items;
++  assert.match(correlationId, /^[a-f0-9-]{36}$/);
++  save("filter-diagnostic.json", {
++    matchedResponseUrl: changed.url(), browserUrl: page.url(),
++    draftAction: await page.getByLabel("Hành động", { exact: true }).inputValue(),
++    expectedRows: 2, actualRows: diagnosticItems.length,
++    items: diagnosticItems.map(row => ({ action: row.action, auditId: row.auditId })),
++    database: JSON.parse(sql(`SELECT coalesce(jsonb_agg(jsonb_build_object('action',action,
++      'actorUserId',actor_user_id,'correlationId',correlation_id) ORDER BY audit_id),'[]')
++      FROM banking.audit_log WHERE correlation_id='${correlationId}';`))
++  });
+   assert.equal((await changed.json()).items.length, 2);
+ 
+   report.phase = "downloads";

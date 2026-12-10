@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:24:26.547Z" hostname="MacBook-Pro-3.local" time="6.141">
+  <properties />
+  <testcase name="t01ThroughT03StaffRoleMatrixAndValidationUseProviderState()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.344" />
+  <testcase name="s02InactiveAndMissingMappingsAndStaffHaveDifferentSessionSemantics()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="2.575" />
+  <testcase name="c02AndC03OwnershipAndTrustedPrincipalCannotBeChangedByRequest(CapturedOutput)" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.139" />
+  <testcase name="s02AndT03CustomerDatabaseFailureFailsClosedAndMfaCanRetry()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="1.041" />
+  <testcase name="c03SyntheticMixedSnapshotIsDeniedByRealServicesBeforeMissingTargetLookup()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.062" />
+  <testcase name="s01AndC01MfaBindsCustomerAndAllSelfReadsUseThatOwner()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.981" />
+  <testcase name="a01PostgresAuditAppendFailureKeeps403AndEmitsSafeFallback(CapturedOutput)" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.116" />
+  <testcase name="s03InvalidSessionRoleRevocationAndCsrfRotationTakeEffectOnNextRequest()" classname="com.simulatedbank.banking.integration.SessionCustomerAccountReadPostgreSqlIntegrationTest" time="0.881" />
+  </testsuite>

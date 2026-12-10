@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-05T07:59:41.466Z" hostname="MacBook-Pro-3.local" time="0.317" originalXmlSha256="4a1f60b6da2305ecb4515cc5c6e5f21243b0fcbfd16f1277eebacb9d7cae1bc1">
+  <testcase name="timeWindowMustBeOrderedAndAtMost366Days()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.263" />
+  <testcase name="actorVisibilityIsCarriedIntoTheQueryAndCannotBeDropped()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.022" />
+  <testcase name="defaultsUseDocumentedWindowPageAndSort()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.007" />
+  <testcase name="fromDefaultsRelativeToExplicitTo()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.002" />
+  <testcase name="onlyRequestTypesOpenInTheApiAreAccepted()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.002" />
+  <testcase name="identifierFiltersMustBePositive()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.002" />
+  <testcase name="pageAndSizeMustStayInsideDocumentedBounds()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.002" />
+  <testcase name="explicitFiltersPageAndAscendingSortArePassedThrough()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.003" />
+  <testcase name="blankSortFallsBackToDefaultButMalformedOrUnknownSortIsRejected()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.002" />
+  <testcase name="detailRejectsInvalidIdAndReturnsReaderResult()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.005" />
+  </testsuite>

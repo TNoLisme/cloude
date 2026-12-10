@@ -1,0 +1,245 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-cbb7a837",
+    "sourceSha": "29d1ba4240d7a8665010b1f999ef42cfe0b8d89d",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "9ed540c01b8c00f38db06584af69fdad89c9184afce16168ccfd955d89319a4e",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true,
+    "trustedDevices": false
+  },
+  "chrome": "158.0.8127.108",
+  "checks": [
+    {
+      "actor": "qa-admin",
+      "path": "/admin/roles",
+      "status": 201,
+      "approvalId": "1",
+      "approvalStatus": "PENDING",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "573e9d4d-f360-4c1b-805c-8053e35be509"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/admin/roles/1/approve",
+      "status": 200,
+      "approvalId": "1",
+      "approvalStatus": "APPLIED",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "44a54061-e34c-4144-825a-1445ce4f7ff3"
+    },
+    {
+      "actor": "qa-admin",
+      "path": "/admin/roles",
+      "status": 201,
+      "approvalId": "2",
+      "approvalStatus": "PENDING",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "cbaf43bc-030c-4442-907d-6dba6f4d421d"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/admin/roles/2/approve",
+      "status": 200,
+      "approvalId": "2",
+      "approvalStatus": "APPLIED",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "e8bc041c-4765-450e-9c6b-0ede37b7e660"
+    },
+    {
+      "actor": "qa-admin",
+      "path": "/admin/roles",
+      "status": 201,
+      "approvalId": "3",
+      "approvalStatus": "PENDING",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "0b365110-729a-4cf2-9242-ca9e1e652c41"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/admin/roles/3/approve",
+      "status": 200,
+      "approvalId": "3",
+      "approvalStatus": "APPLIED",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "f211b4e7-fc66-47f8-a8d4-1daa0ffb1edb"
+    },
+    {
+      "actor": "qa-admin",
+      "path": "/admin/roles",
+      "status": 201,
+      "approvalId": "4",
+      "approvalStatus": "PENDING",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "cb97caef-4184-4690-802c-51e358b75b09"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/admin/roles/4/approve",
+      "status": 200,
+      "approvalId": "4",
+      "approvalStatus": "APPLIED",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "d1718555-cefa-4f2b-a898-ce5b1f7921f2"
+    },
+    {
+      "actor": "qa-admin",
+      "path": "/admin/roles",
+      "status": 201,
+      "approvalId": "5",
+      "approvalStatus": "PENDING",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "9ed00413-e2e4-4011-b0dd-799bfffb4534"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/admin/roles/5/approve",
+      "status": 200,
+      "approvalId": "5",
+      "approvalStatus": "REJECTED",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "9426b700-e657-45c6-bf7f-44abaefee49d"
+    }
+  ],
+  "status": "PASS",
+  "phase": "ASSIGN_ROLE #4",
+  "unauthorizedProposal": 403,
+  "transitions": [
+    {
+      "operation": "ASSIGN_ROLE",
+      "approvalId": "1",
+      "state": "APPLIED",
+      "before": {
+        "roles": [
+          "OPERATIONS"
+        ],
+        "version": 0,
+        "privileges": []
+      },
+      "after": {
+        "roles": [
+          "AUDITOR",
+          "OPERATIONS"
+        ],
+        "version": 1,
+        "privileges": []
+      },
+      "targetOldSession": 401,
+      "targetNewSession": 200
+    },
+    {
+      "operation": "REVOKE_ROLE",
+      "approvalId": "2",
+      "state": "APPLIED",
+      "before": {
+        "roles": [
+          "AUDITOR",
+          "OPERATIONS"
+        ],
+        "version": 1,
+        "privileges": []
+      },
+      "after": {
+        "roles": [
+          "OPERATIONS"
+        ],
+        "version": 2,
+        "privileges": []
+      },
+      "targetOldSession": 401,
+      "targetNewSession": 200
+    },
+    {
+      "operation": "GRANT_PRIVILEGE",
+      "approvalId": "3",
+      "state": "APPLIED",
+      "before": {
+        "roles": [
+          "OPERATIONS"
+        ],
+        "version": 2,
+        "privileges": []
+      },
+      "after": {
+        "roles": [
+          "OPERATIONS"
+        ],
+        "version": 3,
+        "privileges": [
+          "CHECKER"
+        ]
+      },
+      "targetOldSession": 401,
+      "targetNewSession": 200
+    },
+    {
+      "operation": "REVOKE_PRIVILEGE",
+      "approvalId": "4",
+      "state": "APPLIED",
+      "before": {
+        "roles": [
+          "OPERATIONS"
+        ],
+        "version": 3,
+        "privileges": [
+          "CHECKER"
+        ]
+      },
+      "after": {
+        "roles": [
+          "OPERATIONS"
+        ],
+        "version": 4,
+        "privileges": []
+      },
+      "targetOldSession": 401,
+      "targetNewSession": 200
+    },
+    {
+      "operation": "ASSIGN_ROLE",
+      "approvalId": "5",
+      "state": "REJECTED",
+      "before": {
+        "roles": [
+          "OPERATIONS"
+        ],
+        "version": 4,
+        "privileges": []
+      },
+      "after": {
+        "roles": [
+          "OPERATIONS"
+        ],
+        "version": 4,
+        "privileges": []
+      },
+      "targetOldSession": 200,
+      "targetNewSession": 200
+    }
+  ]
+}

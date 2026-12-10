@@ -1,0 +1,117 @@
+{
+  "mode": "recipient",
+  "startedAt": "2026-12-04T08:36:17.124Z",
+  "requests": [
+    {
+      "phase": "login",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlation": "76880f7e-5284-41ae-bbf8-6ad15475904e",
+      "worker": false
+    },
+    {
+      "phase": "login",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlation": "24b92a1c-9c84-4393-9494-435965ce4772",
+      "worker": false
+    },
+    {
+      "phase": "login",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlation": "49978752-c75f-4321-a7e8-8847cf77b185",
+      "worker": false
+    },
+    {
+      "phase": "login",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "b7e264cd-17ac-47bb-83c4-2a4689e45cbd",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "ad5a941b-e5db-424e-92c7-e511e68e0dd7",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "e3a9331c-05fd-4a27-ab1b-74f270e81690",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlation": "b80fc712-559a-4538-8098-650079810cc0",
+      "worker": false
+    },
+    {
+      "phase": "recipient-controls",
+      "source": "Chrome",
+      "actor": "qa-sender",
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 200,
+      "correlation": "eaab22f5-117c-4e06-a883-d024f76a18a9",
+      "worker": false
+    }
+  ],
+  "checks": [
+    {
+      "phase": "login",
+      "id": "MSW inactive",
+      "ok": true,
+      "detail": {
+        "actor": "qa-sender"
+      }
+    },
+    {
+      "phase": "recipient-controls",
+      "id": "scale invalid is marked by UI",
+      "ok": true
+    },
+    {
+      "phase": "recipient-controls",
+      "id": "changed recipient clears the old result and blocks review",
+      "ok": true
+    }
+  ],
+  "pageErrors": [],
+  "errors": [
+    {
+      "phase": "recipient-controls",
+      "name": "TimeoutError",
+      "message": "locator.isEnabled: Timeout 10000ms exceeded. Call log:   - waiting for getByRole('button', { name: 'Xác minh người nhận', exact: true }) "
+    }
+  ],
+  "receipts": {},
+  "chrome": "152.0.7977.82",
+  "finishedAt": "2026-12-04T08:36:30.637Z"
+}

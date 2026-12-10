@@ -1,0 +1,1159 @@
+{
+  "requests": 64,
+  "matched": 64,
+  "chrome": 19,
+  "rows": [
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "normalizedCorrelationId": "7694842c-bcb5-4fcf-9d39-ede11b104e2e",
+      "be": {
+        "timestamp": "2026-11-30T03:27:09.768Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 202,
+        "route": "/api/v1/auth/login",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "0c4227ba-f030-4896-be65-6e7fedbd9e41",
+      "be": {
+        "timestamp": "2026-11-30T03:27:10.556Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/otp/verify",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "normalizedCorrelationId": "9954c7ee-6960-4dc5-9895-1876ef9dc7a9",
+      "be": {
+        "timestamp": "2026-11-30T03:27:11.413Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 202,
+        "route": "/api/v1/auth/login",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "69e9658f-aa48-4714-ac15-53d7ff36c94f",
+      "be": {
+        "timestamp": "2026-11-30T03:27:11.938Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/otp/verify",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 201,
+      "normalizedCorrelationId": "b65e9137-8fd0-45a1-8d71-7beb25721ff6",
+      "be": {
+        "timestamp": "2026-11-30T03:27:12.561Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 201,
+        "route": "/api/v1/transfers",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 428,
+      "normalizedCorrelationId": "9ef1fe00-4233-4db1-a847-74d053a3bea1",
+      "be": {
+        "timestamp": "2026-11-30T03:27:13.117Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 428,
+        "route": "/api/v1/transfers",
+        "method": "POST",
+        "error_code": "STEP_UP_REQUIRED",
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "eb55528f-39c9-4141-a880-f545881f1513",
+      "be": {
+        "timestamp": "2026-11-30T03:27:13.601Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/step-up/verify",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 201,
+      "normalizedCorrelationId": "1128067d-e7dc-4dcd-86ac-ad04b38d0ebd",
+      "be": {
+        "timestamp": "2026-11-30T03:27:13.806Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 201,
+        "route": "/api/v1/transfers",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 428,
+      "normalizedCorrelationId": "e6dea350-9e33-4c61-a652-68736d9b40cf",
+      "be": {
+        "timestamp": "2026-11-30T03:27:14.319Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 428,
+        "route": "/api/v1/transfers",
+        "method": "POST",
+        "error_code": "STEP_UP_REQUIRED",
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-sender",
+      "path": "/api/v1/auth/step-up/verify",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "f6f3f728-146e-422a-9d28-0f169382c8cd",
+      "be": {
+        "timestamp": "2026-11-30T03:27:14.780Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/step-up/verify",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-sender",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 201,
+      "normalizedCorrelationId": "d6c63f31-b5b1-47b0-ba66-dbe75fadc5d5",
+      "be": {
+        "timestamp": "2026-11-30T03:27:14.954Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 201,
+        "route": "/api/v1/transfers",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 201,
+      "normalizedCorrelationId": "38b52f56-238e-4cee-a6aa-95e713864624",
+      "be": {
+        "timestamp": "2026-11-30T03:27:15.193Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 201,
+        "route": "/api/v1/transfers",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 201,
+      "normalizedCorrelationId": "a33b2e50-077d-40f0-8b63-6a6db7ce9514",
+      "be": {
+        "timestamp": "2026-11-30T03:27:15.340Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 201,
+        "route": "/api/v1/transfers",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 201,
+      "normalizedCorrelationId": "042772cd-dbf6-4760-8831-33864d0b757d",
+      "be": {
+        "timestamp": "2026-11-30T03:27:15.497Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 201,
+        "route": "/api/v1/transfers",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 201,
+      "normalizedCorrelationId": "5586ca0b-c20c-454b-bcf3-e08472ebfe60",
+      "be": {
+        "timestamp": "2026-11-30T03:27:15.653Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 201,
+        "route": "/api/v1/transfers",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 201,
+      "normalizedCorrelationId": "789d8399-e868-44f0-8248-a81c383fede8",
+      "be": {
+        "timestamp": "2026-11-30T03:27:15.778Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 201,
+        "route": "/api/v1/transfers",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 201,
+      "normalizedCorrelationId": "21175226-072f-4822-8152-224ef3bd4daa",
+      "be": {
+        "timestamp": "2026-11-30T03:27:15.905Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 201,
+        "route": "/api/v1/transfers",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01A-fraud-thresholds-live",
+      "actor": "qa-receiver",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 201,
+      "normalizedCorrelationId": "87f0a492-4755-48c3-84c9-7579cf0859cc",
+      "be": {
+        "timestamp": "2026-11-30T03:27:16.025Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 201,
+        "route": "/api/v1/transfers",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-maker",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "normalizedCorrelationId": "6281c4c6-4b0b-40b4-adad-464491c8bc7e",
+      "be": {
+        "timestamp": "2026-11-30T03:27:17.113Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 202,
+        "route": "/api/v1/auth/login",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-maker",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "3ee7da67-1005-4d7a-b1cd-569214eafa13",
+      "be": {
+        "timestamp": "2026-11-30T03:27:17.442Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/otp/verify",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags?status=OPEN&reference=TXN663775761MMIO46QNXWW",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "47b7aaa4-794f-4adf-85dc-6ef2a9777ab0",
+      "be": {
+        "timestamp": "2026-11-30T03:27:17.487Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-maker",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401,
+      "normalizedCorrelationId": "da7c3326-35a1-40b0-9e5d-ded152664907",
+      "be": {
+        "timestamp": "2026-11-30T03:27:19.535Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 401,
+        "route": "UNMATCHED",
+        "method": "GET",
+        "error_code": "AUTH_SESSION_EXPIRED",
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-maker",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "normalizedCorrelationId": "22325e00-b8bc-486a-89fe-923ad520f963",
+      "be": {
+        "timestamp": "2026-11-30T03:27:20.229Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 202,
+        "route": "/api/v1/auth/login",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-maker",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "98906d39-55fc-4d69-b3c2-724536a00806",
+      "be": {
+        "timestamp": "2026-11-30T03:27:20.588Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/otp/verify",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-maker",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "02f03a46-2aed-4a75-aee3-2ba5dc33fdde",
+      "be": {
+        "timestamp": "2026-11-30T03:27:20.980Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/session",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "204baea8-d3cf-4c70-b71f-d7424d7ffab8",
+      "be": {
+        "timestamp": "2026-11-30T03:27:21.075Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "906c935e-24e6-4dcf-83f8-2defcd755360",
+      "be": {
+        "timestamp": "2026-11-30T03:27:21.681Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "normalizedCorrelationId": "e29567f7-a14c-4d43-8d5a-b4f36f86a15a",
+      "be": {
+        "timestamp": "2026-11-30T03:27:22.327Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 202,
+        "route": "/api/v1/auth/login",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "2ed86a6b-301a-4034-b9da-4ca960e684cb",
+      "be": {
+        "timestamp": "2026-11-30T03:27:22.569Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/otp/verify",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-admin",
+      "path": "/api/v1/fraud-flags?status=OPEN&reference=TXN663775761MMIO46QNXWW",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "8e5eaae4-e792-44e6-9c52-9bfe09245e0a",
+      "be": {
+        "timestamp": "2026-11-30T03:27:22.586Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401,
+      "normalizedCorrelationId": "6f11d67b-f160-4659-945d-e3770d0002ed",
+      "be": {
+        "timestamp": "2026-11-30T03:27:23.269Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 401,
+        "route": "UNMATCHED",
+        "method": "GET",
+        "error_code": "AUTH_SESSION_EXPIRED",
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "normalizedCorrelationId": "71dd7dd4-7007-4184-a4a1-3b6aa65eecc2",
+      "be": {
+        "timestamp": "2026-11-30T03:27:23.967Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 202,
+        "route": "/api/v1/auth/login",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "482f8d50-344e-49a7-b95c-b32a8b6bdb02",
+      "be": {
+        "timestamp": "2026-11-30T03:27:24.326Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/otp/verify",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-admin",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "77c71be9-93d2-4eb1-a452-5a2d882aa0a1",
+      "be": {
+        "timestamp": "2026-11-30T03:27:24.697Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/session",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-admin",
+      "path": "/api/v1/fraud-flags",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "9a1dba54-1541-4dc4-a6e3-a1f1b6efbb29",
+      "be": {
+        "timestamp": "2026-11-30T03:27:24.785Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-auditor",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "normalizedCorrelationId": "09650c5d-c585-4b91-aa57-9153bc07f539",
+      "be": {
+        "timestamp": "2026-11-30T03:27:25.461Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 202,
+        "route": "/api/v1/auth/login",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-auditor",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "1e9d6cc9-f99f-4385-8e33-3dec2a77a775",
+      "be": {
+        "timestamp": "2026-11-30T03:27:25.735Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/otp/verify",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-auditor",
+      "path": "/api/v1/fraud-flags?status=OPEN&reference=TXN663775761MMIO46QNXWW",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "398b0bc2-d5dc-480a-bc57-2201dcb8e11c",
+      "be": {
+        "timestamp": "2026-11-30T03:27:25.754Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-auditor",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401,
+      "normalizedCorrelationId": "da43fbf6-56fd-4854-a1c8-081b1138f012",
+      "be": {
+        "timestamp": "2026-11-30T03:27:26.424Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 401,
+        "route": "UNMATCHED",
+        "method": "GET",
+        "error_code": "AUTH_SESSION_EXPIRED",
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-auditor",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "normalizedCorrelationId": "6b8335da-46d7-4e74-94e3-cd07cd376562",
+      "be": {
+        "timestamp": "2026-11-30T03:27:27.109Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 202,
+        "route": "/api/v1/auth/login",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-auditor",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "769451c5-029a-4d7e-b350-6bbfe86b03b9",
+      "be": {
+        "timestamp": "2026-11-30T03:27:27.457Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/otp/verify",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-auditor",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "65a7afda-8dcc-4a73-9c0b-b5a9f9e20320",
+      "be": {
+        "timestamp": "2026-11-30T03:27:27.827Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/session",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-auditor",
+      "path": "/api/v1/fraud-flags",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "d180ec9c-93b9-47e9-8ddb-1569ea5090ab",
+      "be": {
+        "timestamp": "2026-11-30T03:27:27.915Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "normalizedCorrelationId": "6043d35b-ee32-40c1-83dc-00cf6fe403c2",
+      "be": {
+        "timestamp": "2026-11-30T03:27:28.594Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 202,
+        "route": "/api/v1/auth/login",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-receiver",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "7f7c71c1-0820-4965-bd25-31c4937cc454",
+      "be": {
+        "timestamp": "2026-11-30T03:27:28.833Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/otp/verify",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "01B-02C-chrome-and-api-read",
+      "actor": "qa-receiver",
+      "path": "/api/v1/fraud-flags",
+      "method": "GET",
+      "status": 403,
+      "normalizedCorrelationId": "84b85e52-a16f-4d13-8d4d-1ba5c404fc9f",
+      "be": {
+        "timestamp": "2026-11-30T03:27:28.850Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 403,
+        "route": "UNMATCHED",
+        "method": "GET",
+        "error_code": "AUTH_FORBIDDEN",
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-admin",
+      "path": "/api/v1/fraud-flags/1/review",
+      "method": "POST",
+      "status": 403,
+      "normalizedCorrelationId": "ebecf5cf-f9c6-4f43-bc91-845c71de9167",
+      "be": {
+        "timestamp": "2026-11-30T03:27:28.960Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 403,
+        "route": "UNMATCHED",
+        "method": "POST",
+        "error_code": "AUTH_FORBIDDEN",
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-auditor",
+      "path": "/api/v1/fraud-flags/1/review",
+      "method": "POST",
+      "status": 403,
+      "normalizedCorrelationId": "fa621e81-6193-46f1-a268-4fd05e714803",
+      "be": {
+        "timestamp": "2026-11-30T03:27:28.974Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 403,
+        "route": "UNMATCHED",
+        "method": "POST",
+        "error_code": "AUTH_FORBIDDEN",
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-receiver",
+      "path": "/api/v1/fraud-flags/1/review",
+      "method": "POST",
+      "status": 403,
+      "normalizedCorrelationId": "dab9ac3b-6153-4612-8e48-29328270fc85",
+      "be": {
+        "timestamp": "2026-11-30T03:27:28.989Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 403,
+        "route": "UNMATCHED",
+        "method": "POST",
+        "error_code": "AUTH_FORBIDDEN",
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags/1/review",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "03292e7b-7690-45de-8ed4-d37ee53b59c7",
+      "be": {
+        "timestamp": "2026-11-30T03:27:29.138Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags/{id}/review",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags?status=ALLOWED&reference=TXN663775761MMIO46QNXWW",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "572c79d2-b9e8-4454-850f-727dc8a70026",
+      "be": {
+        "timestamp": "2026-11-30T03:27:29.253Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags/2/review",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "036818de-379e-4a96-b397-4231aa42028e",
+      "be": {
+        "timestamp": "2026-11-30T03:27:29.279Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags/{id}/review",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags?status=BLOCKED&reference=TXN66517774Y939J4UOZUNV",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "dfefd3ca-6560-4e7c-82d5-f19b41441b87",
+      "be": {
+        "timestamp": "2026-11-30T03:27:29.392Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags/3/review",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "a2182a72-1d2f-4e7a-b1ee-5d7d06a30e53",
+      "be": {
+        "timestamp": "2026-11-30T03:27:29.417Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags/{id}/review",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags?status=UNDER_REVIEW&reference=TXN856385296ARMHD1IGXX0",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "5d7152c5-809b-4cb9-820d-a2820219f151",
+      "be": {
+        "timestamp": "2026-11-30T03:27:29.539Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags/4/review",
+      "method": "POST",
+      "status": 200,
+      "normalizedCorrelationId": "09cf131a-9c1a-4f29-b87f-5686deba6a9f",
+      "be": {
+        "timestamp": "2026-11-30T03:27:29.563Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags/{id}/review",
+        "method": "POST",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags?status=CLOSED&reference=TXN3508230421XBBG3CW0N1",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "88eba47f-63fa-4248-bf6d-faa7f7bd7219",
+      "be": {
+        "timestamp": "2026-11-30T03:27:29.677Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags/1/review",
+      "method": "POST",
+      "status": 409,
+      "normalizedCorrelationId": "5eba69e6-b3ed-414c-acb2-a8d0d0df6ca5",
+      "be": {
+        "timestamp": "2026-11-30T03:27:29.794Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 409,
+        "route": "/api/v1/fraud-flags/{id}/review",
+        "method": "POST",
+        "error_code": "FRAUD_FLAG_ALREADY_CLOSED",
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags/2/review",
+      "method": "POST",
+      "status": 409,
+      "normalizedCorrelationId": "d6041c34-e6ae-4799-87f7-884efae587c6",
+      "be": {
+        "timestamp": "2026-11-30T03:27:29.810Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 409,
+        "route": "/api/v1/fraud-flags/{id}/review",
+        "method": "POST",
+        "error_code": "FRAUD_FLAG_ALREADY_CLOSED",
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags/4/review",
+      "method": "POST",
+      "status": 409,
+      "normalizedCorrelationId": "dbd76b15-b008-4de1-bc80-6a4dd58f821c",
+      "be": {
+        "timestamp": "2026-11-30T03:27:29.825Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 409,
+        "route": "/api/v1/fraud-flags/{id}/review",
+        "method": "POST",
+        "error_code": "FRAUD_FLAG_ALREADY_CLOSED",
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "phase": "02AB-reviews-and-money-invariants",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags/9000000000000999/review",
+      "method": "POST",
+      "status": 404,
+      "normalizedCorrelationId": "bfd55a23-15aa-41a8-9100-46932cf359db",
+      "be": {
+        "timestamp": "2026-11-30T03:27:29.840Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 404,
+        "route": "/api/v1/fraud-flags/{id}/review",
+        "method": "POST",
+        "error_code": "FRAUD_FLAG_NOT_FOUND",
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "02A-chrome-list-reload-after-api",
+      "actor": "qa-maker",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "6dc7ae2f-9f0b-45f8-ab67-fe853f6d1807",
+      "be": {
+        "timestamp": "2026-11-30T03:27:30.212Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/auth/session",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "02A-chrome-list-reload-after-api",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "7796725d-dc06-482d-94e0-ce41c3915536",
+      "be": {
+        "timestamp": "2026-11-30T03:27:30.290Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    },
+    {
+      "source": "Chrome",
+      "phase": "02A-chrome-list-reload-after-api",
+      "actor": "qa-maker",
+      "path": "/api/v1/fraud-flags",
+      "method": "GET",
+      "status": 200,
+      "normalizedCorrelationId": "74dd0c49-a059-4ed1-9e0e-17977cd14545",
+      "be": {
+        "timestamp": "2026-11-30T03:27:30.710Z",
+        "event": "HTTP_REQUEST_COMPLETED",
+        "status": 200,
+        "route": "/api/v1/fraud-flags",
+        "method": "GET",
+        "error_code": null,
+        "action": "HTTP_REQUEST"
+      }
+    }
+  ]
+}

@@ -15,7 +15,7 @@ export interface paths {
         put?: never;
         /**
          * Đăng nhập bằng password
-         * @description Xác thực username/password. Thiết bị tin cậy trả session; thiết bị mới trả 202 kèm challenge OTP. Không trả password/token trong body.
+         * @description API-AUTH-01. DEC-ID-008 requires MFA for every valid password login: return 202 without a session, even for trusted device metadata. deviceRef and fingerprint are identification metadata, never proof or an OTP bypass. The advertised 200 branch remains inactive pending an approved device-proof protocol. Dispatch failure returns 503 OTP_DISPATCH_FAILED, never a session.
          */
         post: operations["login"];
         delete?: never;
@@ -33,7 +33,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Đăng nhập bằng passcode trên thiết bị tin cậy */
+        /**
+         * Đăng nhập bằng passcode trên thiết bị tin cậy
+         * @description API-AUTH-02 preserves its advertised 200 AuthResponse contract. Positive login is BLOCKED under DEC-ID-009 preserve_contracts: metadata and a trusted row do not prove device possession. Current valid requests fail closed with 403 AUTH_DEVICE_NOT_TRUSTED before credential verification or session creation. An approved enrollment/device-proof/expiry protocol is required; use password plus OTP instead. No new device-proof endpoint is implied.
+         */
         post: operations["loginPasscode"];
         delete?: never;
         options?: never;
@@ -52,7 +55,7 @@ export interface paths {
         put?: never;
         /**
          * Đăng nhập FIDO/WebAuthn (begin/finish)
-         * @description Begin: gửi username + deviceRef để nhận 202 challenge/WebAuthn options. Finish: gửi challengeId + fido assertion để nhận session.
+         * @description API-AUTH-03. Begin requires username and deviceRef with neither challengeId nor fido; finish requires both challengeId and a nested assertion. Requires an active trusted credential provisioned outside this API. DEC-ID-010 requires user verification, exact RP ID and configured origin, signature, single-use nonce and counter verification (0 to 0 is valid; otherwise counter increases). Verification is opt-in; enrollment and production Audit remain dependencies. On cancellation/unavailability/failure start a fresh password + OTP login; never convert this challenge to OTP or carry FIDO assurance to fallback.
          */
         post: operations["loginFido"];
         delete?: never;
@@ -70,7 +73,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Xác thực OTP thiết bị mới */
+        /**
+         * Xác thực OTP thiết bị mới
+         * @description API-AUTH-04. Public proof is challengeId plus OTP, not the reference alone. Only a dispatched SENT OTP for LOGIN_NEW_DEVICE may activate a session (DEC-ID-006). User/device come from the stored challenge, never request data. Success verifies and consumes the challenge and creates a session atomically. DEC-ID-008 forbids automatic persistent trust; deviceTrusted remains false.
+         */
         post: operations["verifyOtp"];
         delete?: never;
         options?: never;
@@ -87,7 +93,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Xác thực step-up cho transfer hoặc hành động nhạy cảm */
+        /**
+         * Xác thực step-up cho transfer hoặc hành động nhạy cảm
+         * @description API-AUTH-05. Requires an active session and ownership of a TRANSFER_STEP_UP or SENSITIVE_ACTION challenge. Select exactly the credential required by method; method must match the stored challenge. Current runtime verifies OTP only; advertised FIDO/PASSCODE proofs cannot produce success and return 409 STEP_UP_CHALLENGE_MISMATCH for an unsupported/mismatched stored method. Verification never creates a login session, transfer or ledger entry. Cookie-authenticated POST requires CSRF; bearer-only authentication is exempt.
+         */
         post: operations["verifyStepUp"];
         delete?: never;
         options?: never;
@@ -104,7 +113,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Logout và vô hiệu hóa session */
+        /**
+         * Logout và vô hiệu hóa session
+         * @description API-AUTH-06. No request body. Revoke the current active session and clear DB_SESSION (Max-Age=0); 204 has no body. Cookie authentication requires X-CSRF-Token; bearer-only authentication is exempt. An already invalid or logged-out token may return 401 without revealing session details.
+         */
         post: operations["logout"];
         delete?: never;
         options?: never;
@@ -119,7 +131,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Lấy session hiện tại */
+        /**
+         * Lấy session hiện tại
+         * @description API-AUTH-07. Requires an active cookie or bearer session. Returns the current authorities and session metadata, rotating the session-bound CSRF token. No opaque session token in JSON. GET does not require CSRF.
+         */
         get: operations["getSession"];
         put?: never;
         post?: never;
@@ -140,7 +155,7 @@ export interface paths {
         put?: never;
         /**
          * Gửi lại OTP cho challenge
-         * @description Public cho challenge LOGIN_NEW_DEVICE; yêu cầu session cho challenge TRANSFER_STEP_UP/SENSITIVE_ACTION. Tối đa 3 lần resend/challenge.
+         * @description Public cho challenge LOGIN_NEW_DEVICE; yêu cầu session cho challenge TRANSFER_STEP_UP/SENSITIVE_ACTION. Tối đa 3 lần resend/challenge, cooldown mặc định 60 giây và TTL 5 phút; xoay OTP và generation, không reset số lần nhập sai. 202 chỉ sau ACK và lưu SENT cho generation hiện tại; lỗi hoặc kết quả dispatch không rõ trả 503 OTP_DISPATCH_FAILED. Session cookie yêu cầu CSRF. Request không có body. Gửi SMS yêu cầu cấu hình gateway và địa chỉ nhận hợp lệ.
          */
         post: operations["resendChallenge"];
         delete?: never;
@@ -173,7 +188,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Danh sách tài khoản của customer */
+        /**
+         * Danh sách tài khoản của customer
+         * @description Danh sách theo ánh xạ Customer của user đã xác thực. Mapping vắng trả 404 CUSTOMER_NOT_FOUND.
+         */
         get: operations["listAccounts"];
         put?: never;
         post?: never;
@@ -190,7 +208,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Chi tiết tài khoản */
+        /**
+         * Chi tiết tài khoản
+         * @description Customer chỉ đọc tài khoản của mình; staff có ACCOUNT_READ đọc trong phạm vi single-bank MVP. 404 trả ACCOUNT_NOT_FOUND cho account vắng hoặc CUSTOMER_NOT_FOUND cho chính chủ chưa có mapping. Owner chỉ gồm customerId và status theo DEC-INT-020.
+         *
+         */
         get: operations["getAccount"];
         put?: never;
         post?: never;
@@ -207,7 +229,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Hồ sơ customer cho Operations/Admin/Auditor */
+        /**
+         * Hồ sơ customer đã mask cho Operations/Admin
+         * @description Yêu cầu vai trò staff và CUSTOMER_READ. Seed AUDITOR không có permission này.
+         */
         get: operations["getAdminCustomer"];
         put?: never;
         post?: never;
@@ -224,10 +249,56 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Danh sách tài khoản của customer cho staff */
+        /**
+         * Danh sách tài khoản của customer cho staff
+         * @description Staff có ACCOUNT_READ. Customer tồn tại mà không có tài khoản trả 200 với items rỗng. Customer vắng trả 404 CUSTOMER_NOT_FOUND.
+         *
+         */
         get: operations["getAdminCustomerAccounts"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/transfer-recipients/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Xác minh người nhận trước chuyển tiền
+         * @description CUSTOMER với TRANSFER_CREATE tra chính xác số tài khoản. Ngoại lệ GAP-02 cho phép trả tên đầy đủ để đối chiếu, số tài khoản vẫn masked. Không có side effect tiền, OTP hoặc idempotency record. Quota chia sẻ 10/user/phút và 30/IP/phút; quota lỗi fail closed. Lookup không thay kiểm tra lại ở POST /transfers. Response no-store.
+         */
+        post: operations["resolveTransferRecipient"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/transfer-risk-assessment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Đánh giá advisory trước khi xác nhận chuyển tiền
+         * @description CUSTOMER với TRANSFER_CREATE đánh giá nháp chuyển tiền hiện tại trước khi xác nhận. Chỉ nhận sourceAccountId, destination, amount, currency; mọi đặc trưng lịch sử do Backend tự tính từ giao dịch COMPLETED của chính customer và tài khoản nguồn trong cửa sổ gần đây. Không nhận customerId, feature, score hay identity từ client.
+         *     Đây là cảnh báo, không phải kết luận gian lận, không phải xác suất và không phải quyết định thanh toán. Không tạo intent, idempotency record, OTP challenge, transfer row, ledger entry hay audit money event; POST /transfers không phụ thuộc kết quả này. Thiếu lịch sử trả INSUFFICIENT_HISTORY, không được hiểu là an toàn. Khi scorer chưa được tích hợp hoặc lỗi, trả UNAVAILABLE thay vì điểm 0.
+         *     Endpoint mặc định tắt (app.transfer.advisory.enabled=false); khi tắt, client nhận 404 và luồng chuyển tiền hiện tại không đổi.
+         */
+        post: operations["assessTransferRisk"];
         delete?: never;
         options?: never;
         head?: never;
@@ -245,7 +316,7 @@ export interface paths {
         put?: never;
         /**
          * Tạo chuyển tiền nội bộ
-         * @description Yêu cầu Idempotency-Key. Có thể trả 201 COMPLETED, 422 FAILED, 428 STEP_UP_REQUIRED, 500 AUDIT_WRITE_FAILED hoặc 409 idempotency.
+         * @description Yêu cầu Idempotency-Key. Có thể trả 201 COMPLETED, 422 FAILED, 428 STEP_UP_REQUIRED, 500 AUDIT_WRITE_FAILED hoặc 409 idempotency. Cùng actor/key/hash terminal replay nguyên status/body gốc 201 hoặc 422 kèm Idempotent-Replayed; record chưa terminal trả 409 Retry-After, worker recovery nội bộ xử lý. Record terminal hết TTL nhưng chưa purge vẫn replay/conflict; sau purge key có thể tạo yêu cầu mới. Step-up chỉ trả 428 sau gateway ACK và SENT được lưu cho generation hiện tại; lỗi dispatch hoặc quota store không sẵn sàng trả 503. Với key mới, Customer INACTIVE nhận 403 trước khi resolve đích hoặc phát OTP.
          */
         post: operations["createTransfer"];
         delete?: never;
@@ -312,7 +383,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Hạn mức hiện tại và còn lại */
+        /**
+         * Hạn mức hiện tại và còn lại
+         * @description Trả cấu hình có hiệu lực tại asOf. Bản bị thay đang còn trong khoảng hiệu lực được dùng đến mốc bản mới bắt đầu. ACCOUNT lần đầu tính usage từ mốc kích hoạt, còn CUSTOMER tính usage của cả ngày nghiệp vụ. accountId không tồn tại trả 404 ACCOUNT_NOT_FOUND; tài khoản thuộc customer khác trả 403 AUTH_FORBIDDEN.
+         */
         get: operations["getLimits"];
         put?: never;
         post?: never;
@@ -333,7 +407,7 @@ export interface paths {
         put?: never;
         /**
          * Maker tạo yêu cầu thay đổi hạn mức
-         * @description Lần gọi đầu chưa có step-up trả 428 SENSITIVE_ACTION; verify rồi retry với X-Step-Up-Challenge. Chưa tạo approval trước khi verify.
+         * @description Idempotency-Key bắt buộc. Lần gọi đầu chưa có step-up trả 428 SENSITIVE_ACTION (challenge bind idempotency key + canonical proposal hash); verify rồi retry với X-Step-Up-Challenge. Cùng key + cùng payload replay 201 gốc với Idempotent-Replayed: true; payload khác trả 409 IDEMPOTENCY_CONFLICT. Chưa tạo approval/idempotency record trước khi verify hoặc khi payload/validation fail. LIMIT_CHANGE tạo limit_config PENDING_APPROVAL trong cùng transaction; 422 LIMIT_OUT_OF_POLICY khi vượt policy cấu hình. DEC-AUDIT-002 chốt trần MVP inclusive 50000000.00 VND/lệnh và 100000000.00 VND/ngày; default CUSTOMER vẫn 5000000.00/20000000.00, không tự nâng lên trần. CUSTOMER và ACCOUNT cùng áp dụng theo giới hạn chặt hơn. Kiểm lại policy khi APPROVE; thiếu/không hợp lệ cấu hình trần phải trả 503 cho tạo đề xuất và APPROVE. Thiếu hoặc sai trần không tạo approval/config và không consume proof.
          */
         post: operations["createLimitChange"];
         delete?: never;
@@ -353,7 +427,7 @@ export interface paths {
         put?: never;
         /**
          * Checker duyệt/từ chối yêu cầu hạn mức
-         * @description Path id là approvalId của LIMIT_CHANGE. Yêu cầu privilege CHECKER, maker khác checker và step-up SENSITIVE_ACTION.
+         * @description Path id là approvalId của LIMIT_CHANGE. Idempotency-Key bắt buộc. Yêu cầu privilege CHECKER, quyền LIMIT_MAKER/LIMIT_MANAGE được re-check ở service, maker khác checker và step-up SENSITIVE_ACTION. Cùng key + cùng decision/note replay 200 gốc; payload khác trả 409 IDEMPOTENCY_CONFLICT; record RECEIVED trả 409 IDEMPOTENCY_IN_PROGRESS. APPROVE áp version mới sau khi kiểm expectedVersion/policy (409 ROLE_CONFLICT khi stale hoặc scope đã có bản chờ hiệu lực, 422 LIMIT_OUT_OF_POLICY). Bản cũ còn hiệu lực đến mốc bản mới bắt đầu nếu chưa hết hạn sớm hơn. result.effectiveFrom là mốc hiệu lực thực tế, lấy thời điểm muộn hơn giữa yêu cầu và thời điểm duyệt trên primary. APPROVE theo policy của revision đang xử lý. Policy thiếu hoặc sai trả 503 SERVICE_UNAVAILABLE và giữ nguyên proposal, config và proof. REJECT tiếp tục theo contract và đánh dấu cấu hình pending REJECTED.
          */
         post: operations["approveLimitChange"];
         delete?: never;
@@ -447,6 +521,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/advisory-assessments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Danh sách lịch sử đánh giá advisory Rule + SystemOne (chỉ đọc) */
+        get: operations["listAdvisoryAssessments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/advisory-assessments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Chi tiết truy vết đánh giá advisory Rule + SystemOne (chỉ đọc) */
+        get: operations["getAdvisoryAssessment"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/roles": {
         parameters: {
             query?: never;
@@ -458,7 +566,7 @@ export interface paths {
         put?: never;
         /**
          * Maker tạo yêu cầu role/privilege
-         * @description Lần gọi đầu chưa có step-up trả 428 SENSITIVE_ACTION; verify rồi retry với X-Step-Up-Challenge. Chưa tạo approval trước khi verify.
+         * @description Idempotency-Key bắt buộc. Lần gọi đầu chưa có step-up trả 428 SENSITIVE_ACTION (challenge bind idempotency key + canonical proposal hash, gồm expectedVersion server-capture); verify rồi retry với X-Step-Up-Challenge. Cùng key + cùng payload replay 201 gốc với Idempotent-Replayed: true; payload khác trả 409 IDEMPOTENCY_CONFLICT. Chưa tạo approval/idempotency record trước khi verify hoặc khi payload fail. expectedVersion không nằm trong request/response public.
          */
         post: operations["createRoleChange"];
         delete?: never;
@@ -478,7 +586,7 @@ export interface paths {
         put?: never;
         /**
          * Checker duyệt/từ chối yêu cầu role/privilege
-         * @description Path id là approvalId của ROLE_CHANGE. Yêu cầu privilege CHECKER, maker khác checker và step-up SENSITIVE_ACTION.
+         * @description Path id là approvalId của ROLE_CHANGE. Idempotency-Key bắt buộc. Yêu cầu privilege CHECKER, quyền ROLE_MANAGE được re-check ở service, maker khác checker và step-up SENSITIVE_ACTION. Cùng key + cùng decision/note replay 200 gốc; payload khác trả 409 IDEMPOTENCY_CONFLICT; record RECEIVED trả 409 IDEMPOTENCY_IN_PROGRESS. Response ApprovalDetail đã mask (không có expectedVersion).
          */
         post: operations["approveRoleChange"];
         delete?: never;
@@ -494,7 +602,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Danh sách approval */
+        /**
+         * Danh sách approval
+         * @description Quyền OPERATIONS/ADMIN. Chỉ trả approval trong scope server-side: actor luôn thấy request do mình tạo; checker thấy thêm mọi request thuộc loại mình được duyệt (ROLE_CHANGE cần ROLE_MANAGE; LIMIT_CHANGE cần LIMIT_MAKER/LIMIT_MANAGE). Scope áp trong cùng predicate SQL với filter, sort và count nên makerId/checkerId không thể mở rộng quyền xem. Filter: requestType/status/makerId/checkerId/from (inclusive)/to (exclusive); phân trang 0-based size 1-100; sort whitelist createdAt (mặc định desc). Page vượt cuối trả items rỗng. Read-only: không đổi trạng thái, không tạo audit nghiệp vụ.
+         */
         get: operations["listApprovals"];
         put?: never;
         post?: never;
@@ -511,7 +622,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Chi tiết approval */
+        /**
+         * Chi tiết approval
+         * @description Quyền OPERATIONS/ADMIN với cùng scope như list. Trả ApprovalSummary + payload đã mask (không có expectedVersion; không lộ secret/full PII/entity). `result` chỉ có khi provider đã trả. Với LIMIT_CHANGE, payload có proposed. Khi PENDING và provider Limit sẵn sàng, current là cấu hình đang hiệu lực ở đúng scope tại lúc đọc hoặc null nếu chưa có. Id không tồn tại và id ngoài scope đều trả 404 APPROVAL_NOT_FOUND để chống enumeration. Read-only: không đổi trạng thái, không tạo audit nghiệp vụ.
+         */
         get: operations["getApproval"];
         put?: never;
         post?: never;
@@ -538,10 +652,364 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/auth/capabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Khả năng WebAuthn của môi trường */
+        get: operations["getAuthCapabilities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Thiết bị của chính chủ phiên
+         * @description Chỉ chủ sở hữu; tối đa 100 metadata, ưu tiên credential còn tin cậy rồi lịch sử gần nhất; không trả credential/key.
+         */
+        get: operations["listOwnDevices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/devices/registration/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bắt đầu đăng ký WebAuthn
+         * @description Recent MFA ≤5 phút; tối đa 8 credentials đang tin cậy và 4 ceremony đang sống. Origin/RP cấu hình cố định, UV bắt buộc.
+         */
+        post: operations["beginDeviceRegistration"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/devices/registration/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Xác minh attestation và tin cậy 30 ngày
+         * @description Proof bind user + session + challenge 2 phút, dùng một lần. Credential ID duy nhất; C2 cùng transaction. Không nhận raw PIN.
+         */
+        post: operations["completeDeviceRegistration"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/devices/{ref}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Thu hồi thiết bị và mọi phiên gắn với thiết bị
+         * @description Recent MFA ≤5 phút; owner-only, idempotent; C2 cùng transaction. Đăng nhập lại mật khẩu/OTP vẫn khả dụng.
+         */
+        post: operations["revokeOwnDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/passcode/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * WebAuthn được mở bằng PIN/sinh trắc hệ điều hành
+         * @description Alias cùng proof WebAuthn và session pipeline với /auth/fido/verify. PIN không gửi lên server. /auth/passcode raw PIN legacy vẫn fail-closed.
+         */
+        post: operations["verifyNativePinCredential"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/customers/{customerId}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Kích hoạt khách hàng và cấp hạn mức mặc định nguyên tử
+         * @description ADMIN và permission tương ứng; recent MFA ≤5 phút. Cookie session cần X-CSRF-Token. Lỗi audit C2 rollback thay đổi. CUSTOMER_MANAGE. Mặc định CUSTOMER 5 triệu/lệnh, 20 triệu/ngày theo immutable SYSTEM policy v1; không sửa cấu hình đã có.
+         */
+        post: operations["activateCustomer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/limits/default-backfill": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview/apply hạn mức mặc định theo batch có giới hạn
+         * @description ADMIN và permission tương ứng; recent MFA ≤5 phút. Cookie session cần X-CSRF-Token. Lỗi audit C2 rollback thay đổi. LIMIT_MANAGE. dryRun bắt buộc; bỏ qua mọi customer đã có lịch sử limit. Một transaction/customer, không thay usage.
+         */
+        post: operations["backfillDefaultLimits"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/accounts/{accountId}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Đề nghị khóa, mở khóa hoặc đóng tài khoản qua maker-checker
+         * @description Operations/Admin + ACCOUNT_MANAGE. OTP SENSITIVE_ACTION bind actor/status snapshot/version/key. ACTIVE↔LOCKED; ACTIVE/LOCKED→CLOSED chỉ khi hai số dư0 lúc apply; CLOSED terminal. Cùng trạng thái/stale409 ROLE_CONFLICT. 428 không tạo approval;201 PENDING chưa thay status.
+         */
+        post: operations["proposeAccountStatus"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/account-status/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Checker duyệt/từ chối thay đổi trạng thái tài khoản
+         * @description Operations/Admin + ACCOUNT_MANAGE + CHECKER, khác maker. OTP và idempotency dùng canonical Admin workflow. APPROVE khóa Account row, recheck version/transition/zero balances, tăng status_version, APPLIED + C2 nguyên tử; REJECT không đổi Account. Audit/proof/provider lỗi rollback toàn bộ.
+         */
+        post: operations["decideAccountStatus"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/retention/holds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Danh sách legal hold
+         * @description ADMIN + RETENTION_MANAGE. Mọi ACTIVE hold chặn toàn bộ archive để bảo toàn dư.
+         */
+        get: operations["listLegalHolds"];
+        put?: never;
+        /**
+         * Đề nghị đặt/gỡ legal hold qua maker-checker
+         * @description ADMIN + RETENTION_MANAGE; OTP SENSITIVE_ACTION bind payload/version/idempotency. PLACE sinh holdId ổn định theo maker/key; RELEASE bắt buộc holdId và scope/reason khớp hold hiện tại. DATA_SCOPE chỉ nhận ALL. Có hiệu lực sau checker độc lập duyệt.
+         */
+        post: operations["proposeLegalHold"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/retention/holds/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Checker duyệt/từ chối legal hold
+         * @description ADMIN + RETENTION_MANAGE + CHECKER, checker khác maker; OTP SENSITIVE_ACTION bind decision/version. Approval/proof/hold/idempotency/C2 commit nguyên tử.
+         */
+        post: operations["decideLegalHold"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/retention/policy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chính sách retention MVP bất biến
+         * @description ADMIN + RETENTION_MANAGE. Giữ dữ liệu gốc ít nhất 5 năm theo lịch; hiện không purge ở bất kỳ môi trường nào. Archive audit copy sau 4 năm theo lịch.
+         */
+        get: operations["getRetentionPolicy"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/retention/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Archive bản sao audit mã hóa
+         * @description ADMIN và permission tương ứng; recent MFA ≤5 phút. Cookie session cần X-CSRF-Token. Lỗi audit C2 rollback thay đổi. RETENTION_MANAGE. Tối đa 1000 dòng tiền tố, AES-256-GCM, manifest HMAC-SHA256, verify read-back trước checkpoint C2. ACTIVE hold chặn toàn bộ archive; dữ liệu gốc và genesis giữ nguyên. Chưa cấu hình storage/keys trả 503.
+         */
+        post: operations["archiveAuditPrefix"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/retention/archives/{id}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Kiểm định lại archive và manifest
+         * @description ADMIN và permission tương ứng; recent MFA ≤5 phút. Cookie session cần X-CSRF-Token. Lỗi audit C2 rollback thay đổi. RETENTION_MANAGE. Chỉ đọc tệp thuộc checkpoint DB; lỗi integrity không sửa hoặc xóa nguồn.
+         */
+        post: operations["verifyAuditArchive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Eligible staff targets without PII */
+        get: operations["listStaffDirectory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/customers/me/national-id": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read own masked national ID */
+        get: operations["getMyNationalId"];
+        put?: never;
+        /** Replace own encrypted national ID with recent MFA and atomic C2 */
+        post: operations["replaceMyNationalId"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        NationalIdView: {
+            nationalIdMasked: string | null;
+        };
+        NationalIdRequest: {
+            nationalId: string;
+        };
+        StaffDirectoryEntry: {
+            userId: components["schemas"]["ID"];
+            roleCodes: components["schemas"]["RoleCode"][];
+            privilegeCodes: "CHECKER"[];
+            /** Format: int64 */
+            version: number;
+        };
+        StaffDirectoryPage: {
+            items: components["schemas"]["StaffDirectoryEntry"][];
+            hasMore: boolean;
+            nextAfter: string | null;
+        };
         ID: string;
         /** Format: uuid */
         UUID: string;
@@ -582,17 +1050,107 @@ export interface components {
         /** @enum {string} */
         FraudDecision: "ALLOW" | "BLOCK" | "ESCALATE" | "CLOSE";
         /** @enum {string} */
-        ApprovalRequestType: "LIMIT_CHANGE" | "ROLE_CHANGE";
+        ApprovalRequestType: "LIMIT_CHANGE" | "ROLE_CHANGE" | "RETENTION_HOLD" | "ACCOUNT_STATUS_CHANGE";
         /** @enum {string} */
         ApprovalStatus: "PENDING" | "APPROVED" | "REJECTED" | "APPLIED" | "CANCELLED";
         /** @enum {string} */
-        ApprovalTargetType: "CUSTOMER" | "ACCOUNT" | "APP_USER";
+        ApprovalTargetType: "CUSTOMER" | "ACCOUNT" | "APP_USER" | "DATA_SCOPE";
         /** @enum {string} */
         AuditOutcome: "SUCCESS" | "FAILURE" | "REJECTED";
         /** @enum {string} */
         AuditActorType: "USER" | "SYSTEM";
         /** @enum {string} */
-        ErrorCode: "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_LOCKED" | "AUTH_SESSION_EXPIRED" | "AUTH_FORBIDDEN" | "AUTH_DEVICE_NOT_TRUSTED" | "AUTH_CHALLENGE_NOT_FOUND" | "AUTH_CHALLENGE_EXPIRED" | "AUTH_CHALLENGE_LOCKED" | "AUTH_OTP_INVALID" | "AUTH_OTP_EXPIRED" | "STEP_UP_REQUIRED" | "STEP_UP_CHALLENGE_MISMATCH" | "OTP_DISPATCH_FAILED" | "VALIDATION_ERROR" | "MALFORMED_REQUEST" | "UNSUPPORTED_MEDIA_TYPE" | "REQUEST_TOO_LARGE" | "METHOD_NOT_ALLOWED" | "NOT_FOUND" | "RATE_LIMITED" | "ACCOUNT_NOT_FOUND" | "ACCOUNT_INACTIVE" | "INSUFFICIENT_BALANCE" | "LIMIT_EXCEEDED" | "LIMIT_OUT_OF_POLICY" | "TRANSFER_NOT_FOUND" | "TRANSFER_FAILED" | "FRAUD_BLOCKED" | "FRAUD_FLAG_NOT_FOUND" | "FRAUD_FLAG_ALREADY_CLOSED" | "INVALID_STATE_TRANSITION" | "CUSTOMER_NOT_FOUND" | "AUDIT_NOT_FOUND" | "EXPORT_TOO_LARGE" | "IDEMPOTENCY_CONFLICT" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_NOT_FOUND" | "APPROVAL_ALREADY_DECIDED" | "ROLE_CONFLICT" | "ROLE_NOT_FOUND" | "USER_NOT_FOUND" | "LEGAL_HOLD_ACTIVE" | "AUDIT_WRITE_FAILED" | "INTERNAL_ERROR" | "SERVICE_UNAVAILABLE" | "GATEWAY_TIMEOUT";
+        ErrorCode: "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_LOCKED" | "AUTH_SESSION_EXPIRED" | "AUTH_REAUTH_REQUIRED" | "AUTH_FORBIDDEN" | "AUTH_DEVICE_NOT_TRUSTED" | "AUTH_CHALLENGE_NOT_FOUND" | "AUTH_CHALLENGE_EXPIRED" | "AUTH_CHALLENGE_LOCKED" | "AUTH_OTP_INVALID" | "AUTH_OTP_EXPIRED" | "STEP_UP_REQUIRED" | "STEP_UP_CHALLENGE_MISMATCH" | "OTP_DISPATCH_FAILED" | "VALIDATION_ERROR" | "MALFORMED_REQUEST" | "UNSUPPORTED_MEDIA_TYPE" | "REQUEST_TOO_LARGE" | "METHOD_NOT_ALLOWED" | "NOT_FOUND" | "RATE_LIMITED" | "ACCOUNT_NOT_FOUND" | "RECIPIENT_UNAVAILABLE" | "ACCOUNT_INACTIVE" | "INSUFFICIENT_BALANCE" | "LIMIT_EXCEEDED" | "LIMIT_OUT_OF_POLICY" | "TRANSFER_NOT_FOUND" | "TRANSFER_FAILED" | "FRAUD_BLOCKED" | "FRAUD_FLAG_NOT_FOUND" | "FRAUD_FLAG_ALREADY_CLOSED" | "INVALID_STATE_TRANSITION" | "CUSTOMER_NOT_FOUND" | "AUDIT_NOT_FOUND" | "EXPORT_TOO_LARGE" | "IDEMPOTENCY_CONFLICT" | "IDEMPOTENCY_IN_PROGRESS" | "APPROVAL_NOT_FOUND" | "APPROVAL_ALREADY_DECIDED" | "ROLE_CONFLICT" | "ROLE_NOT_FOUND" | "USER_NOT_FOUND" | "LEGAL_HOLD_ACTIVE" | "AUDIT_WRITE_FAILED" | "INTERNAL_ERROR" | "SERVICE_UNAVAILABLE" | "GATEWAY_TIMEOUT";
+        AuthCapabilities: {
+            webauthn: boolean;
+        };
+        DeviceRegistrationName: {
+            deviceName: string;
+        };
+        DeviceRegistrationOptions: {
+            /** Format: uuid */
+            registrationId: string;
+            /** @description JSON WebAuthn {publicKey}; base64url BufferSource phải được decode ở browser. UV REQUIRED, TTL 2 phút, bind user/session. */
+            publicKeyOptions: string;
+        };
+        DeviceRegistrationProof: {
+            /** Format: uuid */
+            registrationId: string;
+            /** @description WebAuthn attestation public credential JSON; không chứa private key/PIN. */
+            credentialJson: string;
+        };
+        DeviceRegistrationReceipt: {
+            /** Format: uuid */
+            deviceRef: string;
+        };
+        TrustedDevice: {
+            /** Format: uuid */
+            deviceRef: string;
+            name: string;
+            /** @enum {string} */
+            status: "ACTIVE" | "REVOKED";
+            trusted: boolean;
+            /** Format: date-time */
+            trustedUntil: string | null;
+        };
+        DefaultLimitBackfillRequest: {
+            afterCustomerId: string;
+            maxRows: number;
+            dryRun: boolean;
+        };
+        DefaultLimitBackfillResult: {
+            customerIds: components["schemas"]["ID"][];
+            applied: number;
+            nextCustomerId: string;
+            dryRun: boolean;
+        };
+        AccountStatusChangeRequest: {
+            status: components["schemas"]["AccountStatus"];
+            /** @enum {string} */
+            reasonCode: "SECURITY_REVIEW" | "CUSTOMER_REQUEST" | "OPERATIONS";
+        };
+        RetentionHoldRequest: {
+            /** @enum {string} */
+            operation: "PLACE" | "RELEASE";
+            /** Format: uuid */
+            holdId?: string;
+            /** @enum {string} */
+            scopeType: "CUSTOMER" | "ACCOUNT" | "TRANSFER" | "AUDIT_LOG" | "DATA_SCOPE";
+            scopeId: string;
+            /** @enum {string} */
+            reasonCode: "INVESTIGATION" | "DISPUTE" | "LEGAL_REQUEST";
+        };
+        RetentionHold: {
+            /** Format: uuid */
+            holdId: string;
+            /** @enum {string} */
+            scopeType: "CUSTOMER" | "ACCOUNT" | "TRANSFER" | "AUDIT_LOG" | "DATA_SCOPE";
+            scopeId: string;
+            /** @enum {string} */
+            reasonCode: "INVESTIGATION" | "DISPUTE" | "LEGAL_REQUEST";
+            /** @enum {string} */
+            status: "ACTIVE" | "RELEASED";
+            version: number;
+        };
+        RetentionPolicy: {
+            /** @constant */
+            minimumCalendarYears: 5;
+            /** @constant */
+            archiveAfterCalendarYears: 4;
+            /** @constant */
+            purgeEnabled: false;
+            /** @constant */
+            holdBehavior: "BLOCK_ALL_ARCHIVE";
+            /** @constant */
+            archiveDataClass: "AUDIT_LOG";
+        };
+        RetentionArchiveResult: {
+            /** @enum {string} */
+            status: "ARCHIVED" | "NO_ELIGIBLE_DATA";
+            /** Format: uuid */
+            archiveId: string | null;
+            rowCount: number;
+        };
         Problem: {
             /** Format: uri */
             type: string;
@@ -634,10 +1192,24 @@ export interface components {
             expiresAt: components["schemas"]["Instant"];
             maxAttempts: number;
             remainingAttempts: number;
-            /** @description WebAuthn request options khi methods có FIDO */
-            fidoRequestOptions?: {
-                [key: string]: unknown;
-            } | null;
+            fidoRequestOptions?: components["schemas"]["FidoRequestOptions"] | null;
+        } & unknown;
+        FidoRequestOptions: {
+            challenge: string;
+            rpId: string;
+            allowCredentials: {
+                /** @constant */
+                type: "public-key";
+                id: string;
+                transports?: string[];
+            }[];
+            /** @description Milliseconds; default 30000, configurable with the challenge TTL */
+            timeout: number;
+            /**
+             * @description Required by DEC-ID-010; preferred is not an accepted policy
+             * @constant
+             */
+            userVerification: "required";
         };
         ChallengeRequiredResponse: {
             /** @constant */
@@ -652,6 +1224,7 @@ export interface components {
             displayName: string;
             roles: components["schemas"]["RoleCode"][];
             privileges: components["schemas"]["PrivilegeCode"][];
+            /** @description ID theo CustomerQuery khi user là CUSTOMER và đã có mapping, kể cả INACTIVE. Staff hoặc mapping vắng trả null. */
             customerId?: string | null;
         };
         SessionInfo: {
@@ -668,9 +1241,9 @@ export interface components {
         LoginRequest: {
             username: string;
             password: string;
-            deviceRef?: components["schemas"]["UUID"];
-            deviceName?: string;
-            deviceFingerprint?: string;
+            deviceRef?: components["schemas"]["UUID"] | null;
+            deviceName?: string | null;
+            deviceFingerprint?: string | null;
         };
         PasscodeLoginRequest: {
             username: string;
@@ -681,6 +1254,8 @@ export interface components {
         FidoBeginRequest: {
             username: string;
             deviceRef: components["schemas"]["UUID"];
+            challengeId?: null;
+            fido?: null;
         };
         FidoVerifyRequest: {
             username: string;
@@ -693,7 +1268,7 @@ export interface components {
             clientDataJSON: string;
             authenticatorData: string;
             signature: string;
-            userHandle?: string;
+            userHandle?: string | null;
         };
         OtpVerifyRequest: {
             challengeId: components["schemas"]["UUID"];
@@ -704,18 +1279,24 @@ export interface components {
             /** @constant */
             method: "OTP";
             otp: string;
+            passcode?: string | null;
+            fido?: Record<string, never> | null;
         };
         StepUpPasscodeRequest: {
             challengeId: components["schemas"]["UUID"];
             /** @constant */
             method: "PASSCODE";
             passcode: string;
+            otp?: string | null;
+            fido?: Record<string, never> | null;
         };
         StepUpFidoRequest: {
             challengeId: components["schemas"]["UUID"];
             /** @constant */
             method: "FIDO";
             fido: components["schemas"]["FidoAssertion"];
+            otp?: string | null;
+            passcode?: string | null;
         };
         StepUpVerifyResponse: {
             challengeId: components["schemas"]["UUID"];
@@ -726,9 +1307,8 @@ export interface components {
             expiresAt: components["schemas"]["Instant"];
             correlationId: string;
         };
-        CustomerSummary: {
+        AccountOwner: {
             customerId: components["schemas"]["ID"];
-            fullName: string;
             status: components["schemas"]["CustomerStatus"];
         };
         CustomerProfile: {
@@ -757,7 +1337,7 @@ export interface components {
             asOf: components["schemas"]["Instant"];
         };
         AccountDetail: components["schemas"]["AccountSummary"] & {
-            owner: components["schemas"]["CustomerSummary"];
+            owner: components["schemas"]["AccountOwner"];
             createdAt: components["schemas"]["Instant"];
             updatedAt: components["schemas"]["Instant"];
         };
@@ -771,13 +1351,53 @@ export interface components {
         DestinationAccountNumber: {
             accountNumber: string;
         };
+        RecipientResolveRequest: {
+            accountNumber: string;
+        };
+        RecipientResolveResponse: {
+            /** @description Tên đầy đủ; ngoại lệ Security GAP-02 chỉ cho xác minh trước chuyển */
+            recipientName: string;
+            accountNumberMasked: string;
+            accountNumberLast4: string;
+            correlationId: string;
+        };
         Destination: components["schemas"]["DestinationAccountId"] | components["schemas"]["DestinationAccountNumber"];
+        /**
+         * @description Mục đích người gửi tự khai, backend xác minh cùng chủ độc lập.
+         * @default UNKNOWN
+         * @enum {string}
+         */
+        TransferPurpose: "UNKNOWN" | "FAMILY_SUPPORT" | "RENT" | "INVOICE" | "DEPOSIT" | "SALARY" | "GIFT" | "TRANSFER_OWN" | "OTHER";
         TransferCreateRequest: {
             sourceAccountId: components["schemas"]["ID"];
             destination: components["schemas"]["Destination"];
             amount: components["schemas"]["Money"];
             currency?: components["schemas"]["Currency"];
             description?: string | null;
+            purposeCategory?: components["schemas"]["TransferPurpose"];
+            /** @description Mã nháp advisory tùy chọn để liên kết xác định sau xác nhận; không dùng cho canonical hash hay OTP binding. */
+            advisoryDraftId?: string | null;
+        };
+        TransferRiskAssessmentRequest: {
+            sourceAccountId: components["schemas"]["ID"];
+            destination: components["schemas"]["Destination"];
+            amount: components["schemas"]["Money"];
+            currency?: components["schemas"]["Currency"];
+            purposeCategory?: components["schemas"]["TransferPurpose"];
+            /**
+             * @description false trả rule ngay, true bổ sung SystemOne trong cùng ngân sách server.
+             * @default true
+             */
+            includeClassifier: boolean;
+            /** @description Mã nháp opaque phía client để nhóm hai lượt đánh giá của cùng khách hàng. */
+            draftId?: string;
+        };
+        /** @description Chỉ trạng thái và mã lý do allowlist; không có score, xác suất hay free text từ model. UNAVAILABLE nghĩa là chưa đánh giá được, không phải an toàn. */
+        TransferRiskAssessmentResponse: {
+            /** @enum {string} */
+            status: "WARNING" | "NO_WARNING" | "INSUFFICIENT_HISTORY" | "UNAVAILABLE";
+            reasons: ("NEW_RECIPIENT" | "AMOUNT_ABOVE_BASELINE" | "RECIPIENT_CUMULATIVE_AMOUNT" | "RECIPIENT_HIGH_FREQUENCY" | "UNUSUAL_TRANSFER_BURST")[];
+            correlationId: string;
         };
         TransferResponse: {
             reference: components["schemas"]["Reference"];
@@ -785,6 +1405,7 @@ export interface components {
             amount: components["schemas"]["Money"];
             currency: components["schemas"]["Currency"];
             description?: string | null;
+            purposeCategory?: components["schemas"]["TransferPurpose"];
             sourceAccount: components["schemas"]["AccountRef"];
             destinationAccount: components["schemas"]["AccountRef"];
             /** @enum {string|null} */
@@ -816,6 +1437,7 @@ export interface components {
             last: boolean;
         };
         Counterparty: {
+            /** @description Nhãn hiển thị từ bốn số cuối của tài khoản đối ứng. */
             displayName: string;
             accountNumberMasked: string;
         };
@@ -827,6 +1449,7 @@ export interface components {
             status: components["schemas"]["TransferStatus"];
             counterparty: components["schemas"]["Counterparty"];
             description?: string | null;
+            purposeCategory?: components["schemas"]["TransferPurpose"];
             createdAt: components["schemas"]["Instant"];
             /** Format: date-time */
             completedAt?: string | null;
@@ -884,16 +1507,32 @@ export interface components {
         };
         ApprovalDetail: components["schemas"]["ApprovalSummary"] & {
             payload: {
+                /** @description Snapshot hiện hành của LIMIT_CHANGE đang PENDING. Null khi scope chưa có cấu hình. Vắng khi provider không cung cấp. */
+                current?: {
+                    perTransactionLimit: components["schemas"]["Money"];
+                    dailyLimit: components["schemas"]["Money"];
+                    version: number;
+                } | null;
+                /** @description Giới hạn được đề xuất trong LIMIT_CHANGE. */
+                proposed?: {
+                    perTransactionLimit: components["schemas"]["Money"];
+                    dailyLimit: components["schemas"]["Money"];
+                    effectiveFrom: components["schemas"]["Instant"] | null;
+                };
+            } & {
                 [key: string]: unknown;
             };
             result?: {
                 [key: string]: unknown;
             };
         };
+        /** @description Policy MVP DEC-AUDIT-002: 0 < perTransactionLimit <= dailyLimit, perTransactionLimit <= 50000000.00 VND và dailyLimit <= 100000000.00 VND. Hai trần là inclusive và do server kiểm khi proposal/APPROVE; không tự cấp cho customer và không thay ngưỡng OTP hoặc hạn mức CUSTOMER/ACCOUNT hiệu lực. */
         LimitChangeRequest: {
             customerId: components["schemas"]["ID"];
             accountId?: string | null;
+            /** @description Giá trị dương, không quá dailyLimit và trần policy MVP 50000000.00 VND. */
             perTransactionLimit: components["schemas"]["Money"];
+            /** @description Không nhỏ hơn perTransactionLimit và không quá trần policy MVP 100000000.00 VND. */
             dailyLimit: components["schemas"]["Money"];
             currency?: components["schemas"]["Currency"];
             effectiveFrom?: components["schemas"]["Instant"];
@@ -1004,7 +1643,6 @@ export interface components {
             } | null;
             /** @enum {string|null} */
             decision?: "ALLOW" | "BLOCK" | "ESCALATE" | "CLOSE" | null;
-            notes?: string | null;
             reviewedBy?: components["schemas"]["ActorSummary"] | null;
             /** Format: date-time */
             reviewedAt?: string | null;
@@ -1017,6 +1655,70 @@ export interface components {
         };
         FraudFlagPage: {
             items: components["schemas"]["FraudFlag"][];
+            page: components["schemas"]["PageMeta"];
+            asOf: components["schemas"]["Instant"];
+        };
+        /** @enum {string} */
+        AdvisoryStatus: "WARNING" | "NO_WARNING" | "INSUFFICIENT_HISTORY" | "UNAVAILABLE";
+        /** @enum {string} */
+        AdvisoryClassifierStatus: "DISABLED" | "SKIPPED" | "SUCCESS" | "TIMEOUT" | "HTTP_ERROR" | "INVALID_RESPONSE";
+        /** @enum {string} */
+        AdvisoryEvaluationPhase: "RULE_ONLY" | "COMBINED";
+        AdvisoryAssessmentSummary: {
+            assessmentId: components["schemas"]["ID"];
+            draftId: string;
+            evaluationPhase: components["schemas"]["AdvisoryEvaluationPhase"];
+            customerId: components["schemas"]["ID"];
+            sourceAccountId: components["schemas"]["ID"];
+            sourceAccountMasked: string;
+            destinationAccountId?: string | null;
+            destinationAccountMasked?: string | null;
+            amount: components["schemas"]["Money"];
+            currency: components["schemas"]["Currency"];
+            purposeCategory: components["schemas"]["TransferPurpose"];
+            purposeSelfDeclared: boolean;
+            finalStatus: components["schemas"]["AdvisoryStatus"];
+            ruleStatus: components["schemas"]["AdvisoryStatus"];
+            ruleReasons: string[];
+            classifierStatus: components["schemas"]["AdvisoryClassifierStatus"];
+            classifierScore?: number | null;
+            contributingSources: string[];
+            totalDurationMs: number;
+            assessedAt: components["schemas"]["Instant"];
+            correlationId: string;
+            transferReference?: string | null;
+        };
+        AdvisoryAssessmentDetail: components["schemas"]["AdvisoryAssessmentSummary"] & {
+            actorUserId: components["schemas"]["ID"];
+            requestId?: string | null;
+            destinationSameCustomer?: boolean | null;
+            featureVersion: string;
+            featureSnapshot: {
+                [key: string]: unknown;
+            };
+            rulePolicyVersion?: number | null;
+            rulePolicySnapshot?: {
+                [key: string]: unknown;
+            } | null;
+            classifierModel?: string | null;
+            promptVersion?: string | null;
+            classifierConfigVersion?: number | null;
+            classifierThreshold?: number | null;
+            classifierHttpStatus?: number | null;
+            ruleDurationMs: number;
+            classifierDurationMs?: number | null;
+            explanation: {
+                summaryCode: string;
+                ruleEvaluated: boolean;
+                ruleMatchedReasons: string[];
+                classifierParticipated: boolean;
+                classifierTriggered: boolean;
+                finalDecisionBasis: string;
+            };
+            relatedPasses: components["schemas"]["AdvisoryAssessmentSummary"][];
+        };
+        AdvisoryAssessmentPage: {
+            items: components["schemas"]["AdvisoryAssessmentSummary"][];
             page: components["schemas"]["PageMeta"];
             asOf: components["schemas"]["Instant"];
         };
@@ -1196,7 +1898,7 @@ export interface components {
     parameters: {
         /** @description Trace ID; server sinh mới nếu thiếu */
         CorrelationId: string;
-        /** @description Bắt buộc cho POST /transfers; 1-255 ký tự, không chứa PII */
+        /** @description Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255 ký tự, pattern hợp lệ, không chứa PII. Admin scope là actor + operation + resource (empty resource cho proposal, approvalId cho decision); cùng key + cùng canonical hash replay response gốc, khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là 409 IDEMPOTENCY_IN_PROGRESS. */
         IdempotencyKey: string;
         /** @description challengeId đã VERIFIED; bắt buộc sau 428 cho hành động nhạy cảm */
         StepUpChallenge: string;
@@ -1285,7 +1987,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Session được tạo */
+            /** @description Advertised trusted-device session; inactive under DEC-ID-008 */
             200: {
                 headers: {
                     "X-Correlation-ID": components["headers"]["XCorrelationId"];
@@ -1296,7 +1998,7 @@ export interface operations {
                     "application/json": components["schemas"]["AuthResponse"];
                 };
             };
-            /** @description Cần OTP cho thiết bị mới */
+            /** @description Password accepted; OTP required for every login, no session cookie */
             202: {
                 headers: {
                     "X-Correlation-ID": components["headers"]["XCorrelationId"];
@@ -1333,7 +2035,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Session được tạo */
+            /** @description Advertised session contract; positive flow blocked by DEC-ID-009 */
             200: {
                 headers: {
                     "X-Correlation-ID": components["headers"]["XCorrelationId"];
@@ -1435,6 +2137,7 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             410: components["responses"]["Gone"];
@@ -1507,6 +2210,7 @@ export interface operations {
                 };
                 content?: never;
             };
+            400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             500: components["responses"]["InternalServerError"];
@@ -1535,6 +2239,7 @@ export interface operations {
                     "application/json": components["schemas"]["AuthResponse"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             500: components["responses"]["InternalServerError"];
             503: components["responses"]["ServiceUnavailable"];
@@ -1630,8 +2335,10 @@ export interface operations {
                     "application/json": components["schemas"]["AccountsResponse"];
                 };
             };
+            400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             500: components["responses"]["InternalServerError"];
             503: components["responses"]["ServiceUnavailable"];
         };
@@ -1702,7 +2409,9 @@ export interface operations {
     };
     getAdminCustomerAccounts: {
         parameters: {
-            query?: never;
+            query?: {
+                status?: components["schemas"]["AccountStatus"];
+            };
             header?: {
                 /** @description Trace ID; server sinh mới nếu thiếu */
                 "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
@@ -1732,13 +2441,108 @@ export interface operations {
             503: components["responses"]["ServiceUnavailable"];
         };
     };
+    resolveTransferRecipient: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecipientResolveRequest"];
+            };
+        };
+        responses: {
+            /** @description Snapshot tên người nhận, chỉ phục vụ đối chiếu */
+            200: {
+                headers: {
+                    "Cache-Control"?: "no-store";
+                    "X-Correlation-ID": components["headers"]["XCorrelationId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecipientResolveResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            413: components["responses"]["PayloadTooLarge"];
+            415: components["responses"]["UnsupportedMediaType"];
+            /** @description Không thể xác minh; không tiết lộ không tồn tại hoặc bị khóa */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    assessTransferRisk: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferRiskAssessmentRequest"];
+            };
+        };
+        responses: {
+            /** @description Kết quả advisory cho đúng nháp hiện tại */
+            200: {
+                headers: {
+                    "Cache-Control"?: "no-store";
+                    "X-Correlation-ID": components["headers"]["XCorrelationId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferRiskAssessmentResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            /** @description Tài khoản đích không ở trạng thái ACTIVE */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            413: components["responses"]["PayloadTooLarge"];
+            429: components["responses"]["TooManyRequests"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
     createTransfer: {
         parameters: {
             query?: never;
             header: {
                 /** @description Trace ID; server sinh mới nếu thiếu */
                 "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
-                /** @description Bắt buộc cho POST /transfers; 1-255 ký tự, không chứa PII */
+                /** @description Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255 ký tự, pattern hợp lệ, không chứa PII. Admin scope là actor + operation + resource (empty resource cho proposal, approvalId cho decision); cùng key + cùng canonical hash replay response gốc, khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là 409 IDEMPOTENCY_IN_PROGRESS. */
                 "Idempotency-Key": components["parameters"]["IdempotencyKey"];
                 /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
                 "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
@@ -1752,22 +2556,13 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Replay kết quả cũ */
-            200: {
-                headers: {
-                    "X-Correlation-ID": components["headers"]["XCorrelationId"];
-                    "Idempotent-Replayed": components["headers"]["IdempotentReplayed"];
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TransferResponse"];
-                };
-            };
-            /** @description Transfer COMPLETED */
+            /** @description Transfer COMPLETED; replay giữ 201 và body gốc */
             201: {
                 headers: {
                     "X-Correlation-ID": components["headers"]["XCorrelationId"];
                     Location: components["headers"]["Location"];
+                    /** @description Chỉ có giá trị true khi replay terminal response. */
+                    "Idempotent-Replayed"?: "true";
                     [name: string]: unknown;
                 };
                 content: {
@@ -1790,7 +2585,19 @@ export interface operations {
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
-            422: components["responses"]["UnprocessableEntity"];
+            410: components["responses"]["Gone"];
+            /** @description Vi phạm business rule; nếu terminal FAILED thì replay giữ nguyên 422 và body gốc, với Idempotent-Replayed true. Lỗi trước T1 không có reference/transferStatus và không phải terminal replay. Account inactive/not-found sau T1 dùng code TRANSFER_FAILED cùng failureCode ACCOUNT_INACTIVE/ACCOUNT_NOT_FOUND; trước T1 dùng 409/404 tương ứng. */
+            422: {
+                headers: {
+                    "X-Correlation-ID": components["headers"]["XCorrelationId"];
+                    /** @description Chỉ có giá trị true khi replay terminal response. */
+                    "Idempotent-Replayed"?: "true";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
             428: components["responses"]["StepUpRequired"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["InternalServerError"];
@@ -1934,6 +2741,7 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             500: components["responses"]["InternalServerError"];
             503: components["responses"]["ServiceUnavailable"];
         };
@@ -1941,9 +2749,11 @@ export interface operations {
     createLimitChange: {
         parameters: {
             query?: never;
-            header?: {
+            header: {
                 /** @description Trace ID; server sinh mới nếu thiếu */
                 "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255 ký tự, pattern hợp lệ, không chứa PII. Admin scope là actor + operation + resource (empty resource cho proposal, approvalId cho decision); cùng key + cùng canonical hash replay response gốc, khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là 409 IDEMPOTENCY_IN_PROGRESS. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
                 /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
                 "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
                 /** @description challengeId đã VERIFIED; bắt buộc sau 428 cho hành động nhạy cảm */
@@ -1958,11 +2768,12 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Approval LIMIT_CHANGE đã tạo */
+            /** @description Approval LIMIT_CHANGE đã tạo hoặc replay từ idempotency record */
             201: {
                 headers: {
                     "X-Correlation-ID": components["headers"]["XCorrelationId"];
                     Location: components["headers"]["Location"];
+                    "Idempotent-Replayed": components["headers"]["IdempotentReplayed"];
                     [name: string]: unknown;
                 };
                 content: {
@@ -1973,6 +2784,7 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
             422: components["responses"]["UnprocessableEntity"];
             428: components["responses"]["StepUpRequired"];
             429: components["responses"]["TooManyRequests"];
@@ -1983,9 +2795,11 @@ export interface operations {
     approveLimitChange: {
         parameters: {
             query?: never;
-            header?: {
+            header: {
                 /** @description Trace ID; server sinh mới nếu thiếu */
                 "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255 ký tự, pattern hợp lệ, không chứa PII. Admin scope là actor + operation + resource (empty resource cho proposal, approvalId cho decision); cùng key + cùng canonical hash replay response gốc, khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là 409 IDEMPOTENCY_IN_PROGRESS. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
                 /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
                 "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
                 /** @description challengeId đã VERIFIED; bắt buộc sau 428 cho hành động nhạy cảm */
@@ -2003,10 +2817,11 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Approval đã được xử lý */
+            /** @description Approval đã được xử lý hoặc replay từ idempotency record */
             200: {
                 headers: {
                     "X-Correlation-ID": components["headers"]["XCorrelationId"];
+                    "Idempotent-Replayed": components["headers"]["IdempotentReplayed"];
                     [name: string]: unknown;
                 };
                 content: {
@@ -2237,12 +3052,93 @@ export interface operations {
             503: components["responses"]["ServiceUnavailable"];
         };
     };
-    createRoleChange: {
+    listAdvisoryAssessments: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["AdvisoryStatus"];
+                classifierStatus?: components["schemas"]["AdvisoryClassifierStatus"];
+                evaluationPhase?: components["schemas"]["AdvisoryEvaluationPhase"];
+                customerId?: components["parameters"]["CustomerIdQuery"];
+                assessmentId?: components["schemas"]["ID"];
+                draftId?: string;
+                correlationId?: string;
+                transferReference?: components["schemas"]["Reference"];
+                /** @description Inclusive; mặc định now-30d */
+                from?: components["parameters"]["FromQuery"];
+                /** @description Exclusive; mặc định now */
+                to?: components["parameters"]["ToQuery"];
+                /** @description Trang 0-based */
+                page?: components["parameters"]["Page"];
+                size?: components["parameters"]["Size"];
+                /** @description field,asc|desc; field thuộc whitelist từng endpoint */
+                sort?: components["parameters"]["Sort"];
+            };
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Trang lịch sử đánh giá advisory */
+            200: {
+                headers: {
+                    "X-Correlation-ID": components["headers"]["XCorrelationId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdvisoryAssessmentPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    getAdvisoryAssessment: {
         parameters: {
             query?: never;
             header?: {
                 /** @description Trace ID; server sinh mới nếu thiếu */
                 "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+            };
+            path: {
+                id: components["schemas"]["ID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Chi tiết một lượt đánh giá advisory */
+            200: {
+                headers: {
+                    "X-Correlation-ID": components["headers"]["XCorrelationId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdvisoryAssessmentDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    createRoleChange: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255 ký tự, pattern hợp lệ, không chứa PII. Admin scope là actor + operation + resource (empty resource cho proposal, approvalId cho decision); cùng key + cùng canonical hash replay response gốc, khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là 409 IDEMPOTENCY_IN_PROGRESS. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
                 /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
                 "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
                 /** @description challengeId đã VERIFIED; bắt buộc sau 428 cho hành động nhạy cảm */
@@ -2257,11 +3153,12 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Approval ROLE_CHANGE đã tạo */
+            /** @description Approval ROLE_CHANGE đã tạo hoặc replay từ idempotency record */
             201: {
                 headers: {
                     "X-Correlation-ID": components["headers"]["XCorrelationId"];
                     Location: components["headers"]["Location"];
+                    "Idempotent-Replayed": components["headers"]["IdempotentReplayed"];
                     [name: string]: unknown;
                 };
                 content: {
@@ -2282,9 +3179,11 @@ export interface operations {
     approveRoleChange: {
         parameters: {
             query?: never;
-            header?: {
+            header: {
                 /** @description Trace ID; server sinh mới nếu thiếu */
                 "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255 ký tự, pattern hợp lệ, không chứa PII. Admin scope là actor + operation + resource (empty resource cho proposal, approvalId cho decision); cùng key + cùng canonical hash replay response gốc, khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là 409 IDEMPOTENCY_IN_PROGRESS. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
                 /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
                 "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
                 /** @description challengeId đã VERIFIED; bắt buộc sau 428 cho hành động nhạy cảm */
@@ -2302,10 +3201,11 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Approval đã được xử lý */
+            /** @description Approval đã được xử lý hoặc replay từ idempotency record */
             200: {
                 headers: {
                     "X-Correlation-ID": components["headers"]["XCorrelationId"];
+                    "Idempotent-Replayed": components["headers"]["IdempotentReplayed"];
                     [name: string]: unknown;
                 };
                 content: {
@@ -2422,6 +3322,711 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    getAuthCapabilities: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthCapabilities"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    listOwnDevices: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrustedDevice"][];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    beginDeviceRegistration: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeviceRegistrationName"];
+            };
+        };
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceRegistrationOptions"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    completeDeviceRegistration: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeviceRegistrationProof"];
+            };
+        };
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceRegistrationReceipt"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    revokeOwnDevice: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    verifyNativePinCredential: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FidoBeginRequest"] | components["schemas"]["FidoVerifyRequest"];
+            };
+        };
+        responses: {
+            /** @description Session được tạo */
+            200: {
+                headers: {
+                    "X-Correlation-ID": components["headers"]["XCorrelationId"];
+                    "Set-Cookie": components["headers"]["SetCookie"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthResponse"];
+                };
+            };
+            /** @description Cần FIDO/WebAuthn challenge */
+            202: {
+                headers: {
+                    "X-Correlation-ID": components["headers"]["XCorrelationId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChallengeRequiredResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            410: components["responses"]["Gone"];
+            423: components["responses"]["Locked"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    activateCustomer: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path: {
+                customerId: components["schemas"]["ID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    backfillDefaultLimits: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DefaultLimitBackfillRequest"];
+            };
+        };
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DefaultLimitBackfillResult"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    proposeAccountStatus: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+                /** @description Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255 ký tự, pattern hợp lệ, không chứa PII. Admin scope là actor + operation + resource (empty resource cho proposal, approvalId cho decision); cùng key + cùng canonical hash replay response gốc, khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là 409 IDEMPOTENCY_IN_PROGRESS. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                /** @description challengeId đã VERIFIED; bắt buộc sau 428 cho hành động nhạy cảm */
+                "X-Step-Up-Challenge"?: components["parameters"]["StepUpChallenge"];
+            };
+            path: {
+                accountId: components["schemas"]["ID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountStatusChangeRequest"];
+            };
+        };
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalSummary"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    decideAccountStatus: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+                /** @description Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255 ký tự, pattern hợp lệ, không chứa PII. Admin scope là actor + operation + resource (empty resource cho proposal, approvalId cho decision); cùng key + cùng canonical hash replay response gốc, khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là 409 IDEMPOTENCY_IN_PROGRESS. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                /** @description challengeId đã VERIFIED; bắt buộc sau 428 cho hành động nhạy cảm */
+                "X-Step-Up-Challenge"?: components["parameters"]["StepUpChallenge"];
+            };
+            path: {
+                id: components["schemas"]["ID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LimitApprovalRequest"];
+            };
+        };
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    listLegalHolds: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetentionHold"][];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    proposeLegalHold: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+                /** @description Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255 ký tự, pattern hợp lệ, không chứa PII. Admin scope là actor + operation + resource (empty resource cho proposal, approvalId cho decision); cùng key + cùng canonical hash replay response gốc, khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là 409 IDEMPOTENCY_IN_PROGRESS. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                /** @description challengeId đã VERIFIED; bắt buộc sau 428 cho hành động nhạy cảm */
+                "X-Step-Up-Challenge"?: components["parameters"]["StepUpChallenge"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetentionHoldRequest"];
+            };
+        };
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalSummary"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    decideLegalHold: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+                /** @description Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255 ký tự, pattern hợp lệ, không chứa PII. Admin scope là actor + operation + resource (empty resource cho proposal, approvalId cho decision); cùng key + cùng canonical hash replay response gốc, khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là 409 IDEMPOTENCY_IN_PROGRESS. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                /** @description challengeId đã VERIFIED; bắt buộc sau 428 cho hành động nhạy cảm */
+                "X-Step-Up-Challenge"?: components["parameters"]["StepUpChallenge"];
+            };
+            path: {
+                id: components["schemas"]["ID"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LimitApprovalRequest"];
+            };
+        };
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    getRetentionPolicy: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetentionPolicy"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    archiveAuditPrefix: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetentionArchiveResult"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    verifyAuditArchive: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Thao tác thành công theo contract FINAL. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            428: components["responses"]["StepUpRequired"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    listStaffDirectory: {
+        parameters: {
+            query?: {
+                after?: string;
+                size?: number;
+            };
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Active eligible staff; server-controlled keyset page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffDirectoryPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    getMyNationalId: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Own masked optional national ID; no full-ID disclosure */
+            200: {
+                headers: {
+                    "X-Correlation-ID"?: string;
+                    "Cache-Control"?: "no-store";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NationalIdView"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["InternalServerError"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    replaceMyNationalId: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Trace ID; server sinh mới nếu thiếu */
+                "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NationalIdRequest"];
+            };
+        };
+        responses: {
+            /** @description Own masked optional national ID; no full-ID disclosure */
+            200: {
+                headers: {
+                    "X-Correlation-ID"?: string;
+                    "Cache-Control"?: "no-store";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NationalIdView"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
             500: components["responses"]["InternalServerError"];
             503: components["responses"]["ServiceUnavailable"];
         };

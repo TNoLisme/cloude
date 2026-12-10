@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" tests="8" skipped="0" failures="1" errors="0" timestamp="2026-12-05T08:15:20.120Z" hostname="MacBook-Pro-3.local" time="0.241" originalXmlSha256="d4daf197d84b47dd26f8d77e82f43a970a6fba40a1a18f50da68b7ff12f94e33">
+  <testcase name="unsafeStatesAreRejectedByConstraints()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.016" />
+  <testcase name="uniqueScopeIsActorOperationResourceAndKey()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.022" />
+  <testcase name="foreignKeysRestrictReferencedActorDeleteAndApprovalDelete()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.022" />
+  <testcase name="primaryKeyForeignKeysAndCanonicalChecksMatch()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.023">
+    <failure message="Redacted; see private Gradle diagnostic log" type="java.lang.AssertionError">	at com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest.primaryKeyForeignKeysAndCanonicalChecksMatch(AdminIdempotencyV7MigrationPostgreSqlIntegrationTest.java:192)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="canonicalIndexesExistInOrderWithoutPartialPredicates()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.012" />
+  <testcase name="canonicalInsertAppliesDefaultsAndRequiresExpiry()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="columnsTypesLengthsNullabilityAndDefaultsMatchCanonicalSchema()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.015" />
+  <testcase name="freshMigrationAppliesV7OnceAndRecordsSuccessfulHistory()" classname="com.simulatedbank.banking.migration.AdminIdempotencyV7MigrationPostgreSqlIntegrationTest" time="0.115" />
+  </testsuite>

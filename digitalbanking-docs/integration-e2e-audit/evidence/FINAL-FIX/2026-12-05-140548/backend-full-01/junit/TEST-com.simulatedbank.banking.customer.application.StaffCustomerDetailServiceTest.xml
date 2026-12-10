@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:04:56.177Z" hostname="MacBook-Pro-3.local" time="0.006" originalXmlSha256="a570c4967227cb19a084c0de730823952a3a0fabd1a3ffe78b7a769012a0e88e">
+  <testcase name="customerRoleIsDeniedBeforeAnyLookupOrDecryption()" classname="com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest" time="0.001" />
+  <testcase name="staffWithoutRequiredPermissionIsDeniedAndAudited()" classname="com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest" time="0.001" />
+  <testcase name="inactiveCustomerIsReturnedWithRealStatusAndNullableContacts()" classname="com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest" time="0.001" />
+  <testcase name="missingTrustedAuthoritySnapshotFailsClosed()" classname="com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest" time="0.0" />
+  <testcase name="nonexistentCustomerReturnsNotFoundWithoutAudit()" classname="com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest" time="0.0" />
+  <testcase name="mixedCustomerAndStaffAuthoritiesAreDeniedBeforeAnyLookup()" classname="com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest" time="0.0" />
+  <testcase name="invalidCustomerIdIsRejectedBeforeLookupWithoutAudit()" classname="com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest" time="0.001" />
+  <testcase name="staffViewNeverCarriesUnmaskedPiiThroughToStringOrValue()" classname="com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest" time="0.001" />
+  <testcase name="staffWithRequiredPermissionReceivesFullyMaskedProjection()" classname="com.simulatedbank.banking.customer.application.StaffCustomerDetailServiceTest" time="0.0" />
+  </testsuite>

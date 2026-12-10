@@ -1,0 +1,16 @@
+{
+  "browser": "152.0.7977.82",
+  "viewport": "1440x900",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "serviceWorkers": null,
+  "calls": [],
+  "checks": [],
+  "failures": [
+    {
+      "actor": "qa-history-only",
+      "phase": "03B-no-config-runtime",
+      "error": "QA mailbox status 404"
+    }
+  ],
+  "pageErrors": []
+}

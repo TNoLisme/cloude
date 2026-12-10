@@ -1,0 +1,428 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/session",
+    "status": 401,
+    "correlationId": "50a94abf-d22e-457c-85e3-fc836fdce449",
+    "requestId": "26f325d2-bab4-438e-a3c2-1ffb7bafa55b",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 202,
+    "correlationId": "e8476734-cc05-45bd-8e1f-e2a2338c3020",
+    "requestId": "2b50ab3d-872c-44ba-be5f-6bb310f096d8",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/otp/verify",
+    "status": 200,
+    "correlationId": "78cca97f-22b1-4c56-867d-a94a2f314fff",
+    "requestId": "3d8f7dfd-547d-4069-a97b-84a385c24878",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/accounts",
+    "status": 200,
+    "correlationId": "8d92c347-cb5e-4195-af97-e0b93fd3552f",
+    "requestId": "03cfb1a8-4a79-4406-8a48-03cdad858b73",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/accounts",
+    "status": 200,
+    "correlationId": "f8adce82-c3d4-43b3-871d-a331fc08d22a",
+    "requestId": "37f24e6b-5eb3-40bf-b59a-81d6b874f16c",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/session",
+    "status": 200,
+    "correlationId": "0e515f36-2b0f-4584-b689-d3a7d00dda7b",
+    "requestId": "6c859e65-a380-4bca-a286-dbb5472381f8",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/accounts",
+    "status": 200,
+    "correlationId": "1e700fc4-be65-40c6-b6e1-df9b9f2940bf",
+    "requestId": "9686922b-4149-47b6-bea6-d83c55639105",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/limits",
+    "status": 200,
+    "correlationId": "369fea02-c4a0-4d33-8346-d2704378d41c",
+    "requestId": "431bcbf0-4764-4d40-bdc7-b5225b05942d",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/transfer-recipients/resolve",
+    "status": 200,
+    "correlationId": "286571f7-5219-4161-8b85-ac8154c20251",
+    "requestId": "6f25226f-22a4-4818-9a1b-24a32c3e0b21",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/transfers",
+    "status": 428,
+    "correlationId": "507bc8cd-85a2-4929-8235-bc205c925622",
+    "requestId": "574009da-d215-4f63-a521-b13bc4ed0e18",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "code": "STEP_UP_REQUIRED",
+    "bodyCorrelationId": "507bc8cd-85a2-4929-8235-bc205c925622",
+    "matched": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/step-up/verify",
+    "status": 401,
+    "correlationId": "3c8c406a-fe04-4b38-a7ef-8c48ae5da05c",
+    "requestId": "60d7e2b2-b4a3-479e-b64e-de37de0690cb",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/step-up/verify",
+    "status": 200,
+    "correlationId": "e6b4c1d9-7391-4202-b6f4-e1baf6e40152",
+    "requestId": "a14c8ffb-b9fc-498c-89f7-78d5486200d4",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/transfers",
+    "status": 201,
+    "correlationId": "754274f7-3b3c-4e1a-9bfb-77adbd1a0a15",
+    "requestId": "015fef3a-60ed-4ae1-ac17-15754ac15c9d",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "reference": "TXN23945276JBOOJWJWJHLN",
+    "bodyCorrelationId": "754274f7-3b3c-4e1a-9bfb-77adbd1a0a15",
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/limits",
+    "status": 200,
+    "correlationId": "8cf1cbb7-1732-49a5-8fb6-21e411888d91",
+    "requestId": "5f938d31-9a03-4391-9058-dccf3b4b741e",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/accounts",
+    "status": 200,
+    "correlationId": "3c92fc53-4f21-420e-85c7-a2364c477bde",
+    "requestId": "6486d8bf-2bf3-47e2-bb7e-1eccf30f7a1d",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/session",
+    "status": 200,
+    "correlationId": "f3ed19ba-e2ba-4ebe-8e62-1da949eda7a7",
+    "requestId": "2f6a3796-a6ac-4a84-b2ae-8d841c078fef",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/accounts",
+    "status": 200,
+    "correlationId": "10ecacc3-ab98-43af-b8b6-2d2f0bf339a9",
+    "requestId": "fbe1485f-700c-4d31-9b50-6e708a840a00",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/limits",
+    "status": 200,
+    "correlationId": "271cb64b-a201-497c-9bd6-0845b1578f4c",
+    "requestId": "64cfaf5d-a7ee-4274-8862-769ceb8c1b5c",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/transfer-recipients/resolve",
+    "status": 200,
+    "correlationId": "3d463f7d-cf42-41b0-bb01-2f7323bf9fa2",
+    "requestId": "ec54dedd-542d-4a32-b634-70d517c23819",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/transfers",
+    "status": 201,
+    "correlationId": "08ed100a-b7bc-4c3a-ac2a-5354e550a813",
+    "requestId": "fab4bf66-d2fa-402d-8c90-ea97d15f4550",
+    "replayed": true,
+    "fromServiceWorker": false,
+    "reference": "TXN47878599YDTYEW3LOX6J",
+    "bodyCorrelationId": "59d956c0-e654-47cb-9aac-7e11b092dc75",
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/accounts",
+    "status": 200,
+    "correlationId": "460b397e-efcf-4522-b2a3-c53f04d6d689",
+    "requestId": "7fc96eeb-dd63-4d5d-9ee2-0fdce6e0ccc8",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/limits",
+    "status": 200,
+    "correlationId": "1d4314c6-31fc-4a4b-ad01-ad568017f443",
+    "requestId": "27f944b1-037e-4107-80ce-2b8f7ebc0085",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/session",
+    "status": 200,
+    "correlationId": "d6d917a6-e7b9-4d1c-b339-d5ba46f62db2",
+    "requestId": "88580d3f-65c9-480d-b5b5-3b0520e87fe1",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/accounts",
+    "status": 200,
+    "correlationId": "a42aa070-3d48-40e3-9538-9e4470544efd",
+    "requestId": "f6306878-fdbf-4336-a96a-1052cdac2a58",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/limits",
+    "status": 200,
+    "correlationId": "42045179-6031-4489-8d9f-2741d62309c8",
+    "requestId": "3d6ea816-c37b-4ba7-b3c5-725e7475e1e6",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/transfer-recipients/resolve",
+    "status": 200,
+    "correlationId": "259756a0-eec6-4142-8999-d8a886897ec7",
+    "requestId": "309e813e-fdea-4703-b4e3-5e9940af57ad",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/session",
+    "status": 200,
+    "correlationId": "edec5d86-84ee-47c0-95c4-2feefd4829a5",
+    "requestId": "fd2ea479-696f-4d57-81e7-24889a5ec5bc",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/accounts",
+    "status": 200,
+    "correlationId": "5ef169fb-7c01-4f08-9ebb-f9b79034a4d0",
+    "requestId": "d30cb4f7-35b7-4a20-8805-045584194148",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/session",
+    "status": 200,
+    "correlationId": "5e72227e-b3fe-4bfc-a94c-1a96da505164",
+    "requestId": "19d72c03-8b9c-417c-96a1-2a0bf23bbf19",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/session",
+    "status": 200,
+    "correlationId": "d688a8c4-98db-4583-b4e5-988c5d9576ec",
+    "requestId": "4522b3c8-3be7-4e6a-804b-b4fc57c6afa5",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/accounts",
+    "status": 200,
+    "correlationId": "74991a86-40d7-484c-b53d-b090a192709c",
+    "requestId": "9946f7a3-e1b5-4a63-8491-592205e584e2",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/limits",
+    "status": 200,
+    "correlationId": "ce376224-a8ac-4f91-8447-a07784a54fb2",
+    "requestId": "782babcc-2e8e-4748-8373-025f27913152",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/transfer-recipients/resolve",
+    "status": 200,
+    "correlationId": "5131c30e-ae8e-4bc6-9cea-a208405f7934",
+    "requestId": "f91f70a2-616b-40b6-adf6-75277508b017",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/session",
+    "status": 200,
+    "correlationId": "fee2cd61-7e91-46fe-82c9-8b6d304352ad",
+    "requestId": "88b6f0c0-420f-4a58-bef1-28b8279f2a92",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/transfers/TXN20261204ZZZZZZZZZZZZZZZZZZZZ",
+    "status": 404,
+    "correlationId": "477e94e5-b86c-41ef-bbff-0ad6bff3ef2c",
+    "requestId": "3a405c2c-d29d-48f6-aa26-9481f289ab26",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/transfers/TXN15117492PLCFNVL3B75K",
+    "status": 200,
+    "correlationId": "5a1009c9-5706-48a8-b769-15e6fa200e10",
+    "requestId": "ebbecf06-67a2-410f-98e6-d485fc7eea2e",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "status": 204,
+    "correlationId": "3366f92f-2aa8-4101-b5ac-95dffdfe2f35",
+    "requestId": "f3f4f248-b9fb-492d-9c1c-a33f0d8649e3",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/session",
+    "status": 401,
+    "correlationId": "fe53c865-f6ff-473d-89eb-326468903fcc",
+    "requestId": "178b2c35-6edf-4c3f-9b9a-1c42abc7bff0",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 202,
+    "correlationId": "9cdad5c3-031b-41aa-b534-baef36162067",
+    "requestId": "d47ff67e-948f-4294-9932-03a306917f6a",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/otp/verify",
+    "status": 200,
+    "correlationId": "53172ba7-d20d-4145-a8a8-9ef6c563aaa5",
+    "requestId": "81d77445-872f-42f7-8f2f-e8890ebc0445",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/session",
+    "status": 200,
+    "correlationId": "121671a5-920a-4fd5-bbfb-3b97ab462d53",
+    "requestId": "d9e924c9-3afd-47a3-9484-919cc7908d8d",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/accounts",
+    "status": 200,
+    "correlationId": "4d762a38-43fe-4e45-81ea-881f54a524cc",
+    "requestId": "0f29c638-295a-40d7-aac1-d9489a6c60ea",
+    "replayed": false,
+    "fromServiceWorker": false,
+    "matched": true
+  }
+]

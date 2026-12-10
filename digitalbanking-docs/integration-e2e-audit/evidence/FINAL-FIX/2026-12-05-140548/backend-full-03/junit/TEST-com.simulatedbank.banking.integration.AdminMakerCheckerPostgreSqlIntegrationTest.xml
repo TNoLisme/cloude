@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" tests="30" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:56:44.508Z" hostname="MacBook-Pro-3.local" time="37.829" originalXmlSha256="79e3f3685e58841f1ccfca1369c01dd2580a76cf176008d31b6f27106f795ec1">
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="2.195" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.971" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="2.347" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="2.17" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="0.686" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="0.641" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="0.668" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="0.644" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.224" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.104" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.125" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.271" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.39" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.281" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.194" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.177" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.677" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.63" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.191" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.087" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.217" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.351" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.014" />
+  <testcase name="[10] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.007" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="0.759" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="0.677" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.103" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.141" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.495" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest" time="1.335" />
+  </testsuite>

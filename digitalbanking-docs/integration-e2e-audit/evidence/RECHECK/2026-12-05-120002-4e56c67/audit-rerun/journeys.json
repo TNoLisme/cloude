@@ -1,0 +1,24 @@
+{
+  "sourceSha": "4e56c6790b5bbbcbb094f1214f13208bc7ceb1b5",
+  "startedAtUtc": "2026-12-05T05:25:26.007371+00:00",
+  "scenarios": [
+    {
+      "scenario": "audit",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-05T05:25:26.008172+00:00",
+      "runner": "vp19/browser.mjs",
+      "jarSha256": "0d78353970ae3c99ae349ed3a120e4bacd34ca1361c105c29ff396bea2a233e2",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp19/browser.mjs",
+        "<private-state>",
+        "audit/observations"
+      ],
+      "errorType": "TimeoutExpired",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 512.396
+    }
+  ]
+}

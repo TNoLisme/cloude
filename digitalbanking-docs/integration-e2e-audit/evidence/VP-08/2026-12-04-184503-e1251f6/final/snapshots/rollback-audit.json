@@ -1,0 +1,29 @@
+{
+  "after" : {
+    "accounts" : [ {
+      "account_id" : 130,
+      "ledger_balance" : "90000000.00",
+      "available_balance" : "90000000.00"
+    }, {
+      "account_id" : 131,
+      "ledger_balance" : "90000000.00",
+      "available_balance" : "90000000.00"
+    } ],
+    "transfers" : [ {
+      "id" : 180,
+      "amount" : "2500.00",
+      "ledger" : null,
+      "outbox" : 0,
+      "status" : "PENDING",
+      "currency" : "VND",
+      "sourceId" : 130,
+      "failureCode" : null,
+      "idempotency" : "RECEIVED",
+      "reservation" : "PENDING",
+      "attemptState" : "CLAIMED",
+      "auditActions" : [ "TRANSFER_CREATED" ],
+      "usageEffects" : 0,
+      "destinationId" : 131
+    } ]
+  }
+}

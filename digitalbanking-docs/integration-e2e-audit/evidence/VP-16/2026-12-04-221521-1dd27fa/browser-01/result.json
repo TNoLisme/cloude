@@ -1,0 +1,80 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-7b1fac8f",
+    "sourceSha": "1dd27fae62d72cfd3692d58e74caab0226a731f1",
+    "image": "banking-audit-group00-backend:c1092cc",
+    "jarSha256": "e7b0e29d772bb97a24991ff5b856186b69eba61ebc40b11f4375794f6f0b73e2",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezoneId": "Asia/Ho_Chi_Minh",
+  "browser": "152.0.7977.82",
+  "status": "FAIL",
+  "phase": "transfer thresholds",
+  "actions": [
+    {
+      "actor": "qa-maker",
+      "path": "/admin/limits",
+      "status": 201,
+      "correlationId": "56ab7d96-da55-4532-b843-dc0abd6599d9"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/admin/limits/1/approve",
+      "status": 200,
+      "correlationId": "64a886c5-67bd-40cb-a5bf-ed3659dbb23b"
+    }
+  ],
+  "rules": [
+    {
+      "to": null,
+      "code": "HIGH_FREQUENCY_TRANSFER",
+      "from": "1970-01-01T00:00:00+00:00",
+      "enabled": true,
+      "version": 1,
+      "severity": "MEDIUM",
+      "autoBlock": false,
+      "frequency": 5,
+      "threshold": null,
+      "windowSeconds": 600
+    },
+    {
+      "to": "2026-12-04T15:18:56.168486+00:00",
+      "code": "LARGE_VALUE_TRANSFER",
+      "from": "1970-01-01T00:00:00+00:00",
+      "enabled": true,
+      "version": 1,
+      "severity": "HIGH",
+      "autoBlock": false,
+      "frequency": null,
+      "threshold": "10000000.00",
+      "windowSeconds": null
+    },
+    {
+      "to": null,
+      "code": "LARGE_VALUE_TRANSFER",
+      "from": "2026-12-04T15:18:56.168486+00:00",
+      "enabled": true,
+      "version": 2,
+      "severity": "HIGH",
+      "autoBlock": false,
+      "frequency": null,
+      "threshold": "50000000.00",
+      "windowSeconds": null
+    }
+  ],
+  "approvedLimit": {
+    "version": 2,
+    "perTransaction": "50000000.00",
+    "daily": "100000000.00"
+  }
+}

@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" tests="45" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:07:55.398Z" hostname="MacBook-Pro-3.local" time="1.324" originalXmlSha256="35b32c7dc4bc94f76db2f769d067f5791925b594e7da0b8fa03f77077098d330">
+  <testcase name="unauthenticatedCommandDenied()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.017" />
+  <testcase name="noAmbientTransactionFailsBeforeMutation()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="staffCannotReceiveCustomerSelfServiceRole()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.024" />
+  <testcase name="forwardMigrationPreservesExistingUsersAndRejectsNegativeAssignmentVersion()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.478" />
+  <testcase name="realHttpAdminAuthorizationAndDuplicateApprovalBehavior()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.068" />
+  <testcase name="makerCannotUseApprovalToElevateSelf()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="adminMakerCapturesVersionThroughIdentityApiWithoutDirectTableAccess()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="auditFailureRollsBackApprovalStepUpRolesVersionAndSessions()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.023" />
+  <testcase name="duplicateAssignmentAndAbsentRevocationAreConflictsWithoutVersionOrSessionChanges()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.036" />
+  <testcase name="disabledRoleRejected()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.021" />
+  <testcase name="staleApprovalLeavesApprovalAndStepUpUnchangedWithoutAudit()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.023" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.015" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.015" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="checkerWithoutPrivilegeDeniedDespiteStalePrincipalClaims()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="makerWithoutRoleManageDenied()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="concurrentSameVersionHasOneCommitAndOneConflict()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.027" />
+  <testcase name="adminFixtureCommitsApprovalStepUpRoleRevocationAndAuditTogether()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.025" />
+  <testcase name="wrongStepUpActorCannotCommitApprovedChange()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.018" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.008" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.007" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.008" />
+  <testcase name="callerFailureRollsBackRoleVersionAndRevocation()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.018" />
+  <testcase name="invalidPrivilegeRejected()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.007" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.017" />
+  <testcase name="customerCannotReceiveStaffRoleOrCheckerPrivilege()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.02" />
+  <testcase name="revokeRoleRemovesOnlyApprovedRoleAndBumpsOnce()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.019" />
+  <testcase name="firstLevelCachedUserCannotBypassAuthoritativeVersion()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="approvedAssignmentCommitsRoleVersionMetadataAndRevocationWithCaller()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.022" />
+  <testcase name="staleVersionAndRetryCannotOverwriteOrRevokeNewSession()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.023" />
+  <testcase name="forgedPrincipalAuthoritiesCannotReplaceDatabasePermissions()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="absentTargetRejectedWithoutMutatingOtherUsers()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="assignmentWriteFailureRestoresApprovalChallengeVersionAndSessions()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.029" />
+  <testcase name="duplicatePrivilegeGrantDoesNotIncrementVersion()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.025" />
+  <testcase name="sessionRevocationFailureCannotCommitRoleOrApprovalOrAudit()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.028" />
+  <testcase name="incompatibleOperationFieldsRejected()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="concurrentCheckersCannotApplySameApprovalOrAuditTwice()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.023" />
+  <testcase name="grantThenRevokePrivilegeUpdatesMetadataAndVersionWithoutDeletingHistory()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.032" />
+  <testcase name="makerCannotApproveOwnRequest()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.009" />
+  <testcase name="revokedOpaqueBearerAndCookieDeniedThroughRealHttpAndCannotRefresh()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.045" />
+  <testcase name="checkerCannotChangeOwnRoles()" classname="com.simulatedbank.banking.identity.RoleChangePostgreSqlIntegrationTest" time="0.008" />
+  </testsuite>

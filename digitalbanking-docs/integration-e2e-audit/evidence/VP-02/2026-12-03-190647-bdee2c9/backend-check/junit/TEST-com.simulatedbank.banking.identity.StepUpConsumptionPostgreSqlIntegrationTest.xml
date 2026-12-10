@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" tests="29" skipped="0" failures="0" errors="0" timestamp="2026-12-03T12:22:38.679Z" hostname="MacBook-Pro-3.local" time="30.536">
+  <properties />
+  <testcase name="expiryBoundaryIsExclusiveAndConsumedTimestampUsesWallClock()" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="1.219" />
+  <testcase name="committedProofCannotBeReboundOrReplayedInAnotherTransaction()" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="1.211" />
+  <testcase name="repetition 1 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.874" />
+  <testcase name="repetition 2 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.775" />
+  <testcase name="repetition 3 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.755" />
+  <testcase name="repetition 4 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.778" />
+  <testcase name="repetition 5 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.782" />
+  <testcase name="repetition 1 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.779" />
+  <testcase name="repetition 2 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.858" />
+  <testcase name="repetition 3 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.795" />
+  <testcase name="repetition 4 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.758" />
+  <testcase name="repetition 5 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.745" />
+  <testcase name="databaseProofComparisonItselfNeverTruncatesOrUsesCharPaddingEquality()" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.731" />
+  <testcase name="callerBusinessAndAuditFailuresRollBackConsumptionAndAllowRetry()" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="1.115" />
+  <testcase name="shorterOpaqueKeyDoesNotAcceptAppendedSpacesOrMissingSensitiveActionBinding()" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="1.171" />
+  <testcase name="wrongHashAndWrongKeyAreIndependentlyRejectedWithoutChangingProof()" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.752" />
+  <testcase name="[1] holderRollsBack=false" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="3.786" />
+  <testcase name="[2] holderRollsBack=true" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="3.762" />
+  <testcase name="malformedMissingForeignAndWrongPurposeProofFailClosed()" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.765" />
+  <testcase name="cancelledProofRejectsConsumptionWithoutChangingTheRow()" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.837" />
+  <testcase name="unverifiedSentProofReturnsPublic428ChallengeAndNoConsumption()" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.558" />
+  <testcase name="serviceAndPersistenceConsumeRequireExistingCallerTransaction()" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.823" />
+  <testcase name="oversizedPaddedMalformedAndMissingBindingCannotAuthorize()" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.766" />
+  <testcase name="callerTransactionStartingBeforeExpiryCannotConsumeAfterWallClockExpiry()" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.996" />
+  <testcase name="repetition 1 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="1.039" />
+  <testcase name="repetition 2 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.76" />
+  <testcase name="repetition 3 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.793" />
+  <testcase name="repetition 4 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.774" />
+  <testcase name="repetition 5 of 5" classname="com.simulatedbank.banking.identity.StepUpConsumptionPostgreSqlIntegrationTest" time="0.763" />
+  </testsuite>

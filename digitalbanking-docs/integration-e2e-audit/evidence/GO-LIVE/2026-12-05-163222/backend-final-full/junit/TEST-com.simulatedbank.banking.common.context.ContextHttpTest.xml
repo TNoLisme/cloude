@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.context.ContextHttpTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:21:11.596Z" hostname="MacBook-Pro-3.local" time="0.039" originalXmlSha256="c6e36cff4b7d07c3bf4bea68e64c1d2aa24986a149aa8bec8d18d866abe6c986">
+  <testcase name="successValidationMvcAndSecurityFailuresShareTheOuterTrace()" classname="com.simulatedbank.banking.common.context.ContextHttpTest" time="0.025" />
+  <testcase name="asyncFailureRetainsTraceAndCleansWorkerAndDispatchThread()" classname="com.simulatedbank.banking.common.context.ContextHttpTest" time="0.009" />
+  <testcase name="realMvcAsyncCompletionRetainsTraceAndCleansTheCallingThread()" classname="com.simulatedbank.banking.common.context.ContextHttpTest" time="0.004" />
+  </testsuite>

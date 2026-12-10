@@ -76,6 +76,8 @@ FET-08 chứng minh danh sách/chi tiết, empty/filter-empty, page/reset, date 
 
 FE-04-01 tại [[digitalbanking-docs/docs-frontend/management/03-work-tracker.md]]. Công việc tiếp theo gồm page 0-based, filter UTC và detail/route theo reference. Evidence gắn FET-08.
 
+Ngày 26/11/2026, người phụ trách FE duyệt UI mock lịch sử cho lát M3. Shell customer v1 đã nối GET `/api/v1/transactions` và `/{reference}` qua adapter riêng; không gửi `customerId`/`sort`, giữ server default. Adapter/component, QA HTTP filter/page/empty UTC/403/404 và Chrome browser list/detail/reload đã đạt; review PR và merge giữ riêng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M3/2026-11-26-edd5889/run-01.md]].
+
 ## 12. Vấn đề cần chốt
 
 Scope staff/permission theo GAP-07. Trường filter/sort được chốt bởi contract, mọi nhu cầu thêm query cần cập nhật nguồn API. Route là đề xuất FE chờ review.
@@ -89,3 +91,7 @@ Theo yêu cầu người phụ trách FE ngày 18/11 và tiếp tục ngày 19/1
 ### FE-04-01-MOCK dashboard gần đây ngày 19/11/2026
 
 Vùng Giao dịch gần đây trên CUST-HOME đọc GET `/transactions` page0/size5/status=COMPLETED, hiển thị counterparty masked theo response, Money và thời điểm; có link chi tiết và Xem lịch sử. Loading/empty/error/retry độc lập với tài khoản. Đây là demo mock theo FE-04, không thay quyết định về UI cuối hoặc chứng minh server. [[digitalbanking-docs/docs-frontend/evidence/FE-04-01-MOCK/2026-11-18-b9ba604/run-01.md]].
+
+## VP-14 ngày 04/12/2026
+
+VP-14 nối staff tra cứu chính xác theo reference bằng getTransfer, giữ riêng customer list/detail theo getTransaction và listTransactions. Browser kiểm history size 20, mốc ngày UTC, back/reload và chiều hai phía. [Phiếu VP-14](../../integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).

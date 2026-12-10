@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" tests="33" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:29:27.409Z" hostname="MacBook-Pro-3.local" time="12.752" originalXmlSha256="84c8214ac91b3267db85d4337e37d9aa09f2b5ba9be7a1273bcd4ed53c79470a">
+  <testcase name="concurrentReplayHasExactlyOneCommittedAuthentication()" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.283" />
+  <testcase name="concurrentDistinctChallengesCannotBypassCredentialCounter()" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.254" />
+  <testcase name="malformedRequestsCannotIssueSession()" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.205" />
+  <testcase name="mandatoryAuditFailureRollsBackCounterConsumptionAndSession()" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.22" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.218" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.217" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.233" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.201" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.217" />
+  <testcase name="unsupportedAlgorithmCannotAuthenticateEvenWithMatchingCredentialId()" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.217" />
+  <testcase name="invalidAttemptsLockAccountAndCannotUsePasswordFallbackToBypassLock()" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.3" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.955" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.992" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.974" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="1.015" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.97" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.97" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.971" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.213" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.211" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.215" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.209" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.218" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.216" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.232" />
+  <testcase name="[8] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.213" />
+  <testcase name="[9] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.207" />
+  <testcase name="zeroCounterAuthenticatorCanAuthenticateAcrossDistinctCeremonies()" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.252" />
+  <testcase name="validAssertionConsumesChallengeAdvancesCounterAndAuthenticatesRealSession()" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.229" />
+  <testcase name="foreignUserAndOtpChallengeCannotBeSubstituted()" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.208" />
+  <testcase name="counterRollbackAndResetAreRejectedWithoutChangingCounter()" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.28" />
+  <testcase name="expiredAndUnknownChallengesDoNotAuthenticate()" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.212" />
+  <testcase name="unavailableVerificationDependencyFailsClosedWithoutConsumingChallenge()" classname="com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest" time="0.207" />
+  </testsuite>

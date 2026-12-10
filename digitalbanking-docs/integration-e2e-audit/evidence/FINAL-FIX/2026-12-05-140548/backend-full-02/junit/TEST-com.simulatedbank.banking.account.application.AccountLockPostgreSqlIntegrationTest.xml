@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.account.application.AccountLockPostgreSqlIntegrationTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:25:03.181Z" hostname="MacBook-Pro-3.local" time="3.494" originalXmlSha256="be8b9fb54091fd48e153b3748eeebcf0863838f2343338ce6b0c800ecbf806b9">
+  <testcase name="concurrentReadModifyWriteOnTheSameRowsLosesNoUpdates()" classname="com.simulatedbank.banking.account.application.AccountLockPostgreSqlIntegrationTest" time="0.25" />
+  <testcase name="lockRequiresAnActiveTransactionAndFailsFast()" classname="com.simulatedbank.banking.account.application.AccountLockPostgreSqlIntegrationTest" time="0.04" />
+  <testcase name="rollbackReleasesTheLockAndDiscardsTheProtectedMutation()" classname="com.simulatedbank.banking.account.application.AccountLockPostgreSqlIntegrationTest" time="0.023" />
+  <testcase name="secondTransactionWaitsForTheFirstCommitAndSeesCommittedBalancesWithoutDirtyRead()" classname="com.simulatedbank.banking.account.application.AccountLockPostgreSqlIntegrationTest" time="0.727" />
+  <testcase name="defaultLockWaitIsBoundedWhenTheCallerDidNotConfigureOne()" classname="com.simulatedbank.banking.account.application.AccountLockPostgreSqlIntegrationTest" time="2.032" />
+  <testcase name="sameOrNonPositiveIdentifiersAreRejectedBeforeAnySql()" classname="com.simulatedbank.banking.account.application.AccountLockPostgreSqlIntegrationTest" time="0.028" />
+  <testcase name="postgresRejectsNoWaitLockOnTheHeldRowsButNotOnUnrelatedRows()" classname="com.simulatedbank.banking.account.application.AccountLockPostgreSqlIntegrationTest" time="0.02" />
+  <testcase name="lockWaitIsBoundedByAnExplicitCallerTimeoutAndReportsTechnicalFailure()" classname="com.simulatedbank.banking.account.application.AccountLockPostgreSqlIntegrationTest" time="0.272" />
+  <testcase name="locksBothRowsAndMapsSourceDestinationRolesFromTheArguments()" classname="com.simulatedbank.banking.account.application.AccountLockPostgreSqlIntegrationTest" time="0.015" />
+  <testcase name="oppositeTransferDirectionsDoNotDeadlockBecauseRowsAreLockedInAscendingIdOrder()" classname="com.simulatedbank.banking.account.application.AccountLockPostgreSqlIntegrationTest" time="0.065" />
+  <testcase name="missingRowIsAccountNotFoundAndLeavesNoLockBehindAfterRollback()" classname="com.simulatedbank.banking.account.application.AccountLockPostgreSqlIntegrationTest" time="0.015" />
+  </testsuite>

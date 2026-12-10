@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.notification.application.NotificationOutboxMetricsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:31:09.566Z" hostname="MacBook-Pro-3.local" time="0.001" originalXmlSha256="f8bab8cd54f6ca2135a4e74ebdd5f3dbbb367f4517e46b9027532cc95268fabd">
+  <testcase name="recordsOnlyFixedCardinalitySafeOutboxMetrics()" classname="com.simulatedbank.banking.notification.application.NotificationOutboxMetricsTest" time="0.001" />
+  </testsuite>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.application.ApprovalReadAuthorizationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:02:31.393Z" hostname="MacBook-Pro-3.local" time="0.003" originalXmlSha256="6d106077bce9b805f6363f536308bcbcad26fe90cd1b61ba2a74affddf94b2cd">
+  <testcase name="adminWithoutCheckerPrivilegeIsNotAReviewer()" classname="com.simulatedbank.banking.admin.application.ApprovalReadAuthorizationTest" time="0.001" />
+  <testcase name="nonSessionPrincipalFailsClosed()" classname="com.simulatedbank.banking.admin.application.ApprovalReadAuthorizationTest" time="0.0" />
+  <testcase name="operationsMakerSeesOnlyTheirOwnRequests()" classname="com.simulatedbank.banking.admin.application.ApprovalReadAuthorizationTest" time="0.0" />
+  <testcase name="missingSessionIsAnAuthenticationFailure()" classname="com.simulatedbank.banking.admin.application.ApprovalReadAuthorizationTest" time="0.0" />
+  <testcase name="decisionTypeRecheckMirrorsTheReviewScope()" classname="com.simulatedbank.banking.admin.application.ApprovalReadAuthorizationTest" time="0.0" />
+  <testcase name="checkerSeesOnlyTheRequestTypesTheyMayDecide()" classname="com.simulatedbank.banking.admin.application.ApprovalReadAuthorizationTest" time="0.001" />
+  <testcase name="customerRoleCannotReadApprovals()" classname="com.simulatedbank.banking.admin.application.ApprovalReadAuthorizationTest" time="0.0" />
+  </testsuite>

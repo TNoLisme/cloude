@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.ledger.contract.LedgerPostingProviderContractTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:25:32.015Z" hostname="MacBook-Pro-3.local" time="0.002">
+  <properties />
+  <testcase name="providerAcceptsExactlyTheOracleValidPostings()" classname="com.simulatedbank.banking.ledger.contract.LedgerPostingProviderContractTest" time="0.002" />
+  <testcase name="providerRejectsEveryOracleIncidentReadBack()" classname="com.simulatedbank.banking.ledger.contract.LedgerPostingProviderContractTest" time="0.0" />
+  </testsuite>

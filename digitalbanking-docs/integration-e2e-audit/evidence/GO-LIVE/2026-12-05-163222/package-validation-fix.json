@@ -1,0 +1,8 @@
+{
+  "scope": "Release evidence-validator correction only; no product source/JAR/QA runner or test threshold changed",
+  "initialFailures": [
+    "Generic pass-enum parser incorrectly treated numeric expected HTTP denial statuses in D4 records as failures; actual D4 runner exited0 and overallPASS",
+    "First packaging run tested link to its own not-yet-generated output"
+  ],
+  "correction": "Validate D4 actual11-group schema/expected statuses and flags plus native runner exit; recognize generated own output link. Retain original failed validator report."
+}

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.application.ApprovalProposalServiceTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:03:52.033Z" hostname="MacBook-Pro-3.local" time="0.02" originalXmlSha256="bc9dd7716cde1e78e3c727f7e41613cd389cc8d60c90ffa1bfe1bf5cc7d24eeb">
+  <testcase name="invalidRolePayloadFailsBeforeIdempotencyOrChallenge()" classname="com.simulatedbank.banking.admin.application.ApprovalProposalServiceTest" time="0.002" />
+  <testcase name="makerCannotTargetSelfBeforeAnyChallenge()" classname="com.simulatedbank.banking.admin.application.ApprovalProposalServiceTest" time="0.001" />
+  <testcase name="providerVersionLookupFailureDoesNotIssueAChallengeOrWriteState()" classname="com.simulatedbank.banking.admin.application.ApprovalProposalServiceTest" time="0.001" />
+  <testcase name="idempotencyConflictIsAuditedAsSecurityAccessDenied()" classname="com.simulatedbank.banking.admin.application.ApprovalProposalServiceTest" time="0.001" />
+  <testcase name="unauthenticatedOrForbiddenActorIsRejectedBeforeAnyLookup()" classname="com.simulatedbank.banking.admin.application.ApprovalProposalServiceTest" time="0.002" />
+  <testcase name="challengeConsumptionFailureNeverPersistsOrCompletesTheIdempotencyRecord()" classname="com.simulatedbank.banking.admin.application.ApprovalProposalServiceTest" time="0.002" />
+  <testcase name="missingChallengeReturns428WithoutClaimApprovalOrAudit()" classname="com.simulatedbank.banking.admin.application.ApprovalProposalServiceTest" time="0.001" />
+  <testcase name="stepUpProviderFailureDoesNotIssueAProposalOrClaimTheKey()" classname="com.simulatedbank.banking.admin.application.ApprovalProposalServiceTest" time="0.002" />
+  <testcase name="missingIdempotencyKeyIsRejectedBeforeAnyLookup()" classname="com.simulatedbank.banking.admin.application.ApprovalProposalServiceTest" time="0.002" />
+  <testcase name="successfulProposalPersistsPendingApprovalWithTrustedMakerAndC2Audit()" classname="com.simulatedbank.banking.admin.application.ApprovalProposalServiceTest" time="0.002" />
+  <testcase name="replayReturnsTheStoredResponseWithoutChallengeConsumeOrProviderApply()" classname="com.simulatedbank.banking.admin.application.ApprovalProposalServiceTest" time="0.001" />
+  </testsuite>

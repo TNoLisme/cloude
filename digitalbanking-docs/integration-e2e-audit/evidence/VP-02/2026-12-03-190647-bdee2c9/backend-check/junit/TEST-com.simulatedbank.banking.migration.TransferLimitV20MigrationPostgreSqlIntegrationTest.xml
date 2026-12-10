@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.TransferLimitV20MigrationPostgreSqlIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-03T12:26:37.069Z" hostname="MacBook-Pro-3.local" time="0.599">
+  <properties />
+  <testcase name="upgradesV19WithoutChangingExistingChecksumsUsageOrTransferHistory()" classname="com.simulatedbank.banking.migration.TransferLimitV20MigrationPostgreSqlIntegrationTest" time="0.599" />
+  </testsuite>

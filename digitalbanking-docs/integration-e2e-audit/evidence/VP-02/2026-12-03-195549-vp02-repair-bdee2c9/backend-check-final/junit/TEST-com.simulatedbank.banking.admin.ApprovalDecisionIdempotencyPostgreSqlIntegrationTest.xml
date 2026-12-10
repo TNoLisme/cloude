@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:39:50.050Z" hostname="MacBook-Pro-3.local" time="5.851">
+  <properties />
+  <testcase name="limitApproveAppliesOnceAndRejectIsIdempotent()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.838" />
+  <testcase name="providerFailureRollsBackClaimAndTheSameKeyRetries()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.48" />
+  <testcase name="rejectReplayAndConflictWithoutProviderMutation()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.406" />
+  <testcase name="sameKeyIsScopedByApprovalResource()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.816" />
+  <testcase name="concurrentDifferentKeysOnlyOneApplies()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.794" />
+  <testcase name="durableInProgressRecordReturns409WithoutExecuting()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.018" />
+  <testcase name="concurrentSameKeyHasOneBusinessEffect()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.421" />
+  <testcase name="expiredRecordStillReplaysButPurgeDoesNotReopenATerminalApproval()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.423" />
+  <testcase name="c2AuditFailureRollsBackApprovalProviderAndChallengeConsumption()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.416" />
+  <testcase name="anotherCheckerCannotReplayTheStoredResponse()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.825" />
+  <testcase name="approveThenReplayConflictAndOneBusinessEffect()" classname="com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest" time="0.411" />
+  </testsuite>

@@ -1,0 +1,50 @@
+{
+  "historicalRun": "../2026-12-03-190647-bdee2c9/final-fixture-gate",
+  "wallSeconds": 378.638646,
+  "monotonicSeconds": 243.93,
+  "differenceSeconds": 134.709,
+  "httpCompletionGapsOver10s": [
+    {
+      "from": "2026-12-03T19:32:22.383000+07:00",
+      "to": "2026-12-03T19:32:51.981000+07:00",
+      "gapSeconds": 29.598,
+      "previousRoute": "/api/v1/auth/step-up/verify",
+      "nextRoute": "/api/v1/admin/roles/{approvalId}/approve",
+      "nextLatencyMs": 1398,
+      "nextCorrelation": "int09-087a7369-4fee-45b0-a172-4b0111bfbfc9"
+    }
+  ],
+  "powerEvents": [
+    {
+      "timestamp": "2026-12-03 19:32:20+0700",
+      "event": "Sleep",
+      "allowlistedReason": "Idle Sleep"
+    },
+    {
+      "timestamp": "2026-12-03 19:32:22+0700",
+      "event": "Wake",
+      "allowlistedReason": null
+    },
+    {
+      "timestamp": "2026-12-03 19:32:51+0700",
+      "event": "DarkWake",
+      "allowlistedReason": null
+    },
+    {
+      "timestamp": "2026-12-03 19:33:35+0700",
+      "event": "Sleep",
+      "allowlistedReason": "Maintenance Sleep"
+    },
+    {
+      "timestamp": "2026-12-03 19:33:36+0700",
+      "event": "Wake",
+      "allowlistedReason": null
+    },
+    {
+      "timestamp": "2026-12-03 19:35:24+0700",
+      "event": "Wake",
+      "allowlistedReason": null
+    }
+  ],
+  "inference": "Host sleep/wake overlaps the 29.598-second HTTP completion gap and the larger wall/monotonic drift. Environmental suspension is supported as a contributor; per-request client start/correlation was not captured historically, so exact causality and transport churn are not proven."
+}

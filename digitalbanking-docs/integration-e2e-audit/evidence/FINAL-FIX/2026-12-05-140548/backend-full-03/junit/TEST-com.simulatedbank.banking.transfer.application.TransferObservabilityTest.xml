@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.application.TransferObservabilityTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T09:02:02.461Z" hostname="MacBook-Pro-3.local" time="0.018" originalXmlSha256="d276679fa3714a4fefa6bb2168befabf8fc5ef219f69e9e775569dd5784a0f3a">
+  <testcase name="pendingSnapshotDistinguishesUnknownStaleAndEmptyWithoutQueryingOnScrape()" classname="com.simulatedbank.banking.transfer.application.TransferObservabilityTest" time="0.007" />
+  <testcase name="prometheusScrapeMatchesAlertNamesAndPublishesAttemptHistogram()" classname="com.simulatedbank.banking.transfer.application.TransferObservabilityTest" time="0.005" />
+  <testcase name="notificationRejectsInconsistentPolicyAndRequiresT2()" classname="com.simulatedbank.banking.transfer.application.TransferObservabilityTest" time="0.002" />
+  <testcase name="fallbackJsonRetainsSafeContextAndOmitsProviderExceptionAndRawActor()" classname="com.simulatedbank.banking.transfer.application.TransferObservabilityTest" time="0.001" />
+  <testcase name="c3EmptyAndExceptionBothFallBackAndSuccessfulWriteDoesNot()" classname="com.simulatedbank.banking.transfer.application.TransferObservabilityTest" time="0.001" />
+  <testcase name="registryFailureDoesNotChangeC3Handling()" classname="com.simulatedbank.banking.transfer.application.TransferObservabilityTest" time="0.001" />
+  </testsuite>

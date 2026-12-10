@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.account.adapter.out.AccountPersistencePostgreSqlIntegrationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:39:04.115Z" hostname="MacBook-Pro-3.local" time="0.211">
+  <properties />
+  <testcase name="persistsAesGcmCiphertextHmacBlindIndexAndApprovedDefaults()" classname="com.simulatedbank.banking.account.adapter.out.AccountPersistencePostgreSqlIntegrationTest" time="0.081" />
+  <testcase name="readsByBlindIndexCustomerAndStatusUsingTheApprovedIndexes()" classname="com.simulatedbank.banking.account.adapter.out.AccountPersistencePostgreSqlIntegrationTest" time="0.067" />
+  <testcase name="databaseChecksRejectForgedBalancesAndIncompleteClosedLifecycle()" classname="com.simulatedbank.banking.account.adapter.out.AccountPersistencePostgreSqlIntegrationTest" time="0.023" />
+  <testcase name="closedAccountWithClosedAtIsPersistedAndReadAsClosed()" classname="com.simulatedbank.banking.account.adapter.out.AccountPersistencePostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="rejectsDuplicateBlindIndexAndMissingCustomerForeignKey()" classname="com.simulatedbank.banking.account.adapter.out.AccountPersistencePostgreSqlIntegrationTest" time="0.025" />
+  </testsuite>

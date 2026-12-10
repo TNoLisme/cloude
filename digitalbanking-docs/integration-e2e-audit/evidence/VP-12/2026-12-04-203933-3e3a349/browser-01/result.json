@@ -1,0 +1,56 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-425043ae",
+    "sourceSha": "3e3a3497a37063f2989316f0ce5518ded8520c09",
+    "image": "banking-audit-group00-backend:c1092cc",
+    "jarSha256": "4da420d05c2a232945f8d9849d016296193bee8369ff4b904d573732c3b9c5af",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezoneId": "Asia/Ho_Chi_Minh",
+  "steps": [
+    {
+      "name": "01-initial",
+      "correlationId": "50cff2b6-a5c0-47b6-9200-af572223a414",
+      "body": {
+        "customerId": "1",
+        "currency": "VND",
+        "usageDate": "2026-12-04",
+        "effectivePerTransactionLimit": "20000000.00",
+        "effectiveRemainingDaily": "50000000.00",
+        "items": [
+          {
+            "limitId": "1",
+            "scope": "CUSTOMER",
+            "accountId": null,
+            "perTransactionLimit": "20000000.00",
+            "dailyLimit": "50000000.00",
+            "currency": "VND",
+            "usedToday": "0.00",
+            "remainingDaily": "50000000.00",
+            "effectiveFrom": "2026-12-04T13:41:46.284853Z",
+            "effectiveTo": null,
+            "version": 1
+          }
+        ],
+        "asOf": "2026-12-04T13:43:16.965387061Z"
+      }
+    }
+  ],
+  "status": "FAIL",
+  "phase": "approval",
+  "browser": "152.0.7977.82",
+  "serviceWorker": {
+    "controlled": false,
+    "registrations": 0
+  }
+}

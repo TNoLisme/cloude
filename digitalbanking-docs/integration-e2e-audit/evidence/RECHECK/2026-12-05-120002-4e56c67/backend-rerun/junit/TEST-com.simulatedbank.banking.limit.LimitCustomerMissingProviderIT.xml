@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.LimitCustomerMissingProviderIT" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:29:56.892Z" hostname="MacBook-Pro-3.local" time="0.014" originalXmlSha256="497e0b3f847a8c763c126153a59a9789489a045a75845d00ef6ca4f20ab42122">
+  <testcase name="selectedAccountWithoutProviderFailsClosed()" classname="com.simulatedbank.banking.limit.LimitCustomerMissingProviderIT" time="0.014" />
+  </testsuite>

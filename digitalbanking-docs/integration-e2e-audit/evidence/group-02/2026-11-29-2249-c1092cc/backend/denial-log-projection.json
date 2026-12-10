@@ -1,0 +1,152 @@
+[
+  {
+    "timestamp": "2026-11-29T15:58:35.449Z",
+    "level": "INFO",
+    "logger": "com.simulatedbank.banking.common.context.HttpRequestLog",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "01cb3d8b-7e89-49af-9b94-3e5e92cbb24c",
+    "method": "GET",
+    "route": "/api/v1/accounts/{accountId}",
+    "status": 403,
+    "action": "HTTP_REQUEST",
+    "outcome": "CLIENT_ERROR"
+  },
+  {
+    "timestamp": "2026-11-29T15:58:39.812Z",
+    "level": "WARN",
+    "logger": "com.simulatedbank.banking.common.config.SecurityAuditGapLogger",
+    "event": "SECURITY_AUDIT_GAP",
+    "correlation_id": "1c761c06-edfe-4b5d-8584-ee641c79e9c5",
+    "action": "SECURITY_ACCESS_DENIED",
+    "outcome": "REJECTED"
+  },
+  {
+    "timestamp": "2026-11-29T15:58:39.814Z",
+    "level": "INFO",
+    "logger": "com.simulatedbank.banking.common.context.HttpRequestLog",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "1c761c06-edfe-4b5d-8584-ee641c79e9c5",
+    "method": "GET",
+    "route": "/api/v1/limits",
+    "status": 403,
+    "action": "HTTP_REQUEST",
+    "outcome": "CLIENT_ERROR"
+  },
+  {
+    "timestamp": "2026-11-29T15:58:41.474Z",
+    "level": "INFO",
+    "logger": "com.simulatedbank.banking.common.context.HttpRequestLog",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "7bca1622-9303-40f2-b3be-22b60642b887",
+    "method": "GET",
+    "route": "/api/v1/accounts/{accountId}",
+    "status": 403,
+    "action": "HTTP_REQUEST",
+    "outcome": "CLIENT_ERROR"
+  },
+  {
+    "timestamp": "2026-11-29T15:58:42.452Z",
+    "level": "INFO",
+    "logger": "com.simulatedbank.banking.common.context.HttpRequestLog",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "8b4a78ca-6722-47c8-bff8-3d99c9d1a5f8",
+    "method": "GET",
+    "route": "/api/v1/transactions/{reference}",
+    "status": 403,
+    "action": "HTTP_REQUEST",
+    "outcome": "CLIENT_ERROR"
+  },
+  {
+    "timestamp": "2026-11-29T15:58:42.564Z",
+    "level": "INFO",
+    "logger": "com.simulatedbank.banking.common.context.HttpRequestLog",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "0f816316-9b06-4d1c-af6b-aacab3235b16",
+    "method": "GET",
+    "route": "/api/v1/transfers/{reference}",
+    "status": 403,
+    "action": "HTTP_REQUEST",
+    "outcome": "CLIENT_ERROR"
+  },
+  {
+    "timestamp": "2026-11-29T15:58:42.594Z",
+    "level": "INFO",
+    "logger": "com.simulatedbank.banking.common.context.HttpRequestLog",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "27f974e5-f4ef-48c4-8913-ec0a3875b4dc",
+    "method": "GET",
+    "route": "/api/v1/transactions",
+    "status": 403,
+    "action": "HTTP_REQUEST",
+    "outcome": "CLIENT_ERROR"
+  },
+  {
+    "timestamp": "2026-11-29T16:01:56.436Z",
+    "level": "INFO",
+    "logger": "com.simulatedbank.banking.common.context.HttpRequestLog",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "9fe93506-e296-421b-8971-086bc285b7ea",
+    "method": "GET",
+    "route": "/api/v1/accounts/{accountId}",
+    "status": 403,
+    "action": "HTTP_REQUEST",
+    "outcome": "CLIENT_ERROR"
+  },
+  {
+    "timestamp": "2026-11-29T16:01:56.450Z",
+    "level": "INFO",
+    "logger": "com.simulatedbank.banking.common.context.HttpRequestLog",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "9c496be1-8ded-4448-829d-2b84c729d3c6",
+    "method": "GET",
+    "route": "/api/v1/accounts/{accountId}",
+    "status": 404,
+    "action": "HTTP_REQUEST",
+    "outcome": "CLIENT_ERROR"
+  },
+  {
+    "timestamp": "2026-11-29T16:01:56.461Z",
+    "level": "WARN",
+    "logger": "com.simulatedbank.banking.common.config.SecurityAuditGapLogger",
+    "event": "SECURITY_AUDIT_GAP",
+    "correlation_id": "d7dce44e-408d-41eb-b417-458ab8300cba",
+    "action": "SECURITY_ACCESS_DENIED",
+    "outcome": "REJECTED"
+  },
+  {
+    "timestamp": "2026-11-29T16:01:56.462Z",
+    "level": "INFO",
+    "logger": "com.simulatedbank.banking.common.context.HttpRequestLog",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "d7dce44e-408d-41eb-b417-458ab8300cba",
+    "method": "GET",
+    "route": "/api/v1/limits",
+    "status": 403,
+    "action": "HTTP_REQUEST",
+    "outcome": "CLIENT_ERROR"
+  },
+  {
+    "timestamp": "2026-11-29T16:01:56.473Z",
+    "level": "INFO",
+    "logger": "com.simulatedbank.banking.common.context.HttpRequestLog",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "a25510be-68b8-432f-9435-fb613db183a9",
+    "method": "GET",
+    "route": "/api/v1/limits",
+    "status": 404,
+    "action": "HTTP_REQUEST",
+    "outcome": "CLIENT_ERROR"
+  },
+  {
+    "timestamp": "2026-11-29T16:01:56.483Z",
+    "level": "INFO",
+    "logger": "com.simulatedbank.banking.common.context.HttpRequestLog",
+    "event": "HTTP_REQUEST_COMPLETED",
+    "correlation_id": "0fbac87c-f3b7-4802-b0ce-dcd4cce3ded3",
+    "method": "GET",
+    "route": "/api/v1/transactions/{reference}",
+    "status": 404,
+    "action": "HTTP_REQUEST",
+    "outcome": "CLIENT_ERROR"
+  }
+]

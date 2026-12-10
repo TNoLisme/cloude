@@ -1,0 +1,1 @@
+{"timestamp": "2026-12-05T08:00:48.767Z", "correlation_id": "ce12e08d-bad9-4e96-ba10-092f28887549", "request_id": "fbca31fb-c340-4273-9e31-a6e27483d188", "event": "HTTP_REQUEST_COMPLETED", "route": "/actuator/health", "status": 200, "action": "HTTP_REQUEST", "outcome": "SUCCESS"}

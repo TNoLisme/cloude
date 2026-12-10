@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
@@ -31,9 +31,17 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.web.bind.annotation.*;
 
 @SpringBootTest(properties = {
-        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,"
-                + "org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration,"
-                + "org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration"
+        "app.identity.enabled=false",
+        "app.customer.enabled=false",
+        "app.account.enabled=false",
+        "app.admin.enabled=false",
+        "app.audit.enabled=false",
+        "app.limit.enabled=false",
+        "app.fraud.enabled=false",
+        "app.notification.enabled=false",
+        "spring.autoconfigure.exclude=org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration,"
+                + "org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration,"
+                + "org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration"
 })
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
@@ -232,6 +240,8 @@ class HttpSecurityTest {
     static void assertHeaders(MvcResult result) {
         assertThat(result.getResponse().getHeader("Cache-Control")).isEqualTo("no-store");
         assertThat(result.getResponse().getHeader("Pragma")).isEqualTo("no-cache");
+        assertThat(result.getResponse().getHeader("Expires")).isEqualTo("0");
+        assertThat(result.getResponse().getHeader("X-Request-ID")).matches("[0-9a-f-]{36}");
         assertThat(result.getResponse().getHeader("X-Content-Type-Options")).isEqualTo("nosniff");
         assertThat(result.getResponse().getHeader("X-Frame-Options")).isEqualTo("DENY");
         assertThat(result.getResponse().getHeader("Referrer-Policy")).isEqualTo("no-referrer");

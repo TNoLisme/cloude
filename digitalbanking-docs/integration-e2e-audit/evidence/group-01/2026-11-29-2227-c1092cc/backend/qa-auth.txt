@@ -1,0 +1,19 @@
+BEGIN
+  username  | status | failed_attempt_count | temporary_lock_active 
+------------+--------+----------------------+-----------------------
+ qa-checker | LOCKED |                    5 | t
+(1 row)
+
+  username   |  status  |     purpose      | attempt_count | resend_count | consumed 
+-------------+----------+------------------+---------------+--------------+----------
+ qa-admin    | LOCKED   | LOGIN_NEW_DEVICE |             5 |            0 | f
+ qa-auditor  | VERIFIED | LOGIN_NEW_DEVICE |             2 |            3 | t
+ qa-receiver | VERIFIED | LOGIN_NEW_DEVICE |             2 |            0 | t
+(3 rows)
+
+        action         | outcome | count 
+-----------------------+---------+-------
+ AUTH_CHALLENGE_RESENT | SUCCESS |     3
+(1 row)
+
+COMMIT

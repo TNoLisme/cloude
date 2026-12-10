@@ -1,0 +1,528 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "test",
+    "--tests",
+    "*AccountStatusLifecyclePostgreSqlIntegrationTest",
+    "--tests",
+    "*IdentityV2MigrationPostgreSqlIntegrationTest",
+    "--tests",
+    "*AdminOpenApiContractTest",
+    "--tests",
+    "*ApprovalRequestTest",
+    "--tests",
+    "*ApprovalDomainModelTest",
+    "--tests",
+    "*ModuleBoundaryArchTest",
+    "--offline",
+    "--console=plain"
+  ],
+  "startedAtUtc": "2026-12-05T10:59:25.991338+00:00",
+  "elapsedSeconds": 50.999,
+  "exitCode": 0,
+  "sourceBase": "7e0c94d1a18563badf6a727dd347ced8a532457f",
+  "treeState": "dirty; this is an intermediate gate, not a release commit",
+  "rawLogSha256": "a47c677403b56301dd579414bd52ab2e52833af24f6bc75af24a2c235fe5a723",
+  "counts": {
+    "Pass": 70,
+    "Fail": 0,
+    "Skipped": 0
+  },
+  "total": 70,
+  "suites": 7,
+  "cases": [
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest",
+      "name": "requestSchemasMatchTheControllerDtosAndDomainEnums()",
+      "seconds": 0.013,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest",
+      "name": "documentedAdminOperationsMatchTheImplementedControllersExactly()",
+      "seconds": 0.01,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest",
+      "name": "documentEnvelopeAndPathParametersMatchEveryAdminOperation()",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest",
+      "name": "documentedStatusSetsMatchTheApprovedContract()",
+      "seconds": 0.006,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest",
+      "name": "everyDocumentedReferenceResolvesToACompleteComponent()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest",
+      "name": "adminOperationsRequireAuthenticationAndTheDocumentedWriteHeaders()",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest",
+      "name": "onlyLimitAndRoleChangesAreOpenInTheMvp()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest",
+      "name": "reasonAndDecisionNoteAreOptionalButBoundedAndControlCharacterFree()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest",
+      "name": "roleOperationsRequireTheMatchingConditionalField()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest",
+      "name": "terminalApprovalRejectsApproveRejectAndCancel()",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest",
+      "name": "unsupportedNonTerminalTransitionUsesInvalidStateCode()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest",
+      "name": "limitMoneyAcceptsTheNumericBoundaryAndRejectsOverflow()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest",
+      "name": "enumValuesAreExactAndUnknownValuesFail()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest",
+      "name": "everyTerminalStatusRejectsEveryFurtherTransition()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest",
+      "name": "limitCurrencyDefaultsToVndAndRejectsAnythingElse()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest",
+      "name": "roleTargetAndLimitScopeAreDerivedFromTheTypedPayload()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest",
+      "name": "makerCannotTargetSelfAndCheckerCannotBeTheRoleTarget()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest",
+      "name": "pendingAllowsOnlyTheApprovedMvpTransitions()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "proposesRoleChangeCapturedWithProviderVersion()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "roleOperationControlsConditionalFields()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "unsupportedCurrencyAndInvalidIdentifierAreRejected()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "approveAppliesTheChangeAndRecordsChecker()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "makerCannotTargetSelfForRoleEscalation()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "restoreRejectsRowsThatViolateTimestampAndActorInvariants()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "limitMoneyMustBePositiveWithAtMostTwoNonZeroDecimals()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "moneyIsNormalizedToTwoDecimals()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "retentionTypesRemainSchemaReservedAndUnsupported()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "roleTargetCannotBeMakerOrChecker()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "correlationAndReasonAreBounded()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "cancelIsOnlyAllowedWhilePending()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "checkerMustDifferFromMakerForAllRequestTypes()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "accountScopedLimitTargetsTheAccount()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "rejectDoesNotApplyAndCannotBeRepeated()",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "perTransactionLimitCannotExceedDailyLimit()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.domain.ApprovalRequestTest",
+      "name": "proposesCustomerLimitAsPending()",
+      "seconds": 0.0,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "applicationMustNotDependOnOutboundAdapters",
+      "seconds": 2.788,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "domainMustRemainFrameworkFree",
+      "seconds": 0.009,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "name": "externalModulesMustNotImportAuditInternals",
+      "seconds": 0.226,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "commonMustNotDependOnBusinessModules",
+      "seconds": 0.042,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "domainMustRemainFrameworkFree",
+      "seconds": 0.005,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+      "seconds": 0.005,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "modulesMustBeFreeOfCycles",
+      "seconds": 0.336,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerApiMustNotExposeEntitiesOrInternals",
+      "seconds": 0.001,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.088,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerMustNotReachCrossModuleInternals",
+      "seconds": 0.011,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountApiMustDependOnJdkOrCommonOnly",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.08,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+      "seconds": 0.015,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "customerApiMustNotCarryTextualPiiFields",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+      "seconds": 0.01,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminInternalsMustNotBeConsumedByOtherModules",
+      "seconds": 0.065,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+      "seconds": 0.002,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest",
+      "name": "staleAndAbaSnapshotsCannotApply()",
+      "seconds": 4.392,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest",
+      "name": "auditFailureRollsBackProofApprovalStatusAndIdempotencyThenSameProofRetries()",
+      "seconds": 1.228,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest",
+      "name": "independentCheckerAppliesLockUnlockCloseWithExactlyOneC2PerChange()",
+      "seconds": 3.126,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest",
+      "name": "noOpAndFundedCloseRejectedButFundedLockPreservesMoney()",
+      "seconds": 2.13,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest",
+      "name": "rejectionAndMakerCheckerRoleCsrfBoundaries()",
+      "seconds": 1.245,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.AccountStatusLifecyclePostgreSqlIntegrationTest",
+      "name": "balanceChangeWhileDecisionWaitsOnSameMoneyRowPreventsClosure()",
+      "seconds": 1.064,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest",
+      "name": "appUserDeleteIsRestrictedWhenSessionExists()",
+      "seconds": 0.02,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest",
+      "name": "sessionStatusEnumExcludesRevokedAndChallengeExcludesConsumed()",
+      "seconds": 0.01,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest",
+      "name": "appUserUsernameIsUnique()",
+      "seconds": 0.008,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest",
+      "name": "flywayAppliesV2AndAllIdentityRbacTablesExist()",
+      "seconds": 0.018,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest",
+      "name": "activeStepUpChallengeIsUniquePerIdempotencyKeyAndRequestHash()",
+      "seconds": 0.014,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest",
+      "name": "otpChallengeRequiresHashAndChannel()",
+      "seconds": 0.009,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.migration.IdentityV2MigrationPostgreSqlIntegrationTest",
+      "name": "rbacSeedMatchesAppendixA2()",
+      "seconds": 0.013,
+      "status": "Pass",
+      "failureTypes": []
+    }
+  ]
+}

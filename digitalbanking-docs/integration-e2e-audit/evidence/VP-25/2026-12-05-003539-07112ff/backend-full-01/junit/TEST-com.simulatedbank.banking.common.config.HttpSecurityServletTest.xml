@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.HttpSecurityServletTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:39:22.418Z" hostname="MacBook-Pro-3.local" time="0.029" originalXmlSha256="5aa322f07a30bb25566616d73abecea2a175d6e70ae396bd16b5e065c480bc42">
+  <testcase name="realChunkedBodiesRespect65536ByteBoundaryWithoutContentLength()" classname="com.simulatedbank.banking.common.config.HttpSecurityServletTest" time="0.016" />
+  <testcase name="noIdentityAdapterFailsClosedAndSecurityFiltersAreNotDoubleRegistered()" classname="com.simulatedbank.banking.common.config.HttpSecurityServletTest" time="0.013" />
+  </testsuite>

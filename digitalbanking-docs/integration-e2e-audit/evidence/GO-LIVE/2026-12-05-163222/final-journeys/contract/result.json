@@ -1,0 +1,1263 @@
+{
+  "mode": "after",
+  "runtime": {
+    "project": "banking-qa-vp03-e8cb8bea",
+    "sourceSha": "f06c50ae510aad124726a3ae4a17a073dea84f38",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true,
+    "trustedDevices": false
+  },
+  "status": "PASS",
+  "http": [
+    {
+      "label": "OTP resend cooldown",
+      "status": 429,
+      "code": "RATE_LIMITED",
+      "traceHeaders": [
+        "336981da-928a-405e-9fdd-11184ffc1e78"
+      ],
+      "bodyTrace": "336981da-928a-405e-9fdd-11184ffc1e78",
+      "requestId": "a469e0d5-1428-49e1-a56f-5547a6647719",
+      "retryAfter": "60",
+      "logTrace": "336981da-928a-405e-9fdd-11184ffc1e78"
+    },
+    {
+      "label": "limits customer account",
+      "status": 200,
+      "traceHeaders": [
+        "897e4a68-97c1-428c-8f4b-66d5d2d57b24"
+      ],
+      "requestId": "ce2b75d0-9f26-47bf-8890-ad5ccf06c5a3",
+      "logTrace": "897e4a68-97c1-428c-8f4b-66d5d2d57b24"
+    },
+    {
+      "label": "limits other account",
+      "status": 403,
+      "code": "AUTH_FORBIDDEN",
+      "traceHeaders": [
+        "8e813b3d-8a87-4930-9fe7-0153acb0b358"
+      ],
+      "bodyTrace": "8e813b3d-8a87-4930-9fe7-0153acb0b358",
+      "requestId": "b2c69783-71cf-4dcf-b4cb-aad9e5e3360b",
+      "logTrace": "8e813b3d-8a87-4930-9fe7-0153acb0b358"
+    },
+    {
+      "label": "limits nonexistent account",
+      "status": 404,
+      "code": "ACCOUNT_NOT_FOUND",
+      "traceHeaders": [
+        "13b9ebf1-d5e7-4633-ab22-361d596fc5ba"
+      ],
+      "bodyTrace": "13b9ebf1-d5e7-4633-ab22-361d596fc5ba",
+      "requestId": "68b0f873-4854-42a8-a858-33c630c7eb9d",
+      "logTrace": "13b9ebf1-d5e7-4633-ab22-361d596fc5ba"
+    },
+    {
+      "label": "account nonexistent",
+      "status": 404,
+      "code": "ACCOUNT_NOT_FOUND",
+      "traceHeaders": [
+        "26040eee-66c8-40db-9f3c-d372bb2ea879"
+      ],
+      "bodyTrace": "26040eee-66c8-40db-9f3c-d372bb2ea879",
+      "requestId": "e3167868-b2f2-44ff-8db9-03ade98a81a5",
+      "logTrace": "26040eee-66c8-40db-9f3c-d372bb2ea879"
+    },
+    {
+      "label": "security chain denies audit",
+      "status": 403,
+      "code": "AUTH_FORBIDDEN",
+      "traceHeaders": [
+        "2fd78bd8-e0df-4f70-b337-0b0ba3c7d4f1"
+      ],
+      "bodyTrace": "2fd78bd8-e0df-4f70-b337-0b0ba3c7d4f1",
+      "requestId": "7294a123-d53b-47e8-a6a1-2b07541dd5e7",
+      "logTrace": "2fd78bd8-e0df-4f70-b337-0b0ba3c7d4f1"
+    },
+    {
+      "label": "invalid account ID",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "traceHeaders": [
+        "3e72ee1e-aa0e-407d-844a-506279aca261"
+      ],
+      "bodyTrace": "3e72ee1e-aa0e-407d-844a-506279aca261",
+      "requestId": "11f39fe4-994e-4441-8f6a-2e57aa0950ca",
+      "logTrace": "3e72ee1e-aa0e-407d-844a-506279aca261"
+    },
+    {
+      "label": "no session",
+      "status": 401,
+      "code": "AUTH_SESSION_EXPIRED",
+      "traceHeaders": [
+        "9120c624-8b18-4137-9710-4da88439552b"
+      ],
+      "bodyTrace": "9120c624-8b18-4137-9710-4da88439552b",
+      "requestId": "c5bd4a80-7499-4b62-9092-4de2f95efca0",
+      "logTrace": "9120c624-8b18-4137-9710-4da88439552b"
+    },
+    {
+      "label": "transfer original",
+      "status": 201,
+      "traceHeaders": [
+        "c49783c0-e659-4370-8253-da2a0b305db5"
+      ],
+      "bodyTrace": "c49783c0-e659-4370-8253-da2a0b305db5",
+      "requestId": "d8803882-c23e-432e-86be-cee6b5c2da33",
+      "logTrace": "c49783c0-e659-4370-8253-da2a0b305db5"
+    },
+    {
+      "label": "transfer replay",
+      "status": 201,
+      "traceHeaders": [
+        "80480a9f-a0d0-454f-bcdc-2e58f06cf355"
+      ],
+      "bodyTrace": "c49783c0-e659-4370-8253-da2a0b305db5",
+      "requestId": "9cf890b8-aacd-4d54-b2ca-8954b1b89551",
+      "replayed": "true",
+      "logTrace": "80480a9f-a0d0-454f-bcdc-2e58f06cf355"
+    },
+    {
+      "label": "audit CSV attachment",
+      "status": 200,
+      "traceHeaders": [
+        "8dda16d2-481c-4e38-937e-781e14780991"
+      ],
+      "requestId": "4baaaefd-2c22-405f-b485-204e45633b5f",
+      "logTrace": "8dda16d2-481c-4e38-937e-781e14780991"
+    }
+  ],
+  "contractSha256": "c3317628621a9ff3dd3eaa5be1562becf41e44c507ca17b923f7fc7eead659a3",
+  "generated": {
+    "version": "v0",
+    "diff": {
+      "routeCount": 50,
+      "expected": 50,
+      "missing": [],
+      "extra": [],
+      "pathParameters": [
+        {
+          "expected": "POST /api/v1/admin/limits/{id}/approve",
+          "actual": "POST /api/v1/admin/limits/{approvalId}/approve"
+        },
+        {
+          "expected": "POST /api/v1/admin/roles/{id}/approve",
+          "actual": "POST /api/v1/admin/roles/{approvalId}/approve"
+        },
+        {
+          "expected": "POST /api/v1/admin/customers/{customerId}/activate",
+          "actual": "POST /api/v1/admin/customers/{id}/activate"
+        }
+      ],
+      "operationIds": [
+        {
+          "route": "POST /api/v1/auth/login",
+          "declared": "login",
+          "generated": "login_1"
+        },
+        {
+          "route": "POST /api/v1/auth/passcode",
+          "declared": "loginPasscode",
+          "generated": "login"
+        },
+        {
+          "route": "POST /api/v1/auth/fido/verify",
+          "declared": "loginFido",
+          "generated": "verify_1"
+        },
+        {
+          "route": "POST /api/v1/auth/otp/verify",
+          "declared": "verifyOtp",
+          "generated": "verifyLogin"
+        },
+        {
+          "route": "POST /api/v1/auth/step-up/verify",
+          "declared": "verifyStepUp",
+          "generated": "verify"
+        },
+        {
+          "route": "GET /api/v1/auth/session",
+          "declared": "getSession",
+          "generated": "session"
+        },
+        {
+          "route": "POST /api/v1/auth/challenges/{challengeId}/resend",
+          "declared": "resendChallenge",
+          "generated": "resend"
+        },
+        {
+          "route": "GET /api/v1/customers/me",
+          "declared": "getMyProfile",
+          "generated": "me"
+        },
+        {
+          "route": "GET /api/v1/accounts",
+          "declared": "listAccounts",
+          "generated": "list_5"
+        },
+        {
+          "route": "GET /api/v1/accounts/{accountId}",
+          "declared": "getAccount",
+          "generated": "detail_2"
+        },
+        {
+          "route": "GET /api/v1/admin/customers/{customerId}",
+          "declared": "getAdminCustomer",
+          "generated": "detail"
+        },
+        {
+          "route": "GET /api/v1/admin/customers/{customerId}/accounts",
+          "declared": "getAdminCustomerAccounts",
+          "generated": "list_3"
+        },
+        {
+          "route": "POST /api/v1/transfer-recipients/resolve",
+          "declared": "resolveTransferRecipient",
+          "generated": "resolve"
+        },
+        {
+          "route": "POST /api/v1/transfers",
+          "declared": "createTransfer",
+          "generated": "create"
+        },
+        {
+          "route": "GET /api/v1/transfers/{reference}",
+          "declared": "getTransfer",
+          "generated": "get"
+        },
+        {
+          "route": "GET /api/v1/transactions",
+          "declared": "listTransactions",
+          "generated": "list"
+        },
+        {
+          "route": "GET /api/v1/transactions/{reference}",
+          "declared": "getTransaction",
+          "generated": "get_1"
+        },
+        {
+          "route": "POST /api/v1/admin/limits",
+          "declared": "createLimitChange",
+          "generated": "create_2"
+        },
+        {
+          "route": "POST /api/v1/admin/limits/{id}/approve",
+          "declared": "approveLimitChange",
+          "generated": "decide_2"
+        },
+        {
+          "route": "GET /api/v1/audit",
+          "declared": "searchAudit",
+          "generated": "search"
+        },
+        {
+          "route": "GET /api/v1/audit/export",
+          "declared": "exportAudit",
+          "generated": "export"
+        },
+        {
+          "route": "GET /api/v1/audit/{auditId}",
+          "declared": "getAuditRecord",
+          "generated": "get_2"
+        },
+        {
+          "route": "GET /api/v1/fraud-flags",
+          "declared": "listFraudFlags",
+          "generated": "list_1"
+        },
+        {
+          "route": "POST /api/v1/fraud-flags/{id}/review",
+          "declared": "reviewFraudFlag",
+          "generated": "review"
+        },
+        {
+          "route": "POST /api/v1/admin/roles",
+          "declared": "createRoleChange",
+          "generated": "create_1"
+        },
+        {
+          "route": "POST /api/v1/admin/roles/{id}/approve",
+          "declared": "approveRoleChange",
+          "generated": "decide"
+        },
+        {
+          "route": "GET /api/v1/admin/approvals",
+          "declared": "listApprovals",
+          "generated": "list_4"
+        },
+        {
+          "route": "GET /api/v1/admin/approvals/{approvalId}",
+          "declared": "getApproval",
+          "generated": "detail_1"
+        },
+        {
+          "route": "GET /api/v1/health",
+          "declared": "getHealth",
+          "generated": "health"
+        },
+        {
+          "route": "GET /api/v1/auth/capabilities",
+          "declared": "getAuthCapabilities",
+          "generated": "capabilities"
+        },
+        {
+          "route": "GET /api/v1/auth/devices",
+          "declared": "listOwnDevices",
+          "generated": "devices"
+        },
+        {
+          "route": "POST /api/v1/auth/devices/registration/options",
+          "declared": "beginDeviceRegistration",
+          "generated": "begin"
+        },
+        {
+          "route": "POST /api/v1/auth/devices/registration/verify",
+          "declared": "completeDeviceRegistration",
+          "generated": "finish"
+        },
+        {
+          "route": "POST /api/v1/auth/devices/{ref}/revoke",
+          "declared": "revokeOwnDevice",
+          "generated": "revoke"
+        },
+        {
+          "route": "POST /api/v1/auth/passcode/verify",
+          "declared": "verifyNativePinCredential",
+          "generated": "verify_2"
+        },
+        {
+          "route": "POST /api/v1/admin/customers/{customerId}/activate",
+          "declared": "activateCustomer",
+          "generated": "activate"
+        },
+        {
+          "route": "POST /api/v1/admin/limits/default-backfill",
+          "declared": "backfillDefaultLimits",
+          "generated": "apply"
+        },
+        {
+          "route": "POST /api/v1/admin/accounts/{accountId}/status",
+          "declared": "proposeAccountStatus",
+          "generated": "propose_1"
+        },
+        {
+          "route": "POST /api/v1/admin/account-status/{id}/approve",
+          "declared": "decideAccountStatus",
+          "generated": "decide_3"
+        },
+        {
+          "route": "GET /api/v1/admin/retention/holds",
+          "declared": "listLegalHolds",
+          "generated": "holds"
+        },
+        {
+          "route": "POST /api/v1/admin/retention/holds",
+          "declared": "proposeLegalHold",
+          "generated": "propose"
+        },
+        {
+          "route": "POST /api/v1/admin/retention/holds/{id}/approve",
+          "declared": "decideLegalHold",
+          "generated": "decide_1"
+        },
+        {
+          "route": "GET /api/v1/admin/retention/policy",
+          "declared": "getRetentionPolicy",
+          "generated": "policy"
+        },
+        {
+          "route": "POST /api/v1/admin/retention/archive",
+          "declared": "archiveAuditPrefix",
+          "generated": "archive"
+        },
+        {
+          "route": "POST /api/v1/admin/retention/archives/{id}/verify",
+          "declared": "verifyAuditArchive",
+          "generated": "verify_3"
+        },
+        {
+          "route": "GET /api/v1/admin/users",
+          "declared": "listStaffDirectory",
+          "generated": "list_2"
+        },
+        {
+          "route": "GET /api/v1/customers/me/national-id",
+          "declared": "getMyNationalId",
+          "generated": "read"
+        },
+        {
+          "route": "POST /api/v1/customers/me/national-id",
+          "declared": "replaceMyNationalId",
+          "generated": "replace"
+        }
+      ],
+      "responses": [
+        {
+          "route": "POST /api/v1/auth/login",
+          "declared": [
+            "200",
+            "202",
+            "400",
+            "401",
+            "403",
+            "423",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/auth/passcode",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "423",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/auth/fido/verify",
+          "declared": [
+            "200",
+            "202",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "410",
+            "423",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/auth/otp/verify",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "410",
+            "423",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/auth/step-up/verify",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "410",
+            "423",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/auth/logout",
+          "declared": [
+            "204",
+            "400",
+            "401",
+            "403",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/auth/session",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/auth/challenges/{challengeId}/resend",
+          "declared": [
+            "202",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "410",
+            "423",
+            "429",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/customers/me",
+          "declared": [
+            "200",
+            "401",
+            "403",
+            "404",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/accounts",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/accounts/{accountId}",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/admin/customers/{customerId}",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/admin/customers/{customerId}/accounts",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/transfer-recipients/resolve",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "413",
+            "415",
+            "422",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/transfers",
+          "declared": [
+            "201",
+            "202",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "410",
+            "422",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/transfers/{reference}",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/transactions",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/transactions/{reference}",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/limits",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/admin/limits",
+          "declared": [
+            "201",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "422",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/admin/limits/{id}/approve",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "422",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/audit",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/audit/export",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "413",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/audit/{auditId}",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/fraud-flags",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/fraud-flags/{id}/review",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/admin/roles",
+          "declared": [
+            "201",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/admin/roles/{id}/approve",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/admin/approvals",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/admin/approvals/{approvalId}",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/health",
+          "declared": [
+            "200",
+            "401",
+            "403",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/auth/capabilities",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/auth/devices",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/auth/devices/registration/options",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/auth/devices/registration/verify",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/auth/devices/{ref}/revoke",
+          "declared": [
+            "204",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/auth/passcode/verify",
+          "declared": [
+            "200",
+            "202",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "410",
+            "423",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/admin/customers/{customerId}/activate",
+          "declared": [
+            "204",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/admin/limits/default-backfill",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/admin/accounts/{accountId}/status",
+          "declared": [
+            "201",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/admin/account-status/{id}/approve",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/admin/retention/holds",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/admin/retention/holds",
+          "declared": [
+            "201",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/admin/retention/holds/{id}/approve",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/admin/retention/policy",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/admin/retention/archive",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/admin/retention/archives/{id}/verify",
+          "declared": [
+            "204",
+            "400",
+            "401",
+            "403",
+            "404",
+            "409",
+            "428",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/admin/users",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "GET /api/v1/customers/me/national-id",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        },
+        {
+          "route": "POST /api/v1/customers/me/national-id",
+          "declared": [
+            "200",
+            "400",
+            "401",
+            "403",
+            "404",
+            "429",
+            "500",
+            "503"
+          ],
+          "generated": [
+            "200"
+          ]
+        }
+      ]
+    }
+  },
+  "published": {
+    "version": "1.4.0",
+    "openapi": "3.1.0",
+    "diff": {
+      "routeCount": 50,
+      "expected": 50,
+      "missing": [],
+      "extra": [],
+      "pathParameters": [],
+      "operationIds": [],
+      "responses": []
+    },
+    "yamlSha256": "c3317628621a9ff3dd3eaa5be1562becf41e44c507ca17b923f7fc7eead659a3",
+    "swaggerUrl": "/v3/api-docs",
+    "defaultServer": "/api/v1"
+  },
+  "auditExport": {
+    "contentType": "text/csv;charset=utf-8",
+    "attachment": "attachment; filename=\"audit-7e9cb617-5a72-4046-9b0a-289c015566fb.csv\"",
+    "sha256": "bf6e6b3f607fdff27b84c3dadbdbae94e18c4cba77339251d9c78f174613ce6f"
+  }
+}

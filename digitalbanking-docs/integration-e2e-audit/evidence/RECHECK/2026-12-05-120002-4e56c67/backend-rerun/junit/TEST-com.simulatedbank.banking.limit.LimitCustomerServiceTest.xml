@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.LimitCustomerServiceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:29:57.191Z" hostname="MacBook-Pro-3.local" time="0.375" originalXmlSha256="dc5af33dcfe2582e4fe2a7fef7eb6755e28c9c28b20efdc1688a0d89b347f13b">
+  <testcase name="missingAccountProviderFailsClosedBeforeReadingLimits()" classname="com.simulatedbank.banking.limit.LimitCustomerServiceTest" time="0.271" />
+  <testcase name="businessDateChangesAtConfiguredMidnight()" classname="com.simulatedbank.banking.limit.LimitCustomerServiceTest" time="0.003" />
+  <testcase name="auditFailureRecordsGapWithoutOverridingDenial()" classname="com.simulatedbank.banking.limit.LimitCustomerServiceTest" time="0.099" />
+  <testcase name="wrongProviderProjectionCannotBypassAccountOwnership()" classname="com.simulatedbank.banking.limit.LimitCustomerServiceTest" time="0.0" />
+  <testcase name="reportToAuditProviderCarriesAccountScopeWithoutFabricatingApproval()" classname="com.simulatedbank.banking.limit.LimitCustomerServiceTest" time="0.001" />
+  </testsuite>

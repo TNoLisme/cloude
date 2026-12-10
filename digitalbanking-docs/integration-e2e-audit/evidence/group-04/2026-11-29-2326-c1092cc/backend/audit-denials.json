@@ -1,0 +1,472 @@
+[
+  {
+    "source": "HTTP QA",
+    "actor": "qa-auditor",
+    "phase": "AUDITOR-after-staff",
+    "method": "GET",
+    "path": "/api/v1/admin/customers/1",
+    "status": 403,
+    "correlationId": "6d909fb0-fd0b-4dc0-8d0e-cdcbf137ffa8",
+    "backend": {
+      "timestamp": "2026-11-29T16:32:31.892Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "route": "UNMATCHED",
+      "status": 403,
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST",
+      "entity_type": null,
+      "entity_id": null,
+      "outcome": "CLIENT_ERROR",
+      "request_id": "95548c1c-b22c-4f83-9163-b04e1df4b223"
+    },
+    "dbC3": {
+      "correlation_id": "6d909fb0-fd0b-4dc0-8d0e-cdcbf137ffa8",
+      "action": "SECURITY_ACCESS_DENIED",
+      "entity_type": "CUSTOMER",
+      "entity_id": "1",
+      "outcome": "REJECTED",
+      "actor_role": "AUDITOR"
+    },
+    "securityLog": [
+      {
+        "timestamp": "2026-11-29T16:32:31.883Z",
+        "event": "SECURITY_AUDIT",
+        "method": null,
+        "route": null,
+        "status": null,
+        "error_code": null,
+        "action": "SECURITY_ACCESS_DENIED",
+        "entity_type": "CUSTOMER",
+        "entity_id": "1",
+        "outcome": "REJECTED",
+        "request_id": "95548c1c-b22c-4f83-9163-b04e1df4b223"
+      }
+    ]
+  },
+  {
+    "source": "HTTP QA",
+    "actor": "qa-auditor",
+    "phase": "AUDITOR-after-staff",
+    "method": "GET",
+    "path": "/api/v1/admin/approvals",
+    "status": 403,
+    "correlationId": "5f7dcc3c-099c-4ff4-aa0a-d4b58215c241",
+    "backend": {
+      "timestamp": "2026-11-29T16:32:32.781Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "route": "UNMATCHED",
+      "status": 403,
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST",
+      "entity_type": null,
+      "entity_id": null,
+      "outcome": "CLIENT_ERROR",
+      "request_id": "1004b89e-c6e5-4d17-aab7-54eb1cd978e1"
+    },
+    "dbC3": null,
+    "securityLog": [
+      {
+        "timestamp": "2026-11-29T16:32:32.780Z",
+        "event": "SECURITY_AUDIT",
+        "method": null,
+        "route": null,
+        "status": null,
+        "error_code": null,
+        "action": "SECURITY_ACCESS_DENIED",
+        "entity_type": "APPROVAL_REQUEST",
+        "entity_id": null,
+        "outcome": "REJECTED",
+        "request_id": "1004b89e-c6e5-4d17-aab7-54eb1cd978e1"
+      }
+    ]
+  },
+  {
+    "source": "HTTP QA",
+    "actor": "qa-auditor",
+    "phase": "AUDITOR-after-staff",
+    "method": "GET",
+    "path": "/api/v1/admin/approvals/2",
+    "status": 403,
+    "correlationId": "efaccffb-372e-44c9-975a-b8d577a388a2",
+    "backend": {
+      "timestamp": "2026-11-29T16:32:32.791Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "route": "UNMATCHED",
+      "status": 403,
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST",
+      "entity_type": null,
+      "entity_id": null,
+      "outcome": "CLIENT_ERROR",
+      "request_id": "8ddd9382-4a6a-4043-9876-2fc26f8633c0"
+    },
+    "dbC3": null,
+    "securityLog": [
+      {
+        "timestamp": "2026-11-29T16:32:32.790Z",
+        "event": "SECURITY_AUDIT",
+        "method": null,
+        "route": null,
+        "status": null,
+        "error_code": null,
+        "action": "SECURITY_ACCESS_DENIED",
+        "entity_type": "APPROVAL_REQUEST",
+        "entity_id": "2",
+        "outcome": "REJECTED",
+        "request_id": "8ddd9382-4a6a-4043-9876-2fc26f8633c0"
+      }
+    ]
+  },
+  {
+    "source": "HTTP QA",
+    "actor": "qa-receiver",
+    "phase": "CUSTOMER-after-Auditor",
+    "method": "GET",
+    "path": "/api/v1/admin/customers/1",
+    "status": 403,
+    "correlationId": "98fa5df4-b0e2-4777-acaa-3a3d380557f0",
+    "backend": {
+      "timestamp": "2026-11-29T16:32:33.991Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "route": "UNMATCHED",
+      "status": 403,
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST",
+      "entity_type": null,
+      "entity_id": null,
+      "outcome": "CLIENT_ERROR",
+      "request_id": "4bc948d3-c6cb-488d-969f-085c30b05e37"
+    },
+    "dbC3": {
+      "correlation_id": "98fa5df4-b0e2-4777-acaa-3a3d380557f0",
+      "action": "SECURITY_ACCESS_DENIED",
+      "entity_type": "CUSTOMER",
+      "entity_id": "1",
+      "outcome": "REJECTED",
+      "actor_role": "CUSTOMER"
+    },
+    "securityLog": [
+      {
+        "timestamp": "2026-11-29T16:32:33.987Z",
+        "event": "SECURITY_AUDIT",
+        "method": null,
+        "route": null,
+        "status": null,
+        "error_code": null,
+        "action": "SECURITY_ACCESS_DENIED",
+        "entity_type": "CUSTOMER",
+        "entity_id": "1",
+        "outcome": "REJECTED",
+        "request_id": "4bc948d3-c6cb-488d-969f-085c30b05e37"
+      }
+    ]
+  },
+  {
+    "source": "HTTP QA",
+    "actor": "qa-receiver",
+    "phase": "CUSTOMER-after-Auditor",
+    "method": "GET",
+    "path": "/api/v1/admin/customers/1/accounts",
+    "status": 403,
+    "correlationId": "12e19078-7ca7-4eb7-889c-11cf153bd1be",
+    "backend": {
+      "timestamp": "2026-11-29T16:32:34.003Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "route": "UNMATCHED",
+      "status": 403,
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST",
+      "entity_type": null,
+      "entity_id": null,
+      "outcome": "CLIENT_ERROR",
+      "request_id": "3b869826-24b6-4faf-bf20-1b6d7182c644"
+    },
+    "dbC3": {
+      "correlation_id": "12e19078-7ca7-4eb7-889c-11cf153bd1be",
+      "action": "SECURITY_ACCESS_DENIED",
+      "entity_type": "CUSTOMER",
+      "entity_id": "1",
+      "outcome": "REJECTED",
+      "actor_role": "CUSTOMER"
+    },
+    "securityLog": [
+      {
+        "timestamp": "2026-11-29T16:32:34Z",
+        "event": "SECURITY_AUDIT",
+        "method": null,
+        "route": null,
+        "status": null,
+        "error_code": null,
+        "action": "SECURITY_ACCESS_DENIED",
+        "entity_type": "ACCOUNT",
+        "entity_id": null,
+        "outcome": "REJECTED",
+        "request_id": "3b869826-24b6-4faf-bf20-1b6d7182c644"
+      }
+    ]
+  },
+  {
+    "source": "HTTP QA",
+    "actor": "qa-receiver",
+    "phase": "CUSTOMER-after-Auditor",
+    "method": "GET",
+    "path": "/api/v1/accounts/1",
+    "status": 403,
+    "correlationId": "f2cce479-2a17-462a-a6fb-d958e96faf9b",
+    "backend": {
+      "timestamp": "2026-11-29T16:32:34.024Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "route": "/api/v1/accounts/{accountId}",
+      "status": 403,
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST",
+      "entity_type": null,
+      "entity_id": null,
+      "outcome": "CLIENT_ERROR",
+      "request_id": "590f037a-52f9-4b80-96cc-fe54c1a06eea"
+    },
+    "dbC3": {
+      "correlation_id": "f2cce479-2a17-462a-a6fb-d958e96faf9b",
+      "action": "SECURITY_ACCESS_DENIED",
+      "entity_type": "ACCOUNT",
+      "entity_id": "1",
+      "outcome": "REJECTED",
+      "actor_role": "CUSTOMER"
+    },
+    "securityLog": [
+      {
+        "timestamp": "2026-11-29T16:32:34.015Z",
+        "event": "SECURITY_AUDIT",
+        "method": null,
+        "route": null,
+        "status": null,
+        "error_code": null,
+        "action": "SECURITY_ACCESS_DENIED",
+        "entity_type": "ACCOUNT",
+        "entity_id": "1",
+        "outcome": "REJECTED",
+        "request_id": "590f037a-52f9-4b80-96cc-fe54c1a06eea"
+      }
+    ]
+  },
+  {
+    "source": "HTTP QA",
+    "actor": "qa-receiver",
+    "phase": "CUSTOMER-after-Auditor",
+    "method": "GET",
+    "path": "/api/v1/transactions?customerId=1",
+    "status": 403,
+    "correlationId": "79008bf9-3eba-4a3d-bafc-d9e7ca3feba6",
+    "backend": {
+      "timestamp": "2026-11-29T16:32:34.040Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "route": "/api/v1/transactions",
+      "status": 403,
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST",
+      "entity_type": null,
+      "entity_id": null,
+      "outcome": "CLIENT_ERROR",
+      "request_id": "f8af07a1-2aa1-401c-99c1-bd265e7c8aa3"
+    },
+    "dbC3": {
+      "correlation_id": "79008bf9-3eba-4a3d-bafc-d9e7ca3feba6",
+      "action": "SECURITY_ACCESS_DENIED",
+      "entity_type": "CUSTOMER",
+      "entity_id": "1",
+      "outcome": "REJECTED",
+      "actor_role": "CUSTOMER"
+    },
+    "securityLog": []
+  },
+  {
+    "source": "HTTP QA",
+    "actor": "qa-receiver",
+    "phase": "CUSTOMER-after-Auditor",
+    "method": "GET",
+    "path": "/api/v1/transactions?accountId=1",
+    "status": 403,
+    "correlationId": "fbc4f1da-cbd7-45ec-8e48-39e96d17a5a4",
+    "backend": {
+      "timestamp": "2026-11-29T16:32:34.058Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "route": "/api/v1/transactions",
+      "status": 403,
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST",
+      "entity_type": null,
+      "entity_id": null,
+      "outcome": "CLIENT_ERROR",
+      "request_id": "55444082-fde8-44ae-9e86-90160e8ec293"
+    },
+    "dbC3": {
+      "correlation_id": "fbc4f1da-cbd7-45ec-8e48-39e96d17a5a4",
+      "action": "SECURITY_ACCESS_DENIED",
+      "entity_type": "ACCOUNT",
+      "entity_id": "1",
+      "outcome": "REJECTED",
+      "actor_role": "CUSTOMER"
+    },
+    "securityLog": [
+      {
+        "timestamp": "2026-11-29T16:32:34.051Z",
+        "event": "SECURITY_AUDIT",
+        "method": null,
+        "route": null,
+        "status": null,
+        "error_code": null,
+        "action": "SECURITY_ACCESS_DENIED",
+        "entity_type": "ACCOUNT",
+        "entity_id": "1",
+        "outcome": "REJECTED",
+        "request_id": "55444082-fde8-44ae-9e86-90160e8ec293"
+      }
+    ]
+  },
+  {
+    "source": "HTTP QA",
+    "actor": "qa-receiver",
+    "phase": "CUSTOMER-after-Auditor",
+    "method": "GET",
+    "path": "/api/v1/transactions/TXN50912543LHU0KO098EQE",
+    "status": 403,
+    "correlationId": "111eee2b-9cb1-4807-a115-f9afa73afcc5",
+    "backend": {
+      "timestamp": "2026-11-29T16:32:34.077Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "route": "/api/v1/transactions/{reference}",
+      "status": 403,
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST",
+      "entity_type": null,
+      "entity_id": null,
+      "outcome": "CLIENT_ERROR",
+      "request_id": "8bf792a6-2ecb-4034-bc86-590355eaa460"
+    },
+    "dbC3": {
+      "correlation_id": "111eee2b-9cb1-4807-a115-f9afa73afcc5",
+      "action": "SECURITY_ACCESS_DENIED",
+      "entity_type": "TRANSFER",
+      "entity_id": "TXN50912543LHU0KO098EQE",
+      "outcome": "REJECTED",
+      "actor_role": "CUSTOMER"
+    },
+    "securityLog": []
+  },
+  {
+    "source": "HTTP QA",
+    "actor": "qa-receiver",
+    "phase": "CUSTOMER-after-Auditor",
+    "method": "GET",
+    "path": "/api/v1/transfers/TXN50912543LHU0KO098EQE",
+    "status": 403,
+    "correlationId": "7c4f4820-1ae2-49f4-aebf-3220e9710638",
+    "backend": {
+      "timestamp": "2026-11-29T16:32:34.097Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "route": "/api/v1/transfers/{reference}",
+      "status": 403,
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST",
+      "entity_type": null,
+      "entity_id": null,
+      "outcome": "CLIENT_ERROR",
+      "request_id": "0e78bb4a-9b1b-4858-8647-075f98801bba"
+    },
+    "dbC3": {
+      "correlation_id": "7c4f4820-1ae2-49f4-aebf-3220e9710638",
+      "action": "SECURITY_ACCESS_DENIED",
+      "entity_type": "TRANSFER",
+      "entity_id": "TXN50912543LHU0KO098EQE",
+      "outcome": "REJECTED",
+      "actor_role": "CUSTOMER"
+    },
+    "securityLog": []
+  },
+  {
+    "source": "HTTP QA",
+    "actor": "qa-receiver",
+    "phase": "CUSTOMER-after-Auditor",
+    "method": "GET",
+    "path": "/api/v1/admin/approvals",
+    "status": 403,
+    "correlationId": "69540061-1e75-449f-9e9f-d32bf2cdfa9b",
+    "backend": {
+      "timestamp": "2026-11-29T16:32:34.108Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "route": "UNMATCHED",
+      "status": 403,
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST",
+      "entity_type": null,
+      "entity_id": null,
+      "outcome": "CLIENT_ERROR",
+      "request_id": "f7147a14-f6d3-4976-99e6-28af82fd0c3a"
+    },
+    "dbC3": null,
+    "securityLog": [
+      {
+        "timestamp": "2026-11-29T16:32:34.107Z",
+        "event": "SECURITY_AUDIT",
+        "method": null,
+        "route": null,
+        "status": null,
+        "error_code": null,
+        "action": "SECURITY_ACCESS_DENIED",
+        "entity_type": "APPROVAL_REQUEST",
+        "entity_id": null,
+        "outcome": "REJECTED",
+        "request_id": "f7147a14-f6d3-4976-99e6-28af82fd0c3a"
+      }
+    ]
+  },
+  {
+    "source": "HTTP QA",
+    "actor": "qa-receiver",
+    "phase": "CUSTOMER-after-Auditor",
+    "method": "GET",
+    "path": "/api/v1/admin/approvals/2",
+    "status": 403,
+    "correlationId": "0661b92f-faf9-4566-92d0-b1aff4e41534",
+    "backend": {
+      "timestamp": "2026-11-29T16:32:34.119Z",
+      "event": "HTTP_REQUEST_COMPLETED",
+      "method": "GET",
+      "route": "UNMATCHED",
+      "status": 403,
+      "error_code": "AUTH_FORBIDDEN",
+      "action": "HTTP_REQUEST",
+      "entity_type": null,
+      "entity_id": null,
+      "outcome": "CLIENT_ERROR",
+      "request_id": "921c9df8-53f2-4b1b-8bc4-a1de6dea5e8a"
+    },
+    "dbC3": null,
+    "securityLog": [
+      {
+        "timestamp": "2026-11-29T16:32:34.119Z",
+        "event": "SECURITY_AUDIT",
+        "method": null,
+        "route": null,
+        "status": null,
+        "error_code": null,
+        "action": "SECURITY_ACCESS_DENIED",
+        "entity_type": "APPROVAL_REQUEST",
+        "entity_id": "2",
+        "outcome": "REJECTED",
+        "request_id": "921c9df8-53f2-4b1b-8bc4-a1de6dea5e8a"
+      }
+    ]
+  }
+]

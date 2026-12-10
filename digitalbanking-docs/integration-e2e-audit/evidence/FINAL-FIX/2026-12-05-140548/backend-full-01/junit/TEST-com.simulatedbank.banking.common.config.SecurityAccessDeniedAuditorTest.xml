@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:04:18.043Z" hostname="MacBook-Pro-3.local" time="0.152" originalXmlSha256="631fda932bd72ac4880e3d2271cbb909b4b85ea8fe7c080a6090144981c2d5d2">
+  <testcase name="writeFailureIsCountedWithoutDroppingTheDenial()" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.14" />
+  <testcase name="adminWriteAuditPublisherFailureKeepsDenialAndRecordsFallback()" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.002" />
+  <testcase name="authenticatedDenialCarriesTrustedPrincipalTargetAndRequestTrace()" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.001" />
+  <testcase name="adminRoleProposalDenialAuditsTheApprovalRequestEntity()" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.002" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.001" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.001" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.001" />
+  <testcase name="adminApproveDenialKeepsTheApprovalIdentifier()" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.001" />
+  <testcase name="customerSelfLimitAndNonAdminResourcesKeepTheirCatalogEntity()" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.0" />
+  <testcase name="anonymousDenialIsNotAuditedAsAnAccessDenial()" classname="com.simulatedbank.banking.common.config.SecurityAccessDeniedAuditorTest" time="0.001" />
+  </testsuite>

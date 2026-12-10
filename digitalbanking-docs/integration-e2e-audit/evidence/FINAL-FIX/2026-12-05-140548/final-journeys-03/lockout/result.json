@@ -1,0 +1,86 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-38d57122",
+    "sourceSha": "af35c5d3deac7036e04ffb38d149b8197a689e1c",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "9b4311d15b30919f82d8bae727696044c0c0213067c352dc15fba903207939f0",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true,
+    "trustedDevices": false
+  },
+  "status": "PASS",
+  "stages": [
+    {
+      "correlation": "15447dad-3eeb-4f1c-beef-0301cdd885ab",
+      "status": 423,
+      "code": "AUTH_ACCOUNT_LOCKED",
+      "lockedUntil": "2026-12-05T09:21:37.598853Z",
+      "actions": [
+        "AUTH_LOGIN_FAILED",
+        "AUTH_ACCOUNT_LOCKED"
+      ],
+      "lockNumber": 1
+    },
+    {
+      "correlation": "3b2f9e7f-b34f-48d7-9552-9f393a973349",
+      "status": 401,
+      "code": "AUTH_INVALID_CREDENTIALS",
+      "lockedUntil": null,
+      "actions": [
+        "AUTH_LOGIN_FAILED"
+      ]
+    },
+    {
+      "correlation": "ccaa5743-046b-4033-a2d6-87fc5f46a341",
+      "status": 423,
+      "code": "AUTH_ACCOUNT_LOCKED",
+      "lockedUntil": "2026-12-05T09:21:38.269820Z",
+      "actions": [
+        "AUTH_LOGIN_FAILED",
+        "AUTH_ACCOUNT_LOCKED"
+      ],
+      "lockNumber": 2
+    },
+    {
+      "correlation": "ddc86c38-b286-4198-bd3b-9ed2db82edcf",
+      "status": 401,
+      "code": "AUTH_INVALID_CREDENTIALS",
+      "lockedUntil": null,
+      "actions": [
+        "AUTH_LOGIN_FAILED"
+      ]
+    },
+    {
+      "correlation": "7cc858fa-233c-45d5-a6af-6ec3857932d1",
+      "status": 423,
+      "code": "AUTH_ACCOUNT_LOCKED",
+      "lockedUntil": null,
+      "actions": [
+        "AUTH_LOGIN_FAILED",
+        "AUTH_ACCOUNT_LOCKED"
+      ],
+      "lockNumber": 3
+    },
+    {
+      "correlation": "d6df2feb-e3c7-4b6e-8aba-3206a10c1f13",
+      "status": 423,
+      "code": "AUTH_ACCOUNT_LOCKED",
+      "lockedUntil": null,
+      "actions": [
+        "AUTH_LOGIN_FAILED"
+      ]
+    }
+  ],
+  "database": {
+    "status": "LOCKED",
+    "newLocks": 3,
+    "sessions": 0,
+    "challenges": 0,
+    "lockExpires": null
+  }
+}

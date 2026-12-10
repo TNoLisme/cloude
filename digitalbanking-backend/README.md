@@ -1,11 +1,11 @@
 # Digital Banking Backend
 
-Spring Boot 3.5.7 (Java 21 LTS) modular monolith foundation for Digital Banking MVP.
+Spring Boot 4.1.3 (Java 21 LTS) modular monolith foundation for Digital Banking MVP.
 
 ## Technology Baseline
 
 - **Runtime & Build:** Java 21 LTS toolchain, Gradle 8.14.3 Kotlin DSL with Version Catalog (`gradle/libs.versions.toml`)
-- **Framework:** Spring Boot `3.5.7` (MVC, Data JPA + Hibernate, Security, Validation, Actuator)
+- **Framework:** Spring Boot `4.1.3` (MVC, Data JPA + Hibernate, Security, Validation, Actuator)
 - **Database & Migration:** PostgreSQL `16-alpine`, Flyway (`validate-on-migrate: true`, `ddl-auto: validate`)
 - **Mapping & Boilerplate:** MapStruct `1.6.3`, Lombok `1.18.36`, `lombok-mapstruct-binding`
 - **API & Observability:** `springdoc-openapi`, Micrometer Prometheus registry
@@ -137,6 +137,8 @@ Common supplies HTTP signals only. Transfer owns transfer success/failure/latenc
 
 ### Common integration quality gate
 
+Canonical full-chain fixtures use `CanonicalMigrationAssertions` to compare every applied version with the current `db/migration` resources and validate checksums. Historical upgrade targets remain explicit. VP-02 includes PostgreSQL regressions rejecting an incomplete V25 database, a modified checksum and an unknown future history row; see the [fixture verification record](../digitalbanking-docs/integration-e2e-audit/evidence/VP-02/2026-12-03-190647-bdee2c9/run.md) for before/after JUnit and exact commands.
+
 Run `./gradlew clean check --offline --console=plain` with Java 21 and Docker available (omit `--offline` when dependencies are not cached). The task runs common regression, PostgreSQL integration and ArchUnit; it does not certify business flows that have no implementation.
 
 `PostgreSqlErrorPipelineIntegrationTest` exercises real PostgreSQL 16 NOWAIT/lock timeout (`55P03`), statement timeout (`57014`), deadlock (`40P01`), serialization failure (`40001`), unique/check violations (`23505`/`23514`) and a real closed JDBC connection (`08003`). Independent transactions produce failures before the production error handler formats them. Test-only probe state verifies rollback and that the generic HTTP layer does not retry. The tests also check existing health/early security responses against required OpenAPI fields. `quality_gate.probe`, its JDBC transaction coordinator, HTTP route and session resolver exist only under `src/test`; they are not transfer, audit or identity implementations.
@@ -160,3 +162,10 @@ BE-COM-IMP-07 remains **Blocked** until real W3 identity/customer/account, W4 tr
 - Common requirements and architecture: `../digitalbanking-docs/docs-common/`
 - API contract: `../digitalbanking-docs/docs-common/07. API contracts.md`
 - OpenAPI: `../digitalbanking-docs/openapi/digital-banking-v1.yaml`
+
+
+## GO-LIVE dependency baseline — DEC-GOLIVE-008
+
+Spring Boot4.1.3/BOM, Springdoc3.1.1 and BouncyCastle1.87 replace the old3.5.7/2.8.6/1.80 baseline. Java21 and wrapper Gradle8.14.3 remain. Technology starters include Flyway, web MVC/security/JPA and corresponding test starters; Testcontainers2 artifacts retain existing PostgreSQL test APIs. Public API stays strict Jackson2 via the officially supported `spring-boot-jackson2` transition module, `spring.jackson2.*` and `spring.http.converters.preferred-json-mapper=jackson2`. Jackson3 is also present for upstream tooling; do not switch the HTTP mapper or canonical audit format without golden-contract tests. Compatibility removal is tracked in DEC-GOLIVE-008 before the next major upgrade.
+
+Health uses Boot4 HealthDescriptor and Security filter order comes from SecurityFilterProperties; trace/header order and fail-closed readiness semantics stay unchanged. `vp28/scan-runtime.py` maps every packaged lib by SHA256 and queries OSV, failing incomplete mapping. Intermediate backend-dependency-audit-02:127 mapped libs,0 advisory; full compatibility/frozen-release tests must pass before readiness claims. This scan excludes the host JDK/OS/container image and build/test-only graph.

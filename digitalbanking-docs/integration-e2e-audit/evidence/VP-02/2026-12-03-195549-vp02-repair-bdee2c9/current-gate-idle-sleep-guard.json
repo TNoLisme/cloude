@@ -1,0 +1,9 @@
+{
+  "command": [
+    "caffeinate",
+    "-i",
+    "-w",
+    "32706"
+  ],
+  "scope": "Attached to current BE runner process after historical sleep/wake investigation; no persistent OS setting."
+}

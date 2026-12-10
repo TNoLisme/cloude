@@ -1,0 +1,62 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/accounts/2",
+    "status": 403,
+    "problemCode": "AUTH_FORBIDDEN",
+    "sentCorrelationId": "9fe93506-e296-421b-8971-086bc285b7ea",
+    "responseCorrelationHeaders": [
+      "9fe93506-e296-421b-8971-086bc285b7ea",
+      "9fe93506-e296-421b-8971-086bc285b7ea"
+    ],
+    "problemCorrelationId": "9fe93506-e296-421b-8971-086bc285b7ea"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/accounts/9000000000000999",
+    "status": 404,
+    "problemCode": "ACCOUNT_NOT_FOUND",
+    "sentCorrelationId": "9c496be1-8ded-4448-829d-2b84c729d3c6",
+    "responseCorrelationHeaders": [
+      "9c496be1-8ded-4448-829d-2b84c729d3c6",
+      "9c496be1-8ded-4448-829d-2b84c729d3c6"
+    ],
+    "problemCorrelationId": "9c496be1-8ded-4448-829d-2b84c729d3c6"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/limits?accountId=2",
+    "status": 403,
+    "problemCode": "AUTH_FORBIDDEN",
+    "sentCorrelationId": "d7dce44e-408d-41eb-b417-458ab8300cba",
+    "responseCorrelationHeaders": [
+      "d7dce44e-408d-41eb-b417-458ab8300cba",
+      "d7dce44e-408d-41eb-b417-458ab8300cba"
+    ],
+    "problemCorrelationId": "d7dce44e-408d-41eb-b417-458ab8300cba"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/limits?accountId=9000000000000999",
+    "status": 404,
+    "problemCode": "ACCOUNT_NOT_FOUND",
+    "sentCorrelationId": "a25510be-68b8-432f-9435-fb613db183a9",
+    "responseCorrelationHeaders": [
+      "a25510be-68b8-432f-9435-fb613db183a9",
+      "a25510be-68b8-432f-9435-fb613db183a9"
+    ],
+    "problemCorrelationId": "a25510be-68b8-432f-9435-fb613db183a9"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/transactions/TXN20261128QANOTFOUND00",
+    "status": 404,
+    "problemCode": "TRANSFER_NOT_FOUND",
+    "sentCorrelationId": "0fbac87c-f3b7-4802-b0ce-dcd4cce3ded3",
+    "responseCorrelationHeaders": [
+      "0fbac87c-f3b7-4802-b0ce-dcd4cce3ded3",
+      "0fbac87c-f3b7-4802-b0ce-dcd4cce3ded3"
+    ],
+    "problemCorrelationId": "0fbac87c-f3b7-4802-b0ce-dcd4cce3ded3"
+  }
+]

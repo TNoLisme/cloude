@@ -1,0 +1,94 @@
+{
+  "dbAt": "2026-12-04T12:36:44.994247+00:00",
+  "audit": [
+    {
+      "actor": "USER",
+      "action": "TRANSFER_CREATED",
+      "correlation": "vp09-stale-f338a37322"
+    }
+  ],
+  "trace": [
+    {
+      "at": "2026-12-04T12:33:52.305819+00:00",
+      "id": 3,
+      "pid": 530,
+      "count": 0,
+      "epoch": 0,
+      "owner": null,
+      "state": "IDLE",
+      "client": "192.168.192.5/32",
+      "status": "PENDING",
+      "correlation": "vp09-stale-f338a37322"
+    },
+    {
+      "at": "2026-12-04T12:33:52.310299+00:00",
+      "id": 3,
+      "pid": 530,
+      "count": 0,
+      "epoch": 0,
+      "owner": null,
+      "state": "IDLE",
+      "client": "192.168.192.5/32",
+      "status": "PENDING",
+      "correlation": "vp09-stale-f338a37322"
+    },
+    {
+      "at": "2026-12-04T12:33:52.328376+00:00",
+      "id": 3,
+      "pid": 530,
+      "count": 0,
+      "epoch": 1,
+      "owner": "HTTP",
+      "state": "CLAIMED",
+      "client": "192.168.192.5/32",
+      "status": "PENDING",
+      "correlation": "vp09-stale-f338a37322"
+    },
+    {
+      "at": "2026-12-04T12:36:44.872141+00:00",
+      "id": 3,
+      "pid": 116,
+      "count": 0,
+      "epoch": 1,
+      "owner": null,
+      "state": "MANUAL",
+      "client": "192.168.192.4/32",
+      "status": "PENDING",
+      "correlation": "vp09-stale-f338a37322"
+    }
+  ],
+  "usage": [],
+  "ledger": [],
+  "outbox": 0,
+  "accounts": [
+    {
+      "account_id": 1,
+      "ledger_balance": "49996000.00",
+      "available_balance": "49996000.00"
+    },
+    {
+      "account_id": 2,
+      "ledger_balance": "4000.00",
+      "available_balance": "4000.00"
+    }
+  ],
+  "movement": 0,
+  "transfer": {
+    "id": 3,
+    "count": 0,
+    "epoch": 1,
+    "owner": null,
+    "state": "MANUAL",
+    "status": "PENDING",
+    "reference": "TXN03427631RRE9MQYOET7C",
+    "leaseUntil": null
+  },
+  "idempotency": {
+    "http": null,
+    "status": "RECEIVED"
+  },
+  "reservation": {
+    "state": "PENDING",
+    "amount": "2000.00"
+  }
+}

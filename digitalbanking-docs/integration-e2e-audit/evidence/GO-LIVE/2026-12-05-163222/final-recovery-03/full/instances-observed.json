@@ -1,0 +1,38 @@
+[
+  {
+    "name": "banking-qa-vp09-ee8a5f1e-backend-1",
+    "containerId": "205443cd672c6b1c78727c89d9538e9fe48ca4c9c1ed0bf56f623a98128f4b94",
+    "imageId": "sha256:fe91b490ea17ac22e8126c1d6b5a94a836431c8dfdc71cae3840f879523f9d64",
+    "startedAt": "2026-12-05T14:27:33.950918844Z",
+    "pid": 2334,
+    "network": {
+      "banking-qa-vp09-ee8a5f1e_banking-net": "192.168.192.5"
+    },
+    "configuration": {
+      "APP_TRANSFER_RECOVERY_ENABLED": "true",
+      "APP_NOTIFICATION_WORKER_ENABLED": "true",
+      "DB_HOST": "postgres",
+      "DB_APP_USER": "banking_app",
+      "APP_VERSION": "46ec2559f8759b62b7a2f58f78bf27cde913edf5",
+      "SPRING_PROFILES_ACTIVE": "local"
+    }
+  },
+  {
+    "name": "banking-qa-vp09-ee8a5f1e-backend-b",
+    "containerId": "198aae7085b2f42244e40887988638f7260723578f0bed43e8461595e22ce1c0",
+    "imageId": "sha256:fe91b490ea17ac22e8126c1d6b5a94a836431c8dfdc71cae3840f879523f9d64",
+    "startedAt": "2026-12-05T14:27:33.935214011Z",
+    "pid": 2320,
+    "network": {
+      "banking-qa-vp09-ee8a5f1e_banking-net": "192.168.192.4"
+    },
+    "configuration": {
+      "APP_TRANSFER_RECOVERY_ENABLED": "true",
+      "APP_NOTIFICATION_WORKER_ENABLED": "true",
+      "DB_HOST": "postgres",
+      "DB_APP_USER": "banking_app",
+      "APP_VERSION": "46ec2559f8759b62b7a2f58f78bf27cde913edf5",
+      "SPRING_PROFILES_ACTIVE": "local"
+    }
+  }
+]

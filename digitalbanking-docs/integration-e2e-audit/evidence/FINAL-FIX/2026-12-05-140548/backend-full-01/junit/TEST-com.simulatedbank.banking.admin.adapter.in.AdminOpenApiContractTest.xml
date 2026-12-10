@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest" tests="6" skipped="0" failures="1" errors="0" timestamp="2026-12-05T08:02:27.826Z" hostname="MacBook-Pro-3.local" time="0.022" originalXmlSha256="604f406b81316c1096f48e60f33e3cefe75e6c52ec6a6cf5248d5105c61dc6c1">
+  <testcase name="requestSchemasMatchTheControllerDtosAndDomainEnums()" classname="com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest" time="0.007">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest.assertDocumentedEnums(AdminOpenApiContractTest.java:457)
+	at app//com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest.requestSchemasMatchTheControllerDtosAndDomainEnums(AdminOpenApiContractTest.java:350)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="documentedAdminOperationsMatchTheImplementedControllersExactly()" classname="com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest" time="0.003" />
+  <testcase name="documentEnvelopeAndPathParametersMatchEveryAdminOperation()" classname="com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest" time="0.003" />
+  <testcase name="documentedStatusSetsMatchTheApprovedContract()" classname="com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest" time="0.004" />
+  <testcase name="everyDocumentedReferenceResolvesToACompleteComponent()" classname="com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest" time="0.001" />
+  <testcase name="adminOperationsRequireAuthenticationAndTheDocumentedWriteHeaders()" classname="com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest" time="0.004" />
+  </testsuite>

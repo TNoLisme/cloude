@@ -1,5 +1,7 @@
 # FE-06 — Tra soát vận hành và cảnh báo rủi ro
 
+> M4 v1 ngày 27/11/2026: khu vực staff đã nối GET customer/accounts exact ID và GET fraud list; Auditor chỉ đọc account, fraud detail lấy item list, phone search/review mutation khóa. QA browser và dữ liệu có flag đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-06 |
@@ -81,4 +83,39 @@ FE-06-01 và FE-06-02 tại [[digitalbanking-docs/docs-frontend/management/03-wo
 
 ## 12. Vấn đề cần chốt
 
-GAP-01 với lookup phone/email, tạo khách, seed/block/unblock legacy. GAP-03 search ID nguồn. GAP-07 role matrix, GAP-11 Fraud Option B. Ngữ nghĩa quyết định review phải được đối chiếu với 07 và thiết kế fraud trước review UI.
+GAP-01 với tạo khách, seed/block/unblock legacy cần phân loại lại theo common/backend `dev2`; GAP-03 riêng cho phone search và nguồn targetUserId. GAP-07 role matrix, GAP-11 Fraud Option B. Ngữ nghĩa quyết định review phải được đối chiếu với 07 và thiết kế fraud trước review UI. Bản trình chốt GAP hiện hành: [[digitalbanking-docs/docs-frontend/management/08-common-dev2-gap-final-review.md]].
+
+### FE-06-01-MOCK ngày 20/11/2026
+
+Người phụ trách FE chốt tìm khách hàng theo số điện thoại, nhưng cho phép dựng phần đọc bằng `customerId` fixture trước. Preview staff độc lập chỉ gọi `getAdminCustomer`/`getAdminCustomerAccounts` v2 Draft FE/mock; ô số điện thoại hiển thị chờ contract và nút tra cứu bị khóa. Không dùng lookup phone/email, seed/block/unblock của source cũ làm nghiệp vụ đích. GAP-03/07 và FET-10/API thật còn mở. Câu hỏi BE/BA/Security tại [[digitalbanking-docs/docs-frontend/management/06-gap03-phone-search-handoff.md]]; kết quả lần chạy tại [[digitalbanking-docs/docs-frontend/evidence/FE-06-01-MOCK/2026-11-20-797d9bc/run-01.md]].
+
+### FE-06-02-MOCK ngày 20/11/2026
+
+Người phụ trách FE chốt preview staff fraud độc lập, chỉ đọc danh sách và chi tiết từ item `listFraudFlags`; ALLOW/BLOCK/ESCALATE/CLOSE bị khóa, chưa nối transfer. Không có GET detail theo flagId trong YAML; `matchedValue` object tự do không render. Fixture LARGE_VALUE/HIGH_FREQUENCY là dữ liệu tổng hợp để xem UI, không xác nhận rule/threshold hay tác động BLOCK. GAP-07/11, review mutation, FET-10 và API thật còn mở. [[digitalbanking-docs/docs-frontend/evidence/FE-06-02-MOCK/2026-11-20-ec8d548/run-01.md]].
+
+### GAP-07 — lát đọc theo ID ngày 21/11/2026
+
+Người phụ trách FE yêu cầu ưu tiên `docs-common` và kết quả `dev2`, rồi thực hiện phần GAP-07 đã rõ. Theo `07` §3.4–3.6/DEC-INT-008/BE-INT-03, `OPERATIONS` và `ADMIN` có `CUSTOMER_READ`/`ACCOUNT_READ`; `AUDITOR` chỉ có `ACCOUNT_READ`, nên hồ sơ customer bị từ chối còn danh sách/chi tiết tài khoản được đọc trong phạm vi single-bank MVP. Policy FE cho lát đọc nằm ở `src/shared/auth/feature-policy.ts`; preview staff vẫn độc lập với auth, chưa thể hiện quyền động của session thật. Tìm theo điện thoại tiếp tục chờ GAP-03; fraud decision/GAP-11 và quyền đầy đủ/GAP-07 tiếp tục mở. Bằng chứng [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-GAP07/2026-11-21-b0d695e/run-01.md]].
+
+## VP-14 ngày 04/12/2026
+
+VP-14 nối hai điểm tra cứu chỉ đọc: chi tiết account từ danh sách exact-ID và giao dịch theo reference từ menu staff. Auditor có quyền account và transfer, giữ giới hạn profile theo DEC-INT-008. GAP-03 và quyền profile còn theo VP-23. [Phiếu VP-14](../../integration-e2e-audit/evidence/VP-14/2026-12-04-215431-428562b/run.md).
+
+## VP-17 ngày 04/12/2026
+
+VP-17 nối Operations review ALLOW/BLOCK/ESCALATE/CLOSE qua API v1. Admin/Auditor đọc. Khi 409 hoặc mất response, đọc lại theo reference/rule trước khi tiếp tục. BLOCK chỉ áp lên cờ và không đảo giao dịch. Modal giữ notes trong bộ nhớ, API không hiển thị notes. [Phiếu VP-17](../../integration-e2e-audit/evidence/VP-17/2026-12-04-222346-470e62a/run.md).
+
+
+## GO-LIVE — 05/12/2026
+
+GO-LIVE / DEC-GOLIVE-002: v1 staff profile exact-ID đã mở cho AUDITOR theo SRS và V31; account read giữ nguyên. FE không suy authority từ dữ liệu nhập. Single-bank masked scope, không full PII; phone/name search không nằm trong release đầu. Đây là policy hiện hành thay các đoạn lịch sử chờ GAP-03/07; kết quả browser/API mới ở FE-GOLIVE.
+
+### Truy vết Advisory Rule + SystemOne (OpenAPI 1.5.0)
+
+- Route `/staff/advisory` trong `V1StaffWorkspace` hiển thị màn **Truy vết advisory Rule + SystemOne** (`AdvisoryAssessmentTracePanel`), tách biệt hoàn toàn với màn **Cờ rủi ro** (`GET /fraud-flags`) của luồng fraud giao dịch.
+- Chỉ đọc (`read-only`): gọi `GET /api/v1/admin/advisory-assessments` (`listAdvisoryAssessments`) và `GET /api/v1/admin/advisory-assessments/{id}` (`getAdvisoryAssessment`). Backend enforce quyền `FRAUD_READ` (`ADMIN`, `AUDITOR`) và `FRAUD_REVIEW` (`OPERATIONS`); `CUSTOMER` bị `403`.
+- Hiển thị hai lượt `RULE_ONLY` và `COMBINED` liên kết theo `draftId`, phân biệt thời điểm đánh giá với thời gian xử lý rule/classifier/toàn lượt, hiển thị version policy/model/prompt, trạng thái classifier (`DISABLED`, `SKIPPED`, `SUCCESS`, `TIMEOUT`, `HTTP_ERROR`, `INVALID_RESPONSE`), giải thích có cấu trúc, dữ liệu đã mask theo quyền và liên kết giao dịch khi đã gán xác định. Chưa có thao tác sửa điểm hay chặn giao dịch.
+
+### PR #21 ngày 08/12/2026
+
+Route /staff/advisory được giữ khi khôi phục phiên staff. Có thể mở trực tiếp hoặc tải lại trang và lọc trace theo mã giao dịch. Backend thực thi phạm vi quyền và masking như trước. [Phiếu kiểm](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-93f0a5c/run-01.md).

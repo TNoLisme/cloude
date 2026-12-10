@@ -1,0 +1,3 @@
+PASS: health, allowed/denied Origin, 6 actors login→OTP→session→scope reads→logout→401; no money writes.
+
+exit=0

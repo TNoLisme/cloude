@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:43:50.116Z" hostname="MacBook-Pro-3.local" time="0.39">
+  <properties />
+  <testcase name="invalidBodiesNeverReachBusinessServices()" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.302" />
+  <testcase name="[1] name=AUTH_OTP_INVALID, http=401, retryable=true" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.007" />
+  <testcase name="[2] name=AUTH_CHALLENGE_NOT_FOUND, http=404, retryable=false" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.005" />
+  <testcase name="[3] name=AUTH_OTP_EXPIRED, http=410, retryable=true" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.006" />
+  <testcase name="[4] name=AUTH_CHALLENGE_LOCKED, http=423, retryable=false" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.006" />
+  <testcase name="[5] name=INVALID_STATE_TRANSITION, http=409, retryable=false" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.006" />
+  <testcase name="[6] name=OTP_DISPATCH_FAILED, http=503, retryable=true" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.006" />
+  <testcase name="[7] name=SERVICE_UNAVAILABLE, http=503, retryable=true" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.005" />
+  <testcase name="[8] name=AUTH_FORBIDDEN, http=403, retryable=false" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.005" />
+  <testcase name="[9] name=AUDIT_WRITE_FAILED, http=500, retryable=true" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.006" />
+  <testcase name="[10] name=RATE_LIMITED, http=429, retryable=true" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.005" />
+  <testcase name="frameworkAuthenticationAndAuthorizationFailuresAreNotConvertedToBadRequest()" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.009" />
+  <testcase name="accountLockRetainsOnlyTheApprovedExtension()" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.007" />
+  <testcase name="unexpectedFailureIsInternalAndDoesNotExposeCauseOrCredential(CapturedOutput)" classname="com.simulatedbank.banking.identity.IdentityRestErrorMappingTest" time="0.007" />
+  </testsuite>

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-05T09:51:39.178Z" hostname="MacBook-Pro-3.local" time="22.076" originalXmlSha256="3b380f34489f6c5e60e9220d44b264e04a1ceb0eee9eb4ac820d4757db44f3d3">
+  <testcase name="id04_idor01_crossActorResourceAccessDeniedWithoutLeak()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="2.4" />
+  <testcase name="id04_csrf04_duplicateCsrfHeaderRejected()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="0.783" />
+  <testcase name="id04_rbac02_authorizedRolesPassTheSecurityBoundary()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="1.566" />
+  <testcase name="id04_csrf10_sessionRotationInvalidatesOldProofOnlyForItsSession()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="1.557" />
+  <testcase name="id04_csrf05_validCsrfLogoutRevokesSessionAndTokenDies()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="0.772" />
+  <testcase name="id04_actor03_forgedActorIdCannotLogoutAnotherSession()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="1.499" />
+  <testcase name="id04_csrf01_cookieMutationWithoutCsrfRejectedForAllUnsafeMethods()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="0.796" />
+  <testcase name="id04_actor01_sessionViewReturnsOnlyTrustedActor()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="0.779" />
+  <testcase name="id04_csrf09_methodOverrideCannotBypassCsrf()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="0.77" />
+  <testcase name="id04_rbac01_unauthorizedRoleDeniedOnProtectedOperations()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="1.598" />
+  <testcase name="id04_rbac04_roleRevocationTakesEffectOnNextRequest()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="0.761" />
+  <testcase name="id04_csrf03_csrfProofFromAnotherSessionRejected()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="1.48" />
+  <testcase name="id04_csrf08_bearerMutationDoesNotRequireCookieCsrf()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="0.756" />
+  <testcase name="id04_csrf02_invalidCsrfProofRejectedSessionIntact()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="0.753" />
+  <testcase name="id04_rbac03_forgedRoleHeadersAndBodyCannotEscalate()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="0.77" />
+  <testcase name="id04_csrf07_publicLoginPreservedActiveAmbientStillNeedsCsrf()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="2.03" />
+  <testcase name="id04_actor02_actorContextIsolatedBetweenSessions()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="1.5" />
+  <testcase name="id04_idor02_revokedSessionCannotBeUsedAgainstItsResource()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="0.76" />
+  <testcase name="id04_csrf06_expiredSessionInvalidatesCsrfProofFailClosed()" classname="com.simulatedbank.banking.identity.IdentitySecurityIntegrationTest" time="0.734" />
+  </testsuite>

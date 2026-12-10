@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.audit.domain.AuditChainTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-03T14:16:29.703Z" hostname="MacBook-Pro-3.local" time="0.002">
+  <properties />
+  <testcase name="occurred_at is formatted as UTC with exactly six fractional digits and Z" classname="com.simulatedbank.banking.audit.domain.AuditChainTest" time="0.001" />
+  <testcase name="a record's prev_hash is the previous record's record_hash" classname="com.simulatedbank.banking.audit.domain.AuditChainTest" time="0.0" />
+  <testcase name="genesis previous hash is 64 zeros and is used for the first record" classname="com.simulatedbank.banking.audit.domain.AuditChainTest" time="0.0" />
+  <testcase name="money is canonicalised to exactly two decimals and never rounded" classname="com.simulatedbank.banking.audit.domain.AuditChainTest" time="0.0" />
+  <testcase name="JCS canonicalisation reproduces the documented canonical JSON" classname="com.simulatedbank.banking.audit.domain.AuditChainTest" time="0.001" />
+  <testcase name="documented canonical vector hashes to the documented 64-hex record hash" classname="com.simulatedbank.banking.audit.domain.AuditChainTest" time="0.0" />
+  </testsuite>

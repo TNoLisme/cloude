@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.persistence.TransferSettlementCandidatePostgresTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:17:39.603Z" hostname="MacBook-Pro-3.local" time="1.889" originalXmlSha256="316dd7c11bf5b2443f695666479f3b3217de061c5a9d13c4d3f5628b6f476bc4">
+  <testcase name="fraudEngineFailureRollsBackPartialFlagBeforeContinuing()" classname="com.simulatedbank.banking.transfer.persistence.TransferSettlementCandidatePostgresTest" time="0.193" />
+  <testcase name="staleTokenCannotWriteAndConcurrentAttemptsDebitOnlyOnce()" classname="com.simulatedbank.banking.transfer.persistence.TransferSettlementCandidatePostgresTest" time="0.275" />
+  <testcase name="technicalFailureAfterEachMoneyPhaseRollsBackEveryWrite()" classname="com.simulatedbank.banking.transfer.persistence.TransferSettlementCandidatePostgresTest" time="0.497" />
+  <testcase name="terminalMetricFollowsOuterCommitAndAuditFailureSurvivesRollback()" classname="com.simulatedbank.banking.transfer.persistence.TransferSettlementCandidatePostgresTest" time="0.211" />
+  <testcase name="successCommitsMoneyBalancedLedgerUsageTerminalAuditAndOutboxTogether()" classname="com.simulatedbank.banking.transfer.persistence.TransferSettlementCandidatePostgresTest" time="0.232" />
+  <testcase name="insufficientBalanceCommitsFailureWithoutMoneyLedgerOrUsage()" classname="com.simulatedbank.banking.transfer.persistence.TransferSettlementCandidatePostgresTest" time="0.2" />
+  <testcase name="recoveryFailureMarksSharedTransactionRollbackOnlyEvenWhenCallerCatchesIt()" classname="com.simulatedbank.banking.transfer.persistence.TransferSettlementCandidatePostgresTest" time="0.28" />
+  </testsuite>

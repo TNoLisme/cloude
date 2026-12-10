@@ -1,0 +1,9 @@
+{
+  "state": "Audit report completed; product NO-GO",
+  "results": "results.json",
+  "report": "run.md",
+  "counts": {
+    "PASS": 15,
+    "FAIL": 1
+  }
+}

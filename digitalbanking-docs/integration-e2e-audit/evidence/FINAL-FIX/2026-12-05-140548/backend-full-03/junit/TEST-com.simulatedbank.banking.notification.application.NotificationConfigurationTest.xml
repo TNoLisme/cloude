@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.notification.application.NotificationConfigurationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-05T09:00:47.088Z" hostname="MacBook-Pro-3.local" time="0.48" originalXmlSha256="2208a7ac5d6e9380c04c948b6b73d7cff9d38726f26e14c16c16a6ad5d8df3ca">
+  <testcase name="1. In default profile without explicit opt-in, simulator gateway and worker are NOT registered (fail-closed)" classname="com.simulatedbank.banking.notification.application.NotificationConfigurationTest" time="0.322" />
+  <testcase name="An existing delivery port wins over the simulator profile" classname="com.simulatedbank.banking.notification.application.NotificationConfigurationTest" time="0.013" />
+  <testcase name="3. Explicit simulator profile opt-in registers simulator gateway and activates worker with isSimulator=true" classname="com.simulatedbank.banking.notification.application.NotificationConfigurationTest" time="0.02" />
+  <testcase name="A direct delivery port provider creates a worker without a simulator" classname="com.simulatedbank.banking.notification.application.NotificationConfigurationTest" time="0.099" />
+  <testcase name="4. Explicit property opt-in registers simulator gateway and activates worker with isSimulator=true" classname="com.simulatedbank.banking.notification.application.NotificationConfigurationTest" time="0.007" />
+  <testcase name="An existing delivery port wins over the simulator property" classname="com.simulatedbank.banking.notification.application.NotificationConfigurationTest" time="0.009" />
+  <testcase name="2. In explicit prod profile without real gateway, simulator and worker are NOT registered" classname="com.simulatedbank.banking.notification.application.NotificationConfigurationTest" time="0.009" />
+  </testsuite>

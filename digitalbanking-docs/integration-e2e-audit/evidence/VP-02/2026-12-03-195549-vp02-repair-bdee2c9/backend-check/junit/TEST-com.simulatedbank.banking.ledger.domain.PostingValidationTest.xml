@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.ledger.domain.PostingValidationTest" tests="49" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:25:32.021Z" hostname="MacBook-Pro-3.local" time="0.018">
+  <properties />
+  <testcase name="buildsDebitAndCreditDraftsWithCorrectSidesAndSeq()" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] currency=vnd" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] currency=VND " classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] currency=USD" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[4] currency=" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[5] currency=VnD" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[6] currency=null" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="rejectsSameSourceAndDestination()" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.001" />
+  <testcase name="[1] correlation=" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] correlation=bad correlation" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] correlation=a b" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.001" />
+  <testcase name="[4] correlation=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[5] correlation=bad#char" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[6] correlation=null" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] balance=0" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] balance=0.00" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] balance=0.01" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[4] balance=99999999999999999.99" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] transfer=0" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.001" />
+  <testcase name="[2] transfer=-1" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] balance=-0.01" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.001" />
+  <testcase name="[2] balance=-1" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] balance=null" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] amount=0.01" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] amount=1" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] amount=1.0" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[4] amount=1.00" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[5] amount=99999999999999999.99" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] balance=1.000" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] balance=2.345" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] balance=100000000000000000.00" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] correlation=a" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] correlation=transfer:15" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] correlation=A_Z.0-9:x" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[4] correlation=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="acceptsValidCommandAndNormalizesMoneyToScaleTwo()" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] amount=1.000" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.001" />
+  <testcase name="[2] amount=1.235" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.001" />
+  <testcase name="[3] amount=0.001" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[4] amount=100000000000000000.00" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[5] amount=1E+17" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] id=0" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[2] id=-1" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="comparesEqualMoneyByValueNotScale()" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[1] amount=0" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.001" />
+  <testcase name="[2] amount=0.00" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[3] amount=-1" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.001" />
+  <testcase name="[4] amount=-0.01" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  <testcase name="[5] amount=null" classname="com.simulatedbank.banking.ledger.domain.PostingValidationTest" time="0.0" />
+  </testsuite>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:29:47.512Z" hostname="MacBook-Pro-3.local" time="0.958" originalXmlSha256="368ba8c07c30f64bce3b3de97a6c93e5eafff2cf5e50896b1113f9b9bdf0988a">
+  <testcase name="freshMigrationAppliesV8OnceAndValidationSucceeds()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.116" />
+  <testcase name="primaryForeignUniqueAndCheckConstraintsMatchApprovedDesign()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="duplicateAccountNumberBlindIndexIsRejected()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.013" />
+  <testcase name="customerDeleteAndKeyUpdateAreRestrictedByAccountForeignKey()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="canonicalIndexesExistWithoutDuplicatesOrPartialPredicates()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="upgradeFromV7PreservesCustomerDataAndAddsAccountTable()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.736" />
+  <testcase name="validAccountUsesApprovedDefaultsAndSupportsClosedLifecycle()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="missingRequiredColumnsAndInvalidDomainValuesAreRejected()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.019" />
+  <testcase name="invalidCustomerReferenceIsRejected()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.007" />
+  <testcase name="columnsTypesLengthsNullabilityDefaultsAndIdentityMatchCanonicalSchema()" classname="com.simulatedbank.banking.migration.AccountV8MigrationPostgreSqlIntegrationTest" time="0.015" />
+  </testsuite>

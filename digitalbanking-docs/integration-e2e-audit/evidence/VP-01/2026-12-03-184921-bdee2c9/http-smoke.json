@@ -1,0 +1,428 @@
+{
+  "startedAt": "2026-12-03T11:53:42.939Z",
+  "origin": "http://127.0.0.1:5181",
+  "backend": "http://127.0.0.1:18180",
+  "events": [
+    {
+      "actor": "qa-sender",
+      "path": "/auth/login",
+      "method": "POST",
+      "expected": 202,
+      "actual": 202,
+      "correlationId": "6df00968-911f-4970-86f4-d47e8efe23f2",
+      "responseCorrelationId": "6df00968-911f-4970-86f4-d47e8efe23f2"
+    },
+    {
+      "actor": "qa-sender",
+      "path": "/auth/otp/verify",
+      "method": "POST",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "12096be2-c2d5-48f9-a865-55326bdb1d36",
+      "responseCorrelationId": "12096be2-c2d5-48f9-a865-55326bdb1d36"
+    },
+    {
+      "actor": "qa-sender",
+      "path": "/auth/session",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "3a3c3c89-2163-47e6-af6f-64ab816bb3d7",
+      "responseCorrelationId": "3a3c3c89-2163-47e6-af6f-64ab816bb3d7"
+    },
+    {
+      "actor": "qa-sender",
+      "path": "/customers/me",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "aed8d5ef-353e-455b-988f-eb2699caedf7",
+      "responseCorrelationId": "aed8d5ef-353e-455b-988f-eb2699caedf7"
+    },
+    {
+      "actor": "qa-sender",
+      "path": "/accounts",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "c183c566-a5c1-488f-93fc-1011081a4eec",
+      "responseCorrelationId": "c183c566-a5c1-488f-93fc-1011081a4eec"
+    },
+    {
+      "actor": "qa-sender",
+      "path": "/limits?accountId=1",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "e56a8861-6639-4b3a-aa03-a6c6eec560ee",
+      "responseCorrelationId": "e56a8861-6639-4b3a-aa03-a6c6eec560ee"
+    },
+    {
+      "actor": "qa-sender",
+      "path": "/auth/logout",
+      "method": "POST",
+      "expected": 204,
+      "actual": 204,
+      "correlationId": "47d8bc35-e5af-4f29-89d9-c816da1bcb7e",
+      "responseCorrelationId": "47d8bc35-e5af-4f29-89d9-c816da1bcb7e"
+    },
+    {
+      "actor": "qa-sender",
+      "path": "/auth/session",
+      "method": "GET",
+      "expected": 401,
+      "actual": 401,
+      "correlationId": "bc19ea35-5da3-4589-99a8-2ef2a5f1d5da",
+      "responseCorrelationId": "bc19ea35-5da3-4589-99a8-2ef2a5f1d5da"
+    },
+    {
+      "actor": "qa-receiver",
+      "path": "/auth/login",
+      "method": "POST",
+      "expected": 202,
+      "actual": 202,
+      "correlationId": "9aeb1cc0-1d50-4bf5-a150-c573700d90f9",
+      "responseCorrelationId": "9aeb1cc0-1d50-4bf5-a150-c573700d90f9"
+    },
+    {
+      "actor": "qa-receiver",
+      "path": "/auth/otp/verify",
+      "method": "POST",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "2c833d47-5256-4361-8ac2-b25ba552d528",
+      "responseCorrelationId": "2c833d47-5256-4361-8ac2-b25ba552d528"
+    },
+    {
+      "actor": "qa-receiver",
+      "path": "/auth/session",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "f6f1593b-fa2b-45ee-b7c3-14e9b5bcb1de",
+      "responseCorrelationId": "f6f1593b-fa2b-45ee-b7c3-14e9b5bcb1de"
+    },
+    {
+      "actor": "qa-receiver",
+      "path": "/customers/me",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "68475797-af28-4e41-b266-0bb61b3085f8",
+      "responseCorrelationId": "68475797-af28-4e41-b266-0bb61b3085f8"
+    },
+    {
+      "actor": "qa-receiver",
+      "path": "/accounts",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "f7911c27-7056-45e9-b614-cc723da8d57f",
+      "responseCorrelationId": "f7911c27-7056-45e9-b614-cc723da8d57f"
+    },
+    {
+      "actor": "qa-receiver",
+      "path": "/limits?accountId=2",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "ef79e6ad-6e7b-4e6a-a079-98d7e0b2c842",
+      "responseCorrelationId": "ef79e6ad-6e7b-4e6a-a079-98d7e0b2c842"
+    },
+    {
+      "actor": "qa-receiver",
+      "path": "/auth/logout",
+      "method": "POST",
+      "expected": 204,
+      "actual": 204,
+      "correlationId": "4c8ad9bc-7deb-4c8d-9c57-987b7068545e",
+      "responseCorrelationId": "4c8ad9bc-7deb-4c8d-9c57-987b7068545e"
+    },
+    {
+      "actor": "qa-receiver",
+      "path": "/auth/session",
+      "method": "GET",
+      "expected": 401,
+      "actual": 401,
+      "correlationId": "487dea72-c46f-4917-bae4-82420800283f",
+      "responseCorrelationId": "487dea72-c46f-4917-bae4-82420800283f"
+    },
+    {
+      "actor": "qa-maker",
+      "path": "/auth/login",
+      "method": "POST",
+      "expected": 202,
+      "actual": 202,
+      "correlationId": "1bb7f737-b8d8-48d5-8ae1-6bdb6738c3b2",
+      "responseCorrelationId": "1bb7f737-b8d8-48d5-8ae1-6bdb6738c3b2"
+    },
+    {
+      "actor": "qa-maker",
+      "path": "/auth/otp/verify",
+      "method": "POST",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "178a9dc1-1d6b-49ed-b1df-0e454cec1489",
+      "responseCorrelationId": "178a9dc1-1d6b-49ed-b1df-0e454cec1489"
+    },
+    {
+      "actor": "qa-maker",
+      "path": "/auth/session",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "fbcc01f1-2964-465c-be7e-5a0d4776adc0",
+      "responseCorrelationId": "fbcc01f1-2964-465c-be7e-5a0d4776adc0"
+    },
+    {
+      "actor": "qa-maker",
+      "path": "/auth/logout",
+      "method": "POST",
+      "expected": 204,
+      "actual": 204,
+      "correlationId": "11fc9b38-7fdd-4c39-baac-4b0a3313bedf",
+      "responseCorrelationId": "11fc9b38-7fdd-4c39-baac-4b0a3313bedf"
+    },
+    {
+      "actor": "qa-maker",
+      "path": "/auth/session",
+      "method": "GET",
+      "expected": 401,
+      "actual": 401,
+      "correlationId": "87415315-8f0e-4efe-9a29-a657ee36cff7",
+      "responseCorrelationId": "87415315-8f0e-4efe-9a29-a657ee36cff7"
+    },
+    {
+      "actor": "qa-admin",
+      "path": "/auth/login",
+      "method": "POST",
+      "expected": 202,
+      "actual": 202,
+      "correlationId": "e3e42418-1a82-4a80-9aa6-457f179f427a",
+      "responseCorrelationId": "e3e42418-1a82-4a80-9aa6-457f179f427a"
+    },
+    {
+      "actor": "qa-admin",
+      "path": "/auth/otp/verify",
+      "method": "POST",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "5bc1b66f-ec6c-4f5c-900a-ca71fc3c40e4",
+      "responseCorrelationId": "5bc1b66f-ec6c-4f5c-900a-ca71fc3c40e4"
+    },
+    {
+      "actor": "qa-admin",
+      "path": "/auth/session",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "fc3a51c9-cfc0-4d23-a78f-9356147b4ecf",
+      "responseCorrelationId": "fc3a51c9-cfc0-4d23-a78f-9356147b4ecf"
+    },
+    {
+      "actor": "qa-admin",
+      "path": "/health",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "ea32520e-104e-4ff4-9561-38f003401c3e",
+      "responseCorrelationId": "ea32520e-104e-4ff4-9561-38f003401c3e"
+    },
+    {
+      "actor": "qa-admin",
+      "path": "/auth/logout",
+      "method": "POST",
+      "expected": 204,
+      "actual": 204,
+      "correlationId": "307fc174-66f0-435e-bca7-db4641bdd2e8",
+      "responseCorrelationId": "307fc174-66f0-435e-bca7-db4641bdd2e8"
+    },
+    {
+      "actor": "qa-admin",
+      "path": "/auth/session",
+      "method": "GET",
+      "expected": 401,
+      "actual": 401,
+      "correlationId": "41116627-e8eb-4ec3-8811-c55f03e04e8a",
+      "responseCorrelationId": "41116627-e8eb-4ec3-8811-c55f03e04e8a"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/auth/login",
+      "method": "POST",
+      "expected": 202,
+      "actual": 202,
+      "correlationId": "2b417d66-a653-4920-a7dc-251549e6a6f9",
+      "responseCorrelationId": "2b417d66-a653-4920-a7dc-251549e6a6f9"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/auth/otp/verify",
+      "method": "POST",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "017c12dc-3da3-49cc-8b7b-db9dc3419186",
+      "responseCorrelationId": "017c12dc-3da3-49cc-8b7b-db9dc3419186"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/auth/session",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "51ef3279-4ba3-4d0f-a498-a0c4d66d5f94",
+      "responseCorrelationId": "51ef3279-4ba3-4d0f-a498-a0c4d66d5f94"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/health",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "8fc87aa0-fa00-44f6-8dab-3bb3269a6af0",
+      "responseCorrelationId": "8fc87aa0-fa00-44f6-8dab-3bb3269a6af0"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/auth/logout",
+      "method": "POST",
+      "expected": 204,
+      "actual": 204,
+      "correlationId": "c35a0f19-4402-443e-b5a2-8107d1fe4cc8",
+      "responseCorrelationId": "c35a0f19-4402-443e-b5a2-8107d1fe4cc8"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/auth/session",
+      "method": "GET",
+      "expected": 401,
+      "actual": 401,
+      "correlationId": "c29bdc01-0428-49ce-8f34-4439b9512904",
+      "responseCorrelationId": "c29bdc01-0428-49ce-8f34-4439b9512904"
+    },
+    {
+      "actor": "qa-auditor",
+      "path": "/auth/login",
+      "method": "POST",
+      "expected": 202,
+      "actual": 202,
+      "correlationId": "f893357f-a861-48c9-afc1-a3a4bbcef6a4",
+      "responseCorrelationId": "f893357f-a861-48c9-afc1-a3a4bbcef6a4"
+    },
+    {
+      "actor": "qa-auditor",
+      "path": "/auth/otp/verify",
+      "method": "POST",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "6a224d1d-de6a-48da-89b4-089812db2dc1",
+      "responseCorrelationId": "6a224d1d-de6a-48da-89b4-089812db2dc1"
+    },
+    {
+      "actor": "qa-auditor",
+      "path": "/auth/session",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "67fc13e9-c7bf-4bcd-93b9-b352ac39fe38",
+      "responseCorrelationId": "67fc13e9-c7bf-4bcd-93b9-b352ac39fe38"
+    },
+    {
+      "actor": "qa-auditor",
+      "path": "/health",
+      "method": "GET",
+      "expected": 200,
+      "actual": 200,
+      "correlationId": "602c7a37-0fc9-472f-951a-b98f183d8d85",
+      "responseCorrelationId": "602c7a37-0fc9-472f-951a-b98f183d8d85"
+    },
+    {
+      "actor": "qa-auditor",
+      "path": "/auth/logout",
+      "method": "POST",
+      "expected": 204,
+      "actual": 204,
+      "correlationId": "63c05833-3a24-4910-9e4e-73beb8652563",
+      "responseCorrelationId": "63c05833-3a24-4910-9e4e-73beb8652563"
+    },
+    {
+      "actor": "qa-auditor",
+      "path": "/auth/session",
+      "method": "GET",
+      "expected": 401,
+      "actual": 401,
+      "correlationId": "b685dcde-6954-4d12-bed9-ad60683139bc",
+      "responseCorrelationId": "b685dcde-6954-4d12-bed9-ad60683139bc"
+    }
+  ],
+  "actors": [
+    {
+      "username": "qa-sender",
+      "userId": "9000000000000011",
+      "customerId": "1",
+      "roles": [
+        "CUSTOMER"
+      ],
+      "privileges": []
+    },
+    {
+      "username": "qa-receiver",
+      "userId": "9000000000000012",
+      "customerId": "2",
+      "roles": [
+        "CUSTOMER"
+      ],
+      "privileges": []
+    },
+    {
+      "username": "qa-maker",
+      "userId": "9000000000000021",
+      "customerId": null,
+      "roles": [
+        "OPERATIONS"
+      ],
+      "privileges": []
+    },
+    {
+      "username": "qa-admin",
+      "userId": "9000000000000022",
+      "customerId": null,
+      "roles": [
+        "ADMIN"
+      ],
+      "privileges": []
+    },
+    {
+      "username": "qa-checker",
+      "userId": "9000000000000023",
+      "customerId": null,
+      "roles": [
+        "ADMIN"
+      ],
+      "privileges": [
+        "CHECKER"
+      ]
+    },
+    {
+      "username": "qa-auditor",
+      "userId": "9000000000000024",
+      "customerId": null,
+      "roles": [
+        "AUDITOR"
+      ],
+      "privileges": []
+    }
+  ],
+  "health": {
+    "status": "UP",
+    "groups": [
+      "liveness",
+      "readiness"
+    ]
+  },
+  "untrustedOrigin": {
+    "status": 403
+  },
+  "result": "PASS",
+  "finishedAt": "2026-12-03T11:53:46.512Z"
+}

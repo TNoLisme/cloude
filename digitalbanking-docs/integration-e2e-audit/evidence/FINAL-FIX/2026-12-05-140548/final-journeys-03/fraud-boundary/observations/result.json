@@ -1,0 +1,147 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-0e182581",
+    "sourceSha": "af35c5d3deac7036e04ffb38d149b8197a689e1c",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "9b4311d15b30919f82d8bae727696044c0c0213067c352dc15fba903207939f0",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true,
+    "trustedDevices": false
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezoneId": "Asia/Ho_Chi_Minh",
+  "browser": "158.0.8127.108",
+  "status": "PASS",
+  "phase": "staff flag list",
+  "actions": [
+    {
+      "actor": "qa-maker",
+      "path": "/admin/limits",
+      "status": 201,
+      "correlationId": "5a5318e4-3ba7-4c37-9dd1-37c0947514a3"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/admin/limits/1/approve",
+      "status": 200,
+      "correlationId": "f435476e-4419-420a-a7cc-e23d87c3aae2"
+    }
+  ],
+  "rules": [
+    {
+      "to": null,
+      "code": "HIGH_FREQUENCY_TRANSFER",
+      "from": "1970-01-01T00:00:00+00:00",
+      "enabled": true,
+      "version": 1,
+      "severity": "MEDIUM",
+      "autoBlock": false,
+      "frequency": 5,
+      "threshold": null,
+      "windowSeconds": 600
+    },
+    {
+      "to": "2026-12-05T09:08:24.357192+00:00",
+      "code": "LARGE_VALUE_TRANSFER",
+      "from": "1970-01-01T00:00:00+00:00",
+      "enabled": true,
+      "version": 1,
+      "severity": "HIGH",
+      "autoBlock": false,
+      "frequency": null,
+      "threshold": "10000000.00",
+      "windowSeconds": null
+    },
+    {
+      "to": null,
+      "code": "LARGE_VALUE_TRANSFER",
+      "from": "2026-12-05T09:08:24.357192+00:00",
+      "enabled": true,
+      "version": 2,
+      "severity": "HIGH",
+      "autoBlock": false,
+      "frequency": null,
+      "threshold": "50000000.00",
+      "windowSeconds": null
+    }
+  ],
+  "approvedLimit": {
+    "version": 2,
+    "perTransaction": "50000000.00",
+    "daily": "100000000.00"
+  },
+  "transfers": {
+    "above": {
+      "amount": "50000000.01",
+      "status": 422,
+      "code": "LIMIT_EXCEEDED",
+      "correlationId": "1f9b649a-3a0e-45b3-8631-53e11c31126c"
+    },
+    "below": {
+      "reference": "TXN78066195GXVQP2GFJLSV",
+      "code": null,
+      "failureCode": null,
+      "amount": "49999999.99",
+      "status": 201,
+      "correlationId": "d67ba0f2-75de-442c-9076-923228904c6c",
+      "facts": {
+        "flags": [],
+        "amount": "49999999.99",
+        "status": "COMPLETED",
+        "effectCount": 1,
+        "failureCode": null,
+        "ledgerCount": 2
+      }
+    },
+    "threshold": {
+      "reference": "TXN139150600AJ21UZ6ODVN",
+      "code": null,
+      "failureCode": null,
+      "amount": "50000000.00",
+      "status": 201,
+      "correlationId": "90e97fc3-4082-4e87-ad77-c70bfd55ec60",
+      "facts": {
+        "flags": [
+          {
+            "id": "1",
+            "code": "LARGE_VALUE_TRANSFER",
+            "audit": 1,
+            "status": "OPEN",
+            "version": 2,
+            "severity": "HIGH",
+            "threshold": "50000000.00"
+          }
+        ],
+        "amount": "50000000.00",
+        "status": "COMPLETED",
+        "effectCount": 1,
+        "failureCode": null,
+        "ledgerCount": 2
+      }
+    },
+    "otpOnly": {
+      "reference": "TXN09769159CP88NNSNXOFK",
+      "code": null,
+      "failureCode": null,
+      "amount": "10000000.00",
+      "status": 201,
+      "correlationId": "45f234f3-6235-42cb-b1b6-6e0b3160e7ff",
+      "facts": {
+        "flags": [],
+        "amount": "10000000.00",
+        "status": "COMPLETED",
+        "effectCount": 1,
+        "failureCode": null,
+        "ledgerCount": 2
+      }
+    }
+  }
+}

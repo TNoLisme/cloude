@@ -1,0 +1,14 @@
+{
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "compileJava",
+    "compileTestJava",
+    "--console=plain"
+  ],
+  "exitCode": 1,
+  "testsExecuted": 0,
+  "note": "Compile/dependency resolution only"
+}

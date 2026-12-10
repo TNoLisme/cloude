@@ -1,0 +1,15 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "src/features/approvals/v1/AccountStatusActions.test.tsx"
+  ],
+  "exitCode": 0,
+  "expected": "conditional approval modal returns focus to its trigger after cancel",
+  "nativeReproduction": "native-zoom-browser-03: all account dialog checks passed except focus return; body remained focused",
+  "rawLogSha256": "958edc3cd882d8a307ee88c6fd84d0d34249758c95eed94c7d05b99c22ae08c1",
+  "note": "Initial RTL simulation left the trigger focused; baseline passes without reproducing native focus loss. Strengthened the test by focusing the cancel button before close."
+}

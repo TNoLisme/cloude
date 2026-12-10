@@ -1,0 +1,6 @@
+usage: stack.py [-h] [--confirm-reset CONFIRM_RESET]
+                {up,status,down,reset,logs}
+stack.py: error: reset requires --confirm-reset=banking-qa-vp01; deletes only VP-01 volume
+
+exit=2 (expected 2)
+volume unchanged

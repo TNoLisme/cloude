@@ -1,0 +1,368 @@
+{
+  "postgresVersion": "16.15",
+  "flyway": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26"
+  ],
+  "serverTime": "2026-11-30T03:44:15.195838+00:00",
+  "timeZone": "UTC",
+  "auditChain": {
+    "method": "Recompute SHA-256(canonical fixture payload + | + prev_hash) from genesis in audit_id order using JSON serialization of UTF-16 sorted keys",
+    "total": 13,
+    "valid": 13,
+    "chain": [
+      {
+        "id": "1",
+        "previousLinks": true,
+        "recomputedHashMatches": true,
+        "recordedHash": "9dab13da3fe7317d7107f9574f9ad50c52acb9cb467c5bbd919814cd424328db"
+      },
+      {
+        "id": "2",
+        "previousLinks": true,
+        "recomputedHashMatches": true,
+        "recordedHash": "4d12e6de584473403f50c5c0b48ce5df546a5ced0b02af51ba17358ea3b672ca"
+      },
+      {
+        "id": "3",
+        "previousLinks": true,
+        "recomputedHashMatches": true,
+        "recordedHash": "3df78dd71b0f49d73b6619a1d4435f504939fc57dfeed56bb9a918ee58e2e2c2"
+      },
+      {
+        "id": "4",
+        "previousLinks": true,
+        "recomputedHashMatches": true,
+        "recordedHash": "560dc842990a8a70adc39108ff90fa8e6e3d76014ca829eeaccf7d149c05c3d3"
+      },
+      {
+        "id": "5",
+        "previousLinks": true,
+        "recomputedHashMatches": true,
+        "recordedHash": "2daed9d57061e50ebe6706433cff6299ce16df0f76191440bd6a7cd9776134ac"
+      },
+      {
+        "id": "6",
+        "previousLinks": true,
+        "recomputedHashMatches": true,
+        "recordedHash": "03d13eea0478702bdc9465f7e3f3745e7f68a4c1bcaa46d25b20a30e24c3836d"
+      },
+      {
+        "id": "7",
+        "previousLinks": true,
+        "recomputedHashMatches": true,
+        "recordedHash": "22a238c00988a53820152e6776424a6876f16a57954cecc46cf5e86ebaa6b90e"
+      },
+      {
+        "id": "8",
+        "previousLinks": true,
+        "recomputedHashMatches": true,
+        "recordedHash": "c057c1a1dae0855d5faabd2c796b72826ada88789a1b0f9c76c05d4c29f0e90d"
+      },
+      {
+        "id": "9",
+        "previousLinks": true,
+        "recomputedHashMatches": true,
+        "recordedHash": "ae9539bfd2417513fd9cce8141806852b5f652c8fb81ebabce4b696bdb854b0d"
+      },
+      {
+        "id": "10",
+        "previousLinks": true,
+        "recomputedHashMatches": true,
+        "recordedHash": "b70f27a2a217340f38ccc4ac66c621dd4291a2a66e9c07d24a3857924deec038"
+      },
+      {
+        "id": "11",
+        "previousLinks": true,
+        "recomputedHashMatches": true,
+        "recordedHash": "119d201a74e84548561bacf4e21e3b6e8227796c073532e5e2e0da5990c903a6"
+      },
+      {
+        "id": "12",
+        "previousLinks": true,
+        "recomputedHashMatches": true,
+        "recordedHash": "e7c4754daafe1642b5087464df429675111abadbc66b4b63a3daa98858f05b60"
+      },
+      {
+        "id": "13",
+        "previousLinks": true,
+        "recomputedHashMatches": true,
+        "recordedHash": "bb54271c6a6d5c11849a0c83568955fbdfcd0b4f808b9ee5970f4992bf52817e"
+      }
+    ]
+  },
+  "writesDenied": [
+    {
+      "table": "audit_log",
+      "operation": "UPDATE",
+      "role": "banking_app",
+      "filter": "WHERE false",
+      "sqlState": "42501",
+      "exitCode": 1
+    },
+    {
+      "table": "audit_log",
+      "operation": "DELETE",
+      "role": "banking_app",
+      "filter": "WHERE false",
+      "sqlState": "42501",
+      "exitCode": 1
+    },
+    {
+      "table": "ledger_entry",
+      "operation": "UPDATE",
+      "role": "banking_app",
+      "filter": "WHERE false",
+      "sqlState": "42501",
+      "exitCode": 1
+    },
+    {
+      "table": "ledger_entry",
+      "operation": "DELETE",
+      "role": "banking_app",
+      "filter": "WHERE false",
+      "sqlState": "42501",
+      "exitCode": 1
+    }
+  ],
+  "runtimeGrants": {
+    "audit_log": {
+      "DELETE": false,
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": false,
+      "TRUNCATE": false
+    },
+    "ledger_entry": {
+      "DELETE": false,
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": false,
+      "TRUNCATE": false
+    }
+  },
+  "retentionObjects": {
+    "legal_hold": null,
+    "audit_archive": null,
+    "retention_policy": null,
+    "audit_chain_anchor": null,
+    "audit_chain_checkpoint": null
+  },
+  "otpHashCounts": {
+    "nonNull": 16,
+    "argon2id": 16
+  },
+  "lockoutRows": [
+    {
+      "actor": "qa-receiver",
+      "status": "LOCKED",
+      "lockedUntil": "2026-11-30T03:49:43.761252+00:00",
+      "failedAttempts": 5
+    },
+    {
+      "actor": "qa-checker",
+      "status": "LOCKED",
+      "lockedUntil": "2026-11-30T03:53:50.833923+00:00",
+      "failedAttempts": 5
+    }
+  ],
+  "encryptedFixture": {
+    "qaUserCount": 6,
+    "accountRecords": 2,
+    "customerRecords": 2,
+    "emailFixtureNonNulls": 0,
+    "phoneMatchesQaPlaintext": 0,
+    "passwordHashArgon2idCount": 6,
+    "fullNameMatchesQaPlaintext": 0,
+    "accountNumberMatchesQaPlaintext": 0
+  },
+  "exportHashes": [
+    {
+      "format": "CSV",
+      "file": "sample.csv",
+      "filename": "audit-17cea4f6-441e-423b-a309-21689b8b2368.csv",
+      "downloadSha256": "5ed65dd98b6ad357c5d6096410ce4d16e921b1cc8a303e82d004585289fda8e0",
+      "auditId": 5,
+      "exportCorrelation": "1ac5cca1-879c-4d15-b0b2-b262b15a5fe3",
+      "dbSha256": "5ed65dd98b6ad357c5d6096410ce4d16e921b1cc8a303e82d004585289fda8e0",
+      "match": true,
+      "dbRowCount": 2,
+      "dbActorRole": "AUDITOR",
+      "dbOutcome": "SUCCESS",
+      "exportedAuditIds": [
+        "2",
+        "1"
+      ],
+      "privacy": {
+        "fullAccount": 0,
+        "fullPhone": 0,
+        "fixtureEmail": 0,
+        "secretOrTokenValues": 0,
+        "detailOrPrivateFields": 0
+      },
+      "manifestHeadersReturned": []
+    },
+    {
+      "format": "JSONL",
+      "file": "sample.jsonl",
+      "filename": "audit-cdd74b26-aaf8-4337-bbf0-9a278264a3eb.jsonl",
+      "downloadSha256": "0f5a0da260d77f2697d38e09c2abb74b100e7f6fc951dc34448f9d469822e98b",
+      "auditId": 6,
+      "exportCorrelation": "b7f5ab66-c70c-48c8-8686-58d21de3d059",
+      "dbSha256": "0f5a0da260d77f2697d38e09c2abb74b100e7f6fc951dc34448f9d469822e98b",
+      "match": true,
+      "dbRowCount": 2,
+      "dbActorRole": "AUDITOR",
+      "dbOutcome": "SUCCESS",
+      "exportedAuditIds": [
+        "2",
+        "1"
+      ],
+      "privacy": {
+        "fullAccount": 0,
+        "fullPhone": 0,
+        "fixtureEmail": 0,
+        "secretOrTokenValues": 0,
+        "detailOrPrivateFields": 0
+      },
+      "manifestHeadersReturned": []
+    }
+  ],
+  "exportRejections": [
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "path": "/api/v1/audit/export?format=CSV&maxRows=1&reference=TXN07900081BWZ2L2RNQAHN",
+      "status": 413,
+      "correlationId": "928fcebd-9c8f-4d09-b452-ac91d9ebc21e, 928fcebd-9c8f-4d09-b452-ac91d9ebc21e",
+      "auditRows": [],
+      "logEvents": []
+    },
+    {
+      "source": "HTTP",
+      "actor": "qa-admin",
+      "label": "Admin export denied",
+      "path": "/api/v1/audit/export?reference=TXN07900081BWZ2L2RNQAHN",
+      "status": 403,
+      "correlationId": "630734f4-9596-473f-9df0-745cf49d10df",
+      "auditRows": [],
+      "logEvents": [
+        {
+          "event": "SECURITY_AUDIT",
+          "action": "SECURITY_ACCESS_DENIED",
+          "reason_code": "AUTH_FORBIDDEN",
+          "request_id": "2479a16d-30ee-46aa-83d7-43ef34300ac4",
+          "timestamp": "2026-11-30T03:41:36.012Z",
+          "entity_type": "UNKNOWN",
+          "logger": "com.simulatedbank.banking.common.AUDIT"
+        }
+      ]
+    },
+    {
+      "source": "HTTP",
+      "actor": "qa-maker",
+      "label": "Operations export denied",
+      "path": "/api/v1/audit/export?reference=TXN07900081BWZ2L2RNQAHN",
+      "status": 403,
+      "correlationId": "9a73e9d6-6b90-4f53-819e-22d305b4d90c",
+      "auditRows": [],
+      "logEvents": [
+        {
+          "event": "SECURITY_AUDIT",
+          "action": "SECURITY_ACCESS_DENIED",
+          "reason_code": "AUTH_FORBIDDEN",
+          "request_id": "9d87f925-91d2-4b46-a64c-d44a74ee1c8a",
+          "timestamp": "2026-11-30T03:41:36.041Z",
+          "entity_type": "UNKNOWN",
+          "logger": "com.simulatedbank.banking.common.AUDIT"
+        }
+      ]
+    },
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "path": "/api/v1/audit/export?format=CSV&maxRows=10000&reference=TXN07900081BWZ2L2RNQAHN",
+      "status": 429,
+      "correlationId": "22ad6974-52b4-4129-aa0e-3d3c2fe887d6",
+      "auditRows": [],
+      "logEvents": []
+    }
+  ],
+  "cancelledBrowserExport": [
+    {
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "path": "/api/v1/audit/export?format=CSV&maxRows=10000&reference=TXN07900081BWZ2L2RNQAHN",
+      "status": 200,
+      "correlationId": "1d277c94-5c87-488e-b1d6-4d885c6f564f",
+      "auditRows": [
+        {
+          "audit_id": 12,
+          "action": "AUDIT_EXPORTED",
+          "actor_role": "AUDITOR",
+          "actor_user_id": 9000000000000024,
+          "entity_type": "AUDIT_LOG",
+          "entity_id": "79582bfc-513c-4cf0-b154-78f45f3edffa",
+          "outcome": "SUCCESS",
+          "request_id": "9cee6497-cdb5-4a8a-b0ca-e725d0f57657",
+          "correlation_id": "1d277c94-5c87-488e-b1d6-4d885c6f564f",
+          "occurred_at": "2026-11-30T03:42:25.64946+00:00",
+          "before_state": null,
+          "after_state": {
+            "to": "2026-11-30T03:42:25.649460228Z",
+            "from": "2026-10-31T03:42:25.649460228Z",
+            "format": "CSV",
+            "exportId": "79582bfc-513c-4cf0-b154-78f45f3edffa",
+            "fileHash": "5ed65dd98b6ad357c5d6096410ce4d16e921b1cc8a303e82d004585289fda8e0",
+            "rowCount": 2,
+            "filterHash": "d845f59e7408d8695e885cd47fdfdc1d68e951b17ee8d36bb3045b12b8294716"
+          }
+        }
+      ],
+      "logEvents": []
+    }
+  ],
+  "scopedLogScan": {
+    "parsedLines": 258,
+    "matches": {
+      "fullAccount": 0,
+      "fullPhone": 0,
+      "fixtureEmail": 0,
+      "secretOrTokenValues": 0
+    }
+  },
+  "auditCounts": {
+    "AUDIT_EXPORTED": 4,
+    "LIMIT_CHANGE_APPROVED": 1,
+    "LIMIT_CHANGE_REQUESTED": 1,
+    "ROLE_CHANGE_APPROVED": 1,
+    "ROLE_CHANGE_REQUESTED": 1,
+    "SECURITY_ACCESS_DENIED": 1,
+    "TRANSFER_COMPLETED": 2,
+    "TRANSFER_CREATED": 2
+  }
+}

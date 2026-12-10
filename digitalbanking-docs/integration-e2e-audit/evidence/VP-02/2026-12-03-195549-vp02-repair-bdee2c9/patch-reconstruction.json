@@ -1,0 +1,7 @@
+{
+  "baseHead": "bdee2c9d2a06868bf8ed817a38d4382f283d3a70",
+  "patch": "changes.patch",
+  "reconstructedInputFiles": 803,
+  "allFinalBeInputHashesMatch": true,
+  "method": "git archive HEAD, apply full source patch in disposable folder, compare all recorded BE input SHA256."
+}

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:11:33.310Z" hostname="MacBook-Pro-3.local" time="0.487" originalXmlSha256="819bb2c3dc10f8c4df0e66f2b97cb6796b88667c19ce4fe7f9db325612d63f09">
+  <testcase name="recentMfaIsRequiredAndAuditFailureRollsBackCredentialAndConsumption()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="0.214" />
+  <testcase name="wrongOwnerOriginMissingUvAndExpiredCeremoniesFailClosed()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="0.124" />
+  <testcase name="realAttestationEnrollsOnceAndOwnerRevocationInvalidatesBoundSessions()" classname="com.simulatedbank.banking.identity.TrustedDeviceLifecyclePostgreSqlIntegrationTest" time="0.149" />
+  </testsuite>

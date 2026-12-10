@@ -1,0 +1,12 @@
+**
+!digitalbanking-backend/
+!digitalbanking-backend/gradlew
+!digitalbanking-backend/settings.gradle.kts
+!digitalbanking-backend/build.gradle.kts
+!digitalbanking-backend/gradle/
+!digitalbanking-backend/gradle/**
+!digitalbanking-backend/src/
+!digitalbanking-backend/src/**
+!digitalbanking-docs/
+!digitalbanking-docs/openapi/
+!digitalbanking-docs/openapi/digital-banking-v1.yaml

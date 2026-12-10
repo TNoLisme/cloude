@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:48:06.333Z" hostname="MacBook-Pro-3.local" time="7.246" originalXmlSha256="36729759f37f2726ae62fdadf8984490bef5406796a0e94ee3f22cf374d9bcd2">
+  <testcase name="makerCanNeitherIssueNorUseAStepUpForOwnRequest()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.037" />
+  <testcase name="validStepUpApprovesOnceAndAppliesTheRole()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.407" />
+  <testcase name="providerFailureRollsBackConsumptionAndKeepsTheApprovalPending()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.401" />
+  <testcase name="expiredChallengeIsRejected()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.4" />
+  <testcase name="rejectConsumesStepUpWithoutTouchingTheProvider()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.396" />
+  <testcase name="concurrentApproveAndRejectLeaveOneTerminalDecision()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.784" />
+  <testcase name="missingApprovalIdIsRejectedAndNeverCreatesAChallenge()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="missingChallengeIssuesBound428AndDoesNotTransition()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.2" />
+  <testcase name="concurrentConsumersHaveExactlyOneWinner()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.397" />
+  <testcase name="changedApprovalPayloadRejectsTheChallenge()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.389" />
+  <testcase name="wrongChallengePurposeIsRejected()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.382" />
+  <testcase name="forgedBindingKeyIsRejectedEvenWithTheCorrectHash()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.378" />
+  <testcase name="anotherCheckerCannotUseTheChallenge()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.376" />
+  <testcase name="successfulChallengeCannotBeReplayedForASecondDecision()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.414" />
+  <testcase name="aDifferentDecisionOnTheSameApprovalIsRejected()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.383" />
+  <testcase name="checkerWithoutPrivilegeIsDeniedBeforeAnyLockOrChallenge()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.014" />
+  <testcase name="missingChallengeIsNotAuditedAsAnAccessDenial()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.195" />
+  <testcase name="challengeBoundToAnotherApprovalIsRejected()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.385" />
+  <testcase name="unknownApprovalIsRejectedWithoutBindingAnything()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="previouslyConsumedChallengeIsRejected()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.386" />
+  <testcase name="twoCheckersRacingApproveApplyTheRoleOnce()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.867" />
+  <testcase name="makerSelfRejectionWithoutChallengeIsAudited()" classname="com.simulatedbank.banking.admin.ApprovalStepUpPostgreSqlIntegrationTest" time="0.024" />
+  </testsuite>

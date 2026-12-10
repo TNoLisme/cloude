@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.LimitAdminControllerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-03T14:15:58.529Z" hostname="MacBook-Pro-3.local" time="0.021">
+  <properties />
+  <testcase name="rejectDecisionUsesLimitTypeAndNoStore()" classname="com.simulatedbank.banking.admin.adapter.in.LimitAdminControllerTest" time="0.012" />
+  <testcase name="createMapsTheLimitProposalAndReturns201WithLocation()" classname="com.simulatedbank.banking.admin.adapter.in.LimitAdminControllerTest" time="0.008" />
+  </testsuite>

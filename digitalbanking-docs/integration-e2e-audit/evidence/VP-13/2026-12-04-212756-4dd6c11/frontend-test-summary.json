@@ -1,0 +1,1318 @@
+{
+  "node": "22.14.0",
+  "maxWorkers": 2,
+  "counts": {
+    "numTotalTests": 270,
+    "numPassedTests": 270,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "initialDefaultWorkerCounts": {
+    "numTotalTests": 270,
+    "numPassedTests": 269,
+    "numFailedTests": 1,
+    "numPendingTests": 0
+  },
+  "suites": [
+    {
+      "file": "src/api/client.test.ts",
+      "tests": [
+        {
+          "name": "HTTP and session lifecycle uses real base, credentials, authorization and the supplied idempotency key",
+          "status": "passed"
+        },
+        {
+          "name": "HTTP and session lifecycle handles 204 without parsing JSON",
+          "status": "passed"
+        },
+        {
+          "name": "HTTP and session lifecycle refreshes once for concurrent callers and checks server user shape",
+          "status": "passed"
+        },
+        {
+          "name": "HTTP and session lifecycle retries a safe read once after refresh",
+          "status": "passed"
+        },
+        {
+          "name": "HTTP and session lifecycle does not refresh/replay a money mutation after 401",
+          "status": "passed"
+        },
+        {
+          "name": "HTTP and session lifecycle never accepts a late response from a previous user",
+          "status": "passed"
+        },
+        {
+          "name": "HTTP and session lifecycle honors Retry-After before allowing another request",
+          "status": "passed"
+        },
+        {
+          "name": "HTTP and session lifecycle treats network/invalid successful responses as unknown outcomes",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/stores/session.test.ts",
+      "tests": [
+        {
+          "name": "role routing and pending intents requires customer PIN but never forces staff PIN",
+          "status": "passed"
+        },
+        {
+          "name": "role routing and pending intents uses the server transfer state rather than amount to choose OTP/results",
+          "status": "passed"
+        },
+        {
+          "name": "role routing and pending intents retains the same business intent without PIN and clears it on user change",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/mocks/ApprovalPreview.test.tsx",
+      "tests": [
+        {
+          "name": "shows only approval metadata and disables decisions",
+          "status": "passed"
+        },
+        {
+          "name": "shows empty and error states from explicit fixture scenarios",
+          "status": "passed"
+        },
+        {
+          "name": "applies contract request type filter and gives a safe missing-detail state",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/mocks/AuditPreview.test.tsx",
+      "tests": [
+        {
+          "name": "reads the audit page and detail through the declared GET paths without rendering open state",
+          "status": "passed"
+        },
+        {
+          "name": "shows empty and forbidden states",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/mocks/AuthPreview.test.tsx",
+      "tests": [
+        {
+          "name": "mounts the actual preview host, clears old cache, restores its fixture on remount and clears it on logout",
+          "status": "passed"
+        },
+        {
+          "name": "runs MFA through the actual preview host and exposes only an explicit synthetic OTP helper",
+          "status": "passed"
+        },
+        {
+          "name": "keeps a staff fixture in the session summary without opening customer screens",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/mocks/CustomerPreview.test.tsx",
+      "tests": [
+        {
+          "name": "shows customer account, detail and masked profile through the v2 mock",
+          "status": "passed"
+        },
+        {
+          "name": "shows explicit forbidden and missing fixture outcomes",
+          "status": "passed"
+        },
+        {
+          "name": "shows an empty list and service error without stale account data",
+          "status": "passed"
+        },
+        {
+          "name": "supports a direct detail URL and renders the fixture ownership denial",
+          "status": "passed"
+        },
+        {
+          "name": "loads customer data under StrictMode effect replay",
+          "status": "passed"
+        },
+        {
+          "name": "opens customer history and a masked transaction detail without transfer actions",
+          "status": "passed"
+        },
+        {
+          "name": "keeps a contract status filter and shows a safe missing detail",
+          "status": "passed"
+        },
+        {
+          "name": "filters by owned account, direction, money and an exclusive time range",
+          "status": "passed"
+        },
+        {
+          "name": "shows customer limits, nullable empty state and service error from the mock",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/mocks/FraudPreview.test.tsx",
+      "tests": [
+        {
+          "name": "reads flags and shows detail from list with all review decisions disabled",
+          "status": "passed"
+        },
+        {
+          "name": "shows empty and forbidden states",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/mocks/RolePreview.test.tsx",
+      "tests": [
+        {
+          "name": "builds exactly the four contract discriminants without mixing role and privilege fields",
+          "status": "passed"
+        },
+        {
+          "name": "shows review and reads only ROLE_CHANGE approvals without sending a mutation",
+          "status": "passed"
+        },
+        {
+          "name": "switches the approval panel to an empty GET fixture",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/mocks/StaffCustomerPreview.test.tsx",
+      "tests": [
+        {
+          "name": "reads masked customer and accounts by ID without sending phone search",
+          "status": "passed"
+        },
+        {
+          "name": "shows a safe empty-account state and a forbidden state",
+          "status": "passed"
+        },
+        {
+          "name": "shows a safe not-found state for an unknown ID",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/mocks/TransferPreview.test.tsx",
+      "tests": [
+        {
+          "name": "loads only source accounts and keeps submit disabled while recipient confirmation is unresolved",
+          "status": "passed"
+        },
+        {
+          "name": "reviews schema-valid input while keeping the transfer action disabled",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/mocks/handlers.test.ts",
+      "tests": [
+        {
+          "name": "target-contract mock API starts anonymous, exposes fixture session/accounts and clears on logout",
+          "status": "passed"
+        },
+        {
+          "name": "target-contract mock API fails closed for v1 login until the MFA flow is implemented",
+          "status": "passed"
+        },
+        {
+          "name": "target-contract mock API fails closed for an unimplemented API instead of reaching backend",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/mocks/legacy-preview.test.ts",
+      "tests": [
+        {
+          "name": "UI fixture adapter boundary blocks every legacy mutation before a network request is made",
+          "status": "passed"
+        },
+        {
+          "name": "UI fixture adapter boundary does not silently lose new-contract decimal fractions in the legacy renderer",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/mocks/v2-auth-persistence.test.ts",
+      "tests": [
+        {
+          "name": "stores one explicit fixture flag only and restores the synthetic session after reload setup",
+          "status": "passed"
+        },
+        {
+          "name": "ignores arbitrary storage data instead of decoding it as user/session metadata",
+          "status": "passed"
+        },
+        {
+          "name": "clears the fixture flag on failed logout but retains same-page mock state for explicit server recheck",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/mocks/v2-auth.test.ts",
+      "tests": [
+        {
+          "name": "v2 Security baseline mock uses the v2 cookie name/path and clears it only after CSRF logout",
+          "status": "passed"
+        },
+        {
+          "name": "v2 Security baseline mock returns LOGIN_MFA for the explicit challenge fixture without creating a session",
+          "status": "passed"
+        },
+        {
+          "name": "v2 Security baseline mock keeps the v1 preview fixture independent from the v2 mock session",
+          "status": "passed"
+        },
+        {
+          "name": "v2 Security baseline mock rejects malformed login JSON and the legacy phone payload",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/mocks/v2-customer.test.ts",
+      "tests": [
+        {
+          "name": "customer self v2 mock requires a synthetic session for each read",
+          "status": "passed"
+        },
+        {
+          "name": "customer self v2 mock returns masked profile and account DTOs with decimal-string balances",
+          "status": "passed"
+        },
+        {
+          "name": "customer self v2 mock distinguishes malformed IDs, another customer's synthetic account and missing accounts",
+          "status": "passed"
+        },
+        {
+          "name": "customer self v2 mock fails closed on an invalid status filter whose response is unspecified",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/mocks/wait-for-control.test.ts",
+      "tests": [
+        {
+          "name": "permits startup immediately when a worker controls the page",
+          "status": "passed"
+        },
+        {
+          "name": "holds startup until controllerchange, ignoring events without a controller",
+          "status": "passed"
+        },
+        {
+          "name": "fails closed after the dev startup timeout and removes the listener",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/auth/AuthPages.test.tsx",
+      "tests": [
+        {
+          "name": "recovery never opens password form before server verification; confirmation mismatch never sends reset",
+          "status": "passed"
+        },
+        {
+          "name": "registration verifies OTP through the new API before displaying profile and sends proof without OTP",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/transfers/TransferPage.test.tsx",
+      "tests": [
+        {
+          "name": "blocks a new transfer after an unknown response and manually reconciles with the original key and payload",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/shared/api/client.test.ts",
+      "tests": [
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) notifies the staff host on a valid 403 without treating it as session expiry",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) preserves status and original body correlation separately from request headers",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) does not parse a 204 body",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) requires CSRF before protected POST but public login can explicitly omit it",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) does not invalidate session for AUTH_OTP_INVALID",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) does not invalidate session for AUTH_INVALID_CREDENTIALS",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) does not invalidate session for FUTURE_AUTH_CODE",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) invalidates only the current AUTH_SESSION_EXPIRED response",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) preserves error metadata, allows only known form fields, and renders safe messages",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) rejects invalid upstream response without treating it as a session expiry",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) rejects invalid upstream response without treating it as a session expiry",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) has no implicit retries even for retryable errors and Retry-After",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) rejects a non-JSON-serializable body before sending a request",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) keeps only trace metadata when an error is constructed from a response envelope",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) cancels an in-flight request through the caller signal",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) uses a safe fallback for unknown code __proto__",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) uses a safe fallback for unknown code constructor",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) blocks requests after client disposal",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) rejects a stale response even when a fetch implementation ignores cancellation",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) honors external cancellation, including already aborted signals",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) times out ordinary requests at 10 seconds without claiming server failure",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) rejects base escaping path https://elsewhere.test/",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) rejects base escaping path //elsewhere.test",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) rejects base escaping path /../auth/session",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) rejects base escaping path /%2e%2e/auth/session",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) rejects base escaping path /\n../auth/session",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) rejects base escaping path /%2e%2e%2fauth/session",
+          "status": "passed"
+        },
+        {
+          "name": "shared transport primitives (fetch doubles, no business handlers) rejects base escaping path /a\\b",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/shared/api/contracts.test.mjs",
+      "tests": [
+        {
+          "name": "separate v1/v2 contracts preserves v1 session and masked account owner in the additive v1.2.0 contract",
+          "status": "passed"
+        },
+        {
+          "name": "separate v1/v2 contracts keeps the historical v2 draft separate from the newer v1 contract",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/shared/api/v1-transport.test.mjs",
+      "tests": [
+        {
+          "name": "preserves the v1 422 replay body and both correlation IDs without retry",
+          "status": "passed"
+        },
+        {
+          "name": "preserves the v1 428 challenge and 409 Retry-After without performing a retry",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/shared/lib/id.test.ts",
+      "tests": [
+        {
+          "name": "ID contract preserves the exact string 1",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract preserves the exact string 3001",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract preserves the exact string 9007199254740993",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract preserves the exact string 9223372036854775807",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract preserves the exact string 9999999999999999999",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract rejects invalid ID without coercion: \"0\"",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract rejects invalid ID without coercion: \"01\"",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract rejects invalid ID without coercion: \"-1\"",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract rejects invalid ID without coercion: \"1.0\"",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract rejects invalid ID without coercion: \"1e3\"",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract rejects invalid ID without coercion: \"10000000000000000000\"",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract rejects invalid ID without coercion: \" 1\"",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract rejects invalid ID without coercion: \"1\\n\"",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract rejects invalid ID without coercion: 3001",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract rejects invalid ID without coercion: 9007199254740992",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract rejects invalid ID without coercion: null",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract rejects invalid ID without coercion: undefined",
+          "status": "passed"
+        },
+        {
+          "name": "ID contract rejects invalid ID without coercion: {}",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/shared/lib/money.test.ts",
+      "tests": [
+        {
+          "name": "Money contract and exact arithmetic round-trips 0.00 without Number conversion",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic round-trips 0.01 without Number conversion",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic round-trips 1.05 without Number conversion",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic round-trips 150000.00 without Number conversion",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic round-trips 99999999999999999.99 without Number conversion",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic adds decimal amounts exactly and serializes a two-digit scale",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \"1\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \"1.2\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \"1.230\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \"01.00\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \"-1.00\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \"+1.00\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \".10\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \"1e2\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \"1,00\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \"1,000.00\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \" 1.00\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \"1.00 \"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \"100000000000000000.00\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \"NaN\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \"Infinity\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: \"1.00\\n\"",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: 1",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: 0",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: null",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: undefined",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects invalid Money rather than rounding/coercing: {}",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic rejects negative results and precision overflow",
+          "status": "passed"
+        },
+        {
+          "name": "Money contract and exact arithmetic retains cents and large integer precision when formatting VND",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/shared/auth/feature-policy.test.ts",
+      "tests": [
+        {
+          "name": "single-bank read display policy opens the customer dashboard only for a customer session",
+          "status": "passed"
+        },
+        {
+          "name": "single-bank read display policy opens the staff workspace only for a staff role snapshot",
+          "status": "passed"
+        },
+        {
+          "name": "single-bank read display policy maps OPERATIONS to profile=true and accounts=true",
+          "status": "passed"
+        },
+        {
+          "name": "single-bank read display policy maps ADMIN to profile=true and accounts=true",
+          "status": "passed"
+        },
+        {
+          "name": "single-bank read display policy maps AUDITOR to profile=false and accounts=true",
+          "status": "passed"
+        },
+        {
+          "name": "single-bank read display policy fails closed for a customer or mixed customer/staff role snapshot",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/shared/auth/mfa.test.ts",
+      "tests": [
+        {
+          "name": "login MFA controller and explicit MSW fixtures verifies the current challenge and refuses reuse without creating another session",
+          "status": "passed"
+        },
+        {
+          "name": "login MFA controller and explicit MSW fixtures resend changes the fixture OTP without resetting used attempts",
+          "status": "passed"
+        },
+        {
+          "name": "login MFA controller and explicit MSW fixtures locks after the attempt count declared by the synthetic challenge and cannot resend",
+          "status": "passed"
+        },
+        {
+          "name": "login MFA controller and explicit MSW fixtures does not accept or resend an expired fixture challenge",
+          "status": "passed"
+        },
+        {
+          "name": "login MFA controller and explicit MSW fixtures requires the exact current challenge and clears local context when restarting",
+          "status": "passed"
+        },
+        {
+          "name": "login MFA controller and explicit MSW fixtures rejects OTP outside the wire schema: \"12345\"",
+          "status": "passed"
+        },
+        {
+          "name": "login MFA controller and explicit MSW fixtures rejects OTP outside the wire schema: \"123456789\"",
+          "status": "passed"
+        },
+        {
+          "name": "login MFA controller and explicit MSW fixtures rejects OTP outside the wire schema: \"12A456\"",
+          "status": "passed"
+        },
+        {
+          "name": "login MFA controller and explicit MSW fixtures rejects OTP outside the wire schema: \"123456\\n\"",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/shared/auth/session.test.ts",
+      "tests": [
+        {
+          "name": "v2 memory session with approved MSW handlers bootstraps anonymous, logs in without legacy token JSON, reloads metadata and logs out with CSRF/204",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers lowercases username and preserves password bytes",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers keeps LOGIN_MFA as pending challenge without authenticating",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers carries the previous session CSRF when a new login can have an ambient cookie",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers requires the explicit v2 base",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers rejects query/hash bases that only appear to end in v2",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers rejects legacy login DTO and unknown role before retaining a session",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers projects approved metadata only, stripping unexpected secret fields",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers distinguishes bootstrap network error from anonymous and permits explicit retry",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers clears local session/cache on offline logout and reports server outcome unconfirmed",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers does not let a delayed login restore data after logout",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers cannot let an old bootstrap overwrite a newer login",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers cannot let an old logout completion clear a newer login",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers clears the previous user's cache before a new login starts",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers retains an authenticated session for OTP 401 but clears for session expiry",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers returns unconfirmed logout for an already expired server session",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers rejects malformed challenge response without storing authentication",
+          "status": "passed"
+        },
+        {
+          "name": "v2 memory session with approved MSW handlers disposal cancels requests and clears secret metadata",
+          "status": "passed"
+        },
+        {
+          "name": "tab invalidation signals clears peers without sharing session data or producing an echo",
+          "status": "passed"
+        },
+        {
+          "name": "tab invalidation signals browser adapter sends only a literal signal and ignores arbitrary incoming data",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/shared/auth/v1-session.test.ts",
+      "tests": [
+        {
+          "name": "BE v1.1.0 auth boundary uses 202 LOGIN_NEW_DEVICE, OTP session, rotated CSRF and 204 logout",
+          "status": "passed"
+        },
+        {
+          "name": "BE v1.1.0 auth boundary refreshes proof once on logout 403 without reattaching the cleared session",
+          "status": "passed"
+        },
+        {
+          "name": "BE v1.1.0 auth boundary does not retry logout against a different actor",
+          "status": "passed"
+        },
+        {
+          "name": "BE v1.1.0 auth boundary does not retry logout against a new session for the same actor",
+          "status": "passed"
+        },
+        {
+          "name": "BE v1.1.0 auth boundary does not loop when the refreshed proof is rejected again",
+          "status": "passed"
+        },
+        {
+          "name": "BE v1.1.0 auth boundary does not replay logout if a new login replaces its in-flight proof refresh",
+          "status": "passed"
+        },
+        {
+          "name": "BE v1.1.0 auth boundary rejects v2 login purpose and wrong base without retaining a session",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/accounts/v1/V1CustomerDashboard.test.tsx",
+      "tests": [
+        {
+          "name": "submits once and shows a receipt with 'Thời điểm hoàn tất'",
+          "status": "passed"
+        },
+        {
+          "name": "submits once and shows a receipt with 'Thời điểm tạo'",
+          "status": "passed"
+        },
+        {
+          "name": "opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation",
+          "status": "passed"
+        },
+        {
+          "name": "opens approved M3 history and limits screens through v1 reads",
+          "status": "passed"
+        },
+        {
+          "name": "reads masked v1 accounts, opens detail without inventing owner name, and reads profile",
+          "status": "passed"
+        },
+        {
+          "name": "does not show another account when v1 rejects a direct URL",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/accounts/v1/customer-read-api.test.ts",
+      "tests": [
+        {
+          "name": "reads v1 customer endpoints and retains only the masked owner projection",
+          "status": "passed"
+        },
+        {
+          "name": "rejects wrong version, unsafe IDs and invalid v1 balances",
+          "status": "passed"
+        },
+        {
+          "name": "preserves a v1 forbidden response for the caller",
+          "status": "passed"
+        },
+        {
+          "name": "notifies the auth host when a customer GET finds an expired session",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/accounts/v1/customer-read-contract.test.mjs",
+      "tests": [
+        {
+          "name": "maps the three customer reads to the delivered v1 operation IDs",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/accounts/v2/CustomerPanels.test.tsx",
+      "tests": [
+        {
+          "name": "renders masked customer profile and handles missing optional fields",
+          "status": "passed"
+        },
+        {
+          "name": "shows masked account and preserves full decimal precision",
+          "status": "passed"
+        },
+        {
+          "name": "shows account detail using only the masked number and server owner",
+          "status": "passed"
+        },
+        {
+          "name": "shows a safe fallback for an unknown account status",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/accounts/v2/customer-api.test.ts",
+      "tests": [
+        {
+          "name": "preserves an unknown status for the safe UI fallback and drops unexpected fields",
+          "status": "passed"
+        },
+        {
+          "name": "rejects an invalid decimal amount instead of displaying a corrupted balance",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/approvals/v1/LimitApprovalActions.test.tsx",
+      "tests": [
+        {
+          "name": "keeps the reviewed request and key after HTTP 422",
+          "status": "passed"
+        },
+        {
+          "name": "keeps the reviewed request and key after HTTP 503",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/approvals/v2/approval-api.test.ts",
+      "tests": [
+        {
+          "name": "requests only contract list filters and validates page metadata",
+          "status": "passed"
+        },
+        {
+          "name": "rejects malformed approval IDs before sending a request",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/audit/v1/audit-export.test.ts",
+      "tests": [
+        {
+          "name": "reads an authorized attachment as binary with the applied filters and no pagination",
+          "status": "passed"
+        },
+        {
+          "name": "rejects unsafe export metadata (text/html, attachment; filename=\"audit-fixture.jsonl\")",
+          "status": "passed"
+        },
+        {
+          "name": "rejects unsafe export metadata (application/x-ndjson, inline; filename=\"audit-fixture.jsonl\")",
+          "status": "passed"
+        },
+        {
+          "name": "rejects unsafe export metadata (application/x-ndjson, attachment; filename=\"../audit-fixture.jsonl\")",
+          "status": "passed"
+        },
+        {
+          "name": "rejects unsafe export metadata (application/x-ndjson, attachment; filename=\"audit-fixture.csv\")",
+          "status": "passed"
+        },
+        {
+          "name": "cancels a streaming export after the session is invalidated",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/auth/v2/AuthFlow.test.tsx",
+      "tests": [
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW renders the approved metadata-only summary for CUSTOMER without inferring business navigation",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW renders the approved metadata-only summary for OPERATIONS without inferring business navigation",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW renders the approved metadata-only summary for ADMIN without inferring business navigation",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW renders the approved metadata-only summary for AUDITOR without inferring business navigation",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW shows bootstrap loading before anonymous login and validates required fields in Vietnamese",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW logs in with username, renders an injected test-only authenticated slot and logs out",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW keeps username and clears password after invalid credentials",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW keeps a network bootstrap error distinct from anonymous and supports explicit retry",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW can intentionally return to login from bootstrap failure",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW prevents double login while a response is delayed",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW handles 202/incorrect OTP/resend and keeps attempts governed by server metadata",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW keeps the current OTP verifiable when resend returns Retry-After 60",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW keeps the current OTP verifiable when resend returns Retry-After 300",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW keeps verify throttled when verify returns 429 and a resend succeeds",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW blocks both OTP actions after terminal HTTP 410",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW blocks both OTP actions after terminal HTTP 423",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW shows an expired challenge and only offers a restart",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW a direct challenge URL without memory context returns to login",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW reports logout failure without claiming server revocation",
+          "status": "passed"
+        },
+        {
+          "name": "auth v2 UI wiring to real session primitives and MSW is safe under StrictMode bootstrap effect replay",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/fraud/v2/fraud-api.test.ts",
+      "tests": [
+        {
+          "name": "filters contract GET by status and keeps page metadata",
+          "status": "passed"
+        },
+        {
+          "name": "rejects invalid pagination before any request",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/history/v1/history-read-api.test.ts",
+      "tests": [
+        {
+          "name": "reads v1 history with a safe customer filter and reference detail",
+          "status": "passed"
+        },
+        {
+          "name": "rejects unsafe history query and reference before any request",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/limits/v1/limits-read-api.test.ts",
+      "tests": [
+        {
+          "name": "reads customer self limits by optional account scope",
+          "status": "passed"
+        },
+        {
+          "name": "rejects unsafe scope and malformed limits response",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/staff/v1/V1StaffWorkspace.test.tsx",
+      "tests": [
+        {
+          "name": "blocks an auditor's direct approval URL without requesting approval data",
+          "status": "passed"
+        },
+        {
+          "name": "shows only server decision metadata for a APPLIED limit approval",
+          "status": "passed"
+        },
+        {
+          "name": "shows only server decision metadata for a REJECTED limit approval",
+          "status": "passed"
+        },
+        {
+          "name": "shows only server decision metadata for a PENDING limit approval",
+          "status": "passed"
+        },
+        {
+          "name": "does not expose audit export to an Admin with read access",
+          "status": "passed"
+        },
+        {
+          "name": "shows export HTTP 413 without downloading or retrying",
+          "status": "passed"
+        },
+        {
+          "name": "shows export HTTP 403 without downloading or retrying",
+          "status": "passed"
+        },
+        {
+          "name": "shows export HTTP 429 without downloading or retrying",
+          "status": "passed"
+        },
+        {
+          "name": "hands a successful export to the browser once and releases its object URL",
+          "status": "passed"
+        },
+        {
+          "name": "reads only masked accounts for an auditor's exact-ID customer URL",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/transfers/v1/RecipientResolvePanel.test.tsx",
+      "tests": [
+        {
+          "name": "resolves exact input with cookie/CSRF and only permits recipient review; never sends a transfer",
+          "status": "passed"
+        },
+        {
+          "name": "ignores an old response after destination changes",
+          "status": "passed"
+        },
+        {
+          "name": "does not reveal a name on generic unavailable and honors Retry-After for quota errors",
+          "status": "passed"
+        },
+        {
+          "name": "rejects a response that includes unexpected fields instead of caching or rendering it",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/transfers/v1/TransferRecoveryView.test.tsx",
+      "tests": [
+        {
+          "name": "respects a valid Retry-After across reference edits without retrying automatically",
+          "status": "passed"
+        },
+        {
+          "name": "queries only existing GET by reference; PENDING keeps the warning and blocks acknowledgement",
+          "status": "passed"
+        },
+        {
+          "name": "does not infer an old attempt from an arbitrary terminal lookup after reload; manual acknowledgement is explicit",
+          "status": "passed"
+        },
+        {
+          "name": "keeps a missing transfer uncertain rather than interpreting 404 as a failed submission",
+          "status": "passed"
+        },
+        {
+          "name": "ignores stale terminal GET when the reference input changes",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/transfers/v1/transfer-controller.test.ts",
+      "tests": [
+        {
+          "name": "blocks double submit and sends one immutable payload/key with CSRF after 428/OTP verification",
+          "status": "passed"
+        },
+        {
+          "name": "retains unknown and replays the same key/body after a lost response",
+          "status": "passed"
+        },
+        {
+          "name": "keeps 422 terminal replay FAILED and never turns it into a success toast",
+          "status": "passed"
+        },
+        {
+          "name": "separates pre-T1 rejection from unknown, and refuses a malformed terminal proof",
+          "status": "passed"
+        },
+        {
+          "name": "honors in-progress Retry-After and stops retrying a conflict",
+          "status": "passed"
+        },
+        {
+          "name": "limits manual retries by injected monotonic policy without generating a replacement key",
+          "status": "passed"
+        },
+        {
+          "name": "expires the monotonic retry window even when manual retries remain",
+          "status": "passed"
+        },
+        {
+          "name": "OTP continuation leaves the three manual error retries available",
+          "status": "passed"
+        },
+        {
+          "name": "never treats a defensive 202 PENDING as completed; GET terminal ends the attempt",
+          "status": "passed"
+        },
+        {
+          "name": "disposal preserves the guard and never schedules an automatic retry",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/transfers/v1/transfer-recovery.test.ts",
+      "tests": [
+        {
+          "name": "persists only a warning before sending, keeps it on unknown, and blocks a fresh attempt after reload",
+          "status": "passed"
+        },
+        {
+          "name": "does not send on storage failure, silent write failure, or missing cross-tab lock",
+          "status": "passed"
+        },
+        {
+          "name": "serializes tabs and acknowledgement while a submission is still running",
+          "status": "passed"
+        },
+        {
+          "name": "clears automatically only for the authoritative terminal reference of the live attempt",
+          "status": "passed"
+        },
+        {
+          "name": "session invalidation discards reference and rejects late bindings without erasing the warning",
+          "status": "passed"
+        },
+        {
+          "name": "does not replace the reference of an existing attempt",
+          "status": "passed"
+        },
+        {
+          "name": "retains the warning if clearing storage silently fails after a known terminal result",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

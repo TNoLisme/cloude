@@ -1,0 +1,5 @@
+18:58:43.775 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:15532/digital_banking (PostgreSQL 16.15)
+18:58:43.830 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 26 migrations (execution time 00:00.030s)
+VP01_VALIDATION {"valid":true,"migrationsValidated":26}
+
+exit=0

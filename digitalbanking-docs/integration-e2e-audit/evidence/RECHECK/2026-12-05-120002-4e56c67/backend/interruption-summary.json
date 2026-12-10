@@ -1,0 +1,16 @@
+{
+  "status": "Blocked",
+  "exitCode": 143,
+  "reason": "Docker VM full, owned Gradle launcher stopped; fresh full-suite JUnit not produced",
+  "collector": "Rejected stale JUnit from previous run; no previous results counted as fresh",
+  "command": [
+    "bash",
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "check",
+    "--console=plain",
+    "--rerun-tasks",
+    "--offline"
+  ]
+}

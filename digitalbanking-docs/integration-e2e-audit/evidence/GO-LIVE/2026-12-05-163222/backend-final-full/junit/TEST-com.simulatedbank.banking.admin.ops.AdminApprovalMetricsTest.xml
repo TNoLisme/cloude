@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.ops.AdminApprovalMetricsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:20:50.454Z" hostname="MacBook-Pro-3.local" time="0.004" originalXmlSha256="772246a1f1971e4bdef73fd90b09367f05e15bdd2a9d311f1b9bce44685a1412">
+  <testcase name="metricNames exposes exactly the documented workflow meters" classname="com.simulatedbank.banking.admin.ops.AdminApprovalMetricsTest" time="0.001" />
+  <testcase name="counters, timers and the stuck gauge record the documented values" classname="com.simulatedbank.banking.admin.ops.AdminApprovalMetricsTest" time="0.001" />
+  <testcase name="unexpected label values never create a series" classname="com.simulatedbank.banking.admin.ops.AdminApprovalMetricsTest" time="0.001" />
+  <testcase name="every emitted tag value belongs to the fixed catalog" classname="com.simulatedbank.banking.admin.ops.AdminApprovalMetricsTest" time="0.0" />
+  <testcase name="a broken MeterRegistry never propagates to the caller" classname="com.simulatedbank.banking.admin.ops.AdminApprovalMetricsTest" time="0.0" />
+  </testsuite>

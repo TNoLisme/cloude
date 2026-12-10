@@ -1,0 +1,344 @@
+{
+  "matched": 21,
+  "requests": 21,
+  "chrome": 0,
+  "directApi": 21,
+  "rows": [
+    {
+      "source": "HTTP QA",
+      "actor": "qa-sender",
+      "phase": "default-without-policy-max",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "a6f528f0-bd97-4def-8bd1-b886c2890a77",
+      "be": {
+        "timestamp": "2026-11-29T16:47:58.756Z",
+        "method": "GET",
+        "route": "/api/v1/limits",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "default-without-policy-max",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 428,
+      "correlationId": "324cdc41-59fd-4a15-b544-d8038ce05812",
+      "be": {
+        "timestamp": "2026-11-29T16:47:59.073Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "default-without-policy-max",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "9f006962-3fa7-4847-a5cd-06b0576ff09d",
+      "be": {
+        "timestamp": "2026-11-29T16:47:59.359Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "default-without-policy-max",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 201,
+      "correlationId": "ddc1d801-910a-4a24-a7ec-d8badc33cd08",
+      "be": {
+        "timestamp": "2026-11-29T16:47:59.498Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-sender",
+      "phase": "default-without-policy-max",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "correlationId": "d761d248-ae87-45b4-9a26-5f43f31b873f",
+      "be": {
+        "timestamp": "2026-11-29T16:47:59.631Z",
+        "method": "GET",
+        "route": "/api/v1/limits",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 428,
+      "correlationId": "89f1e4f8-bcb1-4ed5-b15e-116cb9ca7c81",
+      "be": {
+        "timestamp": "2026-11-29T16:47:59.925Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "1a8eba6c-0840-466a-99a0-b7793f278e55",
+      "be": {
+        "timestamp": "2026-11-29T16:48:00.236Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 201,
+      "correlationId": "a1d9bbf8-6a49-4a37-8850-c35fe0c1ff07",
+      "be": {
+        "timestamp": "2026-11-29T16:48:00.278Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-maker",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/admin/limits",
+      "status": 201,
+      "correlationId": "cab87f09-ff2d-4139-84f4-74f3baaa1a59",
+      "be": {
+        "timestamp": "2026-11-29T16:48:00.380Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/admin/limits/13/approve",
+      "status": 428,
+      "correlationId": "dabfb6bc-a67f-4934-b6db-2a43fba85ad6",
+      "be": {
+        "timestamp": "2026-11-29T16:48:00.730Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits/{approvalId}/approve",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "36b43373-3646-45cb-afe0-856c52b1cdc1",
+      "be": {
+        "timestamp": "2026-11-29T16:48:00.965Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/admin/limits/13/approve",
+      "status": 200,
+      "correlationId": "94b22e17-674c-430b-8cd1-2a7af2388d2e",
+      "be": {
+        "timestamp": "2026-11-29T16:48:01.046Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits/{approvalId}/approve",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/admin/limits/13/approve",
+      "status": 200,
+      "correlationId": "d59acc1b-0af8-46c4-a0e7-7379f7cedda3",
+      "be": {
+        "timestamp": "2026-11-29T16:48:01.161Z",
+        "method": "POST",
+        "route": "/api/v1/admin/limits/{approvalId}/approve",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 428,
+      "correlationId": "13c36156-e357-4222-b173-0b2f34505c12",
+      "be": {
+        "timestamp": "2026-11-29T16:48:01.455Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "c31c4045-0cf9-4ffe-9412-f5e1ee9d876f",
+      "be": {
+        "timestamp": "2026-11-29T16:48:01.652Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 201,
+      "correlationId": "3e12e0db-d85f-4487-a510-5296207ee4f8",
+      "be": {
+        "timestamp": "2026-11-29T16:48:01.675Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-admin",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/admin/roles",
+      "status": 201,
+      "correlationId": "0dc9529a-a726-4da7-9f0a-05ec7f50b985",
+      "be": {
+        "timestamp": "2026-11-29T16:48:01.753Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles",
+        "status": 201,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/14/approve",
+      "status": 428,
+      "correlationId": "8c4b26ad-f74d-4326-91bb-c20cc3a55f62",
+      "be": {
+        "timestamp": "2026-11-29T16:48:02.005Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 428,
+        "error_code": "STEP_UP_REQUIRED"
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up/verify",
+      "status": 200,
+      "correlationId": "b76d0c7a-456e-435b-8412-782171217022",
+      "be": {
+        "timestamp": "2026-11-29T16:48:02.201Z",
+        "method": "POST",
+        "route": "/api/v1/auth/step-up/verify",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/14/approve",
+      "status": 200,
+      "correlationId": "b300141b-c48f-4038-9e96-2aa9122cc6f1",
+      "be": {
+        "timestamp": "2026-11-29T16:48:02.222Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 200,
+        "error_code": null
+      }
+    },
+    {
+      "source": "HTTP QA",
+      "actor": "qa-checker",
+      "phase": "recheck-replay-body",
+      "method": "POST",
+      "path": "/api/v1/admin/roles/14/approve",
+      "status": 200,
+      "correlationId": "5704663c-fa3e-4a04-85f3-4228e9e15f27",
+      "be": {
+        "timestamp": "2026-11-29T16:48:02.304Z",
+        "method": "POST",
+        "route": "/api/v1/admin/roles/{approvalId}/approve",
+        "status": 200,
+        "error_code": null
+      }
+    }
+  ]
+}

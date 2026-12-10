@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:41:38.589Z" hostname="MacBook-Pro-3.local" time="0.007">
+  <properties />
+  <testcase name="sourceFormatsPreserveOnlyPermittedParts()" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.001" />
+  <testcase name="missingValuesStayAbsent()" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[1] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x000000080172dc10@7a739cd9, input=" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[2] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x000000080172d400@43aa1a53, input=12345" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[3] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000000801730000@526178bf, input=abcd" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[4] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000000801730238@69efb5bc, input=123" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.001" />
+  <testcase name="[5] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000000801730470@5bbdd3d6, input=synthetic-phone" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[6] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x00000008017306a8@1736e231, input=0123&#10;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[7] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x00000008017308e0@2758a0e5, input=invalid-email" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[8] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000000801730b18@396f556, input=a@b@example.com" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[9] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000000801730d50@4105aaf, input=a@example.com&#10;secret" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.001" />
+  <testcase name="[10] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000000801730f88@1ec480cc, input=256.0.1.2" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[11] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x00000008017311c0@12a8fa3a, input=203.0.113.42&#10;" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[12] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x00000008017313f8@65b5b560, input=203.0.113" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="[13] mask=com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest$$Lambda/0x0000000801731630@7c47b21e, input=example.com" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  <testcase name="staffFullNameMaskingStaysNullSafeAndFailsClosedOnBlank()" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.001" />
+  <testcase name="staffFullNameMaskingKeepsOnlyFirstCharacterPerToken()" classname="com.simulatedbank.banking.common.crypto.PiiMaskingUtilsTest" time="0.0" />
+  </testsuite>

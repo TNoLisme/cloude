@@ -1,0 +1,28 @@
+{
+  "hostJava": {
+    "command": [
+      "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java",
+      "-version"
+    ],
+    "exitCode": 0,
+    "output": "openjdk version \"21.0.1\" 2023-10-17 LTS\nOpenJDK Runtime Environment Temurin-21.0.1+12 (build 21.0.1+12-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.1+12 (build 21.0.1+12-LTS, mixed mode)"
+  },
+  "node": {
+    "command": [
+      "/Users/dllv/.npm/_npx/1c42e2583fe60b26/node_modules/node/bin/node",
+      "--version"
+    ],
+    "exitCode": 0,
+    "output": "v22.14.0"
+  },
+  "gradle": {
+    "command": [
+      "./gradlew",
+      "--offline",
+      "--no-daemon",
+      "--version"
+    ],
+    "exitCode": 0,
+    "output": "------------------------------------------------------------\nGradle 8.14.3\n------------------------------------------------------------\n\nBuild time:    2025-07-04 13:15:44 UTC\nRevision:      e5ee1df3d88b8ca3a8074787a94f373e3090e1db\n\nKotlin:        2.0.21\nGroovy:        3.0.24\nAnt:           Apache Ant(TM) version 1.10.15 compiled on August 25 2024\nLauncher JVM:  21.0.1 (Eclipse Adoptium 21.0.1+12-LTS)\nDaemon JVM:    /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home (no JDK specified, using current Java home)\nOS:            Mac OS X 15.3.2 aarch64"
+  }
+}

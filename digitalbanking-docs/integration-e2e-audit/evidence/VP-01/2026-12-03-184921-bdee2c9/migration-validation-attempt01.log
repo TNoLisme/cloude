@@ -1,0 +1,14 @@
+/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/ValidateMigration.java:11: error: cannot find symbol
+                result.validationSuccessful, result.migrationsValidated);
+                                                   ^
+  symbol:   variable migrationsValidated
+  location: variable result of type ValidateResult
+/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/ValidateMigration.java:12: error: cannot find symbol
+        if (!result.validationSuccessful || result.migrationsValidated != 26) System.exit(1);
+                                                  ^
+  symbol:   variable migrationsValidated
+  location: variable result of type ValidateResult
+2 errors
+error: compilation failed
+
+exit=1

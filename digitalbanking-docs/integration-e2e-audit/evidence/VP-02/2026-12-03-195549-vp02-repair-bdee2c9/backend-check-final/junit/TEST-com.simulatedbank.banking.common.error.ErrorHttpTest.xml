@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.error.ErrorHttpTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:41:38.820Z" hostname="MacBook-Pro-3.local" time="0.094">
+  <properties />
+  <testcase name="mvcAuthenticationAuthorizationAndUnexpectedFailuresAreSafe(CapturedOutput)" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.009" />
+  <testcase name="frameworkFailuresHaveTheContractFormat(CapturedOutput)" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.036" />
+  <testcase name="[1] sqlState=55P03, code=SERVICE_UNAVAILABLE, http=503" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.009" />
+  <testcase name="[2] sqlState=40P01, code=SERVICE_UNAVAILABLE, http=503" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.002" />
+  <testcase name="[3] sqlState=40001, code=SERVICE_UNAVAILABLE, http=503" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.002" />
+  <testcase name="[4] sqlState=57014, code=SERVICE_UNAVAILABLE, http=503" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.001" />
+  <testcase name="[5] sqlState=08006, code=SERVICE_UNAVAILABLE, http=503" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.002" />
+  <testcase name="[6] sqlState=08007, code=SERVICE_UNAVAILABLE, http=503" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.001" />
+  <testcase name="[7] sqlState=23505, code=INTERNAL_ERROR, http=500" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.002" />
+  <testcase name="[8] sqlState=23514, code=INTERNAL_ERROR, http=500" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.003" />
+  <testcase name="[9] sqlState=XX000, code=INTERNAL_ERROR, http=500" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.002" />
+  <testcase name="successIsNotWrapped()" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.002" />
+  <testcase name="filterAndSecurityEntryPointsUseSharedWriter(CapturedOutput)" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.005" />
+  <testcase name="ownerClassificationWinsOverSqlCause(CapturedOutput)" classname="com.simulatedbank.banking.common.error.ErrorHttpTest" time="0.01" />
+  </testsuite>

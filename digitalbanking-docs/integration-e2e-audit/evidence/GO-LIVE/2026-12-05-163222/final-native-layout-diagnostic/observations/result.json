@@ -1,0 +1,566 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Actual browser200%: unchanged physical window and CSS zoom1; layout width halves and DPR doubles",
+      "status": "PASS"
+    },
+    {
+      "name": "Password and OTP login through Tab/type/Enter for customer",
+      "status": "PASS"
+    },
+    {
+      "name": "Keyboard Enter opens optional ID; native focus ring and Tab trap work at200%",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape closes modal and restores trigger focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Password and OTP login through Tab/type/Enter for staff",
+      "status": "PASS"
+    },
+    {
+      "name": "Account review title, Tab trap, Escape and focus return work at native200%",
+      "status": "PASS"
+    }
+  ],
+  "network": [],
+  "pageErrors": [],
+  "browser": "159.0.8154.6",
+  "renderDiagnostics": [
+    {
+      "name": "login-native200",
+      "innerWidth": 720,
+      "media767": true,
+      "mains": [
+        {
+          "tag": "MAIN",
+          "left": 0,
+          "right": 720,
+          "width": 720,
+          "display": "block"
+        }
+      ],
+      "asides": [],
+      "controls": [
+        {
+          "tag": "INPUT",
+          "left": 110,
+          "right": 610,
+          "width": 500,
+          "display": "inline-block",
+          "role": null,
+          "label": "v2-username"
+        },
+        {
+          "tag": "INPUT",
+          "left": 122,
+          "right": 580,
+          "width": 458,
+          "display": "block",
+          "role": null,
+          "label": "v2-password"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 110,
+          "right": 610,
+          "width": 500,
+          "display": "inline-flex",
+          "role": null,
+          "label": "Đăng nhập"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 110,
+          "right": 258.703125,
+          "width": 148.703125,
+          "display": "block",
+          "role": null,
+          "label": "Kiểm tra lại phiên"
+        }
+      ]
+    },
+    {
+      "name": "customer-native200",
+      "innerWidth": 720,
+      "media767": true,
+      "mains": [
+        {
+          "tag": "MAIN",
+          "left": 0,
+          "right": 720,
+          "width": 720,
+          "display": "block"
+        }
+      ],
+      "asides": [
+        {
+          "tag": "ASIDE",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "display": "none"
+        }
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "left": 328.8515625,
+          "right": 450.3046875,
+          "width": 121.453125,
+          "display": "inline-flex",
+          "role": null,
+          "label": "CCCD của tôi"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 458.3046875,
+          "right": 588.3203125,
+          "width": 130.015625,
+          "display": "inline-flex",
+          "role": null,
+          "label": "Thiết bị tin cậy"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 600.3203125,
+          "right": 700,
+          "width": 99.6796875,
+          "display": "flex",
+          "role": null,
+          "label": "Đăng xuất"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 18,
+          "right": 116.8984375,
+          "width": 98.8984375,
+          "display": "flex",
+          "role": null,
+          "label": "Trang chủ"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 124.8984375,
+          "right": 197.1953125,
+          "width": 72.296875,
+          "display": "flex",
+          "role": null,
+          "label": "Hồ sơ"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 41,
+          "right": 186.3671875,
+          "width": 145.3671875,
+          "display": "block",
+          "role": null,
+          "label": "Xem chi tiết tài khoản"
+        }
+      ]
+    },
+    {
+      "name": "national-id-native200",
+      "innerWidth": 720,
+      "media767": true,
+      "mains": [
+        {
+          "tag": "MAIN",
+          "left": 0,
+          "right": 720,
+          "width": 720,
+          "display": "block"
+        }
+      ],
+      "asides": [
+        {
+          "tag": "ASIDE",
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "display": "none"
+        }
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "left": 328.8515625,
+          "right": 450.3046875,
+          "width": 121.453125,
+          "display": "inline-flex",
+          "role": null,
+          "label": "CCCD của tôi"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 458.3046875,
+          "right": 588.3203125,
+          "width": 130.015625,
+          "display": "inline-flex",
+          "role": null,
+          "label": "Thiết bị tin cậy"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 600.3203125,
+          "right": 700,
+          "width": 99.6796875,
+          "display": "flex",
+          "role": null,
+          "label": "Đăng xuất"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 18,
+          "right": 116.8984375,
+          "width": 98.8984375,
+          "display": "flex",
+          "role": null,
+          "label": "Trang chủ"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 124.8984375,
+          "right": 197.1953125,
+          "width": 72.296875,
+          "display": "flex",
+          "role": null,
+          "label": "Hồ sơ"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 41,
+          "right": 186.3671875,
+          "width": 145.3671875,
+          "display": "block",
+          "role": null,
+          "label": "Xem chi tiết tài khoản"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 570,
+          "right": 614,
+          "width": 44,
+          "display": "block",
+          "role": null,
+          "label": "Close"
+        },
+        {
+          "tag": "INPUT",
+          "left": 124,
+          "right": 596,
+          "width": 472,
+          "display": "inline-block",
+          "role": null,
+          "label": "customer-national-id"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 235.578125,
+          "right": 371.015625,
+          "width": 135.4375,
+          "display": "inline-flex",
+          "role": null,
+          "label": "Tải lại thông tin"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 379.015625,
+          "right": 446.78125,
+          "width": 67.765625,
+          "display": "inline-flex",
+          "role": null,
+          "label": "Đóng"
+        }
+      ]
+    },
+    {
+      "name": "staff-account-native200",
+      "innerWidth": 720,
+      "media767": true,
+      "mains": [
+        {
+          "tag": "MAIN",
+          "left": 224,
+          "right": 720,
+          "width": 496,
+          "display": "block"
+        }
+      ],
+      "asides": [
+        {
+          "tag": "ASIDE",
+          "left": 0,
+          "right": 224,
+          "width": 224,
+          "display": "flex"
+        }
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "left": 441.9921875,
+          "right": 520.6953125,
+          "width": 78.703125,
+          "display": "flex",
+          "role": null,
+          "label": "Vận hành dữ liệu"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 536.6953125,
+          "right": 609,
+          "width": 72.3046875,
+          "display": "flex",
+          "role": null,
+          "label": "Thiết bị tin cậy"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 625,
+          "right": 692,
+          "width": 67,
+          "display": "flex",
+          "role": null,
+          "label": "Đăng xuất"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 252,
+          "right": 402.2421875,
+          "width": 150.2421875,
+          "display": "inline-flex",
+          "role": null,
+          "label": "Đề xuất trạng thái"
+        }
+      ]
+    },
+    {
+      "name": "account-review-native200",
+      "innerWidth": 720,
+      "media767": true,
+      "mains": [
+        {
+          "tag": "MAIN",
+          "left": 224,
+          "right": 720,
+          "width": 496,
+          "display": "block"
+        }
+      ],
+      "asides": [
+        {
+          "tag": "ASIDE",
+          "left": 0,
+          "right": 224,
+          "width": 224,
+          "display": "flex"
+        }
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "left": 441.9921875,
+          "right": 520.6953125,
+          "width": 78.703125,
+          "display": "flex",
+          "role": null,
+          "label": "Vận hành dữ liệu"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 536.6953125,
+          "right": 609,
+          "width": 72.3046875,
+          "display": "flex",
+          "role": null,
+          "label": "Thiết bị tin cậy"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 625,
+          "right": 692,
+          "width": 67,
+          "display": "flex",
+          "role": null,
+          "label": "Đăng xuất"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 252,
+          "right": 402.2421875,
+          "width": 150.2421875,
+          "display": "inline-flex",
+          "role": null,
+          "label": "Đề xuất trạng thái"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 570,
+          "right": 614,
+          "width": 44,
+          "display": "block",
+          "role": null,
+          "label": "Close"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 407.2890625,
+          "right": 493.7578125,
+          "width": 86.46875,
+          "display": "inline-flex",
+          "role": null,
+          "label": "Quay lại"
+        },
+        {
+          "tag": "BUTTON",
+          "left": 501.7578125,
+          "right": 596,
+          "width": 94.2421875,
+          "display": "inline-flex",
+          "role": null,
+          "label": "Xác nhận"
+        }
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "name": "login-native200",
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "innerHeight": 456,
+      "devicePixelRatio": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyZoom": "1",
+      "scrollWidth": 720,
+      "clientWidth": 720,
+      "nativeZoom": 2
+    },
+    {
+      "name": "customer-native200",
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "innerHeight": 456,
+      "devicePixelRatio": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyZoom": "1",
+      "scrollWidth": 720,
+      "clientWidth": 720,
+      "nativeZoom": 2
+    },
+    {
+      "name": "national-id-native200",
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "innerHeight": 456,
+      "devicePixelRatio": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyZoom": "1",
+      "scrollWidth": 720,
+      "clientWidth": 720,
+      "nativeZoom": 2
+    },
+    {
+      "name": "staff-account-native200",
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "innerHeight": 456,
+      "devicePixelRatio": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyZoom": "1",
+      "scrollWidth": 720,
+      "clientWidth": 720,
+      "nativeZoom": 2
+    },
+    {
+      "name": "account-review-native200",
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "innerHeight": 456,
+      "devicePixelRatio": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyZoom": "1",
+      "scrollWidth": 720,
+      "clientWidth": 720,
+      "nativeZoom": 2
+    }
+  ],
+  "nativeZoomProof": {
+    "method": "chrome.tabs.setZoom/getZoom in owned temporary MV3 extension, viewport:null; no CSS/pinch/device-metrics zoom",
+    "before": {
+      "innerWidth": 1440,
+      "outerWidth": 1440,
+      "devicePixelRatio": 1,
+      "visualScale": 1,
+      "cssZoom": "1"
+    },
+    "after": {
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "innerHeight": 456,
+      "devicePixelRatio": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyZoom": "1",
+      "scrollWidth": 720,
+      "clientWidth": 720,
+      "nativeZoom": 2
+    }
+  },
+  "focus": [
+    {
+      "name": "login-username",
+      "tag": "INPUT",
+      "id": "v2-username",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(40, 104, 178)",
+      "focusVisible": true
+    },
+    {
+      "name": "customer-national-id-trigger",
+      "tag": "BUTTON",
+      "id": "",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(40, 104, 178)",
+      "focusVisible": true
+    },
+    {
+      "name": "national-id-input",
+      "tag": "INPUT",
+      "id": "customer-national-id",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(40, 104, 178)",
+      "focusVisible": true
+    },
+    {
+      "name": "account-proposal-trigger",
+      "tag": "BUTTON",
+      "id": "",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(40, 104, 178)",
+      "focusVisible": true
+    }
+  ],
+  "boundaries": [
+    {
+      "name": "unfocused-national-id",
+      "border": "rgb(123, 137, 155)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 3.5630865706561945,
+      "focused": false
+    }
+  ]
+}

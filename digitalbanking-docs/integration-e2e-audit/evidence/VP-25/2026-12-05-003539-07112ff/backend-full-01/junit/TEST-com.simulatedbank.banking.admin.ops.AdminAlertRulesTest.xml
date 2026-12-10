@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.ops.AdminAlertRulesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:39:09.738Z" hostname="MacBook-Pro-3.local" time="0.001" originalXmlSha256="83ef1761927fbadf59d9ae44bd9a01ffb0a3374136ce1df7756c5cb901114dea">
+  <testcase name="every rule carries a valid severity and a runbook annotation" classname="com.simulatedbank.banking.admin.ops.AdminAlertRulesTest" time="0.0" />
+  <testcase name="every expression references only registered or documented metric families" classname="com.simulatedbank.banking.admin.ops.AdminAlertRulesTest" time="0.0" />
+  <testcase name="alert names are unique and non-empty" classname="com.simulatedbank.banking.admin.ops.AdminAlertRulesTest" time="0.0" />
+  <testcase name="the required alert scenarios are covered" classname="com.simulatedbank.banking.admin.ops.AdminAlertRulesTest" time="0.0" />
+  </testsuite>

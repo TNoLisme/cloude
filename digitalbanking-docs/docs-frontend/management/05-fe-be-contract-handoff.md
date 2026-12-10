@@ -59,6 +59,8 @@ Các quyết định phát triển độc lập không thay điều kiện nghi�
 
 ## 4. Phiếu để người phụ trách FE mang chốt với BE
 
+**Cập nhật GAP-09 ngày 28/11/2026:** user ủy quyền FE chọn hướng phù hợp BE; DEC-INT-023 và management/17 chốt dùng GET reference/history + đối chiếu manual, chỉ cờ không dữ liệu ở browser. Không yêu cầu BE bổ sung lookup-by-key hoặc persist dữ liệu nhạy cảm để mở lát này. Q-04/FE-02/FE-03 bên dưới là lịch sử câu hỏi; phạm vi GAP-09 hiện hành theo management/17. GAP-08 và kiểm chứng E2E mutation/recovery vẫn mở, không được suy ra pass từ quyết định này.
+
 Theo yêu cầu người phụ trách FE ngày 17/11/2026: gửi phần BE trước, các lựa chọn phía FE chờ người phụ trách FE chốt sau phản hồi. Các câu hỏi là xác nhận áp dụng/review và đầu vào còn thiếu, không yêu cầu chọn lại C-01..06. Một phần câu trả lời đã có trong docs-common như bảng 4.0; xác nhận bản giao FE và các phần thiếu vẫn **Chờ trả lời/chốt**. Chưa có phản hồi trực tiếp mới từ BE hoặc phê duyệt FE cho các lựa chọn còn mở.
 
 ### 4.0. Phần đã có câu trả lời trong common

@@ -1,0 +1,554 @@
+{
+  "mode": "after",
+  "startedAt": "2026-12-04T08:24:24.583Z",
+  "actions": [
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401,
+      "cid": "ce8fae95-e495-4368-94ed-e419192ffb33",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "cid": "e36604e7-9735-439f-b798-88254dc30f8e",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "cid": "cbe1011b-575f-410e-b300-61ace993e079",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/accounts",
+      "method": "GET",
+      "status": 200,
+      "cid": "6c5e2728-ccf0-415b-bbc7-205d6799c4d0",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 200,
+      "cid": "2b26ded2-0656-4af0-9ebe-98ac0ecda5b3",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "source": "QA HTTP",
+      "scope": "missing CSRF",
+      "path": "/auth/logout",
+      "method": "POST",
+      "status": 403,
+      "cid": "4bd72f0b-52ce-4aad-b406-6ca472bdbd7b",
+      "problem": "AUTH_FORBIDDEN"
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "source": "QA HTTP",
+      "scope": "wrong CSRF",
+      "path": "/auth/logout",
+      "method": "POST",
+      "status": 403,
+      "cid": "039ced3a-d1d1-4146-9409-1e7e5e6fa368",
+      "problem": "AUTH_FORBIDDEN"
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/accounts",
+      "method": "GET",
+      "status": 200,
+      "cid": "7d3973f1-7658-4fee-b3ae-392cf92df24c",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/transactions",
+      "method": "GET",
+      "status": 200,
+      "cid": "18e00a18-9ee8-4583-94cd-ad4ba39d818d",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/logout",
+      "method": "POST",
+      "status": 403,
+      "cid": "b68b2184-ea65-4cf7-b7b5-d15189faef9d",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 200,
+      "cid": "026468d9-32c8-47c8-b8fb-4754f81b206b",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/logout",
+      "method": "POST",
+      "status": 204,
+      "cid": "99d6ab27-f765-4b01-b8ef-ef51e0b45860",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401,
+      "cid": "56d07926-24bf-4aa2-8c8a-75bab7379351",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401,
+      "cid": "dd1b1924-8ee4-46cf-9d8c-4839be252a28",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "source": "QA HTTP",
+      "scope": "original cookie after logout",
+      "path": "/auth/session",
+      "method": "GET",
+      "status": 401,
+      "cid": "3e93dc50-1a43-4a30-b706-34aa2de97ea0"
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401,
+      "cid": "d5ebdf5d-5d52-4911-ae93-9482e17a2f38",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "cid": "70a81a6f-016e-4ab0-a6c5-a803be6d7e4c",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "cid": "a1e9c31a-7afd-4fa1-a2c6-8ee484f6d460",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/audit",
+      "method": "GET",
+      "status": 200,
+      "cid": "b09a1ebb-9ece-456a-aa1a-831f0a541560",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 200,
+      "cid": "1abe8508-43b5-4ede-a062-5bcf37051b8b",
+      "worker": false
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/audit",
+      "method": "GET",
+      "status": 200,
+      "cid": "9cd9d21f-bce9-4dee-a150-d1f9d14519f0",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401,
+      "cid": "55cf295b-29ef-421d-8441-c8245ddfaf25",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "cid": "2e5d7a16-b8c8-4d49-8077-028f6f8c8f0d",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "cid": "d936ed19-998e-4f13-91bc-b0dac0cc99fe",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/accounts",
+      "method": "GET",
+      "status": 200,
+      "cid": "fdbfce3b-2575-4129-abb3-c956098b1b0b",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 200,
+      "cid": "97f97180-be54-46d6-a4ff-566a4600d4d8",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/transactions",
+      "method": "GET",
+      "status": 200,
+      "cid": "dd75c7e2-8f62-4960-8629-5da9a2a77562",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/accounts",
+      "method": "GET",
+      "status": 200,
+      "cid": "f15b5c77-77ae-496e-996e-619b9c8bd845",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 200,
+      "cid": "f9e24be8-6e10-4932-bbc8-20da042384f3",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 200,
+      "cid": "8c6c2ff0-06db-4312-9b22-12f3a4437e13",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/accounts",
+      "method": "GET",
+      "status": 200,
+      "cid": "ed3f80a3-befb-4229-a584-cc7c60a9c2e1",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/limits",
+      "method": "GET",
+      "status": 200,
+      "cid": "96fc7499-526e-4d20-8759-7d5490860d96",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "method": "POST",
+      "status": 200,
+      "cid": "d79e431a-558e-4363-b620-9138d3957f0d",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/transfers",
+      "method": "POST",
+      "status": 201,
+      "cid": "0e64401d-6bdc-4b4b-92f6-780dbb99bebf",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/limits",
+      "method": "GET",
+      "status": 200,
+      "cid": "35fff00e-03e3-470d-83e5-240327465623",
+      "worker": false
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/accounts",
+      "method": "GET",
+      "status": 200,
+      "cid": "d72f0896-6e1d-4a4b-9169-7194f982eb2a",
+      "worker": false
+    },
+    {
+      "phase": "logout-network-failure",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401,
+      "cid": "ab977c7e-1dfc-4485-b2ed-bc396ff06765",
+      "worker": false
+    },
+    {
+      "phase": "logout-network-failure",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "cid": "06d3b93c-afda-434f-8723-a6501a8301c9",
+      "worker": false
+    },
+    {
+      "phase": "logout-network-failure",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "cid": "13a8aaf5-023e-4245-b119-551cc0079b48",
+      "worker": false
+    },
+    {
+      "phase": "logout-network-failure",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/accounts",
+      "method": "GET",
+      "status": 200,
+      "cid": "570e1a2b-6653-4267-a7c6-88148e615911",
+      "worker": false
+    },
+    {
+      "phase": "logout-network-failure",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 200,
+      "cid": "bbeb313e-7cab-406a-bbed-74a0e79ea2a8",
+      "worker": false
+    },
+    {
+      "phase": "logout-network-failure",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/accounts",
+      "method": "GET",
+      "status": 200,
+      "cid": "a3fcfc39-7b36-41cc-adab-f6f5c5ddaeee",
+      "worker": false
+    },
+    {
+      "phase": "logout-network-failure",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/transactions",
+      "method": "GET",
+      "status": 200,
+      "cid": "11899b2c-cc39-4955-8a46-d9849689b63c",
+      "worker": false
+    },
+    {
+      "phase": "logout-network-failure",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 200,
+      "cid": "3c9afbcf-925d-4853-b74d-645b7918c7ed",
+      "worker": false
+    }
+  ],
+  "checks": [
+    {
+      "phase": "after-two-tab-logout",
+      "id": "MSW inactive",
+      "ok": true,
+      "value": {
+        "actor": "qa-sender",
+        "route": "/customer"
+      }
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "id": "CSRF rotated by tab B for the same actor",
+      "ok": true,
+      "value": {
+        "absoluteExpiryEqual": false,
+        "absoluteExpirySameMs": true
+      }
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "id": "BE rejects missing and invalid CSRF",
+      "ok": true,
+      "value": {
+        "missing": 403,
+        "invalid": 403
+      }
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "id": "logout refreshes proof once and revokes server session in both tabs",
+      "ok": true,
+      "value": {
+        "logout": [
+          403,
+          204
+        ],
+        "firstProofIsOriginal": true,
+        "tabA": 401,
+        "tabB": 401,
+        "originalCookie": 401
+      }
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "id": "MSW inactive",
+      "ok": true,
+      "value": {
+        "actor": "qa-auditor",
+        "route": "/staff/audit"
+      }
+    },
+    {
+      "phase": "after-two-tab-logout",
+      "id": "new staff actor cannot reopen old customer history",
+      "ok": true,
+      "value": {
+        "route": "/staff/audit"
+      }
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "id": "MSW inactive",
+      "ok": true,
+      "value": {
+        "actor": "qa-sender",
+        "route": "/customer"
+      }
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "id": "rotation poisons older proof and next explicit bootstrap acquires new proof",
+      "ok": true
+    },
+    {
+      "phase": "mutation-after-tab-rotation",
+      "id": "explicit bootstrap enables subsequent transfer",
+      "ok": true,
+      "value": {
+        "status": 201,
+        "outcome": "COMPLETED",
+        "reference": "TXN80062341GBD50YLNWGZK",
+        "correlation": "0e64401d-6bdc-4b4b-92f6-780dbb99bebf",
+        "requestHadCsrf": true
+      }
+    },
+    {
+      "phase": "logout-network-failure",
+      "id": "MSW inactive",
+      "ok": true,
+      "value": {
+        "actor": "qa-sender",
+        "route": "/customer"
+      }
+    },
+    {
+      "phase": "logout-network-failure",
+      "id": "network failure stays unconfirmed and does not auto retry",
+      "ok": true,
+      "value": {
+        "interruptedAttempts": 1,
+        "serverSession": 200
+      }
+    }
+  ],
+  "errors": [],
+  "pageErrors": [],
+  "chrome": "152.0.7977.82",
+  "finishedAt": "2026-12-04T08:25:06.846Z"
+}

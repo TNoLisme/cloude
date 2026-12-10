@@ -1,0 +1,23 @@
+[
+  {
+    "case": "collector rejects empty JUnit on successful exit",
+    "status": "PASS",
+    "originalExit": 1,
+    "mutatedExit": 0,
+    "mutationDetected": true,
+    "scope": "synthetic QA-runner unit fixture, no application evidence"
+  },
+  {
+    "id": "frontendCleanupTimeout",
+    "fixture": "owned child ignores SIGTERM",
+    "forcedKill": true,
+    "terminated": true,
+    "status": "PASS"
+  },
+  {
+    "id": "notificationCleanupExit",
+    "functionalExit0CleanupFalseReturns": 1,
+    "status": "PASS",
+    "scope": "actual AST exit expression, no worker rerun"
+  }
+]

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.account.api.AccountApiContractTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:46:58.431Z" hostname="MacBook-Pro-3.local" time="0.009" originalXmlSha256="1ed9386e007c4b3b456d7faf08eca23635a6d95e198b71baeaaee55e0ab3372a">
+  <testcase name="snapshotAcceptsOnlyMaskedVndAccountWithPositiveIds()" classname="com.simulatedbank.banking.account.api.AccountApiContractTest" time="0.001" />
+  <testcase name="debitResultCarriesBalanceOnlyWhenApplied()" classname="com.simulatedbank.banking.account.api.AccountApiContractTest" time="0.002" />
+  <testcase name="accessQuerySeparatesOwnerAndStaffScopeExplicitly()" classname="com.simulatedbank.banking.account.api.AccountApiContractTest" time="0.001" />
+  <testcase name="snapshotRejectsUnmaskedNumberMismatchedLast4AndForeignCurrency()" classname="com.simulatedbank.banking.account.api.AccountApiContractTest" time="0.001" />
+  <testcase name="lockedAccountsRequireDistinctPositiveAccounts()" classname="com.simulatedbank.banking.account.api.AccountApiContractTest" time="0.001" />
+  <testcase name="viewRejectsNegativeOrOverScaledMoney()" classname="com.simulatedbank.banking.account.api.AccountApiContractTest" time="0.001" />
+  </testsuite>

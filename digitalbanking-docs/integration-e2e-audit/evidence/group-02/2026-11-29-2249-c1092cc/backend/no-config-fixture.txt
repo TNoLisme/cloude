@@ -1,0 +1,8 @@
+BEGIN
+UPDATE 1
+ customer_id | customer_status | account_id | account_status | limit_configs | usage_rows 
+-------------+-----------------+------------+----------------+---------------+------------
+           3 | ACTIVE          |          3 | ACTIVE         |             0 |          0
+(1 row)
+
+COMMIT

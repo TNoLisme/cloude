@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.migration.CanonicalMigrationChainPostgreSqlIntegrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:48:57.326Z" hostname="MacBook-Pro-3.local" time="1.73" originalXmlSha256="08c983e1fe9fa5337a4cce2bef2c0ae17b840b7eb344a5e618c2054910999e08">
+  <testcase name="anUnknownFutureHistoryRowCannotPassTheDefaultFlywayIgnorePattern()" classname="com.simulatedbank.banking.migration.CanonicalMigrationChainPostgreSqlIntegrationTest" time="0.481" />
+  <testcase name="v25IsIncompleteUntilTheRemainingCanonicalMigrationsAreApplied()" classname="com.simulatedbank.banking.migration.CanonicalMigrationChainPostgreSqlIntegrationTest" time="0.671" />
+  <testcase name="matchingVersionNumbersDoNotHideAChecksumMismatch()" classname="com.simulatedbank.banking.migration.CanonicalMigrationChainPostgreSqlIntegrationTest" time="0.578" />
+  </testsuite>

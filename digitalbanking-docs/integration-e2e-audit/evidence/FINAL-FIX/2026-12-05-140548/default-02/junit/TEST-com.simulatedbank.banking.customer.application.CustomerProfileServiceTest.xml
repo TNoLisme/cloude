@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-05T07:32:41.030Z" hostname="MacBook-Pro-3.local" time="0.089" originalXmlSha256="271459b460bad74c2836b576ad5ed4db23ddb6c85b61764a4452d165ff32146b">
+  <testcase name="corruptBindingOwnershipMismatchStaysForbiddenAndNeverDecryptsForeignPii()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.058" />
+  <testcase name="cryptoFailureFailsClosedWithInternalErrorAndNoPiiDetails()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.003" />
+  <testcase name="nullableContactsStayAbsentInOwnerProjection()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.002" />
+  <testcase name="inactiveCustomerStillReturnsItsOwnProfileWithRealStatus()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.001" />
+  <testcase name="invalidPrincipalIsRejectedBeforeAnyLookup()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.002" />
+  <testcase name="missingCustomerMappingReturnsCustomerNotFoundWithoutTouchingPii()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.002" />
+  <testcase name="retrievalIsStrictlyReadOnly()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.003" />
+  <testcase name="resolvesProfileThroughTheApprovedUserIdBindingExactlyOnce()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.005" />
+  <testcase name="persistenceFailurePropagatesUnchangedInsteadOfBeingReclassifiedAs404()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.003" />
+  <testcase name="ownerSeesFullNameInFullAndContactsAlwaysMasked()" classname="com.simulatedbank.banking.customer.application.CustomerProfileServiceTest" time="0.004" />
+  </testsuite>

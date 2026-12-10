@@ -1,0 +1,78 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp24-d9534573",
+    "sourceSha": "6304243787b6d8d62618f8279b24d128ec5ff38b",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "0bb40e3b2308bfe90e7c97d171d8d7675c11bb27c438e981d2bb02f686e2b4a7",
+    "spa": "/tmp/cloude-vp24-spa-csp",
+    "spaSha256": "6cc089be6e51bc9ef2fa266f6bd764e653ef988f694b65abee20724d13eec5f3",
+    "origin": "https://localhost:18443",
+    "sourceDirty": true,
+    "javaImageId": "sha256:fe91b490ea17ac22e8126c1d6b5a94a836431c8dfdc71cae3840f879523f9d64"
+  },
+  "mode": "exercise",
+  "browser": "158.0.8127.108",
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "HTTPS ingress",
+      "protocols": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "redirectStatus": 308,
+      "privatePorts": true,
+      "proxyOverwritesForwarded": true,
+      "appForwardingDisabled": true,
+      "cors": [
+        200,
+        403
+      ],
+      "leafFingerprint": "4E:4F:D3:37:E9:DE:A9:35:00:91:62:E5:23:1C:A2:3C:8E:C5:18:E6:26:FB:90:14:AB:8B:E4:27:B3:D9:0C:67",
+      "rejectedProtocols": [
+        "TLSv1",
+        "TLSv1.1"
+      ],
+      "rejectedCipher": "ECDHE-RSA-AES128-SHA256",
+      "securityHeaders": true
+    },
+    {
+      "name": "CSP style nonce",
+      "styles": 17,
+      "violations": 0,
+      "evalEnabled": false
+    },
+    {
+      "name": "01 credential hashing and temporary lock",
+      "hashes": {
+        "otpArgon2": true,
+        "blindIndex": true,
+        "piiCiphertext": true,
+        "passwordArgon2": true,
+        "phoneEncrypted": true,
+        "accountEncrypted": true,
+        "fullNameEncrypted": true
+      },
+      "lockStatuses": [
+        401,
+        401,
+        401,
+        401,
+        423
+      ]
+    },
+    {
+      "name": "02 cookie and CSRF",
+      "flags": [
+        "HttpOnly",
+        "Secure",
+        "SameSite=Strict",
+        "Path=/",
+        "Max-Age=28800"
+      ],
+      "statusWithoutToken": 403,
+      "statusWithWrongToken": 403,
+      "apiTransfersBeforeStepUp": 0
+    }
+  ]
+}

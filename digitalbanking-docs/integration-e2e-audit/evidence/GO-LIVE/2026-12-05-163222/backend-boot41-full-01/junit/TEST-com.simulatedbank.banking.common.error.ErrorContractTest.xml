@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.error.ErrorContractTest" tests="4" skipped="0" failures="1" errors="0" timestamp="2026-12-05T11:13:47.138Z" hostname="MacBook-Pro-3.local" time="0.056" originalXmlSha256="f7ac973dc4c154b2fd5ac4991ab48f34dae983b3447340685e89b960ea0fb98d">
+  <testcase name="constraintValidationNeverEchoesCustomMessagesAndReturnViolationsAreInternal()" classname="com.simulatedbank.banking.common.error.ErrorContractTest" time="0.024" />
+  <testcase name="validationAndContextualExtensionsAreFlattenedWithoutChangingCore()" classname="com.simulatedbank.banking.common.error.ErrorContractTest" time="0.003" />
+  <testcase name="entireCatalogMatchesSemanticSourceAndOpenApi()" classname="com.simulatedbank.banking.common.error.ErrorContractTest" time="0.026" />
+  <testcase name="servletWriterWorksWithoutMvcAndDoesNotRewriteCommittedResponse()" classname="com.simulatedbank.banking.common.error.ErrorContractTest" time="0.002">
+    <failure message="Redacted; see private Gradle diagnostic log" type="java.lang.IllegalStateException">	at org.springframework.util.Assert.state(Assert.java:80)
+	at org.springframework.mock.web.MockHttpServletResponse.getOutputStream(MockHttpServletResponse.java:261)
+	at com.simulatedbank.banking.common.error.ProblemWriter.write(ProblemWriter.java:78)
+	at com.simulatedbank.banking.common.error.ProblemWriter.write(ProblemWriter.java:57)
+	at com.simulatedbank.banking.common.error.ErrorContractTest.servletWriterWorksWithoutMvcAndDoesNotRewriteCommittedResponse(ErrorContractTest.java:136)</failure>
+  </testcase>
+  </testsuite>

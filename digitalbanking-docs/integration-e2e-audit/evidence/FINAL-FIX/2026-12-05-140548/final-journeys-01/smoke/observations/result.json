@@ -1,0 +1,44 @@
+{
+  "startedAt": "2026-12-05T08:00:49.539Z",
+  "origin": "http://127.0.0.1:5189",
+  "node": "v22.19.0",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "assertions": [
+    {
+      "phase": "setup",
+      "id": "No browser JavaScript errors",
+      "status": "Pass",
+      "observation": []
+    }
+  ],
+  "network": [],
+  "sessions": [],
+  "pageErrors": [],
+  "runner": "Interrupted",
+  "business": "Blocked",
+  "runtime": {
+    "project": "banking-qa-vp03-913590da",
+    "sourceSha": "af35c5d3deac7036e04ffb38d149b8197a689e1c",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "1473bda6bd05fb67d2e228f42d6be91f427f5806d295d191a0b2aa09efe8ab50",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true,
+    "imageId": "sha256:fe91b490ea17ac22e8126c1d6b5a94a836431c8dfdc71cae3840f879523f9d64",
+    "openapiVersion": "1.3.0",
+    "openapiSha256": "beb1d4ba98bcbab72f03b2782953a40b9cd397ff382f8439d1e4552ac89eeb8b"
+  },
+  "failure": {
+    "phase": "setup",
+    "name": "Error"
+  },
+  "finishedAt": "2026-12-05T08:00:49.794Z"
+}

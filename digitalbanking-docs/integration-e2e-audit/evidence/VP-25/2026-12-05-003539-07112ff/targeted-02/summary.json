@@ -1,0 +1,390 @@
+{
+  "command": [
+    "./gradlew",
+    "--offline",
+    "test",
+    "--rerun-tasks",
+    "--tests",
+    "*ApprovalDecisionIdempotencyPostgreSqlIntegrationTest",
+    "--tests",
+    "*AdminHttpContractPostgreSqlIntegrationTest",
+    "--tests",
+    "*OtpDispatchServiceTest"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 59,
+  "rawLogSha256": "32376869129a6aad5b4c0e9f168bff2603c37e398d9106e76d2146cfc5837583",
+  "sqlStatesObserved": [],
+  "counts": {
+    "passed": 52,
+    "failed": 0,
+    "skipped": 0,
+    "total": 52
+  },
+  "cases": [
+    {
+      "suite": "com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest",
+      "name": "limitApproveAppliesOnceAndRejectIsIdempotent()",
+      "seconds": 1.978,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest",
+      "name": "providerFailureRollsBackClaimAndTheSameKeyRetries()",
+      "seconds": 0.598,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest",
+      "name": "rejectReplayAndConflictWithoutProviderMutation()",
+      "seconds": 0.441,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest",
+      "name": "sameKeyIsScopedByApprovalResource()",
+      "seconds": 0.857,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest",
+      "name": "concurrentDifferentKeysOnlyOneApplies()",
+      "seconds": 0.823,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest",
+      "name": "durableInProgressRecordReturns409WithoutExecuting()",
+      "seconds": 0.024,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest",
+      "name": "concurrentSameKeyHasOneBusinessEffect()",
+      "seconds": 0.426,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest",
+      "name": "expiredRecordStillReplaysButPurgeDoesNotReopenATerminalApproval()",
+      "seconds": 0.488,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest",
+      "name": "c2AuditFailureRollsBackApprovalProviderAndChallengeConsumption()",
+      "seconds": 0.438,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest",
+      "name": "anotherCheckerCannotReplayTheStoredResponse()",
+      "seconds": 0.884,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.ApprovalDecisionIdempotencyPostgreSqlIntegrationTest",
+      "name": "approveThenReplayConflictAndOneBusinessEffect()",
+      "seconds": 0.438,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest",
+      "name": "TST-04: cross-tenant scope is BLOCKED by the canonical schema; actor scope is the boundary",
+      "seconds": 0.044,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest",
+      "name": "TST-04: cookie sessions require CSRF, bearer clients do not, foreign tokens are rejected",
+      "seconds": 0.826,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest",
+      "name": "TST-04: forged actor/tenant metadata never widens scope and IDOR attempts mutate nothing",
+      "seconds": 0.662,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest",
+      "name": "TST-04: security headers, no-store and the RFC 9457 envelope hold on every Admin status",
+      "seconds": 0.277,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest",
+      "name": "TST-04: validation, conflict and terminal statuses are the documented ones; 422 stays inactive",
+      "seconds": 1.255,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "expiryDuringAcceptedSendCannotBeAcknowledged()",
+      "seconds": 0.218,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "changedVerifierCannotBeAcknowledgedByAnOldAcceptedSend()",
+      "seconds": 0.02,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.011,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.007,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[6] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[7] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[8] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "acknowledgementDatabaseFailureIsSanitizedAndNotRetried()",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[6] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[7] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[8] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[9] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[10] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[11] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[12] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "conditionalAcknowledgementLossFailsClosedWithoutResending()",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "causeCyclesAreBoundedAndDoNotTriggerRetry()",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "noConfiguredProviderFailsClosed()",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "deeplyWrappedCausesAreBoundedWithoutRetry()",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[1] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[2] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[3] <parameters redacted>",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[4] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "[5] <parameters redacted>",
+      "seconds": 0.003,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "acceptedMarksOnlyTheExpectedVerifierAndBorrowsTheOriginalArray()",
+      "seconds": 0.004,
+      "status": "Pass",
+      "failureTypes": []
+    },
+    {
+      "suite": "com.simulatedbank.banking.identity.OtpDispatchServiceTest",
+      "name": "gatewayRunsOutsideTheAmbientPostgreSqlTransactionAndAcknowledgementCommitsIndependently()",
+      "seconds": 0.027,
+      "status": "Pass",
+      "failureTypes": []
+    }
+  ]
+}

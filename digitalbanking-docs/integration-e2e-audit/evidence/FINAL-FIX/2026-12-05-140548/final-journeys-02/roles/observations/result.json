@@ -1,0 +1,79 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp03-e66709b9",
+    "sourceSha": "af35c5d3deac7036e04ffb38d149b8197a689e1c",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "1473bda6bd05fb67d2e228f42d6be91f427f5806d295d191a0b2aa09efe8ab50",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true,
+    "trustedDevices": false
+  },
+  "chrome": "158.0.8127.108",
+  "checks": [
+    {
+      "actor": "qa-admin",
+      "path": "/admin/roles",
+      "status": 201,
+      "approvalId": "1",
+      "approvalStatus": "PENDING",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "6315f11b-b0ed-4a20-b7d0-34b9ee91e854"
+    },
+    {
+      "actor": "qa-checker",
+      "path": "/admin/roles/1/approve",
+      "status": 200,
+      "approvalId": "1",
+      "approvalStatus": "APPLIED",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "fe991e5d-ed15-4f98-bc35-93663f54685a"
+    },
+    {
+      "actor": "qa-admin",
+      "path": "/admin/roles",
+      "status": 201,
+      "approvalId": "2",
+      "approvalStatus": "PENDING",
+      "sameKeyAndBody": true,
+      "verifiedChallenge": true,
+      "writes": 2,
+      "correlationId": "51c1f1c2-ba1d-494b-b822-d16ff28c1dcd"
+    }
+  ],
+  "status": "FAIL",
+  "phase": "REVOKE_ROLE #1",
+  "unauthorizedProposal": 403,
+  "transitions": [
+    {
+      "operation": "ASSIGN_ROLE",
+      "approvalId": "1",
+      "state": "APPLIED",
+      "before": {
+        "roles": [
+          "OPERATIONS"
+        ],
+        "version": 0,
+        "privileges": []
+      },
+      "after": {
+        "roles": [
+          "AUDITOR",
+          "OPERATIONS"
+        ],
+        "version": 1,
+        "privileges": []
+      },
+      "targetOldSession": 401,
+      "targetNewSession": 200
+    }
+  ]
+}

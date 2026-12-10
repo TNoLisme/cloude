@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.customer.application.CustomerQueryServiceTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:51:06.328Z" hostname="MacBook-Pro-3.local" time="0.003" originalXmlSha256="facb10a7ddf1d57bd108c9199380635d6f9c177515d631db629f7e6399ef8d77">
+  <testcase name="unknownUserReturnsEmptyAfterSingleAuthoritativeLookup()" classname="com.simulatedbank.banking.customer.application.CustomerQueryServiceTest" time="0.0" />
+  <testcase name="resolvesCustomerIdToTheSameMinimalSnapshot()" classname="com.simulatedbank.banking.customer.application.CustomerQueryServiceTest" time="0.0" />
+  <testcase name="persistenceFailurePropagatesPerConventions()" classname="com.simulatedbank.banking.customer.application.CustomerQueryServiceTest" time="0.001" />
+  <testcase name="inactiveCustomerStaysPresentAndDistinctFromMissing()" classname="com.simulatedbank.banking.customer.application.CustomerQueryServiceTest" time="0.0" />
+  <testcase name="exposesExactlyTheApprovedFieldsAndStaysImmutable()" classname="com.simulatedbank.banking.customer.application.CustomerQueryServiceTest" time="0.0" />
+  <testcase name="unknownOrInvalidCustomerIdNeverProducesASnapshot()" classname="com.simulatedbank.banking.customer.application.CustomerQueryServiceTest" time="0.001" />
+  <testcase name="invalidUserIdIsRejectedWithoutTouchingPersistence()" classname="com.simulatedbank.banking.customer.application.CustomerQueryServiceTest" time="0.001" />
+  <testcase name="resolvesValidUserIdToApprovedMinimalSnapshot()" classname="com.simulatedbank.banking.customer.application.CustomerQueryServiceTest" time="0.0" />
+  <testcase name="mappingNeverCarriesPiiFields()" classname="com.simulatedbank.banking.customer.application.CustomerQueryServiceTest" time="0.0" />
+  </testsuite>

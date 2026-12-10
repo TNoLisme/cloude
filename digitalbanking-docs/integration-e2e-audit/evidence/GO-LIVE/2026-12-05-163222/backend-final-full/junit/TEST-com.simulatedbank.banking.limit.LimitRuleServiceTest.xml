@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.LimitRuleServiceTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:29:37.282Z" hostname="MacBook-Pro-3.local" time="0.006" originalXmlSha256="337fe157ec78d4b00375b5dedd3c0de63af9808d9fad7969f8b34c5f318031f5">
+  <testcase name="missingConfigurationIsDistinctFromPassAndHasNoEffectiveCeiling()" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.001" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="[7] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="maximumRepresentableAmountPassesWithoutRounding()" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="applicableItemsAreDefensivelyCopiedAndImmutable()" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.001" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  </testsuite>

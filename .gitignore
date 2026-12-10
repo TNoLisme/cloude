@@ -25,12 +25,7 @@ digitalbanking-frontend/playwright-report/
 .superpowers
 .qoder
 
-AGENTS.md
-!/AGENTS.md
-DECISIONS.md
-
 digitalbanking-docs/docs-references
-specs/
 docs/
 .agents/
 .idea/

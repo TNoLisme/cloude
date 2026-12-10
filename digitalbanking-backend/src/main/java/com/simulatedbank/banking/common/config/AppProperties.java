@@ -17,8 +17,19 @@ public record AppProperties(
         @DefaultValue @Valid Security security,
         @DefaultValue Transfer transfer,
         @DefaultValue Fraud fraud,
-        @DefaultValue Jobs jobs
+        @DefaultValue Jobs jobs,
+        @DefaultValue @Valid Admin admin
 ) {
+
+    /**
+     * Admin-owned operational settings. Idempotency TTL inherits the canonical 24h proposed by
+     * 04 §9.6/07 §3.7 (BRL-013/OI-001); it is not a new business retention period.
+     */
+    public record Admin(
+            @DefaultValue("24") @Positive int idempotencyTtlHours,
+            @DefaultValue("500") @Positive @Max(10_000) int idempotencyPurgeBatchSize
+    ) {
+    }
 
     public record Crypto(
             @DefaultValue("k-v1") String aesKeyId,
@@ -59,7 +70,9 @@ public record AppProperties(
 
         public record Lockout(
                 @DefaultValue("5") @Positive int maxFailedAttempts,
-                @DefaultValue("10") @Positive int lockDurationMinutes
+                @DefaultValue("10") @Positive int lockDurationMinutes,
+                @DefaultValue("3") @Positive int maxLocksInWindow,
+                @DefaultValue("24") @Positive int lockWindowHours
         ) {
         }
 
@@ -104,8 +117,42 @@ public record AppProperties(
             @DefaultValue("24") int idempotencyTtlHours,
             @DefaultValue("2000") long t2LockTimeoutMs,
             @DefaultValue("5000") long t2StatementTimeoutMs,
-            @DefaultValue("1000") long fraudEvalTimeoutMs
+            @DefaultValue("1000") long fraudEvalTimeoutMs,
+            @DefaultValue Advisory advisory
     ) {
+        /** Advisory-only pre-transfer warning. Never read by POST /transfers. */
+        public record Advisory(
+                @DefaultValue("false") boolean enabled,
+                @DefaultValue("2000") long budgetMillis,
+                @DefaultValue SystemOne systemOne
+        ) {
+            /**
+             * External classifier. Off by default and only reachable when the advisory flag is on.
+             * The API key is never logged; {@link #toString()} redacts it.
+             */
+            public record SystemOne(
+                    @DefaultValue("false") boolean enabled,
+                    @DefaultValue("") String baseUrl,
+                    @DefaultValue("") String apiKey,
+                    @DefaultValue("") String model,
+                    @DefaultValue List<String> fallbackModels,
+                    @DefaultValue("2") int timeoutSeconds
+            ) {
+                public SystemOne {
+                    fallbackModels = fallbackModels == null ? List.of() : fallbackModels.stream()
+                            .filter(fallback -> fallback != null && !fallback.isBlank())
+                            .map(String::trim)
+                            .toList();
+                }
+
+                @Override
+                public String toString() {
+                    return "SystemOne[enabled=" + enabled + ", baseUrl=" + baseUrl
+                            + ", model=" + model + ", fallbackModels=" + fallbackModels
+                            + ", apiKey=redacted]";
+                }
+            }
+        }
     }
 
     public record Fraud(

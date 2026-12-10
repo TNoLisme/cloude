@@ -1,0 +1,6 @@
+{
+  "classification": "Domain/legacy AuditRecorder whitelist did not include canonical ACCOUNT_STATUS_CHANGE; production AuditModuleService uses the application validator",
+  "expected": "accept approved lifecycle request type; continue rejecting unknown types",
+  "fix": "extend only the known request-type allowlist, preserving field/action/actor validation",
+  "test": "accountLifecycleRequestTypeMatchesTheRuntimeCatalog"
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "actor": "qa-sender",
+    "method": "GET",
+    "path": "/api/v1/accounts/2",
+    "status": 403,
+    "correlationId": "01cb3d8b-7e89-49af-9b94-3e5e92cbb24c, 01cb3d8b-7e89-49af-9b94-3e5e92cbb24c",
+    "normalizedCorrelationId": "01cb3d8b-7e89-49af-9b94-3e5e92cbb24c",
+    "dbAudit": {
+      "correlation_id": "01cb3d8b-7e89-49af-9b94-3e5e92cbb24c",
+      "action": "SECURITY_ACCESS_DENIED",
+      "entity_type": "ACCOUNT",
+      "entity_id": "2",
+      "outcome": "REJECTED",
+      "actor_role": "CUSTOMER"
+    },
+    "source": "Chrome"
+  },
+  {
+    "actor": "qa-sender",
+    "method": "GET",
+    "path": "/api/v1/limits",
+    "status": 403,
+    "correlationId": "1c761c06-edfe-4b5d-8584-ee641c79e9c5, 1c761c06-edfe-4b5d-8584-ee641c79e9c5",
+    "normalizedCorrelationId": "1c761c06-edfe-4b5d-8584-ee641c79e9c5",
+    "dbAudit": null,
+    "source": "Chrome"
+  },
+  {
+    "actor": "qa-receiver",
+    "method": "GET",
+    "path": "/api/v1/accounts/1",
+    "status": 403,
+    "correlationId": "7bca1622-9303-40f2-b3be-22b60642b887, 7bca1622-9303-40f2-b3be-22b60642b887",
+    "normalizedCorrelationId": "7bca1622-9303-40f2-b3be-22b60642b887",
+    "dbAudit": {
+      "correlation_id": "7bca1622-9303-40f2-b3be-22b60642b887",
+      "action": "SECURITY_ACCESS_DENIED",
+      "entity_type": "ACCOUNT",
+      "entity_id": "1",
+      "outcome": "REJECTED",
+      "actor_role": "CUSTOMER"
+    },
+    "source": "Chrome"
+  },
+  {
+    "actor": "qa-receiver",
+    "method": "GET",
+    "path": "/api/v1/transactions/TXN20261128QA02TFOREIGN",
+    "status": 403,
+    "correlationId": "8b4a78ca-6722-47c8-bff8-3d99c9d1a5f8, 8b4a78ca-6722-47c8-bff8-3d99c9d1a5f8",
+    "normalizedCorrelationId": "8b4a78ca-6722-47c8-bff8-3d99c9d1a5f8",
+    "dbAudit": {
+      "correlation_id": "8b4a78ca-6722-47c8-bff8-3d99c9d1a5f8",
+      "action": "SECURITY_ACCESS_DENIED",
+      "entity_type": "TRANSFER",
+      "entity_id": "TXN20261128QA02TFOREIGN",
+      "outcome": "REJECTED",
+      "actor_role": "CUSTOMER"
+    },
+    "source": "Chrome"
+  },
+  {
+    "actor": "qa-receiver",
+    "method": "GET",
+    "path": "/api/v1/transfers/TXN20261128QA02TFOREIGN",
+    "status": 403,
+    "correlationId": "0f816316-9b06-4d1c-af6b-aacab3235b16, 0f816316-9b06-4d1c-af6b-aacab3235b16",
+    "normalizedCorrelationId": "0f816316-9b06-4d1c-af6b-aacab3235b16",
+    "dbAudit": {
+      "correlation_id": "0f816316-9b06-4d1c-af6b-aacab3235b16",
+      "action": "SECURITY_ACCESS_DENIED",
+      "entity_type": "TRANSFER",
+      "entity_id": "TXN20261128QA02TFOREIGN",
+      "outcome": "REJECTED",
+      "actor_role": "CUSTOMER"
+    },
+    "source": "Chrome"
+  },
+  {
+    "actor": "qa-receiver",
+    "method": "GET",
+    "path": "/api/v1/transactions",
+    "status": 403,
+    "correlationId": "27f974e5-f4ef-48c4-8913-ec0a3875b4dc, 27f974e5-f4ef-48c4-8913-ec0a3875b4dc",
+    "normalizedCorrelationId": "27f974e5-f4ef-48c4-8913-ec0a3875b4dc",
+    "dbAudit": {
+      "correlation_id": "27f974e5-f4ef-48c4-8913-ec0a3875b4dc",
+      "action": "SECURITY_ACCESS_DENIED",
+      "entity_type": "ACCOUNT",
+      "entity_id": "1",
+      "outcome": "REJECTED",
+      "actor_role": "CUSTOMER"
+    },
+    "source": "Chrome"
+  },
+  {
+    "source": "HTTP trực tiếp",
+    "actor": "qa-sender",
+    "method": "GET",
+    "path": "/api/v1/accounts/2",
+    "status": 403,
+    "normalizedCorrelationId": "9fe93506-e296-421b-8971-086bc285b7ea",
+    "dbAudit": {
+      "correlation_id": "9fe93506-e296-421b-8971-086bc285b7ea",
+      "action": "SECURITY_ACCESS_DENIED",
+      "entity_type": "ACCOUNT",
+      "entity_id": "2",
+      "outcome": "REJECTED",
+      "actor_role": "CUSTOMER"
+    }
+  },
+  {
+    "source": "HTTP trực tiếp",
+    "actor": "qa-sender",
+    "method": "GET",
+    "path": "/api/v1/limits?accountId=2",
+    "status": 403,
+    "normalizedCorrelationId": "d7dce44e-408d-41eb-b417-458ab8300cba",
+    "dbAudit": null
+  }
+]

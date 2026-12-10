@@ -39,7 +39,10 @@ spring:
     validate-on-migrate: true
     out-of-order: false
 
-  jackson:
+  http:
+    converters:
+      preferred-json-mapper: jackson2
+  jackson2:
     deserialization:
       fail-on-unknown-properties: true
     serialization:
@@ -82,7 +85,18 @@ info:
     version: ${APP_VERSION:dev}
 
 app:
+  recipient:
+    enabled: ${APP_RECIPIENT_ENABLED:true}
+    resolve-per-user-per-minute: ${APP_RECIPIENT_RESOLVE_PER_USER_PER_MINUTE:10}
+    resolve-per-ip-per-minute: ${APP_RECIPIENT_RESOLVE_PER_IP_PER_MINUTE:30}
   timezone: ${APP_TIMEZONE:Asia/Ho_Chi_Minh}
+
+  identity:
+    fido:
+      enabled: ${APP_FIDO_ENABLED:false}
+      rp-id: ${APP_FIDO_RP_ID:}
+      allowed-origins: ${APP_FIDO_ALLOWED_ORIGINS:}
+      challenge-ttl: ${APP_FIDO_CHALLENGE_TTL:PT30S}
 
   crypto:
     aes-key-id: ${APP_PII_AES_KEY_ID:k-v1}
@@ -103,9 +117,11 @@ app:
       absolute-timeout-hours: 8
       # 07 §3.2 allows multiple sessions; device/user revocation is Deferred.
     lockout:
-      # Proposed baseline (07 §3.7); configuration only, no enforcement here.
+      # BRL-003 / FR-005
       max-failed-attempts: ${APP_LOCKOUT_MAX_FAILED_ATTEMPTS:5}
       lock-duration-minutes: ${APP_LOCKOUT_DURATION_MINUTES:10}
+      max-locks-in-window: ${APP_LOCKOUT_MAX_LOCKS_IN_WINDOW:3}
+      lock-window-hours: ${APP_LOCKOUT_WINDOW_HOURS:24}
     otp:
       ttl-seconds: 300
       recovery-ttl-seconds: 120
@@ -130,6 +146,28 @@ app:
       daily-amount-vnd: 20000000
 
   transfer:
+    enabled: ${APP_TRANSFER_ENABLED:true}
+    advisory:
+      # Advisory-only endpoint (POST /transfer-risk-assessment); never affects POST /transfers.
+      enabled: ${APP_TRANSFER_ADVISORY_ENABLED:false}
+      # SystemOne's threshold is read from the active banking.advisory_config row.
+      # Total advisory budget in ms. The remote classifier needs 0.5-2 s per answer, so this must be
+      # above a few hundred ms or SystemOne can never contribute. The confirm button is never gated
+      # on this call: a slow advisory costs latency only.
+      budget-millis: ${APP_TRANSFER_ADVISORY_BUDGET_MILLIS:2000}
+      # External classifier, off by default. When enabled, base-url/api-key/model must all be set
+      # or startup fails; failing is safer than silently running rule-only while operators believe
+      # SystemOne is guarding transfers. Never send real customer data here without approval.
+      system-one:
+        enabled: ${APP_TRANSFER_ADVISORY_SYSTEM_ONE_ENABLED:false}
+        base-url: ${APP_TRANSFER_ADVISORY_SYSTEM_ONE_BASE_URL:}
+        api-key: ${APP_TRANSFER_ADVISORY_SYSTEM_ONE_API_KEY:}
+        model: ${APP_TRANSFER_ADVISORY_SYSTEM_ONE_MODEL:}
+        # Comma-separated, tried in order only when the primary model returns no score.
+        fallback-models: ${APP_TRANSFER_ADVISORY_SYSTEM_ONE_FALLBACK_MODELS:}
+        timeout-seconds: ${APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS:2}
+    recovery:
+      enabled: ${APP_TRANSFER_RECOVERY_ENABLED:false}
     min-amount-vnd: 2000
     max-amount-vnd: 10000000
     pin-otp-threshold-vnd: 5000000
@@ -138,6 +176,18 @@ app:
     t2-lock-timeout-ms: 2000
     t2-statement-timeout-ms: 5000
     fraud-eval-timeout-ms: 1000
+
+  limit:
+    policy:
+      max-per-transaction: ${APP_LIMIT_POLICY_MAX_PER_TRANSACTION:}
+      max-daily: ${APP_LIMIT_POLICY_MAX_DAILY:}
+
+  notification:
+    sms:
+      enabled: ${APP_NOTIFICATION_SMS_ENABLED:false}
+      endpoint: ${APP_NOTIFICATION_SMS_ENDPOINT:}
+    worker:
+      enabled: ${APP_NOTIFICATION_WORKER_ENABLED:false}
 
   fraud:
     velocity-count: 3
@@ -155,3 +205,17 @@ app:
     audit-verify-incremental-cron: "0 */15 * * * *"
     audit-verify-full-cron: "0 0 2 * * *"
     retention-cleanup-cron: "0 0 3 * * *"
+
+  admin:
+    # Canonical IDEMPOTENCY_RECORD retention (04 §9.6, BRL-013/OI-001).
+    idempotency-ttl-hours: ${APP_ADMIN_IDEMPOTENCY_TTL_HOURS:24}
+    idempotency-purge-batch-size: ${APP_ADMIN_IDEMPOTENCY_PURGE_BATCH_SIZE:500}
+    # BE-ADM-OPS-01 observability/retry detection. Detection is read-only; recovery stays a manual
+    # authorized checker decision. Thresholds are bounded configuration only.
+    ops:
+      enabled: ${APP_ADMIN_OPS_ENABLED:true}
+      stuck-after: ${APP_ADMIN_OPS_STUCK_AFTER:PT30M}
+      attempt-window: ${APP_ADMIN_OPS_ATTEMPT_WINDOW:PT1H}
+      max-failed-attempts: ${APP_ADMIN_OPS_MAX_FAILED_ATTEMPTS:5}
+      sweep-delay: ${APP_ADMIN_OPS_SWEEP_DELAY:PT5M}
+      sweep-initial-delay: ${APP_ADMIN_OPS_SWEEP_INITIAL_DELAY:PT1M}

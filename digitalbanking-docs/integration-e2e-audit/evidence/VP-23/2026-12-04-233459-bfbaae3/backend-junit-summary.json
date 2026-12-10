@@ -1,0 +1,548 @@
+{
+  "counts": {
+    "tests": 121,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "applicationMustNotDependOnOutboundAdapters",
+          "seconds": 3.555
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.016
+        },
+        {
+          "name": "externalModulesMustNotImportAuditInternals",
+          "seconds": 0.533
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "commonMustNotDependOnBusinessModules",
+          "seconds": 0.046
+        },
+        {
+          "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+          "seconds": 0.005
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.006
+        },
+        {
+          "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+          "seconds": 0.008
+        },
+        {
+          "name": "modulesMustBeFreeOfCycles",
+          "seconds": 0.278
+        },
+        {
+          "name": "customerApiMustNotExposeEntitiesOrInternals",
+          "seconds": 0.002
+        },
+        {
+          "name": "customerInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.085
+        },
+        {
+          "name": "customerMustNotReachCrossModuleInternals",
+          "seconds": 0.009
+        },
+        {
+          "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.006
+        },
+        {
+          "name": "accountApiMustDependOnJdkOrCommonOnly",
+          "seconds": 0.002
+        },
+        {
+          "name": "accountInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.073
+        },
+        {
+          "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.002
+        },
+        {
+          "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+          "seconds": 0.011
+        },
+        {
+          "name": "customerApiMustNotCarryTextualPiiFields",
+          "seconds": 0.007
+        },
+        {
+          "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+          "seconds": 0.016
+        },
+        {
+          "name": "adminInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.061
+        },
+        {
+          "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+          "seconds": 0.001
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.common.config.AppPropertiesTest",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "configurationToStringRedactsAllKeyMaterial()",
+          "seconds": 0.109
+        },
+        {
+          "name": "blankTimezoneFailsWithSafeDiagnostic()",
+          "seconds": 0.046
+        },
+        {
+          "name": "explicitPropertiesOverrideYaml()",
+          "seconds": 0.078
+        },
+        {
+          "name": "environmentOverridesYamlAndProfileDefaults()",
+          "seconds": 0.062
+        },
+        {
+          "name": "[1] property=app.timezone, value=Invalid/SyntheticSensitiveZone",
+          "seconds": 0.042
+        },
+        {
+          "name": "[2] property=app.security.lockout.max-failed-attempts, value=0",
+          "seconds": 0.038
+        },
+        {
+          "name": "[3] property=app.security.lockout.max-failed-attempts, value=-1",
+          "seconds": 0.035
+        },
+        {
+          "name": "[4] property=app.security.lockout.max-failed-attempts, value=invalid",
+          "seconds": 0.018
+        },
+        {
+          "name": "[5] property=app.security.lockout.lock-duration-minutes, value=0",
+          "seconds": 0.034
+        },
+        {
+          "name": "[6] property=app.security.lockout.lock-duration-minutes, value=-1",
+          "seconds": 0.034
+        },
+        {
+          "name": "[7] property=app.security.lockout.lock-duration-minutes, value=invalid",
+          "seconds": 0.016
+        },
+        {
+          "name": "[8] property=app.security.rate-limit.transfer-per-customer-per-minute, value=0",
+          "seconds": 0.037
+        },
+        {
+          "name": "[9] property=app.security.rate-limit.transfer-per-customer-per-minute, value=-1",
+          "seconds": 0.035
+        },
+        {
+          "name": "[10] property=app.security.rate-limit.transfer-per-customer-per-minute, value=invalid",
+          "seconds": 0.017
+        },
+        {
+          "name": "[1] profile=local",
+          "seconds": 0.093
+        },
+        {
+          "name": "[2] profile=test",
+          "seconds": 0.074
+        },
+        {
+          "name": "[3] profile=demo",
+          "seconds": 0.114
+        },
+        {
+          "name": "defaultsAreUsableWithoutYamlIncludingNestedGroups()",
+          "seconds": 0.036
+        },
+        {
+          "name": "utcClockAndBusinessDateDoNotDependOnHostTimezone()",
+          "seconds": 0.029
+        },
+        {
+          "name": "consumerCanInjectFixedClockAndConfiguredZone()",
+          "seconds": 0.026
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.FidoLoginHttpIntegrationTest",
+      "tests": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "concurrentReplayHasExactlyOneCommittedAuthentication()",
+          "seconds": 0.673
+        },
+        {
+          "name": "concurrentDistinctChallengesCannotBypassCredentialCounter()",
+          "seconds": 0.325
+        },
+        {
+          "name": "malformedRequestsCannotIssueSession()",
+          "seconds": 0.235
+        },
+        {
+          "name": "mandatoryAuditFailureRollsBackCounterConsumptionAndSession()",
+          "seconds": 0.254
+        },
+        {
+          "name": "[1] change=revoked",
+          "seconds": 0.25
+        },
+        {
+          "name": "[2] change=untrusted",
+          "seconds": 0.255
+        },
+        {
+          "name": "[3] change=missingKey",
+          "seconds": 0.286
+        },
+        {
+          "name": "[4] change=disabled",
+          "seconds": 0.236
+        },
+        {
+          "name": "[5] change=foreignDevice",
+          "seconds": 0.241
+        },
+        {
+          "name": "unsupportedAlgorithmCannotAuthenticateEvenWithMatchingCredentialId()",
+          "seconds": 0.237
+        },
+        {
+          "name": "invalidAttemptsLockAccountAndCannotUsePasswordFallbackToBypassLock()",
+          "seconds": 0.368
+        },
+        {
+          "name": "[1] scenario=cancelled",
+          "seconds": 1.047
+        },
+        {
+          "name": "[2] scenario=unavailable",
+          "seconds": 1.014
+        },
+        {
+          "name": "[3] scenario=invalid",
+          "seconds": 1.083
+        },
+        {
+          "name": "[4] scenario=expired",
+          "seconds": 1.017
+        },
+        {
+          "name": "[5] scenario=noCredential",
+          "seconds": 0.968
+        },
+        {
+          "name": "[6] scenario=counterAnomaly",
+          "seconds": 0.994
+        },
+        {
+          "name": "[7] scenario=revoked",
+          "seconds": 1.018
+        },
+        {
+          "name": "[1] defect=rp",
+          "seconds": 0.273
+        },
+        {
+          "name": "[2] defect=origin",
+          "seconds": 0.237
+        },
+        {
+          "name": "[3] defect=type",
+          "seconds": 0.231
+        },
+        {
+          "name": "[4] defect=challenge",
+          "seconds": 0.236
+        },
+        {
+          "name": "[5] defect=up",
+          "seconds": 0.236
+        },
+        {
+          "name": "[6] defect=uv",
+          "seconds": 0.242
+        },
+        {
+          "name": "[7] defect=signature",
+          "seconds": 0.231
+        },
+        {
+          "name": "[8] defect=credential",
+          "seconds": 0.235
+        },
+        {
+          "name": "[9] defect=handle",
+          "seconds": 0.223
+        },
+        {
+          "name": "zeroCounterAuthenticatorCanAuthenticateAcrossDistinctCeremonies()",
+          "seconds": 0.258
+        },
+        {
+          "name": "validAssertionConsumesChallengeAdvancesCounterAndAuthenticatesRealSession()",
+          "seconds": 0.28
+        },
+        {
+          "name": "foreignUserAndOtpChallengeCannotBeSubstituted()",
+          "seconds": 0.215
+        },
+        {
+          "name": "counterRollbackAndResetAreRejectedWithoutChangingCounter()",
+          "seconds": 0.28
+        },
+        {
+          "name": "expiredAndUnknownChallengesDoNotAuthenticate()",
+          "seconds": 0.235
+        },
+        {
+          "name": "unavailableVerificationDependencyFailsClosedWithoutConsumingChallenge()",
+          "seconds": 0.22
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.IdentityAuthPostgreSqlIntegrationTest",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "id03_t04_revokedSessionRejected()",
+          "seconds": 1.816
+        },
+        {
+          "name": "t01_httpLoginSuccessReturnsSessionAndNoSecrets()",
+          "seconds": 0.859
+        },
+        {
+          "name": "id03_t02_missingSessionRejected()",
+          "seconds": 0.02
+        },
+        {
+          "name": "t16_repeatedLogoutReturnsApprovedIdempotentBehavior()",
+          "seconds": 0.905
+        },
+        {
+          "name": "id03_t03_invalidOpaqueSessionRejected()",
+          "seconds": 0.018
+        },
+        {
+          "name": "id03_t17_sessionFixationAttemptRejected()",
+          "seconds": 1.433
+        },
+        {
+          "name": "id03_t07_activityBeforeIdleTimeoutRefreshesIdleCappedAtAbsolute()",
+          "seconds": 0.841
+        },
+        {
+          "name": "id03_t12_t13_logoutRevokesAndReuseRejected()",
+          "seconds": 0.797
+        },
+        {
+          "name": "excessConcurrentFailuresSaturateLockoutWithoutChallengeOrSession()",
+          "seconds": 0.518
+        },
+        {
+          "name": "t15_httpLogoutRevokesSessionAndClearsCookie()",
+          "seconds": 0.831
+        },
+        {
+          "name": "t13_t14_loginAfterLockExpiryRecoversAndResetsCounters()",
+          "seconds": 0.796
+        },
+        {
+          "name": "t12_correctPasswordDuringLockoutDenied()",
+          "seconds": 0.203
+        },
+        {
+          "name": "t22_problemResponsesExposeNoInternalState()",
+          "seconds": 0.396
+        },
+        {
+          "name": "id03_t01_t18_activeSessionAuthenticatesThroughRealSpi()",
+          "seconds": 0.818
+        },
+        {
+          "name": "t09_t10_sequentialFailuresReachThresholdAndLock()",
+          "seconds": 1.196
+        },
+        {
+          "name": "concurrentDuplicateLogoutCommitsExactlyOneRevocation()",
+          "seconds": 0.818
+        },
+        {
+          "name": "id03_t06_t08_absoluteExpiredSessionRejectedWithoutExtension()",
+          "seconds": 0.781
+        },
+        {
+          "name": "id03_t05_idleExpiredSessionRejectedWithoutRevival()",
+          "seconds": 0.797
+        },
+        {
+          "name": "t02_t04_httpUnknownUserAndWrongPasswordAreIndistinguishable()",
+          "seconds": 0.589
+        },
+        {
+          "name": "t11_fiveConcurrentFailedAttemptsLockWithoutLostUpdate()",
+          "seconds": 1.483
+        },
+        {
+          "name": "t05_malformedLoginRequestRejected()",
+          "seconds": 0.046
+        },
+        {
+          "name": "id03_t19_noDuplicateSpiOrFilterRegistration()",
+          "seconds": 0.007
+        },
+        {
+          "name": "id03_t15_concurrentLogoutAndAuthenticationNeverReactivatesSession()",
+          "seconds": 0.852
+        },
+        {
+          "name": "id03_t11_csrfProofFromAnotherSessionRejected()",
+          "seconds": 1.474
+        },
+        {
+          "name": "thirdCredentialLockInRollingWindowRequiresAccountRecovery()",
+          "seconds": 1.222
+        },
+        {
+          "name": "id03_t10_invalidCsrfProofRejected()",
+          "seconds": 0.813
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.identity.PasswordLoginServiceTest",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "tMET01_loginAttemptsAreCountedWithDuration()",
+          "seconds": 2.299
+        },
+        {
+          "name": "t21_databaseFailurePropagatesFailClosed()",
+          "seconds": 0.019
+        },
+        {
+          "name": "t04_unknownUserAndWrongPasswordShareIdenticalContract()",
+          "seconds": 0.577
+        },
+        {
+          "name": "t22_noSensitiveDataInAuditLogs()",
+          "seconds": 0.27
+        },
+        {
+          "name": "t01_validAccountCorrectPasswordRequiresOtpWithoutSessionGrant()",
+          "seconds": 0.404
+        },
+        {
+          "name": "t08_invalidStoredHashFailsSafely()",
+          "seconds": 0.017
+        },
+        {
+          "name": "tMET02_usernameQuotaRejectionsAreCounted()",
+          "seconds": 0.451
+        },
+        {
+          "name": "t03_unknownAccountRunsDummyArgon2Verification()",
+          "seconds": 0.254
+        },
+        {
+          "name": "tRL04_limiterCapacityFailureMapsToServiceUnavailable()",
+          "seconds": 0.004
+        },
+        {
+          "name": "t13_loginAfterLockoutExpiryRecovers()",
+          "seconds": 0.388
+        },
+        {
+          "name": "t09_failedAttemptBelowThresholdStaysUnlocked()",
+          "seconds": 0.388
+        },
+        {
+          "name": "t12b_disabledAccountForbidden()",
+          "seconds": 0.208
+        },
+        {
+          "name": "t10_fifthFailedAttemptLocksAccount()",
+          "seconds": 0.369
+        },
+        {
+          "name": "tRL01_usernameQuotaReturnsRateLimitedWithRetryAfter()",
+          "seconds": 0.365
+        },
+        {
+          "name": "t12_loginDuringLockoutRejectedBeforePasswordVerification()",
+          "seconds": 0.185
+        },
+        {
+          "name": "t17_to_t19_auditEventsEmittedOnlyForFailedPrimaryAuthentication()",
+          "seconds": 0.571
+        },
+        {
+          "name": "tRL03_quotaIsEnforcedBeforeCredentialVerification()",
+          "seconds": 0.191
+        },
+        {
+          "name": "t02_wrongPasswordThrowsGenericInvalidCredentials()",
+          "seconds": 0.379
+        },
+        {
+          "name": "tRL02_casingCannotBypassUsernameQuota()",
+          "seconds": 0.408
+        },
+        {
+          "name": "t14_successfulLoginResetsCountersFailClosed()",
+          "seconds": 0.385
+        }
+      ]
+    }
+  ]
+}

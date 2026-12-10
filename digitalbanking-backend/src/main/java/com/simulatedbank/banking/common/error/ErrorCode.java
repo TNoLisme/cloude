@@ -8,6 +8,7 @@ public enum ErrorCode {
     AUTH_INVALID_CREDENTIALS(401, false, "Auth invalid credentials"),
     AUTH_ACCOUNT_LOCKED(423, false, "Auth account locked"),
     AUTH_SESSION_EXPIRED(401, true, "Auth session expired"),
+    AUTH_REAUTH_REQUIRED(401, false, "Recent authentication required"),
     AUTH_FORBIDDEN(403, false, "Auth forbidden"),
     AUTH_DEVICE_NOT_TRUSTED(403, false, "Auth device not trusted"),
     AUTH_CHALLENGE_NOT_FOUND(404, false, "Auth challenge not found"),
@@ -26,6 +27,7 @@ public enum ErrorCode {
     NOT_FOUND(404, false, "Not found"),
     RATE_LIMITED(429, true, "Rate limited"),
     ACCOUNT_NOT_FOUND(404, false, "Account not found"),
+    RECIPIENT_UNAVAILABLE(422, false, "Recipient unavailable"),
     ACCOUNT_INACTIVE(409, false, "Account inactive"),
     INSUFFICIENT_BALANCE(422, false, "Insufficient balance"),
     LIMIT_EXCEEDED(422, false, "Limit exceeded"),
@@ -72,6 +74,7 @@ public enum ErrorCode {
     public String detail() {
         return switch (this) {
             case VALIDATION_ERROR -> "Dữ liệu yêu cầu không hợp lệ.";
+            case RECIPIENT_UNAVAILABLE -> "Không thể xác minh tài khoản nhận.";
             case MALFORMED_REQUEST -> "Không đọc được nội dung yêu cầu JSON.";
             case UNSUPPORTED_MEDIA_TYPE -> "Kiểu nội dung yêu cầu không được hỗ trợ.";
             case METHOD_NOT_ALLOWED -> "Phương thức yêu cầu không được hỗ trợ.";

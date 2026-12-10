@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" tests="12" skipped="0" failures="1" errors="0" timestamp="2026-12-05T08:03:52.063Z" hostname="MacBook-Pro-3.local" time="0.01" originalXmlSha256="1816361ef2cbadbac4fd63ba69f98aa1c9708caf235c37a9731f6ee0290dfb0b">
+  <testcase name="onlyLimitAndRoleChangesAreOpenInTheMvp()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.003">
+    <failure message="Redacted; see private Gradle diagnostic log" type="org.opentest4j.AssertionFailedError">	at app//com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest.onlyLimitAndRoleChangesAreOpenInTheMvp(ApprovalDomainModelTest.java:99)
+	at java.base@21.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.1/java.util.ArrayList.forEach(ArrayList.java:1596)</failure>
+  </testcase>
+  <testcase name="reasonAndDecisionNoteAreOptionalButBoundedAndControlCharacterFree()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  <testcase name="roleOperationsRequireTheMatchingConditionalField()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.001" />
+  <testcase name="terminalApprovalRejectsApproveRejectAndCancel()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  <testcase name="unsupportedNonTerminalTransitionUsesInvalidStateCode()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.001" />
+  <testcase name="limitMoneyAcceptsTheNumericBoundaryAndRejectsOverflow()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  <testcase name="enumValuesAreExactAndUnknownValuesFail()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  <testcase name="everyTerminalStatusRejectsEveryFurtherTransition()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  <testcase name="limitCurrencyDefaultsToVndAndRejectsAnythingElse()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  <testcase name="roleTargetAndLimitScopeAreDerivedFromTheTypedPayload()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  <testcase name="makerCannotTargetSelfAndCheckerCannotBeTheRoleTarget()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.001" />
+  <testcase name="pendingAllowsOnlyTheApprovedMvpTransitions()" classname="com.simulatedbank.banking.admin.domain.ApprovalDomainModelTest" time="0.0" />
+  </testsuite>

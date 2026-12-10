@@ -1,0 +1,100 @@
+[
+  {
+    "output": "journeys-01",
+    "scenario": "smoke",
+    "ownViteReadyLog": true,
+    "portConflictObserved": false,
+    "listenerPidWasRecorded": false
+  },
+  {
+    "output": "journeys-01",
+    "scenario": "transfer",
+    "ownViteReadyLog": true,
+    "portConflictObserved": false,
+    "listenerPidWasRecorded": false
+  },
+  {
+    "output": "journeys-01",
+    "scenario": "cutover",
+    "ownViteReadyLog": true,
+    "portConflictObserved": false,
+    "listenerPidWasRecorded": false
+  },
+  {
+    "output": "journeys-01",
+    "scenario": "limits",
+    "ownViteReadyLog": true,
+    "portConflictObserved": false,
+    "listenerPidWasRecorded": false
+  },
+  {
+    "output": "journeys-01",
+    "scenario": "reads",
+    "ownViteReadyLog": true,
+    "portConflictObserved": false,
+    "listenerPidWasRecorded": false
+  },
+  {
+    "output": "journeys-01",
+    "scenario": "roles",
+    "ownViteReadyLog": true,
+    "portConflictObserved": false,
+    "listenerPidWasRecorded": false
+  },
+  {
+    "output": "journeys-01",
+    "scenario": "fraud-boundary",
+    "ownViteReadyLog": true,
+    "portConflictObserved": false,
+    "listenerPidWasRecorded": false
+  },
+  {
+    "output": "journeys-01",
+    "scenario": "fraud-review",
+    "ownViteReadyLog": true,
+    "portConflictObserved": false,
+    "listenerPidWasRecorded": false
+  },
+  {
+    "output": "journeys-01",
+    "scenario": "audit-denials",
+    "ownViteReadyLog": true,
+    "portConflictObserved": false,
+    "listenerPidWasRecorded": false
+  },
+  {
+    "output": "journeys-01",
+    "scenario": "audit",
+    "ownViteReadyLog": true,
+    "portConflictObserved": false,
+    "listenerPidWasRecorded": false
+  },
+  {
+    "output": "journeys-01",
+    "scenario": "notifications",
+    "ownViteReadyLog": true,
+    "portConflictObserved": false,
+    "listenerPidWasRecorded": false
+  },
+  {
+    "output": "journeys-01",
+    "scenario": "contract",
+    "ownViteReadyLog": true,
+    "portConflictObserved": false,
+    "listenerPidWasRecorded": false
+  },
+  {
+    "output": "journeys-01",
+    "scenario": "lockout",
+    "ownViteReadyLog": true,
+    "portConflictObserved": false,
+    "listenerPidWasRecorded": false
+  },
+  {
+    "output": "journeys-04",
+    "scenario": "auth",
+    "ownViteReadyLog": true,
+    "portConflictObserved": false,
+    "listenerPidWasRecorded": false
+  }
+]

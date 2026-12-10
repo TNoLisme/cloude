@@ -1,0 +1,377 @@
+{
+  "tests": 59,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "selectedFeatureTests": 37,
+  "exitCode": 0,
+  "gradleResult": "BUILD SUCCESSFUL in 1m 30s",
+  "command": "#!/bin/bash\nset -e\nbash ./gradlew --offline --no-daemon --max-workers=1 test -x jacocoTestReport \\\n  --tests '*RecipientResolvePostgreSqlIntegrationTest' \\\n  --tests '*TransferT0T1PostgreSqlIntegrationTest.httpAuthorizationOwnershipAndTtlBeforeHandoff' \\\n  --tests '*TransferT0T1PostgreSqlIntegrationTest.replayPrecedesCurrentEligibilityAndReturnsStored201And422AfterTtl' \\\n  --tests '*TransferT0T1PostgreSqlIntegrationTest.t0WaitsForDeliveryPersistsAuditAndVerifiedProofIsAttachedOnce' \\\n  --tests '*TransferT0T1PostgreSqlIntegrationTest.expiredProofAfterLookupRollsBackUnderTheChallengeLock' \\\n  --tests '*TransferT0T1PostgreSqlIntegrationTest.sameAndDifferentCustomerKeyRacesHandoffOnlyOnceAndConflictIsPrivate' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.twentyExecutorsObserveAuthoritativeBalanceUnderLock' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.differentSourceAccountsCompeteForSharedCustomerDailyBudget' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.customerGuardTimeoutBeforeClaimRecoversOriginalIntent' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.accountLockTimeoutIsBoundedAndLeavesNonterminalIntent' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.duplicateExecutorAndHttpRetryNeverWriteTwice' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.rollsBackAllT2WritesAfterInjectedFailure' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.creditAbortUsesTfailAfterFullRollbackAndHonorsAuditFailure' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.tRec01RestartsAfterT1AndProcessesOnlyAfterClaimCommit' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.tRec03RequiresAllProofOrKeepsPendingAndAlerts' \\\n  --tests '*TransferT2PostgreSqlIntegrationTest.tRec04RestartQuarantinesAnExpiredClaimAndRejectsTheOldWorker' \\\n  --tests '*TransferRecoveryCandidatePostgresTest*purge*' \\\n  --tests '*IdempotencyRetentionTest'\n",
+  "suites": [
+    {
+      "suite": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.637,
+      "cases": [
+        {
+          "name": "applicationMustNotDependOnOutboundAdapters",
+          "seconds": 3.337,
+          "result": "Pass"
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.009,
+          "result": "Pass"
+        },
+        {
+          "name": "externalModulesMustNotImportAuditInternals",
+          "seconds": 0.29,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.614,
+      "cases": [
+        {
+          "name": "commonMustNotDependOnBusinessModules",
+          "seconds": 0.038,
+          "result": "Pass"
+        },
+        {
+          "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+          "seconds": 0.005,
+          "result": "Pass"
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.006,
+          "result": "Pass"
+        },
+        {
+          "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+          "seconds": 0.007,
+          "result": "Pass"
+        },
+        {
+          "name": "modulesMustBeFreeOfCycles",
+          "seconds": 0.286,
+          "result": "Pass"
+        },
+        {
+          "name": "customerApiMustNotExposeEntitiesOrInternals",
+          "seconds": 0.002,
+          "result": "Pass"
+        },
+        {
+          "name": "customerInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.07,
+          "result": "Pass"
+        },
+        {
+          "name": "customerMustNotReachCrossModuleInternals",
+          "seconds": 0.008,
+          "result": "Pass"
+        },
+        {
+          "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.004,
+          "result": "Pass"
+        },
+        {
+          "name": "accountApiMustDependOnJdkOrCommonOnly",
+          "seconds": 0.002,
+          "result": "Pass"
+        },
+        {
+          "name": "accountInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.07,
+          "result": "Pass"
+        },
+        {
+          "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.002,
+          "result": "Pass"
+        },
+        {
+          "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+          "seconds": 0.015,
+          "result": "Pass"
+        },
+        {
+          "name": "customerApiMustNotCarryTextualPiiFields",
+          "seconds": 0.007,
+          "result": "Pass"
+        },
+        {
+          "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+          "seconds": 0.021,
+          "result": "Pass"
+        },
+        {
+          "name": "adminInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.06,
+          "result": "Pass"
+        },
+        {
+          "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+          "seconds": 0.003,
+          "result": "Pass"
+        },
+        {
+          "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+          "seconds": 0.002,
+          "result": "Pass"
+        },
+        {
+          "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+          "seconds": 0.002,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT0T1PostgreSqlIntegrationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 6.036,
+      "cases": [
+        {
+          "name": "expiredProofAfterLookupRollsBackUnderTheChallengeLock()",
+          "seconds": 2.375,
+          "result": "Pass"
+        },
+        {
+          "name": "replayPrecedesCurrentEligibilityAndReturnsStored201And422AfterTtl()",
+          "seconds": 0.481,
+          "result": "Pass"
+        },
+        {
+          "name": "httpAuthorizationOwnershipAndTtlBeforeHandoff()",
+          "seconds": 0.64,
+          "result": "Pass"
+        },
+        {
+          "name": "t0WaitsForDeliveryPersistsAuditAndVerifiedProofIsAttachedOnce()",
+          "seconds": 1.934,
+          "result": "Pass"
+        },
+        {
+          "name": "sameAndDifferentCustomerKeyRacesHandoffOnlyOnceAndConflictIsPrivate()",
+          "seconds": 0.602,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.integration.TransferT2PostgreSqlIntegrationTest",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 25.671,
+      "cases": [
+        {
+          "name": "tRec01RestartsAfterT1AndProcessesOnlyAfterClaimCommit()",
+          "seconds": 1.182,
+          "result": "Pass"
+        },
+        {
+          "name": "differentSourceAccountsCompeteForSharedCustomerDailyBudget()",
+          "seconds": 0.915,
+          "result": "Pass"
+        },
+        {
+          "name": "[1] funded=10",
+          "seconds": 4.53,
+          "result": "Pass"
+        },
+        {
+          "name": "[2] funded=20",
+          "seconds": 3.414,
+          "result": "Pass"
+        },
+        {
+          "name": "[1] defect=partial-ledger",
+          "seconds": 0.483,
+          "result": "Pass"
+        },
+        {
+          "name": "[2] defect=mismatch-limit",
+          "seconds": 0.4,
+          "result": "Pass"
+        },
+        {
+          "name": "[3] defect=missing-audit",
+          "seconds": 0.53,
+          "result": "Pass"
+        },
+        {
+          "name": "[4] defect=unsafe-response",
+          "seconds": 0.473,
+          "result": "Pass"
+        },
+        {
+          "name": "[5] defect=db-read",
+          "seconds": 2.43,
+          "result": "Pass"
+        },
+        {
+          "name": "[6] defect=unknown-mode",
+          "seconds": 0.421,
+          "result": "Pass"
+        },
+        {
+          "name": "tRec04RestartQuarantinesAnExpiredClaimAndRejectsTheOldWorker()",
+          "seconds": 0.362,
+          "result": "Pass"
+        },
+        {
+          "name": "duplicateExecutorAndHttpRetryNeverWriteTwice()",
+          "seconds": 0.519,
+          "result": "Pass"
+        },
+        {
+          "name": "[1] phase=ledgerDuplicate",
+          "seconds": 0.366,
+          "result": "Pass"
+        },
+        {
+          "name": "[2] phase=ledgerReadback",
+          "seconds": 0.359,
+          "result": "Pass"
+        },
+        {
+          "name": "[3] phase=usage",
+          "seconds": 0.482,
+          "result": "Pass"
+        },
+        {
+          "name": "[4] phase=terminal",
+          "seconds": 0.355,
+          "result": "Pass"
+        },
+        {
+          "name": "[5] phase=outbox",
+          "seconds": 0.347,
+          "result": "Pass"
+        },
+        {
+          "name": "[6] phase=audit",
+          "seconds": 0.339,
+          "result": "Pass"
+        },
+        {
+          "name": "customerGuardTimeoutBeforeClaimRecoversOriginalIntent()",
+          "seconds": 2.562,
+          "result": "Pass"
+        },
+        {
+          "name": "[1] rejectTfailAudit=false",
+          "seconds": 0.388,
+          "result": "Pass"
+        },
+        {
+          "name": "[2] rejectTfailAudit=true",
+          "seconds": 0.373,
+          "result": "Pass"
+        },
+        {
+          "name": "accountLockTimeoutIsBoundedAndLeavesNonterminalIntent()",
+          "seconds": 4.345,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.recipient.RecipientResolvePostgreSqlIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.64,
+      "cases": [
+        {
+          "name": "missingLockedAndInactiveOwnerShareOnePublicError()",
+          "seconds": 0.238,
+          "result": "Pass"
+        },
+        {
+          "name": "deniesAnonymousStaffInvalidBodyAndMissingCookieCsrf()",
+          "seconds": 0.11,
+          "result": "Pass"
+        },
+        {
+          "name": "twoInstancesShareAtomicUserAndIpQuotasAndExpiredWindowsReset()",
+          "seconds": 0.054,
+          "result": "Pass"
+        },
+        {
+          "name": "exactLookupReturnsOnlyApprovedNameAndMaskedFieldsWithoutFinancialEffects(CapturedOutput)",
+          "seconds": 0.038,
+          "result": "Pass"
+        },
+        {
+          "name": "unavailableQuotaFailsClosedWithoutResolvingRecipient()",
+          "seconds": 0.03,
+          "result": "Pass"
+        },
+        {
+          "name": "userLimitIncludesUnsuccessfulLookupAndDoesNotTrustForwardedIp()",
+          "seconds": 0.163,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.application.IdempotencyRetentionTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.004,
+      "cases": [
+        {
+          "name": "nonterminalNeverEligibleEvenAfterExpiry()",
+          "seconds": 0.001,
+          "result": "Pass"
+        },
+        {
+          "name": "terminalSnapshotCanExtendButNeverShortensInitialExpiry()",
+          "seconds": 0.001,
+          "result": "Pass"
+        },
+        {
+          "name": "badConfigurationOrTimeFailsClosed()",
+          "seconds": 0.002,
+          "result": "Pass"
+        }
+      ]
+    },
+    {
+      "suite": "com.simulatedbank.banking.transfer.persistence.TransferRecoveryCandidatePostgresTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.817,
+      "cases": [
+        {
+          "name": "purgeSkipsLockedRetryAndPendingRowsAndAllowsKeyReuseOnlyAfterDelete()",
+          "seconds": 0.817,
+          "result": "Pass"
+        }
+      ]
+    }
+  ]
+}

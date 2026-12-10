@@ -43,9 +43,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         // An owner-classified failure takes precedence over its JDBC/framework cause, even when wrapped.
         Set<Throwable> seen = Collections.newSetFromMap(new IdentityHashMap<>());
         for (Throwable cause = exception; cause != null && seen.add(cause); cause = cause.getCause()) {
+            if (cause instanceof BankingValidationException validation) {
+                return writer.response(writer.create(validation.code(), validation.safeDetail(), request,
+                        List.of(new ProblemResponse.FieldError(validation.field(), "INVALID",
+                                "Giá trị không hợp lệ.")), validation.extensions()), request);
+            }
             if (cause instanceof BankingBusinessException business) {
                 return writer.response(writer.create(business.code(), business.safeDetail(), request,
-                        List.of(), business.extensions()));
+                        List.of(), business.extensions()), request);
             }
         }
         ErrorCode code;
@@ -58,7 +63,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         } else {
             code = ErrorCode.INTERNAL_ERROR;
         }
-        return writer.response(writer.create(code, code.detail(), request, List.of(), Map.of()));
+        return writer.response(writer.create(code, code.detail(), request, List.of(), Map.of()), request);
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
@@ -74,7 +79,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         List<ProblemResponse.FieldError> errors = returnValue ? List.of()
                 : exception.getConstraintViolations().stream()
                         .map(violation -> fieldError(violation.getPropertyPath().toString())).toList();
-        return writer.response(writer.create(code, code.detail(), request, errors, Map.of()));
+        return writer.response(writer.create(code, code.detail(), request, errors, Map.of()), request);
     }
 
     @Override
@@ -113,7 +118,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             code = ErrorCode.INTERNAL_ERROR;
         }
         ResponseEntity<ProblemResponse> response = writer.response(
-                writer.create(code, code.detail(), request, errors, Map.of()));
+                writer.create(code, code.detail(), request, errors, Map.of()), request);
         HttpHeaders responseHeaders = new HttpHeaders();
         responseHeaders.putAll(response.getHeaders());
         if (code == ErrorCode.METHOD_NOT_ALLOWED) {
@@ -123,8 +128,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     private ProblemResponse.FieldError fieldError(String field) {
+        // Hyphens are permitted so header names such as "Idempotency-Key" survive (BE-CON-55).
         String safeField = field != null && field.length() <= 128
-                && field.matches("[A-Za-z_$][A-Za-z0-9_.$]*(\\[[0-9]{1,4}\\])?(\\.[A-Za-z_$][A-Za-z0-9_$]*)*")
+                && field.matches("[A-Za-z_$][A-Za-z0-9_.$-]*(\\[[0-9]{1,4}\\])?(\\.[A-Za-z_$][A-Za-z0-9_$-]*)*")
                 ? field : "request";
         return new ProblemResponse.FieldError(safeField, "INVALID", "Giá trị không hợp lệ.");
     }

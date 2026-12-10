@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:09:44.435Z" hostname="MacBook-Pro-3.local" time="0.54" originalXmlSha256="24088b6c2c63fa7c9889b13bc4fcc5c589947668b0fd5d9f8262114977fdfbe1">
+  <testcase name="[1] origin=*" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.045" />
+  <testcase name="[2] origin=https://*.example.com" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.027" />
+  <testcase name="[3] origin=null" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.082" />
+  <testcase name="[4] origin=https://example.com/path" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.066" />
+  <testcase name="[5] origin=https://user@example.com" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.031" />
+  <testcase name="[6] origin=invalid" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.024" />
+  <testcase name="sessionSnapshotIsImmutableAndRedactsSecurityState()" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.008" />
+  <testcase name="bodyLimitChecksUnknownAndMisreportedLengthWithoutPassingExcessiveDataDownstream()" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.019" />
+  <testcase name="rateLimiterMakesConcurrentQuotaAtomicAndReclaimsExpiredCapacity()" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.043" />
+  <testcase name="[1] property=app.security.http.max-request-body-bytes=0" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.028" />
+  <testcase name="[2] property=app.security.http.max-request-body-bytes=2147483647" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.022" />
+  <testcase name="[3] property=app.security.http.max-rate-limit-buckets=0" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.036" />
+  <testcase name="[4] property=app.security.rate-limit.login-per-ip-per-minute=0" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.018" />
+  <testcase name="[5] property=app.security.rate-limit.login-per-username-per-minute=0" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.019" />
+  <testcase name="[6] property=app.security.rate-limit.read-per-user-per-minute=0" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.015" />
+  <testcase name="[7] property=app.security.rate-limit.step-up-per-user-per-5-minutes=0" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.015" />
+  <testcase name="[8] property=app.security.rate-limit.otp-verify-per-user-per-minute=0" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.018" />
+  <testcase name="[9] property=app.security.rate-limit.audit-export-per-user-per-hour=0" classname="com.simulatedbank.banking.common.config.HttpSecurityComponentsTest" time="0.015" />
+  </testsuite>

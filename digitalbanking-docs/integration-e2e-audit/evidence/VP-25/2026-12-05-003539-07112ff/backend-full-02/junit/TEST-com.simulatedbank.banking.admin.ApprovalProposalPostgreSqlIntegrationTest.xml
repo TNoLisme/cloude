@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.ApprovalProposalPostgreSqlIntegrationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:00:53.301Z" hostname="MacBook-Pro-3.local" time="4.8" originalXmlSha256="0d050447bef9548cfa379fa49c429bb27dedd7594ef19f3d6dfc413100d7ec6b">
+  <testcase name="expiredRecordStillReplaysUntilPurge()" classname="com.simulatedbank.banking.admin.ApprovalProposalPostgreSqlIntegrationTest" time="1.008" />
+  <testcase name="sameKeyAcrossActorsIsIsolated()" classname="com.simulatedbank.banking.admin.ApprovalProposalPostgreSqlIntegrationTest" time="0.803" />
+  <testcase name="failedChallengeConsumptionRollsBackClaimAndRetrySucceeds()" classname="com.simulatedbank.banking.admin.ApprovalProposalPostgreSqlIntegrationTest" time="0.789" />
+  <testcase name="changedPayloadAfterChallengeIsRejectedByTheStepUpBinding()" classname="com.simulatedbank.banking.admin.ApprovalProposalPostgreSqlIntegrationTest" time="0.399" />
+  <testcase name="sameKeyDifferentPayloadIsAConflict()" classname="com.simulatedbank.banking.admin.ApprovalProposalPostgreSqlIntegrationTest" time="0.401" />
+  <testcase name="firstRequestWithoutChallengeReturns428AndCreatesNothing()" classname="com.simulatedbank.banking.admin.ApprovalProposalPostgreSqlIntegrationTest" time="0.218" />
+  <testcase name="limitProposalRequiresStepUpAndRejectsAnUnknownCustomerWithoutState()" classname="com.simulatedbank.banking.admin.ApprovalProposalPostgreSqlIntegrationTest" time="0.387" />
+  <testcase name="retryWithVerifiedChallengeCreatesOneApprovalAndReplays()" classname="com.simulatedbank.banking.admin.ApprovalProposalPostgreSqlIntegrationTest" time="0.397" />
+  <testcase name="concurrentSameKeyCreatesExactlyOneApproval()" classname="com.simulatedbank.banking.admin.ApprovalProposalPostgreSqlIntegrationTest" time="0.396" />
+  </testsuite>

@@ -1,0 +1,13 @@
+{
+  "command": "gradlew test --tests *SessionCustomerAccountReadPostgreSqlIntegrationTest.adminWriteDenialsPersistC3AndKeep403WhenAuditFails --offline",
+  "exitCode": 0,
+  "cases": [
+    {
+      "name": "adminWriteDenialsPersistC3AndKeep403WhenAuditFails(CapturedOutput)",
+      "failed": false
+    }
+  ],
+  "xmlSha256": "88e94ed67ab09fcca7b673d516338ddc353dc06ad3a287a2ccc47e1648b4e390",
+  "unitRegression": "Five new cases reproduced before the fix; SecurityAccessDeniedAuditorTest then exited 0 after fix",
+  "jarSha256": "509f63ac6d9b33244b7dea284742b4ab650965a47d423c73cfcb4cfd329b3b47"
+}

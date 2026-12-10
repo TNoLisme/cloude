@@ -1,0 +1,5336 @@
+{
+  "initial": {
+    "flyway": 26,
+    "approvals": [],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": null
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 0,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 0,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 0,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "limit-before-proposal": {
+    "flyway": 26,
+    "approvals": [],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": null
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 0,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 0,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 0,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "limit-customer-pending": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000021",
+        "checker": null,
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": null
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 0,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 0,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 1,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "limit-scheduled-applied": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 0,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 0,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 2,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "limit-account-rejected": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 0,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 0,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 4,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "limit-negatives-before": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 0,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 0,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 4,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "limit-negatives-after": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 0,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 0,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 4,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "limit-self-pending": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:12.059829+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      },
+      {
+        "id": "5",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4000000.00",
+        "daily": "16000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 3,
+        "approvalId": "4",
+        "from": "2026-11-29T16:45:12.061921+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "4",
+        "actor": "9000000000000023",
+        "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 0,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 0,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 5,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "limit-self-denied": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:12.059829+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      },
+      {
+        "id": "5",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4000000.00",
+        "daily": "16000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 3,
+        "approvalId": "4",
+        "from": "2026-11-29T16:45:12.061921+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "4",
+        "actor": "9000000000000023",
+        "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 0,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 0,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 5,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "role-assign-pending": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:12.059829+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "5",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000022",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:15.747368+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      },
+      {
+        "id": "5",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4000000.00",
+        "daily": "16000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 3,
+        "approvalId": "4",
+        "from": "2026-11-29T16:45:12.061921+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "4",
+        "actor": "9000000000000023",
+        "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "5",
+        "actor": "9000000000000022",
+        "correlationId": "9ab3815f-53c8-42ba-a906-b7134ae63874",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 0,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 0,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 6,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "role-assigned": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:12.059829+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "5",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:15.747368+00:00",
+        "decidedAt": "2026-11-29T16:45:17.888365+00:00",
+        "appliedAt": "2026-11-29T16:45:17.888365+00:00"
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      },
+      {
+        "id": "5",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4000000.00",
+        "daily": "16000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 3,
+        "approvalId": "4",
+        "from": "2026-11-29T16:45:12.061921+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "4",
+        "actor": "9000000000000023",
+        "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "5",
+        "actor": "9000000000000022",
+        "correlationId": "9ab3815f-53c8-42ba-a906-b7134ae63874",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "5",
+        "actor": "9000000000000023",
+        "correlationId": "5cf0a18c-f91c-4e43-ad45-de63babfaf25",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 1,
+        "roles": [
+          "AUDITOR",
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 1
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 0,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 7,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "role-revoked": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:12.059829+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "5",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:15.747368+00:00",
+        "decidedAt": "2026-11-29T16:45:17.888365+00:00",
+        "appliedAt": "2026-11-29T16:45:17.888365+00:00"
+      },
+      {
+        "id": "6",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:21.724776+00:00",
+        "decidedAt": "2026-11-29T16:45:23.730915+00:00",
+        "appliedAt": "2026-11-29T16:45:23.730915+00:00"
+      },
+      {
+        "id": "7",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000022",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:22.719703+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      },
+      {
+        "id": "5",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4000000.00",
+        "daily": "16000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 3,
+        "approvalId": "4",
+        "from": "2026-11-29T16:45:12.061921+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "4",
+        "actor": "9000000000000023",
+        "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "5",
+        "actor": "9000000000000022",
+        "correlationId": "9ab3815f-53c8-42ba-a906-b7134ae63874",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "5",
+        "actor": "9000000000000023",
+        "correlationId": "5cf0a18c-f91c-4e43-ad45-de63babfaf25",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "6",
+        "actor": "9000000000000022",
+        "correlationId": "3a5dba16-e35a-4197-8402-f95d452d1a34",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "7",
+        "actor": "9000000000000022",
+        "correlationId": "285dc709-fec5-4cdf-82dc-f08544665975",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "6",
+        "actor": "9000000000000023",
+        "correlationId": "e4f04dac-d3fe-4195-a7d6-49032278ee09",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 2,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 0,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 10,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "privilege-grant-pending": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:12.059829+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "5",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:15.747368+00:00",
+        "decidedAt": "2026-11-29T16:45:17.888365+00:00",
+        "appliedAt": "2026-11-29T16:45:17.888365+00:00"
+      },
+      {
+        "id": "6",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:21.724776+00:00",
+        "decidedAt": "2026-11-29T16:45:23.730915+00:00",
+        "appliedAt": "2026-11-29T16:45:23.730915+00:00"
+      },
+      {
+        "id": "7",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000022",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:22.719703+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "8",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000022",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:27.298187+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      },
+      {
+        "id": "5",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4000000.00",
+        "daily": "16000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 3,
+        "approvalId": "4",
+        "from": "2026-11-29T16:45:12.061921+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "4",
+        "actor": "9000000000000023",
+        "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "5",
+        "actor": "9000000000000022",
+        "correlationId": "9ab3815f-53c8-42ba-a906-b7134ae63874",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "5",
+        "actor": "9000000000000023",
+        "correlationId": "5cf0a18c-f91c-4e43-ad45-de63babfaf25",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "6",
+        "actor": "9000000000000022",
+        "correlationId": "3a5dba16-e35a-4197-8402-f95d452d1a34",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "7",
+        "actor": "9000000000000022",
+        "correlationId": "285dc709-fec5-4cdf-82dc-f08544665975",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "6",
+        "actor": "9000000000000023",
+        "correlationId": "e4f04dac-d3fe-4195-a7d6-49032278ee09",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "8",
+        "actor": "9000000000000022",
+        "correlationId": "2ce37bf3-c1a5-449a-9901-4abf4b9788b6",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 2,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 0,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 11,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "privilege-granted": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:12.059829+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "5",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:15.747368+00:00",
+        "decidedAt": "2026-11-29T16:45:17.888365+00:00",
+        "appliedAt": "2026-11-29T16:45:17.888365+00:00"
+      },
+      {
+        "id": "6",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:21.724776+00:00",
+        "decidedAt": "2026-11-29T16:45:23.730915+00:00",
+        "appliedAt": "2026-11-29T16:45:23.730915+00:00"
+      },
+      {
+        "id": "7",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000022",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:22.719703+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "8",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:27.298187+00:00",
+        "decidedAt": "2026-11-29T16:45:28.648391+00:00",
+        "appliedAt": "2026-11-29T16:45:28.648391+00:00"
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      },
+      {
+        "id": "5",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4000000.00",
+        "daily": "16000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 3,
+        "approvalId": "4",
+        "from": "2026-11-29T16:45:12.061921+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "4",
+        "actor": "9000000000000023",
+        "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "5",
+        "actor": "9000000000000022",
+        "correlationId": "9ab3815f-53c8-42ba-a906-b7134ae63874",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "5",
+        "actor": "9000000000000023",
+        "correlationId": "5cf0a18c-f91c-4e43-ad45-de63babfaf25",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "6",
+        "actor": "9000000000000022",
+        "correlationId": "3a5dba16-e35a-4197-8402-f95d452d1a34",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "7",
+        "actor": "9000000000000022",
+        "correlationId": "285dc709-fec5-4cdf-82dc-f08544665975",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "6",
+        "actor": "9000000000000023",
+        "correlationId": "e4f04dac-d3fe-4195-a7d6-49032278ee09",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "8",
+        "actor": "9000000000000022",
+        "correlationId": "2ce37bf3-c1a5-449a-9901-4abf4b9788b6",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "8",
+        "actor": "9000000000000023",
+        "correlationId": "c3cff78e-2c7f-4996-bd19-92258ec97bcf",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 2,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 1,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 0,
+        "revokedSessions": 1
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 12,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "privilege-revoked": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:12.059829+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "5",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:15.747368+00:00",
+        "decidedAt": "2026-11-29T16:45:17.888365+00:00",
+        "appliedAt": "2026-11-29T16:45:17.888365+00:00"
+      },
+      {
+        "id": "6",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:21.724776+00:00",
+        "decidedAt": "2026-11-29T16:45:23.730915+00:00",
+        "appliedAt": "2026-11-29T16:45:23.730915+00:00"
+      },
+      {
+        "id": "7",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000022",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:22.719703+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "8",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:27.298187+00:00",
+        "decidedAt": "2026-11-29T16:45:28.648391+00:00",
+        "appliedAt": "2026-11-29T16:45:28.648391+00:00"
+      },
+      {
+        "id": "9",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:30.974935+00:00",
+        "decidedAt": "2026-11-29T16:45:31.947068+00:00",
+        "appliedAt": "2026-11-29T16:45:31.947068+00:00"
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      },
+      {
+        "id": "5",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4000000.00",
+        "daily": "16000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 3,
+        "approvalId": "4",
+        "from": "2026-11-29T16:45:12.061921+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "4",
+        "actor": "9000000000000023",
+        "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "5",
+        "actor": "9000000000000022",
+        "correlationId": "9ab3815f-53c8-42ba-a906-b7134ae63874",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "5",
+        "actor": "9000000000000023",
+        "correlationId": "5cf0a18c-f91c-4e43-ad45-de63babfaf25",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "6",
+        "actor": "9000000000000022",
+        "correlationId": "3a5dba16-e35a-4197-8402-f95d452d1a34",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "7",
+        "actor": "9000000000000022",
+        "correlationId": "285dc709-fec5-4cdf-82dc-f08544665975",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "6",
+        "actor": "9000000000000023",
+        "correlationId": "e4f04dac-d3fe-4195-a7d6-49032278ee09",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "8",
+        "actor": "9000000000000022",
+        "correlationId": "2ce37bf3-c1a5-449a-9901-4abf4b9788b6",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "8",
+        "actor": "9000000000000023",
+        "correlationId": "c3cff78e-2c7f-4996-bd19-92258ec97bcf",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "9",
+        "actor": "9000000000000022",
+        "correlationId": "f48a84e4-fcd5-4d52-b76b-91b85b8f2a2d",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "9",
+        "actor": "9000000000000023",
+        "correlationId": "8f6c8e43-3127-480e-a7dc-eaa2dbdc980f",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 2,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 2,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 14,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "privilege-rejected": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:12.059829+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "5",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:15.747368+00:00",
+        "decidedAt": "2026-11-29T16:45:17.888365+00:00",
+        "appliedAt": "2026-11-29T16:45:17.888365+00:00"
+      },
+      {
+        "id": "6",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:21.724776+00:00",
+        "decidedAt": "2026-11-29T16:45:23.730915+00:00",
+        "appliedAt": "2026-11-29T16:45:23.730915+00:00"
+      },
+      {
+        "id": "7",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000022",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:22.719703+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "8",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:27.298187+00:00",
+        "decidedAt": "2026-11-29T16:45:28.648391+00:00",
+        "appliedAt": "2026-11-29T16:45:28.648391+00:00"
+      },
+      {
+        "id": "9",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:30.974935+00:00",
+        "decidedAt": "2026-11-29T16:45:31.947068+00:00",
+        "appliedAt": "2026-11-29T16:45:31.947068+00:00"
+      },
+      {
+        "id": "10",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:34.171276+00:00",
+        "decidedAt": "2026-11-29T16:45:35.191152+00:00",
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      },
+      {
+        "id": "5",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4000000.00",
+        "daily": "16000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 3,
+        "approvalId": "4",
+        "from": "2026-11-29T16:45:12.061921+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "4",
+        "actor": "9000000000000023",
+        "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "5",
+        "actor": "9000000000000022",
+        "correlationId": "9ab3815f-53c8-42ba-a906-b7134ae63874",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "5",
+        "actor": "9000000000000023",
+        "correlationId": "5cf0a18c-f91c-4e43-ad45-de63babfaf25",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "6",
+        "actor": "9000000000000022",
+        "correlationId": "3a5dba16-e35a-4197-8402-f95d452d1a34",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "7",
+        "actor": "9000000000000022",
+        "correlationId": "285dc709-fec5-4cdf-82dc-f08544665975",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "6",
+        "actor": "9000000000000023",
+        "correlationId": "e4f04dac-d3fe-4195-a7d6-49032278ee09",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "8",
+        "actor": "9000000000000022",
+        "correlationId": "2ce37bf3-c1a5-449a-9901-4abf4b9788b6",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "8",
+        "actor": "9000000000000023",
+        "correlationId": "c3cff78e-2c7f-4996-bd19-92258ec97bcf",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "9",
+        "actor": "9000000000000022",
+        "correlationId": "f48a84e4-fcd5-4d52-b76b-91b85b8f2a2d",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "9",
+        "actor": "9000000000000023",
+        "correlationId": "8f6c8e43-3127-480e-a7dc-eaa2dbdc980f",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "10",
+        "actor": "9000000000000022",
+        "correlationId": "0b5099c3-d471-448c-ac58-0a9cdba4b8f8",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REJECTED",
+        "approvalId": "10",
+        "actor": "9000000000000023",
+        "correlationId": "e9231c16-4cfe-45ea-8b05-b096188471c0",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 2,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 2,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 16,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "role-negatives-before": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:12.059829+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "5",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:15.747368+00:00",
+        "decidedAt": "2026-11-29T16:45:17.888365+00:00",
+        "appliedAt": "2026-11-29T16:45:17.888365+00:00"
+      },
+      {
+        "id": "6",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:21.724776+00:00",
+        "decidedAt": "2026-11-29T16:45:23.730915+00:00",
+        "appliedAt": "2026-11-29T16:45:23.730915+00:00"
+      },
+      {
+        "id": "7",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000022",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:22.719703+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "8",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:27.298187+00:00",
+        "decidedAt": "2026-11-29T16:45:28.648391+00:00",
+        "appliedAt": "2026-11-29T16:45:28.648391+00:00"
+      },
+      {
+        "id": "9",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:30.974935+00:00",
+        "decidedAt": "2026-11-29T16:45:31.947068+00:00",
+        "appliedAt": "2026-11-29T16:45:31.947068+00:00"
+      },
+      {
+        "id": "10",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:34.171276+00:00",
+        "decidedAt": "2026-11-29T16:45:35.191152+00:00",
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      },
+      {
+        "id": "5",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4000000.00",
+        "daily": "16000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 3,
+        "approvalId": "4",
+        "from": "2026-11-29T16:45:12.061921+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "4",
+        "actor": "9000000000000023",
+        "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "5",
+        "actor": "9000000000000022",
+        "correlationId": "9ab3815f-53c8-42ba-a906-b7134ae63874",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "5",
+        "actor": "9000000000000023",
+        "correlationId": "5cf0a18c-f91c-4e43-ad45-de63babfaf25",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "6",
+        "actor": "9000000000000022",
+        "correlationId": "3a5dba16-e35a-4197-8402-f95d452d1a34",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "7",
+        "actor": "9000000000000022",
+        "correlationId": "285dc709-fec5-4cdf-82dc-f08544665975",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "6",
+        "actor": "9000000000000023",
+        "correlationId": "e4f04dac-d3fe-4195-a7d6-49032278ee09",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "8",
+        "actor": "9000000000000022",
+        "correlationId": "2ce37bf3-c1a5-449a-9901-4abf4b9788b6",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "8",
+        "actor": "9000000000000023",
+        "correlationId": "c3cff78e-2c7f-4996-bd19-92258ec97bcf",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "9",
+        "actor": "9000000000000022",
+        "correlationId": "f48a84e4-fcd5-4d52-b76b-91b85b8f2a2d",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "9",
+        "actor": "9000000000000023",
+        "correlationId": "8f6c8e43-3127-480e-a7dc-eaa2dbdc980f",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "10",
+        "actor": "9000000000000022",
+        "correlationId": "0b5099c3-d471-448c-ac58-0a9cdba4b8f8",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REJECTED",
+        "approvalId": "10",
+        "actor": "9000000000000023",
+        "correlationId": "e9231c16-4cfe-45ea-8b05-b096188471c0",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 2,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 2,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 16,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "role-stale-denied": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:12.059829+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "5",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:15.747368+00:00",
+        "decidedAt": "2026-11-29T16:45:17.888365+00:00",
+        "appliedAt": "2026-11-29T16:45:17.888365+00:00"
+      },
+      {
+        "id": "6",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:21.724776+00:00",
+        "decidedAt": "2026-11-29T16:45:23.730915+00:00",
+        "appliedAt": "2026-11-29T16:45:23.730915+00:00"
+      },
+      {
+        "id": "7",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000022",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:22.719703+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "8",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:27.298187+00:00",
+        "decidedAt": "2026-11-29T16:45:28.648391+00:00",
+        "appliedAt": "2026-11-29T16:45:28.648391+00:00"
+      },
+      {
+        "id": "9",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:30.974935+00:00",
+        "decidedAt": "2026-11-29T16:45:31.947068+00:00",
+        "appliedAt": "2026-11-29T16:45:31.947068+00:00"
+      },
+      {
+        "id": "10",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:34.171276+00:00",
+        "decidedAt": "2026-11-29T16:45:35.191152+00:00",
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      },
+      {
+        "id": "5",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4000000.00",
+        "daily": "16000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 3,
+        "approvalId": "4",
+        "from": "2026-11-29T16:45:12.061921+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "4",
+        "actor": "9000000000000023",
+        "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "5",
+        "actor": "9000000000000022",
+        "correlationId": "9ab3815f-53c8-42ba-a906-b7134ae63874",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "5",
+        "actor": "9000000000000023",
+        "correlationId": "5cf0a18c-f91c-4e43-ad45-de63babfaf25",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "6",
+        "actor": "9000000000000022",
+        "correlationId": "3a5dba16-e35a-4197-8402-f95d452d1a34",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "7",
+        "actor": "9000000000000022",
+        "correlationId": "285dc709-fec5-4cdf-82dc-f08544665975",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "6",
+        "actor": "9000000000000023",
+        "correlationId": "e4f04dac-d3fe-4195-a7d6-49032278ee09",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "8",
+        "actor": "9000000000000022",
+        "correlationId": "2ce37bf3-c1a5-449a-9901-4abf4b9788b6",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "8",
+        "actor": "9000000000000023",
+        "correlationId": "c3cff78e-2c7f-4996-bd19-92258ec97bcf",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "9",
+        "actor": "9000000000000022",
+        "correlationId": "f48a84e4-fcd5-4d52-b76b-91b85b8f2a2d",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "9",
+        "actor": "9000000000000023",
+        "correlationId": "8f6c8e43-3127-480e-a7dc-eaa2dbdc980f",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "10",
+        "actor": "9000000000000022",
+        "correlationId": "0b5099c3-d471-448c-ac58-0a9cdba4b8f8",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REJECTED",
+        "approvalId": "10",
+        "actor": "9000000000000023",
+        "correlationId": "e9231c16-4cfe-45ea-8b05-b096188471c0",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 2,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 2,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 16,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "role-self-pending": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:12.059829+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "5",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:15.747368+00:00",
+        "decidedAt": "2026-11-29T16:45:17.888365+00:00",
+        "appliedAt": "2026-11-29T16:45:17.888365+00:00"
+      },
+      {
+        "id": "6",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:21.724776+00:00",
+        "decidedAt": "2026-11-29T16:45:23.730915+00:00",
+        "appliedAt": "2026-11-29T16:45:23.730915+00:00"
+      },
+      {
+        "id": "7",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000022",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:22.719703+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "8",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:27.298187+00:00",
+        "decidedAt": "2026-11-29T16:45:28.648391+00:00",
+        "appliedAt": "2026-11-29T16:45:28.648391+00:00"
+      },
+      {
+        "id": "9",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:30.974935+00:00",
+        "decidedAt": "2026-11-29T16:45:31.947068+00:00",
+        "appliedAt": "2026-11-29T16:45:31.947068+00:00"
+      },
+      {
+        "id": "10",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:34.171276+00:00",
+        "decidedAt": "2026-11-29T16:45:35.191152+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "11",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:37.827869+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      },
+      {
+        "id": "5",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4000000.00",
+        "daily": "16000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 3,
+        "approvalId": "4",
+        "from": "2026-11-29T16:45:12.061921+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "4",
+        "actor": "9000000000000023",
+        "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "5",
+        "actor": "9000000000000022",
+        "correlationId": "9ab3815f-53c8-42ba-a906-b7134ae63874",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "5",
+        "actor": "9000000000000023",
+        "correlationId": "5cf0a18c-f91c-4e43-ad45-de63babfaf25",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "6",
+        "actor": "9000000000000022",
+        "correlationId": "3a5dba16-e35a-4197-8402-f95d452d1a34",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "7",
+        "actor": "9000000000000022",
+        "correlationId": "285dc709-fec5-4cdf-82dc-f08544665975",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "6",
+        "actor": "9000000000000023",
+        "correlationId": "e4f04dac-d3fe-4195-a7d6-49032278ee09",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "8",
+        "actor": "9000000000000022",
+        "correlationId": "2ce37bf3-c1a5-449a-9901-4abf4b9788b6",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "8",
+        "actor": "9000000000000023",
+        "correlationId": "c3cff78e-2c7f-4996-bd19-92258ec97bcf",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "9",
+        "actor": "9000000000000022",
+        "correlationId": "f48a84e4-fcd5-4d52-b76b-91b85b8f2a2d",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "9",
+        "actor": "9000000000000023",
+        "correlationId": "8f6c8e43-3127-480e-a7dc-eaa2dbdc980f",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "10",
+        "actor": "9000000000000022",
+        "correlationId": "0b5099c3-d471-448c-ac58-0a9cdba4b8f8",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REJECTED",
+        "approvalId": "10",
+        "actor": "9000000000000023",
+        "correlationId": "e9231c16-4cfe-45ea-8b05-b096188471c0",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "11",
+        "actor": "9000000000000023",
+        "correlationId": "8d685771-9632-4b92-90c3-a93f928413cd",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 2,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 2,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 17,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "role-self-denied": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:12.059829+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "5",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:15.747368+00:00",
+        "decidedAt": "2026-11-29T16:45:17.888365+00:00",
+        "appliedAt": "2026-11-29T16:45:17.888365+00:00"
+      },
+      {
+        "id": "6",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:21.724776+00:00",
+        "decidedAt": "2026-11-29T16:45:23.730915+00:00",
+        "appliedAt": "2026-11-29T16:45:23.730915+00:00"
+      },
+      {
+        "id": "7",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000022",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:22.719703+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "8",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:27.298187+00:00",
+        "decidedAt": "2026-11-29T16:45:28.648391+00:00",
+        "appliedAt": "2026-11-29T16:45:28.648391+00:00"
+      },
+      {
+        "id": "9",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:30.974935+00:00",
+        "decidedAt": "2026-11-29T16:45:31.947068+00:00",
+        "appliedAt": "2026-11-29T16:45:31.947068+00:00"
+      },
+      {
+        "id": "10",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:34.171276+00:00",
+        "decidedAt": "2026-11-29T16:45:35.191152+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "11",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:37.827869+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      },
+      {
+        "id": "5",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4000000.00",
+        "daily": "16000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 3,
+        "approvalId": "4",
+        "from": "2026-11-29T16:45:12.061921+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "4",
+        "actor": "9000000000000023",
+        "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "5",
+        "actor": "9000000000000022",
+        "correlationId": "9ab3815f-53c8-42ba-a906-b7134ae63874",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "5",
+        "actor": "9000000000000023",
+        "correlationId": "5cf0a18c-f91c-4e43-ad45-de63babfaf25",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "6",
+        "actor": "9000000000000022",
+        "correlationId": "3a5dba16-e35a-4197-8402-f95d452d1a34",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "7",
+        "actor": "9000000000000022",
+        "correlationId": "285dc709-fec5-4cdf-82dc-f08544665975",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "6",
+        "actor": "9000000000000023",
+        "correlationId": "e4f04dac-d3fe-4195-a7d6-49032278ee09",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "8",
+        "actor": "9000000000000022",
+        "correlationId": "2ce37bf3-c1a5-449a-9901-4abf4b9788b6",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "8",
+        "actor": "9000000000000023",
+        "correlationId": "c3cff78e-2c7f-4996-bd19-92258ec97bcf",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "9",
+        "actor": "9000000000000022",
+        "correlationId": "f48a84e4-fcd5-4d52-b76b-91b85b8f2a2d",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "9",
+        "actor": "9000000000000023",
+        "correlationId": "8f6c8e43-3127-480e-a7dc-eaa2dbdc980f",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "10",
+        "actor": "9000000000000022",
+        "correlationId": "0b5099c3-d471-448c-ac58-0a9cdba4b8f8",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REJECTED",
+        "approvalId": "10",
+        "actor": "9000000000000023",
+        "correlationId": "e9231c16-4cfe-45ea-8b05-b096188471c0",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "11",
+        "actor": "9000000000000023",
+        "correlationId": "8d685771-9632-4b92-90c3-a93f928413cd",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 2,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 2,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 17,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  },
+  "final": {
+    "flyway": 26,
+    "approvals": [
+      {
+        "id": "1",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "APPLIED",
+        "maker": "9000000000000021",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:44:43.901404+00:00",
+        "decidedAt": "2026-11-29T16:44:47.39677+00:00",
+        "appliedAt": "2026-11-29T16:44:47.39677+00:00"
+      },
+      {
+        "id": "2",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "ACCOUNT",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:07.99947+00:00",
+        "decidedAt": "2026-11-29T16:45:09.129545+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "4",
+        "type": "LIMIT_CHANGE",
+        "targetId": "1",
+        "targetType": "CUSTOMER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:12.059829+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "5",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:15.747368+00:00",
+        "decidedAt": "2026-11-29T16:45:17.888365+00:00",
+        "appliedAt": "2026-11-29T16:45:17.888365+00:00"
+      },
+      {
+        "id": "6",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:21.724776+00:00",
+        "decidedAt": "2026-11-29T16:45:23.730915+00:00",
+        "appliedAt": "2026-11-29T16:45:23.730915+00:00"
+      },
+      {
+        "id": "7",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000022",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:22.719703+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      },
+      {
+        "id": "8",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:27.298187+00:00",
+        "decidedAt": "2026-11-29T16:45:28.648391+00:00",
+        "appliedAt": "2026-11-29T16:45:28.648391+00:00"
+      },
+      {
+        "id": "9",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "APPLIED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:30.974935+00:00",
+        "decidedAt": "2026-11-29T16:45:31.947068+00:00",
+        "appliedAt": "2026-11-29T16:45:31.947068+00:00"
+      },
+      {
+        "id": "10",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000021",
+        "targetType": "APP_USER",
+        "status": "REJECTED",
+        "maker": "9000000000000022",
+        "checker": "9000000000000023",
+        "createdAt": "2026-11-29T16:45:34.171276+00:00",
+        "decidedAt": "2026-11-29T16:45:35.191152+00:00",
+        "appliedAt": null
+      },
+      {
+        "id": "11",
+        "type": "ROLE_CHANGE",
+        "targetId": "9000000000000024",
+        "targetType": "APP_USER",
+        "status": "PENDING",
+        "maker": "9000000000000023",
+        "checker": null,
+        "createdAt": "2026-11-29T16:45:37.827869+00:00",
+        "decidedAt": null,
+        "appliedAt": null
+      }
+    ],
+    "limits": [
+      {
+        "id": "1",
+        "customerId": "1",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "SUPERSEDED",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.58099+00:00",
+        "to": "2026-11-29T16:45:06+00:00"
+      },
+      {
+        "id": "2",
+        "customerId": "2",
+        "accountId": null,
+        "per": "20000000.00",
+        "daily": "50000000.00",
+        "status": "ACTIVE",
+        "version": 1,
+        "approvalId": null,
+        "from": "2026-11-29T16:40:53.583704+00:00",
+        "to": null
+      },
+      {
+        "id": "3",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4500000.00",
+        "daily": "18000000.00",
+        "status": "ACTIVE",
+        "version": 2,
+        "approvalId": "1",
+        "from": "2026-11-29T16:45:06+00:00",
+        "to": null
+      },
+      {
+        "id": "4",
+        "customerId": "1",
+        "accountId": "1",
+        "per": "3200000.00",
+        "daily": "13000000.00",
+        "status": "REJECTED",
+        "version": 1,
+        "approvalId": "2",
+        "from": "2026-11-29T16:45:08.003181+00:00",
+        "to": null
+      },
+      {
+        "id": "5",
+        "customerId": "1",
+        "accountId": null,
+        "per": "4000000.00",
+        "daily": "16000000.00",
+        "status": "PENDING_APPROVAL",
+        "version": 3,
+        "approvalId": "4",
+        "from": "2026-11-29T16:45:12.061921+00:00",
+        "to": null
+      }
+    ],
+    "makerCheckerAudit": [
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "1",
+        "actor": "9000000000000021",
+        "correlationId": "bf846307-72b1-4aaa-beb8-e3fa4acf31ba",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_APPROVED",
+        "approvalId": "1",
+        "actor": "9000000000000023",
+        "correlationId": "d73d3a26-8af7-44dc-8fde-12133c521c92",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "2",
+        "actor": "9000000000000022",
+        "correlationId": "1b949fa4-0c7a-49c7-95a3-caf7ed95fc77",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REJECTED",
+        "approvalId": "2",
+        "actor": "9000000000000023",
+        "correlationId": "40882753-80a4-41df-b16a-d7806657c2fd",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "LIMIT_CHANGE_REQUESTED",
+        "approvalId": "4",
+        "actor": "9000000000000023",
+        "correlationId": "5730fefc-79e0-4f5c-9893-a7b2522ea5f1",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "5",
+        "actor": "9000000000000022",
+        "correlationId": "9ab3815f-53c8-42ba-a906-b7134ae63874",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "5",
+        "actor": "9000000000000023",
+        "correlationId": "5cf0a18c-f91c-4e43-ad45-de63babfaf25",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "6",
+        "actor": "9000000000000022",
+        "correlationId": "3a5dba16-e35a-4197-8402-f95d452d1a34",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "7",
+        "actor": "9000000000000022",
+        "correlationId": "285dc709-fec5-4cdf-82dc-f08544665975",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "6",
+        "actor": "9000000000000023",
+        "correlationId": "e4f04dac-d3fe-4195-a7d6-49032278ee09",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "8",
+        "actor": "9000000000000022",
+        "correlationId": "2ce37bf3-c1a5-449a-9901-4abf4b9788b6",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "8",
+        "actor": "9000000000000023",
+        "correlationId": "c3cff78e-2c7f-4996-bd19-92258ec97bcf",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "9",
+        "actor": "9000000000000022",
+        "correlationId": "f48a84e4-fcd5-4d52-b76b-91b85b8f2a2d",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_APPROVED",
+        "approvalId": "9",
+        "actor": "9000000000000023",
+        "correlationId": "8f6c8e43-3127-480e-a7dc-eaa2dbdc980f",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "10",
+        "actor": "9000000000000022",
+        "correlationId": "0b5099c3-d471-448c-ac58-0a9cdba4b8f8",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REJECTED",
+        "approvalId": "10",
+        "actor": "9000000000000023",
+        "correlationId": "e9231c16-4cfe-45ea-8b05-b096188471c0",
+        "outcome": "SUCCESS"
+      },
+      {
+        "action": "ROLE_CHANGE_REQUESTED",
+        "approvalId": "11",
+        "actor": "9000000000000023",
+        "correlationId": "8d685771-9632-4b92-90c3-a93f928413cd",
+        "outcome": "SUCCESS"
+      }
+    ],
+    "identity": [
+      {
+        "username": "qa-admin",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-auditor",
+        "version": 2,
+        "roles": [
+          "AUDITOR"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-checker",
+        "version": 0,
+        "roles": [
+          "ADMIN"
+        ],
+        "privileges": [
+          "CHECKER"
+        ],
+        "activeSessions": 2,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-maker",
+        "version": 2,
+        "roles": [
+          "OPERATIONS"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 2
+      },
+      {
+        "username": "qa-receiver",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 0,
+        "revokedSessions": 0
+      },
+      {
+        "username": "qa-sender",
+        "version": 0,
+        "roles": [
+          "CUSTOMER"
+        ],
+        "privileges": [],
+        "activeSessions": 1,
+        "revokedSessions": 0
+      }
+    ],
+    "counts": {
+      "idempotency": 17,
+      "transfer": 0,
+      "ledger": 0,
+      "usage": 0
+    }
+  }
+}

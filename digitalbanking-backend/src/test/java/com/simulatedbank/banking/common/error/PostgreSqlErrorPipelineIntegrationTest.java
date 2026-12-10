@@ -49,7 +49,8 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.yaml.snakeyaml.Yaml;
 
 /** DB primitives -> Spring translation -> production HTTP errors. Not a business-consumer test. */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        properties = "app.identity.enabled=false")
 @ActiveProfiles("test")
 @Testcontainers
 @Import({PostgreSqlErrorPipelineIntegrationTest.Harness.class, PostgreSqlErrorPipelineIntegrationTest.Fixture.class})
@@ -116,7 +117,7 @@ class PostgreSqlErrorPipelineIntegrationTest {
         assertThat(json.path("detail").asText()).isEqualTo(expected.detail());
         assertThat(json.path("timestamp").asText()).endsWith("Z");
         Instant.parse(json.path("timestamp").asText());
-        assertThat(response.headers().firstValue("X-Correlation-ID")).contains(json.path("correlationId").asText());
+        assertThat(response.headers().allValues("X-Correlation-ID")).containsExactly(json.path("correlationId").asText());
         assertThat(json.has("data")).isFalse();
         assertThat(response.body()).doesNotContain("quality_gate", "SELECT ", "INSERT ", "UPDATE ",
                 "SQLException", "synthetic-only", "jdbc:postgresql", "stackTrace");

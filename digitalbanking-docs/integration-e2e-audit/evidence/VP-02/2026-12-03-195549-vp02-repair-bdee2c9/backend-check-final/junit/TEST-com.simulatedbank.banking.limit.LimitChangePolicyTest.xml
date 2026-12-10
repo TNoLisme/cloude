@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.LimitChangePolicyTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:48:50.872Z" hostname="MacBook-Pro-3.local" time="0.005">
+  <properties />
+  <testcase name="[1] per=null, daily=null" classname="com.simulatedbank.banking.limit.LimitChangePolicyTest" time="0.001" />
+  <testcase name="[2] per=100, daily=null" classname="com.simulatedbank.banking.limit.LimitChangePolicyTest" time="0.0" />
+  <testcase name="[3] per=null, daily=200" classname="com.simulatedbank.banking.limit.LimitChangePolicyTest" time="0.001" />
+  <testcase name="[4] per=, daily=200" classname="com.simulatedbank.banking.limit.LimitChangePolicyTest" time="0.0" />
+  <testcase name="[5] per=invalid, daily=200" classname="com.simulatedbank.banking.limit.LimitChangePolicyTest" time="0.0" />
+  <testcase name="[6] per=0, daily=200" classname="com.simulatedbank.banking.limit.LimitChangePolicyTest" time="0.0" />
+  <testcase name="[7] per=-1, daily=200" classname="com.simulatedbank.banking.limit.LimitChangePolicyTest" time="0.0" />
+  <testcase name="[8] per=1.001, daily=200" classname="com.simulatedbank.banking.limit.LimitChangePolicyTest" time="0.0" />
+  <testcase name="[9] per=201, daily=200" classname="com.simulatedbank.banking.limit.LimitChangePolicyTest" time="0.0" />
+  <testcase name="[10] per=100, daily=0" classname="com.simulatedbank.banking.limit.LimitChangePolicyTest" time="0.0" />
+  <testcase name="[11] per=100, daily=NaN" classname="com.simulatedbank.banking.limit.LimitChangePolicyTest" time="0.0" />
+  <testcase name="[12] per=1E+100, daily=200" classname="com.simulatedbank.banking.limit.LimitChangePolicyTest" time="0.0" />
+  <testcase name="equalityIsAllowedAndEitherMaximumIsEnforced()" classname="com.simulatedbank.banking.limit.LimitChangePolicyTest" time="0.002" />
+  </testsuite>

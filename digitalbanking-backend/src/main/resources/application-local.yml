@@ -12,10 +12,14 @@ spring:
     password: ${DB_MIGRATION_PASSWORD:local_migration_password}
 
 springdoc:
+  paths-to-match: /api/v1/**
   api-docs:
     enabled: true
+    path: /v3/runtime-api-docs
   swagger-ui:
     enabled: true
+    url: /v3/api-docs
+    disable-swagger-default-url: true
 
 app:
   crypto:

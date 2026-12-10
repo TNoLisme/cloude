@@ -1,0 +1,158 @@
+{
+  "mode": "before",
+  "startedAt": "2026-12-04T08:23:08.204Z",
+  "actions": [
+    {
+      "phase": "before-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401,
+      "cid": "5a4e06f0-833e-41f5-a91f-e8864bb87166",
+      "worker": false
+    },
+    {
+      "phase": "before-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 202,
+      "cid": "04c9c465-9153-4b48-93cb-ae6ea13d377e",
+      "worker": false
+    },
+    {
+      "phase": "before-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "cid": "d7b1c256-142d-4ea2-b35d-4826bbce8a6f",
+      "worker": false
+    },
+    {
+      "phase": "before-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/accounts",
+      "method": "GET",
+      "status": 200,
+      "cid": "972f60ad-6270-4ef3-ae7f-8d957fab74d8",
+      "worker": false
+    },
+    {
+      "phase": "before-two-tab-logout",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 200,
+      "cid": "e57798e6-cf62-459f-a40c-4aa7bcbec268",
+      "worker": false
+    },
+    {
+      "phase": "before-two-tab-logout",
+      "source": "QA HTTP",
+      "scope": "missing CSRF",
+      "path": "/auth/logout",
+      "method": "POST",
+      "status": 403,
+      "cid": "14ad5690-56ac-42ec-b42f-c158bba758c6",
+      "problem": "AUTH_FORBIDDEN"
+    },
+    {
+      "phase": "before-two-tab-logout",
+      "source": "QA HTTP",
+      "scope": "wrong CSRF",
+      "path": "/auth/logout",
+      "method": "POST",
+      "status": 403,
+      "cid": "9269e3c1-17ef-470f-b0c2-51172a857461",
+      "problem": "AUTH_FORBIDDEN"
+    },
+    {
+      "phase": "before-two-tab-logout",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/transactions",
+      "method": "GET",
+      "status": 200,
+      "cid": "3e826067-5a3b-46db-a6e8-a7260390020f",
+      "worker": false
+    },
+    {
+      "phase": "before-two-tab-logout",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/accounts",
+      "method": "GET",
+      "status": 200,
+      "cid": "d478f9a9-e2b1-4bfa-b918-637c0ebb7987",
+      "worker": false
+    },
+    {
+      "phase": "before-two-tab-logout",
+      "tab": "A",
+      "source": "Chrome",
+      "path": "/api/v1/auth/logout",
+      "method": "POST",
+      "status": 403,
+      "cid": "8c37b6d0-b07c-4957-8108-a54dbef4a05c",
+      "worker": false
+    },
+    {
+      "phase": "before-two-tab-logout",
+      "tab": "B",
+      "source": "Chrome",
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 200,
+      "cid": "a4b48a4f-000f-4aab-90a9-0ecb7fe30228",
+      "worker": false
+    }
+  ],
+  "checks": [
+    {
+      "phase": "before-two-tab-logout",
+      "id": "MSW inactive",
+      "ok": true,
+      "value": {
+        "actor": "qa-sender",
+        "route": "/customer"
+      }
+    },
+    {
+      "phase": "before-two-tab-logout",
+      "id": "CSRF rotated by tab B for the same actor",
+      "ok": true,
+      "value": {
+        "absoluteExpiryEqual": false,
+        "absoluteExpirySameMs": true
+      }
+    },
+    {
+      "phase": "before-two-tab-logout",
+      "id": "BE rejects missing and invalid CSRF",
+      "ok": true,
+      "value": {
+        "missing": 403,
+        "invalid": 403
+      }
+    },
+    {
+      "phase": "before-two-tab-logout",
+      "id": "stale logout reproduces 403 and surviving server session",
+      "ok": true,
+      "value": {
+        "logout": 403,
+        "session": 200
+      }
+    }
+  ],
+  "errors": [],
+  "pageErrors": [],
+  "chrome": "152.0.7977.82",
+  "finishedAt": "2026-12-04T08:23:19.383Z"
+}

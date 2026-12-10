@@ -1,0 +1,20 @@
+--- vp19/browser.mjs
++++ private/audit-diagnostic.mjs
+@@ -171,6 +171,17 @@
+   const applied = Object.fromEntries([...new URL(changed.url()).searchParams].filter(([key]) => !["page","size"].includes(key)));
+   assert.equal(applied.from, new Date(from + ":00+07:00").toISOString());
+   assert.equal(applied.to, new Date(to + ":00+07:00").toISOString());
++  const diagnosticItems = (await changed.json()).items;
++  assert.match(correlationId, /^[a-f0-9-]{36}$/);
++  save("filter-diagnostic.json", {
++    matchedResponseUrl: changed.url(), browserUrl: page.url(),
++    draftAction: await page.getByLabel("Hành động", { exact: true }).inputValue(),
++    expectedRows: 2, actualRows: diagnosticItems.length,
++    items: diagnosticItems.map(row => ({ action: row.action, auditId: row.auditId })),
++    database: JSON.parse(sql(`SELECT coalesce(jsonb_agg(jsonb_build_object('action',action,
++      'actorUserId',actor_user_id,'correlationId',correlation_id) ORDER BY audit_id),'[]')
++      FROM banking.audit_log WHERE correlation_id='${correlationId}';`))
++  });
+   assert.equal((await changed.json()).items.length, 2);
+ 
+   report.phase = "downloads";

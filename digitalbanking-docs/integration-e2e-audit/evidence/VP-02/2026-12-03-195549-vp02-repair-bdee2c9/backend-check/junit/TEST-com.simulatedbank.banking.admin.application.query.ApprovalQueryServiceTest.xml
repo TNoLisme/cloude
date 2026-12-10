@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:17:35.876Z" hostname="MacBook-Pro-3.local" time="0.007">
+  <properties />
+  <testcase name="timeWindowMustBeOrderedAndAtMost366Days()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.001" />
+  <testcase name="actorVisibilityIsCarriedIntoTheQueryAndCannotBeDropped()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.002" />
+  <testcase name="defaultsUseDocumentedWindowPageAndSort()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.001" />
+  <testcase name="fromDefaultsRelativeToExplicitTo()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.0" />
+  <testcase name="onlyRequestTypesOpenInTheApiAreAccepted()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.0" />
+  <testcase name="identifierFiltersMustBePositive()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.0" />
+  <testcase name="pageAndSizeMustStayInsideDocumentedBounds()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.001" />
+  <testcase name="explicitFiltersPageAndAscendingSortArePassedThrough()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.0" />
+  <testcase name="blankSortFallsBackToDefaultButMalformedOrUnknownSortIsRejected()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.001" />
+  <testcase name="detailRejectsInvalidIdAndReturnsReaderResult()" classname="com.simulatedbank.banking.admin.application.query.ApprovalQueryServiceTest" time="0.0" />
+  </testsuite>

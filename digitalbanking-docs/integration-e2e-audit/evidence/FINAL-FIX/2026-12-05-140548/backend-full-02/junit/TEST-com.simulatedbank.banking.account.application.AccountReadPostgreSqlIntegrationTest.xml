@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.account.application.AccountReadPostgreSqlIntegrationTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:25:09.325Z" hostname="MacBook-Pro-3.local" time="0.16" originalXmlSha256="6b5ab2580d4ad435413d3d4f492ac753b2ff9248ddf00d2e2d340bb9ec652fee">
+  <testcase name="assertOwnershipAcceptsTheOwnerAndRejectsForeignCustomers()" classname="com.simulatedbank.banking.account.application.AccountReadPostgreSqlIntegrationTest" time="0.029" />
+  <testcase name="resolveDestinationUsesTheStoredBlindIndexAndRejectsInvalidInput()" classname="com.simulatedbank.banking.account.application.AccountReadPostgreSqlIntegrationTest" time="0.021" />
+  <testcase name="inactiveCustomerStillReadsItsAccountsBecauseDownstreamEligibilityIsUnapproved()" classname="com.simulatedbank.banking.account.application.AccountReadPostgreSqlIntegrationTest" time="0.018" />
+  <testcase name="crossCustomerDetailIsForbiddenAuditedAndDoesNotTouchForeignData()" classname="com.simulatedbank.banking.account.application.AccountReadPostgreSqlIntegrationTest" time="0.017" />
+  <testcase name="missingAccountIsNotFoundAndNotAudited()" classname="com.simulatedbank.banking.account.application.AccountReadPostgreSqlIntegrationTest" time="0.012" />
+  <testcase name="principalWithoutCustomerMappingIsCustomerNotFound()" classname="com.simulatedbank.banking.account.application.AccountReadPostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="findAccountReturnsTheMaskedSnapshotAndEmptyForUnknownIds()" classname="com.simulatedbank.banking.account.application.AccountReadPostgreSqlIntegrationTest" time="0.01" />
+  <testcase name="selfDetailReturnsMaskedOwnerViewFromTheRealCustomerMapping()" classname="com.simulatedbank.banking.account.application.AccountReadPostgreSqlIntegrationTest" time="0.011" />
+  <testcase name="selfListReturnsOnlyThePrincipalAccountsInStableOrderWithMaskedNumbers()" classname="com.simulatedbank.banking.account.application.AccountReadPostgreSqlIntegrationTest" time="0.012" />
+  <testcase name="selfListFiltersByStatusWithoutLeakingOtherCustomers()" classname="com.simulatedbank.banking.account.application.AccountReadPostgreSqlIntegrationTest" time="0.016" />
+  </testsuite>

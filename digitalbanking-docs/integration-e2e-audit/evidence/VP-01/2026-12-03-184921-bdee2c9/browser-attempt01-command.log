@@ -1,0 +1,21 @@
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+browserType.launch: Executable doesn't exist at /Users/dllv/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     npx playwright install                                 ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+    at /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/browser-smoke.mjs:13:32 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v22.14.0
+
+exit=1

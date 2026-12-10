@@ -1,0 +1,384 @@
+{
+  "counts": {
+    "tests": 80,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.simulatedbank.banking.admin.adapter.in.AdminAc028AcceptancePostgreSqlIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "AC-028: Checker approval applies the limit change",
+          "seconds": 2.129
+        },
+        {
+          "name": "AC-028: Checker rejection applies neither the role nor the limit change",
+          "seconds": 1.754
+        },
+        {
+          "name": "AC-028: the Maker cannot decide their own request, even when holding CHECKER",
+          "seconds": 0.498
+        },
+        {
+          "name": "AC-028: Checker approval applies the role/privilege change",
+          "seconds": 0.947
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "requestSchemasMatchTheControllerDtosAndDomainEnums()",
+          "seconds": 0.025
+        },
+        {
+          "name": "documentedAdminOperationsMatchTheImplementedControllersExactly()",
+          "seconds": 0.014
+        },
+        {
+          "name": "documentEnvelopeAndPathParametersMatchEveryAdminOperation()",
+          "seconds": 0.005
+        },
+        {
+          "name": "documentedStatusSetsMatchTheApprovedContract()",
+          "seconds": 0.008
+        },
+        {
+          "name": "everyDocumentedReferenceResolvesToACompleteComponent()",
+          "seconds": 0.003
+        },
+        {
+          "name": "adminOperationsRequireAuthenticationAndTheDocumentedWriteHeaders()",
+          "seconds": 0.011
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "INT-01: a second approved change supersedes version 1 with version 2",
+          "seconds": 1.898
+        },
+        {
+          "name": "INT-01: a durable audit C2 failure rolls back the limit change and retries once",
+          "seconds": 0.993
+        },
+        {
+          "name": "INT-01: proposal persists approval + PENDING_APPROVAL limit and one C2 audit row",
+          "seconds": 0.444
+        },
+        {
+          "name": "customerDefaultFixtureIsVisibleOnlyAfterAuditedApproval(JdbcTemplate)",
+          "seconds": 0.968
+        },
+        {
+          "name": "earlierPolicyDoesNotAuthorizeApprovalAfterCeilingIsLowered(JdbcTemplate)",
+          "seconds": 2.203
+        },
+        {
+          "name": "INT-01: rejection marks the pending configuration REJECTED and keeps the effective limit",
+          "seconds": 1.779
+        },
+        {
+          "name": "INT-01: approval activates the pending version once and records C2 evidence",
+          "seconds": 1.218
+        },
+        {
+          "name": "INT-01: a stale expected version is 409 ROLE_CONFLICT and never applies",
+          "seconds": 1.898
+        },
+        {
+          "name": "[1] perTransaction=50000000.01, daily=100000000.00",
+          "seconds": 0.475
+        },
+        {
+          "name": "[2] perTransaction=50000000.00, daily=100000000.01",
+          "seconds": 0.471
+        },
+        {
+          "name": "INT-01: a checker without the Limit permission is denied before any state change",
+          "seconds": 0.469
+        },
+        {
+          "name": "policyCeilingsAreInclusiveAtProposalAndApproval(JdbcTemplate)",
+          "seconds": 0.942
+        },
+        {
+          "name": "[1] maxPer=, maxDaily=100000000.00",
+          "seconds": 4.089
+        },
+        {
+          "name": "[2] maxPer=50000000.00, maxDaily=",
+          "seconds": 3.889
+        },
+        {
+          "name": "[3] maxPer=, maxDaily=",
+          "seconds": 3.932
+        },
+        {
+          "name": "[4] maxPer=invalid, maxDaily=100000000.00",
+          "seconds": 3.811
+        },
+        {
+          "name": "[5] maxPer=50000000.00, maxDaily=49999999.99",
+          "seconds": 3.921
+        },
+        {
+          "name": "scheduledApprovalKeepsPreviousLimitEffectiveAndReplaysTheCutover(JdbcTemplate, TransferLimits)",
+          "seconds": 1.937
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "applicationMustNotDependOnOutboundAdapters",
+          "seconds": 3.63
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.027
+        },
+        {
+          "name": "externalModulesMustNotImportAuditInternals",
+          "seconds": 0.368
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "commonMustNotDependOnBusinessModules",
+          "seconds": 0.048
+        },
+        {
+          "name": "commonMustNotOwnPersistenceOrTransactionBoundaries",
+          "seconds": 0.004
+        },
+        {
+          "name": "domainMustRemainFrameworkFree",
+          "seconds": 0.005
+        },
+        {
+          "name": "inboundAdapterMustNotAccessOutboundAdapterDirectly",
+          "seconds": 0.01
+        },
+        {
+          "name": "modulesMustBeFreeOfCycles",
+          "seconds": 0.239
+        },
+        {
+          "name": "customerApiMustNotExposeEntitiesOrInternals",
+          "seconds": 0.002
+        },
+        {
+          "name": "customerInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.072
+        },
+        {
+          "name": "customerMustNotReachCrossModuleInternals",
+          "seconds": 0.011
+        },
+        {
+          "name": "customerQueryIsImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.007
+        },
+        {
+          "name": "accountApiMustDependOnJdkOrCommonOnly",
+          "seconds": 0.003
+        },
+        {
+          "name": "accountInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.082
+        },
+        {
+          "name": "accountPortsAreImplementedOnlyByItsApplicationLayer",
+          "seconds": 0.002
+        },
+        {
+          "name": "accountMustNotReachSiblingOrOrchestratorInternals",
+          "seconds": 0.013
+        },
+        {
+          "name": "customerApiMustNotCarryTextualPiiFields",
+          "seconds": 0.008
+        },
+        {
+          "name": "recipientNamePortMustNotBeUsedOutsideApprovedConsumers",
+          "seconds": 0.02
+        },
+        {
+          "name": "adminInternalsMustNotBeConsumedByOtherModules",
+          "seconds": 0.067
+        },
+        {
+          "name": "adminInboundAdapterMustNotDependOnPersistenceModel",
+          "seconds": 0.003
+        },
+        {
+          "name": "adminDomainMustNotDependOnPersistenceOrAdapters",
+          "seconds": 0.002
+        },
+        {
+          "name": "adminPublicApiMustNotExposePersistenceOrInternals",
+          "seconds": 0.001
+        }
+      ]
+    },
+    {
+      "name": "com.simulatedbank.banking.integration.AdminMakerCheckerPostgreSqlIntegrationTest",
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "[1] type=roles",
+          "seconds": 3.377
+        },
+        {
+          "name": "[2] type=limits",
+          "seconds": 7.773
+        },
+        {
+          "name": "[1] type=roles",
+          "seconds": 6.781
+        },
+        {
+          "name": "[2] type=limits",
+          "seconds": 5.491
+        },
+        {
+          "name": "[1] type=roles, mutation=key",
+          "seconds": 1.225
+        },
+        {
+          "name": "[2] type=roles, mutation=payload",
+          "seconds": 1.118
+        },
+        {
+          "name": "[3] type=limits, mutation=key",
+          "seconds": 0.981
+        },
+        {
+          "name": "[4] type=limits, mutation=payload",
+          "seconds": 0.993
+        },
+        {
+          "name": "[1] type=roles, failure=provider",
+          "seconds": 1.856
+        },
+        {
+          "name": "[2] type=limits, failure=provider",
+          "seconds": 1.633
+        },
+        {
+          "name": "[3] type=roles, failure=audit",
+          "seconds": 1.489
+        },
+        {
+          "name": "[4] type=limits, failure=audit",
+          "seconds": 1.475
+        },
+        {
+          "name": "[1] type=roles",
+          "seconds": 1.37
+        },
+        {
+          "name": "[2] type=limits",
+          "seconds": 1.392
+        },
+        {
+          "name": "[1] type=roles, mutation=note",
+          "seconds": 1.226
+        },
+        {
+          "name": "[2] type=roles, mutation=decision",
+          "seconds": 1.257
+        },
+        {
+          "name": "[3] type=roles, mutation=approval",
+          "seconds": 1.654
+        },
+        {
+          "name": "[4] type=roles, mutation=actor",
+          "seconds": 1.177
+        },
+        {
+          "name": "[5] type=roles, mutation=payload",
+          "seconds": 1.157
+        },
+        {
+          "name": "[6] type=limits, mutation=note",
+          "seconds": 1.203
+        },
+        {
+          "name": "[7] type=limits, mutation=decision",
+          "seconds": 1.149
+        },
+        {
+          "name": "[8] type=limits, mutation=approval",
+          "seconds": 1.601
+        },
+        {
+          "name": "[9] type=limits, mutation=actor",
+          "seconds": 1.163
+        },
+        {
+          "name": "[10] type=limits, mutation=payload",
+          "seconds": 1.207
+        },
+        {
+          "name": "[1] type=roles, phase=REQUESTED",
+          "seconds": 0.723
+        },
+        {
+          "name": "[2] type=limits, phase=REQUESTED",
+          "seconds": 0.734
+        },
+        {
+          "name": "[3] type=roles, phase=REJECTED",
+          "seconds": 1.161
+        },
+        {
+          "name": "[4] type=limits, phase=REJECTED",
+          "seconds": 1.258
+        },
+        {
+          "name": "[1] type=roles",
+          "seconds": 1.63
+        },
+        {
+          "name": "[2] type=limits",
+          "seconds": 1.534
+        }
+      ]
+    }
+  ]
+}

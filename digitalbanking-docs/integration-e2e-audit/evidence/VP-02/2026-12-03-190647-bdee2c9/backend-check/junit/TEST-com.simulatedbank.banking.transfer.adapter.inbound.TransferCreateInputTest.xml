@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-03T12:27:53.674Z" hostname="MacBook-Pro-3.local" time="0.012">
+  <properties />
+  <testcase name="idDestinationAndNullDescriptionAreAccepted()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.0" />
+  <testcase name="requiresExactDecimalStringPositiveAmountAndVnd()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.001" />
+  <testcase name="malformedAndTooLargeErrorsCarryNoField()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.0" />
+  <testcase name="validRequestDefaultsCurrencyTrimsDescriptionAndPreservesLeadingZeros()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.0" />
+  <testcase name="validationErrorsCarrySafeRelativeFieldPaths()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.001" />
+  <testcase name="rejectsBadIdsDestinationAndTypesWithoutLeakingInput()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.0" />
+  <testcase name="rejectsMissingInvalidOrMultipleIdempotencyHeaders()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.0" />
+  <testcase name="rejectsWrongShapeUnknownFieldsDuplicateKeysAndMultipleRoots()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.001" />
+  <testcase name="rejectsDescriptionControlsInvalidUnicodeAndExcessLength()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.001" />
+  <testcase name="sizeBoundIsByteBasedAndMalformedUtf8IsRejected()" classname="com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInputTest" time="0.008" />
+  </testsuite>

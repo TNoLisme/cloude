@@ -1,0 +1,345 @@
+{
+  "recordedAt": "2026-12-05T23:33:25.570404+07:00",
+  "baseline": "b514ffe27260cd22c2d38a595f8757aa57795d44",
+  "workingTree": "dirty; pre-existing implementation plus documentation/test fix; not committed",
+  "backendComponent": {
+    "tests": 96,
+    "passed": 95,
+    "failed": 0,
+    "skipped": 1,
+    "source": "Observed E01 XML before subsequent Gradle run overwrote test-results"
+  },
+  "backendCombinedPostgreSQL": {
+    "tests": 106,
+    "passed": 105,
+    "failed": 1,
+    "skipped": 0,
+    "failedTest": "JdbcTransactionHistoryPostgreSqlIntegrationTest.capsTheSampleAtTheNewestFiveHundredCompletedTransfers",
+    "failure": "QueryTimeoutException at SQL statement budget 500ms",
+    "source": "Observed E04 XML and Gradle output"
+  },
+  "backendAdapterRetest": [
+    {
+      "name": "com.simulatedbank.banking.architecture.AuditBoundaryArchTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.simulatedbank.banking.architecture.ModuleBoundaryArchTest",
+      "tests": "19",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.simulatedbank.banking.transfer.adapter.out.persistence.JdbcTransactionHistoryPostgreSqlIntegrationTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "frontendInitial": {
+    "passed": 265,
+    "failed": 1,
+    "skipped": 1,
+    "failure": "customer-read-contract expected 1.4.0 but YAML is 1.5.0"
+  },
+  "frontendFinal": {
+    "success": true,
+    "numTotalTests": 267,
+    "numPassedTests": 266,
+    "numFailedTests": 0,
+    "numPendingTests": 1
+  },
+  "frontendSuites": [
+    {
+      "file": "digitalbanking-frontend/src/api/client.test.ts",
+      "status": "passed",
+      "tests": 8
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/AdvisoryPreview.test.tsx",
+      "status": "passed",
+      "tests": 3
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/ApprovalPreview.test.tsx",
+      "status": "passed",
+      "tests": 3
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/AuditPreview.test.tsx",
+      "status": "passed",
+      "tests": 2
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/AuthPreview.test.tsx",
+      "status": "passed",
+      "tests": 3
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/CustomerPreview.test.tsx",
+      "status": "passed",
+      "tests": 9
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/FraudPreview.test.tsx",
+      "status": "passed",
+      "tests": 2
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/handlers.test.ts",
+      "status": "passed",
+      "tests": 3
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/legacy-preview.test.ts",
+      "status": "passed",
+      "tests": 2
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/RolePreview.test.tsx",
+      "status": "passed",
+      "tests": 3
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/StaffCustomerPreview.test.tsx",
+      "status": "passed",
+      "tests": 3
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/TransferPreview.test.tsx",
+      "status": "passed",
+      "tests": 2
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/v2-auth-persistence.test.ts",
+      "status": "passed",
+      "tests": 3
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/v2-auth.test.ts",
+      "status": "passed",
+      "tests": 4
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/v2-customer.test.ts",
+      "status": "passed",
+      "tests": 4
+    },
+    {
+      "file": "digitalbanking-frontend/src/mocks/wait-for-control.test.ts",
+      "status": "passed",
+      "tests": 3
+    },
+    {
+      "file": "digitalbanking-frontend/src/stores/session.test.ts",
+      "status": "passed",
+      "tests": 3
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/AuthPages.test.tsx",
+      "status": "passed",
+      "tests": 2
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/TransferPage.test.tsx",
+      "status": "passed",
+      "tests": 1
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/api/client.test.ts",
+      "status": "passed",
+      "tests": 28
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/api/contracts.test.mjs",
+      "status": "passed",
+      "tests": 2
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/api/v1-transport.test.mjs",
+      "status": "passed",
+      "tests": 2
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/feature-policy.test.ts",
+      "status": "passed",
+      "tests": 6
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/mfa.test.ts",
+      "status": "passed",
+      "tests": 9
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/session.test.ts",
+      "status": "passed",
+      "tests": 20
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/auth/v1-session.test.ts",
+      "status": "passed",
+      "tests": 2
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/lib/id.test.ts",
+      "status": "passed",
+      "tests": 18
+    },
+    {
+      "file": "digitalbanking-frontend/src/shared/lib/money.test.ts",
+      "status": "passed",
+      "tests": 29
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v1/customer-read-api.test.ts",
+      "status": "passed",
+      "tests": 4
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v1/customer-read-contract.test.mjs",
+      "status": "passed",
+      "tests": 1
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v1/V1CustomerDashboard.test.tsx",
+      "status": "passed",
+      "tests": 5
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v2/customer-api.test.ts",
+      "status": "passed",
+      "tests": 2
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/accounts/v2/CustomerPanels.test.tsx",
+      "status": "passed",
+      "tests": 4
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/audit/v1/audit-export.test.ts",
+      "status": "passed",
+      "tests": 6
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v1/AuthApiApp.live-advisory.test.tsx",
+      "status": "passed",
+      "tests": 1
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/auth/v2/AuthFlow.test.tsx",
+      "status": "passed",
+      "tests": 15
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/approvals/v2/approval-api.test.ts",
+      "status": "passed",
+      "tests": 2
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/history/v1/history-read-api.test.ts",
+      "status": "passed",
+      "tests": 2
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/limits/v1/limits-read-api.test.ts",
+      "status": "passed",
+      "tests": 2
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/PreTransferAdvisoryPanel.test.tsx",
+      "status": "passed",
+      "tests": 8
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/RecipientResolvePanel.test.tsx",
+      "status": "passed",
+      "tests": 4
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/transfer-controller.test.ts",
+      "status": "passed",
+      "tests": 8
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/transfer-recovery.test.ts",
+      "status": "passed",
+      "tests": 7
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/transfers/v1/TransferRecoveryView.test.tsx",
+      "status": "passed",
+      "tests": 5
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/fraud/v2/fraud-api.test.ts",
+      "status": "passed",
+      "tests": 2
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/staff/v1/AdvisoryAssessmentTracePanel.test.tsx",
+      "status": "passed",
+      "tests": 3
+    },
+    {
+      "file": "digitalbanking-frontend/src/features/staff/v1/V1StaffWorkspace.test.tsx",
+      "status": "passed",
+      "tests": 7
+    }
+  ],
+  "gatesInitial": [
+    {
+      "name": "lint",
+      "exit": 0
+    },
+    {
+      "name": "typecheck",
+      "exit": 0
+    },
+    {
+      "name": "api:check",
+      "exit": 0
+    },
+    {
+      "name": "format:check",
+      "exit": 1
+    },
+    {
+      "name": "build",
+      "exit": 0
+    }
+  ],
+  "formatRetest": {
+    "exit": 0,
+    "source": "Observed Prettier full check after --write on the changed test"
+  },
+  "liveChecksThisRun": {
+    "hostedSystemOne": false,
+    "browser": false
+  },
+  "sourceHashes": {
+    "digitalbanking-docs/openapi/digital-banking-v1.yaml": "dc850996dcdab31f33b27ecc6b4e1f8ef40d0606799b6476896d91fd482ba658",
+    "digitalbanking-backend/src/main/java/com/simulatedbank/banking/fraud/domain/PreTransferRuleScorer.java": "7e4f54aec77ab8aa41a16c5b56b00b536d6c527098d7135dee6dac4bf9a22a70",
+    "digitalbanking-backend/src/main/java/com/simulatedbank/banking/fraud/domain/PreTransferAdvisoryService.java": "d42526ee47a32e87f30c04a4d78a973abdad02d50a579891744698b7462251a2",
+    "digitalbanking-backend/src/main/java/com/simulatedbank/banking/fraud/domain/SystemOneAdvisoryClient.java": "70431da08ea0b10fa50ac410b97949692a4352515768a006f5afba96265e24c1",
+    "digitalbanking-backend/src/main/java/com/simulatedbank/banking/fraud/adapter/out/JdbcAdvisoryAssessmentRepository.java": "30830b4f114d3a0edcba44e4ab5d0ab6441eac5e0eac6dc664fa8e2e01864de9",
+    "digitalbanking-backend/src/main/java/com/simulatedbank/banking/fraud/adapter/out/JdbcAdvisoryThresholdQuery.java": "938735363aabe5a9c48b9bc3dfae3407e0ef840d56b2636293149cd7735223d4",
+    "digitalbanking-backend/src/main/java/com/simulatedbank/transfercandidate/web/TransferRiskAssessment.java": "352a1a93e2046dffb985f00293ce0e261ead8cb382c25254c8f74972f7f4c7ba",
+    "digitalbanking-backend/src/main/java/com/simulatedbank/banking/transfer/application/TransferPreflightCandidate.java": "f9970b95f73b8c4df31817d7cc9749fb35326676200a2d62355f694935672d87",
+    "digitalbanking-backend/src/main/java/com/simulatedbank/banking/transfer/application/TransferRequestHash.java": "048dc849977b8bda581dd9dd710334441abe0c96bac88672d4700777eaa13d3b",
+    "digitalbanking-backend/src/main/java/com/simulatedbank/banking/transfer/adapter/out/persistence/JdbcTransactionHistory.java": "112f3bb109b967f309b2414554005498e382d44925b3a1ed568efb72af2eda4a",
+    "digitalbanking-frontend/src/features/transfers/v1/PreTransferAdvisoryPanel.tsx": "df00201659f0c580efb5f18c41df0c7a6930cfec0748958d8922af3f4301da9b",
+    "digitalbanking-frontend/src/features/transfers/v1/M5TransferPage.tsx": "27445b95baeca3083c06f7b7260d0ff57a5b40e292a4e4eb9f518e58d0ac87c1",
+    "digitalbanking-frontend/src/features/staff/v1/AdvisoryAssessmentTracePanel.tsx": "e85f9eff24298112079a803a9f39d080266b368be14156104627c555d7068b6e",
+    "digitalbanking-frontend/src/features/accounts/v1/customer-read-contract.test.mjs": "ce3e8c56a8765ba155af35eb4bc2263d24a107abbf209114ca2a051bff589e24",
+    "digitalbanking-backend/src/main/resources/db/migration/V27__create_advisory_config.sql": "dfff2909c499f20d18b32367be94b5728f13cfb1432e3f1568adf8cc0a923cef",
+    "digitalbanking-backend/src/main/resources/db/migration/V28__advisory_completed_activity_indexes.sql": "9f0fc7bf467d14a3f11c4d688cf9e2aa7de649f478347ae12a53c8856e72610d",
+    "digitalbanking-backend/src/main/resources/db/migration/V29__transfer_purpose_category.sql": "1eef94dccf9da0035844050f129d568dc72f9ae1943f02fb5af01a331995aa24",
+    "digitalbanking-backend/src/main/resources/db/migration/V30__version_advisory_rule_policy.sql": "75f5737fe530c48eada448eb059b874d6f0b80d083342dfbef1751a2374aa3f8",
+    "digitalbanking-backend/src/main/resources/db/migration/V31__create_advisory_assessment_trace.sql": "d215b0f0097ea4ab0a1d8db3703867580f5c9eac7874a8d921cae9f278cac01d"
+  }
+}

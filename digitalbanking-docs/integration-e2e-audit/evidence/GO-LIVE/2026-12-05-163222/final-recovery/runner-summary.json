@@ -1,0 +1,25 @@
+{
+  "status": "FAIL",
+  "mode": "recovery",
+  "sourceSha": "e4cb175e03d7844f7c4fd0c2cea42281661e2ddf",
+  "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+  "startedAtUtc": "2026-12-05T12:41:29.358734+00:00",
+  "steps": [
+    {
+      "name": "full",
+      "command": [
+        "python3.12",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp09/run.py",
+        "/var/folders/pf/4bs1590j7w55klwx3kfg98ym0000gp/T/cloude-golive-recovery-ue1uosfv/full",
+        "/Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-docs/integration-e2e-audit/evidence/GO-LIVE/2026-12-05-163222/final-recovery/full"
+      ],
+      "startedAtUtc": "2026-12-05T12:41:29.422305+00:00",
+      "exitCode": 1,
+      "finishedAtUtc": "2026-12-05T12:41:29.496592+00:00",
+      "rawLogSha256": "115cdd0304bd1846501d257011476c9362c42135528ac3264fc1ccc6725f3518"
+    }
+  ],
+  "errorType": "RuntimeError",
+  "error": "full failed",
+  "finishedAtUtc": "2026-12-05T12:41:29.497232+00:00"
+}

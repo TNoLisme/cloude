@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-03T13:17:19.070Z" hostname="MacBook-Pro-3.local" time="9.596">
+  <properties />
+  <testcase name="INT-01: a second approved change supersedes version 1 with version 2" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="1.754" />
+  <testcase name="INT-01: a durable audit C2 failure rolls back the limit change and retries once" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="0.809" />
+  <testcase name="INT-01: proposal persists approval + PENDING_APPROVAL limit and one C2 audit row" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="0.442" />
+  <testcase name="INT-01: rejection marks the pending configuration REJECTED and keeps the effective limit" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="1.548" />
+  <testcase name="INT-01: approval activates the pending version once and records C2 evidence" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="0.801" />
+  <testcase name="INT-01: a configured policy bound rejects the proposal with 422 and no state" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="0.66" />
+  <testcase name="INT-01: a stale expected version is 409 ROLE_CONFLICT and never applies" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="1.601" />
+  <testcase name="INT-01: a checker without the Limit permission is denied before any state change" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="0.399" />
+  <testcase name="scheduledApprovalKeepsPreviousLimitEffectiveAndReplaysTheCutover(JdbcTemplate, TransferLimits)" classname="com.simulatedbank.banking.admin.adapter.in.LimitApprovalHttpPostgreSqlIntegrationTest" time="1.581" />
+  </testsuite>

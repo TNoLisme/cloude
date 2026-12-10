@@ -1,0 +1,68 @@
+{
+  "project": "banking-qa-vp25-notification-92e6d03d",
+  "status": "PASS",
+  "cleanup": true,
+  "cleanupScope": "container and network; private state and named data volume retained",
+  "dataVolume": "banking-qa-vp25-notification-92e6d03d-data",
+  "volumeRetained": true,
+  "probeSha256": "999eb1749350be95520390c4d01ac7e491c43704f0c18db7a4d1d268892e3b52",
+  "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+  "rows": 50,
+  "batchSize": 50,
+  "leaseSeconds": 30,
+  "maxAttempts": 5,
+  "gatewayDelaySeconds": 4,
+  "gatewayErrors": 0,
+  "scope": "real PostgreSQL and production worker/repository; healthy delivery port double",
+  "rounds": [
+    {
+      "round": 1,
+      "claimed": 50,
+      "sent": 50,
+      "failed": 0,
+      "distinctGatewayCalls": 50
+    },
+    {
+      "round": 2,
+      "claimed": 0,
+      "sent": 50,
+      "failed": 0,
+      "distinctGatewayCalls": 50
+    },
+    {
+      "round": 3,
+      "claimed": 0,
+      "sent": 50,
+      "failed": 0,
+      "distinctGatewayCalls": 50
+    },
+    {
+      "round": 4,
+      "claimed": 0,
+      "sent": 50,
+      "failed": 0,
+      "distinctGatewayCalls": 50
+    },
+    {
+      "round": 5,
+      "claimed": 0,
+      "sent": 50,
+      "failed": 0,
+      "distinctGatewayCalls": 50
+    },
+    {
+      "round": 6,
+      "claimed": 0,
+      "sent": 50,
+      "failed": 0,
+      "distinctGatewayCalls": 50
+    }
+  ],
+  "gatewayCalls": 50,
+  "distinctGatewayCalls": 50,
+  "sent": 50,
+  "unfinished": 0,
+  "failed": 0,
+  "failedWithoutGatewayCall": [],
+  "exitCode": 0
+}

@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.audit.domain.AuditHashingTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-05T05:21:21.451Z" hostname="MacBook-Pro-3.local" time="0.001" originalXmlSha256="47ef506f6935fcd4a732942af9886f52b6a22ac5eaf0be96060af846235225d8">
+  <testcase name="canonicalizesAuditEventWithFixedUtcTimestampAndMoney()" classname="com.simulatedbank.banking.audit.domain.AuditHashingTest" time="0.001" />
+  <testcase name="createsGenesisHashFromCanonicalPayload()" classname="com.simulatedbank.banking.audit.domain.AuditHashingTest" time="0.0" />
+  </testsuite>

@@ -1,0 +1,1063 @@
+{
+  "A-sent": {
+    "time": "2026-11-30T03:59:40.083875+00:00",
+    "audit": [],
+    "flyway": 26,
+    "ledger": [],
+    "notices": [],
+    "balances": [
+      {
+        "id": "1",
+        "ledger": "50000000.00",
+        "available": "50000000.00"
+      },
+      {
+        "id": "2",
+        "ledger": "0.00",
+        "available": "0.00"
+      }
+    ],
+    "transfers": [],
+    "challenges": [
+      {
+        "id": "1",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:03:21.535497+00:00",
+        "status": "SENT",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 1,
+        "createdAt": "2026-11-30T03:58:21.536404+00:00",
+        "consumedAt": null,
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "2",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:04:00.878029+00:00",
+        "status": "VERIFIED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 2,
+        "createdAt": "2026-11-30T03:59:00.878575+00:00",
+        "consumedAt": "2026-11-30T03:59:01.805708+00:00",
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "3",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:04:39.837183+00:00",
+        "status": "SENT",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 0,
+        "createdAt": "2026-11-30T03:59:39.837689+00:00",
+        "consumedAt": null,
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      }
+    ]
+  },
+  "A-consumed": {
+    "time": "2026-11-30T03:59:41.278748+00:00",
+    "audit": [],
+    "flyway": 26,
+    "ledger": [],
+    "notices": [],
+    "balances": [
+      {
+        "id": "1",
+        "ledger": "50000000.00",
+        "available": "50000000.00"
+      },
+      {
+        "id": "2",
+        "ledger": "0.00",
+        "available": "0.00"
+      }
+    ],
+    "transfers": [],
+    "challenges": [
+      {
+        "id": "1",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:03:21.535497+00:00",
+        "status": "SENT",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 1,
+        "createdAt": "2026-11-30T03:58:21.536404+00:00",
+        "consumedAt": null,
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "2",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:04:00.878029+00:00",
+        "status": "VERIFIED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 2,
+        "createdAt": "2026-11-30T03:59:00.878575+00:00",
+        "consumedAt": "2026-11-30T03:59:01.805708+00:00",
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "3",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:04:39.837183+00:00",
+        "status": "VERIFIED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 2,
+        "createdAt": "2026-11-30T03:59:39.837689+00:00",
+        "consumedAt": "2026-11-30T03:59:40.680374+00:00",
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      }
+    ]
+  },
+  "B-sent": {
+    "time": "2026-11-30T03:59:43.516396+00:00",
+    "audit": [
+      {
+        "id": "1",
+        "action": "TRANSFER_CREATED",
+        "entity": "TRANSFER",
+        "entityId": "TXN986299402IN7VDFI98LH",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      },
+      {
+        "id": "2",
+        "action": "TRANSFER_COMPLETED",
+        "entity": "TRANSFER",
+        "entityId": "TXN986299402IN7VDFI98LH",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      }
+    ],
+    "flyway": 26,
+    "ledger": [
+      {
+        "id": "1",
+        "amount": "2000.01",
+        "accountId": "1",
+        "direction": "DEBIT",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "balanceAfter": "49997999.99"
+      },
+      {
+        "id": "2",
+        "amount": "2000.01",
+        "accountId": "2",
+        "direction": "CREDIT",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "balanceAfter": "2000.01"
+      }
+    ],
+    "notices": [
+      {
+        "id": "1",
+        "sentAt": "2026-11-30T03:59:43.432988+00:00",
+        "status": "SENT",
+        "channel": "SMS",
+        "failure": null,
+        "payload": {
+          "amount": 2000.01,
+          "outcome": "COMPLETED",
+          "currency": "VND",
+          "reference": "TXN986299402IN7VDFI98LH",
+          "maskedAccount": "**** **** 0012"
+        },
+        "attempts": 1,
+        "customer": "1",
+        "createdAt": "2026-11-30T03:59:42.580583+00:00",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "scheduledAt": "2026-11-30T04:00:13.419825+00:00"
+      }
+    ],
+    "balances": [
+      {
+        "id": "1",
+        "ledger": "49997999.99",
+        "available": "49997999.99"
+      },
+      {
+        "id": "2",
+        "ledger": "2000.01",
+        "available": "2000.01"
+      }
+    ],
+    "transfers": [
+      {
+        "id": "1",
+        "amount": "2000.01",
+        "status": "COMPLETED",
+        "failedAt": null,
+        "reference": "TXN986299402IN7VDFI98LH",
+        "completedAt": "2026-11-30T03:59:42.473544+00:00",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      }
+    ],
+    "challenges": [
+      {
+        "id": "1",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:03:21.535497+00:00",
+        "status": "SENT",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 1,
+        "createdAt": "2026-11-30T03:58:21.536404+00:00",
+        "consumedAt": null,
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "2",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:04:00.878029+00:00",
+        "status": "VERIFIED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 2,
+        "createdAt": "2026-11-30T03:59:00.878575+00:00",
+        "consumedAt": "2026-11-30T03:59:01.805708+00:00",
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "3",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:04:39.837183+00:00",
+        "status": "VERIFIED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 2,
+        "createdAt": "2026-11-30T03:59:39.837689+00:00",
+        "consumedAt": "2026-11-30T03:59:40.680374+00:00",
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      }
+    ]
+  },
+  "C-gateway-unavailable": {
+    "time": "2026-11-30T03:59:47.692812+00:00",
+    "audit": [
+      {
+        "id": "1",
+        "action": "TRANSFER_CREATED",
+        "entity": "TRANSFER",
+        "entityId": "TXN986299402IN7VDFI98LH",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      },
+      {
+        "id": "2",
+        "action": "TRANSFER_COMPLETED",
+        "entity": "TRANSFER",
+        "entityId": "TXN986299402IN7VDFI98LH",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      },
+      {
+        "id": "3",
+        "action": "TRANSFER_CREATED",
+        "entity": "TRANSFER",
+        "entityId": "TXN18110677OCF88WVO5RYC",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+      },
+      {
+        "id": "4",
+        "action": "TRANSFER_COMPLETED",
+        "entity": "TRANSFER",
+        "entityId": "TXN18110677OCF88WVO5RYC",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+      }
+    ],
+    "flyway": 26,
+    "ledger": [
+      {
+        "id": "1",
+        "amount": "2000.01",
+        "accountId": "1",
+        "direction": "DEBIT",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "balanceAfter": "49997999.99"
+      },
+      {
+        "id": "2",
+        "amount": "2000.01",
+        "accountId": "2",
+        "direction": "CREDIT",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "balanceAfter": "2000.01"
+      },
+      {
+        "id": "3",
+        "amount": "2000.02",
+        "accountId": "1",
+        "direction": "DEBIT",
+        "transferId": "2",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "balanceAfter": "49995999.97"
+      },
+      {
+        "id": "4",
+        "amount": "2000.02",
+        "accountId": "2",
+        "direction": "CREDIT",
+        "transferId": "2",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "balanceAfter": "4000.03"
+      }
+    ],
+    "notices": [
+      {
+        "id": "1",
+        "sentAt": "2026-11-30T03:59:43.432988+00:00",
+        "status": "SENT",
+        "channel": "SMS",
+        "failure": null,
+        "payload": {
+          "amount": 2000.01,
+          "outcome": "COMPLETED",
+          "currency": "VND",
+          "reference": "TXN986299402IN7VDFI98LH",
+          "maskedAccount": "**** **** 0012"
+        },
+        "attempts": 1,
+        "customer": "1",
+        "createdAt": "2026-11-30T03:59:42.580583+00:00",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "scheduledAt": "2026-11-30T04:00:13.419825+00:00"
+      },
+      {
+        "id": "2",
+        "sentAt": null,
+        "status": "RETRYING",
+        "channel": "SMS",
+        "failure": null,
+        "payload": {
+          "amount": 2000.02,
+          "outcome": "COMPLETED",
+          "currency": "VND",
+          "reference": "TXN18110677OCF88WVO5RYC",
+          "maskedAccount": "**** **** 0012"
+        },
+        "attempts": 1,
+        "customer": "1",
+        "createdAt": "2026-11-30T03:59:47.033619+00:00",
+        "transferId": "2",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "scheduledAt": "2026-11-30T04:00:17.440358+00:00"
+      }
+    ],
+    "balances": [
+      {
+        "id": "1",
+        "ledger": "49995999.97",
+        "available": "49995999.97"
+      },
+      {
+        "id": "2",
+        "ledger": "4000.03",
+        "available": "4000.03"
+      }
+    ],
+    "transfers": [
+      {
+        "id": "1",
+        "amount": "2000.01",
+        "status": "COMPLETED",
+        "failedAt": null,
+        "reference": "TXN986299402IN7VDFI98LH",
+        "completedAt": "2026-11-30T03:59:42.473544+00:00",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      },
+      {
+        "id": "2",
+        "amount": "2000.02",
+        "status": "COMPLETED",
+        "failedAt": null,
+        "reference": "TXN18110677OCF88WVO5RYC",
+        "completedAt": "2026-11-30T03:59:47.014281+00:00",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+      }
+    ],
+    "challenges": [
+      {
+        "id": "1",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:03:21.535497+00:00",
+        "status": "SENT",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 1,
+        "createdAt": "2026-11-30T03:58:21.536404+00:00",
+        "consumedAt": null,
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "2",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:04:00.878029+00:00",
+        "status": "VERIFIED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 2,
+        "createdAt": "2026-11-30T03:59:00.878575+00:00",
+        "consumedAt": "2026-11-30T03:59:01.805708+00:00",
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "3",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:04:39.837183+00:00",
+        "status": "VERIFIED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 2,
+        "createdAt": "2026-11-30T03:59:39.837689+00:00",
+        "consumedAt": "2026-11-30T03:59:40.680374+00:00",
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      }
+    ]
+  },
+  "C-otp-dispatch-failure": {
+    "time": "2026-11-30T03:59:54.075811+00:00",
+    "audit": [
+      {
+        "id": "1",
+        "action": "TRANSFER_CREATED",
+        "entity": "TRANSFER",
+        "entityId": "TXN986299402IN7VDFI98LH",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      },
+      {
+        "id": "2",
+        "action": "TRANSFER_COMPLETED",
+        "entity": "TRANSFER",
+        "entityId": "TXN986299402IN7VDFI98LH",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      },
+      {
+        "id": "3",
+        "action": "TRANSFER_CREATED",
+        "entity": "TRANSFER",
+        "entityId": "TXN18110677OCF88WVO5RYC",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+      },
+      {
+        "id": "4",
+        "action": "TRANSFER_COMPLETED",
+        "entity": "TRANSFER",
+        "entityId": "TXN18110677OCF88WVO5RYC",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+      }
+    ],
+    "flyway": 26,
+    "ledger": [
+      {
+        "id": "1",
+        "amount": "2000.01",
+        "accountId": "1",
+        "direction": "DEBIT",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "balanceAfter": "49997999.99"
+      },
+      {
+        "id": "2",
+        "amount": "2000.01",
+        "accountId": "2",
+        "direction": "CREDIT",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "balanceAfter": "2000.01"
+      },
+      {
+        "id": "3",
+        "amount": "2000.02",
+        "accountId": "1",
+        "direction": "DEBIT",
+        "transferId": "2",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "balanceAfter": "49995999.97"
+      },
+      {
+        "id": "4",
+        "amount": "2000.02",
+        "accountId": "2",
+        "direction": "CREDIT",
+        "transferId": "2",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "balanceAfter": "4000.03"
+      }
+    ],
+    "notices": [
+      {
+        "id": "1",
+        "sentAt": "2026-11-30T03:59:43.432988+00:00",
+        "status": "SENT",
+        "channel": "SMS",
+        "failure": null,
+        "payload": {
+          "amount": 2000.01,
+          "outcome": "COMPLETED",
+          "currency": "VND",
+          "reference": "TXN986299402IN7VDFI98LH",
+          "maskedAccount": "**** **** 0012"
+        },
+        "attempts": 1,
+        "customer": "1",
+        "createdAt": "2026-11-30T03:59:42.580583+00:00",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "scheduledAt": "2026-11-30T04:00:13.419825+00:00"
+      },
+      {
+        "id": "2",
+        "sentAt": null,
+        "status": "RETRYING",
+        "channel": "SMS",
+        "failure": "GATEWAY_TIMEOUT",
+        "payload": {
+          "amount": 2000.02,
+          "outcome": "COMPLETED",
+          "currency": "VND",
+          "reference": "TXN18110677OCF88WVO5RYC",
+          "maskedAccount": "**** **** 0012"
+        },
+        "attempts": 1,
+        "customer": "1",
+        "createdAt": "2026-11-30T03:59:47.033619+00:00",
+        "transferId": "2",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "scheduledAt": "2026-11-30T03:59:58.450682+00:00"
+      }
+    ],
+    "balances": [
+      {
+        "id": "1",
+        "ledger": "49995999.97",
+        "available": "49995999.97"
+      },
+      {
+        "id": "2",
+        "ledger": "4000.03",
+        "available": "4000.03"
+      }
+    ],
+    "transfers": [
+      {
+        "id": "1",
+        "amount": "2000.01",
+        "status": "COMPLETED",
+        "failedAt": null,
+        "reference": "TXN986299402IN7VDFI98LH",
+        "completedAt": "2026-11-30T03:59:42.473544+00:00",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      },
+      {
+        "id": "2",
+        "amount": "2000.02",
+        "status": "COMPLETED",
+        "failedAt": null,
+        "reference": "TXN18110677OCF88WVO5RYC",
+        "completedAt": "2026-11-30T03:59:47.014281+00:00",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+      }
+    ],
+    "challenges": [
+      {
+        "id": "1",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:03:21.535497+00:00",
+        "status": "SENT",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 1,
+        "createdAt": "2026-11-30T03:58:21.536404+00:00",
+        "consumedAt": null,
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "2",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:04:00.878029+00:00",
+        "status": "VERIFIED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 2,
+        "createdAt": "2026-11-30T03:59:00.878575+00:00",
+        "consumedAt": "2026-11-30T03:59:01.805708+00:00",
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "3",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:04:39.837183+00:00",
+        "status": "VERIFIED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 2,
+        "createdAt": "2026-11-30T03:59:39.837689+00:00",
+        "consumedAt": "2026-11-30T03:59:40.680374+00:00",
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "4",
+        "actor": "qa-receiver",
+        "expiry": "2026-11-30T04:04:48.824559+00:00",
+        "status": "CANCELLED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 0,
+        "createdAt": "2026-11-30T03:59:48.825185+00:00",
+        "consumedAt": null,
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      }
+    ]
+  },
+  "C-delivered-after-retry": {
+    "time": "2026-11-30T03:59:58.563855+00:00",
+    "audit": [
+      {
+        "id": "1",
+        "action": "TRANSFER_CREATED",
+        "entity": "TRANSFER",
+        "entityId": "TXN986299402IN7VDFI98LH",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      },
+      {
+        "id": "2",
+        "action": "TRANSFER_COMPLETED",
+        "entity": "TRANSFER",
+        "entityId": "TXN986299402IN7VDFI98LH",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      },
+      {
+        "id": "3",
+        "action": "TRANSFER_CREATED",
+        "entity": "TRANSFER",
+        "entityId": "TXN18110677OCF88WVO5RYC",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+      },
+      {
+        "id": "4",
+        "action": "TRANSFER_COMPLETED",
+        "entity": "TRANSFER",
+        "entityId": "TXN18110677OCF88WVO5RYC",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+      }
+    ],
+    "flyway": 26,
+    "ledger": [
+      {
+        "id": "1",
+        "amount": "2000.01",
+        "accountId": "1",
+        "direction": "DEBIT",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "balanceAfter": "49997999.99"
+      },
+      {
+        "id": "2",
+        "amount": "2000.01",
+        "accountId": "2",
+        "direction": "CREDIT",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "balanceAfter": "2000.01"
+      },
+      {
+        "id": "3",
+        "amount": "2000.02",
+        "accountId": "1",
+        "direction": "DEBIT",
+        "transferId": "2",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "balanceAfter": "49995999.97"
+      },
+      {
+        "id": "4",
+        "amount": "2000.02",
+        "accountId": "2",
+        "direction": "CREDIT",
+        "transferId": "2",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "balanceAfter": "4000.03"
+      }
+    ],
+    "notices": [
+      {
+        "id": "1",
+        "sentAt": "2026-11-30T03:59:43.432988+00:00",
+        "status": "SENT",
+        "channel": "SMS",
+        "failure": null,
+        "payload": {
+          "amount": 2000.01,
+          "outcome": "COMPLETED",
+          "currency": "VND",
+          "reference": "TXN986299402IN7VDFI98LH",
+          "maskedAccount": "**** **** 0012"
+        },
+        "attempts": 1,
+        "customer": "1",
+        "createdAt": "2026-11-30T03:59:42.580583+00:00",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "scheduledAt": "2026-11-30T04:00:13.419825+00:00"
+      },
+      {
+        "id": "2",
+        "sentAt": "2026-11-30T03:59:58.518663+00:00",
+        "status": "SENT",
+        "channel": "SMS",
+        "failure": "GATEWAY_TIMEOUT",
+        "payload": {
+          "amount": 2000.02,
+          "outcome": "COMPLETED",
+          "currency": "VND",
+          "reference": "TXN18110677OCF88WVO5RYC",
+          "maskedAccount": "**** **** 0012"
+        },
+        "attempts": 2,
+        "customer": "1",
+        "createdAt": "2026-11-30T03:59:47.033619+00:00",
+        "transferId": "2",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "scheduledAt": "2026-11-30T04:00:28.4745+00:00"
+      }
+    ],
+    "balances": [
+      {
+        "id": "1",
+        "ledger": "49995999.97",
+        "available": "49995999.97"
+      },
+      {
+        "id": "2",
+        "ledger": "4000.03",
+        "available": "4000.03"
+      }
+    ],
+    "transfers": [
+      {
+        "id": "1",
+        "amount": "2000.01",
+        "status": "COMPLETED",
+        "failedAt": null,
+        "reference": "TXN986299402IN7VDFI98LH",
+        "completedAt": "2026-11-30T03:59:42.473544+00:00",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      },
+      {
+        "id": "2",
+        "amount": "2000.02",
+        "status": "COMPLETED",
+        "failedAt": null,
+        "reference": "TXN18110677OCF88WVO5RYC",
+        "completedAt": "2026-11-30T03:59:47.014281+00:00",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+      }
+    ],
+    "challenges": [
+      {
+        "id": "1",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:03:21.535497+00:00",
+        "status": "SENT",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 1,
+        "createdAt": "2026-11-30T03:58:21.536404+00:00",
+        "consumedAt": null,
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "2",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:04:00.878029+00:00",
+        "status": "VERIFIED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 2,
+        "createdAt": "2026-11-30T03:59:00.878575+00:00",
+        "consumedAt": "2026-11-30T03:59:01.805708+00:00",
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "3",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:04:39.837183+00:00",
+        "status": "VERIFIED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 2,
+        "createdAt": "2026-11-30T03:59:39.837689+00:00",
+        "consumedAt": "2026-11-30T03:59:40.680374+00:00",
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "4",
+        "actor": "qa-receiver",
+        "expiry": "2026-11-30T04:04:48.824559+00:00",
+        "status": "CANCELLED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 0,
+        "createdAt": "2026-11-30T03:59:48.825185+00:00",
+        "consumedAt": null,
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      }
+    ]
+  },
+  "A-locked": {
+    "time": "2026-11-30T04:00:05.525655+00:00",
+    "audit": [
+      {
+        "id": "1",
+        "action": "TRANSFER_CREATED",
+        "entity": "TRANSFER",
+        "entityId": "TXN986299402IN7VDFI98LH",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      },
+      {
+        "id": "2",
+        "action": "TRANSFER_COMPLETED",
+        "entity": "TRANSFER",
+        "entityId": "TXN986299402IN7VDFI98LH",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      },
+      {
+        "id": "3",
+        "action": "TRANSFER_CREATED",
+        "entity": "TRANSFER",
+        "entityId": "TXN18110677OCF88WVO5RYC",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+      },
+      {
+        "id": "4",
+        "action": "TRANSFER_COMPLETED",
+        "entity": "TRANSFER",
+        "entityId": "TXN18110677OCF88WVO5RYC",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+      }
+    ],
+    "flyway": 26,
+    "ledger": [
+      {
+        "id": "1",
+        "amount": "2000.01",
+        "accountId": "1",
+        "direction": "DEBIT",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "balanceAfter": "49997999.99"
+      },
+      {
+        "id": "2",
+        "amount": "2000.01",
+        "accountId": "2",
+        "direction": "CREDIT",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "balanceAfter": "2000.01"
+      },
+      {
+        "id": "3",
+        "amount": "2000.02",
+        "accountId": "1",
+        "direction": "DEBIT",
+        "transferId": "2",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "balanceAfter": "49995999.97"
+      },
+      {
+        "id": "4",
+        "amount": "2000.02",
+        "accountId": "2",
+        "direction": "CREDIT",
+        "transferId": "2",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "balanceAfter": "4000.03"
+      }
+    ],
+    "notices": [
+      {
+        "id": "1",
+        "sentAt": "2026-11-30T03:59:43.432988+00:00",
+        "status": "SENT",
+        "channel": "SMS",
+        "failure": null,
+        "payload": {
+          "amount": 2000.01,
+          "outcome": "COMPLETED",
+          "currency": "VND",
+          "reference": "TXN986299402IN7VDFI98LH",
+          "maskedAccount": "**** **** 0012"
+        },
+        "attempts": 1,
+        "customer": "1",
+        "createdAt": "2026-11-30T03:59:42.580583+00:00",
+        "transferId": "1",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47",
+        "scheduledAt": "2026-11-30T04:00:13.419825+00:00"
+      },
+      {
+        "id": "2",
+        "sentAt": "2026-11-30T03:59:58.518663+00:00",
+        "status": "SENT",
+        "channel": "SMS",
+        "failure": "GATEWAY_TIMEOUT",
+        "payload": {
+          "amount": 2000.02,
+          "outcome": "COMPLETED",
+          "currency": "VND",
+          "reference": "TXN18110677OCF88WVO5RYC",
+          "maskedAccount": "**** **** 0012"
+        },
+        "attempts": 2,
+        "customer": "1",
+        "createdAt": "2026-11-30T03:59:47.033619+00:00",
+        "transferId": "2",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577",
+        "scheduledAt": "2026-11-30T04:00:28.4745+00:00"
+      }
+    ],
+    "balances": [
+      {
+        "id": "1",
+        "ledger": "49995999.97",
+        "available": "49995999.97"
+      },
+      {
+        "id": "2",
+        "ledger": "4000.03",
+        "available": "4000.03"
+      }
+    ],
+    "transfers": [
+      {
+        "id": "1",
+        "amount": "2000.01",
+        "status": "COMPLETED",
+        "failedAt": null,
+        "reference": "TXN986299402IN7VDFI98LH",
+        "completedAt": "2026-11-30T03:59:42.473544+00:00",
+        "correlation": "087796de-9a79-4636-acfb-d999769a0e47"
+      },
+      {
+        "id": "2",
+        "amount": "2000.02",
+        "status": "COMPLETED",
+        "failedAt": null,
+        "reference": "TXN18110677OCF88WVO5RYC",
+        "completedAt": "2026-11-30T03:59:47.014281+00:00",
+        "correlation": "57473cf7-a159-4de7-9d71-d22ca1353577"
+      }
+    ],
+    "challenges": [
+      {
+        "id": "1",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:03:21.535497+00:00",
+        "status": "SENT",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 1,
+        "createdAt": "2026-11-30T03:58:21.536404+00:00",
+        "consumedAt": null,
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "2",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:04:00.878029+00:00",
+        "status": "VERIFIED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 2,
+        "createdAt": "2026-11-30T03:59:00.878575+00:00",
+        "consumedAt": "2026-11-30T03:59:01.805708+00:00",
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "3",
+        "actor": "qa-sender",
+        "expiry": "2026-11-30T04:04:39.837183+00:00",
+        "status": "VERIFIED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 2,
+        "createdAt": "2026-11-30T03:59:39.837689+00:00",
+        "consumedAt": "2026-11-30T03:59:40.680374+00:00",
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "4",
+        "actor": "qa-receiver",
+        "expiry": "2026-11-30T04:04:48.824559+00:00",
+        "status": "CANCELLED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 0,
+        "createdAt": "2026-11-30T03:59:48.825185+00:00",
+        "consumedAt": null,
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "5",
+        "actor": "qa-receiver",
+        "expiry": "2026-11-30T04:04:59.669048+00:00",
+        "status": "VERIFIED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 1,
+        "createdAt": "2026-11-30T03:59:59.669851+00:00",
+        "consumedAt": "2026-11-30T04:00:00.824067+00:00",
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      },
+      {
+        "id": "6",
+        "actor": "qa-receiver",
+        "expiry": "2026-11-30T04:05:01.975089+00:00",
+        "status": "LOCKED",
+        "purpose": "LOGIN_NEW_DEVICE",
+        "resends": 0,
+        "attempts": 5,
+        "createdAt": "2026-11-30T04:00:01.975704+00:00",
+        "consumedAt": null,
+        "maxAttempts": 5,
+        "hashIsArgon2id": true
+      }
+    ]
+  }
+}

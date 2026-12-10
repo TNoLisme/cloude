@@ -1,0 +1,60 @@
+package com.simulatedbank.banking.fraud.domain;
+
+import com.simulatedbank.banking.fraud.api.PreTransferAdvisory.ClassifierStatus;
+import java.time.Duration;
+import java.util.OptionalDouble;
+
+/**
+ * One external scoring signal for the advisory.
+ *
+ * <p>Implementations must honour {@code remaining} (the time left in the advisory budget), must
+ * never throw, and must return {@link OptionalDouble#empty()} when no score was actually obtained.
+ * An empty result is "no signal", never a zero score.
+ */
+@FunctionalInterface
+public interface AdvisoryClassifier {
+    OptionalDouble score(PreTransferAdvisoryService.Features features, Duration remaining);
+
+    default OptionalDouble score(PreTransferAdvisoryService.Features features, PreTransferRuleScorer.Result rule,
+                                 Duration remaining) {
+        return score(features, remaining);
+    }
+
+    default ClassifierOutcome scoreWithOutcome(PreTransferAdvisoryService.Features features,
+                                               PreTransferRuleScorer.Result rule, Duration remaining) {
+        OptionalDouble value = score(features, rule, remaining);
+        if (value.isPresent()) {
+            return new ClassifierOutcome(ClassifierStatus.SUCCESS, value, null, null, 200);
+        }
+        return new ClassifierOutcome(ClassifierStatus.HTTP_ERROR, OptionalDouble.empty(), null, null, null);
+    }
+
+    static AdvisoryClassifier disabled() {
+        return new AdvisoryClassifier() {
+            @Override
+            public OptionalDouble score(PreTransferAdvisoryService.Features features, Duration remaining) {
+                return OptionalDouble.empty();
+            }
+
+            @Override
+            public ClassifierOutcome scoreWithOutcome(PreTransferAdvisoryService.Features features,
+                                                      PreTransferRuleScorer.Result rule, Duration remaining) {
+                return new ClassifierOutcome(ClassifierStatus.DISABLED, OptionalDouble.empty(), null, null, null);
+            }
+        };
+    }
+
+    record ClassifierOutcome(ClassifierStatus status, OptionalDouble score, String model,
+                             String promptVersion, Integer httpStatus) {
+        public ClassifierOutcome {
+            java.util.Objects.requireNonNull(status);
+            java.util.Objects.requireNonNull(score);
+            if (status == ClassifierStatus.SUCCESS && score.isEmpty()) {
+                throw new IllegalArgumentException("SUCCESS outcome requires a score");
+            }
+            if (status != ClassifierStatus.SUCCESS && score.isPresent()) {
+                score = OptionalDouble.empty();
+            }
+        }
+    }
+}

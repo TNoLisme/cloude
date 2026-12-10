@@ -1,0 +1,22 @@
+{
+  "runtime": {
+    "project": "banking-qa-vp24-44441348",
+    "sourceSha": "46ec2559f8759b62b7a2f58f78bf27cde913edf5",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "sourceDirty": true,
+    "javaImageId": "sha256:fe91b490ea17ac22e8126c1d6b5a94a836431c8dfdc71cae3840f879523f9d64",
+    "jarSha256": "5dce0bb077f1022f2cd376b1ad3863706a0a2fe4a43d3eaa58030f8fad434d1d",
+    "spa": "/private/var/folders/pf/4bs1590j7w55klwx3kfg98ym0000gp/T/cloude-golive-https-b1ydden6/spa",
+    "spaSha256": "42811d9522573b11cc2b25b46197d6cb6a3bdd452d811d61f73e514a55598b7f",
+    "origin": "https://localhost:18443"
+  },
+  "mode": "restore-smoke",
+  "browser": "158.0.8127.108",
+  "status": "PASS",
+  "checks": [],
+  "smoke": {
+    "health": "UP",
+    "auditCount": 5
+  },
+  "finishedAt": "2026-12-05T14:38:06.423Z"
+}

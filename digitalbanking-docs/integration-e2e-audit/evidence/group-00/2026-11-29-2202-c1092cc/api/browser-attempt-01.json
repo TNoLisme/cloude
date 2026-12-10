@@ -1,0 +1,133 @@
+{
+  "browser": "152.0.7977.82",
+  "checks": [
+    {
+      "step": "keyboard Tab from username",
+      "actor": "qa-sender",
+      "focus": "password"
+    },
+    {
+      "step": "login",
+      "actor": "qa-sender",
+      "destination": "/customer",
+      "cookie": {
+        "name": "DB_SESSION",
+        "path": "/",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Strict"
+      }
+    },
+    {
+      "step": "customer viewport",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "step": "customer viewport",
+      "width": 768,
+      "viewport": 768,
+      "document": 768
+    },
+    {
+      "step": "customer viewport",
+      "width": 360,
+      "viewport": 360,
+      "document": 360
+    }
+  ],
+  "calls": [
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "correlation": "0b3f0127-0649-418e-bffd-3807d78fe5f0",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "correlation": "3985187e-b69f-4e35-baff-16b5518c731d",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlation": "92e3adca-6c68-412a-84cd-19daeec41239",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "8380e173-51ea-42ad-a032-2a1cee7786bc",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "fe8e7fed-014d-419b-9774-98f5c0fcdc38",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "42b06375-401a-4ae0-8160-cc49f88fc0ad",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "status": 200,
+      "correlation": "1487b16e-cf78-43ec-a83c-57e3c21ab199",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "50582543-3753-49af-b204-a80de435be71",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "status": 200,
+      "correlation": "a14373a9-91d2-4762-a1b7-fcf57f36c87d",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "3e3ddceb-38d8-455f-a7a2-6503d89a9317",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "0715e69d-6159-490d-99d7-8194f09ead81",
+      "fromServiceWorker": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "correlation": "eb7047b6-e89f-4e62-a7e5-dded3146f918",
+      "fromServiceWorker": false
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+  ],
+  "failure": "locator.click: Timeout 18000ms exceeded."
+}

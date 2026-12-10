@@ -1,0 +1,61 @@
+{
+  "mode": "target",
+  "status": "FAIL",
+  "loadStatus": "FAIL",
+  "monitor": {
+    "samples": 135,
+    "maxPoolActive": 20,
+    "maxPoolPending": 61,
+    "configuredPoolMax": 20,
+    "maxDatabaseLockWaiters": 16,
+    "maxObservedDatabaseLockMs": 53,
+    "maxObservedAuditLockMs": 53,
+    "maxAuditLockWaiters": 14,
+    "maxTransferPending": 15,
+    "oldestObservedPendingMs": 408,
+    "maxQueuedOutbox": 1264
+  },
+  "arrivals": {
+    "windows": 600,
+    "minPerSecond": 0,
+    "maxPerSecond": 384,
+    "outsideWindow": 5985,
+    "dispatchedInWindow": 6015
+  },
+  "remainingOutbox": 505,
+  "database": {
+    "failed": 0,
+    "pending": 0,
+    "completed": 7210,
+    "transfers": 7210,
+    "fraudFlags": 6710,
+    "smsNotices": 7210,
+    "smsDelivered": 1323,
+    "usageEffects": 7210,
+    "ledgerEntries": 14420,
+    "ledgerMismatch": 0,
+    "outboxMismatch": 455,
+    "auditC1Mismatch": 0,
+    "auditC2Mismatch": 0,
+    "fixtureAccounts": 100,
+    "negativeBalance": 0,
+    "stepUpTransfers": 0,
+    "movementMismatch": 0,
+    "ledgerPathMismatch": 0,
+    "usageTotalMismatch": 0,
+    "idempotencyMismatch": 0,
+    "reservationMismatch": 0,
+    "oldestPendingSeconds": null,
+    "unattributedTransfer": 0,
+    "usageBindingMismatch": 0,
+    "smsDeclinedForConsent": 5432,
+    "stepUpBindingMismatch": 0,
+    "clientTransferMismatch": 0,
+    "closingBalanceMismatch": 0
+  },
+  "chain": {
+    "status": "PASS",
+    "auditRows": 21132,
+    "reason": null
+  }
+}

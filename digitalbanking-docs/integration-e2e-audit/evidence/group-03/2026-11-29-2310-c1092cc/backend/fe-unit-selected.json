@@ -1,0 +1,130 @@
+{
+  "numPassedTests": 24,
+  "numFailedTests": 0,
+  "numTotalTests": 24,
+  "success": true,
+  "files": [
+    {
+      "name": "RecipientResolvePanel.test.tsx",
+      "status": "passed",
+      "cases": [
+        {
+          "name": "resolves exact input with cookie/CSRF and only permits recipient review; never sends a transfer",
+          "status": "passed"
+        },
+        {
+          "name": "ignores an old response after destination changes",
+          "status": "passed"
+        },
+        {
+          "name": "does not reveal a name on generic unavailable and honors Retry-After for quota errors",
+          "status": "passed"
+        },
+        {
+          "name": "rejects a response that includes unexpected fields instead of caching or rendering it",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "TransferRecoveryView.test.tsx",
+      "status": "passed",
+      "cases": [
+        {
+          "name": "respects a valid Retry-After across reference edits without retrying automatically",
+          "status": "passed"
+        },
+        {
+          "name": "queries only existing GET by reference; PENDING keeps the warning and blocks acknowledgement",
+          "status": "passed"
+        },
+        {
+          "name": "does not infer an old attempt from an arbitrary terminal lookup after reload; manual acknowledgement is explicit",
+          "status": "passed"
+        },
+        {
+          "name": "keeps a missing transfer uncertain rather than interpreting 404 as a failed submission",
+          "status": "passed"
+        },
+        {
+          "name": "ignores stale terminal GET when the reference input changes",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "transfer-controller.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "name": "blocks double submit and sends one immutable payload/key with CSRF after 428/OTP verification",
+          "status": "passed"
+        },
+        {
+          "name": "retains unknown and replays the same key/body after a lost response",
+          "status": "passed"
+        },
+        {
+          "name": "keeps 422 terminal replay FAILED and never turns it into a success toast",
+          "status": "passed"
+        },
+        {
+          "name": "separates pre-T1 rejection from unknown, and refuses a malformed terminal proof",
+          "status": "passed"
+        },
+        {
+          "name": "honors in-progress Retry-After and stops retrying a conflict",
+          "status": "passed"
+        },
+        {
+          "name": "limits manual retries by injected monotonic policy without generating a replacement key",
+          "status": "passed"
+        },
+        {
+          "name": "never treats a defensive 202 PENDING as completed; GET terminal ends the attempt",
+          "status": "passed"
+        },
+        {
+          "name": "disposal preserves the guard and never schedules an automatic retry",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "transfer-recovery.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "name": "persists only a warning before sending, keeps it on unknown, and blocks a fresh attempt after reload",
+          "status": "passed"
+        },
+        {
+          "name": "does not send on storage failure, silent write failure, or missing cross-tab lock",
+          "status": "passed"
+        },
+        {
+          "name": "serializes tabs and acknowledgement while a submission is still running",
+          "status": "passed"
+        },
+        {
+          "name": "clears automatically only for the authoritative terminal reference of the live attempt",
+          "status": "passed"
+        },
+        {
+          "name": "session invalidation discards reference and rejects late bindings without erasing the warning",
+          "status": "passed"
+        },
+        {
+          "name": "does not replace the reference of an existing attempt",
+          "status": "passed"
+        },
+        {
+          "name": "retains the warning if clearing storage silently fails after a known terminal result",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=1 src/features/transfers/v1/transfer-controller.test.ts src/features/transfers/v1/transfer-recovery.test.ts src/features/transfers/v1/RecipientResolvePanel.test.tsx src/features/transfers/v1/TransferRecoveryView.test.tsx --reporter=json --outputFile=<tmp>/fe-selected.json",
+  "exitCode": 0
+}

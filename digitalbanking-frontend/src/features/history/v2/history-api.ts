@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { purposeSchema } from "../../transfers/v1/transfer-purpose";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
 import { isMoney } from "../../../shared/lib/money";
 
@@ -17,6 +18,7 @@ const item = z.object({
     accountNumberMasked: masked,
   }),
   description: z.string().nullable().optional(),
+  purposeCategory: purposeSchema.optional().default("UNKNOWN"),
   createdAt: instant,
   completedAt: instant.nullable().optional(),
 });

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-05T12:20:53.648Z" hostname="MacBook-Pro-3.local" time="0.378" originalXmlSha256="e49d278ed001d2ccaa9dc30ad2730a1deeb555c5684084b1e8fc7560a01ce1ae">
+  <testcase name="C2 record is inserted in the caller transaction with the fixed genesis hash vector" classname="com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest" time="0.043" />
+  <testcase name="C2 insert rolls back together with the caller transaction" classname="com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest" time="0.035" />
+  <testcase name="C3 record commits in its own transaction even after the caller transaction fails" classname="com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest" time="0.055" />
+  <testcase name="recordInTransaction without a caller transaction fails before any insert" classname="com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest" time="0.02" />
+  <testcase name="append-only triggers reject UPDATE, DELETE and TRUNCATE" classname="com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest" time="0.046" />
+  <testcase name="the writer does not deduplicate identical events" classname="com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest" time="0.044" />
+  <testcase name="concurrent writers produce one unbroken chain ordered by audit_id" classname="com.simulatedbank.banking.audit.AuditModulePostgreSqlIntegrationTest" time="0.134" />
+  </testsuite>

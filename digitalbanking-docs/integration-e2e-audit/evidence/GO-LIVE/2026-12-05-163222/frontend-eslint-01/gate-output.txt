@@ -1,0 +1,25 @@
+> digitalbanking-frontend@0.1.0 check /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> pnpm lint && pnpm typecheck && pnpm api:check && pnpm format:check && pnpm test && pnpm build
+> digitalbanking-frontend@0.1.0 lint /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> eslint . --max-warnings=0
+> digitalbanking-frontend@0.1.0 typecheck /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> tsc -b
+> digitalbanking-frontend@0.1.0 api:check /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> node scripts/check-api.mjs
+> digitalbanking-frontend@0.1.0 format:check /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> prettier --check src scripts vite.config.ts tsconfig.json package.json index.html eslint.config.js
+> digitalbanking-frontend@0.1.0 test /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> vitest run
+ Test Files  47 passed (47)
+      Tests  279 passed (279)
+> digitalbanking-frontend@0.1.0 build /Users/dllv/Documents/GitHub/cloude-audit-E2E/digitalbanking-frontend
+> tsc -b && vite build
+vite v7.3.8 building client environment for production...
+✓ 3513 modules transformed.
+dist/index.html                            0.51 kB │ gzip:   0.32 kB
+dist/assets/index-CjFb_-76.css            20.26 kB │ gzip:   5.02 kB
+dist/assets/OperatorPages-cxvygLod.js     43.99 kB │ gzip:  14.26 kB
+dist/assets/ReadOnlyPages-CzUyE1im.js    200.23 kB │ gzip:  63.33 kB
+dist/assets/index-DPG0BtW3.js          1,237.56 kB │ gzip: 388.00 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+✓ built in 4.47s

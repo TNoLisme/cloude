@@ -1,0 +1,6 @@
+services:
+  backend:
+    image: cloude-vp01-backend:bdee2c9
+    labels:
+      qa.task: VP-01
+      qa.baseline: bdee2c9d2a06868bf8ed817a38d4382f283d3a70

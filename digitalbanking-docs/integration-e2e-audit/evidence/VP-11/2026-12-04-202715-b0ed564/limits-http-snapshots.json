@@ -1,0 +1,44 @@
+{
+  "before": {
+    "customerId": "2",
+    "currency": "VND",
+    "usageDate": "2026-12-04",
+    "effectivePerTransactionLimit": null,
+    "effectiveRemainingDaily": null,
+    "items": [],
+    "asOf": "2026-12-04T13:29:33.694030836Z"
+  },
+  "approvalId": 2,
+  "after": {
+    "customerId": "2",
+    "currency": "VND",
+    "usageDate": "2026-12-04",
+    "effectivePerTransactionLimit": "5000000.00",
+    "effectiveRemainingDaily": "20000000.00",
+    "items": [
+      {
+        "limitId": "2",
+        "scope": "CUSTOMER",
+        "accountId": null,
+        "perTransactionLimit": "5000000.00",
+        "dailyLimit": "20000000.00",
+        "currency": "VND",
+        "usedToday": "0.00",
+        "remainingDaily": "20000000.00",
+        "effectiveFrom": "2026-12-04T13:29:34.601924Z",
+        "effectiveTo": null,
+        "version": 1
+      }
+    ],
+    "asOf": "2026-12-04T13:29:34.626387990Z"
+  },
+  "pending": {
+    "customerId": "2",
+    "currency": "VND",
+    "usageDate": "2026-12-04",
+    "effectivePerTransactionLimit": null,
+    "effectiveRemainingDaily": null,
+    "items": [],
+    "asOf": "2026-12-04T13:29:34.186696995Z"
+  }
+}

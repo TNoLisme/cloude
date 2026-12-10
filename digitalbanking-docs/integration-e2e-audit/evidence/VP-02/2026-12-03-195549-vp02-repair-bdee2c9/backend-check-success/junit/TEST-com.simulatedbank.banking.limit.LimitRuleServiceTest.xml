@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.LimitRuleServiceTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:13:56.983Z" hostname="MacBook-Pro-3.local" time="0.009">
+  <properties />
+  <testcase name="missingConfigurationIsDistinctFromPassAndHasNoEffectiveCeiling()" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.001" />
+  <testcase name="[1] amount=null" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.001" />
+  <testcase name="[2] amount=0" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="[3] amount=-0.01" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.001" />
+  <testcase name="[4] amount=1.001" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="[5] amount=1.000" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="[6] amount=100000000000000000" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="[7] amount=1E+100" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="maximumRepresentableAmountPassesWithoutRounding()" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.001" />
+  <testcase name="[1] customerIsStricter=true" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.001" />
+  <testcase name="[2] customerIsStricter=false" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="applicableItemsAreDefensivelyCopiedAndImmutable()" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="[1] customerOnly=true" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.0" />
+  <testcase name="[2] customerOnly=false" classname="com.simulatedbank.banking.limit.LimitRuleServiceTest" time="0.001" />
+  </testsuite>

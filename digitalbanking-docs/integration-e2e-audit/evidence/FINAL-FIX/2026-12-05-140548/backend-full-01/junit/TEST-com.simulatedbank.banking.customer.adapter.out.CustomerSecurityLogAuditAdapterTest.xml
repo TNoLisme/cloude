@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.customer.adapter.out.CustomerSecurityLogAuditAdapterTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-05T08:04:55.954Z" hostname="MacBook-Pro-3.local" time="0.003" originalXmlSha256="2f1ae3c50bb236d18edca6396cec095bccf53a5d0e383e096de17f61f1ff0abf">
+  <testcase name="CT-API-017/T-AUD-16 Customer boundary: denied audit evidence contains only PII-safe fields" classname="com.simulatedbank.banking.customer.adapter.out.CustomerSecurityLogAuditAdapterTest" time="0.002" />
+  <testcase name="auditProviderFailureDoesNotChangeTheDeniedOutcomeAndEmitsFallbackEvidence()" classname="com.simulatedbank.banking.customer.adapter.out.CustomerSecurityLogAuditAdapterTest" time="0.001" />
+  </testsuite>

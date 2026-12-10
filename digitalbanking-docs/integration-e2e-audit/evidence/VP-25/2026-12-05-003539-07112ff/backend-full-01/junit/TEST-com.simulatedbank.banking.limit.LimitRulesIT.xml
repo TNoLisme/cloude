@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.limit.LimitRulesIT" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:48:36.878Z" hostname="MacBook-Pro-3.local" time="0.769" originalXmlSha256="dce08ee32e1acecb76288513a33182a5490a54413d45ef3e982f2cb3529e0cb3">
+  <testcase name="allSnapshotFieldsAndBothUsageScopesRoundTripWithDatabaseIdentitiesAndDefaults()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.074" />
+  <testcase name="proposalWithDatabaseGeneratedTimestampsRemainsAtomicOnApprovalConflict()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.04" />
+  <testcase name="openEndedActiveConfigHasNoArtificialExpiry()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.039" />
+  <testcase name="callerRollbackUndoesConfigurationAndUsageAndWritesRequireTransaction()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.064" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.034" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.041" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.041" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.041" />
+  <testcase name="selectsOnlyActiveAndNeverFallsBackToHistoricalOrUnrelatedScopes()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.048" />
+  <testcase name="repositoryRejectsExcessPrecisionRangeAndExistingIdentitiesBeforePersistence()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.032" />
+  <testcase name="fullApplicationDoesNotDiscoverTheCommonOnlyTestHarness()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.026" />
+  <testcase name="nullCurrencyOrStatusNeverTurnIntoDatabaseDefaults()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.028" />
+  <testcase name="[1] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.032" />
+  <testcase name="[2] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.031" />
+  <testcase name="[3] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.052" />
+  <testcase name="[4] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.043" />
+  <testcase name="[5] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.032" />
+  <testcase name="[6] &lt;parameters redacted&gt;" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.027" />
+  <testcase name="configurationVersionsCoexistAndWritingHistoryNeverResetsUsage()" classname="com.simulatedbank.banking.limit.LimitRulesIT" time="0.033" />
+  </testsuite>

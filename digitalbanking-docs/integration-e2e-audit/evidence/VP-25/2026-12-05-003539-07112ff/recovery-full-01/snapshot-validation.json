@@ -1,0 +1,142 @@
+[
+  {
+    "id": "Live runner complete",
+    "status": "Pass"
+  },
+  {
+    "id": "Startup recovery exact account deltas",
+    "status": "Pass"
+  },
+  {
+    "id": "Startup recovery full ledger pair",
+    "status": "Pass"
+  },
+  {
+    "id": "Startup recovery available_balance",
+    "status": "Pass"
+  },
+  {
+    "id": "Startup recovery ledger_balance",
+    "status": "Pass"
+  },
+  {
+    "id": "Startup recovery one effect across providers",
+    "status": "Pass"
+  },
+  {
+    "id": "Startup recovery original C1 linkage",
+    "status": "Pass"
+  },
+  {
+    "id": "Periodic polling exact account deltas",
+    "status": "Pass"
+  },
+  {
+    "id": "Periodic polling full ledger pair",
+    "status": "Pass"
+  },
+  {
+    "id": "Periodic polling available_balance",
+    "status": "Pass"
+  },
+  {
+    "id": "Periodic polling ledger_balance",
+    "status": "Pass"
+  },
+  {
+    "id": "Periodic polling one effect across providers",
+    "status": "Pass"
+  },
+  {
+    "id": "Periodic polling original C1 linkage",
+    "status": "Pass"
+  },
+  {
+    "id": "Commit then JVM death/replay exact account deltas",
+    "status": "Pass"
+  },
+  {
+    "id": "Commit then JVM death/replay full ledger pair",
+    "status": "Pass"
+  },
+  {
+    "id": "Commit then JVM death/replay available_balance",
+    "status": "Pass"
+  },
+  {
+    "id": "Commit then JVM death/replay ledger_balance",
+    "status": "Pass"
+  },
+  {
+    "id": "Commit then JVM death/replay one effect across providers",
+    "status": "Pass"
+  },
+  {
+    "id": "Commit then JVM death/replay original C1 linkage",
+    "status": "Pass"
+  },
+  {
+    "id": "Replay unchanged provider snapshot",
+    "status": "Pass"
+  },
+  {
+    "id": "Expired owner money unchanged",
+    "status": "Pass"
+  },
+  {
+    "id": "Expired owner fail closed",
+    "status": "Pass"
+  },
+  {
+    "id": "Resumed old JVM money unchanged",
+    "status": "Pass"
+  },
+  {
+    "id": "Resumed old JVM fail closed",
+    "status": "Pass"
+  },
+  {
+    "id": "missing money unchanged",
+    "status": "Pass"
+  },
+  {
+    "id": "missing fail closed",
+    "status": "Pass"
+  },
+  {
+    "id": "mismatch money unchanged",
+    "status": "Pass"
+  },
+  {
+    "id": "mismatch fail closed",
+    "status": "Pass"
+  },
+  {
+    "id": "Read error money unchanged",
+    "status": "Pass"
+  },
+  {
+    "id": "Read error fail closed",
+    "status": "Pass"
+  },
+  {
+    "id": "Natural lease expiry precedes quarantine",
+    "status": "Pass"
+  },
+  {
+    "id": "Existing B scheduler owns periodic claim",
+    "status": "Pass"
+  },
+  {
+    "id": "Both packaged JVMs have workers enabled",
+    "status": "Pass"
+  },
+  {
+    "id": "Browser recovery verified",
+    "status": "Pass"
+  },
+  {
+    "id": "Operator incident signals observed",
+    "status": "Pass"
+  }
+]

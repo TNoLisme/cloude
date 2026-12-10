@@ -1,0 +1,9 @@
+{
+  "ttlElapsedInQA": true,
+  "priorState": "SENT",
+  "status": 410,
+  "code": "AUTH_OTP_EXPIRED",
+  "correlation": "6f60ad4c-1fe0-4427-b493-ef158bfe2989, 6f60ad4c-1fe0-4427-b493-ef158bfe2989",
+  "sessionCookieIssued": false,
+  "afterState": "EXPIRED"
+}

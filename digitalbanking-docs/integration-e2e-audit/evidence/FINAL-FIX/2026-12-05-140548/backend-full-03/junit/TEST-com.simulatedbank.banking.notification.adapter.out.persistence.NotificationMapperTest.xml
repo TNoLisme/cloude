@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.simulatedbank.banking.notification.adapter.out.persistence.NotificationMapperTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-05T09:00:47.084Z" hostname="MacBook-Pro-3.local" time="0.003" originalXmlSha256="dd00cd488f64cea70746b605973e86e157f7e3bd4dd60dcfe8fc9bb1c3a6b7fe">
+  <testcase name="MapStruct maps between NotificationEntity and NotificationItem bidirectionally" classname="com.simulatedbank.banking.notification.adapter.out.persistence.NotificationMapperTest" time="0.003" />
+  </testsuite>

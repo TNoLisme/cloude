@@ -1,0 +1,730 @@
+{
+  "startedAt": "2026-12-04T17:40:59.150Z",
+  "origin": "http://127.0.0.1:5189",
+  "node": "v22.19.0",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "assertions": [
+    {
+      "phase": "auth",
+      "id": "Login requests OTP",
+      "status": "Pass",
+      "observation": {
+        "actor": "qa-sender",
+        "status": 202
+      }
+    },
+    {
+      "phase": "auth",
+      "id": "OTP creates a session",
+      "status": "Pass",
+      "observation": {
+        "actor": "qa-sender",
+        "status": 200
+      }
+    },
+    {
+      "phase": "auth",
+      "id": "QA cookie and no MSW",
+      "status": "Pass",
+      "observation": {
+        "actor": "qa-sender",
+        "route": "/customer",
+        "serviceWorker": {
+          "controller": false,
+          "registrations": 0
+        },
+        "sessionCookie": {
+          "name": "DB_SESSION",
+          "httpOnly": true,
+          "secure": false,
+          "sameSite": "Strict",
+          "path": "/"
+        }
+      }
+    },
+    {
+      "phase": "auth",
+      "id": "Login requests OTP",
+      "status": "Pass",
+      "observation": {
+        "actor": "qa-receiver",
+        "status": 202
+      }
+    },
+    {
+      "phase": "auth",
+      "id": "OTP creates a session",
+      "status": "Pass",
+      "observation": {
+        "actor": "qa-receiver",
+        "status": 200
+      }
+    },
+    {
+      "phase": "auth",
+      "id": "QA cookie and no MSW",
+      "status": "Pass",
+      "observation": {
+        "actor": "qa-receiver",
+        "route": "/customer",
+        "serviceWorker": {
+          "controller": false,
+          "registrations": 0
+        },
+        "sessionCookie": {
+          "name": "DB_SESSION",
+          "httpOnly": true,
+          "secure": false,
+          "sameSite": "Strict",
+          "path": "/"
+        }
+      }
+    },
+    {
+      "phase": "auth",
+      "id": "Actor owns the fixture account",
+      "status": "Pass",
+      "observation": {
+        "suffix": "0011",
+        "status": 200
+      }
+    },
+    {
+      "phase": "auth",
+      "id": "Actor owns the fixture account",
+      "status": "Pass",
+      "observation": {
+        "suffix": "0012",
+        "status": 200
+      }
+    },
+    {
+      "phase": "auth",
+      "id": "Both sessions were created by the VP-03 backend before submitting money",
+      "status": "Pass"
+    },
+    {
+      "phase": "transfer",
+      "id": "Recipient resolution",
+      "status": "Pass",
+      "observation": {
+        "status": 200
+      }
+    },
+    {
+      "phase": "transfer",
+      "id": "Transfer returns 201 COMPLETED",
+      "status": "Pass",
+      "observation": {
+        "http": 201,
+        "status": "COMPLETED"
+      }
+    },
+    {
+      "phase": "transfer",
+      "id": "Transfer correlation available in body and header",
+      "status": "Pass",
+      "observation": {
+        "reference": "TXN36920873L0BV31LMP6SN",
+        "correlationId": "bad1d953-f6db-4b13-9ad2-90e166095d81",
+        "amount": "2000.01",
+        "completedAt": "2026-12-04T17:41:05.767579Z",
+        "sourceMasked": "**** **** 0011",
+        "destinationMasked": "**** **** 0012"
+      }
+    },
+    {
+      "phase": "transfer",
+      "id": "VP-06 receipt includes timestamp and masked accounts",
+      "status": "Pass",
+      "observation": {
+        "sourceMasked": true,
+        "destinationMasked": true,
+        "completedAt": true
+      }
+    },
+    {
+      "phase": "transfer",
+      "id": "One terminal transfer with matching API/DB correlation",
+      "status": "Pass",
+      "observation": {
+        "id": "1",
+        "amount": "2000.01",
+        "status": "COMPLETED",
+        "currency": "VND",
+        "reference": "TXN36920873L0BV31LMP6SN",
+        "completedAt": "2026-12-04T17:41:05.767579+00:00",
+        "correlationId": "bad1d953-f6db-4b13-9ad2-90e166095d81"
+      }
+    },
+    {
+      "phase": "transfer",
+      "id": "One debit, one credit and conserved balances",
+      "status": "Pass",
+      "observation": {
+        "ledger": [
+          {
+            "type": "DEBIT",
+            "amount": "2000.01",
+            "currency": "VND",
+            "sequence": 1,
+            "accountId": "1",
+            "balanceAfter": "49997999.99",
+            "correlationId": "bad1d953-f6db-4b13-9ad2-90e166095d81"
+          },
+          {
+            "type": "CREDIT",
+            "amount": "2000.01",
+            "currency": "VND",
+            "sequence": 2,
+            "accountId": "2",
+            "balanceAfter": "2000.01",
+            "correlationId": "bad1d953-f6db-4b13-9ad2-90e166095d81"
+          }
+        ],
+        "before": [
+          {
+            "id": "1",
+            "last4": "0011",
+            "ledger": "50000000.00",
+            "status": "ACTIVE",
+            "currency": "VND",
+            "available": "50000000.00"
+          },
+          {
+            "id": "2",
+            "last4": "0012",
+            "ledger": "0.00",
+            "status": "ACTIVE",
+            "currency": "VND",
+            "available": "0.00"
+          }
+        ],
+        "after": [
+          {
+            "id": "1",
+            "last4": "0011",
+            "ledger": "49997999.99",
+            "status": "ACTIVE",
+            "currency": "VND",
+            "available": "49997999.99"
+          },
+          {
+            "id": "2",
+            "last4": "0012",
+            "ledger": "2000.01",
+            "status": "ACTIVE",
+            "currency": "VND",
+            "available": "2000.01"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "transfer",
+      "id": "Movement, idempotency, reservation and usage settled once",
+      "status": "Pass",
+      "observation": {
+        "movement": {
+          "amount": "2000.01",
+          "currency": "VND",
+          "sourceAccountId": "1",
+          "destinationAccountId": "2"
+        },
+        "idempotency": {
+          "status": "COMPLETED",
+          "responseStatus": 201
+        },
+        "reservation": {
+          "state": "SETTLED",
+          "amount": "2000.01",
+          "effectCount": 1
+        },
+        "usageEffects": [
+          {
+            "count": 1,
+            "scope": "CUSTOMER",
+            "amount": "2000.01"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "transfer",
+      "id": "Audit C1 and outbox match the transaction",
+      "status": "Pass",
+      "observation": {
+        "audit": [
+          {
+            "action": "TRANSFER_CREATED",
+            "outcome": "SUCCESS",
+            "correlationId": "bad1d953-f6db-4b13-9ad2-90e166095d81"
+          },
+          {
+            "action": "TRANSFER_COMPLETED",
+            "outcome": "SUCCESS",
+            "correlationId": "bad1d953-f6db-4b13-9ad2-90e166095d81"
+          }
+        ],
+        "outbox": [
+          {
+            "status": "PENDING",
+            "channel": "SMS",
+            "outcome": "COMPLETED",
+            "reference": "TXN36920873L0BV31LMP6SN",
+            "accountMasked": "**** **** 0012",
+            "correlationId": "bad1d953-f6db-4b13-9ad2-90e166095d81"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "history",
+      "id": "History contains the same transfer",
+      "status": "Pass",
+      "observation": {
+        "reference": "TXN36920873L0BV31LMP6SN",
+        "direction": "DEBIT",
+        "status": 200
+      }
+    },
+    {
+      "phase": "history",
+      "id": "History detail matches the transfer",
+      "status": "Pass",
+      "observation": {
+        "reference": "TXN36920873L0BV31LMP6SN",
+        "status": 200
+      }
+    },
+    {
+      "phase": "history",
+      "id": "History contains the same transfer",
+      "status": "Pass",
+      "observation": {
+        "reference": "TXN36920873L0BV31LMP6SN",
+        "direction": "CREDIT",
+        "status": 200
+      }
+    },
+    {
+      "phase": "history",
+      "id": "History detail matches the transfer",
+      "status": "Pass",
+      "observation": {
+        "reference": "TXN36920873L0BV31LMP6SN",
+        "status": 200
+      }
+    },
+    {
+      "phase": "logout",
+      "id": "Logout clears cookie and protected session",
+      "status": "Pass",
+      "observation": {
+        "signout": 204,
+        "session": 401
+      }
+    },
+    {
+      "phase": "logout",
+      "id": "Logout clears cookie and protected session",
+      "status": "Pass",
+      "observation": {
+        "signout": 204,
+        "session": 401
+      }
+    },
+    {
+      "phase": "logout",
+      "id": "Browser responses reach BE with MSW inactive",
+      "status": "Pass",
+      "observation": {
+        "matched": 27,
+        "total": 27
+      }
+    },
+    {
+      "phase": "logout",
+      "id": "No browser JavaScript errors",
+      "status": "Pass",
+      "observation": []
+    }
+  ],
+  "network": [
+    {
+      "actor": "qa-sender",
+      "phase": "auth",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "088d6115-2c29-4dd5-988a-659854fcb4d3",
+      "correlationId": "088d6115-2c29-4dd5-988a-659854fcb4d3",
+      "requestId": "fc656e9c-0f62-4d83-9054-0b319552324b",
+      "problem": {
+        "code": "AUTH_SESSION_EXPIRED",
+        "status": 401,
+        "correlationId": "088d6115-2c29-4dd5-988a-659854fcb4d3"
+      }
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "auth",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "1759dd95-7ac2-47e5-aae4-881bf717d1b4",
+      "correlationId": "1759dd95-7ac2-47e5-aae4-881bf717d1b4",
+      "requestId": "43e6c7d4-1986-4fcc-9a01-a9cf8663de79"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "auth",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "56035b51-3da1-4b61-a392-4cd56900c0fb",
+      "correlationId": "56035b51-3da1-4b61-a392-4cd56900c0fb",
+      "requestId": "a123fe31-0af9-4c81-ae7b-531e008ced3b"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "auth",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "99dda44f-4be9-426e-9855-1edf121ccc74",
+      "correlationId": "99dda44f-4be9-426e-9855-1edf121ccc74",
+      "requestId": "7f72606c-0b42-477a-9b8c-d7f7a882479c"
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "auth",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "3a8f2fda-238a-44d9-9860-0489e5d81188",
+      "correlationId": "3a8f2fda-238a-44d9-9860-0489e5d81188",
+      "requestId": "28bc57d3-6b76-4cbc-93e0-754d4e80e009",
+      "problem": {
+        "code": "AUTH_SESSION_EXPIRED",
+        "status": 401,
+        "correlationId": "3a8f2fda-238a-44d9-9860-0489e5d81188"
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "auth",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "8549fae7-17be-4fa7-adfe-49858a1a596a",
+      "correlationId": "8549fae7-17be-4fa7-adfe-49858a1a596a",
+      "requestId": "9f50716c-bd12-41e3-a973-9c20d9b24004"
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "auth",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "f2411782-1ba7-4a69-9927-bdaa1afcabd2",
+      "correlationId": "f2411782-1ba7-4a69-9927-bdaa1afcabd2",
+      "requestId": "b9e9ab2d-08de-4d57-893d-9d1d408213a0"
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "auth",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "f75160e2-58d5-4cfc-869d-a0d15cba74a9",
+      "correlationId": "f75160e2-58d5-4cfc-869d-a0d15cba74a9",
+      "requestId": "1bd658ae-a428-4749-bdab-d9d622f136d6"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "auth",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "34173833-5506-4bd3-abce-854f5c1a0217",
+      "correlationId": "34173833-5506-4bd3-abce-854f5c1a0217",
+      "requestId": "920cba87-7698-4c02-95fc-9ba7dd863b06"
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "auth",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "63f54512-62e5-44a3-bff3-fdaa19cd0093",
+      "correlationId": "63f54512-62e5-44a3-bff3-fdaa19cd0093",
+      "requestId": "5c7fcfff-29fc-4c17-bcd3-130163f1163d"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "transfer",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "1ea8ec77-dd49-4021-be7c-0f92faef8863",
+      "correlationId": "1ea8ec77-dd49-4021-be7c-0f92faef8863",
+      "requestId": "c58235e7-decd-498e-91cd-4d21e98a441a"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "transfer",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "248d477c-18e0-4571-88de-447a2faaf181",
+      "correlationId": "248d477c-18e0-4571-88de-447a2faaf181",
+      "requestId": "657248d3-bb70-4e75-8ae6-68ef5af5ec51"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "transfer",
+      "method": "POST",
+      "path": "/api/v1/transfer-recipients/resolve",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "a21e1ba2-1089-46ce-b105-013efbd04ae6",
+      "correlationId": "a21e1ba2-1089-46ce-b105-013efbd04ae6",
+      "requestId": "0e66cf0a-133d-4dc4-a6fa-638dae637bf5"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "transfer",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "d43826a7-8c57-474c-b1b5-df6d74811d97",
+      "correlationId": "d43826a7-8c57-474c-b1b5-df6d74811d97",
+      "requestId": "2bf489bf-f942-4d0c-9278-99658b6f7c0e"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "transfer",
+      "method": "POST",
+      "path": "/api/v1/transfers",
+      "status": 201,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "bad1d953-f6db-4b13-9ad2-90e166095d81",
+      "correlationId": "bad1d953-f6db-4b13-9ad2-90e166095d81",
+      "requestId": "b507c662-dc51-4a9f-8f8d-32ee705cd57c"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "transfer",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "0256b118-0372-44e7-9e43-d363dc6c7dd9",
+      "correlationId": "0256b118-0372-44e7-9e43-d363dc6c7dd9",
+      "requestId": "92a3e107-9e17-460f-a97d-ae989c23631c"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "transfer",
+      "method": "GET",
+      "path": "/api/v1/limits",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "488f10ad-04a2-4ab5-b9f0-25ce3cb196d1",
+      "correlationId": "488f10ad-04a2-4ab5-b9f0-25ce3cb196d1",
+      "requestId": "7d455ee8-d353-43f8-ab5c-b424f4192519"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "history",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "2483ebf9-5d68-48e8-af14-d51d8a6df7a2",
+      "correlationId": "2483ebf9-5d68-48e8-af14-d51d8a6df7a2",
+      "requestId": "62e01f8e-2ba2-4ec9-908f-183ed4036d5e"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "history",
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "cef83505-9c99-4155-9f0e-fe740935ab7c",
+      "correlationId": "cef83505-9c99-4155-9f0e-fe740935ab7c",
+      "requestId": "18fa3bb2-7159-478d-8b52-83f55cfac42c"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "history",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN36920873L0BV31LMP6SN",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "37d2c1ab-f9ac-46e2-a98e-edf7eea9a0a8",
+      "correlationId": "37d2c1ab-f9ac-46e2-a98e-edf7eea9a0a8",
+      "requestId": "05b3df2a-cef5-4d1f-bb5d-e5caf2ca2397"
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "history",
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "ee3e7455-2f6e-48a0-9cc5-f9a2c6a0e06e",
+      "correlationId": "ee3e7455-2f6e-48a0-9cc5-f9a2c6a0e06e",
+      "requestId": "51c85cf0-06cb-4e9c-810f-c0efa3c9f203"
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "history",
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "81fbee23-51c6-4d2f-bb18-b472de6199d9",
+      "correlationId": "81fbee23-51c6-4d2f-bb18-b472de6199d9",
+      "requestId": "bbf1cd9d-152e-4b23-a1ef-75ace6345396"
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "history",
+      "method": "GET",
+      "path": "/api/v1/transactions/TXN36920873L0BV31LMP6SN",
+      "status": 200,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "ad5d9176-139d-49e0-999c-d4698d2536d5",
+      "correlationId": "ad5d9176-139d-49e0-999c-d4698d2536d5",
+      "requestId": "5b31b2fa-b2a8-4b54-941d-a99db14de74f"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "logout",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 204,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "b5becbee-5c1c-43e1-b941-9f5e6f5122d8",
+      "correlationId": "b5becbee-5c1c-43e1-b941-9f5e6f5122d8",
+      "requestId": "08e617d2-58f5-4851-90f6-8ce5ee2d6dec"
+    },
+    {
+      "actor": "qa-sender",
+      "phase": "logout",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "d04bae28-16b1-49cf-8f88-f4bf5d50296e",
+      "correlationId": "d04bae28-16b1-49cf-8f88-f4bf5d50296e",
+      "requestId": "1c18eb0c-44e5-4855-a581-f0495bb34842",
+      "problem": {}
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "logout",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 204,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "43854c0f-c51d-4d2e-b037-05069b20a7b6",
+      "correlationId": "43854c0f-c51d-4d2e-b037-05069b20a7b6",
+      "requestId": "46cd5dbf-55ba-471d-8261-99185eae7036"
+    },
+    {
+      "actor": "qa-receiver",
+      "phase": "logout",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false,
+      "responseCorrelationHeader": "dea93a61-6995-4610-b69f-3ee9ae6b78b5",
+      "correlationId": "dea93a61-6995-4610-b69f-3ee9ae6b78b5",
+      "requestId": "9ac973fd-9cbe-4f75-97c4-d38501cef28d",
+      "problem": {}
+    }
+  ],
+  "sessions": [
+    {
+      "actor": "qa-sender",
+      "route": "/customer",
+      "serviceWorker": {
+        "controller": false,
+        "registrations": 0
+      },
+      "sessionCookie": {
+        "name": "DB_SESSION",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Strict",
+        "path": "/"
+      }
+    },
+    {
+      "actor": "qa-receiver",
+      "route": "/customer",
+      "serviceWorker": {
+        "controller": false,
+        "registrations": 0
+      },
+      "sessionCookie": {
+        "name": "DB_SESSION",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Strict",
+        "path": "/"
+      }
+    }
+  ],
+  "pageErrors": [],
+  "runner": "Completed",
+  "business": "Pass",
+  "runtime": {
+    "project": "banking-qa-vp03-99d01189",
+    "sourceSha": "07112fff9e87bf929bb7cc09fee6dd400fa910ee",
+    "image": "cloude-vp01-backend:bdee2c9",
+    "jarSha256": "841ba8a464c02b21c7afe2857fc4bfe8acb6e70b9ebaf6851788d4e595f7b9ad",
+    "ports": {
+      "backend": 18190,
+      "postgres": 15534,
+      "mailbox": 18191,
+      "frontend": 5189
+    },
+    "limitWrites": true,
+    "imageId": "sha256:fe91b490ea17ac22e8126c1d6b5a94a836431c8dfdc71cae3840f879523f9d64",
+    "openapiVersion": "1.2.0",
+    "openapiSha256": "ae2708afcde955d9970ea2b0176340a8b718eb5e1bd6e0f5290461a272945d67"
+  },
+  "playwright": "1.62.1",
+  "chrome": "158.0.8127.108",
+  "transfer": {
+    "reference": "TXN36920873L0BV31LMP6SN",
+    "correlationId": "bad1d953-f6db-4b13-9ad2-90e166095d81",
+    "amount": "2000.01",
+    "completedAt": "2026-12-04T17:41:05.767579Z",
+    "sourceMasked": "**** **** 0011",
+    "destinationMasked": "**** **** 0012"
+  },
+  "finishedAt": "2026-12-04T17:41:08.870Z"
+}

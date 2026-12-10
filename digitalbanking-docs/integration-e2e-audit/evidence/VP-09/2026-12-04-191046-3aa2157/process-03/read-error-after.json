@@ -1,0 +1,94 @@
+{
+  "dbAt": "2026-12-04T12:38:45.057652+00:00",
+  "audit": [
+    {
+      "actor": "USER",
+      "action": "TRANSFER_CREATED",
+      "correlation": "vp09-readerror-7e95c7dbac"
+    }
+  ],
+  "trace": [
+    {
+      "at": "2026-12-04T12:37:45.225177+00:00",
+      "id": 6,
+      "pid": 531,
+      "count": 0,
+      "epoch": 0,
+      "owner": null,
+      "state": "IDLE",
+      "client": "192.168.192.5/32",
+      "status": "PENDING",
+      "correlation": "vp09-readerror-7e95c7dbac"
+    },
+    {
+      "at": "2026-12-04T12:37:45.226937+00:00",
+      "id": 6,
+      "pid": 531,
+      "count": 0,
+      "epoch": 0,
+      "owner": null,
+      "state": "IDLE",
+      "client": "192.168.192.5/32",
+      "status": "PENDING",
+      "correlation": "vp09-readerror-7e95c7dbac"
+    },
+    {
+      "at": "2026-12-04T12:38:44.931881+00:00",
+      "id": 6,
+      "pid": 116,
+      "count": 1,
+      "epoch": 1,
+      "owner": "22935977-a318-4c9e-9557-3cb054a8fced",
+      "state": "CLAIMED",
+      "client": "192.168.192.4/32",
+      "status": "PENDING",
+      "correlation": "vp09-readerror-7e95c7dbac"
+    },
+    {
+      "at": "2026-12-04T12:38:44.975319+00:00",
+      "id": 6,
+      "pid": 116,
+      "count": 1,
+      "epoch": 1,
+      "owner": null,
+      "state": "MANUAL",
+      "client": "192.168.192.4/32",
+      "status": "PENDING",
+      "correlation": "vp09-readerror-7e95c7dbac"
+    }
+  ],
+  "usage": [],
+  "ledger": [],
+  "outbox": 0,
+  "accounts": [
+    {
+      "account_id": 1,
+      "ledger_balance": "49996000.00",
+      "available_balance": "49996000.00"
+    },
+    {
+      "account_id": 2,
+      "ledger_balance": "4000.00",
+      "available_balance": "4000.00"
+    }
+  ],
+  "movement": 0,
+  "transfer": {
+    "id": 6,
+    "count": 1,
+    "epoch": 1,
+    "owner": null,
+    "state": "MANUAL",
+    "status": "PENDING",
+    "reference": "TXN80623385ADEDA97J7CSZ",
+    "leaseUntil": null
+  },
+  "idempotency": {
+    "http": null,
+    "status": "RECEIVED"
+  },
+  "reservation": {
+    "state": "PENDING",
+    "amount": "2000.00"
+  }
+}

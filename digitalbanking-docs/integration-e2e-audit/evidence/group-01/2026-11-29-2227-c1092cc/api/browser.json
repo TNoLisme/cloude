@@ -1,0 +1,467 @@
+{
+  "browser": "152.0.7977.82",
+  "checks": [
+    {
+      "name": "during resend cooldown, verification input disabled",
+      "observed": true
+    },
+    {
+      "name": "customer login projection",
+      "purpose": "LOGIN_NEW_DEVICE",
+      "methods": [
+        "OTP"
+      ],
+      "roles": [
+        "CUSTOMER"
+      ],
+      "privileges": [],
+      "cookie": {
+        "name": "DB_SESSION",
+        "path": "/",
+        "httpOnly": true,
+        "sameSite": "Strict",
+        "secure": false
+      }
+    },
+    {
+      "name": "CSRF rotates on bootstrap",
+      "changed": true
+    },
+    {
+      "name": "OTP attempts cap in browser",
+      "result": "completed"
+    },
+    {
+      "name": "after customer to staff switch",
+      "staffRoles": [
+        "OPERATIONS"
+      ],
+      "privileges": [],
+      "customerHistoryVisible": false
+    },
+    {
+      "name": "customer, staff, invalid OTP, replay, cookies and single-tab logout",
+      "result": "completed"
+    },
+    {
+      "name": "two-tab logout",
+      "result": "completed"
+    },
+    {
+      "name": "resend metadata 1",
+      "sameChallenge": true,
+      "attempts": 5,
+      "newMailObserved": true
+    },
+    {
+      "name": "password account lockout",
+      "result": "completed"
+    },
+    {
+      "name": "resend metadata 2",
+      "sameChallenge": true,
+      "attempts": 4,
+      "newMailObserved": true
+    },
+    {
+      "name": "resend metadata 3",
+      "sameChallenge": true,
+      "attempts": 4,
+      "newMailObserved": true
+    },
+    {
+      "name": "at resend quota, verification input disabled",
+      "observed": true,
+      "status": 429,
+      "retryAfter": "300"
+    },
+    {
+      "name": "three resends and quota in browser",
+      "result": "completed"
+    }
+  ],
+  "responses": [
+    {
+      "case": "AUTH-01-C",
+      "step": "password challenge",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "status": 202,
+      "code": "AUTH_CHALLENGE_REQUIRED",
+      "correlation": "3e0bbf37-43ab-443e-af53-e0a3927bde10"
+    },
+    {
+      "case": "AUTH-01-B",
+      "step": "password challenge",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "status": 202,
+      "code": "AUTH_CHALLENGE_REQUIRED",
+      "correlation": "07de4d99-1530-49c2-b98a-1b2b76ccb025"
+    },
+    {
+      "case": "AUTH-01-A/B",
+      "step": "password challenge",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "status": 202,
+      "code": "AUTH_CHALLENGE_REQUIRED",
+      "correlation": "7eec77ae-7ba7-4e32-8ce8-b725af2febe8"
+    },
+    {
+      "case": "AUTH-01-A/B",
+      "step": "before OTP, protected session",
+      "method": "GET",
+      "endpoint": "/api/v1/auth/session",
+      "status": 401,
+      "code": "AUTH_SESSION_EXPIRED",
+      "correlation": "1cc7e5d7-4517-4f44-808f-4cdc54d700fc"
+    },
+    {
+      "case": "AUTH-01-A/B",
+      "step": "wrong OTP",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/otp/verify",
+      "status": 401,
+      "code": "AUTH_OTP_INVALID",
+      "correlation": "df4af7e2-f8c0-407d-9e9a-5d52648232a8, df4af7e2-f8c0-407d-9e9a-5d52648232a8"
+    },
+    {
+      "case": "AUTH-01-B",
+      "step": "wrong OTP attempt 1",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/otp/verify",
+      "status": 401,
+      "code": "AUTH_OTP_INVALID",
+      "correlation": "7772a497-d33c-40a9-bad4-1bff0d7bfede, 7772a497-d33c-40a9-bad4-1bff0d7bfede"
+    },
+    {
+      "case": "AUTH-01-C",
+      "step": "resend before cooldown",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/challenges/{id}/resend",
+      "status": 429,
+      "code": "RATE_LIMITED",
+      "retryAfter": "59",
+      "correlation": "48bcf399-faa7-4def-af8b-097a84722128, 48bcf399-faa7-4def-af8b-097a84722128"
+    },
+    {
+      "case": "AUTH-01-A/B",
+      "step": "after wrong OTP, protected session",
+      "method": "GET",
+      "endpoint": "/api/v1/auth/session",
+      "status": 401,
+      "code": "AUTH_SESSION_EXPIRED",
+      "correlation": "b241f6b7-2ce4-438d-93a5-0f08d2797103"
+    },
+    {
+      "case": "AUTH-02-C",
+      "step": "password challenge",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "status": 202,
+      "code": "AUTH_CHALLENGE_REQUIRED",
+      "correlation": "f049586c-1858-41d3-9c44-10fe75370c9e"
+    },
+    {
+      "case": "AUTH-01-B",
+      "step": "wrong OTP attempt 2",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/otp/verify",
+      "status": 401,
+      "code": "AUTH_OTP_INVALID",
+      "correlation": "e2f980fe-19ee-44b9-aad3-0ccdac7f64b2, e2f980fe-19ee-44b9-aad3-0ccdac7f64b2"
+    },
+    {
+      "case": "AUTH-01-A/B",
+      "step": "correct OTP after wrong",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlation": "db8a31a4-d0ac-45e6-b9ad-a64aacd21a27"
+    },
+    {
+      "case": "AUTH-01-B",
+      "step": "wrong OTP attempt 3",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/otp/verify",
+      "status": 401,
+      "code": "AUTH_OTP_INVALID",
+      "correlation": "ab07f990-e8ac-4054-a397-c12df4b14074, ab07f990-e8ac-4054-a397-c12df4b14074"
+    },
+    {
+      "case": "AUTH-02-B",
+      "step": "reload session",
+      "method": "GET",
+      "endpoint": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "63ae31f8-f147-41c9-aa97-1d8bdc6b4405"
+    },
+    {
+      "case": "AUTH-02-B",
+      "step": "cookie logout with no CSRF",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/logout",
+      "status": 403,
+      "code": "AUTH_FORBIDDEN",
+      "correlation": "470f42d5-a601-4668-8a58-9951d703a55c"
+    },
+    {
+      "case": "AUTH-02-B/C",
+      "step": "logout",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/logout",
+      "status": 204,
+      "correlation": "1bca3214-230c-4548-b95b-c80659f0ac55"
+    },
+    {
+      "case": "AUTH-02-B/C",
+      "step": "after UI logout",
+      "method": "GET",
+      "endpoint": "/api/v1/auth/session",
+      "status": 401,
+      "code": "AUTH_SESSION_EXPIRED",
+      "correlation": "1bd1565b-2f56-4410-a201-4786b25734b9"
+    },
+    {
+      "case": "AUTH-01-B",
+      "step": "reuse consumed OTP after logout",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/otp/verify",
+      "status": 409,
+      "code": "INVALID_STATE_TRANSITION",
+      "correlation": "3d6ca9d6-87f5-47ed-90c0-1e227c446a19, 3d6ca9d6-87f5-47ed-90c0-1e227c446a19"
+    },
+    {
+      "case": "AUTH-01-B",
+      "step": "wrong OTP attempt 4",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/otp/verify",
+      "status": 401,
+      "code": "AUTH_OTP_INVALID",
+      "correlation": "e5a836dd-8b61-4bee-b9b9-11c5d59f83e5, e5a836dd-8b61-4bee-b9b9-11c5d59f83e5"
+    },
+    {
+      "case": "AUTH-02-C",
+      "step": "login before two-tab case",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlation": "57947db7-7a2d-46d8-ad1a-db7cb042f7b2"
+    },
+    {
+      "case": "AUTH-01-A",
+      "step": "password challenge",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "status": 202,
+      "code": "AUTH_CHALLENGE_REQUIRED",
+      "correlation": "63543b8a-c73d-4ef3-b3aa-b99c73ed90e3"
+    },
+    {
+      "case": "AUTH-01-B",
+      "step": "wrong OTP attempt 5",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/otp/verify",
+      "status": 423,
+      "code": "AUTH_CHALLENGE_LOCKED",
+      "correlation": "e9d7532d-73c1-4ff8-a674-2f9e03c29a8f, e9d7532d-73c1-4ff8-a674-2f9e03c29a8f"
+    },
+    {
+      "case": "AUTH-01-B",
+      "step": "correct OTP on locked challenge",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/otp/verify",
+      "status": 423,
+      "code": "AUTH_CHALLENGE_LOCKED",
+      "correlation": "a4207715-f250-491f-8444-fdadb4f40088, a4207715-f250-491f-8444-fdadb4f40088"
+    },
+    {
+      "case": "AUTH-01-B",
+      "step": "protected session after OTP lock",
+      "method": "GET",
+      "endpoint": "/api/v1/auth/session",
+      "status": 401,
+      "code": "AUTH_SESSION_EXPIRED",
+      "correlation": "bc096220-d48b-4974-afa1-e17e8503af03"
+    },
+    {
+      "case": "AUTH-02-C",
+      "step": "second tab boots",
+      "method": "GET",
+      "endpoint": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "d5239210-c6d3-4e24-bce0-4dca3035631e"
+    },
+    {
+      "case": "AUTH-01-A",
+      "step": "staff correct OTP",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlation": "bcf4bd16-99e2-4293-b966-20717e269350"
+    },
+    {
+      "case": "AUTH-02-C",
+      "step": "logout",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/logout",
+      "status": 204,
+      "correlation": "beee848f-ca4d-4238-a869-ec48b8d1c64c"
+    },
+    {
+      "case": "AUTH-02-C",
+      "step": "logout",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/logout",
+      "status": 403,
+      "code": "AUTH_FORBIDDEN",
+      "correlation": "c0d66b01-13a7-4a21-9d25-8b35110621c0"
+    },
+    {
+      "case": "AUTH-02-C",
+      "step": "server session after first tab logout",
+      "method": "GET",
+      "endpoint": "/api/v1/auth/session",
+      "status": 200,
+      "correlation": "48c428b8-b35c-4488-83c4-546b28ab1c52"
+    },
+    {
+      "case": "AUTH-01-C",
+      "step": "resend accepted 1",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/challenges/{id}/resend",
+      "status": 202,
+      "code": "AUTH_CHALLENGE_REQUIRED",
+      "correlation": "ed2d42ce-c226-4827-a787-c55a9ace399d"
+    },
+    {
+      "case": "AUTH-01-C",
+      "step": "superseded prior OTP",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/otp/verify",
+      "status": 401,
+      "code": "AUTH_OTP_INVALID",
+      "correlation": "ea1756b6-e92d-4513-b65c-538ec89ddd0c, ea1756b6-e92d-4513-b65c-538ec89ddd0c"
+    },
+    {
+      "case": "AUTH-01-C",
+      "step": "cooldown before next resend",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/challenges/{id}/resend",
+      "status": 429,
+      "code": "RATE_LIMITED",
+      "retryAfter": "60",
+      "correlation": "b99f863c-acfc-4db7-85f8-2571beeb6d94, b99f863c-acfc-4db7-85f8-2571beeb6d94"
+    },
+    {
+      "case": "AUTH-02-A",
+      "step": "wrong password 1",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "status": 401,
+      "code": "AUTH_INVALID_CREDENTIALS",
+      "correlation": "14ae00be-7b80-415b-b11a-5edec675426d, 14ae00be-7b80-415b-b11a-5edec675426d"
+    },
+    {
+      "case": "AUTH-02-A",
+      "step": "wrong password 2",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "status": 401,
+      "code": "AUTH_INVALID_CREDENTIALS",
+      "correlation": "86d7db29-02ce-4d35-a568-b57e13ebfa1a, 86d7db29-02ce-4d35-a568-b57e13ebfa1a"
+    },
+    {
+      "case": "AUTH-02-A",
+      "step": "wrong password 3",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "status": 401,
+      "code": "AUTH_INVALID_CREDENTIALS",
+      "correlation": "7e61f17b-592d-439e-be0f-3be2526ee408, 7e61f17b-592d-439e-be0f-3be2526ee408"
+    },
+    {
+      "case": "AUTH-02-A",
+      "step": "wrong password 4",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "status": 401,
+      "code": "AUTH_INVALID_CREDENTIALS",
+      "correlation": "1f811b3f-56b9-414b-9672-f920d6672b80, 1f811b3f-56b9-414b-9672-f920d6672b80"
+    },
+    {
+      "case": "AUTH-02-A",
+      "step": "wrong password 5",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "status": 423,
+      "code": "AUTH_ACCOUNT_LOCKED",
+      "correlation": "93d5036c-9053-4423-90a0-229e352de9e0, 93d5036c-9053-4423-90a0-229e352de9e0"
+    },
+    {
+      "case": "AUTH-02-A",
+      "step": "correct password while locked",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "status": 423,
+      "code": "AUTH_ACCOUNT_LOCKED",
+      "correlation": "19484e07-4e20-4c53-9ee8-b941b1747f3f, 19484e07-4e20-4c53-9ee8-b941b1747f3f"
+    },
+    {
+      "case": "AUTH-02-A",
+      "step": "protected session after lockout",
+      "method": "GET",
+      "endpoint": "/api/v1/auth/session",
+      "status": 401,
+      "code": "AUTH_SESSION_EXPIRED",
+      "correlation": "946d385a-da93-427b-b4e6-e2c886ad1fce"
+    },
+    {
+      "case": "AUTH-01-C",
+      "step": "resend accepted 2",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/challenges/{id}/resend",
+      "status": 202,
+      "code": "AUTH_CHALLENGE_REQUIRED",
+      "correlation": "ec3768de-d190-464e-a84c-399908672bc8"
+    },
+    {
+      "case": "AUTH-01-C",
+      "step": "cooldown before next resend",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/challenges/{id}/resend",
+      "status": 429,
+      "code": "RATE_LIMITED",
+      "retryAfter": "59",
+      "correlation": "bef4dda9-c8a2-466c-82f7-2bb053c8fc72, bef4dda9-c8a2-466c-82f7-2bb053c8fc72"
+    },
+    {
+      "case": "AUTH-01-C",
+      "step": "resend accepted 3",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/challenges/{id}/resend",
+      "status": 202,
+      "code": "AUTH_CHALLENGE_REQUIRED",
+      "correlation": "be8853c1-4d2e-4a6a-a7db-be9293b23695"
+    },
+    {
+      "case": "AUTH-01-C",
+      "step": "fourth resend after reaching quota",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/challenges/{id}/resend",
+      "status": 429,
+      "code": "RATE_LIMITED",
+      "retryAfter": "300",
+      "correlation": "e57b9f1d-d8ad-4219-9440-46411089e15a, e57b9f1d-d8ad-4219-9440-46411089e15a"
+    },
+    {
+      "case": "AUTH-01-C",
+      "step": "verify newest OTP after resend quota",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "correlation": "d7d366ef-283b-479d-8ee0-2569cc1f8126"
+    }
+  ]
+}

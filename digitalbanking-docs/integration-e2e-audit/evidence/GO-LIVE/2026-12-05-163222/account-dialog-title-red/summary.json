@@ -1,0 +1,15 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "src/features/approvals/v1/AccountStatusActions.test.tsx"
+  ],
+  "exitCode": 1,
+  "expected": "account status review title",
+  "actual": "legal hold review title",
+  "classification": "new account action fell through the shared dialog title branch",
+  "rawLogSha256": "3c05ef818b2d04952f3856706749b62366302d68596d637685083eee83940266"
+}

@@ -1,0 +1,220 @@
+{
+  "actions": [
+    {
+      "phase": "02B-02C-follow-up",
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "requestCorrelation": "dc5dd659-10b2-4e65-aec5-4b776610b17d",
+      "status": 401,
+      "correlationId": "dc5dd659-10b2-4e65-aec5-4b776610b17d",
+      "headers": {
+        "x-correlation-id": "dc5dd659-10b2-4e65-aec5-4b776610b17d",
+        "content-type": "application/problem+json;charset=UTF-8"
+      },
+      "fromServiceWorker": false
+    },
+    {
+      "phase": "02B-02C-follow-up",
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "requestCorrelation": "91359ef6-e3dc-41f3-9d78-e37d306402a8",
+      "status": 202,
+      "correlationId": "91359ef6-e3dc-41f3-9d78-e37d306402a8",
+      "headers": {
+        "x-correlation-id": "91359ef6-e3dc-41f3-9d78-e37d306402a8",
+        "content-type": "application/json"
+      },
+      "fromServiceWorker": false
+    },
+    {
+      "phase": "02B-02C-follow-up",
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "requestCorrelation": "95accf81-59d6-4daf-a2c2-557b9a8185bc",
+      "status": 200,
+      "correlationId": "95accf81-59d6-4daf-a2c2-557b9a8185bc",
+      "headers": {
+        "x-correlation-id": "95accf81-59d6-4daf-a2c2-557b9a8185bc",
+        "content-type": "application/json"
+      },
+      "fromServiceWorker": false
+    },
+    {
+      "phase": "02B-02C-follow-up",
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "requestCorrelation": "1f96be35-9042-4336-824c-62a94e14ff21",
+      "status": 200,
+      "correlationId": "1f96be35-9042-4336-824c-62a94e14ff21",
+      "headers": {
+        "x-correlation-id": "1f96be35-9042-4336-824c-62a94e14ff21",
+        "content-type": "application/json"
+      },
+      "fromServiceWorker": false
+    },
+    {
+      "phase": "02B-02C-follow-up",
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "method": "GET",
+      "path": "/api/v1/fraud-flags?page=0&size=20",
+      "requestCorrelation": "2eee4d76-141a-4c12-8419-42bc21aa73d4",
+      "status": 200,
+      "correlationId": "2eee4d76-141a-4c12-8419-42bc21aa73d4",
+      "headers": {
+        "x-correlation-id": "2eee4d76-141a-4c12-8419-42bc21aa73d4",
+        "content-type": "application/json"
+      },
+      "fromServiceWorker": false
+    },
+    {
+      "phase": "02B-02C-follow-up",
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "method": "GET",
+      "path": "/api/v1/audit?page=0&size=20",
+      "requestCorrelation": "296c20a2-2662-45e3-a69b-ab7e08616478",
+      "status": 200,
+      "correlationId": "296c20a2-2662-45e3-a69b-ab7e08616478",
+      "headers": {
+        "x-correlation-id": "296c20a2-2662-45e3-a69b-ab7e08616478",
+        "content-type": "application/json"
+      },
+      "fromServiceWorker": false
+    },
+    {
+      "phase": "02B-02C-follow-up",
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "method": "GET",
+      "path": "/api/v1/audit?page=0&size=20&reference=TXN07900081BWZ2L2RNQAHN",
+      "requestCorrelation": "885ef1fe-36f5-42d1-a82b-6ab912662a03",
+      "status": 200,
+      "correlationId": "885ef1fe-36f5-42d1-a82b-6ab912662a03",
+      "headers": {
+        "x-correlation-id": "885ef1fe-36f5-42d1-a82b-6ab912662a03",
+        "content-type": "application/json"
+      },
+      "fromServiceWorker": false
+    },
+    {
+      "phase": "02C-Chrome-back-while-downloading",
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "method": "GET",
+      "path": "/api/v1/audit/export?format=CSV&maxRows=10000&reference=TXN07900081BWZ2L2RNQAHN",
+      "requestCorrelation": "1d277c94-5c87-488e-b1d6-4d885c6f564f",
+      "status": 200,
+      "correlationId": "1d277c94-5c87-488e-b1d6-4d885c6f564f",
+      "headers": {
+        "x-correlation-id": "1d277c94-5c87-488e-b1d6-4d885c6f564f",
+        "content-type": "text/csv;charset=utf-8",
+        "content-disposition": "attachment; filename=\"audit-79582bfc-513c-4cf0-b154-78f45f3edffa.csv\""
+      },
+      "fromServiceWorker": false
+    },
+    {
+      "phase": "02C-Chrome-back-while-downloading",
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "method": "GET",
+      "path": "/api/v1/audit/export",
+      "requestFailure": "net::ERR_ABORTED"
+    },
+    {
+      "phase": "02C-Chrome-back-while-downloading",
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "method": "GET",
+      "path": "/api/v1/fraud-flags?page=0&size=20",
+      "requestCorrelation": "c4f126b1-124d-4ff4-8dd8-7f6805b404fd",
+      "status": 200,
+      "correlationId": "c4f126b1-124d-4ff4-8dd8-7f6805b404fd",
+      "headers": {
+        "x-correlation-id": "c4f126b1-124d-4ff4-8dd8-7f6805b404fd",
+        "content-type": "application/json"
+      },
+      "fromServiceWorker": false
+    },
+    {
+      "phase": "02C-Chrome-back-while-downloading",
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "method": "GET",
+      "path": "/api/v1/audit?page=0&size=20",
+      "requestCorrelation": "fd541410-6a36-4e46-9f54-9b2944f11c3b",
+      "status": 200,
+      "correlationId": "fd541410-6a36-4e46-9f54-9b2944f11c3b",
+      "headers": {
+        "x-correlation-id": "fd541410-6a36-4e46-9f54-9b2944f11c3b",
+        "content-type": "application/json"
+      },
+      "fromServiceWorker": false
+    },
+    {
+      "phase": "02C-Chrome-back-while-downloading",
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "method": "GET",
+      "path": "/api/v1/audit?page=0&size=20&reference=TXN07900081BWZ2L2RNQAHN",
+      "requestCorrelation": "a95fcd2a-598d-4de4-9854-a9dc5c1fac14",
+      "status": 200,
+      "correlationId": "a95fcd2a-598d-4de4-9854-a9dc5c1fac14",
+      "headers": {
+        "x-correlation-id": "a95fcd2a-598d-4de4-9854-a9dc5c1fac14",
+        "content-type": "application/json"
+      },
+      "fromServiceWorker": false
+    },
+    {
+      "phase": "02B-Chrome-429",
+      "source": "Chrome",
+      "actor": "qa-auditor",
+      "method": "GET",
+      "path": "/api/v1/audit/export?format=CSV&maxRows=10000&reference=TXN07900081BWZ2L2RNQAHN",
+      "requestCorrelation": "22ad6974-52b4-4129-aa0e-3d3c2fe887d6",
+      "status": 429,
+      "correlationId": "22ad6974-52b4-4129-aa0e-3d3c2fe887d6",
+      "headers": {
+        "x-correlation-id": "22ad6974-52b4-4129-aa0e-3d3c2fe887d6",
+        "content-type": "application/problem+json;charset=UTF-8",
+        "retry-after": "642"
+      },
+      "fromServiceWorker": false
+    }
+  ],
+  "transfers": [],
+  "checks": {
+    "MSW qa-auditor": {
+      "controller": false,
+      "registrations": 0
+    },
+    "cancelledRequestCorrelation": "1d277c94-5c87-488e-b1d6-4d885c6f564f",
+    "downloadAfterLeaving": false,
+    "quota": {
+      "rates": [
+        429
+      ],
+      "retryAfter": "642",
+      "problem": {
+        "code": "RATE_LIMITED",
+        "status": 429,
+        "correlationId": "22ad6974-52b4-4129-aa0e-3d3c2fe887d6"
+      },
+      "downloadButtonDisabled": true,
+      "reference": true
+    }
+  },
+  "downloads": [],
+  "errors": [],
+  "browserErrors": [],
+  "browserVersion": "152.0.7977.82"
+}

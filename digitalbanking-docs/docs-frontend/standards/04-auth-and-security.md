@@ -20,6 +20,8 @@ Bootstrap phân biệt anonymous/session expired với network error. Lỗi AUTH
 
 POST /auth/logout mang CSRF. Khi server xác nhận, clear cache/intent và về login. Nếu mất mạng khi logout, clear local, thông báo server logout chưa được xác nhận và cho thử lại. Lần bootstrap kế tiếp đối chiếu server. Session expiry dùng metadata idle/absolute, server quyết định hiệu lực.
 
+VP-05 xử lý riêng logout v1 khi BE trả `403 AUTH_FORBIDDEN` dù tab đã gửi CSRF của phiên. Controller đọc lại session một lần và thử lại logout nếu actor, thời điểm hết hạn tuyệt đối và context local vẫn khớp phiên cần thu hồi. CSRF mới giữ trong bộ nhớ của lượt logout. UI chỉ báo đã đăng xuất khi nhận 204. Mutation khác vẫn dùng proof hiện hành theo API-CLIENT-01.
+
 Đồng bộ logout/session invalidation đa tab qua event/BroadcastChannel chỉ mang tín hiệu, mỗi tab xóa dữ liệu và kiểm tra session phù hợp. Secret không truyền qua kênh này.
 
 ## FE-AUTH-02 — CSRF và quyền
@@ -54,7 +56,7 @@ Challenge controller dùng cho LOGIN, TRANSFER_STEP_UP và SENSITIVE_ACTION như
 | Mutation variables | Không persist, clear/reset sau xử lý, review devtools/telemetry để tránh giữ secret |
 | URL | Route ID/reference và filter an toàn theo allowlist, tránh password/OTP/token/full PII trong query/hash |
 | Logs/telemetry | Chỉ code, correlation và metadata đã allowlist, không log request body nhạy cảm |
-| Browser local/session storage | Chỉ preference vô hại được phân loại, key/payload recovery chờ GAP-09 |
+| Browser local/session storage | Preference vô hại; GAP-09/DEC-INT-023 chỉ thêm cờ db.transfer-review-required.v1 = 1 không định danh/tài chính. Không lưu key/payload/reference/user/token/CSRF/OTP/PII; không TTL tự xóa; logout giữ cờ và xóa memory context. Cờ không là security boundary hoặc bằng chứng outcome. |
 | Ảnh/video/test fixture | Dữ liệu tổng hợp, mask trước lưu evidence |
 
 Số tài khoản và PII lấy masked fields từ server. UI render text qua React, HTML bên ngoài cần sanitize theo policy được review. Clipboard/export chỉ cho field và quyền đã chốt. Build env VITE_* là public, secret thuộc backend/secret store.
@@ -65,9 +67,19 @@ FE-REL-01 kiểm tra direct URL, action theo quyền, cross-user cache, session 
 
 ## 2. Quy tắc liên quan
 
+### GAP-07 — lát đọc staff single-bank đã có căn cứ ngày 21/11/2026
+
+Theo quyết định của người phụ trách FE trong chat ngày 21/11/2026, ưu tiên `docs-common` và kết quả `dev2` cho phần đã rõ. `07. API contracts.md` §3.4–3.6 và DEC-INT-008/BE-INT-03 cho phép `OPERATIONS`/`ADMIN` đọc hồ sơ customer đã mask và tài khoản theo ID; `AUDITOR` chỉ đọc tài khoản, không đọc hồ sơ customer vì seed thiếu `CUSTOMER_READ`. FE gom điều kiện hiển thị cho lát này trong `src/shared/auth/feature-policy.ts`, kiểm `userType=STAFF` và từ chối snapshot có `CUSTOMER` trộn với role staff. Customer dashboard chỉ cho `userType=CUSTOMER` và role `CUSTOMER`. Đây là policy hiển thị phía FE; API trả `403` vẫn là quyết định cuối cùng. Preview staff độc lập chưa nối phiên đăng nhập và không chứng minh phân quyền BE v2.
+
+GAP-07 chưa đóng: SRS §4.2 và Security §5.1 còn mô tả Auditor đọc dữ liệu khách hàng, trái với permission seed/API-ADM-01; BE/BA/Security cần đồng bộ nguồn. `UserSummary` v1/v2 chỉ có roles/privileges, không có permission/capability; phương án cấp capability runtime hoặc ánh xạ đầy đủ cho mọi route/action vẫn chờ owner chốt. Không dùng lát đọc trên để tự mở search, mutation, approval hay export.
+
 [[digitalbanking-docs/docs-frontend/standards/03-api-and-data.md]] và [[digitalbanking-docs/docs-frontend/standards/01-architecture.md]]. Mọi khác biệt protocol ghi trong [[digitalbanking-docs/docs-frontend/management/03-work-tracker.md]].
 
 ## 3. Baseline Security phía FE/mock ngày 14/11/2026
+
+> Cập nhật tích hợp v1 ngày 23/11/2026: người phụ trách FE đã chốt `/api/v1`, cookie `DB_SESSION; Path=/`, challenge `LOGIN_NEW_DEVICE` theo BE OpenAPI v1.1.0. `createV1Session` và entry `dev:api` dùng cookie do browser/BE quản lý, CSRF trong memory, OTP 202 và session/logout v1; không đọc cookie HttpOnly hoặc dùng Bearer/refresh. Phần v2 bên dưới giữ lịch sử mock. API/browser QA, review BE/Security về Security design còn mở trong GAP-05; [[digitalbanking-docs/docs-frontend/evidence/FE-01-01-V1-API/2026-11-23-c5469eb/run-01.md]].
+
+> Browser QA 24/11/2026 đã mở localhost, nhận LOGIN_NEW_DEVICE và gửi OTP thành công, nhưng FE từ chối `AuthResponse` vì BE cho các permission code vào `user.privileges` trong khi v1.1.0 `PrivilegeCode` chỉ có `CHECKER`. INT-10 chặn dashboard customer/browser critical flow; chờ owner chốt, không nới validation theo runtime ngoài contract. [[digitalbanking-docs/docs-frontend/evidence/FE-02-01-V1-API/2026-11-24-eb4e2e7/run-01.md]].
 
 Người phụ trách FE chọn SESSION_TOKEN, Path=/api và LOGIN_MFA theo Security. Đây là mục tiêu đồng bộ API semantics/YAML trước implementation phụ thuộc; các mô tả baseline cũ ở trên chưa được coi đã sửa chỉ từ quyết định. [[digitalbanking-docs/docs-frontend/decisions/ADR-002-session-security-contract-alignment.md]] ghi quyết định giữ v1, tạo v2 riêng theo quy tắc breaking của 07. Ngữ nghĩa v2 ở [[digitalbanking-docs/docs-common/07a. API contracts v2.md]], YAML ở [[digitalbanking-docs/openapi/digital-banking-v2.yaml]]; preview/client v1 hiện tại không tự chuyển version. GAP-05 vẫn mở cho đồng bộ nguồn, DB mapping/migration và xác nhận BE/Security/runtime. Không tự chuyển UI hoặc client theo contract chưa đồng bộ.
 
@@ -86,3 +98,16 @@ Sau giai đoạn mục4, controller có verifyOtp/resend cho challenge LOGIN_MFA
 Host preview v2 đã nối onSessionCleared để hủy/xóa query cache, transfer/operator intent và legacy metadata; render thông báo khi peer invalidate, không tự fetch hoặc tự retry. User chốt màn metadata/logout chung mọi role, chưa nối nghiệp vụ; GAP-07 không đóng. User cũng cho phép một cờ fixture dev/test không secret trong sessionStorage, xóa khi logout; key/value và giới hạn tại guide local. Đây là ngoại lệ fixture được chốt cho FE-01-01, không cho phép persist session metadata thật hoặc key/body recovery GAP-09. Kiểm chứng hiện tại source/unit/component/MSW; browser và API thật chưa đạt. [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-17-6bceb5d/result.md]].
 
 Cập nhật18/11/2026: browser17/11 đã hiển thị login và màn phiên chung sau reload; lỗi first-load đã thêm gate chờ ServiceWorker.controller trước mount. Bản sửa chưa retest browser do IAB18/11 không attach được. Các giới hạn browser nêu trên tiếp tục mở; kết quả cuối ở [[digitalbanking-docs/docs-frontend/evidence/FE-01-01/2026-11-17-6bceb5d/result.md]].
+## M5 / v1 — wiring ngày 28/11/2026
+
+Transfer POST/OTP/resend dùng session cookie do BE quản lý và CSRF hiện hành; 428 TRANSFER_STEP_UP kiểm metadata/schema, OTP verify rồi tiếp tục cùng intent/key/body. Không thêm Bearer, không threshold/rule FE, chưa FIDO/PASSCODE. Key/body/OTP chỉ memory; Web Lock+cờ không dữ liệu trước submit theo GAP-09, dispose giữ cờ đối chiếu khi chưa rõ. DEC-INT-024, management/18; Security handoff riêng docs-common/design/GAP-08-M5-security-review.md, không giả owner ký.
+
+
+## FINAL-2026-12-05 — Native PIN/FIDO và storage exception
+
+Theo DEC-FINAL-001/002, PIN/sinh trắc là user verification của WebAuthn authenticator; FE không tự so PIN và không gửi PIN của OS lên BE. Private key thuộc authenticator, không lưu trong JS/IndexedDB/localStorage. Có thể giữ duy nhất public opaque `deviceRef` UUID ở `db.trusted-credential.v1` để chọn credential trên màn login; không kèm username/userId và không coi đây là proof. Logout không xóa gợi ý public này. Các lệnh enrollment/revoke cần session gần đây ≤5 phút và CSRF; request/attestation/assertion chỉ sống trong memory, hủy/đổi actor/đóng modal phải abort và loại response cũ. Reauth-required 401 đưa về password+OTP; cancel/capability denial giữ fallback, không tự báo thành công.
+
+
+## GO-LIVE — 05/12/2026
+
+GO-LIVE / DEC-GOLIVE-002: policy display v1 cho AUDITOR đọc masked customer exact-ID theo SRS + V31; vẫn STAFF-only và fail-closed với CUSTOMER trộn role. Directory target chỉ Admin, server permission ROLE_MANAGE; query cache keyed actor/cursor và bị xóa khi đổi phiên. Directory metadata không là authority và không persist vào browser storage. Các mô tả Auditor bị chặn profile ở lịch sử trước đây được thay bởi policy này.

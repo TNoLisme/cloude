@@ -1,0 +1,14 @@
+{
+  "project": "banking-qa-vp09-6d3dc6ff",
+  "sourceSha": "07112fff9e87bf929bb7cc09fee6dd400fa910ee",
+  "jarSha256": "b7716b3ca73b05e96966db08629e9fc8afdd963395cd2fdae48fa53cbb037e81",
+  "ports": {
+    "backendA": 18190,
+    "backendB": 18192,
+    "postgres": 15534,
+    "sms": 18191,
+    "proxy": 18193,
+    "frontend": 5189
+  },
+  "imageId": "sha256:fe91b490ea17ac22e8126c1d6b5a94a836431c8dfdc71cae3840f879523f9d64"
+}

@@ -1,0 +1,29 @@
+# VP-03 · Runner Chrome và đối soát PostgreSQL
+
+**Runner hoàn tất luồng login/OTP → customer → transfer → history → logout.** Lượt cuối **24 Pass, 1 Fail**, exit **1**. Điểm Fail là biên nhận VP-06 thiếu thời điểm và hai số tài khoản đã che. Luồng hạch toán, lịch sử và logout vẫn chạy đến cuối.
+
+## Bản chạy và phạm vi
+
+| Hạng mục | Giá trị |
+|---|---|
+| Yêu cầu | Ngày 04/12/2026, người dùng yêu cầu qua chat “Triển khai VP-03 cho tôi!”. Phạm vi là lưu runner, hướng dẫn tái chạy và bằng chứng cho chức năng đã có. Bắt đầu chuẩn bị lúc 14:55 ICT. [VP-03](<../../../vu phuong/tasks/VP-03.md>) · [Runbook](../../../RUNBOOK.md) |
+| FE/BE | Nhánh `audit-E2E`, SHA `952044a12c830af105427da24a48340b36e184bf`. Working tree sạch lúc bắt đầu, source FE/BE giữ theo HEAD lúc chạy. JAR BE dựng lại offline từ checkout, SHA-256 `f0bf8c0925dc126d958e279b295149a115fdba78720be6fa80ce8f7057e5541b`, khớp JAR chạy trong container. Image `banking-audit-group00-backend:c1092cc` chỉ cung cấp Java runtime. [Metadata runtime](smoke-03/result.json) |
+| QA và browser | Project `banking-qa-vp03-25fa3db3`, PostgreSQL 16/Flyway V26, mailbox SMS tổng hợp, `LocalQaSeed`. Cổng loopback FE 5189, BE 18190, DB 15534, SMS 18191. Node 24.18.0, Playwright 1.62.1, Google Chrome 152.0.7977.82, 1440×900. FE dùng API mode với `VITE_ENABLE_MOCKS=false`, timezone Asia/Ho_Chi_Minh. [Runner và cấu hình](<../../../vu phuong/qa/vp03/README.md>) |
+| Căn cứ | E2E-ENV-01/REL-01/REL-03, AC-003/004/008/014/022/032, BR-010/014/016/027, FET-01/03/04/08 và một phần FET-13. OpenAPI 1.2.0, SHA-256 `f34f002983b58d431a37e5d08d9a8f1a63d654c5d4a05cde4d14c599e5348b58`. [BRD](<../../../../docs-common/02. BRD.md>) · [SRS](<../../../../docs-common/03. SRS.md>) · [Test plan](<../../../../docs-common/09. Test plan.md>) · [Security](<../../../../docs-common/design/04. security.md>) · [Modules contract](<../../../../docs-common/design/05. Modules contract.md>) · [OpenAPI](../../../../openapi/digital-banking-v1.yaml) |
+| Phạm vi mở | Không cần quyết định endpoint/payload mới cho smoke. VP-04/05 giữ ca resend và đa tab, VP-06 giữ biên nhận, VP-07–09 giữ các ca step-up, replay, fault và recovery. Staff có thể tái dùng helper đăng nhập theo từng actor và kiểm đường UI đã bàn giao ở task sau. Smoke HTTP loopback chưa xác nhận HTTPS, Secure cookie hoặc D1–D5. [Tracker VP](<../../../vu phuong/README.md>) · [FE-TEST-03](../../../../docs-frontend/standards/05-testing-and-acceptance.md) |
+
+## Ca kiểm và bằng chứng
+
+| Ca | Trạng thái | Kết quả |
+|---|---|---|
+| Login OTP và cô lập hai actor | **Pass** | Hai Chrome context riêng cùng nhận 202 login và 200 verify, mỗi actor đọc được account fixture của mình. Cả hai context dùng cookie HttpOnly và không có Service Worker. Request tạo hai phiên đã được đối chiếu access log VP-03 trước khi gửi tiền. [OTP](smoke-03/browser/01-otp.png) · [Customer](smoke-03/browser/02-customer.png) · [Log BE](smoke-03/be-correlation.json) |
+| Transfer v1 | **Pass cho giao dịch** | Resolve 200, review trên UI rồi POST một lần trả 201 COMPLETED. Chuyển **2.000,01 VND** qua tài khoản QA 1 → 2, reference `TXN499799818DH7HUHB5TB7`, correlation `eaf5b522-f211-4b6f-bf5a-766d4f5b3420`. Cùng reference hiện trên kết quả Chrome. [Review](smoke-03/browser/03-transfer-review.png) · [Kết quả](smoke-03/browser/04-receipt.png) · [Status/API](smoke-03/result.json) |
+| Biên nhận FE, FET-04/VP-06 | **Fail** | Chrome hiện reference, số tiền và trạng thái. API 201 có `completedAt` và hai tài khoản đã che. Ba trường này chưa xuất hiện trên biên nhận. Runner ghi Fail và tiếp tục các bước còn lại. [Ảnh biên nhận](smoke-03/browser/04-receipt.png) · [Assertion](smoke-03/result.json) |
+| Hậu điều kiện PostgreSQL | **Pass** | Số transfer của cặp account tăng từ 1 lên 2, tương ứng đúng một lệnh mới trong lượt cuối. Hai dòng ledger DEBIT/CREDIT cùng 2.000,01 VND và correlation. Số dư sổ cộng lại vẫn 50.000.000 VND. Một movement, idempotency terminal 201, reservation SETTLED, một CUSTOMER usage effect, hai audit C1 và một SMS outbox với account đã che. Outbox PENDING ở thời điểm chụp, đây là bằng chứng enqueue trong T2. [Trước gửi](smoke-03/db-before.json) · [Sau gửi](smoke-03/db-after.json) |
+| History và logout | **Pass** | Cùng reference là DEBIT phía sender và CREDIT phía receiver, cả hai mở chi tiết 200. Hai logout đều 204, mất cookie và đọc phiên protected sau đó nhận 401. **27/27** response Chrome khớp access log theo request ID, correlation, method và status. [Lịch sử sender](smoke-03/browser/05-sender-history.png) · [Lịch sử receiver](smoke-03/browser/06-receiver-history.png) · [Logout](smoke-03/browser/07-logout.png) · [API](smoke-03/result.json) |
+
+## Tái lập và bàn giao
+
+- Dựng BE bằng `bash ./gradlew --offline --no-daemon --max-workers=1 bootJar`, exit 0 trong 10 giây. Dùng JAR mới với `stack.py up` và Vite CLI được ghi tại hướng dẫn VP-03. `node --check` runner đạt. Lượt cuối chạy `VP03_PLAYWRIGHT_MODULE=<playwright/index.mjs> node <qa>/browser.mjs <state> <evidence>/smoke-03`, mất khoảng 9 giây ở phần browser/API/DB. Chỉ chạy smoke Chrome này, không dùng full Gradle/Vitest. Bằng chứng DB và kết quả từng assertion được lưu dưới dạng JSON đã lọc.
+- `smoke-01` exit 2 trước khi ghi tiền vì runner thiếu bước chọn tài khoản nguồn. `smoke-02` đi hết luồng và ghi cùng lỗi biên nhận, nhưng đợi thu body phản hồi lâu khi điều hướng. Runner cuối đọc header ngay và giới hạn 2 giây để lấy Problem JSON. Hai lượt ghi tiền có reference riêng và snapshot riêng. [Lượt thử 1](smoke-01/result.json) · [Lượt thử 2](smoke-02/result.json) · [Lượt cuối](smoke-03/result.json)
+- Đã dừng Vite và gỡ ba container/network VP-03, giữ volume QA. Working tree sau lượt chỉ có runner, tài liệu và evidence VP-03. Kết quả kỹ thuật của runner sẵn sàng bàn giao và chờ review. Trạng thái feature FE và nghiệm thu không được suy từ smoke. [Thủ tục tái chạy](<../../../vu phuong/qa/vp03/README.md>)

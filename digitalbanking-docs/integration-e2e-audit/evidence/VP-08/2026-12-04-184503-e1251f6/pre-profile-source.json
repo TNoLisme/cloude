@@ -1,0 +1,10 @@
+{
+  "baseline": "e1251f6a9a5b43f59d737b8ddc038aceb3c80044",
+  "productionChanges": false,
+  "purpose": "Initial final and five stress rounds. Observer role banking_migrator cannot see banking_app session details; zero age/null state are unavailable data, not zero lock duration. Outcomes, blockers, pool and financial snapshots remain valid.",
+  "files": {
+    "digitalbanking-backend/src/test/java/com/simulatedbank/banking/integration/TransferT2PostgreSqlIntegrationTest.java": "bdeac93aa3048a363c6e9494824a907c269be2a3a1d9cbf388b0fcff585e921f",
+    "digitalbanking-backend/src/test/java/com/simulatedbank/banking/testsupport/TransferAtomicityProbe.java": "7508fc4407a3a61963fd4d56a3f35982803c96056e2957fb6a2ae9b20c234d00",
+    "digitalbanking-docs/integration-e2e-audit/vu phuong/qa/vp08/run.py": "eb0d0818c13539fec5f2dc0f8adfe784bde02a0a0b97a837b67688085c7a7d4d"
+  }
+}

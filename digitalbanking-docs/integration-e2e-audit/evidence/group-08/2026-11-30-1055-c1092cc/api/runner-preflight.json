@@ -1,0 +1,26 @@
+{
+  "browser": "152.0.7977.82",
+  "errors": [
+    {
+      "phase": "A-browser-login-OTP",
+      "message": "locator.waitFor: Error: strict mode violation: getByRole('alert') resolved to 2 elements:     1) <div role=\"alert\">…</div> aka getByText('Mã OTP không đúng. Vui lòng kiểm tra và nhập lại.Mã hỗ trợe7b8c120-def8-4da7-')     2) <div role=\"alert\" data-show=\"true\" class=\"ant-alert ant-alert-error css-dev-only-do-not-override-fcatg4\">…</div> aka getByRole('alert').filter({ hasText: /^Mã OTP không đúng\\. Vui lòng kiểm tra và nhập lại\\.$/ })"
+    },
+    {
+      "phase": "B-transfer-delivery",
+      "message": "locator.waitFor: Timeout 9000ms exceeded. Call log:   - waiting for getByRole('combobox', { name: 'Tài khoản nguồn' }) to be visible"
+    },
+    {
+      "phase": "C-live-SMS-outage-and-T3-retry",
+      "message": "locator.waitFor: Timeout 9000ms exceeded. Call log:   - waiting for getByRole('combobox', { name: 'Tài khoản nguồn' }) to be visible"
+    },
+    {
+      "phase": "A-resend-cooldown-verify",
+      "message": "fetch failed"
+    },
+    {
+      "phase": "A-OTP-attempt-limit",
+      "message": "fetch failed"
+    }
+  ],
+  "completedInteractions": 5
+}

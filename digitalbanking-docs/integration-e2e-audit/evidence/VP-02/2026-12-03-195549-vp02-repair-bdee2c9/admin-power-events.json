@@ -1,0 +1,45 @@
+{
+  "command": [
+    "pmset",
+    "-g",
+    "log"
+  ],
+  "exitCode": 0,
+  "windowLocal": [
+    "2026-12-03 19:28:00",
+    "2026-12-03 19:38:00"
+  ],
+  "events": [
+    {
+      "timestamp": "2026-12-03 19:32:20+0700",
+      "event": "Sleep",
+      "allowlistedReason": "Idle Sleep"
+    },
+    {
+      "timestamp": "2026-12-03 19:32:22+0700",
+      "event": "Wake",
+      "allowlistedReason": null
+    },
+    {
+      "timestamp": "2026-12-03 19:32:51+0700",
+      "event": "DarkWake",
+      "allowlistedReason": null
+    },
+    {
+      "timestamp": "2026-12-03 19:33:35+0700",
+      "event": "Sleep",
+      "allowlistedReason": "Maintenance Sleep"
+    },
+    {
+      "timestamp": "2026-12-03 19:33:36+0700",
+      "event": "Wake",
+      "allowlistedReason": null
+    },
+    {
+      "timestamp": "2026-12-03 19:35:24+0700",
+      "event": "Wake",
+      "allowlistedReason": null
+    }
+  ],
+  "limitation": "Allowlisted power transition events only. Empty output cannot prove no suspension or clock adjustment; log retention and OS visibility may be incomplete."
+}
