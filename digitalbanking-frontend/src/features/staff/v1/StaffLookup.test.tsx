@@ -225,7 +225,7 @@ it("resets page on filter and shows empty state", async () => {
   mount("/staff/transactions");
   await screen.findByText("Không có giao dịch phù hợp.");
   fireEvent.change(screen.getByRole("textbox", { name: "Số tiền tối thiểu" }), {
-    target: { value: "10.00" },
+    target: { value: "10" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Lọc" }));
   await waitFor(() => expect(requested).toHaveBeenCalledTimes(2));

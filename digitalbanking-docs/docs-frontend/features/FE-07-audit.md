@@ -98,3 +98,8 @@ List có actor/entity/correlation/asOf; detail thêm recordedAt, actor type/user
 ## FE-FND-03-UI-REFRESH — 05/12/2026
 
 Audit list dùng bảng native với time/action/entity/actor/outcome và correlation được phép. Detail có navigation các kết quả đã tải nếu query còn data; không mở GET list khi direct detail. Export/403/allowlist và ngữ nghĩa filter UTC không đổi. Ảnh concept là hướng visual, chưa là browser evidence. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].
+
+
+## UI staff — 10/12/2026
+
+Thiết kế lại card/form/button/icon theo yêu cầu người dùng, chỉ trình bày. Hành vi nghiệp vụ và contract không đổi. Shared và screen design ghi phạm vi; [phiếu thực thi](../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md). Chờ review UI.

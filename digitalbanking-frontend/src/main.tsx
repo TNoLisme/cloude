@@ -5,6 +5,7 @@ import viVN from "antd/locale/vi_VN";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./app/query";
 import "./styles.css";
+import "./shared/ui/staff-appearance.css";
 import { applyDesignTokens, bankingTheme } from "./shared/ui/theme";
 
 async function mount() {

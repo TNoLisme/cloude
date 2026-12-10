@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-09T21:46:53.160Z",
+  "mode": "MSW uiuxPreview=v1 synthetic",
+  "viewports": [
+    1440,
+    768,
+    360
+  ],
+  "checks": [
+    "render",
+    "mask toggle",
+    "removed fields/export",
+    "no horizontal overflow",
+    "history account UTC URL",
+    "no pageerror"
+  ],
+  "status": "PASS"
+}

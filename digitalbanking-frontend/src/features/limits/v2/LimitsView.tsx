@@ -1,6 +1,8 @@
 import { Alert, Button, Descriptions, Select, Spin } from "antd";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { SafetyCertificateOutlined, SettingOutlined } from "@ant-design/icons";
+import styles from "./LimitsView.module.css";
 import { z } from "zod";
 import { Heading, Panel, date } from "../../../components/shared";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
@@ -83,27 +85,29 @@ export function LimitsView({
   return (
     <section aria-label="Hạn mức của tôi">
       <Heading title="Hạn mức của tôi" sub="Hạn mức chuyển tiền của bạn." />
-      <label htmlFor="limit-account">Tài khoản</label>
-      <Select
-        id="limit-account"
-        aria-label="Lọc hạn mức theo tài khoản"
-        value={accountId}
-        style={{
-          width: "100%",
-          maxWidth: 340,
-          display: "block",
-          marginBottom: 20,
-        }}
-        onChange={setAccountId}
-        loading={accounts.isPending}
-        options={[
-          { value: "", label: "Tất cả hạn mức" },
-          ...(accounts.data?.items.map((a) => ({
-            value: a.accountId,
-            label: a.accountNumberMasked,
-          })) ?? []),
-        ]}
-      />
+      <div className={styles.toolbar}>
+        <label htmlFor="limit-account">Tài khoản</label>
+        <Select
+          id="limit-account"
+          aria-label="Lọc hạn mức theo tài khoản"
+          value={accountId}
+          style={{
+            width: "100%",
+            maxWidth: 340,
+            display: "block",
+            marginBottom: 20,
+          }}
+          onChange={setAccountId}
+          loading={accounts.isPending}
+          options={[
+            { value: "", label: "Tất cả hạn mức" },
+            ...(accounts.data?.items.map((a) => ({
+              value: a.accountId,
+              label: a.accountNumberMasked,
+            })) ?? []),
+          ]}
+        />
+      </div>
       {accounts.isError && (
         <Alert
           type="warning"
@@ -138,101 +142,102 @@ export function LimitsView({
         />
       )}
       {limits.data && (
-        <>
-          <Panel title="Hạn mức hiệu lực">
-            <Descriptions
-              column={1}
-              colon={false}
-              items={[
-                {
-                  key: "per",
-                  label: "Mỗi giao dịch",
-                  children: format(limits.data.effectivePerTransactionLimit),
-                },
-                {
-                  key: "remaining",
-                  label: "Còn lại trong ngày",
-                  children: format(limits.data.effectiveRemainingDaily),
-                },
-                {
-                  key: "usage",
-                  label: "Ngày sử dụng",
-                  children: limits.data.usageDate,
-                },
-                {
-                  key: "asOf",
-                  label: "Cập nhật",
-                  children: date(limits.data.asOf),
-                },
-              ]}
-            />
-          </Panel>
-          <h2>Cấu hình hạn mức</h2>
-          {limits.data.items.length === 0 ? (
-            <p>Chưa có cấu hình hạn mức.</p>
-          ) : (
-            limits.data.items.map((limit) => (
-              <Panel
-                key={limit.limitId}
-                title={
-                  limit.scope === "CUSTOMER"
-                    ? "Hạn mức khách hàng"
-                    : "Hạn mức tài khoản"
-                }
-              >
-                <Descriptions
-                  column={1}
-                  colon={false}
-                  items={[
-                    ...(limit.accountId
-                      ? [
-                          {
-                            key: "account",
-                            label: "Mã tài khoản",
-                            children: limit.accountId,
-                          },
-                        ]
-                      : []),
-                    {
-                      key: "per",
-                      label: "Mỗi giao dịch",
-                      children: formatMoney(limit.perTransactionLimit),
-                    },
-                    {
-                      key: "daily",
-                      label: "Trong ngày",
-                      children: formatMoney(limit.dailyLimit),
-                    },
-                    {
-                      key: "used",
-                      label: "Đã dùng hôm nay",
-                      children: formatMoney(limit.usedToday),
-                    },
-                    {
-                      key: "remaining",
-                      label: "Còn lại trong ngày",
-                      children: formatMoney(limit.remainingDaily),
-                    },
-                    {
-                      key: "from",
-                      label: "Hiệu lực từ",
-                      children: date(limit.effectiveFrom),
-                    },
-                    ...(limit.effectiveTo
-                      ? [
-                          {
-                            key: "to",
-                            label: "Hiệu lực đến",
-                            children: date(limit.effectiveTo),
-                          },
-                        ]
-                      : []),
-                  ]}
-                />
-              </Panel>
-            ))
-          )}
-        </>
+        <div className={styles.columns}>
+          <div className={styles.effective}>
+            <Panel title="Hạn mức hiệu lực">
+              <div className={styles.cardIntro}>
+                <SafetyCertificateOutlined aria-hidden="true" />
+                <span>Hạn mức đang áp dụng cho giao dịch của bạn</span>
+              </div>
+              <Descriptions
+                column={1}
+                colon={false}
+                items={[
+                  {
+                    key: "per",
+                    label: "Mỗi giao dịch",
+                    children: format(limits.data.effectivePerTransactionLimit),
+                  },
+                  {
+                    key: "remaining",
+                    label: "Còn lại trong ngày",
+                    children: format(limits.data.effectiveRemainingDaily),
+                  },
+                ]}
+              />
+            </Panel>
+          </div>
+          <div className={styles.configuration}>
+            <Panel title="Cấu hình hạn mức">
+              <div className={styles.cardIntro}>
+                <SettingOutlined aria-hidden="true" />
+                <span>Chi tiết theo phạm vi khách hàng và tài khoản</span>
+              </div>
+              {limits.data.items.length === 0 ? (
+                <p>Chưa có cấu hình hạn mức.</p>
+              ) : (
+                limits.data.items.map((limit) => (
+                  <article className={styles.configItem} key={limit.limitId}>
+                    <h3>
+                      {limit.scope === "CUSTOMER"
+                        ? "Hạn mức khách hàng"
+                        : "Hạn mức tài khoản"}
+                    </h3>
+                    <Descriptions
+                      column={1}
+                      colon={false}
+                      items={[
+                        ...(limit.accountId
+                          ? [
+                              {
+                                key: "account",
+                                label: "Mã tài khoản",
+                                children: limit.accountId,
+                              },
+                            ]
+                          : []),
+                        {
+                          key: "per",
+                          label: "Mỗi giao dịch",
+                          children: formatMoney(limit.perTransactionLimit),
+                        },
+                        {
+                          key: "daily",
+                          label: "Trong ngày",
+                          children: formatMoney(limit.dailyLimit),
+                        },
+                        {
+                          key: "used",
+                          label: "Đã dùng hôm nay",
+                          children: formatMoney(limit.usedToday),
+                        },
+                        {
+                          key: "remaining",
+                          label: "Còn lại trong ngày",
+                          children: formatMoney(limit.remainingDaily),
+                        },
+                        {
+                          key: "from",
+                          label: "Hiệu lực từ",
+                          children: date(limit.effectiveFrom),
+                        },
+                        ...(limit.effectiveTo
+                          ? [
+                              {
+                                key: "to",
+                                label: "Hiệu lực đến",
+                                children: date(limit.effectiveTo),
+                              },
+                            ]
+                          : []),
+                      ]}
+                    />
+                  </article>
+                ))
+              )}
+            </Panel>
+          </div>
+        </div>
       )}
     </section>
   );

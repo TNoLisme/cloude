@@ -100,9 +100,7 @@ it.each([
   const unmount = mount("/customer/transfers/new", fetcher);
   try {
     fireEvent.mouseDown(await screen.findByLabelText("Tài khoản nguồn"));
-    fireEvent.click(
-      await screen.findByText("**** **** 3001 · 25.000.000,00 ₫"),
-    );
+    fireEvent.click(await screen.findByText("**** **** 3001 · 25.000.000 ₫"));
     fireEvent.change(screen.getByLabelText("Số tài khoản người nhận"), {
       target: { value: "000000000012" },
     });
@@ -134,12 +132,13 @@ it.each([
       );
       fireEvent.click(review);
       expect(document.activeElement?.textContent).toBe("Xem lại giao dịch");
-      expect(screen.getByText("99.999.999.999.999.999,00 ₫")).toBeTruthy();
+      expect(screen.getByText("99.999.999.999.999.999 ₫")).toBeTruthy();
       fireEvent.click(screen.getByRole("button", { name: "Sửa thông tin" }));
       expect(document.activeElement).toBe(amount);
       review = screen.getByRole("button", { name: "Tiếp tục" });
       fireEvent.change(amount, { target: { value: "2000.50" } });
-      expect(amount.getAttribute("aria-invalid")).toBe("false");
+      expect(amount.getAttribute("aria-invalid")).toBe("true");
+      expect((review as HTMLButtonElement).disabled).toBe(true);
       expect(
         fetcher.mock.calls.some(([url]) => String(url) === "/api/v1/transfers"),
       ).toBe(false);
@@ -273,6 +272,8 @@ it("opens approved M3 history and limits screens through v1 reads", async () => 
   });
   const unmount = mount("/customer/history", fetcher);
   expect(await screen.findByText("Giao dịch của tôi")).toBeTruthy();
+  expect(screen.queryByRole("combobox", { name: "Trạng thái" })).toBeNull();
+  expect(screen.queryByText(/^Cập nhật:/)).toBeNull();
   expect(
     screen
       .getByRole("link", { name: "Lịch sử giao dịch" })
@@ -291,7 +292,7 @@ it("opens approved M3 history and limits screens through v1 reads", async () => 
   unmount();
 });
 
-it("reads masked v1 accounts, opens detail without inventing owner name, and reads profile", async () => {
+it("reads masked v1 accounts, opens account overview, and reads profile", async () => {
   const fetcher = vi.fn<typeof fetch>().mockImplementation(async (url) => {
     if (url === "/api/v1/accounts") return Response.json(accounts);
     if (String(url).startsWith("/api/v1/limits?"))
@@ -324,13 +325,13 @@ it("reads masked v1 accounts, opens detail without inventing owner name, and rea
   );
   expect(screen.queryByText("Đang hoạt động")).toBeNull();
   expect(screen.queryByText(/^Cập nhật:/)).toBeNull();
-  expect(await screen.findByText("17.500.000,00 ₫")).toBeTruthy();
+  expect(await screen.findByText("17.500.000 ₫")).toBeTruthy();
   expect(screen.getByLabelText("Số dư đang được che")).toBeTruthy();
-  expect(screen.queryByText("25.000.000,00 ₫")).toBeNull();
+  expect(screen.queryByText("25.000.000 ₫")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Hiện số dư" }));
-  expect(screen.getByText("25.000.000,00 ₫")).toBeTruthy();
+  expect(screen.getByText("25.000.000 ₫")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Ẩn số dư" }));
-  expect(screen.queryByText("25.000.000,00 ₫")).toBeNull();
+  expect(screen.queryByText("25.000.000 ₫")).toBeNull();
   expect(await screen.findByText("Nguyễn Thị B")).toBeTruthy();
   fireEvent.click(
     screen.getByRole("button", { name: "Xem 5 giao dịch nhận tiền gần nhất" }),
@@ -342,12 +343,26 @@ it("reads masked v1 accounts, opens detail without inventing owner name, and rea
   fireEvent.click(
     screen.getByRole("button", { name: /\*\*\*\* \*\*\*\* 3001/ }),
   );
-  expect(await screen.findByText("Mã khách hàng")).toBeTruthy();
-  expect(screen.getByText("2001")).toBeTruthy();
+  expect(await screen.findByText("1 tài khoản")).toBeTruthy();
+  for (const label of [
+    "Mã khách hàng",
+    "Ngày mở",
+    "Cập nhật",
+    "Trạng thái",
+    "Tải về",
+    "PDF",
+  ])
+    expect(screen.queryByText(label)).toBeNull();
+  expect(
+    screen.getByRole("heading", { name: "Truy vấn lịch sử giao dịch" }),
+  ).toBeTruthy();
   expect(screen.queryByText("Chủ tài khoản")).toBeNull();
   fireEvent.click(screen.getByRole("link", { name: "Hồ sơ của tôi" }));
   expect(await screen.findByText("*******123")).toBeTruthy();
   expect(screen.getByText("n***@example.test")).toBeTruthy();
+  expect(screen.queryByText("Ngày tham gia")).toBeNull();
+  expect(screen.queryByText("Trạng thái")).toBeNull();
+  expect(await screen.findByText("**** **** 3001")).toBeTruthy();
   expect(
     fetcher.mock.calls
       .map(([url]) => url)
@@ -356,7 +371,9 @@ it("reads masked v1 accounts, opens detail without inventing owner name, and rea
     "/api/v1/accounts",
     "/api/v1/limits?accountId=3001",
     "/api/v1/accounts/3001",
+    "/api/v1/accounts",
     "/api/v1/customers/me",
+    "/api/v1/accounts",
   ]);
   unmount();
 });

@@ -1,3 +1,8 @@
+import {
+  FilterOutlined,
+  AuditOutlined,
+  UnorderedListOutlined,
+} from "@ant-design/icons";
 import { isTransferReference } from "../../transfers/v1/transfer-status-api";
 import { formatMoney } from "../../../shared/lib/money";
 import { useEffect, useMemo, useState } from "react";
@@ -185,7 +190,7 @@ export function AuditRead({
               ))}
             </aside>
           ) : null}
-          <Panel title="Chi tiết">
+          <Panel icon={<AuditOutlined aria-hidden="true" />} title="Chi tiết">
             <Button
               onClick={() => void navigate("/staff/audit" + location.search)}
             >
@@ -294,7 +299,7 @@ export function AuditRead({
         </div>
       ) : (
         <>
-          <Panel title="Bộ lọc">
+          <Panel icon={<FilterOutlined aria-hidden="true" />} title="Bộ lọc">
             <form
               className={styles.filters}
               onSubmit={(event) => {
@@ -392,7 +397,10 @@ export function AuditRead({
               />
             )}
           </Panel>
-          <Panel title="Danh sách">
+          <Panel
+            icon={<UnorderedListOutlined aria-hidden="true" />}
+            title="Danh sách"
+          >
             {list.isFetching && <Spin />}
             {list.isError && problem(list.error, () => void list.refetch())}
             {result && (

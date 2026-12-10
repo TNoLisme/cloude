@@ -1,3 +1,15 @@
+import {
+  AuditOutlined,
+  CheckSquareOutlined,
+  DatabaseOutlined,
+  FileSearchOutlined,
+  LogoutOutlined,
+  SafetyOutlined,
+  SearchOutlined,
+  TeamOutlined,
+  UserOutlined,
+  ControlOutlined,
+} from "@ant-design/icons";
 import { StaffAccountRead, StaffTransactionRead } from "./StaffLookup";
 import { AuditRead } from "../../audit/v1/AuditSearch";
 import { MakerCheckerWorkspace } from "../../approvals/v1/MakerCheckerWorkspace";
@@ -113,10 +125,14 @@ function CustomerRead({
         title="Thông tin khách hàng"
         sub="Tra cứu chỉ đọc theo customerId trong phạm vi quyền của phiên."
       />
-      <Panel title="Tra cứu theo ID">
+      <Panel
+        icon={<SearchOutlined aria-hidden="true" />}
+        title="Tra cứu theo ID"
+      >
         <label htmlFor="staff-customer-id">Customer ID</label>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <Input
+            prefix={<UserOutlined aria-hidden="true" />}
             id="staff-customer-id"
             value={inputId}
             onChange={(event) => setInputId(event.target.value)}
@@ -124,6 +140,7 @@ function CustomerRead({
           />
           <Button
             type="primary"
+            icon={<SearchOutlined aria-hidden="true" />}
             disabled={!isApiId(inputId)}
             onClick={() => void navigate(`/staff/customers/${inputId}`)}
           >
@@ -140,7 +157,7 @@ function CustomerRead({
         />
       )}
       {valid && mayProfile && (
-        <Panel title="Hồ sơ">
+        <Panel icon={<UserOutlined aria-hidden="true" />} title="Hồ sơ">
           {profile.isPending && <Spin />}
           {profile.isError && (
             <Problem
@@ -189,7 +206,7 @@ function CustomerRead({
           />
         )}
       {valid && mayAccounts && (
-        <Panel title="Tài khoản">
+        <Panel icon={<DatabaseOutlined aria-hidden="true" />} title="Tài khoản">
           {accounts.isPending && <Spin />}
           {accounts.isError && (
             <Problem
@@ -264,7 +281,10 @@ function ApprovalRead({
         sub="Theo dõi trạng thái và lịch sử xử lý yêu cầu."
       />
       {approvalId ? (
-        <Panel title="Chi tiết">
+        <Panel
+          icon={<FileSearchOutlined aria-hidden="true" />}
+          title="Chi tiết"
+        >
           <Button onClick={() => void navigate("/staff/approvals")}>
             Về danh sách
           </Button>
@@ -394,7 +414,10 @@ function ApprovalRead({
             )}
         </Panel>
       ) : (
-        <Panel title="Danh sách">
+        <Panel
+          icon={<CheckSquareOutlined aria-hidden="true" />}
+          title="Danh sách"
+        >
           <Select
             aria-label="Loại yêu cầu"
             value={requestType ?? "ALL"}
@@ -498,7 +521,7 @@ function FraudRead({
         title="Cờ rủi ro"
         sub="Tra cứu trạng thái cờ và kết quả thẩm định."
       />
-      <Panel title="Bộ lọc">
+      <Panel icon={<ControlOutlined aria-hidden="true" />} title="Bộ lọc">
         <Select
           aria-label="Trạng thái cờ"
           value={status ?? "ALL"}
@@ -528,7 +551,10 @@ function FraudRead({
           ]}
         />
       </Panel>
-      <Panel title="Danh sách">
+      <Panel
+        icon={<CheckSquareOutlined aria-hidden="true" />}
+        title="Danh sách"
+      >
         {list.isPending && <Spin />}
         {list.isError && (
           <Problem error={list.error} retry={() => void list.refetch()} />
@@ -686,7 +712,9 @@ export function V1StaffWorkspace({
                       ? "audit"
                       : "unknown";
   return (
-    <div className={`banking-shell ${styles.shell} ${styles.staffV1}`}>
+    <div
+      className={`banking-shell staff-workspace ${styles.shell} ${styles.staffV1}`}
+    >
       <a className="skip-link" href="#staff-main">
         Bỏ qua điều hướng
       </a>
@@ -694,34 +722,73 @@ export function V1StaffWorkspace({
         <Brand compact />
         <nav className={styles.nav} aria-label="Điều hướng staff">
           {(mayProfile || mayAccounts) && (
-            <NavLink to="/staff/customers">Khách hàng / tài khoản</NavLink>
+            <NavLink to="/staff/customers">
+              <TeamOutlined aria-hidden="true" />
+              Khách hàng / tài khoản
+            </NavLink>
           )}
           {mayApprovals && (
-            <NavLink to="/staff/approvals">Yêu cầu phê duyệt</NavLink>
+            <NavLink to="/staff/approvals">
+              <CheckSquareOutlined aria-hidden="true" />
+              Yêu cầu phê duyệt
+            </NavLink>
           )}
           {mayAccounts && (
-            <NavLink to="/staff/transactions">Tra cứu giao dịch</NavLink>
+            <NavLink to="/staff/transactions">
+              <SearchOutlined aria-hidden="true" />
+              Tra cứu giao dịch
+            </NavLink>
           )}
           {mayProposeRole && (
-            <NavLink to="/staff/roles">Quản trị vai trò</NavLink>
+            <NavLink to="/staff/roles">
+              <SafetyOutlined aria-hidden="true" />
+              Quản trị vai trò
+            </NavLink>
           )}
           {mayApprovals && (
-            <NavLink to="/staff/maker-checker">Tạo và duyệt thay đổi</NavLink>
+            <NavLink to="/staff/maker-checker">
+              <ControlOutlined aria-hidden="true" />
+              Tạo và duyệt thay đổi
+            </NavLink>
           )}
-          {mayFraud && <NavLink to="/staff/risk">Cờ rủi ro</NavLink>}
+          {mayFraud && (
+            <NavLink to="/staff/risk">
+              <SafetyOutlined aria-hidden="true" />
+              Cờ rủi ro
+            </NavLink>
+          )}
           {mayAdvisory && (
-            <NavLink to="/staff/advisory">Truy vết advisory</NavLink>
+            <NavLink to="/staff/advisory">
+              <FileSearchOutlined aria-hidden="true" />
+              Truy vết advisory
+            </NavLink>
           )}
-          {mayAudit && <NavLink to="/staff/audit">Nhật ký kiểm toán</NavLink>}
+          {mayAudit && (
+            <NavLink to="/staff/audit">
+              <AuditOutlined aria-hidden="true" />
+              Nhật ký kiểm toán
+            </NavLink>
+          )}
         </nav>
       </aside>
       <div className={styles.workspace}>
         <header className={styles.topbar}>
           <Brand compact />
-          <span>{user.displayName}</span>
+          <div className="staff-operator">
+            <UserOutlined aria-hidden="true" />
+            <span>
+              <strong>{user.displayName}</strong>
+              <small>Khu vực nhân viên</small>
+            </span>
+          </div>
           {securityTools}
           {securitySettings && <Link to="/security/devices">Bảo mật</Link>}
-          <Button onClick={() => void logout()} loading={ending}>
+          <Button
+            className="banking-logout"
+            icon={<LogoutOutlined aria-hidden="true" />}
+            onClick={() => void logout()}
+            loading={ending}
+          >
             Đăng xuất
           </Button>
         </header>

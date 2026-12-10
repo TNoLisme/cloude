@@ -112,3 +112,8 @@ Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/
 ## GO-LIVE — 05/12/2026
 
 GO-LIVE / DEC-GOLIVE-002: /staff/roles mở ở production v1 cho Admin, không cần VITE_QA_ROLE_EXACT_ID. Target là native select từ GET /admin/users, không nhập tùy ý: keyset20, về đầu/tiếp theo, clear lựa chọn khi đổi trang, loading/error khóa submit, không self/CUSTOMER. Hiển thị ID/roles/CHECKER, không PII. Shared OTP/idempotency/maker-checker giữ nguyên; snapshot stale vẫn do server kiểm version. Không mở v2 preview writes.
+
+
+## UI staff — 10/12/2026
+
+Thiết kế lại card/form/button/icon theo yêu cầu người dùng, chỉ trình bày. Hành vi nghiệp vụ và contract không đổi. Shared và screen design ghi phạm vi; [phiếu thực thi](../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md). Chờ review UI.

@@ -140,3 +140,8 @@ Danh sách account của customer trong shell v1 có link account detail `/staff
 Dùng StaffLookup mới cho list/filter/page/detail và tra theo reference. Chi tiết account giữ AccountStatusProposal của audit. Staff giữ role proposal, legal hold, fraud review, audit, advisory trace và maintenance. /staff/roles được giữ qua bootstrap. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].
 
 Route /staff/advisory được giữ khi khôi phục phiên staff. Có thể mở trực tiếp hoặc tải lại trang và lọc trace theo mã giao dịch. Backend thực thi phạm vi quyền và masking như trước. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-93f0a5c/run-01.md|Phiếu kiểm]].
+
+
+## UI staff — 10/12/2026
+
+Thiết kế lại card/form/button/icon theo yêu cầu người dùng, chỉ trình bày. Hành vi nghiệp vụ và contract không đổi. Shared và screen design ghi phạm vi; [phiếu thực thi](../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md). Chờ review UI.

@@ -1,5 +1,6 @@
 import { Alert, Button, Descriptions, Select, Spin } from "antd";
 import { useState } from "react";
+import { FilterOutlined } from "@ant-design/icons";
 import { useQuery } from "@tanstack/react-query";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
@@ -8,7 +9,10 @@ import type { createV1HistoryReadApi } from "../v1/history-read-api";
 import type { createV1CustomerReadApi } from "../../accounts/v1/customer-read-api";
 import { customerApi } from "../../accounts/v2/customer-api";
 import { formatMoney } from "../../../shared/lib/money";
-import { isMoney } from "../../../shared/lib/money";
+import {
+  wholeVndToMoney,
+  moneyToWholeVndInput,
+} from "../../../shared/lib/money";
 import { Heading, Panel, date } from "../../../components/shared";
 import styles from "./HistoryView.module.css";
 import { purposeLabels } from "../../transfers/v1/transfer-purpose";
@@ -69,8 +73,8 @@ export function HistoryView({
     direction,
     from: localDay(from),
     to: localDay(to),
-    minAmount,
-    maxAmount,
+    minAmount: moneyToWholeVndInput(minAmount),
+    maxAmount: moneyToWholeVndInput(maxAmount),
   });
   const [filterError, setFilterError] = useState("");
   const rawPage = params.get("page") ?? "0";
@@ -114,15 +118,14 @@ export function HistoryView({
     if (draft.direction && !draft.accountId)
       return setFilterError("Chọn tài khoản khi lọc chiều giao dịch.");
     if (
-      (draft.minAmount && !isMoney(draft.minAmount)) ||
-      (draft.maxAmount && !isMoney(draft.maxAmount))
+      (draft.minAmount && !wholeVndToMoney(draft.minAmount)) ||
+      (draft.maxAmount && !wholeVndToMoney(draft.maxAmount))
     )
-      return setFilterError("Số tiền phải có hai chữ số thập phân.");
+      return setFilterError("Nhập số tiền nguyên không âm, ví dụ 20000.");
     if (
       draft.minAmount &&
       draft.maxAmount &&
-      BigInt(draft.minAmount.replace(".", "")) >
-        BigInt(draft.maxAmount.replace(".", ""))
+      BigInt(draft.minAmount) > BigInt(draft.maxAmount)
     )
       return setFilterError("Số tiền tối thiểu phải không lớn hơn tối đa.");
     if (draft.from && draft.to && draft.from >= draft.to)
@@ -132,6 +135,8 @@ export function HistoryView({
       value ? new Date(`${value}T00:00:00+07:00`).toISOString() : "";
     goList(status, 0, {
       ...draft,
+      minAmount: wholeVndToMoney(draft.minAmount) ?? "",
+      maxAmount: wholeVndToMoney(draft.maxAmount) ?? "",
       from: atStart(draft.from),
       to: atStart(draft.to),
     });
@@ -224,92 +229,118 @@ export function HistoryView({
       {reference ? (
         <Button onClick={() => goList(status, page)}>Về lịch sử</Button>
       ) : (
-        <div className={styles.filters}>
-          <label htmlFor="history-status">Trạng thái</label>
-          <Select
-            id="history-status"
-            aria-label="Trạng thái"
-            value={status}
-            options={[
-              { value: "", label: "Tất cả" },
-              { value: "PENDING", label: "Đang xử lý" },
-              { value: "COMPLETED", label: "Hoàn tất" },
-              { value: "FAILED", label: "Thất bại" },
-            ]}
-            onChange={(value) => goList(value, 0)}
-          />
-          <label htmlFor="history-account">Tài khoản</label>
-          <select
-            id="history-account"
-            value={draft.accountId}
-            onChange={(event) =>
-              setDraft({
-                ...draft,
-                accountId: event.target.value,
-                direction: "",
-              })
-            }
-          >
-            <option value="">Tất cả</option>
-            {accountList.data?.items.map((account) => (
-              <option key={account.accountId} value={account.accountId}>
-                {account.accountNumberMasked}
-              </option>
-            ))}
-          </select>
-          <label htmlFor="history-direction">Chiều giao dịch</label>
-          <select
-            id="history-direction"
-            value={draft.direction}
-            disabled={!draft.accountId}
-            onChange={(event) =>
-              setDraft({ ...draft, direction: event.target.value })
-            }
-          >
-            <option value="">Tất cả</option>
-            <option value="DEBIT">Tiền ra</option>
-            <option value="CREDIT">Tiền vào</option>
-            <option value="INTERNAL">Nội bộ</option>
-          </select>
-          <label htmlFor="history-from">Từ ngày</label>
-          <input
-            id="history-from"
-            type="date"
-            value={draft.from}
-            onChange={(event) =>
-              setDraft({ ...draft, from: event.target.value })
-            }
-          />
-          <label htmlFor="history-to">Đến ngày (không bao gồm)</label>
-          <input
-            id="history-to"
-            type="date"
-            value={draft.to}
-            onChange={(event) => setDraft({ ...draft, to: event.target.value })}
-          />
-          <label htmlFor="history-min">Số tiền tối thiểu</label>
-          <input
-            id="history-min"
-            inputMode="decimal"
-            placeholder="0.00"
-            value={draft.minAmount}
-            onChange={(event) =>
-              setDraft({ ...draft, minAmount: event.target.value })
-            }
-          />
-          <label htmlFor="history-max">Số tiền tối đa</label>
-          <input
-            id="history-max"
-            inputMode="decimal"
-            placeholder="0.00"
-            value={draft.maxAmount}
-            onChange={(event) =>
-              setDraft({ ...draft, maxAmount: event.target.value })
-            }
-          />
-          <Button onClick={applyFilters}>Lọc</Button>
-          {filterError && <span role="alert">{filterError}</span>}
-        </div>
+        <section
+          className={styles.filterBox}
+          aria-labelledby="history-filter-title"
+        >
+          <header className={styles.filterHeader}>
+            <span aria-hidden="true">
+              <FilterOutlined />
+            </span>
+            <div>
+              <h2 id="history-filter-title">Bộ lọc giao dịch</h2>
+              <p>Tìm giao dịch theo tài khoản, thời gian và số tiền</p>
+            </div>
+          </header>
+          <div className={styles.filters}>
+            {mode !== "v1" && (
+              <>
+                <label htmlFor="history-status">Trạng thái</label>
+                <Select
+                  id="history-status"
+                  aria-label="Trạng thái"
+                  value={status}
+                  options={[
+                    { value: "", label: "Tất cả" },
+                    { value: "PENDING", label: "Đang xử lý" },
+                    { value: "COMPLETED", label: "Hoàn tất" },
+                    { value: "FAILED", label: "Thất bại" },
+                  ]}
+                  onChange={(value) => goList(value, 0)}
+                />
+              </>
+            )}
+            <label htmlFor="history-account">Tài khoản</label>
+            <select
+              id="history-account"
+              value={draft.accountId}
+              onChange={(event) =>
+                setDraft({
+                  ...draft,
+                  accountId: event.target.value,
+                  direction: "",
+                })
+              }
+            >
+              <option value="">Tất cả</option>
+              {accountList.data?.items.map((account) => (
+                <option key={account.accountId} value={account.accountId}>
+                  {account.accountNumberMasked}
+                </option>
+              ))}
+            </select>
+            <label htmlFor="history-direction">Chiều giao dịch</label>
+            <select
+              id="history-direction"
+              value={draft.direction}
+              disabled={!draft.accountId}
+              onChange={(event) =>
+                setDraft({ ...draft, direction: event.target.value })
+              }
+            >
+              <option value="">Tất cả</option>
+              <option value="DEBIT">Tiền ra</option>
+              <option value="CREDIT">Tiền vào</option>
+              <option value="INTERNAL">Nội bộ</option>
+            </select>
+            <label htmlFor="history-from">Từ ngày</label>
+            <input
+              id="history-from"
+              type="date"
+              value={draft.from}
+              onChange={(event) =>
+                setDraft({ ...draft, from: event.target.value })
+              }
+            />
+            <label htmlFor="history-to">Đến ngày (không bao gồm)</label>
+            <input
+              id="history-to"
+              type="date"
+              value={draft.to}
+              onChange={(event) =>
+                setDraft({ ...draft, to: event.target.value })
+              }
+            />
+            <label htmlFor="history-min">Số tiền tối thiểu</label>
+            <input
+              id="history-min"
+              inputMode="numeric"
+              placeholder="0"
+              value={draft.minAmount}
+              onChange={(event) =>
+                setDraft({ ...draft, minAmount: event.target.value })
+              }
+            />
+            <label htmlFor="history-max">Số tiền tối đa</label>
+            <input
+              id="history-max"
+              inputMode="numeric"
+              placeholder="0"
+              value={draft.maxAmount}
+              onChange={(event) =>
+                setDraft({ ...draft, maxAmount: event.target.value })
+              }
+            />
+            <Button
+              type="primary"
+              icon={<FilterOutlined aria-hidden="true" />}
+              onClick={applyFilters}
+            >
+              Lọc
+            </Button>
+            {filterError && <span role="alert">{filterError}</span>}
+          </div>
+        </section>
       )}
       {current.isPending && (
         <div role="status">
@@ -337,10 +368,7 @@ export function HistoryView({
         />
       )}
       {!reference && list.data && (
-        <Panel
-          title="Giao dịch của tôi"
-          sub={`Cập nhật: ${date(list.data.asOf)}`}
-        >
+        <Panel title="Giao dịch của tôi">
           {list.data.items.length === 0 ? (
             <p>Chưa có giao dịch phù hợp.</p>
           ) : (

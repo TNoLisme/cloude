@@ -9,15 +9,16 @@
   gap: 6px;
   font-weight: 600;
   min-width: 0;
+  flex: 1 1 200px;
 }
 .filters input,
 .filters select {
   min-height: 38px;
   max-width: 100%;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
-  padding: 6px;
-  background: var(--color-surface);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #f7fafc;
   color: var(--color-text);
 }
 .filters [role="alert"] {
@@ -30,8 +31,11 @@
 .items li {
   display: grid;
   gap: 6px;
-  border-bottom: 1px solid var(--color-border);
-  padding: 16px 0;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: #f6f9fc;
+  padding: 16px;
+  margin-bottom: 12px;
   overflow-wrap: anywhere;
 }
 .paging {

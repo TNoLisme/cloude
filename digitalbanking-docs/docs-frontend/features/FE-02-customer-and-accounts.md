@@ -134,3 +134,18 @@ Dashboard vẫn size5/COMPLETED/account đang chọn, số dư ban đầu che. B
 ## FE-FND-03-UI-REFRESH — 05/12/2026
 
 Home dùng HomeAccountSummary riêng (không đổi CustomerPanels v2 preview): masked account, balance che mặc định/remount theo user/account; không render account status/asOf/chú thích che số dư. Recent vẫn5COMPLETED/account/direction. Bổ sung GET limits(accountId) qua adapter hiện có, query key user/account, gcTime0, retryfalse; null không suy ra0, lỗi riêng không xóa dữ liệu khác. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].
+
+
+## FE-02-01-ACCOUNT-UI — 10/12/2026
+
+Theo chat người dùng 10/12, detail customer v1 bỏ customerId/status/createdAt/updatedAt/asOf khỏi hiển thị, thay bằng tổng số dư khả dụng, danh sách tài khoản (tên phiên customer self, số masked, balance/currency) và form truy vấn lịch sử tài khoản/khoảng ngày. Số dư che mặc định. Không thay BE/schema/ownership hoặc màn staff; getAccount vẫn xác minh route trước listAccounts. Form dùng route lịch sử và semantics from inclusive/to exclusive UTC+07 hiện hành. Không xuất PDF/tải tập tin. Đây là cập nhật UI thay cho phần mô tả fields detail trước đó, không phải phê duyệt UI cuối. [Design](../design/screens/CUST-ACCOUNT.md), [phiếu chạy](../evidence/FE-02-01-ACCOUNT-UI/2026-12-10-8e7429e/run-01.md).
+
+
+## FE-CUSTOMER-UI-REFINE — 10/12/2026
+
+Hồ sơ runtime v1 bỏ trạng thái/ngày tham gia, thêm danh sách số tài khoản masked từ listAccounts và bố cục card tiết chế. Nút CCCD chuyển sang action góc phải Heading; modal thiết kế navy/xanh, giữ toàn bộ optional/security/session/clear semantics. Preview v2 profile không thay đổi. [Phiếu chạy](../evidence/FE-CUSTOMER-UI-REFINE/2026-12-10-8e7429e/run-01.md). Chờ review UI, không đóng task cha/integration.
+
+
+## FE-MONEY-INTEGER-UI — 10/12/2026
+
+Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên VND khi phần lẻ bằng00 (25.000.000 ₫); nếu API có phần lẻ khác0, giữ chính xác phần lẻ, không làm tròn/cắt. Đây là lựa chọn người dùng trả lời trực tiếp trong cùng chat. Ô nhập tiền nhận chữ số nguyên không âm (transfer/limit vẫn phải >0 và đúng trần/policy), placeholder/inputMode numeric; không chấp nhận dấu thập phân/âm/ký pháp khoa học. Helper wholeVndToMoney chuẩn hóa leading zeros, kiểm Money precision và thêm .00 cho request; schema/API/BE không đổi. Các filter URL/API vẫn canonical Money; hydrate input từ giá trị .00 thành số nguyên. Payload review/retry/idempotency dùng body đã canonical, không Number conversion. Formatter formatMoney/formatMinorUnits dùng BigInt, aggregate có thể vượt giới hạn một field Money. [Phiếu chạy](../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md). Chưa review UI cuối hoặc nghiệm thu API thật.

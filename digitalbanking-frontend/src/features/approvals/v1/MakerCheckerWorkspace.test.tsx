@@ -65,11 +65,11 @@ function fillLimit() {
   });
   fireEvent.change(
     screen.getByRole("textbox", { name: "Hạn mức mỗi giao dịch (VND)" }),
-    { target: { value: "5000000.00" } },
+    { target: { value: "5000000" } },
   );
   fireEvent.change(
     screen.getByRole("textbox", { name: "Hạn mức ngày (VND)" }),
-    { target: { value: "20000000.00" } },
+    { target: { value: "20000000" } },
   );
   fireEvent.click(screen.getByRole("button", { name: "Kiểm tra yêu cầu" }));
 }
@@ -78,7 +78,7 @@ it("reviews a limit, locks fields during step-up, then shows server PENDING", as
   await screen.findByText("Không có yêu cầu phù hợp.");
   fillLimit();
   expect(screen.getByText("Kiểm tra trước khi gửi")).toBeTruthy();
-  expect(screen.getByText("5000000.00")).toBeTruthy();
+  expect(screen.getByText("5.000.000 ₫")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Xác nhận gửi" }));
   await screen.findByText("Xác thực thao tác");
   expect(
@@ -149,7 +149,7 @@ it("removes all review/actions after an authoritative 403", async () => {
   );
   fireEvent.click(screen.getByRole("button", { name: "Xác nhận gửi" }));
   await screen.findByText(/Bạn không có quyền thực hiện P2/);
-  expect(screen.queryByText("5000000.00")).toBeNull();
+  expect(screen.queryByText("5.000.000 ₫")).toBeNull();
   expect(screen.queryByText("hidden-private")).toBeNull();
   expect(
     f.query

@@ -1,3 +1,4 @@
+import { FilterOutlined, FileSearchOutlined } from "@ant-design/icons";
 import { useState } from "react";
 import { Alert, Button, Descriptions, Input, Select, Spin, Tag } from "antd";
 import { useQuery } from "@tanstack/react-query";
@@ -242,7 +243,10 @@ export function AdvisoryAssessmentTracePanel({
         title="Truy vết đánh giá advisory (Rule + SystemOne)"
         sub="Lịch sử đánh giá rủi ro trước xác nhận chuyển tiền (chỉ đọc). Tách biệt với danh sách Cờ rủi ro (fraud-flags) của luồng giao dịch."
       />
-      <Panel title="Bộ lọc truy vết">
+      <Panel
+        icon={<FilterOutlined aria-hidden="true" />}
+        title="Bộ lọc truy vết"
+      >
         <div
           style={{
             display: "grid",
@@ -391,7 +395,10 @@ export function AdvisoryAssessmentTracePanel({
         </div>
       </Panel>
 
-      <Panel title="Danh sách lượt đánh giá">
+      <Panel
+        icon={<FileSearchOutlined aria-hidden="true" />}
+        title="Danh sách lượt đánh giá"
+      >
         {list.isPending && <Spin />}
         {list.isError && (
           <Problem error={list.error} retry={() => void list.refetch()} />

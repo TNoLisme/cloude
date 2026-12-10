@@ -1,3 +1,13 @@
+import {
+  CheckCircleOutlined,
+  DatabaseOutlined,
+  EyeOutlined,
+  LockOutlined,
+  ReloadOutlined,
+  SafetyOutlined,
+  UnlockOutlined,
+  FolderOpenOutlined,
+} from "@ant-design/icons";
 import { useEffect, useRef, useState } from "react";
 import {
   Alert,
@@ -130,6 +140,7 @@ export function MaintenancePanel({
   return (
     <>
       <Button
+        icon={<DatabaseOutlined aria-hidden="true" />}
         onClick={() => {
           setOpen(true);
           void run(refresh);
@@ -138,7 +149,12 @@ export function MaintenancePanel({
         Vận hành dữ liệu
       </Button>
       <Modal
-        title="Vận hành dữ liệu"
+        className="staff-maintenance"
+        title={
+          <span>
+            <DatabaseOutlined aria-hidden="true" /> Vận hành dữ liệu
+          </span>
+        }
         open={open}
         onCancel={close}
         footer={null}
@@ -159,6 +175,7 @@ export function MaintenancePanel({
               {
                 key: "limits",
                 label: "Hạn mức mặc định",
+                icon: <SafetyOutlined aria-hidden="true" />,
                 children: (
                   <Space direction="vertical" style={{ width: "100%" }}>
                     <p>
@@ -181,6 +198,7 @@ export function MaintenancePanel({
                       />
                     </Form.Item>
                     <Button
+                      icon={<EyeOutlined aria-hidden="true" />}
                       disabled={busy || !/^(0|[1-9][0-9]{0,18})$/.test(after)}
                       onClick={() =>
                         void run(async (signal) => {
@@ -216,6 +234,8 @@ export function MaintenancePanel({
                             "Không có khách hàng cần cấp."}
                         </Typography.Text>
                         <Button
+                          icon={<CheckCircleOutlined aria-hidden="true" />}
+                          type="primary"
                           disabled={
                             busy || !batch.dryRun || !batch.customerIds.length
                           }
@@ -255,6 +275,8 @@ export function MaintenancePanel({
                       />
                     </Form.Item>
                     <Button
+                      icon={<CheckCircleOutlined aria-hidden="true" />}
+                      type="primary"
                       disabled={busy || !isApiId(customer)}
                       onClick={() =>
                         void run(async (signal) => {
@@ -286,6 +308,7 @@ export function MaintenancePanel({
               {
                 key: "holds",
                 label: "Legal hold / archive",
+                icon: <LockOutlined aria-hidden="true" />,
                 children: (
                   <Space direction="vertical" style={{ width: "100%" }}>
                     <Alert
@@ -341,6 +364,8 @@ export function MaintenancePanel({
                       />
                     </Form.Item>
                     <Button
+                      icon={<LockOutlined aria-hidden="true" />}
+                      type="primary"
                       disabled={busy || !validScope}
                       onClick={() =>
                         setAction({
@@ -366,6 +391,7 @@ export function MaintenancePanel({
                             hold.status === "ACTIVE"
                               ? [
                                   <Button
+                                    icon={<UnlockOutlined aria-hidden="true" />}
                                     key="release"
                                     disabled={busy}
                                     onClick={() =>
@@ -395,10 +421,15 @@ export function MaintenancePanel({
                         </List.Item>
                       )}
                     />
-                    <Button disabled={busy} onClick={() => void run(refresh)}>
+                    <Button
+                      icon={<ReloadOutlined aria-hidden="true" />}
+                      disabled={busy}
+                      onClick={() => void run(refresh)}
+                    >
                       Tải lại hold
                     </Button>
                     <Button
+                      icon={<FolderOpenOutlined aria-hidden="true" />}
                       disabled={
                         busy || holds.some((h) => h.status === "ACTIVE")
                       }

@@ -56,6 +56,7 @@ export function prepareUIUXPreview() {
     last: true,
   });
   let operation = "REGISTER";
+  let nationalIdMasked: string | null = null;
   const sessionExpired: Schema<"Problem"> = {
     type: "about:blank",
     title: "AUTH_SESSION_EXPIRED",
@@ -119,6 +120,33 @@ export function prepareUIUXPreview() {
       HttpResponse.json({ challenge: challenge() }, { status: 202 }),
     ),
     http.get("*/api/v1/customers/me", () => HttpResponse.json(profile)),
+    http.get("*/api/v1/customers/me/national-id", () =>
+      HttpResponse.json(
+        { nationalIdMasked },
+        { headers: { "Cache-Control": "no-store" } },
+      ),
+    ),
+    http.post("*/api/v1/customers/me/national-id", async ({ request }) => {
+      const body = (await request.json()) as { nationalId?: unknown };
+      if (
+        typeof body.nationalId !== "string" ||
+        !/^[0-9]{12}$/.test(body.nationalId)
+      )
+        return HttpResponse.json(
+          {
+            ...sessionExpired,
+            title: "VALIDATION_ERROR",
+            code: "VALIDATION_ERROR",
+            status: 400,
+          },
+          { status: 400 },
+        );
+      nationalIdMasked = "********" + body.nationalId.slice(-4);
+      return HttpResponse.json(
+        { nationalIdMasked },
+        { headers: { "Cache-Control": "no-store" } },
+      );
+    }),
     http.get("*/api/v1/accounts", async () => {
       if (scenario === "slow") await delay(1500);
       return HttpResponse.json(

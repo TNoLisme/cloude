@@ -65,8 +65,8 @@ it("reviews schema-valid input while keeping the transfer action disabled", asyn
   fireEvent.change(screen.getByLabelText("Số tài khoản nhận"), {
     target: { value: "0123456789" },
   });
-  fireEvent.change(screen.getByLabelText("Số tiền (VND, hai số lẻ)"), {
-    target: { value: "150000.00" },
+  fireEvent.change(screen.getByLabelText("Số tiền (VND)"), {
+    target: { value: "150000" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Xem lại thông tin" }));
   expect(await screen.findByText("Kiểm tra thông tin đã nhập")).toBeTruthy();

@@ -179,7 +179,7 @@ async function setup(enabled: boolean) {
     target: { value: "3002" },
   });
   fireEvent.change(screen.getByLabelText("Số tiền (VND)"), {
-    target: { value: "6000.00" },
+    target: { value: "6000" },
   });
   await waitFor(() =>
     expect((screen.getByText("Tiếp tục") as HTMLButtonElement).disabled).toBe(
@@ -213,7 +213,7 @@ it("flag on suppresses repeated prompt for same draft and resets on amount and d
   expect(screen.queryByText(/kênh liên hệ độc lập/i)).toBeNull();
   fireEvent.click(screen.getByText("Sửa thông tin"));
   fireEvent.change(screen.getByLabelText("Số tiền (VND)"), {
-    target: { value: "7000.00" },
+    target: { value: "7000" },
   });
   fireEvent.click(screen.getByText("Tiếp tục"));
   expect(await screen.findByText(/chuyển thêm tiền để nhận lại/i)).toBeTruthy();

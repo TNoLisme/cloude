@@ -4,6 +4,9 @@ import {
   isMoney,
   minorUnitsToMoney,
   moneyToMinorUnits,
+  wholeVndToMoney,
+  moneyToWholeVndInput,
+  formatMinorUnits,
 } from "./money";
 
 describe("Money contract and exact arithmetic", () => {
@@ -64,6 +67,45 @@ describe("Money contract and exact arithmetic", () => {
     expect(formatMoney("99999999999999999.99")).toBe(
       "99.999.999.999.999.999,99 ₫",
     );
-    expect(formatMoney("0.00")).toBe("0,00 ₫");
+    expect(formatMoney("0.00")).toBe("0 ₫");
+  });
+
+  it("omits zero fractions for balances and aggregate totals without Number conversion", () => {
+    expect(formatMoney("25000000.00")).toBe("25.000.000 ₫");
+    expect(formatMoney("99999999999999999.00")).toBe(
+      "99.999.999.999.999.999 ₫",
+    );
+    expect(formatMinorUnits(10000000000000000000n)).toBe(
+      "100.000.000.000.000.000 ₫",
+    );
+  });
+
+  it.each([
+    ["0", "0.00"],
+    ["000020000", "20000.00"],
+    ["99999999999999999", "99999999999999999.00"],
+  ])(
+    "converts whole UI amount %s into canonical API Money",
+    (input, expected) => {
+      expect(wholeVndToMoney(input)).toBe(expected);
+      expect(moneyToWholeVndInput(expected)).toBe(expected.slice(0, -3));
+    },
+  );
+
+  it.each([
+    "",
+    "1.00",
+    "1.01",
+    "1,5",
+    "-1",
+    "+1",
+    "1e3",
+    "20 000",
+    "20.000",
+    " 20",
+    "20\n",
+    "100000000000000000",
+  ])("rejects non-whole or overflowing UI input %j", (value) => {
+    expect(wholeVndToMoney(value)).toBeUndefined();
   });
 });

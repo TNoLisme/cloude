@@ -344,3 +344,12 @@ Preview UI refresh sau login tại http://127.0.0.1:5191/customer?uiuxPreview=v1
 ## Ghép MVP FE–BE ngày 08/12/2026
 
 Bản tích hợp dùng OpenAPI 1.5.0 và Flyway V39. CI chạy trên codex/fe-be-v1-integration. Toolchain CI theo .node-version và pnpm10.34.9, lệnh cài pnpm install --frozen-lockfile và gate pnpm check. QA API/browser dùng MSW tắt và stack synthetic riêng. Đổi actor sau logout phải chờ xác nhận 204 từ BE trước khi reload để kiểm thu hồi phiên. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].
+
+
+## Đồng bộ workspace10/12/2026 — integration8e7429eb
+
+C:/project/cloude đã pull fast-forward tới8e7429eb, OpenAPI1.9.0/FlywayV1–V40. Các đoạn version1.5/V39 ở trên là nhật ký mốc trước. Xem [phiếu đồng bộ và bản sao công việc local](../evidence/FE-REL-V1-LOCAL-SYNC/2026-12-10-8e7429eb/run-01.md).
+
+Để test API thật, trong digitalbanking-frontend cài dependency theo frozen lockfile và dùng pnpm dev:api --host localhost; pnpm dev mặc định chạy mode mock. Dùng origin/CORS và API_PROXY_TARGET đúng môi trường được cấp. Rebuild/restart BE/FE đang chạy sau khi cập nhật source. Lượt đồng bộ này giữ .env, không khởi động lại runtime, chạy migration hoặc xác nhận manual test đạt.
+
+Toolchain Windows10/12/2026: đã cài pnpm10.34.9 tại user npm prefix; PowerShell mới dùng pnpm.cmd để gọi CLI. Frozen install đã đạt trên source8e7429eb, xem [phiếu pnpm](../evidence/FE-REL-V1-LOCAL-SYNC/2026-12-10-8e7429eb/run-02-pnpm.md). API_PROXY_TARGET dùng URL http://127.0.0.1:18080 không thêm dấu gạch chéo ngược.

@@ -528,3 +528,53 @@ PR23 ghép yuiyL7363fc9b vào integrationf51b267a, giữ Banking Essential/OTP/C
 
 
 Kết quả mốc tích hợp AI v4 ngày09/12/2026: PR #23 merged tại 114bfa005b5cde1d9fcdb0d176ac958411d4e8e2; CI #20 đủ FE434pass/2live skip, fullBE clean check và Docker build đạt.59biên rule,29API/security/trace/ledger và15Chrome checks đạt, cả4transfer QA có ledger cân bằng/audit. Evidence/receipt đồng bộ lên codex/fe-be-v1-integration. Hosted SystemOne chưa chạy do thiếu cấu hình; không đóng human/BA/Risk/Security/Cloud/main. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-yuiyl-integration/report.md]].
+
+
+## Đồng bộ local ngày10/12/2026
+
+| Task | Phạm vi | Trạng thái | Evidence |
+|---|---|---|---|
+| FE-REL-V1-LOCAL-SYNC | Pull code tích hợp về C:/project/cloude để người dùng test thủ công | Đã fast-forward lên8e7429eb, app/contract khớp HEAD; công việc cũ có snapshot/stash; chờ manual test | [Phiếu đồng bộ](../evidence/FE-REL-V1-LOCAL-SYNC/2026-12-10-8e7429eb/run-01.md) |
+
+Không apply lại thay đổi cũ vào bản test, không chạy lại functional gates hoặc đánh dấu task cha/FE-TEST-03/main đạt trong lượt này.
+
+Cập nhật10/12/2026: sửa lỗi PowerShell không có pnpm bằng cài pnpm10.34.9 vào user npm prefix; frozen install đạt và standard Windows PATH tìm được pnpm.cmd. [Phiếu run-02](../evidence/FE-REL-V1-LOCAL-SYNC/2026-12-10-8e7429eb/run-02-pnpm.md). Chưa khởi động hoặc nghiệm thu runtime.
+
+
+## FE-02-01-ACCOUNT-UI — 10/12/2026
+
+| Task | Phạm vi | Trạng thái | Evidence |
+|---|---|---|---|
+| FE-02-01-ACCOUNT-UI (con FE-02-01) | Theo ảnh chat10/12: tổng số dư, thẻ tài khoản và form ngày → lịch sử; bỏ ngày mở/cập nhật/status/customerId và export PDF; chỉ FE | Chờ review UI/mock — lint/typecheck/API/format/build đạt; 436 tests pass/2 skip; Chrome MSW 1440/768/360 đạt | [Run-01](../evidence/FE-02-01-ACCOUNT-UI/2026-12-10-8e7429e/run-01.md) |
+
+Không đóng FE-02-01/FE-04-01 hoặc GAP/review/integration dựa trên thay đổi UI này.
+
+
+## FE-CUSTOMER-UI-REFINE — 10/12/2026
+
+| Task | Phạm vi | Trạng thái | Evidence |
+|---|---|---|---|
+| FE-CUSTOMER-UI-REFINE (FE-02-01/04-01/05-01) | Hồ sơ + masked accounts; modal CCCD; bộ lọc lịch sử xanh/icon/asOf; hạn mức hai cột, bỏ usage/asOf | Chờ review UI/mock — phạm vi trạng thái đã chốt; lint/typecheck/API/format/build đạt; full436pass/2skip + targeted cuối8/8; Chrome MSW1440/768/360 đạt | [Run-01](../evidence/FE-CUSTOMER-UI-REFINE/2026-12-10-8e7429e/run-01.md) |
+
+Không sửa BE hoặc đóng task cha/integration/merge từ kết quả mock.
+
+
+## FE-03-01-TRANSFER-UI — 10/12/2026, liên kết cuối form
+
+Bỏ hai link Đối chiếu kết quả / tra soát và Lịch sử giao dịch cuối M5TransferPage theo chat người dùng; guard/route/menu/recovery semantics giữ nguyên. Chờ review UI/mock — lint/typecheck/API/format/build đạt,13/13tests và Chrome MSW đạt; không đóng FE03-01/02/GAP. [Run-01](../evidence/FE-03-01-TRANSFER-UI/2026-12-10-8e7429e/run-01.md).
+
+
+## FE-MONEY-INTEGER-UI — 10/12/2026
+
+FE-FND-02/FE02/03/04/05: formatter bỏ ,00 nhưng giữ phần lẻ khác0 theo chốt chat; input tiền nguyên→payload .00, giữ precision/BE/schema/policy. Chờ review UI/mock;86targeted và full452pass/2skip, lint/typecheck/API/format/build, Chrome MSW đạt; không đổi BE/contract. [Run-01](../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md). Không đóng task cha hoặc tự nghiệm thu/merge.
+
+
+## FE-STAFF-UI-REFINE — 10/12/2026
+
+Task con FE-FND-03, liên quan FE-04/05/06/07/08: thiết kế lại staff cards/forms/button/icon và modal vận hành dữ liệu theo chỉ đạo chat10/12. Trạng thái Đang kiểm chứng, chờ review UI. Đã có screenshot mock8 màn ×3 viewport; không nghiệm thu API thật/task cha/GAP/merge. [Phiếu chạy](../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md) ghi kết quả checks thực tế.
+
+Kết quả cuối FE-STAFF-UI-REFINE: browser mock8 màn×3 viewport và modal vận hành đạt; lint/typecheck/API/format/build đạt. Regression tổng449 passed/3 failed/2 skipped;3 ca thất bại đều đạt khi chạy riêng, nhưng chưa có full green. Maker–checker bỏ prefix icon ở ô nhập sau timeout và5/5 test cuối đạt; giữ icon tiêu đề/nút. Trạng thái Đã triển khai, chờ review UI, giữ giới hạn regression tổng và integration; không đóng task cha/GAP/merge. Chi tiết tại phiếu FE-STAFF-UI-REFINE10/12 ở trên.
+
+## FE-REL-FRONTEND-PUSH / FE-REL-AUDIT-PREP — 10/12/2026
+
+User chỉ đạo push FE mới lên frontend và chuẩn bị integration→audit-E2E. Đang thực hiện: xuất bản snapshot FE/docs/contract liên quan, giữ riêng lịch sử BE; commit/đối chiếu integration và audit. Chưa cập nhật audit-E2E hoặc nghiệm thu E2E. [Phiếu](../evidence/FE-REL-FRONTEND-PUSH/2026-12-10-8e7429e/run-01.md).

@@ -120,7 +120,7 @@ it.runIf(process.env.RUN_LOCAL_ADVISORY_QA === "1")(
       );
       fireEvent.click(await screen.findByText("Thanh toán hóa đơn"));
       fireEvent.change(screen.getByLabelText("Số tiền (VND)"), {
-        target: { value: "350000.00" },
+        target: { value: "350000" },
       });
       fireEvent.click(
         screen.getByRole("button", { name: "Xem lại giao dịch" }),
@@ -129,7 +129,7 @@ it.runIf(process.env.RUN_LOCAL_ADVISORY_QA === "1")(
       expect(routes).toContainEqual(["/api/v1/transfer-risk-assessment", 200]);
       fireEvent.click(screen.getByRole("button", { name: "Sửa thông tin" }));
       fireEvent.change(screen.getByLabelText("Số tiền (VND)"), {
-        target: { value: "150000.00" },
+        target: { value: "150000" },
       });
       fireEvent.click(
         screen.getByRole("button", { name: "Xem lại giao dịch" }),

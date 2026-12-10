@@ -1,18 +1,16 @@
+import { LogoutOutlined } from "@ant-design/icons";
 import { useState, type ReactNode } from "react";
-import { Alert, Button, Descriptions, Spin, Tag } from "antd";
+import { Alert, Button, Spin } from "antd";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation, useMatch, useNavigate } from "react-router-dom";
-import { Brand, Heading, Panel, date } from "../../../components/shared";
+import { Brand, Heading } from "../../../components/shared";
 import { Icon, Illustration } from "../../../components/icons";
-import { formatMoney } from "../../../shared/lib/money";
 import { ApiError } from "../../../shared/api/client";
 import type { AuthResponse } from "../../../shared/auth/contracts";
-import { CustomerProfilePanel } from "../v2/CustomerPanels";
+import { CustomerProfileView } from "./CustomerProfileView";
 import { V1HomeOverview } from "./V1HomeOverview";
-import type {
-  createV1CustomerReadApi,
-  V1AccountDetail,
-} from "./customer-read-api";
+import type { createV1CustomerReadApi } from "./customer-read-api";
+import { AccountInformation } from "./AccountInformation";
 import type { createV1HistoryReadApi } from "../../history/v1/history-read-api";
 import type { createV1LimitsReadApi } from "../../limits/v1/limits-read-api";
 import { HistoryView } from "../../history/v2/HistoryView";
@@ -45,46 +43,6 @@ function ReadProblem({ error, retry }: { error: unknown; retry: () => void }) {
       message={message}
       action={<Button onClick={retry}>Thử lại</Button>}
     />
-  );
-}
-
-function AccountDetail({ account }: { account: V1AccountDetail }) {
-  const status =
-    account.status === "ACTIVE"
-      ? "Đang hoạt động"
-      : account.status === "LOCKED"
-        ? "Đã khóa"
-        : account.status === "CLOSED"
-          ? "Đã đóng"
-          : "Trạng thái chưa hỗ trợ";
-  return (
-    <Panel narrow title="Tài khoản VND">
-      <p className="balance-value">{formatMoney(account.availableBalance)}</p>
-      <Descriptions
-        column={1}
-        colon={false}
-        items={[
-          {
-            key: "owner",
-            label: "Mã khách hàng",
-            children: account.owner.customerId,
-          },
-          {
-            key: "number",
-            label: "Số tài khoản",
-            children: account.accountNumberMasked,
-          },
-          { key: "currency", label: "Loại tiền", children: account.currency },
-          { key: "status", label: "Trạng thái", children: <Tag>{status}</Tag> },
-          {
-            key: "created",
-            label: "Ngày mở",
-            children: date(account.createdAt),
-          },
-          { key: "asof", label: "Cập nhật", children: date(account.asOf) },
-        ]}
-      />
-    </Panel>
   );
 }
 
@@ -268,6 +226,8 @@ export function V1CustomerDashboard({
               </Button>
             )}
             <Button
+              className="banking-logout"
+              icon={<LogoutOutlined aria-hidden="true" />}
               disabled={ending}
               loading={ending}
               onClick={() => void logout()}
@@ -326,7 +286,7 @@ export function V1CustomerDashboard({
                   view === "profile"
                     ? "Hồ sơ"
                     : view === "detail"
-                      ? "Chi tiết tài khoản"
+                      ? "Tài khoản nguồn"
                       : `Xin chào, ${auth.user.displayName}`
                 }
                 action={
@@ -338,12 +298,16 @@ export function V1CustomerDashboard({
                       <Icon name="transfer" />
                       Chuyển tiền
                     </Button>
+                  ) : view === "profile" && !profile.isError && profile.data ? (
+                    profileActions
                   ) : undefined
                 }
                 sub={
                   view === "profile"
                     ? "Thông tin cá nhân của bạn."
-                    : "Tài khoản và những giao dịch gần đây của bạn."
+                    : view === "detail"
+                      ? undefined
+                      : "Tài khoản và những giao dịch gần đây của bạn."
                 }
               />
             )}
@@ -371,12 +335,12 @@ export function V1CustomerDashboard({
                 retry={() => void current.refetch()}
               />
             )}
-          {view === "profile" &&
-            profile.data &&
-            !profile.isError &&
-            profileActions}
           {view === "profile" && !profile.isError && profile.data && (
-            <CustomerProfilePanel profile={profile.data} />
+            <CustomerProfileView
+              profile={profile.data}
+              reader={reader}
+              userId={auth.user.userId}
+            />
           )}
           {view === "accounts" &&
             !accounts.isError &&
@@ -396,7 +360,14 @@ export function V1CustomerDashboard({
               />
             ))}
           {view === "detail" && !detail.isError && detail.data && (
-            <AccountDetail account={detail.data} />
+            <AccountInformation
+              key={`${auth.user.userId}-${accountId}`}
+              reader={reader}
+              userId={auth.user.userId}
+              customerId={auth.user.customerId}
+              displayName={auth.user.displayName}
+              accountId={accountId}
+            />
           )}
         </main>
       </div>

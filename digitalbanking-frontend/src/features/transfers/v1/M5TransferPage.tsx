@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
 import { Alert, Button, Descriptions, Form, Input, Select } from "antd";
 import { Heading, Panel, date } from "../../../components/shared";
-import { formatMoney } from "../../../shared/lib/money";
+import { formatMoney, wholeVndToMoney } from "../../../shared/lib/money";
 import styles from "./TransferForm.module.css";
 import type { createV1CustomerReadApi } from "../../accounts/v1/customer-read-api";
 import type { createV1LimitsReadApi } from "../../limits/v1/limits-read-api";
@@ -102,9 +101,7 @@ export function M5TransferPage({
     ) ?? [];
   const editing = state.phase === "idle" && !review;
   // Keep the user's input separate from the exact Money string sent to the API.
-  const apiAmount = /^[0-9]+$/.test(amount)
-    ? `${amount.replace(/^0+(?=\d)/, "")}.00`
-    : amount;
+  const apiAmount = wholeVndToMoney(amount) ?? "";
   const amountInvalid =
     amountTouched && !transferAmountSchema.safeParse(apiAmount).success;
   const parsed = transferInputSchema.safeParse({
@@ -193,7 +190,7 @@ export function M5TransferPage({
           <Input
             id="transfer-amount"
             aria-required="true"
-            inputMode="decimal"
+            inputMode="numeric"
             suffix="VND"
             placeholder="20000"
             aria-describedby={
@@ -564,12 +561,6 @@ export function M5TransferPage({
           Về form chuyển tiền
         </Button>
       )}
-      <p>
-        <Link to="/customer/transfers/recovery">
-          Đối chiếu kết quả / tra soát
-        </Link>{" "}
-        · <Link to="/customer/history">Lịch sử giao dịch</Link>
-      </p>
     </div>
   );
 }

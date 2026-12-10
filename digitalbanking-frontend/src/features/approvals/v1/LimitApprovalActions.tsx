@@ -6,6 +6,7 @@ import { z } from "zod";
 import { isApiId } from "../../../shared/lib/id";
 import {
   isMoney,
+  wholeVndToMoney,
   moneyToMinorUnits,
   formatMoney,
 } from "../../../shared/lib/money";
@@ -66,8 +67,8 @@ export function LimitProposal({
   const [reason, setReason] = useState("");
   const [effectiveFrom, setEffectiveFrom] = useState("");
   const [action, setAction] = useState<Action>();
-  const perAmount = money.safeParse(per);
-  const dailyAmount = money.safeParse(daily);
+  const perAmount = money.safeParse(wholeVndToMoney(per));
+  const dailyAmount = money.safeParse(wholeVndToMoney(daily));
   const when = z.iso.datetime({ offset: true }).safeParse(effectiveFrom);
   const eligibleAccount =
     !accountId || accounts.some((account) => account.accountId === accountId);
@@ -96,8 +97,8 @@ export function LimitProposal({
                   customerId,
                   accountId: accountId || null,
                   currency: "VND",
-                  perTransactionLimit: per,
-                  dailyLimit: daily,
+                  perTransactionLimit: wholeVndToMoney(per)!,
+                  dailyLimit: wholeVndToMoney(daily)!,
                   ...(reason.trim() ? { reason: reason.trim() } : {}),
                   ...(effectiveFrom ? { effectiveFrom } : {}),
                 },
@@ -127,16 +128,16 @@ export function LimitProposal({
           <label htmlFor="limit-per">Hạn mức mỗi giao dịch (VND)</label>
           <Input
             id="limit-per"
-            inputMode="decimal"
-            placeholder="5000000.00"
+            inputMode="numeric"
+            placeholder="5000000"
             value={per}
             onChange={(event) => setPer(event.target.value)}
           />
           <label htmlFor="limit-daily">Hạn mức trong ngày (VND)</label>
           <Input
             id="limit-daily"
-            inputMode="decimal"
-            placeholder="20000000.00"
+            inputMode="numeric"
+            placeholder="20000000"
             value={daily}
             onChange={(event) => setDaily(event.target.value)}
           />
@@ -156,10 +157,7 @@ export function LimitProposal({
             value={effectiveFrom}
             onChange={(event) => setEffectiveFrom(event.target.value)}
           />
-          <p>
-            Nhập số với hai chữ số thập phân. Trần 50 triệu/lệnh và 100
-            triệu/ngày.
-          </p>
+          <p>Nhập số nguyên VND. Trần 50 triệu/lệnh và 100 triệu/ngày.</p>
           <Button
             htmlType="submit"
             type="primary"

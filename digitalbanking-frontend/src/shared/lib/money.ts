@@ -28,8 +28,26 @@ export function minorUnitsToMoney(value: bigint): Money {
 }
 
 export function formatMoney(value: Money): string {
-  const minor = moneyToMinorUnits(value);
+  return formatMinorUnits(moneyToMinorUnits(value));
+}
+
+// Display an aggregate without limiting it to one API Money field's precision.
+export function formatMinorUnits(minor: bigint): string {
+  if (typeof minor !== "bigint" || minor < 0n)
+    throw new TypeError("Invalid minor units");
   const integer = integerFormatter.format(minor / 100n);
   const fraction = String(minor % 100n).padStart(2, "0");
-  return `${integer},${fraction} ₫`;
+  return `${integer}${minor % 100n ? `,${fraction}` : ""} ₫`;
+}
+
+// UI accepts whole VND; requests retain the canonical decimal-string contract.
+export function wholeVndToMoney(value: string): Money | undefined {
+  if (!/^[0-9]+$/.test(value)) return undefined;
+  const canonical = value.replace(/^0+(?=\d)/, "");
+  const result = `${canonical}.00`;
+  return isMoney(result) ? result : undefined;
+}
+
+export function moneyToWholeVndInput(value: string): string {
+  return isMoney(value) && value.endsWith(".00") ? value.slice(0, -3) : value;
 }

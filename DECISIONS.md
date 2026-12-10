@@ -1337,3 +1337,43 @@ Kết quả thực thi mốc tích hợp trong cùng chat08/12/2026 — PR22 mer
 Nguồn chat người dùng: “hiện tại trên nhánh yuiyL đã có cập nhật mới về AI hãy giúp tôi merge phần đó vào nhánh tích hợp để chốt dự án và đồng thời test tất cả các case cảnh báo luôn và đưa ra tài liệu về kết quả thực hiện các case đó”. Cho thực hiện merge mốc codex/fe-be-v1-integration và kiểm QA synthetic, báo cáo theo revision. Không ghi thành human/BA/Risk/Security sign-off hoặc cho phép merge main. Semantics v4 theo DEC-AI-06/design06/07, không tự đổi policy/threshold. Kết quả và giới hạn tại report FE-REL-V1-AI-ADVISORY/2026-12-09-yuiyl-integration.
 
 Receipt thực thi yêu cầu tích hợp AI cùng chat09/12/2026: PR #23 merged 114bfa005b5cde1d9fcdb0d176ac958411d4e8e2 sau fullCI #20 đạt và ma trận cảnh báo/runtime/browser/money-flow đạt trong phạm vi đã báo cáo. Không đổi default thành đã bật hosted, không ghi approval chuyên môn hoặc merge main. Báo cáo FE-REL-V1-AI-ADVISORY/2026-12-09-yuiyl-integration/report.md là nguồn kết quả.
+
+
+## DEC-LOCAL-SYNC-20261210 — pull nhánh tích hợp để test thủ công
+
+Nguồn chat10/12/2026: người dùng yêu cầu “hãy giúp tôi pull code của nhánh tích hợp về để thực hiện test thủ công”. Thực hiện trên C:/project/cloude, branch codex/fe-be-v1-integration: lưu860 file vào snapshot ngoài Git, stash SHA8d6bb475d99422bdc8891e60a59e81f872db4c4e, giữ cache/tmp và env, sau đó pull fast-forward c1092cc9→8e7429eb. Công việc cũ không tự apply lên bản mới. Đây là chỉ đạo đồng bộ workspace, không phải approval UI/nghiệp vụ/Security/Cloud/main; không chạy migration hay sửa các lỗi QA đã ghi nhận. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-LOCAL-SYNC/2026-12-10-8e7429eb/run-01.md.
+
+
+## DEC-ACCOUNT-UI-20261210 — màn thông tin tài khoản
+
+Nguồn chat10/12/2026 tại workspace C:/project/cloude: người dùng yêu cầu chỉnh màn thông tin tài khoản có cấu trúc/trường như ảnh, “không hiển thị các mốc thời gian như ngày mở, cập nhật, trạng thái và mã khách hàng”, “phần xuất pdf dự án không có thì không cần chức năng đó”, “chỉ chỉnh sửa UI chứ không sửa BE”. Phạm vi triển khai: tổng số dư khả dụng, danh sách tài khoản và form truy vấn lịch sử dùng API/route hiện có; số tài khoản vẫn masked theo contract/security, tên lấy từ phiên customer self; không sao chép dữ liệu cá nhân trong ảnh. Không ghi thành BE/BA/Security approval hoặc phê duyệt UI kết quả. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-02-01-ACCOUNT-UI/2026-12-10-8e7429e/run-01.md.
+
+
+## DEC-CUSTOMER-UI-REFINE-20261210
+
+Nguồn chat10/12/2026 trong lượt tiếp theo của task Account UI: người dùng yêu cầu (1) màn nhập CCCD chuyên nghiệp, có màu hơn; (2) hồ sơ bỏ trạng thái/ngày tham gia, thêm số tài khoản cá nhân, card banking tiết chế và nút CCCD góc phải trên; (3) lịch sử thêm icon lọc/nền xanh box lọc, bỏ thời gian cập nhật và trường trạng thái, thêm màu input nhẹ; (4) hạn mức chia hai box trái/phải, hiệu lực bỏ ngày sử dụng/cập nhật. Cho chỉnh FE, giữ API/BE và semantics bảo mật hiện có. Câu hỏi phạm vi “bỏ trường trạng thái” đã gửi cho người dùng (chỉ filter hoặc cả cột kết quả), đang chờ chốt trước phần phụ thuộc; phần độc lập tiếp tục. Không ghi UI kết quả đã được duyệt hoặc nghiệp vụ mới được BA/Security phê duyệt. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-CUSTOMER-UI-REFINE/2026-12-10-8e7429e/run-01.md.
+
+
+Bổ sung cùng lượt10/12: đã bỏ ô Trạng thái trong bộ lọc customer v1, là phần chung của cả hai cách hiểu đã hỏi. Không sửa query/schema/status giao dịch; cột kết quả và detail đang giữ nguyên, chờ người dùng chốt nếu muốn bỏ thêm cột. Preview v2 riêng giữ bộ lọc cũ.
+
+
+Chốt cuối trong chat10/12/2026: người dùng chọn “Chỉ bỏ ô Trạng thái trong bộ lọc; giữ trạng thái ở kết quả và chi tiết giao dịch”. Đã thực hiện đúng trên customer v1; câu hỏi phạm vi ở ghi chú trước đã đóng.
+
+
+## DEC-TRANSFER-LINKS-20261210
+
+Nguồn chat10/12: “bỏ phần đối chiếu tra soát và lịch sử giao dịch trong phần chuyển tiền”. Thực hiện bỏ đúng cặp link thường trực cuối form chuyển tiền v1; giữ menu/route và xử lý recovery có điều kiện khi giao dịch chưa rõ kết quả. Chỉ UI, không sửa BE/nghiệp vụ hoặc gán review/approval. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-03-01-TRANSFER-UI/2026-12-10-8e7429e/run-01.md.
+
+
+## DEC-FE-MONEY-INTEGER-20261210
+
+Nguồn chat10/12/2026: “hiện số dư tài khoản hay các số tiền cần nhập là số tự nhiên không phải số thập phân có 2 chữ số đằng sau dấu phẩy, chỉ sửa ở fe”. Khi được hỏi về API trả phần lẻ khác0, người dùng chọn “Giữ chính xác phần lẻ khác 0; chỉ bỏ ‘,00’”. FE bỏ phần ,00 khi render, giữ phần lẻ thực khác0; nhận số nguyên ở input chuyển tiền/filter/hạn mức và canonical hóa .00 trước API. Không sửa BE, contract Money/precision, tiền trong DB hoặc chính sách nghiệp vụ. Không làm tròn/cắt số tiền. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md.
+
+
+## DEC-STAFF-UI-REFINE-20261210
+
+Nguồn chat người dùng10/12/2026: “các màn hình staff hiện tại với các box hiển thị còn quá đơn giản là nền trắng và một số trường còn chồng lấn lên nhau thậm chí còn quá sát nhau”, yêu cầu thiết kế chuyên nghiệp cho banking, màu nhẹ nhàng, không màu mè/lòe loẹt; thêm icon vào trường/nút phù hợp, vận hành dữ liệu có màu và button sống động hơn, đăng xuất có icon và button đẹp tham khảo skill/button được đánh giá tốt trên GitHub. Cho chỉnh UI staff hiện có và nút đăng xuất; giữ stack Ant Design đã chốt, tham khảo pattern shadcn/ui thay vì thay stack/cài dependency. Không có yêu cầu đổi BE, API, quyền hoặc nghiệp vụ. Đây là chỉ đạo triển khai, chưa phải duyệt UI kết quả hoặc sign-off BE/BA/Security. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md.
+
+## DEC-FE-PUBLISH-AUDIT-PREP-20261210
+
+Nguồn chat10/12/2026: “push code fe mới sửa lên nhánh fe và chuẩn bị để push code nhánh tích hợp lên nhánh audit e2e”. Cho commit/push frontend với FE hiện tại và tài liệu/contract liên quan; chuẩn bị commit, compare và readiness integration→audit-E2E. Chưa yêu cầu thực hiện push audit-E2E (nhánh kích hoạt CD), không suy ra nghiệm thu UI/E2E/BE/BA/Security hoặc merge main. Giữ rõ kết quả full regression còn3 ca timing thất bại, các ca chạy riêng đạt. Phiếu FE-REL-FRONTEND-PUSH/2026-12-10-8e7429e/run-01.md ghi SHA/receipt thực tế.

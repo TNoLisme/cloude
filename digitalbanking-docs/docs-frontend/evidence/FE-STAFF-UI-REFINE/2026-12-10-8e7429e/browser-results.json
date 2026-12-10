@@ -1,0 +1,170 @@
+[
+  {
+    "name": "customers",
+    "width": 1440,
+    "heading": "Thông tin khách hàng",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "customers",
+    "width": 768,
+    "heading": "Thông tin khách hàng",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "customers",
+    "width": 360,
+    "heading": "Thông tin khách hàng",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "transactions",
+    "width": 1440,
+    "heading": "Tra soát giao dịch",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "transactions",
+    "width": 768,
+    "heading": "Tra soát giao dịch",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "transactions",
+    "width": 360,
+    "heading": "Tra soát giao dịch",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "accounts",
+    "width": 1440,
+    "heading": "Chi tiết tài khoản",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "accounts",
+    "width": 768,
+    "heading": "Chi tiết tài khoản",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "accounts",
+    "width": 360,
+    "heading": "Chi tiết tài khoản",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "approvals",
+    "width": 1440,
+    "heading": "Yêu cầu phê duyệt",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "approvals",
+    "width": 768,
+    "heading": "Yêu cầu phê duyệt",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "approvals",
+    "width": 360,
+    "heading": "Yêu cầu phê duyệt",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "maker-checker",
+    "width": 1440,
+    "heading": "Maker–checker",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "maker-checker",
+    "width": 768,
+    "heading": "Maker–checker",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "maker-checker",
+    "width": 360,
+    "heading": "Maker–checker",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "roles",
+    "width": 1440,
+    "heading": "Quản trị vai trò",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "roles",
+    "width": 768,
+    "heading": "Quản trị vai trò",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "roles",
+    "width": 360,
+    "heading": "Quản trị vai trò",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "risk",
+    "width": 1440,
+    "heading": "Cờ rủi ro",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "risk",
+    "width": 768,
+    "heading": "Cờ rủi ro",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "risk",
+    "width": 360,
+    "heading": "Cờ rủi ro",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "audit",
+    "width": 1440,
+    "heading": "Nhật ký kiểm toán",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "audit",
+    "width": 768,
+    "heading": "Nhật ký kiểm toán",
+    "pageOverflow": false,
+    "errors": []
+  },
+  {
+    "name": "audit",
+    "width": 360,
+    "heading": "Nhật ký kiểm toán",
+    "pageOverflow": false,
+    "errors": []
+  }
+]

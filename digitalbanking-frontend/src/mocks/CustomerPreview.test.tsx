@@ -2,7 +2,13 @@
 import "../test/setup-dom";
 import { StrictMode } from "react";
 import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { ConfigProvider } from "antd";
 import { setupServer } from "msw/node";
 import { CustomerPreview, prepareCustomerPreview } from "./CustomerPreview";
@@ -48,7 +54,7 @@ it("shows customer account, detail and masked profile through the v2 mock", asyn
   expect(
     (await screen.findAllByText(/\*\*\*\* \*\*\*\* 3001/)).length,
   ).toBeGreaterThan(0);
-  expect(screen.getByText("25.000.000,00 ₫")).toBeTruthy();
+  expect(screen.getByText("25.000.000 ₫")).toBeTruthy();
   expect(
     await screen.findByRole("heading", { name: "Giao dịch gần đây" }),
   ).toBeTruthy();
@@ -145,13 +151,31 @@ it("filters by owned account, direction, money and an exclusive time range", asy
   );
   expect(await screen.findByText("Nguyễn Thị B")).toBeTruthy();
   expect(screen.queryByText("Trần Văn C")).toBeNull();
+  const min = screen.getByLabelText<HTMLInputElement>("Số tiền tối thiểu");
+  expect(min.value).toBe("100000");
+  fireEvent.change(min, { target: { value: "1.50" } });
+  fireEvent.click(screen.getByRole("button", { name: "Lọc" }));
+  expect(screen.getByRole("alert").textContent).toContain("số tiền nguyên");
+  fireEvent.change(min, { target: { value: "125000" } });
+  fireEvent.change(screen.getByLabelText("Số tiền tối đa"), {
+    target: { value: "175000" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Lọc" }));
+  await waitFor(() =>
+    expect(new URLSearchParams(location.search).get("minAmount")).toBe(
+      "125000.00",
+    ),
+  );
+  expect(new URLSearchParams(location.search).get("maxAmount")).toBe(
+    "175000.00",
+  );
 });
 it("shows customer limits, nullable empty state and service error from the mock", async () => {
   mount("/customer/limits?customerPreview=v2");
   expect(
     await screen.findByRole("heading", { name: "Hạn mức của tôi" }),
   ).toBeTruthy();
-  expect((await screen.findAllByText("17.500.000,00 ₫")).length).toBe(2);
+  expect((await screen.findAllByText("17.500.000 ₫")).length).toBe(2);
   cleanup();
   prepareCustomerPreview();
   selectLimitsScenario("empty");

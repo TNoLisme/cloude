@@ -125,11 +125,13 @@ export function Heading({
 }
 export function Panel({
   title,
+  icon,
   sub,
   children,
   narrow = false,
 }: {
   title?: string;
+  icon?: ReactNode;
   sub?: string;
   children: ReactNode;
   narrow?: boolean;
@@ -140,7 +142,14 @@ export function Panel({
       title={
         title ? (
           <div>
-            <h2 tabIndex={-1}>{title}</h2>
+            <h2 tabIndex={-1}>
+              {icon && (
+                <span className="panel-heading-icon" aria-hidden="true">
+                  {icon}
+                </span>
+              )}
+              {title}
+            </h2>
             {sub && <p className="muted small">{sub}</p>}
           </div>
         ) : undefined

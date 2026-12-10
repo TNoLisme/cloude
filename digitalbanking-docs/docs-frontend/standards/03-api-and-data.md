@@ -122,3 +122,8 @@ Shared JSON client nhận `URLSearchParams` qua option `query` và ghép sau bas
 ## M5 / v1 — chốt ngày 28/11/2026
 
 DEC-INT-024: transfer chỉ retry POST thủ công cùng immutable key/body, tối đa3 retry trong15 phút monotonic từ send đầu; OTP continuation không tính retry lỗi. Tôn trọng Retry-After. Hết ngân sách hoặc unknown qua reload chỉ đọc/tra soát, không xoay key. 202 phòng vệ PENDING không là runtime promise của BE. GET reference/history theo GAP-09, không lookup-by-key. Chi tiết management/18 và evidence M5 run-04; không mở rộng policy này sang Admin mutation chưa chốt.
+
+
+## FE-MONEY-INTEGER-UI — 10/12/2026
+
+Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên VND khi phần lẻ bằng00 (25.000.000 ₫); nếu API có phần lẻ khác0, giữ chính xác phần lẻ, không làm tròn/cắt. Đây là lựa chọn người dùng trả lời trực tiếp trong cùng chat. Ô nhập tiền nhận chữ số nguyên không âm (transfer/limit vẫn phải >0 và đúng trần/policy), placeholder/inputMode numeric; không chấp nhận dấu thập phân/âm/ký pháp khoa học. Helper wholeVndToMoney chuẩn hóa leading zeros, kiểm Money precision và thêm .00 cho request; schema/API/BE không đổi. Các filter URL/API vẫn canonical Money; hydrate input từ giá trị .00 thành số nguyên. Payload review/retry/idempotency dùng body đã canonical, không Number conversion. Formatter formatMoney/formatMinorUnits dùng BigInt, aggregate có thể vượt giới hạn một field Money. [Phiếu chạy](../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md). Chưa review UI cuối hoặc nghiệm thu API thật.

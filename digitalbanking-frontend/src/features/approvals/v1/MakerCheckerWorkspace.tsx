@@ -1,4 +1,15 @@
+import {
+  FormOutlined,
+  CheckSquareOutlined,
+  FileSearchOutlined,
+  SafetyOutlined,
+} from "@ant-design/icons";
 import { useEffect, useState } from "react";
+import {
+  formatMoney,
+  isMoney,
+  wholeVndToMoney,
+} from "../../../shared/lib/money";
 import {
   Alert,
   Button,
@@ -55,7 +66,13 @@ function ReviewFields({ body }: { body: object }) {
       items={Object.entries(body).map(([key, value]) => ({
         key,
         label: labels[key] ?? key,
-        children: value == null ? "—" : String(value),
+        children:
+          value == null
+            ? "—"
+            : ["perTransactionLimit", "dailyLimit"].includes(key) &&
+                isMoney(value)
+              ? formatMoney(value)
+              : String(value),
       }))}
     />
   );
@@ -207,7 +224,10 @@ export function MakerCheckerWorkspace({
         sub="Tạo yêu cầu, đọc nội dung thay đổi và quyết định bằng hai người khác nhau."
       />
       <div className={styles.grid}>
-        <Panel title="Tạo yêu cầu thay đổi">
+        <Panel
+          icon={<FormOutlined aria-hidden="true" />}
+          title="Tạo yêu cầu thay đổi"
+        >
           <form
             className={styles.form}
             onSubmit={(event) => {
@@ -227,8 +247,8 @@ export function MakerCheckerWorkspace({
                   : {
                       customerId: customer,
                       ...(account && { accountId: account }),
-                      perTransactionLimit: per,
-                      dailyLimit: daily,
+                      perTransactionLimit: wholeVndToMoney(per),
+                      dailyLimit: wholeVndToMoney(daily),
                       currency: "VND",
                       ...(effective && { effectiveFrom: effective }),
                       ...(reason && { reason }),
@@ -333,8 +353,8 @@ export function MakerCheckerWorkspace({
                 <label className={styles.field}>
                   Hạn mức mỗi giao dịch (VND)
                   <Input
-                    inputMode="decimal"
-                    placeholder="5000000.00"
+                    inputMode="numeric"
+                    placeholder="5000000"
                     value={per}
                     disabled={locked}
                     onChange={(e) => setPer(e.target.value)}
@@ -343,8 +363,8 @@ export function MakerCheckerWorkspace({
                 <label className={styles.field}>
                   Hạn mức ngày (VND)
                   <Input
-                    inputMode="decimal"
-                    placeholder="20000000.00"
+                    inputMode="numeric"
+                    placeholder="20000000"
                     value={daily}
                     disabled={locked}
                     onChange={(e) => setDaily(e.target.value)}
@@ -359,8 +379,8 @@ export function MakerCheckerWorkspace({
                   />
                 </label>
                 <p>
-                  Tiền có hai chữ số thập phân; hạn mức mỗi giao dịch không vượt
-                  hạn mức ngày. Trần chính sách do hệ thống kiểm tra.
+                  Nhập số nguyên VND; hạn mức mỗi giao dịch không vượt hạn mức
+                  ngày. Trần chính sách do hệ thống kiểm tra.
                 </p>
               </>
             )}
@@ -374,12 +394,20 @@ export function MakerCheckerWorkspace({
               />
             </label>
             {error && <Alert role="alert" type="error" message={error} />}
-            <Button htmlType="submit" disabled={locked}>
+            <Button
+              type="primary"
+              icon={<FileSearchOutlined aria-hidden="true" />}
+              htmlType="submit"
+              disabled={locked}
+            >
               Kiểm tra yêu cầu
             </Button>
           </form>
         </Panel>
-        <Panel title="Danh sách và đối chiếu">
+        <Panel
+          icon={<CheckSquareOutlined aria-hidden="true" />}
+          title="Danh sách và đối chiếu"
+        >
           <div className={styles.actions}>
             <Select
               aria-label="Lọc loại yêu cầu"
@@ -460,15 +488,17 @@ export function MakerCheckerWorkspace({
                 ))}
               </ul>
               {!list.data.items.length && <p>Không có yêu cầu phù hợp.</p>}
-              <Button disabled={page === 0} onClick={() => setPage(page - 1)}>
-                Trước
-              </Button>
-              <Button
-                disabled={list.data.page.last}
-                onClick={() => setPage(page + 1)}
-              >
-                Sau
-              </Button>
+              <div className={styles.actions}>
+                <Button disabled={page === 0} onClick={() => setPage(page - 1)}>
+                  Trước
+                </Button>
+                <Button
+                  disabled={list.data.page.last}
+                  onClick={() => setPage(page + 1)}
+                >
+                  Sau
+                </Button>
+              </div>
             </>
           )}
           {selected && detail.isFetching && <Spin />}
@@ -600,7 +630,10 @@ export function MakerCheckerWorkspace({
         </Panel>
       </div>
       {review && (
-        <Panel title="Kiểm tra trước khi gửi">
+        <Panel
+          icon={<FileSearchOutlined aria-hidden="true" />}
+          title="Kiểm tra trước khi gửi"
+        >
           <ReviewFields body={review.body as object} />
           {review.approval && (
             <p>
@@ -637,7 +670,10 @@ export function MakerCheckerWorkspace({
         />
       )}
       {state.phase === "challenge" && state.challenge && (
-        <Panel title="Xác thực thao tác">
+        <Panel
+          icon={<SafetyOutlined aria-hidden="true" />}
+          title="Xác thực thao tác"
+        >
           <p>
             Hết hạn: {date(state.challenge.expiresAt)} ·{" "}
             {state.challenge.maskedDestination}

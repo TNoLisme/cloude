@@ -82,3 +82,19 @@ Sau sửa `INT-10`, Playwright browser E2E đã kiểm chứng luồng từ tran
 ## FE-FND-03-UI-REFRESH — 05/12/2026
 
 AccountDetail v1 giữ nguyên fields owner.customerId/masked account/Money/status/created/asOf và quyền API. Chỉ kế thừa shell trắng, panel radius16, body/control/type và responsive của BankingAppearance; không bỏ trạng thái/thời điểm ở detail khi yêu cầu05/12 chỉ nói home. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.
+
+
+## FE-02-01-ACCOUNT-UI — 10/12/2026
+
+Thay thế bố cục detail v1 mô tả ở trên theo yêu cầu người dùng trong chat 10/12/2026 và ảnh tham chiếu. Route giữ /customer/accounts/:accountId. Heading Tài khoản nguồn; AccountInformation render tổng số dư khả dụng dạng vòng đỏ, nút che/hiện (che mặc định), số lượng và danh sách tài khoản với tên từ auth.user.displayName, accountNumberMasked và số dư VND từ listAccounts. Tổng tính bằng BigInt minor units, kể cả tổng vượt độ dài Money của một tài khoản. Vòng là trang trí tổng số dư, không biểu diễn tỷ trọng.
+
+Bỏ mã khách hàng, trạng thái, ngày mở/cập nhật khỏi UI customer này. Không sửa AccountDetail dùng cho staff, DTO, BE hoặc quyền. getAccount vẫn kiểm direct URL trước khi hiển thị; sau đó tải listAccounts với key chứa user/customer. Loading/error/retry/empty có nội dung riêng, lỗi không render số dư cũ.
+
+Bên dưới là Truy vấn lịch sử giao dịch: select Số tài khoản (thẻ tài khoản cũng chọn cùng giá trị), ngày từ/đến và nút Truy vấn. Ngày từ inclusive, ngày đến exclusive, UTC+07 theo lịch sử hiện hành; không tự đặt khoảng ngày. Submit hợp lệ mở route lịch sử hiện có với accountId/from/to, page mặc định 0. Không có định dạng tập tin, PDF hoặc nút tải.
+
+CSS module AccountInformation: desktop chia 2 cột, tối đa650px xếp dọc; form chuyển từ nhãn/control/action sang một cột trên mobile. Nút eye có accessible name/pressed, form có label và lỗi role alert; số tài khoản giữ masked theo Security. Source chưa commit trên nền8e7429e. Checks/review: [phiếu chạy](../../evidence/FE-02-01-ACCOUNT-UI/2026-12-10-8e7429e/run-01.md); chưa duyệt UI cuối hoặc nghiệm thu task cha.
+
+
+## FE-MONEY-INTEGER-UI — 10/12/2026
+
+Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên VND khi phần lẻ bằng00 (25.000.000 ₫); nếu API có phần lẻ khác0, giữ chính xác phần lẻ, không làm tròn/cắt. Đây là lựa chọn người dùng trả lời trực tiếp trong cùng chat. Ô nhập tiền nhận chữ số nguyên không âm (transfer/limit vẫn phải >0 và đúng trần/policy), placeholder/inputMode numeric; không chấp nhận dấu thập phân/âm/ký pháp khoa học. Helper wholeVndToMoney chuẩn hóa leading zeros, kiểm Money precision và thêm .00 cho request; schema/API/BE không đổi. Các filter URL/API vẫn canonical Money; hydrate input từ giá trị .00 thành số nguyên. Payload review/retry/idempotency dùng body đã canonical, không Number conversion. Formatter formatMoney/formatMinorUnits dùng BigInt, aggregate có thể vượt giới hạn một field Money. [Phiếu chạy](../../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md). Chưa review UI cuối hoặc nghiệm thu API thật.
