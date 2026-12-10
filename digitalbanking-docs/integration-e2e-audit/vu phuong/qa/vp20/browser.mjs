@@ -78,8 +78,13 @@ async function payForm(page, amount) {
   await page.locator(".ant-select-dropdown:visible .ant-select-item-option-content").filter({ hasText: "0011" }).click();
   await page.getByLabel("Số tiền (VND)", { exact: true }).fill(amount);
   await page.getByLabel("Số tài khoản người nhận", { exact: true }).fill("000000000012");
-  await post(page, "/transfer-recipients/resolve", "Xác minh người nhận", 200);
-  await page.getByRole("button", { name: "Xem lại giao dịch", exact: true }).click();
+  const [resolved] = await Promise.all([
+    page.waitForResponse(res => new URL(res.url()).pathname === "/api/v1/transfer-recipients/resolve" && res.request().method() === "POST"),
+    page.getByLabel("Số tài khoản người nhận", { exact: true }).blur(),
+  ]);
+  assert.equal(resolved.status(), 200);
+  assert.equal(resolved.fromServiceWorker(), false);
+  await page.getByRole("button", { name: "Tiếp tục", exact: true }).click();
 }
 async function apiPost(context, path, data, status) {
   const res = await context.request.post(origin + "/api/v1" + path, {
@@ -175,7 +180,7 @@ try {
   const completed = await post(page, "/transfers", "Xác nhận chuyển tiền", 201);
   const { reference } = await completed.json();
   assert.match(reference, /^TXN[0-9]{8}[A-Z0-9]{8,20}$/);
-  await page.getByText("Mã giao dịch: " + reference, { exact: true }).waitFor();
+  await page.getByText(reference, { exact: true }).waitFor();
   await page.screenshot({ path: join(output, "terminal.png") });
   const before = snapshot(reference);
   assert.equal(before.financial.transfer.status, "COMPLETED");

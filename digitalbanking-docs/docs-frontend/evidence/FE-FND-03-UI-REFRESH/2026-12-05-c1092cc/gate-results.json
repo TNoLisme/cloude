@@ -1,0 +1,62 @@
+{
+  "node": "v22.14.0",
+  "workingTree": true,
+  "results": [
+    {
+      "name": "lint",
+      "command": "node node_modules/eslint/bin/eslint.js . --max-warnings=0",
+      "startedAt": "2026-12-04T18:54:46.592Z",
+      "finishedAt": "2026-12-04T18:54:54.048Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "typecheck",
+      "command": "node node_modules/typescript/bin/tsc -b",
+      "startedAt": "2026-12-04T18:54:54.052Z",
+      "finishedAt": "2026-12-04T18:55:06.956Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "api",
+      "command": "node scripts/check-api.mjs",
+      "startedAt": "2026-12-04T18:55:06.957Z",
+      "finishedAt": "2026-12-04T18:55:10.199Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "format",
+      "command": "node node_modules/prettier/bin/prettier.cjs --check src scripts vite.config.ts tsconfig.json package.json index.html eslint.config.js",
+      "startedAt": "2026-12-04T18:55:10.200Z",
+      "finishedAt": "2026-12-04T18:55:15.203Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "test",
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=1 --minWorkers=1",
+      "startedAt": "2026-12-04T18:55:15.204Z",
+      "finishedAt": "2026-12-04T19:01:33.420Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "build",
+      "command": "node node_modules/vite/bin/vite.js build",
+      "startedAt": "2026-12-04T19:01:33.420Z",
+      "finishedAt": "2026-12-04T19:01:43.310Z",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "name": "bundle",
+      "command": "node scripts/audit-ui-bundle.mjs",
+      "startedAt": "2026-12-04T19:01:43.311Z",
+      "finishedAt": "2026-12-04T19:01:43.594Z",
+      "exitCode": 0,
+      "error": null
+    }
+  ]
+}

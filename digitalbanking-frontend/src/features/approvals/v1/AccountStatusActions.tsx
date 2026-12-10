@@ -5,7 +5,7 @@ import { z } from "zod";
 import type { AuthResponse } from "../../../shared/auth/contracts";
 import { isApiId } from "../../../shared/lib/id";
 import type { components } from "../../../shared/api/generated/openapi";
-import type { approvalApi } from "../v2/approval-api";
+import type { v1ApprovalApi as approvalApi } from "../v2/approval-api";
 import {
   ApprovalActionDialog,
   type ApprovalAction,

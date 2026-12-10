@@ -1,0 +1,231 @@
+{
+  "source": "c6d976d0 + test-only acceptance matrix",
+  "transport": "local HTTP",
+  "provider": "controlled HTTP double, not hosted SystemOne",
+  "rows": [
+    {
+      "id": "rule-C1",
+      "status": "PASS",
+      "elapsedMs": 520,
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "YELLOW",
+        "reasons": [],
+        "correlationId": "f91b9741-01ca-4f68-aa96-1a408bd0457d",
+        "caseCode": "C1",
+        "questionCode": null
+      },
+      "draft": "f4ac318b-55cd-4e12-bf2c-6760f3ed90b3"
+    },
+    {
+      "id": "rule-Burst",
+      "status": "PASS",
+      "elapsedMs": 116,
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "YELLOW",
+        "reasons": [
+          "UNUSUAL_TRANSFER_BURST"
+        ],
+        "correlationId": "75257d5b-48f2-4fa1-b103-5ef31b12af05",
+        "caseCode": null,
+        "questionCode": null
+      },
+      "draft": "26ab0ae6-7a48-4aac-a8e3-be6406346089"
+    },
+    {
+      "id": "rule-C3",
+      "status": "PASS",
+      "elapsedMs": 90,
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "YELLOW",
+        "reasons": [],
+        "correlationId": "77b3abfd-e62b-47d4-9282-063c565ce814",
+        "caseCode": "C3",
+        "questionCode": null
+      },
+      "draft": "ef1f9a24-2635-4536-a132-5e02d22ae212"
+    },
+    {
+      "id": "rule-C4",
+      "status": "PASS",
+      "elapsedMs": 91,
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "YELLOW",
+        "reasons": [],
+        "correlationId": "b53a09db-7e0d-4724-9b7d-15446bae522a",
+        "caseCode": "C4",
+        "questionCode": null
+      },
+      "draft": "34b86d90-4aef-4845-8662-c689c2f2c367"
+    },
+    {
+      "id": "provider-score-0.6999",
+      "status": "PASS",
+      "elapsedMs": 367,
+      "response": {
+        "status": "NO_WARNING",
+        "warningLevel": "NONE",
+        "reasons": [],
+        "correlationId": "9c1ced11-c057-48ea-aed7-db66da0489e7",
+        "caseCode": null,
+        "questionCode": null
+      },
+      "draft": "f8aaecfc-421f-479c-b859-dc8891bac55f"
+    },
+    {
+      "id": "provider-score-0.7",
+      "status": "PASS",
+      "elapsedMs": 146,
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "YELLOW",
+        "reasons": [],
+        "correlationId": "390bce37-6c62-4ef2-a4ec-ac167db20e58",
+        "caseCode": "C1",
+        "questionCode": null
+      },
+      "draft": "985f1f28-cf15-4ad7-b5ce-048469a721c7"
+    },
+    {
+      "id": "provider-score-0.8999",
+      "status": "PASS",
+      "elapsedMs": 127,
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "YELLOW",
+        "reasons": [],
+        "correlationId": "7b2e14d7-c1aa-4ba3-8022-6ef892cd755b",
+        "caseCode": "C1",
+        "questionCode": null
+      },
+      "draft": "41baa627-ade3-4417-ae21-9e6bb2e4d298"
+    },
+    {
+      "id": "provider-score-0.9",
+      "status": "PASS",
+      "elapsedMs": 116,
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "RED",
+        "reasons": [],
+        "correlationId": "729d88cd-16a8-41ed-a16c-65eb34b6be0e",
+        "caseCode": "C1",
+        "questionCode": null
+      },
+      "draft": "8e414d94-36ec-48a5-af56-bc15ea6e86a8"
+    },
+    {
+      "id": "provider-fallback-HTTP_ERROR",
+      "status": "PASS",
+      "elapsedMs": 133,
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "YELLOW",
+        "reasons": [],
+        "correlationId": "bd5a75e3-0216-4d90-9b1e-cefa47637654",
+        "caseCode": "C1",
+        "questionCode": null
+      },
+      "draft": "96e9f093-b793-4e20-9b0e-9d405230dc17"
+    },
+    {
+      "id": "provider-fallback-INVALID_RESPONSE",
+      "status": "PASS",
+      "elapsedMs": 144,
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "YELLOW",
+        "reasons": [],
+        "correlationId": "8d779436-596e-4c00-88b8-e2571043a672",
+        "caseCode": "C1",
+        "questionCode": null
+      },
+      "draft": "fdccf905-c6f3-4cec-9b90-ca8b00f7d56b"
+    },
+    {
+      "id": "provider-fallback-TIMEOUT",
+      "status": "PASS",
+      "elapsedMs": 4329,
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "YELLOW",
+        "reasons": [],
+        "correlationId": "5d8aea40-b1ef-4cc7-ba0f-7939c23c91b5",
+        "caseCode": "C1",
+        "questionCode": null
+      },
+      "draft": "1eab6b00-89e0-4047-8fcb-06ec92c52031"
+    },
+    {
+      "id": "customer-staff-denial",
+      "status": "PASS",
+      "elapsedMs": 48
+    },
+    {
+      "id": "C2-real-transfer-setup",
+      "status": "PASS",
+      "elapsedMs": 3331,
+      "reference": "TXN58921582ZH8C9ALEHYKA"
+    },
+    {
+      "id": "transfer-replay",
+      "status": "PASS",
+      "elapsedMs": 127
+    },
+    {
+      "id": "transfer-conflict",
+      "status": "PASS",
+      "elapsedMs": 143
+    },
+    {
+      "id": "rule-C2",
+      "status": "PASS",
+      "elapsedMs": 135,
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "YELLOW",
+        "reasons": [],
+        "correlationId": "29995af7-1a80-4d48-8dbe-d7ba65ca351f",
+        "caseCode": "C2",
+        "questionCode": "SECOND_TRANSFER_ESCALATION"
+      },
+      "draft": "ef1255e6-1b77-4e89-aa0f-54f48ba2fa9a"
+    },
+    {
+      "id": "C5-real-transfer-setup",
+      "status": "PASS",
+      "elapsedMs": 251,
+      "reference": "TXN7071174602QKU2TF4VYE"
+    },
+    {
+      "id": "rule-C5",
+      "status": "PASS",
+      "elapsedMs": 91,
+      "response": {
+        "status": "WARNING",
+        "warningLevel": "YELLOW",
+        "reasons": [],
+        "correlationId": "d632b860-1764-438b-b5ae-9fd9f7c5622f",
+        "caseCode": "C5",
+        "questionCode": "RECENT_INCOMING_FORWARD"
+      },
+      "draft": "eed2ce69-28ab-4567-86fe-210a644c8847"
+    },
+    {
+      "id": "balance-exact-after-replay",
+      "status": "PASS",
+      "elapsedMs": 84,
+      "senderDelta": "-1100000.00",
+      "receiverDelta": "1100000.00"
+    },
+    {
+      "id": "staff-trace-persists",
+      "status": "PASS",
+      "elapsedMs": 162,
+      "count": 13
+    }
+  ]
+}

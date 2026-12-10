@@ -1,0 +1,14 @@
+{
+  "node": "v22.14.0",
+  "workingTree": true,
+  "results": [
+    {
+      "name": "targeted",
+      "command": "node node_modules/vitest/vitest.mjs run src/features/accounts/v1/V1CustomerDashboard.test.tsx src/features/transfers/v1/RecipientResolvePanel.test.tsx src/features/auth/v1/passcode.test.tsx src/features/audit/v1/AuditSearch.test.tsx --maxWorkers=1 --minWorkers=1",
+      "startedAt": "2026-12-04T18:44:49.350Z",
+      "finishedAt": "2026-12-04T18:46:06.696Z",
+      "exitCode": 1,
+      "error": null
+    }
+  ]
+}

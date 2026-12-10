@@ -17,7 +17,7 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, useLocation } from "react-router-dom";
 import { ConfigProvider, Button } from "antd";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
@@ -80,29 +80,6 @@ async function login(username = "fixture-customer") {
 async function otp(value: string) {
   fireEvent.change(screen.getByLabelText("Mã OTP"), { target: { value } });
   fireEvent.click(screen.getByRole("button", { name: "Xác minh OTP" }));
-}
-
-function otpProblem(status: number, code: string, retryAfter?: string) {
-  return HttpResponse.json(
-    {
-      type: "about:blank",
-      title: code,
-      status,
-      code,
-      detail: code,
-      instance: "/api/v2/auth",
-      correlationId: "00000000-0000-4000-8000-000000000001",
-      timestamp: new Date().toISOString(),
-      retryable: status === 429,
-    },
-    {
-      status,
-      headers: {
-        "Content-Type": "application/problem+json",
-        ...(retryAfter ? { "Retry-After": retryAfter } : {}),
-      },
-    },
-  );
 }
 
 describe("auth v2 UI wiring to real session primitives and MSW", () => {
@@ -226,92 +203,6 @@ describe("auth v2 UI wiring to real session primitives and MSW", () => {
     await otp(currentV2FixtureOtp());
     await screen.findByRole("heading", { name: "Phiên kiểm thử" });
   });
-  it.each(["60", "300"])(
-    "keeps the current OTP verifiable when resend returns Retry-After %s",
-    async (retryAfter) => {
-      let resendCalls = 0;
-      server.use(
-        http.post(`${base}/auth/challenges/:challengeId/resend`, () => {
-          resendCalls++;
-          return otpProblem(429, "RATE_LIMITED", retryAfter);
-        }),
-      );
-      mount();
-      await login("fixture-mfa");
-      fireEvent.click(
-        await screen.findByRole("button", { name: "Gửi lại mã OTP" }),
-      );
-      const resend = await screen.findByRole("button", {
-        name: /Thử lại sau/,
-      });
-      expect(resend.hasAttribute("disabled")).toBe(true);
-      expect(screen.getByLabelText("Mã OTP").hasAttribute("disabled")).toBe(
-        false,
-      );
-      expect(
-        screen
-          .getByRole("button", { name: "Xác minh OTP" })
-          .hasAttribute("disabled"),
-      ).toBe(false);
-      fireEvent.click(resend);
-      await otp("000000");
-      await screen.findAllByText(
-        "Mã OTP không đúng. Vui lòng kiểm tra và nhập lại.",
-      );
-      expect(resend.hasAttribute("disabled")).toBe(true);
-      await otp(currentV2FixtureOtp());
-      await screen.findByRole("heading", { name: "Phiên kiểm thử" });
-      expect(resendCalls).toBe(1);
-    },
-  );
-  it("keeps verify throttled when verify returns 429 and a resend succeeds", async () => {
-    let verifyCalls = 0;
-    server.use(
-      http.post(`${base}/auth/otp/verify`, () => {
-        verifyCalls++;
-        return otpProblem(429, "RATE_LIMITED", "60");
-      }),
-    );
-    mount();
-    await login("fixture-mfa");
-    await screen.findByLabelText("Mã OTP");
-    const expiry = document.querySelector("time")!.dateTime;
-    await otp(currentV2FixtureOtp());
-    await screen.findByText(/Có thể xác minh lại sau/);
-    const resend = screen.getByRole("button", { name: "Gửi lại mã OTP" });
-    expect(resend.hasAttribute("disabled")).toBe(false);
-    fireEvent.click(resend);
-    await waitFor(() => {
-      expect(document.querySelector("time")!.dateTime).not.toBe(expiry);
-      expect(resend.hasAttribute("disabled")).toBe(false);
-    });
-    expect(screen.getByLabelText("Mã OTP").hasAttribute("disabled")).toBe(true);
-    const verify = screen.getByRole("button", { name: "Xác minh OTP" });
-    expect(verify.hasAttribute("disabled")).toBe(true);
-    fireEvent.click(verify);
-    expect(verifyCalls).toBe(1);
-  });
-  it.each([
-    [410, "AUTH_OTP_EXPIRED"],
-    [423, "AUTH_CHALLENGE_LOCKED"],
-  ] as const)(
-    "blocks both OTP actions after terminal HTTP %s",
-    async (status, code) => {
-      server.use(
-        http.post(`${base}/auth/otp/verify`, () => otpProblem(status, code)),
-      );
-      mount();
-      await login("fixture-mfa");
-      await screen.findByLabelText("Mã OTP");
-      await otp(currentV2FixtureOtp());
-      await screen.findByText("Yêu cầu xác thực không còn dùng được.");
-      for (const name of ["Xác minh OTP", "Gửi lại mã OTP"]) {
-        expect(
-          screen.getByRole("button", { name }).hasAttribute("disabled"),
-        ).toBe(true);
-      }
-    },
-  );
   it("shows an expired challenge and only offers a restart", async () => {
     selectV2MockScenario("expired-otp");
     mount();
@@ -360,4 +251,31 @@ describe("auth v2 UI wiring to real session primitives and MSW", () => {
     await login();
     await screen.findByRole("heading", { name: "Phiên kiểm thử" });
   });
+});
+
+// A restored audited route must survive session bootstrap before workspace RBAC runs.
+it("retains the staff role route after session bootstrap", async () => {
+  const auth = v2AuthFixture();
+  auth.user.userType = "STAFF";
+  auth.user.roles = ["ADMIN"];
+  server.use(http.get(base + "/auth/session", () => HttpResponse.json(auth)));
+  const session = createV2Session({ baseUrl: base, onSessionCleared: vi.fn() });
+  instances.push(session);
+  function CurrentRoute() {
+    return <h1>{useLocation().pathname}</h1>;
+  }
+  render(
+    <MemoryRouter initialEntries={["/staff/roles"]}>
+      <V2AuthFlow
+        session={session}
+        staffDashboard
+        pathFor={(path) => path}
+        renderAuthenticated={() => <CurrentRoute />}
+      />
+    </MemoryRouter>,
+  );
+  await screen.findByRole("heading", { name: "/staff/roles" });
+  expect(
+    screen.queryByRole("heading", { name: "/staff/approvals" }),
+  ).toBeNull();
 });

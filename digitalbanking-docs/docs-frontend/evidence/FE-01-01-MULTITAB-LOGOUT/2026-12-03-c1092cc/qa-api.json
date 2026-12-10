@@ -1,0 +1,98 @@
+{
+  "time": "2026-12-02T17:29:07.148Z",
+  "level": "Real API and two FE controllers; shared cookie jar and emulated lock/signal; not browser E2E",
+  "base": "http://127.0.0.1:18090/api/v1",
+  "actor": "qa-sender (synthetic)",
+  "passed": true,
+  "checks": [
+    "Baseline reproduced: stale CSRF POST 403; session remains 200",
+    "Fixed stale controller: fresh GET -> POST 204, both cleared, server GET 401",
+    "Concurrent bootstrap serialized; duplicate logout one POST 204; both cleared; server 401"
+  ],
+  "steps": [
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 202,
+      "correlationId": "31e0727f-f4dd-4e38-b978-27e8ccd842ec"
+    },
+    {
+      "path": "/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "correlationId": "866500ee-89e7-44dd-8d60-bd52f474bda2"
+    },
+    {
+      "path": "/auth/session",
+      "method": "GET",
+      "status": 200,
+      "correlationId": "b2a4b1ff-1f4e-412a-ad77-203588ef14da"
+    },
+    {
+      "path": "/auth/logout",
+      "method": "POST",
+      "status": 403,
+      "correlationId": "dd56331f-c9cc-4388-b745-074a3fd0bc3e"
+    },
+    {
+      "path": "/auth/session",
+      "method": "GET",
+      "status": 200,
+      "correlationId": "81e88d23-ba69-4b80-81ed-61c6d7098e4a"
+    },
+    {
+      "path": "/auth/session",
+      "method": "GET",
+      "status": 200,
+      "correlationId": "eaa3a8cc-4afe-4e69-a9bc-315f5f392b04"
+    },
+    {
+      "path": "/auth/logout",
+      "method": "POST",
+      "status": 204,
+      "correlationId": "2e0f9490-5e97-4c70-a662-bddb22a9b132"
+    },
+    {
+      "path": "/auth/session",
+      "method": "GET",
+      "status": 401,
+      "correlationId": "38851927-847a-4573-aa89-26d5e083a149"
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 202,
+      "correlationId": "14ec02ed-a243-4190-a96c-649233a6bf05"
+    },
+    {
+      "path": "/auth/otp/verify",
+      "method": "POST",
+      "status": 200,
+      "correlationId": "4fc90955-823e-44d2-b78b-3dfca1441fec"
+    },
+    {
+      "path": "/auth/session",
+      "method": "GET",
+      "status": 200,
+      "correlationId": "6d608f3f-7350-419c-80d5-78dc02d2f2d4"
+    },
+    {
+      "path": "/auth/session",
+      "method": "GET",
+      "status": 200,
+      "correlationId": "761dc697-1f78-46a6-8956-cc2a6dd1172b"
+    },
+    {
+      "path": "/auth/logout",
+      "method": "POST",
+      "status": 204,
+      "correlationId": "5eda7556-c3f4-42e1-86aa-45ca111c6659"
+    },
+    {
+      "path": "/auth/session",
+      "method": "GET",
+      "status": 401,
+      "correlationId": "93541a9f-8959-4875-803f-950e507b28a0"
+    }
+  ]
+}

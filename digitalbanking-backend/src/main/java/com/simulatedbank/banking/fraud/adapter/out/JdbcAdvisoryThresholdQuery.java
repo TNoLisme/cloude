@@ -51,7 +51,7 @@ public class JdbcAdvisoryThresholdQuery implements AdvisoryThresholdQuery {
     public OptionalDouble activeThreshold(String configCode, Instant at) {
         if (configCode == null || configCode.isBlank() || at == null) return OptionalDouble.empty();
         var rows = configurations.findActive(configCode, at);
-        if (rows.isEmpty()) return OptionalDouble.empty();
+        if (rows.size() != 1) return OptionalDouble.empty();
         return toScore(rows.get(0));
     }
 
@@ -59,11 +59,26 @@ public class JdbcAdvisoryThresholdQuery implements AdvisoryThresholdQuery {
     public java.util.Optional<ClassifierConfig> activeClassifierConfig(String configCode, Instant at) {
         if (configCode == null || configCode.isBlank() || at == null) return java.util.Optional.empty();
         var rows = configurations.findActive(configCode, at);
-        if (rows.isEmpty()) return java.util.Optional.empty();
+        if (rows.size() != 1) return java.util.Optional.empty();
         var row = rows.get(0);
         var score = toScore(row);
         if (score.isEmpty()) return java.util.Optional.empty();
         return java.util.Optional.of(new ClassifierConfig(row.getVersion(), score.getAsDouble()));
+    }
+
+    @Override
+    public java.util.Optional<DualClassifierConfig> activeDualClassifierConfig(String configCode, Instant at) {
+        if (configCode == null || configCode.isBlank() || at == null) return java.util.Optional.empty();
+        var rows = configurations.findActive(configCode, at);
+        if (rows.size() != 1) return java.util.Optional.empty();
+        var row = rows.get(0);
+        var yellow = toScore(row.getScoreThreshold());
+        var red = toScore(row.getRedScoreThreshold());
+        if (yellow.isEmpty() || red.isEmpty() || yellow.getAsDouble() >= red.getAsDouble()) {
+            return java.util.Optional.empty();
+        }
+        return java.util.Optional.of(
+                new DualClassifierConfig(row.getVersion(), yellow.getAsDouble(), red.getAsDouble()));
     }
 
     /** Convenience for callers that only know "now". */
@@ -72,7 +87,10 @@ public class JdbcAdvisoryThresholdQuery implements AdvisoryThresholdQuery {
     }
 
     private static OptionalDouble toScore(AdvisoryConfigEntity row) {
-        var value = row.getScoreThreshold();
+        return toScore(row.getScoreThreshold());
+    }
+
+    private static OptionalDouble toScore(java.math.BigDecimal value) {
         if (value == null) return OptionalDouble.empty();
         double score = value.doubleValue();
         if (!Double.isFinite(score) || score < 0 || score > 1) return OptionalDouble.empty();

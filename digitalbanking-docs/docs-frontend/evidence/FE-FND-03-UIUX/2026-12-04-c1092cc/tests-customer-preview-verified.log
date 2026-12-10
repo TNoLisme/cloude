@@ -1,0 +1,15 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/mocks/CustomerPreview.test.tsx (9 tests) 17497ms
+   ✓ shows customer account, detail and masked profile through the v2 mock  3043ms
+   ✓ shows explicit forbidden and missing fixture outcomes  3250ms
+   ✓ opens customer history and a masked transaction detail without transfer actions  9175ms
+   ✓ keeps a contract status filter and shows a safe missing detail  413ms
+   ✓ shows customer limits, nullable empty state and service error from the mock  746ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  16:09:47
+   Duration  30.68s (transform 625ms, setup 0ms, collect 11.39s, tests 17.50s, environment 1.19s, prepare 188ms)
+

@@ -56,6 +56,10 @@ Sidebar rộng/flex-basis 224 px, navy, trắng, padding 28px 16px 20px, sticky 
 
 Topbar chứa breadcrumb Digital Banking/Nhân viên, Simulation, Avatar dùng chữ đầu displayName nền #EAF2FC/chữ #2868B2, tên 12 px, vai trò 10 px, nút workspace Swap và logout có title/aria-label. Logout loading theo ending.
 
+### Staff v1 trên viewport nhỏ
+
+Từ M7, `V1StaffWorkspace` dùng biến thể `.staffV1` của `AppLayout.module.css`. Đến 767 px, sidebar chuyển lên trước nội dung và các link xuống dòng theo chiều rộng. Thanh phiên cho tên người dùng và nút đăng xuất xuống dòng khi cần. Mã và tên sự kiện dài trong nội dung có thể ngắt dòng. [Kiểm chứng Chrome M7](../../evidence/FE-REL-V1-M7/2026-11-29-c1092cc/run-01.md).
+
 ## 4. Navigation state
 
 Nav dọc gap 7. Item padding 13×14, radius 8, min-height 46, gap 12, font 13, icon 18, text #CAD8E6. Hover nền #204868/trắng. Active nền #2868B2/trắng, inset shadow 3px #84B7F1.
@@ -115,3 +119,23 @@ Theo yêu cầu người phụ trách FE trong chat 18/11, trang chủ mock dùn
 ## FE-04-01-MOCK — demo customer ngày 19/11/2026
 
 Theo yêu cầu người phụ trách FE ngày 18/11 và tiếp tục ngày 19/11, đã dựng demo CUSTOMER đọc danh sách `/transactions` và chi tiết `/transactions/{reference}` theo v2 FE/mock: status/account/direction/from-to/min-max/page20, masked counterparty, Money string, loading/empty/error và 403/404. `sort` dùng mặc định server theo chốt trong chat ngày 18/11: “Dùng thứ tự mặc định, chờ BE (đề xuất)”; whitelist sort của endpoint vẫn cần BE xác nhận trước bộ chọn. Không triển khai staff scope, transfer mutation/recovery hoặc kết luận quyền BE từ fixture. UI demo còn sửa sau, không ghi duyệt UI. Kết quả và giới hạn tại [[digitalbanking-docs/docs-frontend/evidence/FE-04-01-MOCK/2026-11-18-b9ba604/run-01.md]].
+
+### P1 — Staff tra cứu / 03/12/2026
+
+Shell v1 thêm menu Tra cứu tài khoản (`/staff/accounts`) và Tra soát giao dịch (`/staff/transactions`). Menu và direct URL theo cùng policy staff; hai menu hiện với Operations/Admin/Auditor, ẩn khi CUSTOMER hoặc mixed CUSTOMER role. AuthFlow allowlist có route list/detail mới chỉ khi host v1 (pathFor identity). Layout sidebar/topbar dùng style hiện hành; các form wrap trên mobile. [Phiếu chạy](../../evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/run-01.md).
+
+## FE-FND-03-UIUX — 04/12/2026
+
+V1CustomerDashboard dùng Link thay button điều hướng, aria-current và active cho transfer/recovery; V1StaffWorkspace dùng NavLink/style nav hiện hành, active cho cả route detail. Có skip link tới #customer-main/#staff-main (main tabIndex=-1). Staff link dùng #cad8e6 trên navy #173b5e, hover trắng/#204868, active trắng/#2868b2, focus trắng. Customer <=767 có menu hai cột đầy đủ phía trên nội dung, bỏ hai nút Trang chủ/Hồ sơ lặp trong main; staff mobile link wrap theo hàng. Không đổi capability hoặc allowlist route. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+V1 customer/staff dùng lớp banking-shell trong BankingAppearance: sidebar trắng240px, nav active xanh nhạt, header80px, main48px desktop. Customer mobile có Menu mở đủ route được phép +4link nhanh cố định có padding nội dung tránh che. Staff mobile links wrap. Security có SecurityWorkspaceShell với capability hiện hành. Không thay route policy hoặc login layout. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].
+
+
+## FE-STAFF-UI-REFINE — 10/12/2026
+
+Theo yêu cầu người dùng trong chat10/12, staff dùng nền xanh xám, header card xanh nhạt, viền/shadow nhẹ, icon outline cạnh tiêu đề và nhãn; khoảng cách body18px, panel24px, input nền nhạt, ID dài wrap. CSS `src/shared/ui/staff-appearance.css` scoped `.staff-workspace` dùng chung cho workspace v1 và các preview staff sẵn có. `Panel.icon` là tùy chọn trang trí, giữ heading/text/label. Maker–checker grid min440px, gap24px, field gap8px; màn hẹp tự về một cột. Button có trạng thái hover/focus/disabled/loading, chữ được wrap, hỗ trợ reduced motion. Nút đăng xuất v1 staff/customer có icon và nền đỏ nhạt. Modal vận hành dùng `.staff-maintenance` riêng để áp style qua portal, tab teal nhạt, label trên input, primary action rõ ràng. Tham khảo pattern button của [shadcn/ui](https://github.com/shadcn-ui/ui) và [tài liệu button](https://ui.shadcn.com/docs/components/button), triển khai bằng Ant Design hiện có, không thêm dependency.
+
+Phạm vi chỉ trình bày; quyền, masking, API/payload, validation, dữ liệu và quy trình approval giữ nguyên. Chờ người dùng review UI; kết quả và giới hạn tại [phiếu chạy](../../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md).

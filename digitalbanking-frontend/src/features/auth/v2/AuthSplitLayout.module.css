@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 100dvh;
-  background: #fff;
+  background: var(--color-surface);
 }
 .artwork {
   position: relative;
@@ -28,7 +28,7 @@
   position: absolute;
   top: clamp(40px, 7vh, 80px);
   left: 9%;
-  color: #173b5e;
+  color: var(--color-heading);
   font-size: clamp(16px, 1.5vw, 25px);
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -39,6 +39,19 @@
   flex-direction: column;
   padding: 64px clamp(32px, 5vw, 96px) 24px;
 }
+.panel:has([data-auth-challenge]) {
+  position: relative;
+  padding-top: 76px;
+  background: #f6f9fc;
+}
+.panel [data-auth-countdown] {
+  position: absolute;
+  top: clamp(16px, 3.6vh, 36px);
+  right: clamp(24px, 4vw, 56px);
+}
+.panel:has([data-auth-challenge]) .content > :global(.brand) {
+  margin-bottom: 22px;
+}
 .content {
   width: 100%;
   max-width: 500px;
@@ -46,12 +59,12 @@
   padding: 36px 0;
 }
 .content :global(.brand) {
-  margin-bottom: 32px;
+  margin-bottom: var(--space-8);
 }
 .content :global(.brand-mark) {
   width: 56px;
   height: 56px;
-  border-radius: 14px;
+  border-radius: var(--radius-panel);
   font-size: 24px;
 }
 .content :global(.brand strong) {
@@ -63,17 +76,17 @@
 }
 .content h1 {
   font-size: clamp(30px, 2.6vw, 42px);
-  color: #173b5e;
+  color: var(--color-heading);
   margin-bottom: 28px;
 }
 .content :global(.login-welcome) {
   font-size: clamp(18px, 1.6vw, 27px);
   line-height: 1.5;
-  color: #223449;
+  color: var(--color-text);
   margin-bottom: 2px;
 }
 .content :global(.ant-form-item) {
-  margin-bottom: 24px;
+  margin-bottom: var(--space-6);
 }
 .content :global(.ant-form-item-row) {
   flex-direction: column;
@@ -93,7 +106,7 @@
 .content :global(.ant-input),
 .content :global(.ant-input-affix-wrapper) {
   min-height: 56px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background-color: #f8fafc;
 }
 .content :global(.ant-input-affix-wrapper .ant-input) {
@@ -104,18 +117,18 @@
 }
 .content :global(.ant-btn-primary) {
   height: 52px;
-  margin-top: 4px;
+  margin-top: var(--space-1);
   font-size: 16px;
   font-weight: 600;
 }
 .content :global(.auth-bottom) {
   font-size: 12px;
-  margin-top: 24px;
+  margin-top: var(--space-6);
   padding-top: 18px;
 }
 .footer {
   text-align: center;
-  padding-top: 24px;
+  padding-top: var(--space-6);
 }
 .footer :global(.simulation) {
   border: 0;
@@ -129,7 +142,7 @@
   z-index: 20;
   max-width: min(520px, calc(100vw - 32px));
   border: 1px solid #e8cc87;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: #fff8e7;
   box-shadow: 0 4px 20px #173b5e12;
   color: #523b12;
@@ -183,6 +196,6 @@
     margin-bottom: 36px;
   }
   .footer {
-    padding-top: 20px;
+    padding-top: var(--space-5);
   }
 }

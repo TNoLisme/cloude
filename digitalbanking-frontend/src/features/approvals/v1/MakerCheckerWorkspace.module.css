@@ -1,0 +1,39 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.grid > * {
+  min-width: 0;
+}
+.form {
+  display: grid;
+  gap: 20px;
+  max-width: 600px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 600;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block: 14px;
+}
+.actions > :global(.ant-select) {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.actions > :global(.ant-btn) {
+  flex: 0 1 auto;
+}
+.review {
+  overflow-wrap: anywhere;
+}
+.code {
+  max-width: 260px;
+}

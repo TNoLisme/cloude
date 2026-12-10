@@ -1,0 +1,3202 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx (6 tests | 3 failed) 67293ms
+   × reviews and submits the integrated M5 form once and shows an authoritative receipt 20257ms
+     → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  2098ms
+   × opens approved M3 history and limits screens through v1 reads 13282ms
+     → Unable to find an accessible element with the role "button" and name "Hạn mức"
+
+Here are the accessible roles:
+
+  link:
+
+  Name "Bỏ qua điều hướng":
+  [36m<a[39m
+    [33mclass[39m=[32m"skip-link"[39m
+    [33mhref[39m=[32m"#customer-main"[39m
+  [36m/>[39m
+
+  Name "Chuyển tiền":
+  [36m<a[39m
+    [33mclass[39m=[32m"_navItem_a8419b "[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/customer/transfers/new"[39m
+  [36m/>[39m
+
+  Name "Trang chủ":
+  [36m<a[39m
+    [33mclass[39m=[32m"_navItem_a8419b "[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/customer"[39m
+  [36m/>[39m
+
+  Name "Thông tin tài khoản":
+  [36m<a[39m
+    [33mclass[39m=[32m"_navItem_a8419b "[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/customer"[39m
+  [36m/>[39m
+
+  Name "Hồ sơ của tôi":
+  [36m<a[39m
+    [33mclass[39m=[32m"_navItem_a8419b "[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/customer/profile"[39m
+  [36m/>[39m
+
+  Name "Lịch sử giao dịch":
+  [36m<a[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mclass[39m=[32m"_navItem_a8419b _active_a8419b"[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/customer/history"[39m
+  [36m/>[39m
+
+  Name "Hạn mức":
+  [36m<a[39m
+    [33mclass[39m=[32m"_navItem_a8419b "[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/customer/limits"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  complementary:
+
+  Name "":
+  [36m<aside[39m
+    [33mclass[39m=[32m"_sidebar_15b275 _sidebar_a8419b"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Điều hướng khách hàng":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"Điều hướng khách hàng"[39m
+    [33mclass[39m=[32m"_nav_a8419b"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"_topbar_15b275 _topbar_a8419b"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Đăng xuất":
+  [36m<button[39m
+    [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Trang chủ":
+  [36m<button[39m
+    [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Hồ sơ":
+  [36m<button[39m
+    [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Lọc":
+  [36m<button[39m
+    [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Nguyễn Thị B **** **** 4821 · 10:00 13/11/26 125.000,00 ₫ Tiền ra · Hoàn tất":
+  [36m<button[39m
+    [33mclass[39m=[32m"_item_caf267"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Trần Văn C **** **** 1672 · 10:00 13/11/26 900.000,00 ₫ Tiền vào · Đang xử lý":
+  [36m<button[39m
+    [33mclass[39m=[32m"_item_caf267"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Trang trước":
+  [36m<button[39m
+    [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Trang sau":
+  [36m<button[39m
+    [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"_main_15b275 _main_a8419b"[39m
+    [33mid[39m=[32m"customer-main"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Lịch sử giao dịch":
+  [36m<h1[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  Name "Giao dịch của tôi":
+  [36m<h2[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"muted small"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Trạng thái":
+  [36m<input[39m
+    [33maria-autocomplete[39m=[32m"list"[39m
+    [33maria-controls[39m=[32m"history-status_list"[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"listbox"[39m
+    [33maria-label[39m=[32m"Trạng thái"[39m
+    [33maria-owns[39m=[32m"history-status_list"[39m
+    [33mautocomplete[39m=[32m"off"[39m
+    [33mclass[39m=[32m"ant-select-selection-search-input"[39m
+    [33mid[39m=[32m"history-status"[39m
+    [33mreadonly[39m=[32m""[39m
+    [33mrole[39m=[32m"combobox"[39m
+    [33mstyle[39m=[32m"opacity: 0;"[39m
+    [33mtype[39m=[32m"search"[39m
+    [33munselectable[39m=[32m"on"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Tài khoản":
+  [36m<select[39m
+    [33mid[39m=[32m"history-account"[39m
+  [36m/>[39m
+
+  Name "Chiều giao dịch":
+  [36m<select[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mid[39m=[32m"history-direction"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "Tất cả":
+  [36m<option[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "**** **** 3001":
+  [36m<option[39m
+    [33mvalue[39m=[32m"3001"[39m
+  [36m/>[39m
+
+  Name "Tất cả":
+  [36m<option[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Tiền ra":
+  [36m<option[39m
+    [33mvalue[39m=[32m"DEBIT"[39m
+  [36m/>[39m
+
+  Name "Tiền vào":
+  [36m<option[39m
+    [33mvalue[39m=[32m"CREDIT"[39m
+  [36m/>[39m
+
+  Name "Nội bộ":
+  [36m<option[39m
+    [33mvalue[39m=[32m"INTERNAL"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Số tiền tối thiểu":
+  [36m<input[39m
+    [33mid[39m=[32m"history-min"[39m
+    [33minputmode[39m=[32m"decimal"[39m
+    [33mplaceholder[39m=[32m"0.00"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Số tiền tối đa":
+  [36m<input[39m
+    [33mid[39m=[32m"history-max"[39m
+    [33minputmode[39m=[32m"decimal"[39m
+    [33mplaceholder[39m=[32m"0.00"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_15b275 _customer_15b275 _shell_a8419b _v1_a8419b"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#customer-main"[39m
+      [36m>[39m
+        [0mBỏ qua điều hướng[0m
+      [36m</a>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"_sidebar_15b275 _sidebar_a8419b"[39m
+      [36m>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Điều hướng khách hàng"[39m
+          [33mclass[39m=[32m"_nav_a8419b"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/transfers/new"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3crect%20x='2.5'%20y='5'%20width='19'%20height='14'%20rx='2'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M2.5%2010h19M6%2015h4'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mChuyển tiền[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m3%2010%209-7%209%207v10a1%201%200%200%201-1%201h-5v-7H9v7H4a1%201%200%200%201-1-1V10Z'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mTrang chủ[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3crect%20x='2.5'%20y='5'%20width='19'%20height='14'%20rx='2'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M2.5%2010h19M6%2015h4'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mThông tin tài khoản[0m
+            [36m</span>[39m
+            [0m [0m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  _chevron_a8419b"[39m
+              [33mstyle[39m=[32m"--icon-size: 16px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m9%205%207%207-7%207'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/profile"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3ccircle%20cx='12'%20cy='8'%20r='3.5'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M4.5%2020a7.5%207.5%200%200%201%2015%200'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mHồ sơ của tôi[0m
+            [36m</span>[39m
+            [0m [0m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  _chevron_a8419b"[39m
+              [33mstyle[39m=[32m"--icon-size: 16px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m9%205%207%207-7%207'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"_navItem_a8419b _active_a8419b"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/history"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='M3%2011a9%209%200%201%201%202.5%207M3%204v7h7'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20d='M12%207v5l3.5%202'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mLịch sử giao dịch[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/limits"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='currentColor'%20stroke-width='1.8'%20stroke-lineca...
+   × reads masked v1 accounts, opens detail without inventing owner name, and reads profile 21293ms
+     → Unable to find an accessible element with the role "button" and name "Hồ sơ của tôi"
+
+Here are the accessible roles:
+
+  link:
+
+  Name "Bỏ qua điều hướng":
+  [36m<a[39m
+    [33mclass[39m=[32m"skip-link"[39m
+    [33mhref[39m=[32m"#customer-main"[39m
+  [36m/>[39m
+
+  Name "Chuyển tiền":
+  [36m<a[39m
+    [33mclass[39m=[32m"_navItem_a8419b "[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/customer/transfers/new"[39m
+  [36m/>[39m
+
+  Name "Trang chủ":
+  [36m<a[39m
+    [33mclass[39m=[32m"_navItem_a8419b "[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/customer"[39m
+  [36m/>[39m
+
+  Name "Thông tin tài khoản":
+  [36m<a[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mclass[39m=[32m"_navItem_a8419b _active_a8419b"[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/customer/accounts/3001"[39m
+  [36m/>[39m
+
+  Name "Hồ sơ của tôi":
+  [36m<a[39m
+    [33mclass[39m=[32m"_navItem_a8419b "[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/customer/profile"[39m
+  [36m/>[39m
+
+  Name "Lịch sử giao dịch":
+  [36m<a[39m
+    [33mclass[39m=[32m"_navItem_a8419b "[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/customer/history"[39m
+  [36m/>[39m
+
+  Name "Hạn mức":
+  [36m<a[39m
+    [33mclass[39m=[32m"_navItem_a8419b "[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/customer/limits"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  complementary:
+
+  Name "":
+  [36m<aside[39m
+    [33mclass[39m=[32m"_sidebar_15b275 _sidebar_a8419b"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Điều hướng khách hàng":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"Điều hướng khách hàng"[39m
+    [33mclass[39m=[32m"_nav_a8419b"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"_topbar_15b275 _topbar_a8419b"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Đăng xuất":
+  [36m<button[39m
+    [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Trang chủ":
+  [36m<button[39m
+    [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Hồ sơ":
+  [36m<button[39m
+    [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Quay lại danh sách":
+  [36m<button[39m
+    [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"_main_15b275 _main_a8419b"[39m
+    [33mid[39m=[32m"customer-main"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Chi tiết tài khoản":
+  [36m<h1[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  Name "Tài khoản VND":
+  [36m<h2[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"balance-value"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  table:
+
+  Name "":
+  [36m<table />[39m
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  [36m<tbody />[39m
+
+  --------------------------------------------------
+  row:
+
+  Name "Mã khách hàng 2001":
+  [36m<tr[39m
+    [33mclass[39m=[32m"ant-descriptions-row"[39m
+  [36m/>[39m
+
+  Name "Số tài khoản **** **** 3001":
+  [36m<tr[39m
+    [33mclass[39m=[32m"ant-descriptions-row"[39m
+  [36m/>[39m
+
+  Name "Loại tiền VND":
+  [36m<tr[39m
+    [33mclass[39m=[32m"ant-descriptions-row"[39m
+  [36m/>[39m
+
+  Name "Trạng thái Đang hoạt động":
+  [36m<tr[39m
+    [33mclass[39m=[32m"ant-descriptions-row"[39m
+  [36m/>[39m
+
+  Name "Ngày mở 10:00 13/11/26":
+  [36m<tr[39m
+    [33mclass[39m=[32m"ant-descriptions-row"[39m
+  [36m/>[39m
+
+  Name "Cập nhật 10:00 13/11/26":
+  [36m<tr[39m
+    [33mclass[39m=[32m"ant-descriptions-row"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  cell:
+
+  Name "Mã khách hàng 2001":
+  [36m<td[39m
+    [33mclass[39m=[32m"ant-descriptions-item"[39m
+    [33mcolspan[39m=[32m"1"[39m
+  [36m/>[39m
+
+  Name "Số tài khoản **** **** 3001":
+  [36m<td[39m
+    [33mclass[39m=[32m"ant-descriptions-item"[39m
+    [33mcolspan[39m=[32m"1"[39m
+  [36m/>[39m
+
+  Name "Loại tiền VND":
+  [36m<td[39m
+    [33mclass[39m=[32m"ant-descriptions-item"[39m
+    [33mcolspan[39m=[32m"1"[39m
+  [36m/>[39m
+
+  Name "Trạng thái Đang hoạt động":
+  [36m<td[39m
+    [33mclass[39m=[32m"ant-descriptions-item"[39m
+    [33mcolspan[39m=[32m"1"[39m
+  [36m/>[39m
+
+  Name "Ngày mở 10:00 13/11/26":
+  [36m<td[39m
+    [33mclass[39m=[32m"ant-descriptions-item"[39m
+    [33mcolspan[39m=[32m"1"[39m
+  [36m/>[39m
+
+  Name "Cập nhật 10:00 13/11/26":
+  [36m<td[39m
+    [33mclass[39m=[32m"ant-descriptions-item"[39m
+    [33mcolspan[39m=[32m"1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_15b275 _customer_15b275 _shell_a8419b _v1_a8419b"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#customer-main"[39m
+      [36m>[39m
+        [0mBỏ qua điều hướng[0m
+      [36m</a>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"_sidebar_15b275 _sidebar_a8419b"[39m
+      [36m>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Điều hướng khách hàng"[39m
+          [33mclass[39m=[32m"_nav_a8419b"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/transfers/new"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3crect%20x='2.5'%20y='5'%20width='19'%20height='14'%20rx='2'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M2.5%2010h19M6%2015h4'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mChuyển tiền[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m3%2010%209-7%209%207v10a1%201%200%200%201-1%201h-5v-7H9v7H4a1%201%200%200%201-1-1V10Z'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mTrang chủ[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"_navItem_a8419b _active_a8419b"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/accounts/3001"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3crect%20x='2.5'%20y='5'%20width='19'%20height='14'%20rx='2'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M2.5%2010h19M6%2015h4'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mThông tin tài khoản[0m
+            [36m</span>[39m
+            [0m [0m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  _chevron_a8419b"[39m
+              [33mstyle[39m=[32m"--icon-size: 16px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m9%205%207%207-7%207'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/profile"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3ccircle%20cx='12'%20cy='8'%20r='3.5'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M4.5%2020a7.5%207.5%200%200%201%2015%200'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mHồ sơ của tôi[0m
+            [36m</span>[39m
+            [0m [0m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  _chevron_a8419b"[39m
+              [33mstyle[39m=[32m"--icon-size: 16px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m9%205%207%207-7%207'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/history"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='M3%2011a9%209%200%201%201%202.5%207M3%204v7h7'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20d='M12%207v5l3.5%202'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"[39m
+            [36m/>[39m
+            [0m [0m
+            [36m<span>[39m
+              [0mLịch sử giao dịch[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_navItem_a8419b "[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/customer/limits"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_828177  "[39m
+              [33mstyle[39m=[32m"--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='currentColor'%20stroke-width='1.8'%2...
+   ✓ does not show another account when v1 rejects a direct URL 120ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  10240ms
+stderr | src/features/auth/v1/passcode.test.tsx > enrolls through a fresh OTP, validates confirmation, sends CSRF and clears secret fields
+In HTML, <div> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  ...
+    <MotionWrapper>
+      <MotionProvider motion={false}>
+        <PropWarning>
+        <MemoryRouter>
+          <Router basename={undefined} location={{pathname:"/", ...}} navigationType="POP" navigator={{index:0, ...}}>
+            <PasscodeSettings session={{client:{...}, ...}} back="/customer" reauth={function spy}>
+              <main className="_page_9a9d93">
+                <LinkWithRef>
+                <Heading>
+>               <p role="status">
+                  <Spin>
+>                   <div
+>                     style={{}}
+>                     className="ant-spin ant-spin-spinning css-dev-only-do-not-override-wnmc19"
+>                     aria-live="polite"
+>                     aria-busy={true}
+>                   >
+                  ...
+                ...
+
+<p> cannot contain a nested <div>.
+See this log for the ancestor stack trace.
+
+ ✓ src/features/auth/v1/passcode.test.tsx (5 tests) 10497ms
+   ✓ logs in with a registered device context and preserves leading zeros without storing a credential  3391ms
+   ✓ does not offer passcode on an unregistered browser  585ms
+   ✓ enrolls through a fresh OTP, validates confirmation, sends CSRF and clears secret fields  4775ms
+   ✓ requires a password/OTP session before lifecycle actions  1735ms
+ ❯ src/features/staff/v1/V1StaffWorkspace.test.tsx (24 tests | 1 failed) 143022ms
+   ✓ blocks an auditor's direct approval URL without requesting approval data  1080ms
+   ✓ reads approval metadata for APPLIED without inferring applied or sending writes  389ms
+   ✓ reads approval metadata for PENDING without inferring applied or sending writes 188ms
+   ✓ reads approval metadata for APPROVED without inferring applied or sending writes 207ms
+   ✓ reads approval metadata for REJECTED without inferring applied or sending writes 184ms
+   ✓ reads approval metadata for CANCELLED without inferring applied or sending writes 155ms
+   ✓ removes cached approval metadata when refresh loses authorization  584ms
+   ✓ opens the real-session maker-checker route without preview fixtures  3295ms
+   ✓ blocks Auditor direct maker-checker route without requesting data  402ms
+   ✓ keeps fraud review read-only for ADMIN  4334ms
+   ✓ keeps fraud review read-only for AUDITOR  6731ms
+   × sends one v1 POST for ALLOW and displays ALLOWED 2330ms
+     → Unable to find role="button" and name "#91"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_15b275 _staffV1_15b275"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#staff-main"[39m
+      [36m>[39m
+        [0mBỏ qua điều hướng[0m
+      [36m</a>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"_sidebar_15b275"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"brand"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-mark"[39m
+          [36m>[39m
+            [0mDB[0m
+          [36m</span>[39m
+          [36m<span>[39m
+            [36m<strong>[39m
+              [0mDigital Banking[0m
+            [36m</strong>[39m
+            [36m<small>[39m
+              [0mSIMULATOR[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Điều hướng staff"[39m
+          [33mclass[39m=[32m"_nav_15b275"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/customers"[39m
+            [36m>[39m
+              [0mKhách hàng / tài khoản[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/accounts"[39m
+            [36m>[39m
+              [0mTra cứu tài khoản[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/transactions"[39m
+            [36m>[39m
+              [0mTra soát giao dịch[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/approvals"[39m
+            [36m>[39m
+              [0mYêu cầu phê duyệt[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/maker-checker"[39m
+            [36m>[39m
+              [0mTạo và duyệt thay đổi[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/risk"[39m
+            [36m>[39m
+              [0mCờ rủi ro[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/audit"[39m
+            [36m>[39m
+              [0mNhật ký kiểm toán[0m
+            [36m</a>[39m
+          [36m</p>[39m
+        [36m</nav>[39m
+      [36m</aside>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_workspace_15b275"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"_topbar_15b275"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"brand"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0mDB[0m
+            [36m</span>[39m
+            [36m<span>[39m
+              [36m<strong>[39m
+                [0mDigital Banking[0m
+              [36m</strong>[39m
+              [36m<small>[39m
+                [0mSIMULATOR[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<span>[39m
+            [0mQA Auditor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mĐăng xuất[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<main[39m
+          [33mclass[39m=[32m"_main_15b275"[39m
+          [33mid[39m=[32m"staff-main"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"page-heading"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<h1[39m
+                [33mtabindex[39m=[32m"-1"[39m
+              [36m>[39m
+                [0mCờ rủi ro[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mXem các cờ rủi ro và kết quả thẩm định.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-head"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-card-head-wrapper"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-card-head-title"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<h2[39m
+                      [33mtabindex[39m=[32m"-1"[39m
+                    [36m>[39m
+                      [0mBộ lọc[0m
+                    [36m</h2>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-body"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Trạng thái cờ"[39m
+                [33mclass[39m=[32m"ant-select ant-select-outlined css-dev-only-do-not-override-1vjf2v5 ant-select-single ant-select-show-arrow"[39m
+                [33mstyle[39m=[32m"width: 200px;"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-select-selector"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ant-select-selection-wrap"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ant-select-selection-search"[39m
+                    [36m>[39m
+                      [36m<input[39m
+                        [33maria-autocomplete[39m=[32m"list"[39m
+                        [33maria-controls[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                        [33maria-expanded[39m=[32m"false"[39m
+                        [33maria-haspopup[39m=[32m"listbox"[39m
+                        [33maria-label[39m=[32m"Trạng thái cờ"[39m
+                        [33maria-owns[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                        [33mautocomplete[39m=[32m"off"[39m
+                        [33mclass[39m=[32m"ant-select-selection-search-input"[39m
+                        [33mid[39m=[32m"rc_select_TEST_OR_SSR"[39m
+                        [33mreadonly[39m=[32m""[39m
+                        [33mrole[39m=[32m"combobox"[39m
+                        [33mstyle[39m=[32m"opacity: 0;"[39m
+                        [33mtype[39m=[32m"search"[39m
+                        [33munselectable[39m=[32m"on"[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m/>[39m
+                    [36m</span>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ant-select-selection-item"[39m
+                      [33mtitle[39m=[32m"Tất cả"[39m
+                    [36m>[39m
+                      [0mTất cả[0m
+                    [36m</span>[39m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ant-select-arrow"[39m
+                  [33mstyle[39m=[32m"user-select: none;"[39m
+                  [33munselectable[39m=[32m"on"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-label[39m=[32m"down"[39m
+                    [33mclass[39m=[32m"anticon anticon-down ant-select-suffix"[39m
+                    [33mrole[39m=[32m"img"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mdata-icon[39m=[32m"down"[39m
+                      [33mfill[39m=[32m"currentColor"[39m
+                      [33mfocusable[39m=[32m"false"[39m
+                      [33mheight[39m=[32m"1em"[39m
+                      [33mviewBox[39m=[32m"64 64 896 896"[39m
+                      [33mwidth[39m=[32m"1em"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</span>[39m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Mức độ"[39m
+                [33mclass[39m=[32m"ant-select ant-select-outlined css-dev-only-do-not-override-1vjf2v5 ant-select-single ant-select-show-arrow"[39m
+                [33mstyle[39m=[32m"width: 200px;"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-select-selector"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ant-select-selection-wrap"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ant-select-selection-search"[39m
+                    [36m>[39m
+                      [36m<input[39m
+                        [33maria-autocomplete[39m=[32m"list"[39m
+                        [33maria-controls[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                        [33maria-expanded[39m=[32m"false"[39m
+                        [33maria-haspopup[39m=[32m"listbox"[39m
+                        [33maria-label[39m=[32m"Mức độ"[39m
+                        [33maria-owns[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                        [33mautocomplete[39m=[32m"off"[39m
+                        [33mclass[39m=[32m"ant-select-selection-search-input"[39m
+                        [33mid[39m=[32m"rc_select_TEST_OR_SSR"[39m
+                        [33mreadonly[39m=[32m""[39m
+                        [33mrole[39m=[32m"combobox"[39m
+                        [33mstyle[39m=[32m"opacity: 0;"[39m
+                        [33mtype[39m=[32m"search"[39m
+                        [33munselectable[39m=[32m"on"[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m/>[39m
+                    [36m</span>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ant-select-selection-item"[39m
+                      [33mtitle[39m=[32m"Tất cả"[39m
+                    [36m>[39m
+                      [0mTất cả[0m
+                    [36m</span>[39m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ant-select-arrow"[39m
+                  [33mstyle[39m=[32m"user-select: none;"[39m
+                  [33munselectable[39m=[32m"on"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-label[39m=[32m"down"[39m
+                    [33mclass[39m=[32m"anticon anticon-down ant-select-suffix"[39m
+                    [33mrole[39m=[32m"img"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mdata-icon[39m=[32m"down"[39m
+                      [33mfill[39m=[32m"currentColor"[39m
+                      [33mfocusable[39m=[32m"false"[39m
+                      [33mheight[39m=[32m"1em"[39m
+                      [33mviewBox[39m=[32m"64 64 896 896"[39m
+                      [33mwidth[39m=[32m"1em"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</span>[39m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-head"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-card-head-wrapper"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-card-head-title"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<h2[39m
+                      [33mtabindex[39m=[32m"-1"[39m
+                    [36m>[39m
+                      [0mDanh sách[0m
+                    [36m</h2>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-body"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-busy[39m=[32m"true"[39m
+                [33maria-live[39m=[32m"polite"[39m
+                [33mclass[39m=[32m"ant-spin ant-spin-spinning css-dev-only-do-not-override-1vjf2v5"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ant-spin-dot-holder"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ant-spin-dot ant-spin-dot-spin"[39m
+                  [36m>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                  [36m</span>[39m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mTrước[0m
+                [36m</span>[39m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mSau[0m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</main>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_15b275 _staffV1_15b275"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#staff-main"[39m
+      [36m>[39m
+        [0mBỏ qua điều hướng[0m
+      [36m</a>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"_sidebar_15b275"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"brand"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-mark"[39m
+          [36m>[39m
+            [0mDB[0m
+          [36m</span>[39m
+          [36m<span>[39m
+            [36m<strong>[39m
+              [0mDigital Banking[0m
+            [36m</strong>[39m
+            [36m<small>[39m
+              [0mSIMULATOR[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Điều hướng staff"[39m
+          [33mclass[39m=[32m"_nav_15b275"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/customers"[39m
+            [36m>[39m
+              [0mKhách hàng / tài khoản[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/accounts"[39m
+            [36m>[39m
+              [0mTra cứu tài khoản[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/transactions"[39m
+            [36m>[39m
+              [0mTra soát giao dịch[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/approvals"[39m
+            [36m>[39m
+              [0mYêu cầu phê duyệt[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/maker-checker"[39m
+            [36m>[39m
+              [0mTạo và duyệt thay đổi[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/risk"[39m
+            [36m>[39m
+              [0mCờ rủi ro[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/staff/audit"[39m
+            [36m>[39m
+              [0mNhật ký kiểm toán[0m
+            [36m</a>[39m
+          [36m</p>[39m
+        [36m</nav>[39m
+      [36m</aside>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_workspace_15b275"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"_topbar_15b275"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"brand"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0mDB[0m
+            [36m</span>[39m
+            [36m<span>[39m
+              [36m<strong>[39m
+                [0mDigital Banking[0m
+              [36m</strong>[39m
+              [36m<small>[39m
+                [0mSIMULATOR[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<span>[39m
+            [0mQA Auditor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mĐăng xuất[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<main[39m
+          [33mclass[39m=[32m"_main_15b275"[39m
+          [33mid[39m=[32m"staff-main"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"page-heading"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<h1[39m
+                [33mtabindex[39m=[32m"-1"[39m
+              [36m>[39m
+                [0mCờ rủi ro[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mXem các cờ rủi ro và kết quả thẩm định.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-head"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-card-head-wrapper"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-card-head-title"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<h2[39m
+                      [33mtabindex[39m=[32m"-1"[39m
+                    [36m>[39m
+                      [0mBộ lọc[0m
+                    [36m</h2>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-body"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Trạng thái cờ"[39m
+                [33mclass[39m=[32m"ant-select ant-select-outlined css-dev-only-do-not-override-1vjf2v5 ant-select-single ant-select-show-arrow"[39m
+                [33mstyle[39m=[32m"width: 200px;"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-select-selector"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ant-select-selection-wrap"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ant-select-selection-search"[39m
+                    [36m>[39m
+                      [36m<input[39m
+                        [33maria-autocomplete[39m=[32m"list"[39m
+                        [33maria-controls[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                        [33maria-expanded[39m=[32m"false"[39m
+                        [33maria-haspopup[39m=[32m"listbox"[39m
+                        [33maria-label[39m=[32m"Trạng thái cờ"[39m
+                        [33maria-owns[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                        [33mautocomplete[39m=[32m"off"[39m
+                        [33mclass[39m=[32m"ant-select-selection-search-input"[39m
+                        [33mid[39m=[32m"rc_select_TEST_OR_SSR"[39m
+                        [33mreadonly[39m=[32m""[39m
+                        [33mrole[39m=[32m"combobox"[39m
+                        [33mstyle[39m=[32m"opacity: 0;"[39m
+                        [33mtype[39m=[32m"search"[39m
+                        [33munselectable[39m=[32m"on"[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m/>[39m
+                    [36m</span>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ant-select-selection-item"[39m
+                      [33mtitle[39m=[32m"Tất cả"[39m
+                    [36m>[39m
+                      [0mTất cả[0m
+                    [36m</span>[39m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ant-select-arrow"[39m
+                  [33mstyle[39m=[32m"user-select: none;"[39m
+                  [33munselectable[39m=[32m"on"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-label[39m=[32m"down"[39m
+                    [33mclass[39m=[32m"anticon anticon-down ant-select-suffix"[39m
+                    [33mrole[39m=[32m"img"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mdata-icon[39m=[32m"down"[39m
+                      [33mfill[39m=[32m"currentColor"[39m
+                      [33mfocusable[39m=[32m"false"[39m
+                      [33mheight[39m=[32m"1em"[39m
+                      [33mviewBox[39m=[32m"64 64 896 896"[39m
+                      [33mwidth[39m=[32m"1em"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</span>[39m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Mức độ"[39m
+                [33mclass[39m=[32m"ant-select ant-select-outlined css-dev-only-do-not-override-1vjf2v5 ant-select-single ant-select-show-arrow"[39m
+                [33mstyle[39m=[32m"width: 200px;"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-select-selector"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ant-select-selection-wrap"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ant-select-selection-search"[39m
+                    [36m>[39m
+                      [36m<input[39m
+                        [33maria-autocomplete[39m=[32m"list"[39m
+                        [33maria-controls[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                        [33maria-expanded[39m=[32m"false"[39m
+                        [33maria-haspopup[39m=[32m"listbox"[39m
+                        [33maria-label[39m=[32m"Mức độ"[39m
+                        [33maria-owns[39m=[32m"rc_select_TEST_OR_SSR_list"[39m
+                        [33mautocomplete[39m=[32m"off"[39m
+                        [33mclass[39m=[32m"ant-select-selection-search-input"[39m
+                        [33mid[39m=[32m"rc_select_TEST_OR_SSR"[39m
+                        [33mreadonly[39m=[32m""[39m
+                        [33mrole[39m=[32m"combobox"[39m
+                        [33mstyle[39m=[32m"opacity: 0;"[39m
+                        [33mtype[39m=[32m"search"[39m
+                        [33munselectable[39m=[32m"on"[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m/>[39m
+                    [36m</span>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ant-select-selection-item"[39m
+                      [33mtitle[39m=[32m"Tất cả"[39m
+                    [36m>[39m
+                      [0mTất cả[0m
+                    [36m</span>[39m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ant-select-arrow"[39m
+                  [33mstyle[39m=[32m"user-select: none;"[39m
+                  [33munselectable[39m=[32m"on"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-label[39m=[32m"down"[39m
+                    [33mclass[39m=[32m"anticon anticon-down ant-select-suffix"[39m
+                    [33mrole[39m=[32m"img"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mdata-icon[39m=[32m"down"[39m
+                      [33mfill[39m=[32m"currentColor"[39m
+                      [33mfocusable[39m=[32m"false"[39m
+                      [33mheight[39m=[32m"1em"[39m
+                      [33mviewBox[39m=[32m"64 64 896 896"[39m
+                      [33mwidth[39m=[32m"1em"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</span>[39m
+                [36m</span>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-head"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-card-head-wrapper"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-card-head-title"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<h2[39m
+                      [33mtabindex[39m=[32m"-1"[39m
+                    [36m>[39m
+                      [0mDanh sách[0m
+                    [36m</h2>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-card-body"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-busy[39m=[32m"true"[39m
+                [33maria-live[39m=[32m"polite"[39m
+                [33mclass[39m=[32m"ant-spin ant-spin-spinning css-dev-only-do-not-override-1vjf2v5"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ant-spin-dot-holder"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ant-spin-dot ant-spin-dot-spin"[39m
+                  [36m>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                    [36m<i[39m
+                      [33mclass[39m=[32m"ant-spin-dot-item"[39m
+                    [36m/>[39m
+                  [36m</span>[39m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mTrước[0m
+                [36m</span>[39m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mSau[0m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</main>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   ✓ sends one v1 POST for BLOCK and displays BLOCKED  15989ms
+   ✓ sends one v1 POST for ESCALATE and displays UNDER_REVIEW  12427ms
+   ✓ sends one v1 POST for CLOSE and displays CLOSED  10907ms
+   ✓ reconciles review HTTP 409 using exact reference without replay  9917ms
+   ✓ reconciles review HTTP 500 using exact reference without replay  10975ms
+   ✓ removes the fraud review action after an authoritative 403  12482ms
+   ✓ does not expose audit export to an Admin with read access  2008ms
+   ✓ shows export HTTP 413 without downloading or retrying  10796ms
+   ✓ shows export HTTP 403 without downloading or retrying  14742ms
+   ✓ shows export HTTP 429 without downloading or retrying  14117ms
+   ✓ hands a successful export to the browser once and releases its object URL  6924ms
+   ✓ reads only masked accounts for an auditor's exact-ID customer URL  1854ms
+ ✓ src/features/transfers/v1/RecipientResolvePanel.test.tsx (6 tests) 1949ms
+   ✓ resolves exact input with cookie/CSRF and only permits recipient review; never sends a transfer  1255ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/accounts/v1/V1CustomerDashboard.test.tsx > reviews and submits the integrated M5 form once and shows an authoritative receipt
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx:29:1
+     27| afterEach(cleanup);
+     28| 
+     29| it("reviews and submits the integrated M5 form once and shows an autho…
+       | ^
+     30|   localStorage.clear();
+     31|   Object.defineProperty(navigator, "locks", {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/features/accounts/v1/V1CustomerDashboard.test.tsx > opens approved M3 history and limits screens through v1 reads
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Hạn mức"
+
+Here are the accessible roles:
+
+  link:
+
+  Name "Bỏ qua điều hướng":
+  <a
+    class="skip-link"
+    href="#customer-main"
+  />
+
+  Name "Chuyển tiền":
+  <a
+    class="_navItem_a8419b "
+    data-discover="true"
+    href="/customer/transfers/new"
+  />
+
+  Name "Trang chủ":
+  <a
+    class="_navItem_a8419b "
+    data-discover="true"
+    href="/customer"
+  />
+
+  Name "Thông tin tài khoản":
+  <a
+    class="_navItem_a8419b "
+    data-discover="true"
+    href="/customer"
+  />
+
+  Name "Hồ sơ của tôi":
+  <a
+    class="_navItem_a8419b "
+    data-discover="true"
+    href="/customer/profile"
+  />
+
+  Name "Lịch sử giao dịch":
+  <a
+    aria-current="page"
+    class="_navItem_a8419b _active_a8419b"
+    data-discover="true"
+    href="/customer/history"
+  />
+
+  Name "Hạn mức":
+  <a
+    class="_navItem_a8419b "
+    data-discover="true"
+    href="/customer/limits"
+  />
+
+  --------------------------------------------------
+  complementary:
+
+  Name "":
+  <aside
+    class="_sidebar_15b275 _sidebar_a8419b"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Điều hướng khách hàng":
+  <nav
+    aria-label="Điều hướng khách hàng"
+    class="_nav_a8419b"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header
+    class="_topbar_15b275 _topbar_a8419b"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  button:
+
+  Name "Đăng xuất":
+  <button
+    class="ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+    type="button"
+  />
+
+  Name "Trang chủ":
+  <button
+    class="ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+    type="button"
+  />
+
+  Name "Hồ sơ":
+  <button
+    class="ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+    type="button"
+  />
+
+  Name "Lọc":
+  <button
+    class="ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+    type="button"
+  />
+
+  Name "Nguyễn Thị B **** **** 4821 · 10:00 13/11/26 125.000,00 ₫ Tiền ra · Hoàn tất":
+  <button
+    class="_item_caf267"
+    type="button"
+  />
+
+  Name "Trần Văn C **** **** 1672 · 10:00 13/11/26 900.000,00 ₫ Tiền vào · Đang xử lý":
+  <button
+    class="_item_caf267"
+    type="button"
+  />
+
+  Name "Trang trước":
+  <button
+    class="ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+    disabled=""
+    type="button"
+  />
+
+  Name "Trang sau":
+  <button
+    class="ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+    disabled=""
+    type="button"
+  />
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  <main
+    class="_main_15b275 _main_a8419b"
+    id="customer-main"
+    tabindex="-1"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Lịch sử giao dịch":
+  <h1
+    tabindex="-1"
+  />
+
+  Name "Giao dịch của tôi":
+  <h2
+    tabindex="-1"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="muted small"
+  />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Trạng thái":
+  <input
+    aria-autocomplete="list"
+    aria-controls="history-status_list"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    aria-label="Trạng thái"
+    aria-owns="history-status_list"
+    autocomplete="off"
+    class="ant-select-selection-search-input"
+    id="history-status"
+    readonly=""
+    role="combobox"
+    style="opacity: 0;"
+    type="search"
+    unselectable="on"
+    value=""
+  />
+
+  Name "Tài khoản":
+  <select
+    id="history-account"
+  />
+
+  Name "Chiều giao dịch":
+  <select
+    disabled=""
+    id="history-direction"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "Tất cả":
+  <option
+    value=""
+  />
+
+  Name "**** **** 3001":
+  <option
+    value="3001"
+  />
+
+  Name "Tất cả":
+  <option
+    value=""
+  />
+
+  Name "Tiền ra":
+  <option
+    value="DEBIT"
+  />
+
+  Name "Tiền vào":
+  <option
+    value="CREDIT"
+  />
+
+  Name "Nội bộ":
+  <option
+    value="INTERNAL"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Số tiền tối thiểu":
+  <input
+    id="history-min"
+    inputmode="decimal"
+    placeholder="0.00"
+    value=""
+  />
+
+  Name "Số tiền tối đa":
+  <input
+    id="history-max"
+    inputmode="decimal"
+    placeholder="0.00"
+    value=""
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="_shell_15b275 _customer_15b275 _shell_a8419b _v1_a8419b"
+    >
+      <a
+        class="skip-link"
+        href="#customer-main"
+      >
+        Bỏ qua điều hướng
+      </a>
+      <aside
+        class="_sidebar_15b275 _sidebar_a8419b"
+      >
+        <nav
+          aria-label="Điều hướng khách hàng"
+          class="_nav_a8419b"
+        >
+          <a
+            class="_navItem_a8419b "
+            data-discover="true"
+            href="/customer/transfers/new"
+          >
+            <span
+              aria-hidden="true"
+              class="_icon_828177  "
+              style="--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3crect%20x='2.5'%20y='5'%20width='19'%20height='14'%20rx='2'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M2.5%2010h19M6%2015h4'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"
+            />
+             
+            <span>
+              Chuyển tiền
+            </span>
+          </a>
+          <a
+            class="_navItem_a8419b "
+            data-discover="true"
+            href="/customer"
+          >
+            <span
+              aria-hidden="true"
+              class="_icon_828177  "
+              style="--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m3%2010%209-7%209%207v10a1%201%200%200%201-1%201h-5v-7H9v7H4a1%201%200%200%201-1-1V10Z'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"
+            />
+             
+            <span>
+              Trang chủ
+            </span>
+          </a>
+          <a
+            class="_navItem_a8419b "
+            data-discover="true"
+            href="/customer"
+          >
+            <span
+              aria-hidden="true"
+              class="_icon_828177  "
+              style="--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3crect%20x='2.5'%20y='5'%20width='19'%20height='14'%20rx='2'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M2.5%2010h19M6%2015h4'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"
+            />
+             
+            <span>
+              Thông tin tài khoản
+            </span>
+             
+            <span
+              aria-hidden="true"
+              class="_icon_828177  _chevron_a8419b"
+              style="--icon-size: 16px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m9%205%207%207-7%207'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"
+            />
+          </a>
+          <a
+            class="_navItem_a8419b "
+            data-discover="true"
+            href="/customer/profile"
+          >
+            <span
+              aria-hidden="true"
+              class="_icon_828177  "
+              style="--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3ccircle%20cx='12'%20cy='8'%20r='3.5'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M4.5%2020a7.5%207.5%200%200%201%2015%200'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"
+            />
+             
+            <span>
+              Hồ sơ của tôi
+            </span>
+             
+            <span
+              aria-hidden="true"
+              class="_icon_828177  _chevron_a8419b"
+              style="--icon-size: 16px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m9%205%207%207-7%207'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"
+            />
+          </a>
+          <a
+            aria-current="page"
+            class="_navItem_a8419b _active_a8419b"
+            data-discover="true"
+            href="/customer/history"
+          >
+            <span
+              aria-hidden="true"
+              class="_icon_828177  "
+              style="--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='M3%2011a9%209%200%201%201%202.5%207M3%204v7h7'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20d='M12%207v5l3.5%202'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"
+            />
+             
+            <span>
+              Lịch sử giao dịch
+            </span>
+          </a>
+          <a
+            class="_navItem_a8419b "
+            data-discover="true"
+            href="/customer/limits"
+          >
+            <span
+              aria-hidden="true"
+              class="_icon_828177  "
+              style="--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='currentColor'%20stroke-width='1.8'%20stroke-lineca...
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx:229:26
+    227|   const unmount = mount("/customer/history", fetcher);
+    228|   expect(await screen.findByText("Giao dịch của tôi")).toBeTruthy();
+    229|   fireEvent.click(screen.getByRole("button", { name: "Hạn mức" }));
+       |                          ^
+    230|   expect(await screen.findByText("Hạn mức hiệu lực")).toBeTruthy();
+    231|   expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/features/accounts/v1/V1CustomerDashboard.test.tsx > reads masked v1 accounts, opens detail without inventing owner name, and reads profile
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Hồ sơ của tôi"
+
+Here are the accessible roles:
+
+  link:
+
+  Name "Bỏ qua điều hướng":
+  <a
+    class="skip-link"
+    href="#customer-main"
+  />
+
+  Name "Chuyển tiền":
+  <a
+    class="_navItem_a8419b "
+    data-discover="true"
+    href="/customer/transfers/new"
+  />
+
+  Name "Trang chủ":
+  <a
+    class="_navItem_a8419b "
+    data-discover="true"
+    href="/customer"
+  />
+
+  Name "Thông tin tài khoản":
+  <a
+    aria-current="page"
+    class="_navItem_a8419b _active_a8419b"
+    data-discover="true"
+    href="/customer/accounts/3001"
+  />
+
+  Name "Hồ sơ của tôi":
+  <a
+    class="_navItem_a8419b "
+    data-discover="true"
+    href="/customer/profile"
+  />
+
+  Name "Lịch sử giao dịch":
+  <a
+    class="_navItem_a8419b "
+    data-discover="true"
+    href="/customer/history"
+  />
+
+  Name "Hạn mức":
+  <a
+    class="_navItem_a8419b "
+    data-discover="true"
+    href="/customer/limits"
+  />
+
+  --------------------------------------------------
+  complementary:
+
+  Name "":
+  <aside
+    class="_sidebar_15b275 _sidebar_a8419b"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Điều hướng khách hàng":
+  <nav
+    aria-label="Điều hướng khách hàng"
+    class="_nav_a8419b"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header
+    class="_topbar_15b275 _topbar_a8419b"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  button:
+
+  Name "Đăng xuất":
+  <button
+    class="ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+    type="button"
+  />
+
+  Name "Trang chủ":
+  <button
+    class="ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+    type="button"
+  />
+
+  Name "Hồ sơ":
+  <button
+    class="ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+    type="button"
+  />
+
+  Name "Quay lại danh sách":
+  <button
+    class="ant-btn css-dev-only-do-not-override-wnmc19 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+    type="button"
+  />
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  <main
+    class="_main_15b275 _main_a8419b"
+    id="customer-main"
+    tabindex="-1"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Chi tiết tài khoản":
+  <h1
+    tabindex="-1"
+  />
+
+  Name "Tài khoản VND":
+  <h2
+    tabindex="-1"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="balance-value"
+  />
+
+  --------------------------------------------------
+  table:
+
+  Name "":
+  <table />
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  <tbody />
+
+  --------------------------------------------------
+  row:
+
+  Name "Mã khách hàng 2001":
+  <tr
+    class="ant-descriptions-row"
+  />
+
+  Name "Số tài khoản **** **** 3001":
+  <tr
+    class="ant-descriptions-row"
+  />
+
+  Name "Loại tiền VND":
+  <tr
+    class="ant-descriptions-row"
+  />
+
+  Name "Trạng thái Đang hoạt động":
+  <tr
+    class="ant-descriptions-row"
+  />
+
+  Name "Ngày mở 10:00 13/11/26":
+  <tr
+    class="ant-descriptions-row"
+  />
+
+  Name "Cập nhật 10:00 13/11/26":
+  <tr
+    class="ant-descriptions-row"
+  />
+
+  --------------------------------------------------
+  cell:
+
+  Name "Mã khách hàng 2001":
+  <td
+    class="ant-descriptions-item"
+    colspan="1"
+  />
+
+  Name "Số tài khoản **** **** 3001":
+  <td
+    class="ant-descriptions-item"
+    colspan="1"
+  />
+
+  Name "Loại tiền VND":
+  <td
+    class="ant-descriptions-item"
+    colspan="1"
+  />
+
+  Name "Trạng thái Đang hoạt động":
+  <td
+    class="ant-descriptions-item"
+    colspan="1"
+  />
+
+  Name "Ngày mở 10:00 13/11/26":
+  <td
+    class="ant-descriptions-item"
+    colspan="1"
+  />
+
+  Name "Cập nhật 10:00 13/11/26":
+  <td
+    class="ant-descriptions-item"
+    colspan="1"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="_shell_15b275 _customer_15b275 _shell_a8419b _v1_a8419b"
+    >
+      <a
+        class="skip-link"
+        href="#customer-main"
+      >
+        Bỏ qua điều hướng
+      </a>
+      <aside
+        class="_sidebar_15b275 _sidebar_a8419b"
+      >
+        <nav
+          aria-label="Điều hướng khách hàng"
+          class="_nav_a8419b"
+        >
+          <a
+            class="_navItem_a8419b "
+            data-discover="true"
+            href="/customer/transfers/new"
+          >
+            <span
+              aria-hidden="true"
+              class="_icon_828177  "
+              style="--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3crect%20x='2.5'%20y='5'%20width='19'%20height='14'%20rx='2'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M2.5%2010h19M6%2015h4'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"
+            />
+             
+            <span>
+              Chuyển tiền
+            </span>
+          </a>
+          <a
+            class="_navItem_a8419b "
+            data-discover="true"
+            href="/customer"
+          >
+            <span
+              aria-hidden="true"
+              class="_icon_828177  "
+              style="--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m3%2010%209-7%209%207v10a1%201%200%200%201-1%201h-5v-7H9v7H4a1%201%200%200%201-1-1V10Z'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"
+            />
+             
+            <span>
+              Trang chủ
+            </span>
+          </a>
+          <a
+            aria-current="page"
+            class="_navItem_a8419b _active_a8419b"
+            data-discover="true"
+            href="/customer/accounts/3001"
+          >
+            <span
+              aria-hidden="true"
+              class="_icon_828177  "
+              style="--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3crect%20x='2.5'%20y='5'%20width='19'%20height='14'%20rx='2'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M2.5%2010h19M6%2015h4'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"
+            />
+             
+            <span>
+              Thông tin tài khoản
+            </span>
+             
+            <span
+              aria-hidden="true"
+              class="_icon_828177  _chevron_a8419b"
+              style="--icon-size: 16px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m9%205%207%207-7%207'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"
+            />
+          </a>
+          <a
+            class="_navItem_a8419b "
+            data-discover="true"
+            href="/customer/profile"
+          >
+            <span
+              aria-hidden="true"
+              class="_icon_828177  "
+              style="--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3ccircle%20cx='12'%20cy='8'%20r='3.5'%20stroke='%23000'%20stroke-width='1.8'/%3e%3cpath%20d='M4.5%2020a7.5%207.5%200%200%201%2015%200'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"
+            />
+             
+            <span>
+              Hồ sơ của tôi
+            </span>
+             
+            <span
+              aria-hidden="true"
+              class="_icon_828177  _chevron_a8419b"
+              style="--icon-size: 16px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='m9%205%207%207-7%207'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e\");"
+            />
+          </a>
+          <a
+            class="_navItem_a8419b "
+            data-discover="true"
+            href="/customer/history"
+          >
+            <span
+              aria-hidden="true"
+              class="_icon_828177  "
+              style="--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3e%3cpath%20d='M3%2011a9%209%200%201%201%202.5%207M3%204v7h7'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20d='M12%207v5l3.5%202'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'/%3e%3c/svg%3e\");"
+            />
+             
+            <span>
+              Lịch sử giao dịch
+            </span>
+          </a>
+          <a
+            class="_navItem_a8419b "
+            data-discover="true"
+            href="/customer/limits"
+          >
+            <span
+              aria-hidden="true"
+              class="_icon_828177  "
+              style="--icon-size: 20px; --icon-url: url(\"data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='currentColor'%20stroke-width='1.8'%2...
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx:287:26
+    285|   expect(screen.getByText("2001")).toBeTruthy();
+    286|   expect(screen.queryByText("Chủ tài khoản")).toBeNull();
+    287|   fireEvent.click(screen.getByRole("button", { name: "Hồ sơ của tôi" }…
+       |                          ^
+    288|   expect(await screen.findByText("*******123")).toBeTruthy();
+    289|   expect(screen.getByText("n***@example.test")).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/features/staff/v1/V1StaffWorkspace.test.tsx > sends one v1 POST for ALLOW and displays ALLOWED
+TestingLibraryElementError: Unable to find role="button" and name "#91"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="_shell_15b275 _staffV1_15b275"
+    >
+      <a
+        class="skip-link"
+        href="#staff-main"
+      >
+        Bỏ qua điều hướng
+      </a>
+      <aside
+        class="_sidebar_15b275"
+      >
+        <div
+          class="brand"
+        >
+          <span
+            class="brand-mark"
+          >
+            DB
+          </span>
+          <span>
+            <strong>
+              Digital Banking
+            </strong>
+            <small>
+              SIMULATOR
+            </small>
+          </span>
+        </div>
+        <nav
+          aria-label="Điều hướng staff"
+          class="_nav_15b275"
+        >
+          <p>
+            <a
+              class=""
+              data-discover="true"
+              href="/staff/customers"
+            >
+              Khách hàng / tài khoản
+            </a>
+          </p>
+          <p>
+            <a
+              class=""
+              data-discover="true"
+              href="/staff/accounts"
+            >
+              Tra cứu tài khoản
+            </a>
+          </p>
+          <p>
+            <a
+              class=""
+              data-discover="true"
+              href="/staff/transactions"
+            >
+              Tra soát giao dịch
+            </a>
+          </p>
+          <p>
+            <a
+              class=""
+              data-discover="true"
+              href="/staff/approvals"
+            >
+              Yêu cầu phê duyệt
+            </a>
+          </p>
+          <p>
+            <a
+              class=""
+              data-discover="true"
+              href="/staff/maker-checker"
+            >
+              Tạo và duyệt thay đổi
+            </a>
+          </p>
+          <p>
+            <a
+              aria-current="page"
+              class="active"
+              data-discover="true"
+              href="/staff/risk"
+            >
+              Cờ rủi ro
+            </a>
+          </p>
+          <p>
+            <a
+              class=""
+              data-discover="true"
+              href="/staff/audit"
+            >
+              Nhật ký kiểm toán
+            </a>
+          </p>
+        </nav>
+      </aside>
+      <div
+        class="_workspace_15b275"
+      >
+        <header
+          class="_topbar_15b275"
+        >
+          <div
+            class="brand"
+          >
+            <span
+              class="brand-mark"
+            >
+              DB
+            </span>
+            <span>
+              <strong>
+                Digital Banking
+              </strong>
+              <small>
+                SIMULATOR
+              </small>
+            </span>
+          </div>
+          <span>
+            QA Auditor
+          </span>
+          <button
+            class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+            type="button"
+          >
+            <span>
+              Đăng xuất
+            </span>
+          </button>
+        </header>
+        <main
+          class="_main_15b275"
+          id="staff-main"
+          tabindex="-1"
+        >
+          <div
+            class="page-heading"
+          >
+            <div>
+              <h1
+                tabindex="-1"
+              >
+                Cờ rủi ro
+              </h1>
+              <p>
+                Xem các cờ rủi ro và kết quả thẩm định.
+              </p>
+            </div>
+          </div>
+          <div
+            class="ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"
+          >
+            <div
+              class="ant-card-head"
+            >
+              <div
+                class="ant-card-head-wrapper"
+              >
+                <div
+                  class="ant-card-head-title"
+                >
+                  <div>
+                    <h2
+                      tabindex="-1"
+                    >
+                      Bộ lọc
+                    </h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="ant-card-body"
+            >
+              <div
+                aria-label="Trạng thái cờ"
+                class="ant-select ant-select-outlined css-dev-only-do-not-override-1vjf2v5 ant-select-single ant-select-show-arrow"
+                style="width: 200px;"
+              >
+                <div
+                  class="ant-select-selector"
+                >
+                  <span
+                    class="ant-select-selection-wrap"
+                  >
+                    <span
+                      class="ant-select-selection-search"
+                    >
+                      <input
+                        aria-autocomplete="list"
+                        aria-controls="rc_select_TEST_OR_SSR_list"
+                        aria-expanded="false"
+                        aria-haspopup="listbox"
+                        aria-label="Trạng thái cờ"
+                        aria-owns="rc_select_TEST_OR_SSR_list"
+                        autocomplete="off"
+                        class="ant-select-selection-search-input"
+                        id="rc_select_TEST_OR_SSR"
+                        readonly=""
+                        role="combobox"
+                        style="opacity: 0;"
+                        type="search"
+                        unselectable="on"
+                        value=""
+                      />
+                    </span>
+                    <span
+                      class="ant-select-selection-item"
+                      title="Tất cả"
+                    >
+                      Tất cả
+                    </span>
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  class="ant-select-arrow"
+                  style="user-select: none;"
+                  unselectable="on"
+                >
+                  <span
+                    aria-label="down"
+                    class="anticon anticon-down ant-select-suffix"
+                    role="img"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      data-icon="down"
+                      fill="currentColor"
+                      focusable="false"
+                      height="1em"
+                      viewBox="64 64 896 896"
+                      width="1em"
+                    >
+                      <path
+                        d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+                      />
+                    </svg>
+                  </span>
+                </span>
+              </div>
+              <div
+                aria-label="Mức độ"
+                class="ant-select ant-select-outlined css-dev-only-do-not-override-1vjf2v5 ant-select-single ant-select-show-arrow"
+                style="width: 200px;"
+              >
+                <div
+                  class="ant-select-selector"
+                >
+                  <span
+                    class="ant-select-selection-wrap"
+                  >
+                    <span
+                      class="ant-select-selection-search"
+                    >
+                      <input
+                        aria-autocomplete="list"
+                        aria-controls="rc_select_TEST_OR_SSR_list"
+                        aria-expanded="false"
+                        aria-haspopup="listbox"
+                        aria-label="Mức độ"
+                        aria-owns="rc_select_TEST_OR_SSR_list"
+                        autocomplete="off"
+                        class="ant-select-selection-search-input"
+                        id="rc_select_TEST_OR_SSR"
+                        readonly=""
+                        role="combobox"
+                        style="opacity: 0;"
+                        type="search"
+                        unselectable="on"
+                        value=""
+                      />
+                    </span>
+                    <span
+                      class="ant-select-selection-item"
+                      title="Tất cả"
+                    >
+                      Tất cả
+                    </span>
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  class="ant-select-arrow"
+                  style="user-select: none;"
+                  unselectable="on"
+                >
+                  <span
+                    aria-label="down"
+                    class="anticon anticon-down ant-select-suffix"
+                    role="img"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      data-icon="down"
+                      fill="currentColor"
+                      focusable="false"
+                      height="1em"
+                      viewBox="64 64 896 896"
+                      width="1em"
+                    >
+                      <path
+                        d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+                      />
+                    </svg>
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"
+          >
+            <div
+              class="ant-card-head"
+            >
+              <div
+                class="ant-card-head-wrapper"
+              >
+                <div
+                  class="ant-card-head-title"
+                >
+                  <div>
+                    <h2
+                      tabindex="-1"
+                    >
+                      Danh sách
+                    </h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="ant-card-body"
+            >
+              <div
+                aria-busy="true"
+                aria-live="polite"
+                class="ant-spin ant-spin-spinning css-dev-only-do-not-override-1vjf2v5"
+              >
+                <span
+                  class="ant-spin-dot-holder"
+                >
+                  <span
+                    class="ant-spin-dot ant-spin-dot-spin"
+                  >
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                  </span>
+                </span>
+              </div>
+              <button
+                class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                disabled=""
+                type="button"
+              >
+                <span>
+                  Trước
+                </span>
+              </button>
+              <button
+                class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                disabled=""
+                type="button"
+              >
+                <span>
+                  Sau
+                </span>
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="_shell_15b275 _staffV1_15b275"
+    >
+      <a
+        class="skip-link"
+        href="#staff-main"
+      >
+        Bỏ qua điều hướng
+      </a>
+      <aside
+        class="_sidebar_15b275"
+      >
+        <div
+          class="brand"
+        >
+          <span
+            class="brand-mark"
+          >
+            DB
+          </span>
+          <span>
+            <strong>
+              Digital Banking
+            </strong>
+            <small>
+              SIMULATOR
+            </small>
+          </span>
+        </div>
+        <nav
+          aria-label="Điều hướng staff"
+          class="_nav_15b275"
+        >
+          <p>
+            <a
+              class=""
+              data-discover="true"
+              href="/staff/customers"
+            >
+              Khách hàng / tài khoản
+            </a>
+          </p>
+          <p>
+            <a
+              class=""
+              data-discover="true"
+              href="/staff/accounts"
+            >
+              Tra cứu tài khoản
+            </a>
+          </p>
+          <p>
+            <a
+              class=""
+              data-discover="true"
+              href="/staff/transactions"
+            >
+              Tra soát giao dịch
+            </a>
+          </p>
+          <p>
+            <a
+              class=""
+              data-discover="true"
+              href="/staff/approvals"
+            >
+              Yêu cầu phê duyệt
+            </a>
+          </p>
+          <p>
+            <a
+              class=""
+              data-discover="true"
+              href="/staff/maker-checker"
+            >
+              Tạo và duyệt thay đổi
+            </a>
+          </p>
+          <p>
+            <a
+              aria-current="page"
+              class="active"
+              data-discover="true"
+              href="/staff/risk"
+            >
+              Cờ rủi ro
+            </a>
+          </p>
+          <p>
+            <a
+              class=""
+              data-discover="true"
+              href="/staff/audit"
+            >
+              Nhật ký kiểm toán
+            </a>
+          </p>
+        </nav>
+      </aside>
+      <div
+        class="_workspace_15b275"
+      >
+        <header
+          class="_topbar_15b275"
+        >
+          <div
+            class="brand"
+          >
+            <span
+              class="brand-mark"
+            >
+              DB
+            </span>
+            <span>
+              <strong>
+                Digital Banking
+              </strong>
+              <small>
+                SIMULATOR
+              </small>
+            </span>
+          </div>
+          <span>
+            QA Auditor
+          </span>
+          <button
+            class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+            type="button"
+          >
+            <span>
+              Đăng xuất
+            </span>
+          </button>
+        </header>
+        <main
+          class="_main_15b275"
+          id="staff-main"
+          tabindex="-1"
+        >
+          <div
+            class="page-heading"
+          >
+            <div>
+              <h1
+                tabindex="-1"
+              >
+                Cờ rủi ro
+              </h1>
+              <p>
+                Xem các cờ rủi ro và kết quả thẩm định.
+              </p>
+            </div>
+          </div>
+          <div
+            class="ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"
+          >
+            <div
+              class="ant-card-head"
+            >
+              <div
+                class="ant-card-head-wrapper"
+              >
+                <div
+                  class="ant-card-head-title"
+                >
+                  <div>
+                    <h2
+                      tabindex="-1"
+                    >
+                      Bộ lọc
+                    </h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="ant-card-body"
+            >
+              <div
+                aria-label="Trạng thái cờ"
+                class="ant-select ant-select-outlined css-dev-only-do-not-override-1vjf2v5 ant-select-single ant-select-show-arrow"
+                style="width: 200px;"
+              >
+                <div
+                  class="ant-select-selector"
+                >
+                  <span
+                    class="ant-select-selection-wrap"
+                  >
+                    <span
+                      class="ant-select-selection-search"
+                    >
+                      <input
+                        aria-autocomplete="list"
+                        aria-controls="rc_select_TEST_OR_SSR_list"
+                        aria-expanded="false"
+                        aria-haspopup="listbox"
+                        aria-label="Trạng thái cờ"
+                        aria-owns="rc_select_TEST_OR_SSR_list"
+                        autocomplete="off"
+                        class="ant-select-selection-search-input"
+                        id="rc_select_TEST_OR_SSR"
+                        readonly=""
+                        role="combobox"
+                        style="opacity: 0;"
+                        type="search"
+                        unselectable="on"
+                        value=""
+                      />
+                    </span>
+                    <span
+                      class="ant-select-selection-item"
+                      title="Tất cả"
+                    >
+                      Tất cả
+                    </span>
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  class="ant-select-arrow"
+                  style="user-select: none;"
+                  unselectable="on"
+                >
+                  <span
+                    aria-label="down"
+                    class="anticon anticon-down ant-select-suffix"
+                    role="img"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      data-icon="down"
+                      fill="currentColor"
+                      focusable="false"
+                      height="1em"
+                      viewBox="64 64 896 896"
+                      width="1em"
+                    >
+                      <path
+                        d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+                      />
+                    </svg>
+                  </span>
+                </span>
+              </div>
+              <div
+                aria-label="Mức độ"
+                class="ant-select ant-select-outlined css-dev-only-do-not-override-1vjf2v5 ant-select-single ant-select-show-arrow"
+                style="width: 200px;"
+              >
+                <div
+                  class="ant-select-selector"
+                >
+                  <span
+                    class="ant-select-selection-wrap"
+                  >
+                    <span
+                      class="ant-select-selection-search"
+                    >
+                      <input
+                        aria-autocomplete="list"
+                        aria-controls="rc_select_TEST_OR_SSR_list"
+                        aria-expanded="false"
+                        aria-haspopup="listbox"
+                        aria-label="Mức độ"
+                        aria-owns="rc_select_TEST_OR_SSR_list"
+                        autocomplete="off"
+                        class="ant-select-selection-search-input"
+                        id="rc_select_TEST_OR_SSR"
+                        readonly=""
+                        role="combobox"
+                        style="opacity: 0;"
+                        type="search"
+                        unselectable="on"
+                        value=""
+                      />
+                    </span>
+                    <span
+                      class="ant-select-selection-item"
+                      title="Tất cả"
+                    >
+                      Tất cả
+                    </span>
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  class="ant-select-arrow"
+                  style="user-select: none;"
+                  unselectable="on"
+                >
+                  <span
+                    aria-label="down"
+                    class="anticon anticon-down ant-select-suffix"
+                    role="img"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      data-icon="down"
+                      fill="currentColor"
+                      focusable="false"
+                      height="1em"
+                      viewBox="64 64 896 896"
+                      width="1em"
+                    >
+                      <path
+                        d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+                      />
+                    </svg>
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="ant-card ant-card-bordered panel css-dev-only-do-not-override-1vjf2v5"
+          >
+            <div
+              class="ant-card-head"
+            >
+              <div
+                class="ant-card-head-wrapper"
+              >
+                <div
+                  class="ant-card-head-title"
+                >
+                  <div>
+                    <h2
+                      tabindex="-1"
+                    >
+                      Danh sách
+                    </h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="ant-card-body"
+            >
+              <div
+                aria-busy="true"
+                aria-live="polite"
+                class="ant-spin ant-spin-spinning css-dev-only-do-not-override-1vjf2v5"
+              >
+                <span
+                  class="ant-spin-dot-holder"
+                >
+                  <span
+                    class="ant-spin-dot ant-spin-dot-spin"
+                  >
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                    <i
+                      class="ant-spin-dot-item"
+                    />
+                  </span>
+                </span>
+              </div>
+              <button
+                class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                disabled=""
+                type="button"
+              >
+                <span>
+                  Trước
+                </span>
+              </button>
+              <button
+                class="ant-btn css-dev-only-do-not-override-1vjf2v5 ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                disabled=""
+                type="button"
+              >
+                <span>
+                  Sau
+                </span>
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openFraudDetail src/features/staff/v1/V1StaffWorkspace.test.tsx:221:32
+    219| 
+    220| async function openFraudDetail() {
+    221|   fireEvent.click(await screen.findByRole("button", { name: "#91" }));
+       |                                ^
+    222| }
+    223| 
+ ❯ src/features/staff/v1/V1StaffWorkspace.test.tsx:282:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  4 failed | 37 passed (41)
+   Start at  15:09:08
+   Duration  194.44s (transform 2.40s, setup 0ms, collect 86.11s, tests 222.76s, environment 12.06s, prepare 1.45s)
+

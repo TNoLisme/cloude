@@ -1,0 +1,41 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :clean
+> Task :compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources
+> Task :classes
+> Task :resolveMainClassName
+> Task :bootJar
+
+> Task :compileTestJava
+C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-backend\src\test\java\com\simulatedbank\banking\admin\adapter\in\AdminDtoValidationTest.java:57: warning: [removal] MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+        var json = new MappingJackson2HttpMessageConverter(mapper);
+                       ^
+C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-backend\src\test\java\com\simulatedbank\banking\admin\adapter\in\RoleAdminControllerTest.java:60: warning: [removal] MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+        var json = new MappingJackson2HttpMessageConverter(mapper);
+                       ^
+C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-backend\src\test\java\com\simulatedbank\banking\common\error\ErrorContractTest.java:33: warning: [removal] Jackson2ObjectMapperBuilder in org.springframework.http.converter.json has been deprecated and marked for removal
+            Jackson2ObjectMapperBuilder.json()
+            ^
+C:\Users\ADMIN\.codex\worktrees\fe-be-mvp-merge\cloude\digitalbanking-backend\src\test\java\com\simulatedbank\banking\identity\IdentityRestErrorMappingTest.java:76: warning: [removal] MappingJackson2HttpMessageConverter in org.springframework.http.converter.json has been deprecated and marked for removal
+                .setMessageConverters(new MappingJackson2HttpMessageConverter(json)).setValidator(validator)
+                                          ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+4 warnings
+
+> Task :processTestResources
+> Task :testClasses
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :test
+
+LimitAdminHttpIT > initializationError FAILED
+    org.testcontainers.containers.ContainerLaunchException at GenericContainer.java:346
+        Caused by: org.rnorth.ducttape.RetryCountExceededException at Unreliables.java:88
+            Caused by: org.testcontainers.containers.ContainerLaunchException at GenericContainer.java:551
+                Caused by: org.testcontainers.containers.ContainerLaunchException at LogMessageWaitStrategy.java:47

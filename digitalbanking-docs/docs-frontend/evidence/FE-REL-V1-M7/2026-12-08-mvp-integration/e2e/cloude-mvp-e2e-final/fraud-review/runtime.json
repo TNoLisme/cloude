@@ -1,0 +1,15 @@
+{
+  "project": "banking-qa-vp03-2d0208c2",
+  "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+  "image": "cloude-vp01-backend:bdee2c9",
+  "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+  "ports": {
+    "backend": 18190,
+    "postgres": 15534,
+    "mailbox": 18191,
+    "frontend": 5189
+  },
+  "limitWrites": true,
+  "trustedDevices": false,
+  "advisory": true
+}

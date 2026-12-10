@@ -1,0 +1,311 @@
+/* Staff surfaces and portalled maintenance dialog share a restrained palette. */
+.staff-workspace.staff-workspace,
+.staff-maintenance {
+  --staff-ink: #183952;
+  --staff-teal: #236b70;
+  --staff-line: #d5e2e9;
+  --staff-tint: #f0f6fa;
+  color: #263e51;
+}
+.staff-workspace.staff-workspace {
+  background: #eef3f7;
+  min-height: 100dvh;
+}
+.staff-workspace.staff-workspace > div > header {
+  flex-wrap: wrap;
+}
+.staff-workspace.staff-workspace > div > main {
+  min-width: 0;
+}
+.staff-workspace.staff-workspace .page-heading {
+  padding: 24px;
+  border: 1px solid var(--staff-line);
+  border-left: 4px solid var(--staff-teal);
+  border-radius: 16px;
+  background: linear-gradient(110deg, #e6f0f5, #f6fafb);
+}
+.staff-workspace.staff-workspace .page-heading h1 {
+  overflow-wrap: anywhere;
+}
+.staff-workspace.staff-workspace .panel {
+  min-width: 0;
+  margin-bottom: 24px;
+  border: 1px solid var(--staff-line);
+  overflow: hidden;
+  box-shadow: 0 4px 18px #18395207;
+}
+.staff-workspace.staff-workspace .panel > .ant-card-head {
+  padding: 20px 24px;
+  min-height: 76px;
+  background: linear-gradient(110deg, #eaf2f8, #f4f8fb);
+  border-bottom: 1px solid var(--staff-line);
+}
+.staff-workspace.staff-workspace .panel .ant-card-head-title {
+  white-space: normal;
+}
+.staff-workspace.staff-workspace .panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.staff-workspace.staff-workspace .panel-heading-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #c9dce7;
+  border-radius: 11px;
+  color: #255b7a;
+  background: #ddebf3;
+}
+.staff-workspace.staff-workspace .panel > .ant-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  padding: 24px;
+}
+.staff-workspace.staff-workspace .panel > .ant-card-body::before,
+.staff-workspace.staff-workspace .panel > .ant-card-body::after {
+  display: none;
+}
+.staff-workspace.staff-workspace .panel > .ant-card-body > .ant-btn {
+  align-self: flex-start;
+}
+.staff-workspace.staff-workspace form,
+.staff-workspace.staff-workspace fieldset,
+.staff-workspace.staff-workspace .ant-descriptions,
+.staff-workspace.staff-workspace .ant-select,
+.staff-workspace.staff-workspace .ant-input-affix-wrapper {
+  min-width: 0;
+  max-width: 100%;
+}
+.staff-workspace.staff-workspace
+  label:not(.ant-checkbox-wrapper):not(.ant-radio-wrapper) {
+  line-height: 1.6;
+}
+.staff-workspace.staff-workspace form > label,
+.staff-workspace.staff-workspace
+  .panel
+  > .ant-card-body
+  > label:not(.ant-checkbox-wrapper):not(.ant-radio-wrapper) {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+.staff-workspace.staff-workspace fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.staff-workspace.staff-workspace .ant-checkbox-wrapper {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.7;
+}
+.staff-preview > label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 20px 20px 0;
+  max-width: 100%;
+}
+.staff-preview > label > .ant-select {
+  min-width: 0 !important;
+  max-width: 100%;
+}
+.staff-workspace.staff-workspace .ant-input,
+.staff-workspace.staff-workspace .ant-input-affix-wrapper,
+.staff-workspace.staff-workspace .ant-select-selector,
+.staff-maintenance .ant-input,
+.staff-maintenance .ant-select-selector {
+  background: #f7fafc;
+}
+.staff-workspace.staff-workspace .ant-input-affix-wrapper .ant-input {
+  background: transparent;
+}
+.staff-workspace.staff-workspace .ant-descriptions-view {
+  padding: 18px;
+  border: 1px solid var(--staff-line);
+  border-radius: 12px;
+  background: #f7fafc;
+}
+.staff-workspace.staff-workspace .ant-descriptions-item-container {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.staff-workspace.staff-workspace .ant-descriptions-item-label {
+  color: #536a7a;
+  white-space: normal;
+}
+.staff-workspace.staff-workspace .ant-descriptions-item-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.staff-workspace.staff-workspace .panel ul:not([class]) {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.staff-workspace.staff-workspace .panel ul:not([class]) > li {
+  padding: 14px 16px;
+  border: 1px solid var(--staff-line);
+  border-radius: 12px;
+  background: #f6f9fc;
+  overflow-wrap: anywhere;
+}
+.staff-workspace.staff-workspace .ant-btn,
+.staff-maintenance .ant-btn,
+.banking-refresh .banking-logout {
+  min-height: 44px;
+  height: auto;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: normal;
+  max-width: 100%;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.staff-workspace.staff-workspace .ant-btn-default:not(:disabled),
+.staff-maintenance .ant-btn-default:not(:disabled) {
+  color: #255775;
+  background: #f1f7fb;
+  border-color: #9db6c7;
+  box-shadow: 0 2px 3px #18395208;
+}
+.staff-workspace.staff-workspace .ant-btn-primary:not(:disabled),
+.staff-maintenance .ant-btn-primary:not(:disabled) {
+  background: #245b78;
+  border-color: #245b78;
+  box-shadow: 0 3px 7px #245b7820;
+}
+.staff-workspace.staff-workspace .ant-btn-default:not(:disabled):hover,
+.staff-maintenance .ant-btn-default:not(:disabled):hover {
+  background: #e3eff6;
+  border-color: #477894;
+  color: #183952;
+}
+.staff-workspace.staff-workspace .ant-btn-primary:not(:disabled):hover,
+.staff-maintenance .ant-btn-primary:not(:disabled):hover {
+  background: #19445d;
+  border-color: #19445d;
+}
+.staff-workspace.staff-workspace .ant-btn:focus-visible,
+.staff-maintenance .ant-btn:focus-visible,
+.banking-logout:focus-visible {
+  outline: 3px solid #2868b2;
+  outline-offset: 3px;
+}
+.staff-workspace.staff-workspace .ant-btn-link {
+  height: auto;
+  text-align: start;
+  justify-content: flex-start;
+}
+.staff-workspace.staff-workspace .banking-logout:not(:disabled),
+.banking-refresh .banking-logout:not(:disabled) {
+  color: #8d3e43;
+  background: #fff6f5;
+  border: 1px solid #d8b3b5;
+}
+.staff-workspace.staff-workspace .banking-logout:not(:disabled):hover,
+.banking-refresh .banking-logout:not(:disabled):hover {
+  color: #7b2932;
+  background: #fbe9e9;
+  border-color: #ba7f84;
+}
+.staff-workspace.staff-workspace .staff-operator {
+  display: flex;
+  align-items: center;
+  flex: 1 1 180px;
+  gap: 12px;
+  color: var(--staff-ink);
+  overflow-wrap: anywhere;
+}
+.staff-workspace.staff-workspace .staff-operator small {
+  display: block;
+  color: #536a7a;
+  font-size: 12px;
+}
+.staff-maintenance .ant-modal-content {
+  padding: 28px;
+  border: 1px solid #c9dce2;
+  border-radius: 20px;
+  background: #f5f9fa;
+}
+.staff-maintenance .ant-modal-header {
+  margin-bottom: 20px;
+  background: transparent;
+}
+.staff-maintenance .ant-modal-title {
+  color: var(--staff-ink);
+  font-size: 20px;
+}
+.staff-maintenance .ant-tabs-nav {
+  padding: 0 12px;
+  border-radius: 12px;
+  background: #e7f1f3;
+}
+.staff-maintenance .ant-tabs-tabpane {
+  padding: 20px;
+  border: 1px solid #d5e2e9;
+  border-radius: 14px;
+  background: white;
+}
+.staff-maintenance .ant-space {
+  gap: 20px !important;
+}
+.staff-maintenance .ant-form-item {
+  margin: 0;
+}
+.staff-maintenance .ant-form-item-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.staff-maintenance .ant-form-item-label {
+  padding-bottom: 8px;
+  text-align: start;
+  white-space: normal;
+}
+.staff-maintenance .ant-form-item-control {
+  width: 100%;
+}
+.staff-maintenance .ant-list-item {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 767px) {
+  .staff-workspace.staff-workspace .page-heading,
+  .staff-workspace.staff-workspace .panel > .ant-card-head,
+  .staff-workspace.staff-workspace .panel > .ant-card-body {
+    padding: 18px;
+  }
+  .staff-workspace.staff-workspace .panel h2 {
+    font-size: 17px;
+  }
+  .staff-workspace.staff-workspace .ant-descriptions-item-container {
+    flex-direction: column;
+  }
+  .staff-maintenance .ant-modal-content,
+  .staff-maintenance .ant-tabs-tabpane {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-workspace.staff-workspace .ant-btn,
+  .staff-maintenance .ant-btn,
+  .banking-logout {
+    transition: none;
+  }
+}

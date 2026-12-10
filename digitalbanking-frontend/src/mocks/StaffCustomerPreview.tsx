@@ -1,3 +1,4 @@
+import { SearchOutlined, BankOutlined } from "@ant-design/icons";
 import { useEffect, useState } from "react";
 import { Alert, Button, Descriptions, Input, Select, Spin } from "antd";
 import {
@@ -53,7 +54,7 @@ function Content({ client }: { client: ApiClient }) {
     retry: false,
   });
   return (
-    <div className={styles.shell}>
+    <div className={`staff-workspace ${styles.shell} ${styles.staffV1}`}>
       <aside className={styles.sidebar}>
         <Brand compact />
         <nav aria-label="Điều hướng preview staff">
@@ -71,7 +72,10 @@ function Content({ client }: { client: ApiClient }) {
             title="Thông tin khách hàng"
             sub="Bản xem mock theo customerId mẫu; phạm vi đọc theo ID single-bank đã có trong API v1, phiên staff v2 chưa tích hợp."
           />
-          <Panel title="Tìm khách hàng theo số điện thoại">
+          <Panel
+            icon={<SearchOutlined aria-hidden="true" />}
+            title="Tìm khách hàng theo số điện thoại"
+          >
             <label htmlFor="staff-phone-search">Số điện thoại</label>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Input
@@ -134,7 +138,10 @@ function Content({ client }: { client: ApiClient }) {
                 />
               )}
               {profile.data && (
-                <Panel title={`Hồ sơ #${profile.data.customerId}`}>
+                <Panel
+                  icon={<BankOutlined aria-hidden="true" />}
+                  title={`Hồ sơ #${profile.data.customerId}`}
+                >
                   <Descriptions
                     column={1}
                     colon={false}
@@ -188,7 +195,10 @@ function Content({ client }: { client: ApiClient }) {
                 />
               )}
               {accounts.data && (
-                <Panel title="Tài khoản của khách hàng">
+                <Panel
+                  icon={<BankOutlined aria-hidden="true" />}
+                  title="Tài khoản của khách hàng"
+                >
                   {accounts.data.items.length ? (
                     accounts.data.items.map((account) => (
                       <Descriptions

@@ -1,5 +1,9 @@
 # Module `fraud` — Chỉ mục & Đặc tả Kỹ thuật
 
+Demo Transfer Advisory: [case, công thức và thao tác](BE-AI-07-cases-and-demo.md), [run-06 kiểm chứng ngoài E2E](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md). Phiên demo dùng DB mới/seed chính thức, không xóa lịch sử cũ.
+
+> **Hiện hành 09/12/2026:** scenarios-v4 / OpenAPI 1.9.0, SystemOne quyết định mức NONE/YELLOW/RED khi có điểm hợp lệ; thiếu kết quả thì dùng rule. QA V40 đã có kết quả API/FE từng phần, chưa đóng browser và runtime acceptance. Xem [thiết kế và trạng thái](BE-AI-05-integrated-systemone.md), [chỉ mục bằng chứng](BE-AI-verification-index.md).
+
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-MOD-FRAUD-00`
 > **Phiên bản:** 1.0
@@ -52,6 +56,10 @@ Fraud cung cấp `fraud.api.FraudEvaluation` cho Transfer. `JdbcFraudEvaluation`
 | [BE-AI-01 — Báo cáo Kiểm chứng](BE-AI-01-verification-report.md) | Ma trận đánh giá nghiên cứu offline `BE-AI-01`. | Lịch sử; xem BE-AI-03 |
 | [BE-AI-03 — Triển khai và review](BE-AI-03-implementation-and-review.md) | Hồ sơ hiện hành theo pha, kiến trúc, quyết định, tác động, AC và owner review | Implemented; review còn mở |
 | [BE-AI-03 — Verification](BE-AI-03-verification-report.md) | Kết quả chạy lại, evidence kế thừa, ma trận bảo vệ và finding PR | Chưa nghiệm thu toàn task |
+| [BE-AI-04 — Thử nghiệm tổ hợp theo cặp](BE-AI-04-shadow-scenarios.md) | Lịch sử prototype; policy C1–C5 hiện hành xem báo cáo runtime | C5 HTTP đã kiểm; browser/acceptance còn mở |
+| [BE-AI-04 — Verification](BE-AI-04-verification.md) | Test unit, PostgreSQL và giới hạn runtime | Kiểm chứng một phần |
+| [BE-AI-04 — Runtime 07/12](BE-AI-04-runtime-verification-2026-12-07.md) | Hash class/image, DB mới giữ volume cũ, guard seed, login/OTP và C5 HTTP | Kiểm chứng phần ghi trong report; chưa nghiệm thu toàn task |
+| [BE-AI-04 — Khôi phục QA](BE-AI-04-qa-access-recovery-proposal.md) | Phương án user duyệt, tác động và đường credential/fixture chính thức | Đã thực hiện lựa chọn B |
 | [BE-AI-02 — Thử nghiệm tín hiệu](BE-AI-02-risk-signals-and-levels.md) | Số đo prompt/payload cũ và các đề xuất, xem BE-AI-03 để biết runtime | Lịch sử/tham khảo |
 
 VP-17 sửa mapper của đường khóa review để đọc được `matched_value` SQL NULL trên cờ hợp lệ. Giữ khóa NOWAIT, giải quyết xung đột terminal và audit cùng transaction. [Phiếu VP-17](../../../integration-e2e-audit/evidence/VP-17/2026-12-04-222346-470e62a/run.md).

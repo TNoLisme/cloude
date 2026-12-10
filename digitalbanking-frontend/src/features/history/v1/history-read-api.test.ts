@@ -33,6 +33,35 @@ it("reads v1 history with a safe customer filter and reference detail", async ()
   api.dispose();
 });
 
+it("rejects malformed legacy QA references while accepting contract-compliant fixture references", async () => {
+  const item = { ...historyItems[0], reference: "TXN20261207QAHIST0001" };
+  const payload = {
+    items: [item],
+    page: {
+      number: 0,
+      size: 20,
+      totalElements: 1,
+      totalPages: 1,
+      first: true,
+      last: true,
+    },
+    asOf: "2026-12-07T05:00:00Z",
+  };
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(Response.json(payload))
+    .mockResolvedValueOnce(
+      Response.json({
+        ...payload,
+        items: [{ ...item, reference: "TXNQAHIST0001" }],
+      }),
+    );
+  const api = createV1HistoryReadApi({ baseUrl: "/api/v1", fetch: fetcher });
+  expect((await api.list()).items[0].reference).toBe(item.reference);
+  await expect(api.list()).rejects.toMatchObject({ code: "INVALID_RESPONSE" });
+  api.dispose();
+});
+
 it("rejects unsafe history query and reference before any request", () => {
   const fetcher = vi.fn<typeof fetch>();
   const api = createV1HistoryReadApi({ baseUrl: "/api/v1", fetch: fetcher });

@@ -138,20 +138,20 @@ try {
   }, { "Idempotency-Key": randomUUID() });
   const reference = sourceEvent.body.reference;
   const correlationId = sourceEvent.body.correlationId;
-  const from = new Date(Date.parse(sourceEvent.body.createdAt) + 7*3600000 - 600000).toISOString().slice(0,16);
-  const to = new Date(Date.parse(sourceEvent.body.createdAt) + 7*3600000 + 600000).toISOString().slice(0,16);
+  const from = new Date(Date.parse(sourceEvent.body.createdAt) - 600000).toISOString().slice(0,16);
+  const to = new Date(Date.parse(sourceEvent.body.createdAt) + 600000).toISOString().slice(0,16);
   report.phase = "list detail and URL filters";
   const page = await actor.context.newPage();
   await page.goto(origin + "/staff/audit");
   for (const [label, value] of [["Reference", reference], ["Correlation ID", correlationId],
-    ["Mã người thực hiện", customer.user.userId], ["Hành động", "TRANSFER_COMPLETED"],
-    ["Từ thời điểm (giờ Việt Nam)", from], ["Đến thời điểm (giờ Việt Nam, không bao gồm)", to]]) {
+    ["Actor user ID", customer.user.userId], ["Hành động", "TRANSFER_COMPLETED"],
+    ["Từ (UTC, bao gồm)", from], ["Đến (UTC, không bao gồm)", to]]) {
     await page.getByLabel(label, { exact: true }).fill(value);
   }
   const search = async () => {
     const expected = {};
     for (const [key, label] of [["reference", "Reference"], ["correlationId", "Correlation ID"],
-      ["actorUserId", "Mã người thực hiện"], ["action", "Hành động"]]) {
+      ["actorUserId", "Actor user ID"], ["action", "Hành động"]]) {
       expected[key] = (await page.getByLabel(label, { exact: true }).inputValue()).trim();
     }
     return Promise.all([
@@ -173,7 +173,7 @@ try {
   const [detail] = await Promise.all([wait(page, "/audit/" + record.auditId),
     page.getByRole("link", { name: "#" + record.auditId, exact: true }).click()]);
   assert.equal(detail.status(), 200);
-  await page.getByText("Hash bản ghi", { exact: true }).waitFor();
+  await page.getByText("Record hash", { exact: true }).waitFor();
   assert.equal(await page.getByRole("link", { name: reference, exact: true }).getAttribute("href"), "/staff/transactions/" + reference);
   await photo(page, "01-audit-detail.png");
   await page.getByRole("button", { name: "Về danh sách", exact: true }).click();
@@ -183,8 +183,8 @@ try {
   await page.getByLabel("Hành động", { exact: true }).fill("");
   const [changed] = await search();
   const applied = Object.fromEntries([...new URL(changed.url()).searchParams].filter(([key]) => !["page","size"].includes(key)));
-  assert.equal(applied.from, new Date(from + ":00+07:00").toISOString());
-  assert.equal(applied.to, new Date(to + ":00+07:00").toISOString());
+  assert.equal(applied.from, new Date(from + ":00Z").toISOString());
+  assert.equal(applied.to, new Date(to + ":00Z").toISOString());
   assert.equal((await changed.json()).items.length, 2);
 
   report.phase = "downloads";

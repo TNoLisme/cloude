@@ -1,0 +1,21 @@
+
+> digitalbanking-frontend@0.1.0 test C:\project\cloude\digitalbanking-frontend
+> vitest run "--maxWorkers=1" "--testTimeout=60000" "src/features/accounts/v1/V1CustomerDashboard.test.tsx"
+
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx (8 tests) 46329ms
+   ✓ integrated M5 form: validation/review  6367ms
+   ✓ integrated M5 form: submit/receipt  7089ms
+   ✓ integrated M5 form: submit/receipt-completed  6003ms
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  1075ms
+   ✓ opens approved M3 history and limits screens through v1 reads  2900ms
+   ✓ reads masked v1 accounts, opens account overview, and reads profile  14988ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  7827ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  05:34:34
+   Duration  61.36s (transform 823ms, setup 0ms, collect 12.87s, tests 46.33s, environment 1.32s, prepare 210ms)
+

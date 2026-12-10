@@ -1,0 +1,26 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx (16 tests) 75420ms
+   ✓ blocks an auditor's direct approval URL without requesting approval data  390ms
+   ✓ keeps fraud review read-only for ADMIN  1478ms
+   ✓ keeps fraud review read-only for AUDITOR  2498ms
+   ✓ sends one v1 POST for ALLOW and displays ALLOWED  7139ms
+   ✓ sends one v1 POST for BLOCK and displays BLOCKED  6587ms
+   ✓ sends one v1 POST for ESCALATE and displays UNDER_REVIEW  6583ms
+   ✓ sends one v1 POST for CLOSE and displays CLOSED  6176ms
+   ✓ reconciles review HTTP 409 using exact reference without replay  5016ms
+   ✓ reconciles review HTTP 500 using exact reference without replay  6579ms
+   ✓ removes the fraud review action after an authoritative 403  5818ms
+   ✓ does not expose audit export to an Admin with read access  573ms
+   ✓ shows export HTTP 413 without downloading or retrying  5088ms
+   ✓ shows export HTTP 403 without downloading or retrying  6946ms
+   ✓ shows export HTTP 429 without downloading or retrying  7576ms
+   ✓ hands a successful export to the browser once and releases its object URL  5972ms
+   ✓ reads only masked accounts for an auditor's exact-ID customer URL  999ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  01:17:29
+   Duration  93.18s (transform 635ms, setup 0ms, collect 14.87s, tests 75.42s, environment 1.19s, prepare 816ms)
+

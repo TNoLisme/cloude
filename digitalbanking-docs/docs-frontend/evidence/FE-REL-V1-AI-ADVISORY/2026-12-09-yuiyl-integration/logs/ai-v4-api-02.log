@@ -1,0 +1,21 @@
+rule-C1 PASS
+rule-Burst PASS
+rule-C3 PASS
+rule-C4 PASS
+provider-score-0.6999 PASS
+provider-score-0.7 PASS
+provider-score-0.8999 PASS
+provider-score-0.9 PASS
+provider-fallback-HTTP_ERROR PASS
+provider-fallback-INVALID_RESPONSE PASS
+provider-fallback-TIMEOUT PASS
+customer-staff-denial PASS
+C2-real-transfer-setup PASS
+transfer-replay PASS
+transfer-conflict PASS
+rule-C2 PASS
+C5-real-transfer-setup PASS
+rule-C5 PASS
+balance-exact-after-replay PASS
+staff-trace-persists PASS
+{"passed":20,"failed":0}

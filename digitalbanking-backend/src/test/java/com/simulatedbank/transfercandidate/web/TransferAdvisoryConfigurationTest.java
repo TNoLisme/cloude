@@ -104,6 +104,63 @@ class TransferAdvisoryConfigurationTest {
                 });
     }
 
+    @Test
+    void bindsTheSharedAdvisoryDeadlineDefaults() {
+        runner.run(context -> {
+            assertThat(context).hasNotFailed();
+            var advisory = context.getBean(AppProperties.class).transfer().advisory();
+            assertThat(advisory.budgetMillis()).isEqualTo(4500L);
+            assertThat(advisory.systemOne().timeoutSeconds()).isEqualTo(4);
+        });
+    }
+
+    @Test
+    void loadsYamlDefaultsAndExplicitEnvironmentOverrides() {
+        assertYamlTimeouts(java.util.Map.of(), 4500L, 4);
+        assertYamlTimeouts(java.util.Map.of(
+                "APP_TRANSFER_ADVISORY_BUDGET_MILLIS", "4500",
+                "APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS", "4"), 4500L, 4);
+        // Different values prove the variables are consumed rather than silently defaulted.
+        assertYamlTimeouts(java.util.Map.of(
+                "APP_TRANSFER_ADVISORY_BUDGET_MILLIS", "3200",
+                "APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS", "3"), 3200L, 3);
+    }
+
+    private void assertYamlTimeouts(java.util.Map<String, Object> variables, long budgetMillis, int seconds) {
+        new ApplicationContextRunner().withUserConfiguration(Properties.class)
+                .withInitializer(context -> {
+                    var sources = context.getEnvironment().getPropertySources();
+                    sources.remove("systemEnvironment");
+                    sources.remove("systemProperties");
+                    sources.addFirst(new org.springframework.core.env.SystemEnvironmentPropertySource(
+                            "syntheticEnvironment", variables));
+                    try {
+                        var yaml = new org.springframework.boot.env.YamlPropertySourceLoader().load(
+                                "applicationYaml", new org.springframework.core.io.ClassPathResource("application.yml"));
+                        yaml.forEach(sources::addLast);
+                    } catch (java.io.IOException error) {
+                        throw new IllegalStateException("Cannot load application.yml", error);
+                    }
+                }).run(context -> {
+                    assertThat(context).hasNotFailed();
+                    var advisory = context.getBean(AppProperties.class).transfer().advisory();
+                    assertThat(advisory.budgetMillis()).isEqualTo(budgetMillis);
+                    assertThat(advisory.systemOne().timeoutSeconds()).isEqualTo(seconds);
+                });
+    }
+
+    @Test
+    void rejectsAssessmentBudgetOutsideSupportedRange() {
+        for (long budgetMillis : new long[] {49, 10001}) {
+            runner.withPropertyValues("app.transfer.advisory.enabled=true",
+                    "app.transfer.advisory.budget-millis=" + budgetMillis).run(context -> {
+                assertThat(context).hasFailed();
+                assertThat(context.getStartupFailure()).hasRootCauseMessage(
+                        "app.transfer.advisory.budget-millis must be between 50 and 10000");
+            });
+        }
+    }
+
     @Configuration(proxyBeanMethods = false)
     @EnableConfigurationProperties(AppProperties.class)
     static class Properties {

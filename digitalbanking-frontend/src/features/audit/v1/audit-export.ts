@@ -1,6 +1,6 @@
+import { auditFilterQuery, type AuditSearchFilters } from "./audit-search-api";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
 import type { operations } from "../../../shared/api/generated/openapi";
-import { auditFilterKeys, type AppliedAuditFilters } from "./audit-filters";
 
 type ExportQuery = NonNullable<
   operations["exportAudit"]["parameters"]["query"]
@@ -16,8 +16,8 @@ const formats = {
 export async function exportAudit(
   client: ApiClient,
   options: {
-    reference: string;
-    filters?: AppliedAuditFilters;
+    reference?: string;
+    filters?: AuditSearchFilters;
     format: AuditExportFormat;
     maxRows: number;
     signal: AbortSignal;
@@ -32,11 +32,8 @@ export async function exportAudit(
     throw new RangeError("Invalid audit export row limit");
 
   const query = new URLSearchParams({ format, maxRows: String(maxRows) });
-  if (reference) query.set("reference", reference);
-  for (const key of auditFilterKeys) {
-    const value = options.filters?.[key];
-    if (value) query.set(key, value);
-  }
+  const filters = options.filters ?? { reference: reference || undefined };
+  for (const [key, value] of auditFilterQuery(filters)) query.set(key, value);
   const { contentType, extension } = formats[format];
   const response = await client.download("/audit/export", {
     query,

@@ -29,6 +29,20 @@ public interface AdvisoryClassifier {
         return new ClassifierOutcome(ClassifierStatus.HTTP_ERROR, OptionalDouble.empty(), null, null, null);
     }
 
+    default ClassifierOutcome scoreWithOutcome(PreTransferAdvisoryService.Features features,
+                                               PreTransferRuleScorer.Result rule, ScenarioContext scenario,
+                                               Duration remaining) {
+        return scoreWithOutcome(features, rule, remaining);
+    }
+
+    record ScenarioContext(String policyVersion, String caseCode, Integer pairRecentCount,
+                           java.math.BigDecimal pairRecentSum, Long pairLatestAgeSeconds,
+                           java.math.BigDecimal pairLatestAmount, Integer pairBaselineCount,
+                           Integer pairBaselineDays, java.math.BigDecimal pairBaselineMedian,
+                           Long pairBaselineMedianGapSeconds, Integer pairBurstPriorCount,
+                           java.math.BigDecimal pairBurstPriorSum, Boolean pairComplete, Boolean incomingComplete,
+                           Integer incomingMatchingCount, Boolean incomingDistinctCounterparty, Boolean incomingSenderSameCustomer) { }
+
     static AdvisoryClassifier disabled() {
         return new AdvisoryClassifier() {
             @Override

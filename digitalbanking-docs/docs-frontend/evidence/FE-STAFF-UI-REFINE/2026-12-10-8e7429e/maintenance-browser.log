@@ -1,0 +1,1 @@
+{"fixture":"AuthResponse ADMIN synthetic; GET holds empty; all other API intercepted as 503; no backend","calls":[{"path":"/api/v1/auth/capabilities","method":"GET"},{"path":"/api/v1/auth/session","method":"GET"},{"path":"/api/v1/admin/approvals","method":"GET"},{"path":"/api/v1/admin/retention/holds","method":"GET"}],"pageOverflow":false,"writes":[]}

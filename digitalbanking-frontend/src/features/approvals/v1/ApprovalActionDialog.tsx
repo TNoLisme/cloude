@@ -160,7 +160,7 @@ export function ApprovalActionDialog({
         signal,
         body: action.body,
         idempotencyKey: key,
-        stepUpChallenge: proof.current,
+        stepUpChallengeId: proof.current,
       });
       const receipt = receiptSchema.safeParse(response.data);
       const expected =

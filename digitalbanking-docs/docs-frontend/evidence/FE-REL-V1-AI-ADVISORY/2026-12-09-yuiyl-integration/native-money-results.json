@@ -1,0 +1,19 @@
+{
+  "transport": "real browser + local HTTP API, MSW off",
+  "provider": "controlled HTTP provider double",
+  "rows": [
+    {
+      "id": "native-pending-confirm-OTP",
+      "status": "PASS",
+      "sameKey": true,
+      "sameBody": true,
+      "transferPosts": 2
+    },
+    {
+      "id": "native-OTP-replay-no-second-debit",
+      "status": "PASS",
+      "reference": "TXN13057566AKDPD9E0KKSB",
+      "debit": "10000001.00"
+    }
+  ]
+}

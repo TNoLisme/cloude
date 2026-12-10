@@ -43,7 +43,39 @@ public interface AdvisoryAssessmentQuery {
             int totalDurationMs,
             Instant assessedAt,
             String correlationId,
-            String transferReference) { }
+            String transferReference,
+            String warningLevel,
+            String decisionSource) {
+        public Summary(
+                String assessmentId,
+                String draftId,
+                String evaluationPhase,
+                String customerId,
+                String sourceAccountId,
+                String sourceAccountMasked,
+                String destinationAccountId,
+                String destinationAccountMasked,
+                String amount,
+                String currency,
+                String purposeCategory,
+                boolean purposeSelfDeclared,
+                String finalStatus,
+                String ruleStatus,
+                List<String> ruleReasons,
+                String classifierStatus,
+                Double classifierScore,
+                List<String> contributingSources,
+                int totalDurationMs,
+                Instant assessedAt,
+                String correlationId,
+                String transferReference) {
+            this(assessmentId, draftId, evaluationPhase, customerId, sourceAccountId, sourceAccountMasked,
+                    destinationAccountId, destinationAccountMasked, amount, currency, purposeCategory,
+                    purposeSelfDeclared, finalStatus, ruleStatus, ruleReasons, classifierStatus,
+                    classifierScore, contributingSources, totalDurationMs, assessedAt, correlationId,
+                    transferReference, null, null);
+        }
+    }
 
     record Explanation(
             String summaryCode,
@@ -87,9 +119,12 @@ public interface AdvisoryAssessmentQuery {
             String promptVersion,
             Integer classifierConfigVersion,
             Double classifierThreshold,
+            Double classifierRedThreshold,
             Integer classifierHttpStatus,
             int ruleDurationMs,
             Integer classifierDurationMs,
+            String warningLevel,
+            String decisionSource,
             Explanation explanation,
             List<Summary> relatedPasses) { }
 }

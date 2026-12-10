@@ -36,7 +36,7 @@ it("shows account detail using only the masked number and server owner", () => {
   render(<CustomerAccountDetailPanel account={v2Account} />);
   expect(screen.getByText(v2Account.owner.fullName)).toBeTruthy();
   expect(screen.getByText(account.accountNumberMasked)).toBeTruthy();
-  expect(screen.getByText("25.000.000,00 ₫")).toBeTruthy();
+  expect(screen.getByText("25.000.000 ₫")).toBeTruthy();
 });
 it("shows a safe fallback for an unknown account status", () => {
   render(

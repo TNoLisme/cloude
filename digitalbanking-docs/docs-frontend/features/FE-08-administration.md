@@ -1,5 +1,7 @@
 # FE-08 — Quản trị vai trò và đặc quyền
 
+> Trong bản FE-REL-V1-AUDIT-14, maker chọn nhân viên đích từ staff directory phân trang theo cursor, theo quyền BE và luồng review hiện có. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-08 |
@@ -81,6 +83,12 @@ FE-08-01 trong tracker, phụ thuộc FE-05-02. FE-08-01 bổ sung form role/pri
 
 ## 12. Vấn đề cần chốt
 
+Chỉ đạo cuối 03/12/2026: tích hợp API thật trước, UI chốt tổng thể sau. `/staff/maker-checker` dùng actor/CSRF phiên thật; QA targetUserId lấy từ login `qa-maker`, không dùng4002 fixture. Smoke bốn role/privilege operations apply/replay đạt, role AUDITOR và CHECKER thêm cho target QA được thu hồi bằng cặp operation ngược. [Run-03](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-03.md); browser critical flow, UI acceptance và merge chưa đóng.
+
+Chốt tiếp 03/12/2026: người điều hành đồng ý cả 5 phương án P2. Preview v1 mới dùng shared workspace/controller FE-05: Admin nhập exact targetUserId từ QA (gợi ý tổng hợp 4002), chọn 4 operation và review trước gửi. Maker khác target; checker ADMIN + CHECKER khác maker và target. Không tạo API lookup hoặc xác nhận danh tính từ ID. Host API thật chưa mở write, production lookup và owner review giữ mở. Preview v2 §13 giữ nguyên. [Run-02](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-02.md).
+
+P2 ngày 03/12/2026: [readiness](../management/22-p2-maker-checker-readiness.md) phân biệt server idempotency/binding đã có với lựa chọn FE chưa chốt về nguồn targetUserId, action policy và retry/reload. Chưa mở role proposal/decision hoặc handler POST; metadata approval dùng chung bổ sung theo FE-05. Không đóng FET-12 từ phần đọc.
+
 GAP-03 tìm target user, GAP-07 matrix và session capability, GAP-08 binding/retry admin. Định nghĩa role/permission và quản trị user đầy đủ thuộc OI-API-10/18 cần BA/BE chốt trước mở rộng.
 
 ## 13. FE-08-01-MOCK — bản xem ngày 21/11/2026
@@ -104,3 +112,8 @@ Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/
 ## GO-LIVE — 05/12/2026
 
 GO-LIVE / DEC-GOLIVE-002: /staff/roles mở ở production v1 cho Admin, không cần VITE_QA_ROLE_EXACT_ID. Target là native select từ GET /admin/users, không nhập tùy ý: keyset20, về đầu/tiếp theo, clear lựa chọn khi đổi trang, loading/error khóa submit, không self/CUSTOMER. Hiển thị ID/roles/CHECKER, không PII. Shared OTP/idempotency/maker-checker giữ nguyên; snapshot stale vẫn do server kiểm version. Không mở v2 preview writes.
+
+
+## UI staff — 10/12/2026
+
+Thiết kế lại card/form/button/icon theo yêu cầu người dùng, chỉ trình bày. Hành vi nghiệp vụ và contract không đổi. Shared và screen design ghi phạm vi; [phiếu thực thi](../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md). Chờ review UI.

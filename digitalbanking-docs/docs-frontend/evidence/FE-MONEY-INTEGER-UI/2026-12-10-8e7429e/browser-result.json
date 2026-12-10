@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "date": "2026-12-10T04:59:53.998Z",
+  "mode": "MSW synthetic",
+  "viewports": [
+    1440,
+    360
+  ],
+  "checks": [
+    "balance/limits no zero fraction",
+    "integer history inputs hydrate from API decimal URL",
+    "fractional input rejected",
+    "integer input→canonical .00 query",
+    "transfer review integer, no transfer submitted"
+  ]
+}

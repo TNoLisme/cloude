@@ -1,5 +1,7 @@
 # FE-01 — Xác thực và phiên
 
+> Trong bản FE-REL-V1-AUDIT-14, mật khẩu → OTP, đăng nhập thiết bị tin cậy bằng WebAuthn theo capability, quản lý tại /security/devices. Step-up chuyển tiền/phê duyệt dùng OTP. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
+
 > M4 v1 ngày 27/11/2026: phiên staff Operations/Admin/Auditor được điều hướng vào khu vực staff chỉ đọc; role ở FE chỉ quyết định menu/route, GET vẫn do BE gate. 403 từ BE loại cache staff, 401 quay lại đăng nhập; logout/đổi phiên xóa cache và hủy request. Browser M4 đang kiểm chứng tại [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M4/2026-11-27-b368888/run-01.md]].
 
 | Thuộc tính | Giá trị |
@@ -54,6 +56,16 @@ Trạng thái đã có code và các vùng chờ cập nhật được ghi trong
 
 ## 5. Trạng thái giao diện
 
+### FE-01-01-MULTITAB-LOGOUT — P0 ngày 03/12/2026
+
+Runtime v1 logout xóa dữ liệu local, lấy CSRF mới qua GET session rồi POST logout trong một lượt Web Lock cùng origin dùng chung với bootstrap/cấp phiên. Refresh phục vụ logout không mở lại dashboard/metadata UI. Signal tới peer chỉ chứa invalidate và phát sau khi lượt logout kết thúc; không abort bootstrap peer trước bước lấy CSRF mới. UI chỉ báo “Đã đăng xuất” khi server trả 204; lỗi/actor khác/context cũ không được ghi nhận thành công. Không tự retry 403 hoặc sửa policy BE. [Nguồn yêu cầu, chi tiết và kiểm chứng](../evidence/FE-01-01-MULTITAB-LOGOUT/2026-12-03-c1092cc/run-01.md). Browser/API và mức nghiệm thu được ghi riêng; không đóng FET-13/task cha từ unit test.
+
+### FE-01-01-OTP-COOLDOWN — sửa P0 ngày 02/12/2026
+
+Login OTP dùng cùng form cho runtime v1 và preview v2. `Retry-After` từ `resendChallenge` chỉ chặn gửi lại; ô OTP và `verifyOtp` tiếp tục dùng mã hiện tại còn hiệu lực. `Retry-After` từ `verifyOtp` chặn riêng việc xác minh. Gửi lại thành công hoặc lỗi không xóa thời gian chờ của verify, không reset attempts tại FE. Mỗi thao tác vẫn dùng khóa request chung để tránh verify/resend đồng thời. Hết hạn theo `expiresAt`, mã terminal và phương thức chưa hỗ trợ khóa cả hai thao tác. Không tự retry.
+
+Chỉ đạo người dùng và kết quả thực hiện tại [phiếu P0-OTP](../evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/run-01.md). Không suy ra FET-02 hoặc task cha đã nghiệm thu từ sửa lỗi này.
+
 | Trạng thái | UI |
 |---|---|
 | Boot/loading | Logo và trạng thái khôi phục, chờ session |
@@ -87,13 +99,9 @@ Path tương đối với /api/v1. DTO và response theo OpenAPI.
 
 Username normalize theo 07, password giữ nguyên. OTP/passcode là string theo schema. 401 AUTH_OTP_INVALID ở challenge, 401 session expired ở session. 423/410/429 hiển thị theo API-ERR-01, attempts/TTL từ server.
 
-VP-04 tách thời hạn chờ theo `Retry-After` của verify và resend trong flow đăng nhập. Resend bị giới hạn vẫn cho phép xác minh mã còn hiệu lực. Verify bị giới hạn khóa nhập và xác minh tới mốc máy chủ trả về. Challenge terminal hoặc quá TTL dừng cả hai thao tác, còn đường đăng nhập lại.
-
 ## 9. Trường hợp đặc biệt
 
 Double submit bị khóa. Challenge context hết khi đổi user/purpose. Resend vô hiệu OTP nhập cũ. Tab sleep tính lại countdown. WebAuthn cancel/unsupported cho fallback được phép. Thay đổi phiên trong lúc request đang chạy loại response cũ. Logout offline báo kết quả server chưa xác nhận.
-
-VP-05 cho phép logout v1 lấy lại CSRF và gửi lại đúng một lần sau 403, nếu session vẫn khớp actor và thời điểm hết hạn tuyệt đối của phiên đang logout. Tín hiệu đa tab chỉ dùng để dọn phiên và cache local. Browser kiểm 204, 401 ở cả hai tab và lỗi mạng chưa xác nhận theo [phiếu VP-05](../../integration-e2e-audit/evidence/VP-05/2026-12-04-152109-952044a/run.md).
 
 ## 10. Tiêu chí nghiệm thu
 
@@ -137,18 +145,21 @@ User gửi ảnh và yêu cầu hai nửa hình/form, logo/tên dự án hiện 
 
 Người phụ trách FE chốt trong chat: “tôi muốn sau khi đăng nhập thành công thì vào phần dashboard của customer, và trên màn hình chính của customer thì bỏ phần hiển thị trạng thái hoạt động của tài khoản ( đang hoạt động )”. Quyết định này thay thế phần giữ màn phiên chung sau login **đối với CUSTOMER**: trong preview auth v2, người dùng có userType và role CUSTOMER đến tổng quan `/customer?authPreview=v2`, dùng cùng controller phiên; không seed phiên customer riêng. Màn tổng quan không hiển thị status tài khoản; chi tiết vẫn đọc status theo contract. Vai trò khác giữ màn phiên chung; chưa chốt mapping GAP-07. Preview riêng vẫn tồn tại. Bản mock đang chờ review, không chứng minh runtime v2 hay quyền/ownership BE. Chi tiết: [[digitalbanking-docs/docs-frontend/evidence/FE-02-01/2026-11-18-b9ba604/run-03.md]].
 
-## VP-24 · Kiểm chứng trên demo HTTPS (05/12/2026)
+### Cập nhật ngày 29/11/2026 — Bố cục login OTP
 
-SPA đóng gói đã kiểm Chrome với API thật qua Nginx TLS: username/password → OTP → cookie `DB_SESSION` đủ flags/Max-Age → session reload/account deep link → logout và 401 sau thu hồi. CSRF sai/vắng bị chặn, không phát sinh transfer. Auth flow dùng CSP nonce cho CSS Ant Design và Zod `jitless`; không đổi contract auth v1. Gate review Security và phạm vi còn mở được tách trong [phiếu VP-24](../../integration-e2e-audit/evidence/VP-24/2026-12-05-000818-6304243/run.md).
+Màn AUTH-CHALLENGE dùng cách trình bày mới theo ảnh người phụ trách FE cung cấp. Đồng hồ góc trên bên phải đọc `expiresAt` từ challenge, sáu ô hiển thị mặc định và có thể nhập mã 7–8 chữ số theo contract. Kiểm chứng Chrome QA v1 và preview v2 MSW ở [OTP UI run-01](../evidence/FE-01-01-OTP-UI/2026-11-29-c1092cc/run-01.md).
+
+### Passcode v1 — 30/11/2026
+
+Theo DEC-ID-PASSCODE-20261130 và OpenAPI1.3.0, v1 có login nhanh bằng passcode6–8 số chỉ khi server xác nhận cookie DB_DEVICE còn hiệu lực, không lưu proof ở FE. Login mật khẩu vẫn OTP. Màn /security/passcode quản lý đăng ký/đặt lại/quên thiết bị: chỉ phiên password+OTP, từng thao tác phải OTP mới; đổi/đặt lại hủy các đăng ký cũ và session passcode. CanManage do server trả. Secret chỉ ở input/request memory, xóa sau gửi/kết thúc; countdown dùng expiresAt, Retry-After điều khiển thử lại. Feature mặc định tắt, v2/mock cũ không tự hỗ trợ lifecycle mới.
+
+Shared step-up nhận OTP/PASSCODE theo challenge server; PASSCODE có fallback OTP giữ ID/budget/binding/expiry. Không tự mở approval write UI staff: người dùng chốt chỉ API/helper dùng chung, staff vẫn chỉ đọc. Bằng chứng và giới hạn tại [run-01](../evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/run-01.md); FIDO enrollment vẫn ngoài phạm vi.
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Passcode login hiện lỗi local theo field, focus lỗi đầu khi submit; username/passcode không hợp lệ không phát request. Chọn phương thức nhận focus h1; quay về password trả focus cho nút chuyển phương thức. Settings có helper/error/aria cho device name, OTP/passcode/confirm, thời điểm hết hạn và focus challenge/opener. Xóa secret sau xử lý và mọi khóa quyền/busy/Retry-After giữ nguyên. Host customer/staff lazy có loading và lỗi tải giao diện, không thay session lifecycle. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
 
 
-## FINAL-2026-12-05 — Trusted credential (thiết kế đã chốt, kiểm chứng riêng)
+## FE-FND-03-UI-REFRESH — 05/12/2026
 
-DEC-FINAL-002 mở enrollment/list/revoke và login native PIN/sinh trắc bằng WebAuthn UV. User vừa hoàn tất MFA (≤5 phút) chọn đăng ký, xác nhận bằng authenticator, nhận trust 30 ngày. Danh sách chỉ credential của actor; revoke thu hồi session gắn credential. Password+OTP giữ fallback. Legacy raw-PIN request không thể bypass proof. Hợp đồng API/OpenAPI v1 và FET-02/13 được mở rộng cùng implementation; không coi phần mô tả này là evidence PASS. Phiếu: `evidence/FE-FINAL-CREDENTIALS/2026-12-05-af35c5d/run-01.md`.
-
-
-## Cập nhật FINAL — 05/12/2026
-
-FINAL v1: nút native login và TrustedDevicePanel dùng WebAuthn browser thật, owner list/enroll/revoke, hủy ceremony khi đổi phiên, fallback password+OTP. Không truyền raw PIN. Public UUID hint được phép theo DEC-FINAL-002; xem source shared/auth/webauthn.ts và evidence FE-FINAL-CREDENTIALS.
-
-Chi tiết quyết định, API, storage và vận hành: [[digitalbanking-docs/docs-common/design/FINAL-2026-12-05.md]]. Kết quả thực chạy: [[digitalbanking-docs/integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md]].
+BankingAppearance chỉ bọc renderAuthenticated. Login/password/passcode picker và login OTP chưa redesign, chờ người dùng chốt riêng. Security/passcode sau login đổi shell/panel thiết bị/setup/lưu ý; quyền, OTP, busy/cooldown, cảnh báo hậu quả reset và secret clearing giữ nguyên. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].

@@ -1,3 +1,4 @@
+import { CheckSquareOutlined } from "@ant-design/icons";
 import { useEffect, useState } from "react";
 import { Alert, Button, Descriptions, Select, Spin } from "antd";
 import {
@@ -85,7 +86,7 @@ function Content({ client }: { client: ApiClient }) {
   });
   const goBack = () => setFilters({ requestType, status, page });
   return (
-    <div className={styles.shell}>
+    <div className={`staff-workspace ${styles.shell} ${styles.staffV1}`}>
       <aside className={styles.sidebar}>
         <Brand compact />
         <nav aria-label="Điều hướng preview staff">
@@ -146,7 +147,10 @@ function Content({ client }: { client: ApiClient }) {
                 />
               )}
               {detail.data && (
-                <Panel title={`Yêu cầu #${detail.data.approvalId}`}>
+                <Panel
+                  icon={<CheckSquareOutlined aria-hidden="true" />}
+                  title={`Yêu cầu #${detail.data.approvalId}`}
+                >
                   <Descriptions
                     column={1}
                     colon={false}
@@ -278,6 +282,7 @@ function Content({ client }: { client: ApiClient }) {
                 (list.data.items.length ? (
                   list.data.items.map((item) => (
                     <Panel
+                      icon={<CheckSquareOutlined aria-hidden="true" />}
                       key={item.approvalId}
                       title={`Yêu cầu #${item.approvalId}`}
                     >

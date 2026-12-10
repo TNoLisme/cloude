@@ -120,6 +120,142 @@ function renderWorkspace(
 }
 
 describe("AdvisoryAssessmentTracePanel", () => {
+  it("explains scenarios-v2 classifier score without a rule case as non-contributing", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockImplementation(async (input) =>
+      String(input).includes("/admin/advisory-assessments/101")
+        ? Response.json({
+            ...sampleDetail101,
+            finalStatus: "NO_WARNING",
+            ruleStatus: "NO_WARNING",
+            classifierStatus: "SUCCESS",
+            classifierScore: 0.9,
+            featureVersion: "scenarios-qa-v1",
+            evaluationPhase: "COMBINED",
+            rulePolicySnapshot: {
+              policyVersion: "scenarios-qa-v1",
+              caseCode: "NONE",
+            },
+            explanation: {
+              summaryCode: "SCENARIO_RULE_AND_SYSTEMONE_NO_CASE",
+              ruleEvaluated: true,
+              ruleMatchedReasons: [],
+              classifierParticipated: true,
+              classifierTriggered: true,
+              finalDecisionBasis:
+                "SCENARIO_RULE_NO_CASE_SYSTEMONE_SCORE_ABOVE_THRESHOLD_NON_CONTRIBUTING",
+            },
+            relatedPasses: [],
+          })
+        : Response.json({
+            items: [sampleSummary1],
+            page: {
+              number: 0,
+              size: 20,
+              totalElements: 1,
+              totalPages: 1,
+              first: true,
+              last: true,
+            },
+            asOf: "2026-12-05T10:05:00Z",
+          }),
+    );
+    renderWorkspace("/staff/advisory", fetcher);
+    fireEvent.click(await screen.findByText("#101"));
+    expect(
+      await screen.findByText(
+        /SystemOne vượt ngưỡng nhưng không được phép tự tạo cảnh báo/i,
+      ),
+    ).toBeTruthy();
+  });
+
+  it("renders scenarios-v4 warningLevel, decisionSource, dual thresholds and provider explanation", async () => {
+    const v4Summary = {
+      ...sampleSummary1,
+      assessmentId: "201",
+      finalStatus: "WARNING",
+      ruleStatus: "NO_WARNING",
+      ruleReasons: [],
+      classifierStatus: "SUCCESS",
+      classifierScore: 0.93,
+      contributingSources: ["SYSTEMONE"],
+      warningLevel: "RED",
+      decisionSource: "PROVIDER",
+    };
+    const fetcher = vi.fn<typeof fetch>().mockImplementation(async (input) =>
+      String(input).includes("/admin/advisory-assessments/201")
+        ? Response.json({
+            ...sampleDetail101,
+            ...v4Summary,
+            classifierConfigVersion: 2,
+            classifierThreshold: 0.7,
+            classifierRedThreshold: 0.9,
+            classifierModel: "cf/@cf/cloudflare/clef-omni",
+            promptVersion: "internal-advisory-v5",
+            featureSnapshot: {
+              ...sampleDetail101.featureSnapshot,
+              recipientActivity: {
+                version: "recipient-activity-v1",
+                currentWindowComplete: true,
+                baselineStatus: "AVAILABLE",
+                baselineAvailableWindows: 14,
+                externalIncomingCount24h: 4,
+                externalIncomingAmount24h: 1200000,
+                externalDistinctSenders24h: 3,
+                externalOutgoingCount24h: 1,
+                externalOutgoingAmount24h: 300000,
+                externalDistinctRecipients24h: 1,
+                sameOwnerIncomingCount24h: 1,
+                sameOwnerOutgoingCount24h: 0,
+                baselineIncomingActiveWindows: 5,
+                baselineOutgoingActiveWindows: 0,
+                baselineIncomingCountMedian: 0.5,
+                baselineIncomingAmountMedian: 150000,
+                baselineOutgoingCountMedian: 0,
+                baselineOutgoingAmountMedian: 0,
+                incomingCountRatio: 8,
+                incomingAmountRatio: 8,
+                outgoingCountRatio: null,
+                outgoingAmountRatio: null,
+              },
+            },
+            explanation: {
+              summaryCode: "PROVIDER_RED_WARNING",
+              ruleEvaluated: true,
+              ruleMatchedReasons: [],
+              classifierParticipated: true,
+              classifierTriggered: true,
+              finalDecisionBasis: "PROVIDER_SCORE_AT_OR_ABOVE_RED_THRESHOLD",
+            },
+            relatedPasses: [],
+          })
+        : Response.json({
+            items: [v4Summary],
+            page: {
+              number: 0,
+              size: 20,
+              totalElements: 1,
+              totalPages: 1,
+              first: true,
+              last: true,
+            },
+            asOf: "2026-12-08T10:05:00Z",
+          }),
+    );
+    renderWorkspace("/staff/advisory", fetcher);
+    fireEvent.click(await screen.findByText("#201"));
+    expect(
+      await screen.findByText(/mức cảnh báo đỏ do provider quyết định/i),
+    ).toBeTruthy();
+    expect(screen.getByText(/vàng 0.7 \/ đỏ 0.9/i)).toBeTruthy();
+    expect(
+      screen.getAllByText(/recipient-activity-v1/i).length,
+    ).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/14\/30 cửa sổ đầy đủ/i)).toBeTruthy();
+    expect(
+      screen.getByText(/Tỷ lệ:\s*Không xác định\s*\/\s*Không xác định/i),
+    ).toBeTruthy();
+  });
+
   it("navigates to advisory trace, renders list, filters, detail, and sibling pass", async () => {
     const fetcher = vi.fn<typeof fetch>().mockImplementation(async (input) => {
       const url = String(input);

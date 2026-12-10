@@ -1,3 +1,4 @@
+import { SafetyOutlined } from "@ant-design/icons";
 import { useState } from "react";
 import { Alert, Button, Descriptions, Input } from "antd";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -8,7 +9,7 @@ import { isApiId } from "../../../shared/lib/id";
 import type { AuthResponse } from "../../../shared/auth/contracts";
 import type { components } from "../../../shared/api/generated/openapi";
 import { ApiError } from "../../../shared/api/client";
-import type { approvalApi } from "../v2/approval-api";
+import type { v1ApprovalApi as approvalApi } from "../v2/approval-api";
 import {
   ApprovalActionDialog,
   type ApprovalTransport,
@@ -133,7 +134,10 @@ export function RoleProposal({
     !directory.isFetching;
 
   return (
-    <Panel title="Đề xuất thay đổi quyền">
+    <Panel
+      icon={<SafetyOutlined aria-hidden="true" />}
+      title="Đề xuất thay đổi quyền"
+    >
       <Alert
         type="info"
         message="Chọn nhân viên từ danh sách được phép quản lý. Thay đổi cần người duyệt độc lập."

@@ -1,0 +1,25 @@
+{
+  "sourceSha": "992538cd45db03eda1883c81b02d218d27e4458f",
+  "startedAtUtc": "2026-12-08T16:16:09.104539+00:00",
+  "scenarios": [
+    {
+      "scenario": "auth",
+      "status": "FAIL",
+      "startedAtUtc": "2026-12-08T16:16:09.104896+00:00",
+      "runner": "vp25/auth.mjs",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "frontendListenerMatchesSpawnedProcess": true,
+      "command": [
+        "node",
+        "vp25/auth.mjs",
+        "<private-state>",
+        "auth/observations"
+      ],
+      "exitCode": 1,
+      "project": "banking-qa-vp03-a1296ad6",
+      "frontendForcedKill": false,
+      "cleanupExitCode": 0,
+      "elapsedSeconds": 40.411
+    }
+  ]
+}

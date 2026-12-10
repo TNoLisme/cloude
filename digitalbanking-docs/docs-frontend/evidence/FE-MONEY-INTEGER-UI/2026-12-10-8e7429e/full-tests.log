@@ -1,0 +1,203 @@
+
+> digitalbanking-frontend@0.1.0 test C:\project\cloude\digitalbanking-frontend
+> vitest run "--maxWorkers=2" "--testTimeout=60000"
+
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+stderr | src/features/audit/v1/AuditSearch.test.tsx > applies all filters only on submit, resets page/size and exports the applied snapshot
+Error: Not implemented: window.getComputedStyle(elt, pseudoElt)
+    at module.exports (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\jsdom@26.1.0\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at window.getComputedStyle (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\jsdom@26.1.0\node_modules\jsdom\lib\jsdom\browser\Window.js:895:7)
+    at measureScrollbarSize (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\getScrollBarSize.js:35:32)
+    at getTargetScrollBarSize (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\getScrollBarSize.js:83:10)
+    at C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\@rc-component+portal@1.1.2__8aa033335f6bdcfb032385b1cecccec1\node_modules\@rc-component\portal\lib\useScrollLocker.js:27:72
+    at C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\hooks\useLayoutEffect.js:18:12
+    at Object.react-stack-bottom-frame (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:23949:20)
+    at runWithFiberInDEV (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:1522:13)
+    at commitHookEffectListMount (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:11905:29)
+    at commitHookPassiveMountEffects (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:12028:11) undefined
+
+ ✓ src/features/audit/v1/AuditSearch.test.tsx (19 tests) 22030ms
+   ✓ applies all filters only on submit, resets page/size and exports the applied snapshot  7127ms
+   ✓ blocks invalid Actor user ID before requesting  2283ms
+   ✓ blocks invalid Reference before requesting  2218ms
+   ✓ blocks invalid Từ (UTC, bao gồm) before requesting  1956ms
+   ✓ handles detail HTTP 403 with safe feedback  348ms
+   ✓ handles detail HTTP 404 with safe feedback  369ms
+   ✓ handles detail HTTP 503 with safe feedback  714ms
+   ✓ shows empty results and hides export for operations  1106ms
+   ✓ removes previous results after a forbidden search and does not retry automatically  2664ms
+   ✓ removes cached result navigation when opening a forbidden detail  1682ms
+   ✓ restores applied audit filters from the URL on mount  1170ms
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx (8 tests) 28700ms
+   ✓ integrated M5 form: validation/review  6657ms
+   ✓ integrated M5 form: submit/receipt  3163ms
+   ✓ integrated M5 form: submit/receipt-completed  3003ms
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  482ms
+   ✓ opens approved M3 history and limits screens through v1 reads  1802ms
+   ✓ reads masked v1 accounts, opens account overview, and reads profile  8436ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  5078ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx (10 tests) 18264ms
+   ✓ shows export HTTP 413 without downloading or retrying  1709ms
+   ✓ shows export HTTP 403 without downloading or retrying  4966ms
+   ✓ shows export HTTP 429 without downloading or retrying  4951ms
+   ✓ hands a successful export to the browser once and releases its object URL  5689ms
+ ✓ src/features/approvals/v1/MakerCheckerWorkspace.test.tsx (5 tests) 20328ms
+   ✓ reviews a limit, locks fields during step-up, then shows server PENDING  8904ms
+   ✓ requires a fresh successful read and explicit confirmation to acknowledge  2133ms
+   ✓ removes all review/actions after an authoritative 403  4854ms
+   ✓ rejects malformed money before opening review  4290ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx (16 tests) 14423ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for CUSTOMER without inferring business navigation  351ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > shows bootstrap loading before anonymous login and validates required fields in Vietnamese  1373ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > logs in with username, renders an injected test-only authenticated slot and logs out  1947ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > keeps username and clears password after invalid credentials  749ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > keeps a network bootstrap error distinct from anonymous and supports explicit retry  372ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > can intentionally return to login from bootstrap failure  602ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > prevents double login while a response is delayed  1240ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > handles 202/incorrect OTP/resend and keeps attempts governed by server metadata  3171ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > shows an expired challenge and only offers a restart  967ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > reports logout failure without claiming server revocation  1919ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > is safe under StrictMode bootstrap effect replay  1144ms
+   ✓ retains the staff role route after session bootstrap  317ms
+ ✓ src/mocks/CustomerPreview.test.tsx (9 tests) 26780ms
+   ✓ shows customer account, detail and masked profile through the v2 mock  3371ms
+   ✓ shows explicit forbidden and missing fixture outcomes  4823ms
+   ✓ shows an empty list and service error without stale account data  483ms
+   ✓ opens customer history and a masked transaction detail without transfer actions  10938ms
+   ✓ filters by owned account, direction, money and an exclusive time range  5368ms
+   ✓ shows customer limits, nullable empty state and service error from the mock  1197ms
+ ✓ src/mocks/AuthPreview.test.tsx (3 tests) 13473ms
+   ✓ mounts the actual preview host, clears old cache, restores its fixture on remount and clears it on logout  9044ms
+   ✓ runs MFA through the actual preview host and exposes only an explicit synthetic OTP helper  2923ms
+   ✓ keeps a staff fixture in the session summary without opening customer screens  1501ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx (14 tests) 13988ms
+   ✓ login OTP cooldown v1 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate  1248ms
+   ✓ login OTP cooldown v1 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate  474ms
+   ✓ login OTP cooldown v1 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After  1206ms
+   ✓ login OTP cooldown v1 > keeps resend limited after an incorrect OTP and unlocks resend at its own deadline  1198ms
+   ✓ login OTP cooldown v1 > does not allow verification after expiresAt even when resend was rate limited  1188ms
+   ✓ login OTP cooldown v1 > verify 410 remains terminal even after a resend cooldown  1103ms
+   ✓ login OTP cooldown v1 > verify 423 remains terminal even after a resend cooldown  1173ms
+   ✓ login OTP cooldown v2 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate  353ms
+   ✓ login OTP cooldown v2 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate  320ms
+   ✓ login OTP cooldown v2 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After  1150ms
+   ✓ login OTP cooldown v2 > keeps resend limited after an incorrect OTP and unlocks resend at its own deadline  1098ms
+   ✓ login OTP cooldown v2 > does not allow verification after expiresAt even when resend was rate limited  1110ms
+   ✓ login OTP cooldown v2 > verify 410 remains terminal even after a resend cooldown  1158ms
+   ✓ login OTP cooldown v2 > verify 423 remains terminal even after a resend cooldown  1201ms
+ ✓ src/features/auth/AuthPages.test.tsx (2 tests) 5062ms
+   ✓ recovery never opens password form before server verification; confirmation mismatch never sends reset  3946ms
+   ✓ registration verifies OTP through the new API before displaying profile and sends proof without OTP  1115ms
+ ✓ src/mocks/TransferPreview.test.tsx (2 tests) 5375ms
+   ✓ loads only source accounts and keeps submit disabled while recipient confirmation is unresolved  2757ms
+   ✓ reviews schema-valid input while keeping the transfer action disabled  2613ms
+ ✓ src/mocks/RolePreview.test.tsx (3 tests) 2767ms
+   ✓ shows review and reads only ROLE_CHANGE approvals without sending a mutation  1484ms
+   ✓ switches the approval panel to an empty GET fixture  1277ms
+ ✓ src/features/staff/v1/StaffLookup.test.tsx (17 tests) 2792ms
+   ✓ allows OPERATIONS to list, filter, page, open detail and return with filters  967ms
+   ✓ allows ADMIN to list, filter, page, open detail and return with filters  582ms
+   ✓ allows AUDITOR to list, filter, page, open detail and return with filters  523ms
+ ✓ src/mocks/AuditPreview.test.tsx (2 tests) 1649ms
+   ✓ reads the audit page and detail through the declared GET paths without rendering open state  1336ms
+   ✓ shows empty and forbidden states  308ms
+ ✓ src/features/transfers/TransferPage.test.tsx (1 test) 1567ms
+   ✓ blocks a new transfer after an unknown response and manually reconciles with the original key and payload  1566ms
+ ✓ src/mocks/FraudPreview.test.tsx (2 tests) 1623ms
+   ✓ reads flags and shows detail from list with all review decisions disabled  1382ms
+ ✓ src/features/approvals/v1/LimitApprovalActions.test.tsx (2 tests) 3067ms
+   ✓ keeps the reviewed request and key after HTTP 422  1695ms
+   ✓ keeps the reviewed request and key after HTTP 503  1371ms
+ ✓ src/mocks/StaffCustomerPreview.test.tsx (3 tests) 1275ms
+   ✓ reads masked customer and accounts by ID without sending phone search  909ms
+ ✓ src/features/staff/v1/AdvisoryAssessmentTracePanel.test.tsx (5 tests) 1742ms
+   ✓ AdvisoryAssessmentTracePanel > explains scenarios-v2 classifier score without a rule case as non-contributing  484ms
+   ✓ AdvisoryAssessmentTracePanel > navigates to advisory trace, renders list, filters, detail, and sibling pass  373ms
+   ✓ AdvisoryAssessmentTracePanel > handles empty state, error retry, and blocks customer role  344ms
+ ✓ src/mocks/ApprovalPreview.test.tsx (3 tests) 1239ms
+   ✓ shows only approval metadata and disables decisions  802ms
+ ✓ src/features/approvals/v1/RoleDirectory.test.tsx (4 tests) 1323ms
+   ✓ only enables a role proposal for a target returned by the real directory contract  577ms
+   ✓ clears selection when moving to another server-controlled page  391ms
+ ✓ src/features/transfers/v1/TransferRecoveryView.test.tsx (5 tests) 1128ms
+   ✓ respects a valid Retry-After across reference edits without retrying automatically  574ms
+ ✓ src/features/transfers/v1/RecipientResolvePanel.test.tsx (6 tests) 1066ms
+   ✓ resolves exact input with cookie/CSRF and only permits recipient review; never sends a transfer  670ms
+ ✓ src/features/auth/v1/NationalIdPanel.test.tsx (3 tests) 1640ms
+   ✓ clears the input before sending and only keeps a strictly masked response  882ms
+   ✓ does not retry a lost response or retain the secret, and permits masked reload  621ms
+ ✓ src/mocks/AdvisoryPreview.test.tsx (9 tests) 1479ms
+   ✓ demonstrates 3007 without submitting a transfer  608ms
+ ✓ src/features/approvals/v1/AccountStatusActions.test.tsx (4 tests) 854ms
+   ✓ reviews the account target and sends only canonical status/reason to its route  441ms
+ ✓ src/features/transfers/v1/TransferReceipt.test.tsx (9 tests) 733ms
+ ✓ src/features/transfers/v1/PreTransferAdvisoryPanel.test.tsx (14 tests) 641ms
+ ✓ src/features/accounts/v1/AccountInformation.test.tsx (2 tests) 990ms
+   ✓ sums balances exactly beyond individual Money precision and hides every balance by default  639ms
+   ✓ queries the selected account with UTC day boundaries and rejects an equal date range  350ms
+ ✓ src/features/transfers/v1/M5TransferPage.advisory.test.tsx (2 tests) 427ms
+ ✓ src/features/fraud/v1/FraudReviewDialog.test.tsx (1 test) 867ms
+   ✓ reconciles a lost POST response with GET and does not retry the mutation  865ms
+ ✓ src/shared/ui/FeatureBoundary.test.tsx (1 test) 273ms
+ ✓ src/mocks/v2-auth-persistence.test.ts (3 tests) 85ms
+ ✓ src/shared/ui/feedback.test.tsx (1 test) 84ms
+ ✓ src/features/fraud/v2/fraud-api.test.ts (2 tests) 46ms
+ ✓ src/features/accounts/v2/CustomerPanels.test.tsx (4 tests) 257ms
+ ✓ src/mocks/legacy-preview.test.ts (2 tests) 16ms
+ ✓ src/features/approvals/v1/guard.test.ts (2 tests) 6ms
+ ↓ src/features/auth/v1/AuthApiApp.live-advisory.test.tsx (1 test | 1 skipped)
+ ↓ src/features/transfers/v1/PreTransferAdvisoryPanel.live.test.tsx (1 test | 1 skipped)
+ ✓ src/features/transfers/v1/transfer-controller.test.ts (10 tests) 713ms
+ ✓ src/shared/auth/multitab-logout.test.ts (15 tests) 379ms
+ ✓ src/features/approvals/v1/controller.test.ts (16 tests) 220ms
+ ✓ src/api/client.test.ts (8 tests) 125ms
+ ✓ src/shared/auth/session.test.ts (20 tests) 121ms
+ ✓ src/shared/auth/trusted-login.test.ts (3 tests) 91ms
+ ✓ src/shared/auth/mfa.test.ts (9 tests) 105ms
+ ✓ src/mocks/v2-customer.test.ts (4 tests) 65ms
+stderr | src/mocks/handlers.test.ts > target-contract mock API > fails closed for v1 login until the MFA flow is implemented
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • POST http://localhost/api/v1/auth/login
+
+  • Request body: {"username":"fixture","password":"fixture"}
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | src/mocks/handlers.test.ts > target-contract mock API > fails closed for an unimplemented API instead of reaching backend
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET http://localhost/api/v1/not-in-contract
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ ✓ src/mocks/handlers.test.ts (3 tests) 52ms
+ ✓ src/shared/api/v1-transport.test.mjs (2 tests) 55ms
+ ✓ src/shared/auth/v1-session.test.ts (2 tests) 51ms
+ ✓ src/shared/api/client.test.ts (29 tests) 75ms
+ ✓ src/mocks/v2-auth.test.ts (4 tests) 71ms
+ ✓ src/shared/api/contracts.test.mjs (21 tests) 24ms
+ ✓ src/features/history/v1/history-read-api.test.ts (3 tests) 75ms
+ ✓ src/features/audit/v1/audit-export.test.ts (6 tests) 126ms
+ ✓ src/shared/auth/step-up.test.ts (3 tests) 44ms
+ ✓ src/features/limits/v1/limits-read-api.test.ts (2 tests) 73ms
+ ✓ src/features/accounts/v1/customer-read-api.test.ts (4 tests) 42ms
+ ✓ src/features/accounts/v2/customer-api.test.ts (2 tests) 41ms
+ ✓ src/features/accounts/v1/customer-read-contract.test.mjs (1 test) 46ms
+ ✓ src/shared/lib/money.test.ts (45 tests) 9ms
+ ✓ src/features/approvals/v2/approval-api.test.ts (3 tests) 15ms
+ ✓ src/mocks/wait-for-control.test.ts (3 tests) 9ms
+ ✓ src/features/transfers/v1/transfer-recovery.test.ts (7 tests) 10ms
+ ✓ src/shared/auth/feature-policy.test.ts (6 tests) 7ms
+ ✓ src/shared/lib/id.test.ts (18 tests) 5ms
+ ✓ src/stores/session.test.ts (3 tests) 4ms
+
+ Test Files  65 passed | 2 skipped (67)
+      Tests  452 passed | 2 skipped (454)
+   Start at  12:01:02
+   Duration  283.33s (transform 2.88s, setup 0ms, collect 279.87s, tests 200.71s, environment 48.42s, prepare 12.85s)
+
