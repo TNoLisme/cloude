@@ -580,3 +580,7 @@ Kết quả cuối FE-STAFF-UI-REFINE: browser mock8 màn×3 viewport và modal 
 User chỉ đạo push FE mới lên frontend và chuẩn bị integration→audit-E2E. Đang thực hiện: xuất bản snapshot FE/docs/contract liên quan, giữ riêng lịch sử BE; commit/đối chiếu integration và audit. Chưa cập nhật audit-E2E hoặc nghiệm thu E2E. [Phiếu](../evidence/FE-REL-FRONTEND-PUSH/2026-12-10-8e7429e/run-01.md).
 
 Kết quả FE-REL-FRONTEND-PUSH10/12: source frontend5e4074c7 đã push và xác minh remote; snapshot FE/contract khớp integration application1195e56e (local).5checks worktree FE đạt; giữ full regression449pass/3fail/2skip và rerun riêng. Audit-E2E vẫn016a0a74; fast-forward/merge-tree/dry-run đạt; handoff/script dry-run có tại phiếu. Chưa push audit-E2E hoặc remote integration, chưa kích hoạt CD/nghiệm thu E2E. Biên bản được commit docs riêng, không đổi source.
+
+## FE-REL-AUDIT-PR — 10/12/2026
+
+Theo chỉ đạo mới trong chat, thực hiện push integration→PR audit-E2E→đợi CI/checks/review đạt→merge→theo dõi CD/AWS. Đang thực hiện; không bypass checks hoặc ghi nghiệm thu nghiệp vụ. [Phiếu](../evidence/FE-REL-AUDIT-PR/2026-12-10-0bf67466/run-01.md).

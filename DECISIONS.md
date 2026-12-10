@@ -1377,3 +1377,7 @@ Nguồn chat người dùng10/12/2026: “các màn hình staff hiện tại v�
 ## DEC-FE-PUBLISH-AUDIT-PREP-20261210
 
 Nguồn chat10/12/2026: “push code fe mới sửa lên nhánh fe và chuẩn bị để push code nhánh tích hợp lên nhánh audit e2e”. Cho commit/push frontend với FE hiện tại và tài liệu/contract liên quan; chuẩn bị commit, compare và readiness integration→audit-E2E. Chưa yêu cầu thực hiện push audit-E2E (nhánh kích hoạt CD), không suy ra nghiệm thu UI/E2E/BE/BA/Security hoặc merge main. Giữ rõ kết quả full regression còn3 ca timing thất bại, các ca chạy riêng đạt. Phiếu FE-REL-FRONTEND-PUSH/2026-12-10-8e7429e/run-01.md ghi SHA/receipt thực tế.
+
+## DEC-AUDIT-PR-CI-CD-20261210
+
+Nguồn chat10/12/2026: người dùng đưa quy trình “push code xong thì tạo PR vào audit-E2E, đợi CI xanh hết rồi merge để CD deploy AWS”; sau khi được giải thích các bước, yêu cầu “bạn có thể giúp tôi thực hiện và theo dõi quá trình không”. Cho push nhánh tích hợp, tạo PR audit-E2E, theo dõi CI, merge khi mọi check/review bắt buộc đạt, theo dõi CI/CD/AWS. Chỉ đạo này mở rộng phạm vi chỉ chuẩn bị ở DEC-FE-PUBLISH-AUDIT-PREP-20261210. Không push trực tiếp audit, bypass protection/check/review, force push, thay cấu hình nghiệp vụ/DB hoặc ghi nghiệm thu chuyên môn/E2E từ CI. Phiếu FE-REL-AUDIT-PR/2026-12-10-0bf67466/run-01.md ghi kết quả thực tế.
