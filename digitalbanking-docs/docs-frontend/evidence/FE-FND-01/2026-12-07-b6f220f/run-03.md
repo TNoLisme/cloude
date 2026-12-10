@@ -5,7 +5,7 @@
 | Trường | Giá trị |
 |---|---|
 | Ngày / người thực hiện | 07/12/2026, Asia/Bangkok; Codex |
-| Task cha / con | FE-FND-01 / FE-FND-01-TOOLING; [tracker](../../management/03-work-tracker.md) |
+| Task cha / con | FE-FND-01 / FE-FND-01-TOOLING; [tracker](../../../management/03-work-tracker.md) |
 | FE SHA / working tree | `b6f220f2143a3c71d77ad8ed4799d453b389eadd` (`audit-E2E`); clean trước khi chạy theo `git status`. Workflow commit được cherry-pick/push riêng lên `main` là `a13155ee`. |
 | BE SHA / môi trường | Backend image build từ `b6f220f`; GitHub Actions `ubuntu-latest`; target ECR/EC2 theo repo configuration. EC2 SSH deployment bị skip. |
 | Contract | Không áp dụng cho workflow run; không kiểm tra API contract hoặc ứng dụng sau deploy. |
