@@ -39,10 +39,18 @@ DECISIONS.md và tracker ghi chỉ đạo hiện tại. Phiếu và receipts ghi
 
 ## 6. Kết quả
 
-Đang thực hiện; cập nhật kết quả thực tế sau mỗi mốc. Không gán checks source cho cây đích khác nếu chưa đối chiếu hash.
+Đã push source frontend@5e4074c70f0acf44aed0c1d1a43245403d9c2f5e và đọc lại remote đúng SHA. Integration application đã commit local1195e56e9aaabe3967579f2ac69544dc30e660bc. Audit chưa cập nhật; merge-tree và git push --dry-run đạt. Biên bản/receipts được bổ sung bằng commit docs riêng, không đổi application source.
 
 ## Mốc kiểm chứng trước xuất bản
 
 Worktree frontend đã nhận1089file trong manifest (~45MB),0mismatch và0pattern private-key/GitHub-token/AWS-key. Đối chiếu toàn bộ249file FE trong index nguồn với đích:0mismatch; không có file tracked bị xóa trong các root xuất bản. Package/lockfile không khác baseline frontend; node_modules junction có sẵn trỏ dependency workspace, không stage.
 
 Trong C:/project/cloude/.tmp/publish-frontend-20261205/digitalbanking-frontend đã chạy và đều exit0: node node_modules/typescript/bin/tsc -b; node scripts/check-api.mjs; node node_modules/eslint/bin/eslint.js . --max-warnings=0; node node_modules/prettier/bin/prettier.cjs --check src scripts vite.config.ts tsconfig.json package.json index.html eslint.config.js; node node_modules/vite/bin/vite.js build. Log typecheck/api/lint/format/build trong folder phiếu. Không chạy lại full tests vì cây source byte-identical; giữ nguyên kết quả449/3/2 và rerun riêng theo phiếu staff.
+
+## Kết quả xuất bản và chuẩn bị audit
+
+- Commit source integration1195e56e9aaabe3967579f2ac69544dc30e660bc (180file), chỉ local. Source frontend5e4074c70f0acf44aed0c1d1a43245403d9c2f5e (428file gồm FE/docs/contract). Push origin frontend:frontend exit0; git ls-remote xác nhận frontend đúng5e4074c7. Không force push.
+- git diff --exit-code HEAD frontend -- digitalbanking-frontend digitalbanking-docs/openapi exit0. Workspace nguồn còn untracked .tmp/.pnpm-store/backend bin, các file này không stage/commit. Worktree frontend giữ các untracked cũ ngoài manifest, không xóa.
+- Audit remote vẫn016a0a74; integration remote vẫn8e7429eb. git merge-tree --write-tree audit baseline/integration source exit0, tree bằng HEAD tree; không conflict. git push --dry-run origin HEAD:refs/heads/audit-E2E exit0, chỉ báo proposed016a0a74→1195e56e; không cập nhật audit/CD.
+- audit-e2e-handoff.md ghi phạm vi53commit gồm AI/BE/V40 và UI, test/CI/runtime còn mở; push-audit-e2e.ps1 mặc định dry-run, chỉ -Publish mới cập nhật audit. Script được kiểm syntax và dry-run, không chạy -Publish. Không ghi E2E/production đã nghiệm thu.
+- GitHub combined-status baseline8e7429eb trả statuses=[]; không có CI mới cho local integration commit. Nhánh frontend không thuộc push-trigger CI hiện tại. Giữ5checks local pass và giới hạn full449/3/2, không gán green CI mới.
