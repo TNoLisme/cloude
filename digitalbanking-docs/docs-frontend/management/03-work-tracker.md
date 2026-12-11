@@ -421,3 +421,7 @@ README được nối Mục 4 với bốn bảng API xác thực, tài khoản, 
 ## DOC-ROOT-README · Mục 4 đối chiếu route — 11/12/2026
 
 README được nối Mục 4 với bốn bảng endpoint theo nhóm, đối chiếu controller mapping với OpenAPI v1.5.0; `FidoController` có hai mapping alias riêng và maker-checker có proposal tài khoản lẫn approval. Run-09 có kết luận parser sai; run-11 ghi lần quét lại: 53 mapping API v1 trên 28 controller lớp khớp đủ 53 operation OpenAPI sau chuẩn hóa biến path; task vẫn Chờ review. Không có API/browser/runtime check. [[digitalbanking-docs/docs-frontend/evidence/DOC-ROOT-README/2026-12-10-source/run-11.md]]
+
+## DOC-ROOT-README · Read stress counters — 11/12/2026
+
+`k6_customer_read.js` bổ sung counter nhóm HTTP cho profile đọc và giữ ba endpoint cùng đường dẫn summary. Phiếu [run-15](../evidence/DOC-ROOT-README/2026-12-10-source/run-15.md) ghi kiểm tra tĩnh và giới hạn: không tạo phiên qua OTP, không chạy k6 tới remote CloudFront, không tái tạo report/PNG từ dữ liệu chưa chạy mới; không có kết quả load mới. DOC-ROOT-README tiếp tục Chờ review.
