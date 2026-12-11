@@ -13,10 +13,10 @@ if [[ "$MODE" == ssh && ( -z "$SSH_TARGET" || -z "$SSH_KEY" ) ]]; then echo 'SSH
 
 db_connections() {
   local container query
-  container="$(docker ps --filter 'ancestor=postgres:16-alpine' --format '{{.Names}}' 2>/dev/null | head -n1 || true)"
+  container="$(sudo -n docker ps --filter 'ancestor=postgres:16-alpine' --format '{{.Names}}' 2>/dev/null | head -n1 || true)"
   if [[ -z "$container" ]]; then printf ','; return; fi
   query="SELECT count(*) FILTER (WHERE state = 'active'), count(*) FILTER (WHERE wait_event_type = 'Lock') FROM pg_stat_activity;"
-  docker exec -e "STRESS_QUERY=$query" "$container" sh -lc 'psql -X -qAt -U "${POSTGRES_USER:-postgres}" -d "${POSTGRES_DB:-postgres}" -c "$STRESS_QUERY"' 2>/dev/null | head -n1 | tr '|' ',' || true
+  sudo -n docker exec -e "STRESS_QUERY=$query" "$container" sh -lc 'psql -X -qAt -U "${POSTGRES_USER:-postgres}" -d "${POSTGRES_DB:-postgres}" -c "$STRESS_QUERY"' 2>/dev/null | head -n1 | tr '|' ',' || true
 }
 
 sample_loop() {
@@ -26,7 +26,7 @@ sample_loop() {
   fi
   while true; do
     timestamp="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
-    stats="$(docker stats --no-stream --format '{{.CPUPerc}}|{{.MemUsage}}' 2>/dev/null || true)"
+    stats="$(sudo -n docker stats --no-stream --format '{{.CPUPerc}}|{{.MemUsage}}' 2>/dev/null || true)"
     if [[ -z "$stats" ]]; then
       cpu=""; ram_mb=""; ram_pct=""
     else
