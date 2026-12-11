@@ -534,14 +534,14 @@ Script ghi `summary.md`, `summary.csv` và biểu đồ vào `stress-test/plots`
 
 | Chỉ tiêu | Mục tiêu / cách đọc | Kết quả |
 |---|---|---|
-| Tải D5 / tổng request | `20 RPS × 10 phút` / ~`12.000` request | `[điền]` |
-| Phản hồi `2xx` | GET và POST, báo riêng | `[điền]` |
-| `409 Conflict` | Phân loại theo operation và Problem `code` | `[điền]` |
-| `5xx` / timeout / lỗi ngoài dự kiến | Tỷ lệ lỗi ngoài dự kiến `<1%` | `[điền]` |
-| Độ trễ transfer `p95` / `p99` | `≤ 2 giây` / `≤ 5 giây` | `[điền]` |
-| Tài nguyên | CPU/RAM đỉnh; DB active/waiting connections và latency | `[điền]` |
-| Transfer `PENDING` | Số lượng và tuổi giao dịch lâu nhất khi kết thúc tải | `[điền]` |
-| PostgreSQL invariants / audit | Số dư âm, ghi nợ trùng, ledger imbalance; hash-chain audit | `[điền]` |
+| Tải D5 / tổng request | `20 RPS × 10 phút` / ~`12.000` request | `647` requests (summary; profile/RPS không được báo cáo). |
+| Phản hồi `2xx` | GET và POST, báo riêng | `647` thành công (summary; không tách GET/POST). |
+| `409 Conflict` | Phân loại theo operation và Problem `code` | `0` (summary; không có breakdown theo operation/code). |
+| `5xx` / timeout / lỗi ngoài dự kiến | Tỷ lệ lỗi ngoài dự kiến `<1%` | `5xx=0`; failed `0`; failure rate `0.00%`; timeout không có số riêng trong summary. |
+| Độ trễ transfer `p95` / `p99` | `≤ 2 giây` / `≤ 5 giây` | Không được báo cáo trong summary. |
+| Tài nguyên | CPU/RAM đỉnh; DB active/waiting connections và latency | CPU đỉnh `96.60%`; RAM đỉnh `667.27 MB` (`34.94%`); DB active/waiting max `1/0`. Raw CSV có `249` mẫu; summary ghi `342`. Latency không được báo cáo. |
+| Transfer `PENDING` | Số lượng và tuổi giao dịch lâu nhất khi kết thúc tải | Không được báo cáo trong các nguồn đã đọc. |
+| PostgreSQL invariants / audit | Số dư âm, ghi nợ trùng, ledger imbalance; hash-chain audit | Không được báo cáo trong các nguồn đã đọc. |
 
 Biểu đồ do script tạo:
 
