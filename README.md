@@ -555,6 +555,24 @@ Biểu đồ do script tạo:
 
 ![Biểu đồ tài nguyên DB](stress-test/plots/db.png)
 
+### 6.4. Giám sát hạ tầng thực tế trên AWS CloudWatch
+
+Khung số liệu `GetMetricStatistics`: `2026-12-11T05:52:37Z`–`2026-12-11T17:52:37Z` (12 giờ), `us-east-1`, period 60 giây. Hình dùng `Maximum`; thống kê Max/Avg bên dưới lấy từ 5 metrics AWS, Avg là trung bình các datapoint 60 giây CloudWatch trả về; khoảng không có datapoint không được tự điền bằng 0. CloudFront dùng `Region=Global`, DistributionId `EOZRJRJ6G47AZ`.
+
+![EC2 CPUUtilization — 12 giờ, Maximum mỗi 60 giây](stress-test/plots/aws_ec2_cpu.png)
+
+![RDS CPUUtilization và DatabaseConnections — trục trái/phải](stress-test/plots/aws_rds_metrics.png)
+
+![CloudFront Requests và 5xxErrorRate — Distribution EOZRJRJ6G47AZ](stress-test/plots/aws_cloudfront_requests.png)
+
+**Nhận xét đối chiếu k6:**
+
+- **CPU EC2:** CloudWatch ghi `CPUUtilization` Max `20.72%` (17:25 +07), Avg `0.88%` trên 144 datapoint. `resources.csv` ghi `docker stats` aggregate CPU Max `96.60%` lúc `2026-12-11T10:30:52Z`; đây là số CPU container, không tương đương CPU toàn EC2, và CSV không lưu mode/host sampler. Kết quả gợi ý hotspot CPU trong container, nhưng **không chứng minh EC2-wide CPU bị bão hòa**.
+- **RDS:** `CPUUtilization` Max `7.41%`, Avg `3.90%`; `DatabaseConnections` Max `6`, Avg `5.01` trên 720 datapoint. Bộ thu k6 ghi DB active tối đa `1`, waiting `0`; chưa có dấu hiệu RDS là nút thắt.
+- **CloudFront:** `Requests` Max `52`, Avg `3.58` trên 23 datapoint 60 giây; `5xxErrorRate` Max/Avg `0%` trên 23 datapoint. Không thấy 5xx trong các datapoint có sẵn; đây là quan sát CloudFront ổn định, không thay bằng chứng backend.
+- **k6:** artifact hiện có ghi GET `634/634` 2xx, p95 `676 ms`; POST `123` request gồm `76` phản hồi `429` và `47` 4xx khác, p95 `942 ms`, không có 5xx. POST bị giới hạn tải/từ chối có kiểm soát; không quy các 429 cho CloudFront.
+- **Giới hạn tương quan:** script k6 mặc định nhắm `127.0.0.1:8080`; raw summary không lưu `BASE_URL`, nên chưa thể khẳng định tải k6 đi qua CloudFront hoặc cùng host với sampler. Cửa sổ CloudWatch 12 giờ và k6 artifact không phải phép đo đồng bộ từng phút; chỉ đối chiếu xu hướng, không kết luận quan hệ nhân quả.
+
 ## 7. Cấu trúc thư mục & Hướng dẫn vận hành
 ### 7.1. Cây thư mục chính
 
