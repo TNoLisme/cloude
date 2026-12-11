@@ -1,5 +1,7 @@
 # BE-AI-03 — Verification và kết quả review trước PR
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Đối chiếu mới07/12:** BE-AI-05/run-04 đã thay linkTransfer chờ150ms/SQL đồng bộ bằng worker + persisted exact bindingV32, kiểm late insert/recreated writer/DB lock và runtime qua restart. ADV-REV-01/02 không còn implementation cũ nêu dưới đây; enqueue vẫn best-effort trước commit. Runtime overlap classifier trả empty, không tự chọn version (ADV-REV-03); v2 timer đo orchestration (ADV-REV-05). Coverage mọi early-return/retention/privacy và production latency vẫn chưa được nghiệm thu. [Bằng chứng và giới hạn](BE-AI-05-integrated-systemone.md); giữ finding cũ để truy vết, không dùng mốc này làm owner sign-off.
 
 > Ngày 05/12/2026 Asia/Bangkok · Codex · baseline b514ffe + working tree chưa commit.

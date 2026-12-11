@@ -1,5 +1,7 @@
 # Internal contract — LimitEnforcement
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../README.md) và [danh mục đối chiếu](../../../../../../reconciliation/document-register.md).
+
 Caller must authenticate customer/source ownership and acquire transfer + account locks in canonical order before calling. READ COMMITTED caller transaction using the backend JpaTransactionManager is mandatory; provider verifies the bound physical JPA transaction is active, since Spring metadata alone remains present during afterCommit. Provider never creates/commits an independent money transaction.
 
 `Check lockAndCheck(long customerId, long sourceAccountId, BigDecimal amount)`

@@ -1,5 +1,7 @@
 # GAP-08 / M5 — ghi nhận Security ngày 28/11/2026
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../reconciliation/current-state.md) và [danh mục đối chiếu](../../reconciliation/document-register.md).
+
 Thực hiện theo chỉ đạo người phụ trách FE trong chat. Không ghi Security trực tiếp ký duyệt hoặc miễn gate kiểm chứng. Nguồn: common Security, API semantics replay/binding và OpenAPI `/api/v1`, FE management/18 và phiếu M5 run-04.
 
 ## Bảo vệ được nối trong FE

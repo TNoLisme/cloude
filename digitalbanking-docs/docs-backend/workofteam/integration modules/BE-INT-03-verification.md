@@ -1,5 +1,7 @@
 # BE-INT-03 — Kiểm chứng session, Customer và Account read
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 | Trường | Giá trị |
 |---|---|
 | Status | **Verified** cho lát đọc single-bank MVP theo DEC-INT-008/009 |

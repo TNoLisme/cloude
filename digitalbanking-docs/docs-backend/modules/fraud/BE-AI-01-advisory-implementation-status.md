@@ -1,5 +1,7 @@
 # BE-AI-01 — Trạng thái triển khai Advisory trước chuyển tiền (04/12/2026)
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Cập nhật sau thử nghiệm:** Thư mục `digitalbanking-backend/ml/` gồm script và test ML offline đã được xóa theo yêu cầu người dùng. Các lệnh và đường dẫn ML bên dưới chỉ là lịch sử, không còn chạy được từ source hiện tại. SystemOne vẫn được giữ trong runtime.
 
 > **Bản hiện hành 05/12/2026:** [Common design/06](../../../docs-common/design/06.%20transfer-advisory.md), [triển khai/review BE-AI-03](BE-AI-03-implementation-and-review.md) và [verification BE-AI-03](BE-AI-03-verification-report.md) là nguồn mô tả runtime Rule + SystemOne, purpose/velocity và trace V31. Các mục bên dưới giữ lịch sử nghiên cứu/lần chạy trước. Nhận định “SystemOne chưa nối”, “chỉ fixture”, “ML runtime” hoặc đề xuất ba mức/payload cũ không phải trạng thái hiện hành; không dùng bảng score cũ để tuyên bố hiệu quả. User đã cho dùng dữ liệu user trong chat, review Security/Privacy phát hành vẫn mở.

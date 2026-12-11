@@ -1,5 +1,7 @@
 # BE-INT-03 — Tích hợp session, Customer và Account read
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Trạng thái:** **Verified** cho lát đọc single-bank MVP ngày 19/11/2026. Xem [báo cáo kiểm chứng](BE-INT-03-verification.md).  
 > **Ngày:** 18/11/2026  
 > **Người thực hiện/chốt:** người điều hành tích hợp, theo [DEC-INT-003/008/009](../../../../DECISIONS.md).  

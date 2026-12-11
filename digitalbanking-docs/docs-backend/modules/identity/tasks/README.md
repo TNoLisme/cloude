@@ -1,5 +1,7 @@
 # BE-ID — Task breakdown và checklist triển khai
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../README.md) và [danh mục đối chiếu](../../../../reconciliation/document-register.md).
+
 > Baseline: `dev2@56210cc` · DRAFT · Các task implementation chưa có evidence trên baseline: **NOT_STARTED**. P0: chặn auth/transfer; P1: bắt buộc MVP; P2: tối ưu. `Done` cần code/test/evidence, không tính việc đã viết kế hoạch.
 
 | Checklist | ID | Priority | Task / deliverable | Dependencies | Acceptance criteria |

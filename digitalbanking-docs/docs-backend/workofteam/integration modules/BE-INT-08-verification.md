@@ -1,5 +1,7 @@
 # BE-INT-08 — Kiểm chứng OTP và Notification T3
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 | Mục | Phạm vi |
 |---|---|
 | Trạng thái | **Verified** trong phạm vi BE-INT-08. Lượt cuối **129/129 PASS**, 0 failure/error/skip. |

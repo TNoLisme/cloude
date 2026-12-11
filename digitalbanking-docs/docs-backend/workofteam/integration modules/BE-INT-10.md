@@ -1,5 +1,7 @@
 # BE-INT-10 — Phục hồi Transfer PENDING và Tfail
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 **Verified** trên PostgreSQL 16.15 với V24. Theo T-REC-01–04, T-CREDIT-FENCE-01, T-CREDIT-MAP-01 và DEC-INT-019. [Modules contract §8.5](../../../docs-common/design/05.%20Modules%20contract.md#85-be-int-10--evidence-và-tfail-dec-int-019)
 
 | Hạng mục | Triển khai |

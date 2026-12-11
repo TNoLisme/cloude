@@ -1,5 +1,7 @@
 # BE-INT-10 — Kiểm chứng recovery và Tfail trên PostgreSQL
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 | Mục | Phạm vi |
 |---|---|
 | Trạng thái | **Verified.** Lượt cuối 178/178 test qua 15 lớp, gồm 14/14 ca recovery/Tfail mới trong 62 ca Transfer T2. Lượt encoder 28/28, gồm 7 ca encoder và 21 ca boundary đã chạy ở lượt trước. Không có failure, error hoặc skip ở hai lượt cuối. |

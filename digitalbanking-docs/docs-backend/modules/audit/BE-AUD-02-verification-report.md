@@ -1,5 +1,7 @@
 # BE-AUD-02 — Báo cáo Kiểm chứng Tra cứu & Kiểm định Chuỗi băm Audit
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Dự án:** Digital Banking MVP · **Owner:** Thịnh
 > **Mã tài liệu:** `BE-MOD-AUDIT-02-REPORT`
 > **Phiên bản:** 1.0

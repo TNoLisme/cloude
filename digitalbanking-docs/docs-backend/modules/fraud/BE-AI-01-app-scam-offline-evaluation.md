@@ -1,5 +1,7 @@
 # BE-AI-01 — Đánh giá ngoại tuyến ca giả danh ngân hàng
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 Ngày 05/12/2026 · **Bị chặn ở bước kiểm tra tập dữ liệu**. Đây là hồ sơ nghiên cứu lịch sử, không mô tả runtime hiện hành. Phân tích chỉ dùng giao dịch mô phỏng công khai. [Thiết kế hiện hành](../../../docs-common/design/06.%20transfer-advisory.md) mô tả rule + SystemOne và các giới hạn review.
 
 > **Mã nghiên cứu đã xóa:** Theo yêu cầu người dùng, `digitalbanking-backend/ml/` và các test ML offline đã bị xóa khỏi working tree. Đường dẫn, lệnh chạy và mô tả ML bên dưới chỉ lưu bằng chứng lịch sử, không thể chạy lại từ source hiện tại nếu không khôi phục mã từ nguồn phù hợp.

@@ -1,5 +1,7 @@
 # Account — Implementation task checklist
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../README.md) và [danh mục đối chiếu](../../../../reconciliation/document-register.md).
+
 > Baseline `dev2` (17/11/2026). Trạng thái chỉ được đánh dấu từ evidence của working tree hiện tại (PostgreSQL 16 Testcontainers/Flyway thật); không đánh dấu hoàn thành từ test của phiên bản khác. Chi tiết dependency & acceptance criteria: [BE-ACC-DOC-01](../BE-ACC-DOC-01.md) §6.
 
 | Done | ID | P | Dependencies | Scope | Status |

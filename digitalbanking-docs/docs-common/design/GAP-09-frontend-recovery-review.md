@@ -1,5 +1,7 @@
 # GAP-09 — Bản ghi metadata recovery cho Security
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../reconciliation/current-state.md) và [danh mục đối chiếu](../../reconciliation/document-register.md).
+
 28/11/2026, user ủy quyền chốt phần FE theo BE, DEC-INT-023. Đây là quyết định FE trong chat, không phải Security owner trực tiếp ký.
 
 Không thay BE/auth/API hoặc quyền. Không persist key/payload/reference/user/amount/account/name/token/CSRF/OTP. Một operational flag localStorage db.transfer-review-required.v1 = 1 báo cần đối chiếu, chung origin/profile, không có TTL. Giữ qua reload/logout, xóa context memory khi phiên đổi; user khác chỉ thấy cảnh báo chung.

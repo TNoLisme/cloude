@@ -1,5 +1,7 @@
 # BE-AI-03 — Triển khai advisory Rule + SystemOne và hồ sơ review
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > 05/12/2026 · baseline b514ffe + working tree chưa commit · trạng thái Implemented, chưa nghiệm thu.
 > User yêu cầu hoàn thiện hồ sơ common/backend để chuẩn bị commit/PR. Không tự stage, commit, push hoặc merge.
 > [Nguồn nghiệp vụ hiện hành](../../../docs-common/design/06.%20transfer-advisory.md) · [Verification](BE-AI-03-verification-report.md)

@@ -1,5 +1,7 @@
 # BE-TRF-07 — Dashboard và alerts candidate
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../README.md) và [danh mục đối chiếu](../../../../../reconciliation/document-register.md).
+
 Các query dùng nhãn scrape `environment`. Mỗi instance Transfer đọc cùng primary, nên dùng `max` cho count/age và kiểm freshness theo từng instance. Các counter process dùng `increase` hoặc `rate` trước khi tổng hợp.
 
 | Panel | Query hoặc series | Cách đọc |

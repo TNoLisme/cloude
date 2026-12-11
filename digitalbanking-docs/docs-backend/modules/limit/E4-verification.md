@@ -1,5 +1,7 @@
 # E4 — Kiểm chứng sau khi chuyển lên dev2 sạch
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Ngày cập nhật:** 16/11/2026
 > **Nhánh/nền:** codex/limit trên origin/dev2 56210cc
 > **Kết quả hiện tại:** 213 kiểm thử liên quan đạt, build thành công. Code limit/admin đã được chuyển; audit/identity/customer/account thật và GET E3/transfer thật còn Blocked.

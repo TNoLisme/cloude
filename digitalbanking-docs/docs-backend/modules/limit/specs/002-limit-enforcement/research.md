@@ -1,5 +1,7 @@
 # Research — LIM-03/04
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../README.md) và [danh mục đối chiếu](../../../../../reconciliation/document-register.md).
+
 - Decision: use transaction_timestamp from PostgreSQL, injected configured ZoneId. Rationale: design §9.2 fixes business date at T2 start and avoids instance clock skew. Alternatives: Clock/LocalDate.now rejected; statement_timestamp/clock_timestamp can advance during a transaction.
 - Decision: opaque checked handle, separate recordCompleted in same caller transaction. Rationale: caller must execute fraud/money between check and increment; handle captures scope/date/amount. Callback considered but would invert orchestration and obscure business rejection outcomes. Transaction synchronization identity prevents reuse outside original transaction; completed flag prevents repeated increment.
 - Decision: business rejection does not mark caller rollback-only at lockAndCheck proxy. Rationale: design §5.3/DD-CON-11 requires caller to commit FAILED; default E1 exception propagation would mark rollback. Technical and completion errors remain fail-closed.

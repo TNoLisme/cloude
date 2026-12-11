@@ -1,5 +1,7 @@
 # Phase 4 – Documentation Review
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../reconciliation/current-state.md) và [danh mục đối chiếu](../../reconciliation/document-register.md).
+
 > **Dự án:** Digital Banking  
 > **Phạm vi:** `01. Introduction`, `02. BRD`, `03. SRS` (bản chính thức trong `docs-common`)  
 > **Ngày review:** 02/11/2026  

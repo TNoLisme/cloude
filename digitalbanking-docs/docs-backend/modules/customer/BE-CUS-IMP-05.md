@@ -1,5 +1,7 @@
 # BE-CUS-IMP-05 — `GET /api/v1/customers/me` + Customer Profile Service
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Ngày:** 17/11/2026 · **Branch:** `datht-backend-rework` (working tree chưa commit, giữ nguyên các thay đổi IMP-01…04 và task song song)
 > **Trạng thái:** DONE — unit 10/10, HTTP/PostgreSQL integration 11/11, focused suites (customer + architecture + common) 258/258 PASS; full backend regression xem phần E.
 > **Phụ thuộc:** [BE-CUS-IMP-04](BE-CUS-IMP-04.md) (binding `CustomerQuery.findByUserId`), Identity session authentication (BE-ID-IMP-02/03, `SessionAuthenticator` SPI), [DEC-CUS-002](../../../../DECISIONS.md), [DEC-CUS-004](../../../../DECISIONS.md).

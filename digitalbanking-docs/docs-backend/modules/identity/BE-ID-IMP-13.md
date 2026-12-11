@@ -1,5 +1,7 @@
 # BE-ID-IMP-13 — Audit integration, metrics, username rate limit và log redaction
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Ngày:** 16/11/2026 · **Owner module:** Đạt (Identity) · **Branch:** `datht-backend-rework`
 > **Baseline:** `origin/dev2@56210cc` + thay đổi chưa commit của IMP-01..12 trên worktree (giữ nguyên, không tạo branch mới).
 > **Trạng thái:** **PARTIAL** — phần Identity-side (audit port semantics + metrics + username quota + redaction) đã triển khai và kiểm thử; **durable audit persistence C2/C3 BLOCKED** vì module Audit runtime chưa tồn tại. Không đánh DONE toàn task.

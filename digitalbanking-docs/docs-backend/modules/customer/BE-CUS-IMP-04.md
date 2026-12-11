@@ -1,5 +1,7 @@
 # BE-CUS-IMP-04 — CustomerQuery public API + immutable minimal DTO
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Ngày:** 17/11/2026 · **Branch:** `datht-backend-rework`
 > **Trạng thái:** DONE — focused unit 7/7, PostgreSQL integration 6/6, ArchUnit 9/9 PASS; full backend regression 853/853 PASS (chi tiết phần E, gồm phân tích failure không liên quan ở lần chạy đầu).
 > **Phụ thuộc:** [BE-CUS-IMP-02](BE-CUS-IMP-02.md), [BE-CUS-IMP-03](BE-CUS-IMP-03.md), [DEC-CUS-003](../../../../DECISIONS.md).

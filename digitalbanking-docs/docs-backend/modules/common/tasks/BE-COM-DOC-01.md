@@ -1,5 +1,7 @@
 # BE-COM-DOC-01 — Hoàn thiện thiết kế chi tiết `common`
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../README.md) và [danh mục đối chiếu](../../../../reconciliation/document-register.md).
+
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-TASK-COMMON-01`
 > **Phiên bản:** v1.0

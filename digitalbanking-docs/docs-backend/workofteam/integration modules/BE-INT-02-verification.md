@@ -1,5 +1,7 @@
 # BE-INT-02 — Verification report cho DB canonical mới
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Ngày:** 18/11/2026, Asia/Ho_Chi_Minh
 > **Thực hiện/chốt:** merge owner theo DEC-INT-003/005
 > **Scope:** build/schema/regression của ứng dụng đã hợp nhất; môi trường đích là DB canonical mới.

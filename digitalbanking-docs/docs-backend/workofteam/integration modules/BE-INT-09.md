@@ -1,5 +1,7 @@
 # BE-INT-09 — Admin Maker/Checker với Identity, Limit và Audit
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Trạng thái · Verified** trên HTTP/PostgreSQL với provider thật. Nghiệm thu mới 30/30 PASS; 228 test liên quan có kết quả PASS theo từng class sau lượt sửa kỳ vọng. [Báo cáo](BE-INT-09-verification.md).
 >
 > Phạm vi · AC-028, FR-033/050/051, UC-011/013; DEC-ID-011, DEC-ADM-002/003/015, DEC-INT-003/005/007/011/018.

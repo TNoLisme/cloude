@@ -1,5 +1,7 @@
 # BE-INT-07 — Tích hợp Fraud và Audit vào Transfer T2
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Trạng thái:** Đã triển khai · 19/11/2026 · [Kiểm chứng PostgreSQL](BE-INT-07-verification.md)
 >
 > **Thực hiện và quyết định:** người điều hành tích hợp theo DEC-INT-003

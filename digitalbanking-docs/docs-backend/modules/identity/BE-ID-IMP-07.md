@@ -1,5 +1,7 @@
 # BE-ID-IMP-07 — StepUpChallengePort: hardening và chuẩn bị tích hợp Transfer
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Ngày:** 16/11/2026 · **Baseline:** `origin/dev2@56210cc80ad742ddad9139dc1a08fe9ff524465a` (đã fetch).
 > **Branch:** `datht-backend-rework`; giữ nguyên IMP-01..06 và thay đổi khác chưa commit.
 > **Trạng thái task:** **BLOCKED — thiếu Transfer/Limit runtime và protocol được duyệt.** Phần Identity triển khai trong task này không đồng nghĩa hoàn tất integration.

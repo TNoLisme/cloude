@@ -1,5 +1,7 @@
 # BE-FND-01 Verification Report
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../reconciliation/current-state.md) và [danh mục đối chiếu](../../reconciliation/document-register.md).
+
 > **Task:** `BE-FND-01` — Backend Base Project
 > **Date:** 12/11/2026
 > **Overall status:** Completed — Gradle wrapper (`8.14.3`), Version Catalog (`libs.versions.toml`), Spring Data JPA, Spring Security, Bean Validation, MapStruct/Lombok, ArchUnit, Flyway V1 (`banking` schema), Actuator health, and Testcontainers PostgreSQL 16 integration test fully verified. Ready for team handoff.

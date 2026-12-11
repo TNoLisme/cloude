@@ -1,5 +1,7 @@
 # BE-ID-IMP-10 — WebAuthn/FIDO2 verification và fallback
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Ngày:** 16/11/2026 · **Branch:** `datht-backend-rework` · **Baseline:** đã fetch `origin/dev2@56210cc80ad742ddad9139dc1a08fe9ff524465a`, trùng HEAD. Giữ nguyên thay đổi chưa commit IMP-01..09; không checkout/reset/rebase/merge/push.
 
 > **Trạng thái:** **PARTIAL** ở mức task end-to-end; verification và fallback có implementation thật, nhưng enrollment/Audit/Notification production còn BLOCKED (§6). Không đánh hoàn tất AC-002 toàn hệ thống.

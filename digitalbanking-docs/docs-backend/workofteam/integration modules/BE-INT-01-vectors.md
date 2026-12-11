@@ -1,5 +1,7 @@
 # BE-INT-01 — Bộ vector hợp đồng chung v1 (đề xuất review)
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Ngày:** 18/11/2026. **Trạng thái:** người điều hành/merge owner tự thực hiện và chốt theo DEC-INT-003; case chưa chạy xuyên provider/consumer giữ NOT VERIFIED.  
 > **Nguồn:** `05. Modules contract.md` §§3, 5–14; `07. API contracts.md` §§5–8; DEC-TRF-001..015, DEC-ADM-002/003, DEC-INT-001; `09. Test plan.md` §10.
 

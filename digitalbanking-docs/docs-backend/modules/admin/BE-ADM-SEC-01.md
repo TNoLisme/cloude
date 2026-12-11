@@ -1,5 +1,7 @@
 # BE-ADM-SEC-01 — Service authorization và actor/data-scope matrix
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Trạng thái:** **DONE (18/11/2026, `datht-backend-rework`)** — endpoint gate + service re-check, forged-claim protection, CUSTOMER isolation, session lifecycle, Maker–Checker/self-escalation và fail-closed đã có source + test (unit, HTTP security chain thật, PostgreSQL 16 + Identity thật) PASS.
 >
 > **Giới hạn còn mở:** `ADM-OI-06` (data scope staff theo chi nhánh/segment/tenant) và `ADM-OI-07` (durable audit) — xem §8. Không claim các phần này đã đóng.

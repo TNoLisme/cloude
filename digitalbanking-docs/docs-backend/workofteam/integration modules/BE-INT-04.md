@@ -1,5 +1,7 @@
 # BE-INT-04 — Tích hợp Limit cho Transfer, Admin và recovery
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Trạng thái** · **Verified** cho provider Limit, adapter Transfer và V20 trên PostgreSQL 16. [Báo cáo kiểm chứng](BE-INT-04-verification.md).  
 > **Người thực hiện và chốt** · Người điều hành tích hợp theo DEC-INT-003.  
 > **Phạm vi** · Provider Limit, schema do Limit sở hữu và adapter gọi qua `limit.api`. BE-INT-05/06/09/10 kiểm chứng lần lượt T0/T1, T2 money, luồng Admin đầu-cuối và recovery worker.

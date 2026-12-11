@@ -1,5 +1,7 @@
 # Requirement Common — Đề bài và Yêu cầu Trọng yếu Ban đầu
 
+> **Tham khảo/đề bài gốc — không phải mô tả runtime.** Giữ nội dung nguồn; không coi yêu cầu hoặc ví dụ là tính năng đã triển khai. Từ12/12/2026 đọc [bản hiện hành](../reconciliation/current-state.md) và [danh mục đối chiếu](../reconciliation/document-register.md).
+
 > **Dự án:** Digital Banking MVP — Single-Bank, Core Simulated
 > **Mã tài liệu:** `REQ-COMMON-00`
 > **Phiên bản:** 1.0

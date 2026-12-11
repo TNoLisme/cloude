@@ -1,5 +1,7 @@
 # Báo cáo Tổng hợp Tuần 1 (`Week 1`)
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Dự án:** Digital Banking MVP — Single-Bank, Core Simulated
 > **Mã tài liệu:** `WORK-W1-SUMMARY`
 > **Tuần:** 1 (Phân tích Yêu cầu, Mô hình Dữ liệu & Kiến trúc Nền tảng)

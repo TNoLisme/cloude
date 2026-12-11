@@ -1,5 +1,7 @@
 # BE-INT-05 — Tích hợp Transfer T0/T1, step-up và idempotency
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > **Trạng thái** · Đã hoàn thành và kiểm chứng T0/T1 trong cấu hình tích hợp. Production activation phụ thuộc BE-INT-06/07/08/10.  
 > **Người thực hiện và chốt** · Người điều hành tích hợp theo DEC-INT-003.  
 > **Kết quả cần giao** · T0 xác thực tăng cường theo đúng binding; T1 commit đúng một intent PENDING cùng key, reservation, challenge đã consume nếu cần và audit C1.

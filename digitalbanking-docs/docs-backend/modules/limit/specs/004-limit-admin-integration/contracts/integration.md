@@ -1,5 +1,7 @@
 # Candidate contracts E4 — cần provider/consumer owner review
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../README.md) và [danh mục đối chiếu](../../../../../../reconciliation/document-register.md).
+
 Không coi chữ ký ở đây là đã được các thành viên khác duyệt. Canonical nguồn: 07 §8.5 và design/05 §5/6/7/10/11/12/13; ba clarify trong spec.
 
 - identity.api.StepUpChallengePort.requestChallenge(ActionBinding) → Challenge: OWN, ngoài business TX; purpose SENSITIVE_ACTION. consumeVerified(UUID, ActionBinding) → void: JOIN/MANDATORY, đúng actor/action/binding/expiry/VERIFIED, single-use; rollback caller hoàn consume. Binding actor/action/requestHash; approvalId null cho maker, có cho checker. Challenge không chứa OTP/token.

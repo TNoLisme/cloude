@@ -1,5 +1,7 @@
 # Validate E1
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../README.md) và [danh mục đối chiếu](../../../../../reconciliation/document-register.md).
+
 Prerequisites: Java 21, Gradle cache/wrapper, Docker with postgres:16-alpine. Run from digitalbanking-backend. For Spec Kit without local state use SPECIFY_FEATURE_DIRECTORY=specs/001-limit-foundation.
 
 1. Run ./gradlew test --tests 'com.simulatedbank.banking.limit.*' --offline --console=plain.

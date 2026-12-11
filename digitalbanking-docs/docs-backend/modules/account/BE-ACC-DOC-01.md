@@ -1,5 +1,7 @@
 # BE-ACC-DOC-01 — Kế hoạch triển khai Account
 
+> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
+
 > Digital Banking MVP | Baseline: `TNoLisme/cloude`, branch `dev2`, tree `6d4ce7a2d346f70c47ec71924a4989d004cd85f1` (17/11/2026).  
 > Trạng thái: **PLANNED — documentation only**. Tài liệu này không chứng nhận code đã triển khai.
 > **Cập nhật 17/11/2026:** BE-ACC-02/03/04 đã triển khai và verify trong working tree (xem [BE-ACC-02](BE-ACC-02.md), [BE-ACC-03](BE-ACC-03.md), [BE-ACC-04](BE-ACC-04.md), [checklist](tasks/README.md)); phần mô tả "Account production chỉ có `.gitkeep`" dưới đây là hiện trạng tại baseline và không còn đúng cho working tree hiện tại.
