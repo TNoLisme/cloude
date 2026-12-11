@@ -1,0 +1,5 @@
+{
+  "encoding": "utf-8",
+  "sha256": "6562575a7d91aac38734800093f0a18eea65353fcacfccaacbea8526272a9e57",
+  "output": "To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n> Task :compileJava UP-TO-DATE\n> Task :processResources UP-TO-DATE\n> Task :classes UP-TO-DATE\n> Task :resolveMainClassName UP-TO-DATE\n> Task :bootJar UP-TO-DATE\n> Task :compileTestJava UP-TO-DATE\n> Task :processTestResources UP-TO-DATE\n> Task :testClasses UP-TO-DATE\n> Task :test\n> Task :jacocoTestReport\n\nBUILD SUCCESSFUL in 27s\n8 actionable tasks: 2 executed, 6 up-to-date\n"
+}
