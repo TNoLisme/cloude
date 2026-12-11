@@ -1,6 +1,6 @@
 # Cấu hình theo source
 
-> Sinh từ source main `bea52f66`, ngày 12/12/2026. Nguồn: [application.yml](../../digitalbanking-backend/src/main/resources/application.yml).
+> Sinh từ source main `9c52b055`, ngày 12/12/2026. Nguồn: [application.yml](../../digitalbanking-backend/src/main/resources/application.yml).
 > Tái tạo: `python3 digitalbanking-docs/reconciliation/generate_inventories.py`; kiểm tra: thêm `--check`.
 
 Giá trị là mặc định khai báo, không phải giá trị đang chạy trên cloud. Secret mặc định rỗng phải được cấp từ môi trường. Không đưa giá trị secret triển khai vào inventory. Compose chỉ truyền những biến được liệt kê trong `environment`; biến có trong application.yml chưa chắc đã được Compose forward. `app.jobs.*` là cấu hình khai báo, chỉ coi job đã hoạt động khi có bean/scheduler tương ứng.
@@ -94,13 +94,13 @@ Giá trị là mặc định khai báo, không phải giá trị đang chạy tr
 | `app.security.step-up.daily-amount-vnd` | — | 20000000 |
 | `app.transfer.enabled` | `APP_TRANSFER_ENABLED` | "${APP_TRANSFER_ENABLED:true}" |
 | `app.transfer.advisory.enabled` | `APP_TRANSFER_ADVISORY_ENABLED` | "${APP_TRANSFER_ADVISORY_ENABLED:false}" |
-| `app.transfer.advisory.budget-millis` | `APP_TRANSFER_ADVISORY_BUDGET_MILLIS` | "${APP_TRANSFER_ADVISORY_BUDGET_MILLIS:2000}" |
+| `app.transfer.advisory.budget-millis` | `APP_TRANSFER_ADVISORY_BUDGET_MILLIS` | "${APP_TRANSFER_ADVISORY_BUDGET_MILLIS:4500}" |
 | `app.transfer.advisory.system-one.enabled` | `APP_TRANSFER_ADVISORY_SYSTEM_ONE_ENABLED` | "${APP_TRANSFER_ADVISORY_SYSTEM_ONE_ENABLED:false}" |
 | `app.transfer.advisory.system-one.base-url` | `APP_TRANSFER_ADVISORY_SYSTEM_ONE_BASE_URL` | "${APP_TRANSFER_ADVISORY_SYSTEM_ONE_BASE_URL:}" |
 | `app.transfer.advisory.system-one.api-key` | `APP_TRANSFER_ADVISORY_SYSTEM_ONE_API_KEY` | (secret; xem tên biến, không sao chép giá trị) |
 | `app.transfer.advisory.system-one.model` | `APP_TRANSFER_ADVISORY_SYSTEM_ONE_MODEL` | "${APP_TRANSFER_ADVISORY_SYSTEM_ONE_MODEL:}" |
 | `app.transfer.advisory.system-one.fallback-models` | `APP_TRANSFER_ADVISORY_SYSTEM_ONE_FALLBACK_MODELS` | "${APP_TRANSFER_ADVISORY_SYSTEM_ONE_FALLBACK_MODELS:}" |
-| `app.transfer.advisory.system-one.timeout-seconds` | `APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS` | "${APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS:2}" |
+| `app.transfer.advisory.system-one.timeout-seconds` | `APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS` | "${APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS:4}" |
 | `app.transfer.recovery.enabled` | `APP_TRANSFER_RECOVERY_ENABLED` | "${APP_TRANSFER_RECOVERY_ENABLED:false}" |
 | `app.transfer.min-amount-vnd` | — | 2000 |
 | `app.transfer.max-amount-vnd` | — | 10000000 |
@@ -356,6 +356,8 @@ Bao gồm module flag và archive, có thể không xuất hiện trong applicat
 | [TransferLimitAdapter.java](../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/transfer/adapter/out/limit/TransferLimitAdapter.java) | `name = "app.limit.enabled", havingValue = "true", matchIfMissing = true` |
 | [LocalQaSeed.java](../../digitalbanking-backend/src/main/java/com/simulatedbank/qafixture/LocalQaSeed.java) | `name = "app.qa.seed", havingValue = "true"` |
 | [LocalQaSeed.java](../../digitalbanking-backend/src/main/java/com/simulatedbank/qafixture/LocalQaSeed.java) | `${app.qa.advisory-demo:false}` |
+| [LocalQaSeed.java](../../digitalbanking-backend/src/main/java/com/simulatedbank/qafixture/LocalQaSeed.java) | `${app.qa.advisory-third-customer:false}` |
+| [LocalQaSeed.java](../../digitalbanking-backend/src/main/java/com/simulatedbank/qafixture/LocalQaSeed.java) | `${app.qa.advisory-history-fixture:false}` |
 | [LocalQaSeed.java](../../digitalbanking-backend/src/main/java/com/simulatedbank/qafixture/LocalQaSeed.java) | `${APP_QA_PASSWORD:}` |
 | [TransferRecoveryJobConfiguration.java](../../digitalbanking-backend/src/main/java/com/simulatedbank/transfercandidate/recovery/TransferRecoveryJobConfiguration.java) | `name = "app.transfer.recovery.enabled", havingValue = "true"` |
 | [TransferAdvisoryConfiguration.java](../../digitalbanking-backend/src/main/java/com/simulatedbank/transfercandidate/web/TransferAdvisoryConfiguration.java) | `name = "app.transfer.advisory.enabled", havingValue = "true"` |
@@ -363,6 +365,6 @@ Bao gồm module flag và archive, có thể không xuất hiện trong applicat
 
 ## Biến được Compose local truyền vào backend
 
-`SPRING_PROFILES_ACTIVE`, `SERVER_PORT`, `APP_TIMEZONE`, `APP_LOCKOUT_MAX_FAILED_ATTEMPTS`, `APP_LOCKOUT_DURATION_MINUTES`, `APP_LOCKOUT_MAX_LOCKS_IN_WINDOW`, `APP_LOCKOUT_WINDOW_HOURS`, `APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE`, `APP_MAX_REQUEST_BODY_BYTES`, `APP_MAX_RATE_LIMIT_BUCKETS`, `APP_LOGIN_PER_IP_PER_MINUTE`, `APP_LOGIN_PER_USERNAME_PER_MINUTE`, `APP_STEP_UP_PER_USER_PER_5_MINUTES`, `APP_OTP_VERIFY_PER_USER_PER_MINUTE`, `APP_AUDIT_EXPORT_PER_USER_PER_HOUR`, `APP_GLOBAL_API_PER_SUBJECT_PER_MINUTE`, `APP_ENVIRONMENT`, `APP_VERSION`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_APP_USER`, `DB_APP_PASSWORD`, `DB_MIGRATION_USER`, `DB_MIGRATION_PASSWORD`, `DB_POOL_MAX_SIZE`, `DB_POOL_MIN_IDLE`, `APP_PII_AES_KEY_ID`, `APP_PII_AES_KEY_BASE64`, `APP_HMAC_KEY_BASE64`, `APP_COOKIE_SECURE`, `APP_CORS_ALLOWED_ORIGINS`, `APP_TRANSFER_ENABLED`, `APP_LIMIT_POLICY_MAX_PER_TRANSACTION`, `APP_LIMIT_POLICY_MAX_DAILY`, `APP_RECIPIENT_ENABLED`, `APP_RECIPIENT_RESOLVE_PER_USER_PER_MINUTE`, `APP_RECIPIENT_RESOLVE_PER_IP_PER_MINUTE`, `APP_TRANSFER_RECOVERY_ENABLED`, `APP_NOTIFICATION_SMS_ENABLED`, `APP_NOTIFICATION_SMS_ENDPOINT`, `APP_NOTIFICATION_WORKER_ENABLED`, `APP_FIDO_ENABLED`, `APP_FIDO_RP_ID`, `APP_FIDO_ALLOWED_ORIGINS`, `APP_FIDO_CHALLENGE_TTL`.
+`SPRING_PROFILES_ACTIVE`, `SERVER_PORT`, `APP_TIMEZONE`, `APP_LOCKOUT_MAX_FAILED_ATTEMPTS`, `APP_LOCKOUT_DURATION_MINUTES`, `APP_LOCKOUT_MAX_LOCKS_IN_WINDOW`, `APP_LOCKOUT_WINDOW_HOURS`, `APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE`, `APP_MAX_REQUEST_BODY_BYTES`, `APP_MAX_RATE_LIMIT_BUCKETS`, `APP_LOGIN_PER_IP_PER_MINUTE`, `APP_LOGIN_PER_USERNAME_PER_MINUTE`, `APP_STEP_UP_PER_USER_PER_5_MINUTES`, `APP_OTP_VERIFY_PER_USER_PER_MINUTE`, `APP_AUDIT_EXPORT_PER_USER_PER_HOUR`, `APP_GLOBAL_API_PER_SUBJECT_PER_MINUTE`, `APP_ENVIRONMENT`, `APP_VERSION`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_APP_USER`, `DB_APP_PASSWORD`, `DB_MIGRATION_USER`, `DB_MIGRATION_PASSWORD`, `DB_POOL_MAX_SIZE`, `DB_POOL_MIN_IDLE`, `APP_PII_AES_KEY_ID`, `APP_PII_AES_KEY_BASE64`, `APP_HMAC_KEY_BASE64`, `APP_COOKIE_SECURE`, `APP_CORS_ALLOWED_ORIGINS`, `APP_TRANSFER_ENABLED`, `APP_LIMIT_POLICY_MAX_PER_TRANSACTION`, `APP_LIMIT_POLICY_MAX_DAILY`, `APP_RECIPIENT_ENABLED`, `APP_RECIPIENT_RESOLVE_PER_USER_PER_MINUTE`, `APP_RECIPIENT_RESOLVE_PER_IP_PER_MINUTE`, `APP_TRANSFER_RECOVERY_ENABLED`, `APP_TRANSFER_ADVISORY_BUDGET_MILLIS`, `APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS`, `APP_NOTIFICATION_SMS_ENABLED`, `APP_NOTIFICATION_SMS_ENDPOINT`, `APP_NOTIFICATION_WORKER_ENABLED`, `APP_FIDO_ENABLED`, `APP_FIDO_RP_ID`, `APP_FIDO_ALLOWED_ORIGINS`, `APP_FIDO_CHALLENGE_TTL`.
 
-Compose local không forward nhóm `APP_TRANSFER_ADVISORY_*`; để bật cần override Compose có `environment` tương ứng hoặc chạy JAR với cấu hình môi trường. Không chỉ thêm biến vào shell/.env rồi suy rằng nó đã vào container.
+Compose local forward budget/timeout; enable/URL/key/model/scenario cần override Compose có `environment` tương ứng hoặc chạy JAR với cấu hình môi trường. Không chỉ thêm biến vào shell/.env rồi suy rằng nó đã vào container.

@@ -1,5 +1,7 @@
 # Hợp nhất audit và Transfer Advisory ngày 08/12/2026
 
+> **Hồ sơ theo ngày/commit.** Kết quả, blocker, rollout và chữ ký bên dưới chỉ theo mốc được ghi. Xem [hiện trạng main](../../../reconciliation/current-state.md) và [phiếu cuối](../../../reconciliation/evidence/run-02.md); không suy status cũ cho release mới.
+
 User yêu cầu giữ thay đổi audit-E2E, sau đó chỉ đạo “thực hiện merge đi”. Trong lúc thực hiện, user chốt: “phần stash của AI chưa stash pop vội ... xử lý xong hết merge rồi tôi commit đã mới stash pop”. Vì vậy lượt này chỉ resolve/kiểm merge hiện tại, không apply/pop stash, không tự commit/push hoặc nghiệm thu production.
 
 Nguồn: HEAD6b1ada9c, incoming b6f220f2, stash a1d0cc71. Các backup refs codex/backup-merge-head-20261208, codex/backup-audit-incoming-20261208 và codex/backup-advisory-stash-20261208 giữ các mốc gốc. Index và nội dung conflict trước sửa được giữ trong .git/merge-backup-20261208. Không xóa stash.

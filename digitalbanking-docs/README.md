@@ -1,15 +1,15 @@
 # Digital Banking — tài liệu bản chốt
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](reconciliation/README.md).
 
-Tài liệu ngoài frontend đã được đồng bộ với source main `bea52f66` theo ủy quyền người điều hành ngày12/12/2026. Bản hiện hành mô tả code đã có; hồ sơ task/test/decision theo ngày vẫn là lịch sử, không phải status hiện tại. Không giả nghiệm thu BA/Security/Cloud từ quyền sửa tài liệu.
+Tài liệu ngoài frontend đã được đồng bộ với source main `9c52b055` theo ủy quyền người điều hành ngày12/12/2026. Bản hiện hành mô tả code đã có; hồ sơ task/test/decision theo ngày vẫn là lịch sử, không phải status hiện tại. Không giả nghiệm thu BA/Security/Cloud từ quyền sửa tài liệu.
 
 ## Điểm vào
 
 - [Hiện trạng và giới hạn](reconciliation/current-state.md).
 - [BRD](docs-common/02.%20BRD.md), [SRS](docs-common/03.%20SRS.md): giữ42BR/34BRL,53FR/32NFR/34AC; NFR là mục tiêu, không số đo mặc định đạt.
-- [Database](docs-common/04.%20Database%20design%20%26%20analysis.md): canonical V1–V39,37tables/5views; [data dictionary đầy đủ](reconciliation/database-inventory.md).
-- [API](docs-common/07.%20API%20contracts.md): OpenAPI3.1.0/contract1.5.0,53operations/48codes; [inventory](reconciliation/api-inventory.md).
+- [Database](docs-common/04.%20Database%20design%20%26%20analysis.md): canonical V1–V40,37tables/5views; [data dictionary đầy đủ](reconciliation/database-inventory.md).
+- [API](docs-common/07.%20API%20contracts.md): OpenAPI3.1.0/contract1.9.0,53operations/48codes; [inventory](reconciliation/api-inventory.md).
 - [Kiến trúc](docs-common/06.%20System%20architecture.md), [module contracts](docs-common/design/05.%20Modules%20contract.md), [backend](docs-backend/README.md).
 - [Bảo mật](docs-common/design/04.%20security.md), [audit](docs-common/design/01.%20audit-traceability.md), [concurrency/recovery](docs-common/design/02.%20consistency-concurrency.md), [fraud](docs-common/design/03.%20fraud-detection-rules.md), [advisory](docs-common/design/06.%20transfer-advisory.md).
 - [Cấu hình](docs-backend/deployment/configuration.md), [runbook](docs-common/12.%20Cloud%20Deployment%20%26%20Runbook.md), [test plan](docs-common/09.%20Test%20plan.md).

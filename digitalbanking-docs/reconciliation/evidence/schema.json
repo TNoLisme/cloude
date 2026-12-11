@@ -821,6 +821,36 @@
       "full_type": "character varying(32)"
     },
     {
+      "table_name": "advisory_assessment",
+      "column_name": "warning_level",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "YES",
+      "column_default": null,
+      "ordinal_position": 36,
+      "full_type": "character varying(16)"
+    },
+    {
+      "table_name": "advisory_assessment",
+      "column_name": "decision_source",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "YES",
+      "column_default": null,
+      "ordinal_position": 37,
+      "full_type": "character varying(16)"
+    },
+    {
+      "table_name": "advisory_assessment",
+      "column_name": "classifier_red_threshold",
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "is_nullable": "YES",
+      "column_default": null,
+      "ordinal_position": 38,
+      "full_type": "numeric(4,3)"
+    },
+    {
       "table_name": "advisory_config",
       "column_name": "config_code",
       "data_type": "character varying",
@@ -919,6 +949,16 @@
       "column_default": "clock_timestamp()",
       "ordinal_position": 10,
       "full_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "advisory_config",
+      "column_name": "red_score_threshold",
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "is_nullable": "YES",
+      "column_default": null,
+      "ordinal_position": 11,
+      "full_type": "numeric(4,3)"
     },
     {
       "table_name": "advisory_rule_config",
@@ -4868,6 +4908,12 @@
     },
     {
       "table_name": "advisory_assessment",
+      "conname": "ck_advisory_decision_source",
+      "contype": "c",
+      "definition": "CHECK (((decision_source IS NULL) OR ((decision_source)::text = ANY ((ARRAY['PROVIDER'::character varying, 'RULE'::character varying, 'NONE'::character varying])::text[]))))"
+    },
+    {
+      "table_name": "advisory_assessment",
       "conname": "ck_advisory_eval_phase",
       "contype": "c",
       "definition": "CHECK (((evaluation_phase)::text = ANY ((ARRAY['RULE_ONLY'::character varying, 'COMBINED'::character varying])::text[])))"
@@ -4877,6 +4923,12 @@
       "conname": "ck_advisory_final_status",
       "contype": "c",
       "definition": "CHECK (((final_status)::text = ANY ((ARRAY['WARNING'::character varying, 'NO_WARNING'::character varying, 'INSUFFICIENT_HISTORY'::character varying, 'UNAVAILABLE'::character varying])::text[])))"
+    },
+    {
+      "table_name": "advisory_assessment",
+      "conname": "ck_advisory_red_threshold_range",
+      "contype": "c",
+      "definition": "CHECK (((classifier_red_threshold IS NULL) OR ((classifier_red_threshold > (0)::numeric) AND (classifier_red_threshold <= (1)::numeric))))"
     },
     {
       "table_name": "advisory_assessment",
@@ -4891,6 +4943,12 @@
       "definition": "CHECK (((((classifier_status)::text = 'SUCCESS'::text) AND (classifier_score IS NOT NULL) AND (classifier_score >= (0)::numeric) AND (classifier_score <= (1)::numeric)) OR (((classifier_status)::text <> 'SUCCESS'::text) AND (classifier_score IS NULL))))"
     },
     {
+      "table_name": "advisory_assessment",
+      "conname": "ck_advisory_warning_level",
+      "contype": "c",
+      "definition": "CHECK (((warning_level IS NULL) OR ((warning_level)::text = ANY ((ARRAY['NONE'::character varying, 'YELLOW'::character varying, 'RED'::character varying])::text[]))))"
+    },
+    {
       "table_name": "advisory_config",
       "conname": "advisory_config_pkey",
       "contype": "p",
@@ -4901,6 +4959,12 @@
       "conname": "advisory_config_version_check",
       "contype": "c",
       "definition": "CHECK ((version > 0))"
+    },
+    {
+      "table_name": "advisory_config",
+      "conname": "ck_advisory_dual_threshold_range",
+      "contype": "c",
+      "definition": "CHECK (((red_score_threshold IS NULL) OR ((red_score_threshold > score_threshold) AND (red_score_threshold <= (1)::numeric))))"
     },
     {
       "table_name": "advisory_config",
@@ -7504,7 +7568,7 @@
       "threshold_count": null,
       "window_seconds": null,
       "auto_block": false,
-      "effective_to": "2026-12-11T18:23:59.166726+00:00"
+      "effective_to": "2026-12-11T18:55:00.916597+00:00"
     },
     {
       "rule_code": "LARGE_VALUE_TRANSFER",
@@ -7517,6 +7581,6 @@
       "effective_to": null
     }
   ],
-  "source_commit": "bea52f66",
+  "source_commit": "9c52b055",
   "postgres_version": "16"
 }

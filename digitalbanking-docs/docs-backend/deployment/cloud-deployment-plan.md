@@ -1,6 +1,6 @@
 # Cloud — topology và kế hoạch vận hành hiện hành
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 Đích được workflow hiện thực là AWS: frontend S3/CloudFront, backend ECR/EC2 qua SSH. README ghi nhận RDS16 private và sns-bridge cùng EC2. Không còn quyết định “chờ chọn VPS hay AWS” trong mô tả bản chốt; tài liệu so sánh cũ là lịch sử.

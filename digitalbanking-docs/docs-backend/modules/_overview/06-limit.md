@@ -1,6 +1,6 @@
 # Limit — tổng quan
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 TransferLimits quản lý customer guard bằng advisory xact lock, snapshot/step-up, durable reservation, locked check, settle/release và evidence. Tất cả JOIN transaction caller với guard; CUSTOMER rồi ACCOUNT, revalidate config/business date theo primary terminalAt. Config/usage/effect có version, không reset counter khi đổi config; missing config fail-closed cho tiền, GET không fabricate hạn mức vô hạn.

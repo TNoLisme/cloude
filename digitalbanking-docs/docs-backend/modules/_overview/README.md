@@ -1,6 +1,6 @@
 # Tổng quan module hiện hành
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
 
 11 domain package và common nền tảng; không phải microservice độc lập. Runtime providers đã ghép, optional features theo flags.
 

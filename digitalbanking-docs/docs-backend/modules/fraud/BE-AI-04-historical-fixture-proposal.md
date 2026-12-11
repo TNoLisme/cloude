@@ -1,5 +1,7 @@
 # BE-AI-04 — Dữ liệu lịch sử để kiểm browser C3/C4
 
+> **Hồ sơ theo ngày/commit.** Kết quả, blocker, rollout và chữ ký bên dưới chỉ theo mốc được ghi. Xem [hiện trạng main](../../../reconciliation/current-state.md) và [phiếu cuối](../../../reconciliation/evidence/run-02.md); không suy status cũ cho release mới.
+
 Ngày07/12/2026. User đã duyệt đề xuất và cho phép build/restart BE/SMS, giữ DB/volume/credentials. Mã fixture đã bổ sung; chưa coi quyết định hoặc test là bằng chứng seed trên QA runtime. Audit synthetic ghi thời điểm seed thực tế, còn thời điểm giao dịch lịch sử nằm riêng trong state.
 
 ## Vì sao cần

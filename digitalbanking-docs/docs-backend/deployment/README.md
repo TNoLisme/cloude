@@ -1,6 +1,6 @@
 # Triển khai và vận hành — mục lục
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 Backend đã ghép provider thật trên main; các trang cloud dưới đây mô tả workflow/source và giới hạn kiểm chứng, không giữ phương án chưa chọn làm topology hiện hành.

@@ -1,6 +1,6 @@
 # Limit — hiện trạng module
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 TransferLimits quản lý customer guard bằng advisory xact lock, snapshot/step-up, durable reservation, locked check, settle/release và evidence. Tất cả JOIN transaction caller với guard; CUSTOMER rồi ACCOUNT, revalidate config/business date theo primary terminalAt. Config/usage/effect có version, không reset counter khi đổi config; missing config fail-closed cho tiền, GET không fabricate hạn mức vô hạn.
@@ -21,7 +21,7 @@ V28 limit_default_policy SYSTEM v1: CUSTOMER5M/lệnh20M/ngày, provision trư�
 - [DefaultLimitController](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/limit/adapter/in/DefaultLimitController.java)
 - [LimitCustomerController](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/limit/adapter/in/LimitCustomerController.java)
 
-[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V39](../../../reconciliation/database-inventory.md)
+[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V40](../../../reconciliation/database-inventory.md)
 
 ## Hồ sơ task theo thời điểm
 
@@ -37,4 +37,4 @@ Các file dưới đây là kế hoạch/báo cáo của lần thực hiện g�
 
 ## Kiểm chứng
 
-Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-01.md) ghi lệnh/kết quả thực chạy.
+Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-02.md) ghi lệnh/kết quả thực chạy.

@@ -1,6 +1,6 @@
 # Audit/Retention — tổng quan
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 AuditModuleApi recordInTransaction MANDATORY cho C1/C2, recordStandalone REQUIRES_NEW chỉ C3 với fallback quan sát được. Provider thật đã ghép, REST query/detail/CSV/JSONL export đã có. Canonical JCS UTCmicro/ID-Money string; hash SHA256(canonical+"|"+prev), advisory chain lock READ COMMITTED, append-only trigger/grant. Flush nghiệp vụ trước audit, không business SQL/network sau chain lock.

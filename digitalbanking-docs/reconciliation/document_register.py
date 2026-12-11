@@ -11,7 +11,7 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-BASELINE = 'bea52f66'
+BASELINE = '9c52b055'
 EXTENSIONS = {'.md', '.html', '.svg', '.pdf', '.ipynb', '.png', '.csv'}
 
 

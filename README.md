@@ -10,7 +10,7 @@ CI/CD dùng GitHub Actions; workflow CD tích hợp AWS S3, CloudFront, ECR và 
 [![AWS](https://img.shields.io/badge/AWS-Cloud-232F3E?logo=amazonaws&logoColor=white)](https://aws.amazon.com/)
 [![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI%2FCD-2088FF?logo=githubactions&logoColor=white)](https://github.com/features/actions)
 
-> Tài liệu ngoài frontend được đồng bộ theo main `bea52f66` ngày12/12/2026: [hiện trạng và giới hạn](digitalbanking-docs/reconciliation/current-state.md), [danh mục tài liệu](digitalbanking-docs/reconciliation/document-register.md), [kiểm tra thực chạy](digitalbanking-docs/reconciliation/evidence/run-01.md).
+> Tài liệu ngoài frontend được đồng bộ theo main `9c52b055` ngày12/12/2026: [hiện trạng và giới hạn](digitalbanking-docs/reconciliation/current-state.md), [danh mục tài liệu](digitalbanking-docs/reconciliation/document-register.md), [kiểm tra thực chạy](digitalbanking-docs/reconciliation/evidence/run-02.md).
 
 ## Mục lục
 
@@ -61,48 +61,9 @@ flowchart LR
 
 Backend là một Spring Boot modular monolith, chia theo module và lớp Ports & Adapters: adapter vào (REST), application/use case, domain và adapter ra (JPA/JDBC, gateway). Module giao tiếp nội bộ qua API/port của provider; không phải các microservice độc lập. Frontend là React SPA được tổ chức theo feature, với `app/`, `features/`, `shared/`, `mocks/` và `e2e/`.
 
-`POST /api/v1/transfer-risk-assessment` là advisory-only: kiểm tra quyền/ownership và lấy dữ liệu tổng hợp phía server, không tạo transfer, ledger hay OTP; `POST /transfers` không phụ thuộc kết quả advisory. Frontend gửi hai lượt cho cùng bản nháp: lượt một `includeClassifier=false` để trả rule nhanh, lượt hai `includeClassifier=true` để rule chạy lại rồi gọi classifier SystemOne trong ngân sách còn lại. Kết quả kết hợp theo OR: rule cảnh báo hoặc điểm SystemOne đạt ngưỡng có version trong `banking.advisory_config` thì trả cảnh báo. Thiếu lịch sử, quá hạn, classifier lỗi/không trả điểm hoặc hết quota không chặn nút xác nhận; lỗi classifier không xóa cảnh báo rule đã có. SystemOne mặc định tắt. Khi bật, thiếu URL/key/model làm ứng dụng dừng khởi động. Request đã xác thực dùng bucket quota advisory riêng, có giới hạn theo customer lấy từ `APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE` (mặc định 30/phút); không dùng bucket quota đọc chung. Backend giới hạn tối đa hai assessment đồng thời mỗi instance, ngân sách mặc định 2.000 ms và chừa 100 ms trước classifier; frontend dừng chờ sau 2.500 ms. Đây là cảnh báo bất thường, không phải xác suất gian lận hoặc quyết định chặn giao dịch.
+`POST /api/v1/transfer-risk-assessment` là advisory-only, không thay quyết định tiền. Với capability scenarios-v4 và scenario policy bật, một assessment combined chọn warningLevel theo SystemOne SUCCESS (NONE/YELLOW/RED, seed dual0.700/0.900 tạiV40) hoặc rule fallback khi không có điểm hợp lệ. V4 có thể bỏ rule warning dưới ngưỡng vàng, khác OR baseline. Không score/model/provider diagnostics trong customer response. Confirm/OTP không chờ advisory. Backend4500ms/provider4s/capacity2, default route/classifier/scenario tắt; budget chung gồm query/config/setup/reserve100ms, không cam kết hard deadline cho mọi pool wait. Ngưỡng chưa hiệu chuẩn, không xác suất gian lận.
 
-```mermaid
-sequenceDiagram
-    actor Customer as Khách hàng
-    participant FE as React review panel
-    participant API as TransferRiskAssessment API
-    participant DB as Account Transfer config DB
-    participant SO as SystemOne
-    Customer->>FE: Xem lại bản nháp chuyển tiền
-    FE->>API: POST assessment includeClassifier=false
-    API->>DB: Kiểm quyền ownership và tổng hợp rule
-    DB-->>API: Dữ liệu lịch sử và policy
-    API-->>FE: Kết quả rule-only
-    FE-->>Customer: Hiển thị cảnh báo nếu có
-    FE->>API: POST cùng bản nháp includeClassifier=true
-    API->>DB: Tính lại rule và đọc ngưỡng hiệu lực
-    DB-->>API: Kết quả rule và cấu hình
-    opt Đủ lịch sử và còn ngân sách
-        API->>SO: Gửi feature tối thiểu trong timeout còn lại
-        SO-->>API: Điểm hoặc lỗi
-    end
-    API-->>FE: Kết quả kết hợp OR hoặc trạng thái advisory
-    FE-->>Customer: Cập nhật cảnh báo, không khóa xác nhận
-    Customer->>FE: Xác nhận giao dịch
-    FE->>API: POST /transfers theo luồng độc lập
-```
-
-Các biến môi trường `APP_TRANSFER_ADVISORY_*` được bind trong `application.yml`:
-
-| Biến | Mặc định | Tác dụng |
-|---|---|---|
-| `APP_TRANSFER_ADVISORY_ENABLED` | `false` | Bật route advisory |
-| `APP_TRANSFER_ADVISORY_BUDGET_MILLIS` | `2000` | Ngân sách xử lý phía backend |
-| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_ENABLED` | `false` | Bật classifier SystemOne |
-| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_BASE_URL` | Rỗng | Base URL dịch vụ classifier |
-| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_API_KEY` | Rỗng | Khóa gọi classifier; chỉ cấu hình ở backend |
-| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_MODEL` | Rỗng | Model chính |
-| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_FALLBACK_MODELS` | Rỗng | Danh sách model dự phòng, thử lần lượt |
-| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS` | `2` | Timeout cấu hình cho mỗi lượt gọi, bị chặn thêm bởi ngân sách còn lại |
-
-Ngưỡng SystemOne và tham số policy rule được đọc từ các bảng cấu hình có version trong PostgreSQL, không đặt qua biến môi trường advisory. Bật classifier yêu cầu cấu hình đầy đủ; lỗi/timeout thử model dự phòng trong cùng ngân sách, sau đó chỉ bỏ tín hiệu classifier và giữ quyết định rule. Hạn mức route theo user dùng bucket riêng `advisory-customer`; setting quota thực tế thuộc `APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE`, không thuộc nhóm advisory.
+[Luồng và case C1–C5/burst/recipient activity/trace](digitalbanking-docs/docs-common/design/06.%20transfer-advisory.md), [property/biến môi trường hiện hành](digitalbanking-docs/reconciliation/configuration-inventory.md). Compose forward budget/timeout; enable/URL/key/model/scenario cần environment override. Provider bật thiếu URL/key/model fail startup. Baseline/v1/v2/v3 giữ contract tương thích riêng, không áp mọi client thành hai POST hoặc OR v4.
 
 ### 2.3. Môi trường phát triển Local
 
@@ -425,7 +386,7 @@ Các bảng thực tế trong schema `banking` và vai trò:
 ERD không vẽ các view đọc (ví dụ `account_history_participant`, `transfer_fraud_review_context`, `customer_activation_scope`, `transfer_advisory_reference`) vì chúng không phải bảng lưu trữ; cũng không biến `audit_log.entity_id` thành quan hệ FK.
 ## 4. Đặc tả API chính
 
-Các bảng dưới đây liệt kê route API v1 có mapping `@RestController` trong `digitalbanking-backend/src/main/java/` và đối chiếu với operation trong [OpenAPI v1](digitalbanking-docs/openapi/digital-banking-v1.yaml) (v1.5.0). Ghép `@RequestMapping` cấp lớp với method mapping; tất cả mapping API v1 hiện có đều có operation tương ứng trong OpenAPI. Quyền hạn và trạng thái dựa trên security chain/controller; route Springdoc `/v3/api-docs*` không thuộc API v1. Request dùng session cookie cần `X-CSRF-Token`; maker-checker ghi rõ các header idempotency/step-up theo route. Mã trạng thái nêu kết quả chính, không phải danh sách lỗi đầy đủ.
+Các bảng dưới đây liệt kê route API v1 có mapping `@RestController` trong `digitalbanking-backend/src/main/java/` và đối chiếu với operation trong [OpenAPI v1](digitalbanking-docs/openapi/digital-banking-v1.yaml) (v1.9.0). Ghép `@RequestMapping` cấp lớp với method mapping; tất cả mapping API v1 hiện có đều có operation tương ứng trong OpenAPI. Quyền hạn và trạng thái dựa trên security chain/controller; route Springdoc `/v3/api-docs*` không thuộc API v1. Request dùng session cookie cần `X-CSRF-Token`; maker-checker ghi rõ các header idempotency/step-up theo route. Mã trạng thái nêu kết quả chính, không phải danh sách lỗi đầy đủ.
 
 ### Xác thực
 

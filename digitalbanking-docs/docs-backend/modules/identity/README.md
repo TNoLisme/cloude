@@ -1,6 +1,6 @@
 # Identity/Auth — hiện trạng module
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 Password đúng trả202 OTP, session sau proof challenge SENT; opaque DB_SESSION+CSRF hoặc bearer, idle15m/absolute8h/logout. Lockout/OTP attempt/resend theo app.security. WebAuthn enrollment/list/revoke và signed login có owner/UV/RP/origin/counter khi bật. `/auth/passcode` legacy không có positive flow; `/auth/passcode/verify` alias WebAuthn native UV, không gửi PIN. Staff directory Admin+ROLE_MANAGE bounded keyset.
@@ -21,7 +21,7 @@ StepUpChallengePort tạo/verify/consume binding purpose/user/customer/hash/key;
 - [StepUpVerificationController](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/adapter/in/StepUpVerificationController.java)
 - [TrustedDeviceController](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/adapter/in/TrustedDeviceController.java)
 
-[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V39](../../../reconciliation/database-inventory.md)
+[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V40](../../../reconciliation/database-inventory.md)
 
 ## Hồ sơ task theo thời điểm
 
@@ -46,4 +46,4 @@ Các file dưới đây là kế hoạch/báo cáo của lần thực hiện g�
 
 ## Kiểm chứng
 
-Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-01.md) ghi lệnh/kết quả thực chạy.
+Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-02.md) ghi lệnh/kết quả thực chạy.

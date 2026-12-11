@@ -26,7 +26,7 @@
 
 | Kiểm tra | Kết quả thực tế |
 |---|---|
-| PostgreSQL16 disposable: psql canonical V1–V39 sau cấp CREATE đúng bootstrap | Exit0,37tables/5views/454columns (kể cả view); catalog snapshot tại schema.json. Không phải Flyway validator. |
+| PostgreSQL16 disposable: psql canonical V1–V39 sau cấp CREATE đúng bootstrap | Exit0,37tables/5views/454columns (kể cả view); catalog snapshot tại schema-bea52f66.json. Không phải Flyway validator. |
 | Targeted Gradle lần đầu (8suites) | Exit1,48tests/1fail; ErrorContractTest đọc heading4.3.1→4.3.7 của prose API. Giữ lại formal error catalog48codes/thứ tự thay vì sửa test. Log contract-check-red.json. |
 | Targeted Gradle cuối, Java21,9suites | Exit0,52tests/0failure/0error/0skip; BUILD SUCCESSFUL27s. Exact command/suite counts tại contract-check.json; output contract-check-final.json. |
 | generate_inventories.py | Exit0,4inventories; một lần gọi từ cwd backend sai path (exit2), chạy lại root thành công. |
@@ -45,3 +45,5 @@ Gradle cuối: từ digitalbanking-backend, `JAVA_HOME=/Library/Java/JavaVirtual
 Chỉ chạy các suite phù hợp docs/contract/migration/architecture/alerts; không chạy full product suite/perf/browser/load/cloud hoặc scan dependency mới. Local links kiểm file tồn tại, không chứng minh external URL/anchor lịch sử mọi nơi; các anchor đang được Markdown dẫn trực tiếp tới trang sửa đã giữ tương thích. Evidence GO-LIVE05/12 không được áp sang current revision, thiếu raw stress không được lấp bằng dữ liệu mới giả.
 
 Working tree trước thay đổi đã được ghi đầu phiếu; các untracked presentation/HTML/.DS_Store của người dùng giữ nguyên. Bản soạn dựa bea52f66, kiểm khi đang có docs diff trên main. Commit local tách hồ sơ đối chiếu, đặc tả hiện hành và chỉ dẫn lịch sử; không push/merge/deploy. Stash local ban đầu giữ để người dùng phục hồi riêng, không áp lại file thiết kế cũ lên tài liệu vừa đồng bộ.
+
+> Mốc này là lịch sử bea52f66. Remote đã lên9c52b055 khi kiểm cuối; xem run-02.md cho source/schema/contract và test cuối sau rebase.

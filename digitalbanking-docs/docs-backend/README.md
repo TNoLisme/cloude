@@ -1,6 +1,6 @@
 # Backend — mục lục bản chốt
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../reconciliation/README.md).
 
 ## Module và trạng thái
 
@@ -26,6 +26,6 @@ Provider/core REST đã ghép trong source main; không còn danh sách Customer
 - [Architecture/conventions](00.%20architecture%20%26%20conventions.md).
 - [Deployment/configuration](deployment/README.md).
 - [DB](../reconciliation/database-inventory.md), [HTTP API](../reconciliation/api-inventory.md), [property/bean conditions](../reconciliation/configuration-inventory.md).
-- [Current-state](../reconciliation/current-state.md), [test plan](../docs-common/09.%20Test%20plan.md), [phiếu kiểm mới](../reconciliation/evidence/run-01.md).
+- [Current-state](../reconciliation/current-state.md), [test plan](../docs-common/09.%20Test%20plan.md), [phiếu kiểm mới](../reconciliation/evidence/run-02.md).
 
 BE task/report/workofteam là lịch sử theo commit/ngày, giữ bằng chứng kết quả gốc; xem README từng module để đọc hành vi hiện tại. Không copy số test cũ hoặc chữ “chờ provider” vào release status. Lượt docs không đổi code/DDL/OpenAPI/frontend, không push/deploy.

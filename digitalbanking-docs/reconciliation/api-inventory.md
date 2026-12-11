@@ -1,9 +1,9 @@
 # Danh mục API v1 hiện hành
 
-> Sinh từ source main `bea52f66`, ngày 12/12/2026. Nguồn: [digital-banking-v1.yaml](../openapi/digital-banking-v1.yaml).
+> Sinh từ source main `9c52b055`, ngày 12/12/2026. Nguồn: [digital-banking-v1.yaml](../openapi/digital-banking-v1.yaml).
 > Tái tạo: `python3 digitalbanking-docs/reconciliation/generate_inventories.py`; kiểm tra: thêm `--check`.
 
-OpenAPI **3.1.0**, contract **1.5.0**, **53 operations**. Base path `/api/v1`. YAML là schema máy đọc được đóng gói vào JAR; inventory không thay DTO/controller hoặc tạo thêm route.
+OpenAPI **3.1.0**, contract **1.9.0**, **53 operations**. Base path `/api/v1`. YAML là schema máy đọc được đóng gói vào JAR; inventory không thay DTO/controller hoặc tạo thêm route.
 
 | Method | Path (sau /api/v1) | operationId | Tag | HTTP được khai báo |
 |---|---|---|---|---|
@@ -397,12 +397,13 @@ Security: `[{"sessionCookie": []}, {"bearerAuth": []}]`.
 |---|---|---|---|
 | X-Correlation-ID | header | False | string |
 | X-CSRF-Token | header | False | string |
+| X-Advisory-Capability | header | False | string |
 
 Request: `application/json` → `TransferRiskAssessmentRequest`.
 
 | HTTP | Schema response |
 |---|---|
-| 200 | TransferRiskAssessmentResponse |
+| 200 | inline |
 | 400 | Problem |
 | 401 | Problem |
 | 403 | Problem |

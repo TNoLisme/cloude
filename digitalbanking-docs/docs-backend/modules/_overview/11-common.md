@@ -1,6 +1,6 @@
 # Common platform — tổng quan
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 Common cung cấp config/context/crypto/error/logging: opaque session/CSRF security chain qua SessionAuthenticator do Identity hiện thực, permission gates, bounded process-local token buckets/body limit, CORS/security headers, ProblemWriter RFC9457, safe JSON stdout/metrics/health. Không còn trạng thái “identity adapter chưa có”; cả SPI và provider runtime đã ghép.

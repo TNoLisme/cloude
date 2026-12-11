@@ -1,6 +1,6 @@
 # Cloud compute theo workflow
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 EC2 là đích SSH deployment hiện có trong cd.yml, backend Docker image từ ECR. Step chỉ chạy khi EC2_SSH_PRIVATE_KEY khác rỗng; validate EC2_HOST/USER/SSH_KNOWN_HOSTS/DEPLOY_PATH, StrictHostKeyChecking=yes. Repo không dùng App Runner/SSM deploy hoặc provision EC2.

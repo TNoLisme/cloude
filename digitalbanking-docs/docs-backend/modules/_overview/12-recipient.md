@@ -1,6 +1,6 @@
 # Recipient — tổng quan
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 POST /api/v1/transfer-recipients/resolve, CUSTOMER+TRANSFER_CREATE, source ownership/state và destination nội bộ. Nhận account ID/number theo contract; trả tên người nhận đầy đủ theo ngoại lệ disclosure được ghi nhận, account masked/last4. Không public customer directory và không thêm full-name vào receipt/history theo phép suy rộng.

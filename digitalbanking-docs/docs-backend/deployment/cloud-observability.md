@@ -1,6 +1,6 @@
 # Observability theo source và artifact
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 Backend stdout SafeJsonLogEncoder allowlist, trace correlation/request; không arbitrary raw messages/PII/headers/body/query/exception stack. Micrometer http.server.requests/Actuator Prometheus, domain metric có allowlist label. Health public /actuator/health status-only, protected /api/v1/health và metrics Admin/Auditor. API no-store/Problem errors giữ trace.

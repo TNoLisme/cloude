@@ -1,6 +1,6 @@
 # Admin/Maker-Checker — hiện trạng module
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 Admin lắp ghép role/limit/account status/legal hold proposals và decisions qua provider-owned API. Role và limit dùng expected version, OTP canonical/hash/key/purpose, idempotency riêng; maker!=checker, checker privilege, C2 atomic. Approval read chỉ role phù hợp; staff directory thuộc Identity, Admin+ROLE_MANAGE.
@@ -18,7 +18,7 @@ Admin ops detector đọc PENDING/attempts/stuck và metric/alert; không tự a
 - [RetentionAdminController](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/admin/adapter/in/RetentionAdminController.java)
 - [RoleAdminController](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/admin/adapter/in/RoleAdminController.java)
 
-[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V39](../../../reconciliation/database-inventory.md)
+[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V40](../../../reconciliation/database-inventory.md)
 
 ## Hồ sơ task theo thời điểm
 
@@ -54,4 +54,4 @@ Các file dưới đây là kế hoạch/báo cáo của lần thực hiện g�
 
 ## Kiểm chứng
 
-Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-01.md) ghi lệnh/kết quả thực chạy.
+Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-02.md) ghi lệnh/kết quả thực chạy.

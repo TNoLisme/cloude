@@ -1,6 +1,6 @@
 # Admin/Maker-Checker — tổng quan
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 Admin lắp ghép role/limit/account status/legal hold proposals và decisions qua provider-owned API. Role và limit dùng expected version, OTP canonical/hash/key/purpose, idempotency riêng; maker!=checker, checker privilege, C2 atomic. Approval read chỉ role phù hợp; staff directory thuộc Identity, Admin+ROLE_MANAGE.

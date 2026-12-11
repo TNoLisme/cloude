@@ -1,6 +1,6 @@
 # Secret và identity hạ tầng theo source
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 Ứng dụng nhận DB password, PII AES key/HMAC key, advisory API key, SMS endpoint và FIDO config qua environment/property. Key PII AES/HMAC sample chỉ local; demo cần giá trị riêng. Archive dùng encryption/signing key256bit khác nhau và key IDs riêng, không fallback từ PII.

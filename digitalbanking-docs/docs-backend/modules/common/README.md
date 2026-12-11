@@ -1,6 +1,6 @@
 # Common platform — hiện trạng module
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 Common cung cấp config/context/crypto/error/logging: opaque session/CSRF security chain qua SessionAuthenticator do Identity hiện thực, permission gates, bounded process-local token buckets/body limit, CORS/security headers, ProblemWriter RFC9457, safe JSON stdout/metrics/health. Không còn trạng thái “identity adapter chưa có”; cả SPI và provider runtime đã ghép.
@@ -15,8 +15,8 @@ Boot4.1.3, Jackson2 compatibility HTTP strict, Springdoc3.1.1, BC1.87; health st
 - [HealthController](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/common/config/HealthController.java)
 - [OpenApiContractController](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/common/config/OpenApiContractController.java)
 
-[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V39](../../../reconciliation/database-inventory.md)
+[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V40](../../../reconciliation/database-inventory.md)
 
 ## Kiểm chứng
 
-Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-01.md) ghi lệnh/kết quả thực chạy.
+Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-02.md) ghi lệnh/kết quả thực chạy.

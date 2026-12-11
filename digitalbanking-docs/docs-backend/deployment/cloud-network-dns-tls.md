@@ -1,6 +1,6 @@
 # Network, DNS và TLS — boundary hiện hành
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 Workflow static S3/CloudFront + backend EC2, README ghi RDS private. Source không có distribution behavior/API origin/ALB/DNS zone/certificate/SG IaC hoàn chỉnh. Không tự điền domain/ports exposed/certificate ARN hoặc khẳng định TLS từng hop từ sơ đồ logic.

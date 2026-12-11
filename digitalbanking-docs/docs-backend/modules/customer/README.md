@@ -1,6 +1,6 @@
 # Customer — hiện trạng module
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 CustomerQuery cung cấp identity theo user/customer, không có pseudo-method getCustomerView/resolveNotificationDestination trong interface này. Profile self và staff detail dùng application services/PII view riêng; staff scope và masked fields theo permission. RecipientNameQuery chỉ cấp tên đầy đủ cho recipient resolve; CustomerDeliveryContact cấp số điện thoại theo OTP/transfer purpose tới gateway, không broadcast raw PII.
@@ -20,7 +20,7 @@ CustomerLifecycle.activate chạy atomic với CustomerActivationPolicy.ensureDe
 - [CustomerNationalIdController](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/customer/adapter/in/CustomerNationalIdController.java)
 - [CustomerProfileController](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/customer/adapter/in/CustomerProfileController.java)
 
-[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V39](../../../reconciliation/database-inventory.md)
+[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V40](../../../reconciliation/database-inventory.md)
 
 ## Hồ sơ task theo thời điểm
 
@@ -39,4 +39,4 @@ Các file dưới đây là kế hoạch/báo cáo của lần thực hiện g�
 
 ## Kiểm chứng
 
-Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-01.md) ghi lệnh/kết quả thực chạy.
+Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-02.md) ghi lệnh/kết quả thực chạy.

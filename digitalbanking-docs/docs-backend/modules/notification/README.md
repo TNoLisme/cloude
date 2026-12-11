@@ -1,6 +1,6 @@
 # Notification — hiện trạng module
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 OtpGateway dùng contact của CustomerDeliveryContact, ACK thành công trước Identity chuyển challenge SENT. NotificationOutboxPort enqueue transfer SMS trong T2, rollback cùng nghiệp vụ; gateway network sau commit. HttpSmsGateway cấu hình bởi SMS flag+endpoint, demo-staff-contacts chỉ profile demo/local/test.
@@ -13,7 +13,7 @@ Outbox worker claim/lease/SKIP LOCKED/fence/retry; poller opt-in cả worker.ena
 - [NotificationOutboxPort](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/notification/api/NotificationOutboxPort.java)
 - [OtpGateway](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/notification/api/OtpGateway.java)
 
-[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V39](../../../reconciliation/database-inventory.md)
+[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V40](../../../reconciliation/database-inventory.md)
 
 ## Hồ sơ task theo thời điểm
 
@@ -24,4 +24,4 @@ Các file dưới đây là kế hoạch/báo cáo của lần thực hiện g�
 
 ## Kiểm chứng
 
-Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-01.md) ghi lệnh/kết quả thực chạy.
+Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-02.md) ghi lệnh/kết quả thực chạy.

@@ -4,11 +4,10 @@
 ## DEC-DOC-20261212 — Đồng bộ tài liệu ngoài frontend theo main
 
 - Nguồn chat12/12/2026, người điều hành: “Chốt ở nhánh main, trên remote có một số thay đổi tôi chưa pull về, bạn có thể xoá main hiện tại và thay bằng main ở remote cũng được. Tôi cần sửa lại hết tất cả các docs trừ docs của frontend sao cho chuẩn với code đã chốt. Bạn có toàn quyền quyết định”.
-- Lấy remote main `bea52f66` làm mốc as-built, bảo toàn tracked local bằng stash/backup branch trước fast-forward. Không thay đổi code/DDL/contract để làm khớp thiết kế cũ; sửa docs hiện hành theo code và ghi rõ giới hạn cấu hình/evidence.
+- Lấy remote main `9c52b055` làm mốc as-built, ban đầu fast-forward tới bea52f66 sau bảo toàn tracked local bằng stash/backup branch; khi remote cập nhật, rebase docs lên9c52b055 và đối chiếu lại phần bị ảnh hưởng. Không thay đổi code/DDL/contract để làm khớp thiết kế cũ; sửa docs hiện hành theo code và ghi rõ giới hạn cấu hình/evidence.
 - Giữ mã yêu cầu để truy vết, thay mô tả skeleton/candidate/chờ ghép đã lỗi thời; phân loại kế hoạch/decision/task/test theo ngày là lịch sử. Không sửa raw evidence/hashes/ảnh để giả kiểm thử; không ghi thay chữ ký BA/Security/Cloud.
 - Tài liệu frontend và FE/mock v2 ngoài phạm vi; không push/merge/deploy trong lượt docs này. Quyền sửa docs không phải phê duyệt nghiệm thu toàn bộ hệ thống.
-- [Danh mục](digitalbanking-docs/reconciliation/document-register.md), [phiếu kiểm và bảo toàn local](digitalbanking-docs/reconciliation/evidence/run-01.md).
-
+- [Danh mục](digitalbanking-docs/reconciliation/document-register.md), [phiếu kiểm và bảo toàn local](digitalbanking-docs/reconciliation/evidence/run-02.md).
 
 
 ## Hợp nhất audit-E2E ngày 08/12/2026

@@ -33,7 +33,7 @@ def table(headers, rows):
 
 
 def header(title, source):
-    return f'# {title}\n\n> Sinh từ source main `bea52f66`, ngày 12/12/2026. Nguồn: {source}.\n> Tái tạo: `python3 digitalbanking-docs/reconciliation/generate_inventories.py`; kiểm tra: thêm `--check`.\n\n'
+    return f'# {title}\n\n> Sinh từ source main `9c52b055`, ngày 12/12/2026. Nguồn: {source}.\n> Tái tạo: `python3 digitalbanking-docs/reconciliation/generate_inventories.py`; kiểm tra: thêm `--check`.\n\n'
 
 
 def operations(spec):
@@ -80,7 +80,7 @@ def database():
     data = json.loads((HERE / 'evidence/schema.json').read_text())
     tables = [r for r in data['relations'] if r['kind'] == 'r']
     views = [r for r in data['relations'] if r['kind'] == 'v']
-    out = header('Schema PostgreSQL hiện hành', 'V1–V39; snapshot catalog PostgreSQL 16 tại evidence/schema.json')
+    out = header('Schema PostgreSQL hiện hành', 'V1–V40; snapshot catalog PostgreSQL 16 tại evidence/schema.json')
     out += f'**{len(tables)} bảng nghiệp vụ/hỗ trợ, {len(views)} view** trong schema `banking`. Không tính `flyway_schema_history`. Snapshot được dựng bằng SQL theo thứ tự version trên DB disposable; không lấy schema thiết kế cũ hoặc candidate SQL ngoài migration path.\n\n'
     migrations = sorted((RES / 'db/migration').glob('V*.sql'), key=lambda p: int(re.match(r'V(\d+)', p.name)[1]))
     out += '## Migration\n\n' + table(['Version', 'Source', 'SHA-256'], [(re.match(r'V(\d+)', p.name)[1], link(p), hashlib.sha256(p.read_bytes()).hexdigest()) for p in migrations])
@@ -131,7 +131,7 @@ def configuration():
     out += table(['Source', 'Điều kiện/property'], rows)
     compose = yaml.safe_load((ROOT / 'digitalbanking-backend/compose.yaml').read_text())
     out += '\n## Biến được Compose local truyền vào backend\n\n' + ', '.join('`' + k + '`' for k in compose['services']['backend']['environment']) + '.\n\n'
-    out += 'Compose local không forward nhóm `APP_TRANSFER_ADVISORY_*`; để bật cần override Compose có `environment` tương ứng hoặc chạy JAR với cấu hình môi trường. Không chỉ thêm biến vào shell/.env rồi suy rằng nó đã vào container.\n'
+    out += 'Compose local forward budget/timeout; enable/URL/key/model/scenario cần override Compose có `environment` tương ứng hoặc chạy JAR với cấu hình môi trường. Không chỉ thêm biến vào shell/.env rồi suy rằng nó đã vào container.\n'
     return out
 
 

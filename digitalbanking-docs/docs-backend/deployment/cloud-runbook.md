@@ -1,6 +1,6 @@
 # Cloud runbook — điểm vào
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 Runbook chính được đồng bộ tại [12. Cloud Deployment & Runbook](../../docs-common/12.%20Cloud%20Deployment%20%26%20Runbook.md), gồm build/local smoke, profile/secrets, CD/SSH, smoke sau deploy, restart/rollback/restore và sự cố tiền/audit/OTP/advisory.

@@ -1,6 +1,6 @@
 # Audit/Retention — hiện trạng module
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 AuditModuleApi recordInTransaction MANDATORY cho C1/C2, recordStandalone REQUIRES_NEW chỉ C3 với fallback quan sát được. Provider thật đã ghép, REST query/detail/CSV/JSONL export đã có. Canonical JCS UTCmicro/ID-Money string; hash SHA256(canonical+"|"+prev), advisory chain lock READ COMMITTED, append-only trigger/grant. Flush nghiệp vụ trước audit, không business SQL/network sau chain lock.
@@ -23,7 +23,7 @@ V30 retention_policy/legal_hold/audit_archive_checkpoint; minimum5years, copy au
 - [AuditController](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/audit/adapter/in/AuditController.java)
 - [RetentionController](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/audit/adapter/in/RetentionController.java)
 
-[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V39](../../../reconciliation/database-inventory.md)
+[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V40](../../../reconciliation/database-inventory.md)
 
 ## Hồ sơ task theo thời điểm
 
@@ -38,4 +38,4 @@ Các file dưới đây là kế hoạch/báo cáo của lần thực hiện g�
 
 ## Kiểm chứng
 
-Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-01.md) ghi lệnh/kết quả thực chạy.
+Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-02.md) ghi lệnh/kết quả thực chạy.

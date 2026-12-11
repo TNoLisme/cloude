@@ -1,6 +1,6 @@
 # Account — tổng quan
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 AccountQuery read/resolve/ownership, AccountBalance lock accounts theo account_id ASC và conditional debit/credit tham gia cùng T2. Credit savepoint hỗ trợ owner phân loại lỗi; không tự transaction riêng giữa debit và credit. AccountTransferEvidence đọc account_transfer_movement cho recovery bên cạnh ledger evidence.

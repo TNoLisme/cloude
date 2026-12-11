@@ -1,8 +1,8 @@
 # Tóm tắt artifact k6 đã lưu
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../digitalbanking-docs/reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../digitalbanking-docs/reconciliation/README.md).
 
-Nguồn: output của [notebook](../stress_test_report.ipynb) và bảng README ở main `bea52f66`, không chạy lại tải. Summary647request/342samples trước đây không khớp notebook và đã bị thay. Raw k6 JSON/resources CSV không có trong checkout tracked, nên không thể tái tính hoặc xác nhận target/host/Problem codes từ repo này.
+Nguồn: output của [notebook](../stress_test_report.ipynb) và bảng README ở main `9c52b055`, không chạy lại tải. Summary647request/342samples trước đây không khớp notebook và đã bị thay. Raw k6 JSON/resources CSV không có trong checkout tracked, nên không thể tái tính hoặc xác nhận target/host/Problem codes từ repo này.
 
 | Chỉ tiêu | GET | POST |
 |---|---:|---:|

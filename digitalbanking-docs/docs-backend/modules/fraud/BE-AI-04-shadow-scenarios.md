@@ -1,5 +1,7 @@
 # BE-AI-04 — Nghiên cứu shadow theo cặp giao dịch
 
+> **Hồ sơ theo ngày/commit.** Kết quả, blocker, rollout và chữ ký bên dưới chỉ theo mốc được ghi. Xem [hiện trạng main](../../../reconciliation/current-state.md) và [phiếu cuối](../../../reconciliation/evidence/run-02.md); không suy status cũ cho release mới.
+
 > 06/12/2026 · Đang phát triển, chưa tích hợp runtime, chưa được BA/Risk/Security phê duyệt.
 
 ## Mục tiêu và phạm vi

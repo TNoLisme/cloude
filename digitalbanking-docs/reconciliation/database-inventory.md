@@ -1,6 +1,6 @@
 # Schema PostgreSQL hiện hành
 
-> Sinh từ source main `bea52f66`, ngày 12/12/2026. Nguồn: V1–V39; snapshot catalog PostgreSQL 16 tại evidence/schema.json.
+> Sinh từ source main `9c52b055`, ngày 12/12/2026. Nguồn: V1–V40; snapshot catalog PostgreSQL 16 tại evidence/schema.json.
 > Tái tạo: `python3 digitalbanking-docs/reconciliation/generate_inventories.py`; kiểm tra: thêm `--check`.
 
 **37 bảng nghiệp vụ/hỗ trợ, 5 view** trong schema `banking`. Không tính `flyway_schema_history`. Snapshot được dựng bằng SQL theo thứ tự version trên DB disposable; không lấy schema thiết kế cũ hoặc candidate SQL ngoài migration path.
@@ -48,6 +48,7 @@
 | 37 | [V37__version_advisory_rule_policy.sql](../../digitalbanking-backend/src/main/resources/db/migration/V37__version_advisory_rule_policy.sql) | 75f5737fe530c48eada448eb059b874d6f0b80d083342dfbef1751a2374aa3f8 |
 | 38 | [V38__create_advisory_assessment_trace.sql](../../digitalbanking-backend/src/main/resources/db/migration/V38__create_advisory_assessment_trace.sql) | d215b0f0097ea4ab0a1d8db3703867580f5c9eac7874a8d921cae9f278cac01d |
 | 39 | [V39__transfer_advisory_reference.sql](../../digitalbanking-backend/src/main/resources/db/migration/V39__transfer_advisory_reference.sql) | de6f213595aaa55c3b7e04c4282f2d58ccf663faa6f00c513991adf0bf42ebfd |
+| 40 | [V40__advisory_dual_thresholds.sql](../../digitalbanking-backend/src/main/resources/db/migration/V40__advisory_dual_thresholds.sql) | c3f9e4e54407d91444d8a8f2c7cbb5e739034f51c682001b515e8747844e33e5 |
 
 ## account
 
@@ -246,6 +247,9 @@ SELECT account_id,
 | assessed_at | timestamp with time zone | NO | `clock_timestamp()` |
 | transfer_id | bigint | YES | — |
 | transfer_reference | character varying(32) | YES | — |
+| warning_level | character varying(16) | YES | — |
+| decision_source | character varying(16) | YES | — |
+| classifier_red_threshold | numeric(4,3) | YES | — |
 
 | Constraint | Loại (p/u/f/c) | Định nghĩa |
 |---|---|---|
@@ -261,10 +265,13 @@ SELECT account_id,
 | advisory_assessment_total_duration_ms_check | c | `CHECK ((total_duration_ms >= 0))` |
 | advisory_assessment_transfer_id_fkey | f | `FOREIGN KEY (transfer_id) REFERENCES banking.transfer(transfer_id) ON UPDATE RESTRICT ON DELETE RESTRICT` |
 | ck_advisory_classifier_status | c | `CHECK (((classifier_status)::text = ANY ((ARRAY['DISABLED'::character varying, 'SKIPPED'::character varying, 'SUCCESS'::character varying, 'TIMEOUT'::character varying, 'HTTP_ERROR'::character varying, 'INVALID_RESPONSE'::character varying])::text[])))` |
+| ck_advisory_decision_source | c | `CHECK (((decision_source IS NULL) OR ((decision_source)::text = ANY ((ARRAY['PROVIDER'::character varying, 'RULE'::character varying, 'NONE'::character varying])::text[]))))` |
 | ck_advisory_eval_phase | c | `CHECK (((evaluation_phase)::text = ANY ((ARRAY['RULE_ONLY'::character varying, 'COMBINED'::character varying])::text[])))` |
 | ck_advisory_final_status | c | `CHECK (((final_status)::text = ANY ((ARRAY['WARNING'::character varying, 'NO_WARNING'::character varying, 'INSUFFICIENT_HISTORY'::character varying, 'UNAVAILABLE'::character varying])::text[])))` |
+| ck_advisory_red_threshold_range | c | `CHECK (((classifier_red_threshold IS NULL) OR ((classifier_red_threshold > (0)::numeric) AND (classifier_red_threshold <= (1)::numeric))))` |
 | ck_advisory_rule_status | c | `CHECK (((rule_status)::text = ANY ((ARRAY['WARNING'::character varying, 'NO_WARNING'::character varying, 'INSUFFICIENT_HISTORY'::character varying, 'UNAVAILABLE'::character varying])::text[])))` |
 | ck_advisory_score_only_on_success | c | `CHECK (((((classifier_status)::text = 'SUCCESS'::text) AND (classifier_score IS NOT NULL) AND (classifier_score >= (0)::numeric) AND (classifier_score <= (1)::numeric)) OR (((classifier_status)::text <> 'SUCCESS'::text) AND (classifier_score IS NULL))))` |
+| ck_advisory_warning_level | c | `CHECK (((warning_level IS NULL) OR ((warning_level)::text = ANY ((ARRAY['NONE'::character varying, 'YELLOW'::character varying, 'RED'::character varying])::text[]))))` |
 
 | Index | Định nghĩa |
 |---|---|
@@ -289,11 +296,13 @@ SELECT account_id,
 | approved_by | bigint | YES | — |
 | created_at | timestamp with time zone | NO | `clock_timestamp()` |
 | updated_at | timestamp with time zone | NO | `clock_timestamp()` |
+| red_score_threshold | numeric(4,3) | YES | — |
 
 | Constraint | Loại (p/u/f/c) | Định nghĩa |
 |---|---|---|
 | advisory_config_pkey | p | `PRIMARY KEY (config_code, version)` |
 | advisory_config_version_check | c | `CHECK ((version > 0))` |
+| ck_advisory_dual_threshold_range | c | `CHECK (((red_score_threshold IS NULL) OR ((red_score_threshold > score_threshold) AND (red_score_threshold <= (1)::numeric))))` |
 | ck_advisory_effective_interval | c | `CHECK (((effective_to IS NULL) OR (effective_to > effective_from)))` |
 | ck_advisory_threshold_range | c | `CHECK (((score_threshold >= (0)::numeric) AND (score_threshold <= (1)::numeric)))` |
 | fk_advisory_config_approved_by | f | `FOREIGN KEY (approved_by) REFERENCES banking.app_user(user_id) ON UPDATE RESTRICT ON DELETE RESTRICT` |

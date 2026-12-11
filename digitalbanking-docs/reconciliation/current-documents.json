@@ -73,6 +73,7 @@
   "digitalbanking-docs/docs-common/design/04. security.md",
   "digitalbanking-docs/docs-common/design/05. Modules contract.md",
   "digitalbanking-docs/docs-common/design/06. transfer-advisory.md",
+  "digitalbanking-docs/docs-common/design/07. transfer-advisory-scenarios-acceptance.md",
   "digitalbanking-docs/docs-common/design/README.md",
   "digitalbanking-docs/openapi/README.md",
   "stress-test/plots/summary.csv",

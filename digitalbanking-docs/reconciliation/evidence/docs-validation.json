@@ -1,19 +1,19 @@
 {
-  "baseline": "bea52f66",
+  "baseline": "9c52b055",
   "status": "PASS",
-  "tracked_baseline_document_files": 1477,
+  "tracked_baseline_document_files": 1688,
   "classifications": {
     "Chỉ dẫn làm việc": 1,
-    "Hiện hành": 77,
-    "Thiết kế/task/kế hoạch lịch sử": 219,
+    "Hiện hành": 78,
+    "Thiết kế/task/kế hoạch lịch sử": 231,
     "Evidence/artifact lịch sử": 961,
     "FE/mock v2 — ngoài phạm vi": 2,
     "Tham khảo/đề bài gốc": 1,
-    "FE — ngoài phạm vi": 216
+    "FE — ngoài phạm vi": 414
   },
-  "current_authored_documents": 78,
-  "protected_evidence_and_fe_files_unchanged": 1178,
-  "local_file_links_checked": 2592,
+  "current_authored_documents": 79,
+  "protected_evidence_and_fe_files_unchanged": 1376,
+  "local_file_links_checked": 2858,
   "requirements": {
     "BR": 42,
     "BRL": 34,
@@ -60,15 +60,16 @@
     36,
     37,
     38,
-    39
+    39,
+    40
   ],
   "database": {
     "tables": 37,
     "views": 5,
-    "columns_including_views": 454
+    "columns_including_views": 458
   },
   "openapi": {
-    "version": "1.5.0",
+    "version": "1.9.0",
     "operations": 53,
     "error_codes": 48
   },

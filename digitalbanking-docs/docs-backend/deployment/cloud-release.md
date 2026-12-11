@@ -1,6 +1,6 @@
 # Release và rollback theo bản chốt
 
-> Bản hiện hành theo main `bea52f66` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
+> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../reconciliation/README.md).
 > Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
 
 Release cần commit/artifact, checks, DB migrations/grants/key compatibility, backup/restore/smoke và mốc xác nhận. Docs alignment không tự cấp phép deploy/merge/push. CD hiện chạy độc lập CI khi push main/audit-E2E, nên không push chỉ để xuất bản docs mà không xét trigger triển khai.

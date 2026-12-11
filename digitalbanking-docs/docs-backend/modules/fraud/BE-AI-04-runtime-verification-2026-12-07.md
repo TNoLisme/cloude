@@ -1,5 +1,7 @@
 # BE-AI-04 — Kiểm chứng runtime và khôi phục QA ngày 07/12/2026
 
+> **Hồ sơ theo ngày/commit.** Kết quả, blocker, rollout và chữ ký bên dưới chỉ theo mốc được ghi. Xem [hiện trạng main](../../../reconciliation/current-state.md) và [phiếu cuối](../../../reconciliation/evidence/run-02.md); không suy status cũ cho release mới.
+
 > **Mốc tiếp nối run-04:** image hiện tại89f30dcb…/914class+SQLV32khớp source, SystemOneQAON qua proxy đã duyệt. API scenarios-v2 dùng kết quả provider để bổ sung reviewRecommended trong allowlist rule; hosted SUCCESS/TIMEOUT thật, false khi điểm chưa đạt0.400. V32 worker binding ghép trace qua restart, transferQA1M/refTXN23417730JP9D01P1VLQ9 và replay không trừ thêm; audit/ledger invariant đạt. [run-04](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-04.md) ghi exactchecks/latency và phần browser/SLA/review chưa đạt. Run-03 bên dưới là lịch sử trước bước này.
 
 ## Trạng thái mới nhất — run-03 ngày07/12, 13:47–13:50 Asia/Bangkok

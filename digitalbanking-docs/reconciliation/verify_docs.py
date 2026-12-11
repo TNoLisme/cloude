@@ -26,18 +26,18 @@ def check():
     source = ROOT / 'digitalbanking-backend/src/main/resources/db/migration'
     migrations = sorted(source.glob('V*.sql'), key=lambda p: int(re.match(r'V(\d+)', p.name)[1]))
     versions = [int(re.match(r'V(\d+)', p.name)[1]) for p in migrations]
-    if versions != list(range(1, 40)):
-        problems.append('Canonical migration versions differ from V1–V39')
+    if versions != list(range(1, 41)):
+        problems.append('Canonical migration versions differ from V1–V40')
     schema = json.loads((HERE / 'evidence/schema.json').read_text())
     relations = Counter(x['kind'] for x in schema['relations'])
-    if relations != {'r': 37, 'v': 5} or len(schema['columns']) != 454:
+    if relations != {'r': 37, 'v': 5} or len(schema['columns']) != 458:
         problems.append('Schema catalog counts differ from the measured snapshot')
     spec_path = 'digitalbanking-docs/openapi/digital-banking-v1.yaml'
     spec = yaml.safe_load((ROOT / spec_path).read_text())
     ops = [op for item in spec['paths'].values() for method, op in item.items()
            if method in {'get', 'post', 'put', 'patch', 'delete', 'options', 'head', 'trace'}]
     operation_ids = [op['operationId'] for op in ops]
-    if len(ops) != 53 or len(set(operation_ids)) != 53 or spec['info']['version'] != '1.5.0':
+    if len(ops) != 53 or len(set(operation_ids)) != 53 or spec['info']['version'] != '1.9.0':
         problems.append('OpenAPI operations/version differ from the declared baseline')
     def refs(node):
         if isinstance(node, dict):
@@ -110,6 +110,9 @@ def check():
                  or p.startswith('digitalbanking-docs/openapi/') and p.endswith('.yaml')]
     if forbidden:
         problems.append('Runtime/FE/contract files changed: ' + ', '.join(forbidden))
+    # Keep the complete historical decision body received from remote; the docs decision is prepended.
+    if not (ROOT / 'DECISIONS.md').read_text().endswith(original('DECISIONS.md').decode().split('\n', 1)[1]):
+        problems.append('Historical remote decision body was rewritten')
     return {
         'baseline': BASELINE,
         'status': 'PASS' if not problems else 'FAIL',

@@ -1,5 +1,7 @@
 # Transfer Advisory — Chỉ mục bằng chứng
 
+> **Hồ sơ theo ngày/commit.** Kết quả, blocker, rollout và chữ ký bên dưới chỉ theo mốc được ghi. Xem [hiện trạng main](../../../reconciliation/current-state.md) và [phiếu cuối](../../../reconciliation/evidence/run-02.md); không suy status cũ cho release mới.
+
 > **Dự án / mã:** Digital Banking MVP / BE-AI-VERIFICATION-INDEX
 > **Phiên bản / ngày:** 1.1 draft / 09/12/2026
 > **Trạng thái:** Draft — chờ review; chỉ mục không thay nội dung report
@@ -52,3 +54,7 @@ PR23 ghép yuiyL7363fc9b vào integrationf51b267a, giữ Banking Essential/OTP/C
 
 
 Kết quả mốc tích hợp AI v4 ngày09/12/2026: PR #23 merged tại 114bfa005b5cde1d9fcdb0d176ac958411d4e8e2; CI #20 đủ FE434pass/2live skip, fullBE clean check và Docker build đạt.59biên rule,29API/security/trace/ledger và15Chrome checks đạt, cả4transfer QA có ledger cân bằng/audit. Evidence/receipt đồng bộ lên codex/fe-be-v1-integration. Hosted SystemOne chưa chạy do thiếu cấu hình; không đóng human/BA/Risk/Security/Cloud/main. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-yuiyl-integration/report.md]].
+
+## Kiểm chứng source chốt12/12/2026
+
+[run-02](../../../reconciliation/evidence/run-02.md) là kết quả targeted docs/contract/advisory trên9c52b055; không chạy lại hosted/browser/load. Những lượt bên trên giữ revision và mức chứng minh riêng.

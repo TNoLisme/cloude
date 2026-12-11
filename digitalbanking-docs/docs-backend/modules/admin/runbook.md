@@ -6,7 +6,7 @@
 > `Idempotency-Key` + Maker–Checker). Không có endpoint/job nào được tự đổi trạng thái approval, tự áp provider hoặc
 > bypass audit. Không retry với key khác khi chưa xác định giao dịch trước đã commit hay chưa.
 
-> Đối chiếu main `bea52f66` ngày12/12/2026. Detector chỉ quan sát, không tự approve/apply. Các mốc kiểm cũ không thay release gate; xem [trạng thái hệ thống](../../../reconciliation/current-state.md). Lệnh log chạy trong thư mục Compose của host; cloud ghi nhận Docker container, không yêu cầu systemd service.
+> Đối chiếu main `9c52b055` ngày12/12/2026. Detector chỉ quan sát, không tự approve/apply. Các mốc kiểm cũ không thay release gate; xem [trạng thái hệ thống](../../../reconciliation/current-state.md). Lệnh log chạy trong thư mục Compose của host; cloud ghi nhận Docker container, không yêu cầu systemd service.
 
 ## 1. Tín hiệu vận hành
 
@@ -118,7 +118,7 @@ Ví dụ role/limit bên dưới giữ đường API của chúng. Account statu
 
 1. Xác định `provider` + `operation` (`APPLY_ROLE_CHANGE`, `APPLY_LIMIT_CHANGE`).
 2. Đọc approval: vẫn `PENDING`? (C2 fail-closed ⇒ mọi thứ rollback).
-3. Kiểm tra DB: lock/timeout (`55P03`), connection pool, canonical migrations V1–V39/grants hiện hành.
+3. Kiểm tra DB: lock/timeout (`55P03`), connection pool, canonical migrations V1–V40/grants hiện hành.
 4. Identity: `USER_NOT_FOUND`/`ROLE_NOT_FOUND`/`ROLE_CONFLICT`; Limit: `ACCOUNT_NOT_FOUND`, `LIMIT_OUT_OF_POLICY`,
    `INVALID_STATE_TRANSITION`.
 5. **Không** sửa bảng provider bằng tay để “cho khớp”.
