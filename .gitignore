@@ -30,3 +30,6 @@ docs/
 .agents/
 .idea/
 skills/
+stress-test/.venv/
+stress-test/raw/
+**/__pycache__/

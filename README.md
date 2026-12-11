@@ -1,357 +1,640 @@
-# Digital Banking MVP
+# Digital Banking — Cloud-Native MVP
 
-## 1. Tổng quan & công nghệ sử dụng
+Ứng dụng ngân hàng số MVP với backend modular monolith, frontend React SPA và cơ sở dữ liệu PostgreSQL.
+CI/CD dùng GitHub Actions; workflow CD tích hợp AWS S3, CloudFront, ECR và tùy chọn triển khai EC2.
 
-Ứng dụng Digital Banking là một modular monolith phục vụ xác thực, hồ sơ và tài khoản khách hàng, chuyển khoản nội bộ, sổ cái, hạn mức, kiểm toán và thao tác quản trị. Backend Spring Boot cung cấp REST API; frontend là React SPA. PostgreSQL trong schema `banking` lưu trạng thái người dùng, tài khoản, giao dịch, ledger, approval và audit. Hạ tầng local/demo dùng Docker Compose; workflow CD hiện có build và publish frontend tới S3/CloudFront, backend tới ECR và có nhánh triển khai EC2 qua SSH khi được cấu hình. Đây là phạm vi MVP/demo, không phải kết nối CBS hay thanh toán liên ngân hàng.
+[![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1.3-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![React](https://img.shields.io/badge/React-19.1.0-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![AWS](https://img.shields.io/badge/AWS-Cloud-232F3E?logo=amazonaws&logoColor=white)](https://aws.amazon.com/)
+[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI%2FCD-2088FF?logo=githubactions&logoColor=white)](https://github.com/features/actions)
 
-| Lớp | Stack hiện có trong cấu hình mã nguồn |
+## Mục lục
+
+1. [Tổng quan & Công nghệ sử dụng](#1-tổng-quan--công-nghệ-sử-dụng)
+2. [Kiến trúc hệ thống & Hạ tầng AWS](#2-kiến-trúc-hệ-thống--hạ-tầng-aws)
+3. [Thiết kế Cơ sở dữ liệu (ERD)](#3-thiết-kế-cơ-sở-dữ-liệu-erd)
+4. [Đặc tả API chính](#4-đặc-tả-api-chính)
+5. [Cơ chế Bảo mật & Toàn vẹn dữ liệu](#5-cơ-chế-bảo-mật--toàn-vẹn-dữ-liệu)
+6. [Kiểm thử tải (Stress Test)](#6-kiểm-thử-tải-stress-test)
+7. [Cấu trúc thư mục & Hướng dẫn vận hành](#7-cấu-trúc-thư-mục--hướng-dẫn-vận-hành)
+8. [Nguồn tham chiếu](#8-nguồn-tham-chiếu)
+
+## 1. Tổng quan & Công nghệ sử dụng
+
+Hệ thống gồm backend Java/Spring Boot dạng modular monolith, frontend React SPA và PostgreSQL 16. Workflow GitHub Actions kiểm tra backend/frontend; workflow CD đóng gói, xuất bản frontend lên S3/CloudFront và build/push backend lên ECR, với bước triển khai EC2 qua SSH có điều kiện.
+
+| Thành phần | Công nghệ và phiên bản theo cấu hình |
 |---|---|
-| Backend | Java 21; Spring Boot 4.1.3; Spring MVC; Spring Data JPA/Hibernate; Spring Security; Jakarta Validation; Gradle Kotlin DSL 8.14.3; MapStruct 1.6.3; Lombok 1.18.36 |
-| Dữ liệu / API | PostgreSQL 16; Flyway; OpenAPI 3.1; springdoc-openapi 3.1.1; tiền VND `NUMERIC(19,2)` trong schema; Jackson 2 cho HTTP serialization theo cấu hình backend |
-| Bảo mật | Spring Security; session opaque server-side; Argon2id; AES-256-GCM cho PII; HMAC-SHA-256 blind index; WebAuthn Yubico 2.10.1; CSRF; RBAC và quyền sở hữu tài nguyên |
-| Frontend | TypeScript 5.8.3; React 19.1; Vite 7.3.8; React Router DOM 7.18.5; TanStack Query 5.80.7; Ant Design 5.26.7; React Hook Form 7.92; Zod 4.6; Zustand 5.0; pnpm 10.34.9; Node 22.14.0 |
-| Kiểm thử / chất lượng | Backend: JUnit 5, Spring Test, Testcontainers PostgreSQL, ArchUnit, Awaitility, WireMock, JaCoCo. Frontend: Vitest 4.1, React Testing Library, MSW, ESLint, Prettier, TypeScript. Kiểm thử tải được mô tả trong TEST-09; `stress-test/` hiện có script tổng hợp kết quả/biểu đồ, không chứa k6 scenario script. |
-| Đóng gói / vận hành | Docker multi-stage image dùng Eclipse Temurin JDK/JRE 21 Alpine; Docker Compose; GitHub Actions. CD dùng AWS credentials action, ECR cho image backend, S3 + CloudFront cho frontend, tùy chọn deploy backend lên EC2. |
+| Backend | Java 21; Spring Boot 4.1.3; Spring MVC, Spring Data JPA, Spring Security; Gradle Kotlin DSL; Flyway |
+| Cơ sở dữ liệu | PostgreSQL 16 (`postgres:16-alpine` trong Compose); Flyway |
+| API | OpenAPI 3.1; springdoc-openapi 3.1.1 |
+| Frontend | React 19.1.0; TypeScript 5.8.3; Vite 7.3.8; React Router DOM 7.18.5; TanStack Query 5.80.7; Ant Design 5.26.7 |
+| Frontend forms/state | React Hook Form 7.92.0; Zod 4.6.7; Zustand 5.0.5 |
+| Frontend runtime/tooling | Node.js 22.14.0 (`.node-version`); pnpm 10.34.9 |
+| CI | GitHub Actions: backend `./gradlew clean check` và Docker build; frontend cài frozen lockfile rồi chạy `pnpm check` |
+| CD/AWS | GitHub Actions; frontend S3 và CloudFront; backend Docker image trên ECR; EC2 SSH deploy khi có cấu hình |
+## 2. Kiến trúc hệ thống & Hạ tầng AWS
 
-Nguồn version: `digitalbanking-backend/gradle/libs.versions.toml`, `digitalbanking-backend/build.gradle.kts`, `digitalbanking-frontend/package.json`, `.node-version`, Dockerfile và workflows. CI chạy backend `./gradlew clean check` và build image; frontend chạy `pnpm check`. CD build/publish frontend và backend theo `.github/workflows/cd.yml`.
+### 2.1. Kiến trúc triển khai thực tế trên AWS
 
-## 2. Kiến trúc hệ thống
+GitHub Actions CD build SPA với mock tắt, đồng bộ `dist/` lên Amazon S3 và phân phối qua Amazon CloudFront. Nhánh backend build Docker image, đẩy lên Amazon ECR và triển khai container `banking-backend` trên Amazon EC2. Container kết nối trực tiếp tới Amazon RDS PostgreSQL 16 trong mạng private. Container `sns-bridge` chạy cùng EC2 nhận yêu cầu OTP từ backend qua `APP_NOTIFICATION_SMS_ENDPOINT`.
 
-Backend là modular monolith, tổ chức theo module nghiệp vụ và phân lớp `api`, `adapter/in`, `application`, `domain`, `adapter/out`. Controller là inbound adapter; use case/transaction boundary ở application; model/quy tắc ở domain; persistence và gateway ở outbound adapter. `common` cung cấp cấu hình, security, request context, crypto và error handling. Transfer HTTP hiện ở `transfercandidate/web`, là boundary candidate được đăng ký tường minh.
+```mermaid
+flowchart LR
+    GHA["GitHub Actions CD"] --> FE["Build React SPA<br/>VITE_ENABLE_MOCKS=false"]
+    FE --> DIST["dist/"]
+    DIST --> S3["Amazon S3"]
+    S3 --> CF["Amazon CloudFront"]
+    GHA --> BEIMG["Build Docker image"]
+    BEIMG --> ECR["Amazon ECR"]
+    ECR --> EC2["Amazon EC2"]
+    EC2 --> BE["Container banking-backend<br/>port 8080"]
+    BE -->|JDBC trực tiếp, 5432| RDS[("Amazon RDS<br/>PostgreSQL 16 · private")]
+    BE -->|APP_NOTIFICATION_SMS_ENDPOINT| SNS["Container sns-bridge<br/>trên EC2"]
+```
 
-### 2.1. Transfer Risk Assessment / Advisory AI
+### 2.2. Kiến trúc Backend & Luồng AI Advisory
 
-Advisory là cảnh báo rủi ro bất thường trước khi khách hàng xác nhận chuyển khoản. Đây là **advisory-only**: không tự chặn transfer, không quyết định thanh toán và không ghi ledger. `POST /api/v1/transfer-risk-assessment` là endpoint riêng; `POST /api/v1/transfers` không đọc kết quả advisory. Người dùng vẫn có thể xác nhận khi đánh giá đang chạy hoặc không khả dụng. Cảnh báo không phải kết luận gian lận hay xác suất đã hiệu chuẩn.
+Backend là một Spring Boot modular monolith, chia theo module và lớp Ports & Adapters: adapter vào (REST), application/use case, domain và adapter ra (JPA/JDBC, gateway). Module giao tiếp nội bộ qua API/port của provider; không phải các microservice độc lập. Frontend là React SPA được tổ chức theo feature, với `app/`, `features/`, `shared/`, `mocks/` và `e2e/`.
 
-Frontend đặt `PreTransferAdvisoryPanel` trong màn hình review phía trên nút xác nhận. Với bản nháp hợp lệ, FE gửi tuần tự hai request advisory: lượt đầu chỉ chạy rule (`includeClassifier=false`) để hiện kết quả sớm; lượt sau yêu cầu kết hợp classifier (`includeClassifier=true`). FE hủy và bỏ kết quả cũ khi bản nháp/phiên đổi, hoặc hết 2.500 ms; lỗi/quá hạn chỉ hiện trạng thái chưa đánh giá được, không khóa form hay nút xác nhận.
-
-Backend xác thực quyền/ownership, lấy aggregate lịch sử và áp rule đã version hóa trong PostgreSQL. Khi classifier được bật và có đủ lịch sử/ngân sách, backend gửi các feature đã giảm thiểu cùng kết quả rule đến SystemOne qua HTTP; provider chỉ trả score, backend quyết định WARNING theo OR: rule cảnh báo **hoặc** score vượt ngưỡng versioned trong `banking.advisory_config`. Không gửi tên, số tài khoản, ID khách hàng/tài khoản, OTP, token, mô tả tự do hay raw history tới SystemOne. Dữ liệu/trace được lưu tách khỏi luồng ghi tiền; trace staff là read-only.
+`POST /api/v1/transfer-risk-assessment` là advisory-only: kiểm tra quyền/ownership và lấy dữ liệu tổng hợp phía server, không tạo transfer, ledger hay OTP; `POST /transfers` không phụ thuộc kết quả advisory. Frontend gửi hai lượt cho cùng bản nháp: lượt một `includeClassifier=false` để trả rule nhanh, lượt hai `includeClassifier=true` để rule chạy lại rồi gọi classifier SystemOne trong ngân sách còn lại. Kết quả kết hợp theo OR: rule cảnh báo hoặc điểm SystemOne đạt ngưỡng có version trong `banking.advisory_config` thì trả cảnh báo. Thiếu lịch sử, quá hạn, classifier lỗi/không trả điểm hoặc hết quota không chặn nút xác nhận; lỗi classifier không xóa cảnh báo rule đã có. SystemOne mặc định tắt. Khi bật, thiếu URL/key/model làm ứng dụng dừng khởi động. Request đã xác thực dùng bucket quota advisory riêng, có giới hạn theo customer lấy từ `APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE` (mặc định 30/phút); không dùng bucket quota đọc chung. Backend giới hạn tối đa hai assessment đồng thời mỗi instance, ngân sách mặc định 2.000 ms và chừa 100 ms trước classifier; frontend dừng chờ sau 2.500 ms. Đây là cảnh báo bất thường, không phải xác suất gian lận hoặc quyết định chặn giao dịch.
 
 ```mermaid
 sequenceDiagram
-    actor U as Khách hàng
-    participant F as Frontend review
-    participant B as Backend advisory API
-    participant R as Rule + PostgreSQL aggregates
-    participant S as SystemOne classifier
-    U->>F: Mở review bản nháp
-    F->>B: POST risk-assessment, includeClassifier=false
-    B->>R: Kiểm quyền/ownership, tính rule
-    R-->>B: Rule status + reasons
-    B-->>F: Kết quả rule-only
-    F->>B: POST risk-assessment, includeClassifier=true
-    B->>R: Đọc feature và rule cho lượt này
-    B->>S: Feature tối thiểu + rule context, trong budget
-    S-->>B: Score hoặc lỗi/timeout
-    B-->>F: Rule OR classifier - warning / trạng thái
-    U->>F: Xác nhận độc lập với advisory
-    F->>B: POST /transfers theo flow hiện hành
-    Note over F,B: Transfer không đọc kết quả advisory
+    actor Customer as Khách hàng
+    participant FE as React review panel
+    participant API as TransferRiskAssessment API
+    participant DB as Account Transfer config DB
+    participant SO as SystemOne
+    Customer->>FE: Xem lại bản nháp chuyển tiền
+    FE->>API: POST assessment includeClassifier=false
+    API->>DB: Kiểm quyền ownership và tổng hợp rule
+    DB-->>API: Dữ liệu lịch sử và policy
+    API-->>FE: Kết quả rule-only
+    FE-->>Customer: Hiển thị cảnh báo nếu có
+    FE->>API: POST cùng bản nháp includeClassifier=true
+    API->>DB: Tính lại rule và đọc ngưỡng hiệu lực
+    DB-->>API: Kết quả rule và cấu hình
+    opt Đủ lịch sử và còn ngân sách
+        API->>SO: Gửi feature tối thiểu trong timeout còn lại
+        SO-->>API: Điểm hoặc lỗi
+    end
+    API-->>FE: Kết quả kết hợp OR hoặc trạng thái advisory
+    FE-->>Customer: Cập nhật cảnh báo, không khóa xác nhận
+    Customer->>FE: Xác nhận giao dịch
+    FE->>API: POST /transfers theo luồng độc lập
 ```
 
-| Cấu hình backend (không chứa giá trị bí mật) | Vai trò / mặc định trong source |
-|---|---|
-| `APP_TRANSFER_ADVISORY_ENABLED` | Bật endpoint advisory; mặc định `false` |
-| `APP_TRANSFER_ADVISORY_BUDGET_MILLIS` | Budget tổng backend; mặc định `2000` ms |
-| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_ENABLED` | Bật classifier ngoài; mặc định `false`, chỉ dùng khi advisory bật |
-| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_BASE_URL`, `APP_TRANSFER_ADVISORY_SYSTEM_ONE_API_KEY`, `APP_TRANSFER_ADVISORY_SYSTEM_ONE_MODEL` | Endpoint, credential và model; bật SystemOne mà thiếu cấu hình bắt buộc thì ứng dụng fail-fast |
-| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_FALLBACK_MODELS` | Danh sách model fallback theo thứ tự khi model trước không trả score hợp lệ |
-| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS` | Timeout cấu hình cho SystemOne; mặc định `2` giây và bị giới hạn thêm bởi budget còn lại |
-| `APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE` | Giới hạn request advisory theo customer dùng bucket riêng, giá trị mặc định `30`/phút; bucket có cùng kho trạng thái limiter |
+Các biến môi trường `APP_TRANSFER_ADVISORY_*` được bind trong `application.yml`:
 
-SystemOne có timeout theo budget, fallback model trong cùng budget, giới hạn response 8 KiB và không theo redirect. Lỗi/quá hạn/response không hợp lệ không thành score 0: tín hiệu classifier bị bỏ qua, rule vẫn quyết định `WARNING`/`NO_WARNING`; thiếu policy/dữ liệu/công suất có thể trả `UNAVAILABLE`. Backend có semaphore 2 request/instance; FE timeout là 2.500 ms. Ngưỡng classifier và policy rule được version trong DB, không phải biến môi trường.
+| Biến | Mặc định | Tác dụng |
+|---|---|---|
+| `APP_TRANSFER_ADVISORY_ENABLED` | `false` | Bật route advisory |
+| `APP_TRANSFER_ADVISORY_BUDGET_MILLIS` | `2000` | Ngân sách xử lý phía backend |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_ENABLED` | `false` | Bật classifier SystemOne |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_BASE_URL` | Rỗng | Base URL dịch vụ classifier |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_API_KEY` | Rỗng | Khóa gọi classifier; chỉ cấu hình ở backend |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_MODEL` | Rỗng | Model chính |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_FALLBACK_MODELS` | Rỗng | Danh sách model dự phòng, thử lần lượt |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS` | `2` | Timeout cấu hình cho mỗi lượt gọi, bị chặn thêm bởi ngân sách còn lại |
 
-### 2.2. AWS Cloud — pipeline và trạng thái triển khai
+Ngưỡng SystemOne và tham số policy rule được đọc từ các bảng cấu hình có version trong PostgreSQL, không đặt qua biến môi trường advisory. Bật classifier yêu cầu cấu hình đầy đủ; lỗi/timeout thử model dự phòng trong cùng ngân sách, sau đó chỉ bỏ tín hiệu classifier và giữ quyết định rule. Hạn mức route theo user dùng bucket riêng `advisory-customer`; setting quota thực tế thuộc `APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE`, không thuộc nhóm advisory.
 
-GitHub Actions CD build React SPA với `VITE_ENABLE_MOCKS=false`, tạo `dist/`, đồng bộ lên Amazon S3 và cập nhật cache Amazon CloudFront. Workflow cũng build Docker image backend, đẩy lên Amazon ECR và triển khai image lên Amazon EC2. EC2 chạy container `banking-backend` trên port `8080`; container kết nối trực tiếp Amazon RDS PostgreSQL 16 trong mạng private. Backend gửi thông báo OTP qua HTTP adapter cấu hình bằng `APP_NOTIFICATION_SMS_ENDPOINT` tới container `sns-bridge` chạy cùng EC2.
+### 2.3. Môi trường phát triển Local
 
 ```mermaid
 flowchart LR
-    U[Browser] -->|SPA| CF[Amazon CloudFront]
-    G[GitHub Actions CD] -->|build React SPA, mock=false| D[dist/]
-    D -->|sync| S3[(Amazon S3)]
-    CF[Amazon CloudFront] -->|distribute| S3
-    G -->|build and push Docker image| ECR[Amazon ECR]
-    ECR -->|deploy image| EC2[Amazon EC2]
-    EC2 -->|runs container banking-backend :8080| B[Backend]
-    B -->|direct connection| RDS[(Amazon RDS PostgreSQL 16 private)]
-    B -->|HTTP APP_NOTIFICATION_SMS_ENDPOINT| SNS[sns-bridge container on EC2]
+    API_CMD["pnpm dev:api"] --> VITE_API["Vite dev server<br/>API mode, mock tắt"]
+    MOCK_CMD["pnpm dev:mock"] --> VITE_MOCK["Vite dev server<br/>MSW"]
+    VITE_API --> BE["Docker Compose<br/>banking-backend"]
+    BE --> PG[("PostgreSQL 16")]
 ```
 
+`pnpm dev:api` dùng backend thật qua proxy; `pnpm dev:mock` bật MSW cho môi trường phát triển. Docker Compose khởi chạy backend và PostgreSQL 16 trên mạng local của Compose.
 
-### 2.3. Môi trường phát triển local
+## 3. Thiết kế Cơ sở dữ liệu (ERD)
 
-Local frontend chạy Vite riêng, ngoài Docker Compose backend/PostgreSQL. `pnpm dev:api` dùng dev proxy tới API cấu hình; `pnpm dev:mock` bật MSW rõ ràng để test/demo và không gọi backend cho API đã mock. Compose backend publish API/PostgreSQL trên loopback; CloudFront và RDS không thuộc Compose local.
+Schema dưới đây phản ánh trạng thái cuối của các migration Flyway `V1`–`V39` trong `digitalbanking-backend/src/main/resources/db/migration/`, đọc theo thứ tự version. ERD liệt kê toàn bộ PK/FK thật; các cột khác được lược khỏi sơ đồ. Kiểu dữ liệu theo DDL PostgreSQL. Ký hiệu Crow's Foot được suy ra từ `NOT NULL`, `PRIMARY KEY`, `UNIQUE` và `FOREIGN KEY`; `o|` là 0..1, `||` là đúng 1, `o{` là 0..n. Các cột `audit_log.entity_type/entity_id` chỉ là mã tham chiếu mềm, không phải FK.
 
-```mermaid
-flowchart LR
-    B[Browser] --> V[Vite React dev server]
-    V -->|pnpm dev:api, proxy API| API[Backend Docker Compose :18080]
-    API --> DB[(PostgreSQL Docker Compose :15432)]
-    B -.->|pnpm dev:mock, MSW intercept| M[Mock handlers]
-```
-
-Luồng transfer tách step-up, tạo transfer và xử lý tiền trong transaction. Backend xác thực quyền/đầu vào, xử lý challenge step-up, idempotency, khóa tài khoản và kiểm tra số dư/hạn mức trước khi ghi debit/credit ledger, audit và trạng thái. PostgreSQL là system of record; notification/OTP đi qua port/adapter và schema có bảng notification/outbox.
-
-## 3. Thiết kế cơ sở dữ liệu & đặc tả API
-
-### 3.1. Các thực thể cốt lõi
-
-Sơ đồ rút gọn dựa trên migration Flyway hiện tại. Quan hệ thể hiện qua FK; `audit_log.entity_id` là mã thực thể dạng chuỗi, không phải FK trực tiếp tới transfer.
+`limit_transfer_reservation` ràng buộc `(transfer_id, customer_id, source_account_id, amount, currency, transfer_created_at)` tới cùng bộ cột UNIQUE của `transfer`; ngoài FK ghép này, các cột customer/source cũng có FK riêng. FK tùy chọn được thể hiện bằng đầu quan hệ `o|`; FK bắt buộc bằng `||`.
 
 ```mermaid
 erDiagram
-    APP_USER ||--o| CUSTOMER : maps_to
-    CUSTOMER ||--o{ ACCOUNT : owns
-    CUSTOMER ||--o{ TRANSFER : initiates
-    APP_USER ||--o{ TRANSFER : initiated_by
-    ACCOUNT ||--o{ TRANSFER : source
-    ACCOUNT ||--o{ TRANSFER : destination
-    TRANSFER ||--o{ LEDGER_ENTRY : posts
-    ACCOUNT ||--o{ LEDGER_ENTRY : records
-    TRANSFER o|--o| AUTH_CHALLENGE : step_up
-    APP_USER ||--o{ AUTH_CHALLENGE : owns
-    APP_USER ||--o{ APPROVAL_REQUEST : maker
-    APP_USER o|--o{ APPROVAL_REQUEST : checker
-    APP_USER o|--o{ AUDIT_LOG : actor
+    app_user ||--o| customer : "profile (user_id UNIQUE)"
+    app_user ||--o{ device : owns
+    app_user ||--o{ session : owns
+    device o|--o{ session : uses
+    app_user ||--o{ auth_challenge : requests
+    device o|--o{ auth_challenge : uses
+    app_user ||--o{ auth_attempt : records
+    app_user ||--o{ password_history : has
+    app_user ||--o{ user_role : assigned
+    role ||--o{ user_role : grants
+    app_user o|--o{ user_role : assigns
+    role ||--o{ role_permission : includes
+    permission ||--o{ role_permission : grants
+    app_user o|--o{ role_permission : grants
+    app_user ||--o{ user_privilege : holds
+    app_user o|--o{ user_privilege : grants
+    app_user ||--o{ approval_request : makes
+    app_user o|--o{ approval_request : checks
+    app_user ||--o{ admin_idempotency_record : acts
+    approval_request o|--o{ admin_idempotency_record : links
+    customer ||--o{ account : owns
+    customer ||--o{ limit_config : configures
+    account o|--o{ limit_config : scopes
+    app_user o|--o{ limit_config : creates
+    app_user o|--o{ limit_config : approves
+    approval_request o|--o| limit_config : authorizes
+    app_user o|--o{ audit_log : acts
+    approval_request ||--o{ admin_approval_attempt : tracks
+    app_user ||--o{ admin_approval_attempt : attempts
+    customer ||--o{ limit_usage : accumulates
+    account o|--o{ limit_usage : scopes
+    customer ||--o{ transfer : initiates
+    app_user ||--o{ transfer : initiates
+    account ||--o{ transfer : source
+    account ||--o{ transfer : destination
+    auth_challenge o|--o| transfer : step_up
+    transfer ||--o| idempotency_record : replays
+    transfer ||--o{ ledger_entry : posts
+    account ||--o{ ledger_entry : books
+    app_user ||--o{ fraud_rule_config : creates
+    app_user o|--o{ fraud_rule_config : approves
+    fraud_rule_config ||--o{ fraud_flag : matches
+    transfer ||--o{ fraud_flag : flags
+    app_user o|--o{ fraud_flag : reviews
+    customer ||--o{ notification : receives
+    transfer o|--o{ notification : reports
+    auth_challenge o|--o{ notification : delivers
+    transfer ||--o| limit_transfer_reservation : reserves
+    customer ||--o{ limit_transfer_reservation : scopes
+    account ||--o{ limit_transfer_reservation : debits
+    limit_transfer_reservation ||--o{ limit_transfer_usage_effect : records
+    transfer ||--o| account_transfer_movement : snapshots
+    account ||--o{ account_transfer_movement : source
+    account ||--o{ account_transfer_movement : destination
+    limit_default_policy o|--o{ limit_config : defaults
+    app_user ||--o{ device_registration : registers
+    session ||--o{ device_registration : authorizes
+    approval_request ||--o| legal_hold : places
+    approval_request ||--o| legal_hold : releases
+    app_user ||--o{ legal_hold : places
+    app_user o|--o{ legal_hold : releases
+    app_user ||--o{ advisory_config : creates
+    app_user o|--o{ advisory_config : approves
+    app_user ||--o{ advisory_rule_config : creates
+    app_user o|--o{ advisory_rule_config : approves
+    customer ||--o{ advisory_assessment : assesses
+    app_user ||--o{ advisory_assessment : acts
+    account ||--o{ advisory_assessment : source
+    account o|--o{ advisory_assessment : destination
+    transfer o|--o{ advisory_assessment : correlates
 
-    APP_USER {
-        bigint user_id PK
-        varchar username
-        varchar status
+    app_user {
+        BIGINT user_id PK
     }
-    CUSTOMER {
-        bigint customer_id PK
-        bigint user_id FK
-        bytea full_name_enc
-        bytea phone_enc
-        bytea email_enc
+    customer {
+        BIGINT customer_id PK
+        BIGINT user_id FK
     }
-    ACCOUNT {
-        bigint account_id PK
-        bigint customer_id FK
-        bytea account_no_enc
-        char account_no_hash
-        numeric available_balance
-        numeric ledger_balance
-        varchar status
+    device {
+        BIGINT device_id PK
+        BIGINT user_id FK
     }
-    TRANSFER {
-        bigint transfer_id PK
-        bigint customer_id FK
-        bigint source_account_id FK
-        bigint destination_account_id FK
-        numeric amount
-        varchar status
-        varchar reference_no
+    session {
+        BIGINT session_id PK
+        BIGINT user_id FK
+        BIGINT device_id FK
     }
-    LEDGER_ENTRY {
-        bigint entry_id PK
-        bigint transfer_id FK
-        bigint account_id FK
-        varchar entry_type
-        numeric amount
+    auth_challenge {
+        BIGINT challenge_id PK
+        BIGINT user_id FK
+        BIGINT device_id FK
     }
-    APPROVAL_REQUEST {
-        bigint approval_id PK
-        varchar request_type
-        varchar target_type
-        varchar status
-        bigint maker_id FK
-        bigint checker_id FK
+    auth_attempt {
+        BIGINT attempt_id PK
+        BIGINT user_id FK
     }
-    AUDIT_LOG {
-        bigint audit_id PK
-        bigint actor_user_id FK
-        varchar entity_type
-        varchar entity_id
-        char prev_hash
-        char record_hash
+    password_history {
+        BIGINT history_id PK
+        BIGINT user_id FK
     }
-    AUTH_CHALLENGE {
-        bigint challenge_id PK
-        bigint user_id FK
-        varchar purpose
-        varchar method
-        varchar status
-        char request_hash
-        varchar idempotency_key
+    role {
+        BIGINT role_id PK
+    }
+    permission {
+        BIGINT permission_id PK
+    }
+    user_role {
+        BIGINT user_id PK, FK
+        BIGINT role_id PK, FK
+        BIGINT assigned_by FK
+    }
+    role_permission {
+        BIGINT role_id PK, FK
+        BIGINT permission_id PK, FK
+        BIGINT granted_by FK
+    }
+    user_privilege {
+        BIGINT user_id PK, FK
+        VARCHAR(32) privilege_code PK
+        BIGINT granted_by FK
+    }
+    approval_request {
+        BIGINT approval_id PK
+        BIGINT maker_id FK
+        BIGINT checker_id FK
+    }
+    admin_idempotency_record {
+        BIGINT record_id PK
+        BIGINT actor_id FK
+        BIGINT approval_id FK
+    }
+    account {
+        BIGINT account_id PK
+        BIGINT customer_id FK
+    }
+    limit_config {
+        BIGINT limit_id PK
+        BIGINT customer_id FK
+        BIGINT account_id FK
+        BIGINT created_by FK
+        BIGINT approved_by FK
+        BIGINT approval_id FK, UK
+        INT default_policy_version FK
+    }
+    audit_log {
+        BIGINT audit_id PK
+        BIGINT actor_user_id FK
+    }
+    admin_approval_attempt {
+        BIGINT attempt_id PK
+        BIGINT approval_id FK
+        BIGINT actor_user_id FK
+    }
+    limit_usage {
+        BIGINT usage_id PK
+        BIGINT customer_id FK
+        BIGINT account_id FK
+    }
+    transfer {
+        BIGINT transfer_id PK
+        BIGINT customer_id FK
+        BIGINT initiated_by_user_id FK
+        BIGINT source_account_id FK
+        BIGINT destination_account_id FK
+        BIGINT step_up_challenge_id FK, UK
+    }
+    idempotency_record {
+        VARCHAR(255) idempotency_key PK
+        BIGINT transfer_id FK, UK
+    }
+    ledger_entry {
+        BIGINT entry_id PK
+        BIGINT transfer_id FK
+        BIGINT account_id FK
+    }
+    fraud_rule_config {
+        VARCHAR(32) rule_code PK
+        INT version PK
+        BIGINT created_by FK
+        BIGINT approved_by FK
+    }
+    fraud_flag {
+        BIGINT flag_id PK
+        BIGINT transfer_id FK
+        VARCHAR(32) rule_code FK
+        INT rule_version FK
+        BIGINT reviewed_by FK
+    }
+    notification {
+        BIGINT notification_id PK
+        BIGINT customer_id FK
+        BIGINT transfer_id FK
+        BIGINT auth_challenge_id FK
+    }
+    limit_transfer_reservation {
+        BIGINT transfer_id PK, FK
+        BIGINT customer_id FK
+        BIGINT source_account_id FK
+        NUMERIC(19,2) amount FK
+        CHAR(3) currency FK
+        TIMESTAMPTZ transfer_created_at FK
+    }
+    limit_transfer_usage_effect {
+        BIGINT transfer_id PK, FK
+        VARCHAR(8) scope PK
+    }
+    account_transfer_movement {
+        BIGINT transfer_id PK, FK
+        BIGINT source_account_id FK
+        BIGINT destination_account_id FK
+    }
+    recipient_lookup_quota {
+        CHAR(64) subject_hash PK
+    }
+    limit_default_policy {
+        INT policy_version PK
+    }
+    device_registration {
+        UUID registration_id PK
+        BIGINT user_id FK
+        BIGINT session_id FK
+    }
+    retention_policy {
+        VARCHAR(32) data_class PK
+    }
+    legal_hold {
+        UUID hold_ref PK
+        BIGINT placed_approval_id FK, UK
+        BIGINT last_approval_id FK, UK
+        BIGINT placed_by FK
+        BIGINT released_by FK
+    }
+    audit_archive_checkpoint {
+        UUID archive_id PK
+    }
+    advisory_config {
+        VARCHAR(32) config_code PK
+        INT version PK
+        BIGINT created_by FK
+        BIGINT approved_by FK
+    }
+    advisory_rule_config {
+        INT version PK
+        BIGINT created_by FK
+        BIGINT approved_by FK
+    }
+    advisory_assessment {
+        BIGINT assessment_id PK
+        BIGINT customer_id FK
+        BIGINT actor_user_id FK
+        BIGINT source_account_id FK
+        BIGINT destination_account_id FK
+        BIGINT transfer_id FK
     }
 ```
 
-Nguồn schema chính: `V2__create_identity_and_rbac_tables.sql`, V5 customer, V6 approval, V8 account, V10 audit, V13 transfer/idempotency và V14 ledger trong `digitalbanking-backend/src/main/resources/db/migration/`. Có các migration tiếp theo đến V39; thay đổi schema áp dụng theo migration tiến về trước. Thư mục `db/transfer-candidate/` là nguồn candidate riêng, không đồng nhất với Flyway migration location đang chạy.
+Các bảng thực tế trong schema `banking` và vai trò:
 
-### 3.2. Danh mục API v1
+| Bảng | Vai trò |
+|---|---|
+| `app_user` | Danh tính đăng nhập, trạng thái và version phân quyền |
+| `customer` | Hồ sơ khách hàng, PII mã hóa và consent SMS |
+| `account` | Tài khoản, số tài khoản mã hóa và số dư vật hóa |
+| `device` | Thiết bị, thông tin xác minh FIDO và trạng thái tin cậy |
+| `session` | Phiên server-side và hash CSRF |
+| `auth_challenge` | Challenge OTP/FIDO/passcode, binding và resend |
+| `auth_attempt` | Lịch sử kết quả xác thực |
+| `password_history` | Lịch sử password hash |
+| `role` | Danh mục vai trò |
+| `permission` | Danh mục quyền |
+| `user_role` | Gán vai trò cho user và người gán |
+| `role_permission` | Gán quyền cho vai trò |
+| `user_privilege` | Đặc quyền theo user, gồm CHECKER |
+| `approval_request` | Đề xuất và quyết định maker/checker |
+| `admin_idempotency_record` | Idempotency thao tác Admin |
+| `admin_approval_attempt` | Bằng chứng lần thử quyết định approval |
+| `limit_config` | Hạn mức customer/account theo version |
+| `limit_default_policy` | Chính sách hạn mức mặc định bất biến |
+| `limit_usage` | Tổng mức sử dụng hạn mức theo ngày |
+| `limit_transfer_reservation` | Reservation hạn mức gắn facts transfer |
+| `limit_transfer_usage_effect` | Hiệu ứng usage bất biến theo scope |
+| `transfer` | Intent và trạng thái chuyển tiền |
+| `idempotency_record` | Kết quả retry của transfer |
+| `ledger_entry` | Bút toán debit/credit |
+| `account_transfer_movement` | Snapshot movement tài khoản khi recovery |
+| `fraud_rule_config` | Các version cấu hình rule fraud |
+| `fraud_flag` | Cờ fraud và trạng thái review |
+| `advisory_config` | Ngưỡng classifier advisory theo version |
+| `advisory_rule_config` | Policy rule advisory theo version |
+| `advisory_assessment` | Trace đánh giá advisory |
+| `notification` | Trạng thái gửi notification/OTP |
+| `audit_log` | Audit append-only và hash chain |
+| `retention_policy` | Chính sách retention |
+| `legal_hold` | Phạm vi legal hold và phê duyệt |
+| `audit_archive_checkpoint` | Checkpoint archive của audit |
+| `device_registration` | Ceremony đăng ký credential gắn user/session |
+| `recipient_lookup_quota` | Quota resolve người nhận theo subject hash |
 
-Contract API v1 được định nghĩa trong [`digital-banking-v1.yaml`](digitalbanking-docs/openapi/digital-banking-v1.yaml), version 1.5.0. Bảng dưới tóm tắt các API dùng prefix `/api/v1` và trạng thái chính; protected route dùng session cookie `DB_SESSION`, mutation qua cookie yêu cầu `X-CSRF-Token`. `X-Correlation-ID` được trả về; transfer và mutation có yêu cầu riêng về `Idempotency-Key`. Quyền được backend kiểm tra.
+ERD không vẽ các view đọc (ví dụ `account_history_participant`, `transfer_fraud_review_context`, `customer_activation_scope`, `transfer_advisory_reference`) vì chúng không phải bảng lưu trữ; cũng không biến `audit_log.entity_id` thành quan hệ FK.
+## 4. Đặc tả API chính
 
-#### Xác thực
+Các bảng dưới đây liệt kê route API v1 có mapping `@RestController` trong `digitalbanking-backend/src/main/java/` và đối chiếu với operation trong [OpenAPI v1](digitalbanking-docs/openapi/digital-banking-v1.yaml) (v1.5.0). Ghép `@RequestMapping` cấp lớp với method mapping; tất cả mapping API v1 hiện có đều có operation tương ứng trong OpenAPI. Quyền hạn và trạng thái dựa trên security chain/controller; route Springdoc `/v3/api-docs*` không thuộc API v1. Request dùng session cookie cần `X-CSRF-Token`; maker-checker ghi rõ các header idempotency/step-up theo route. Mã trạng thái nêu kết quả chính, không phải danh sách lỗi đầy đủ.
+
+### Xác thực
 
 | Phương thức | Endpoint | Quyền hạn / Header bắt buộc | Mô tả & Mã trạng thái chính |
 |---|---|---|---|
-| POST | `/auth/login` | Public; `X-CSRF-Token` khi active cookie | Password login; OTP challenge `202`; lỗi `400/401/403/423/429/503`. Contract/runtime ghi MFA/dispatch dependency; session không được cấp ở nhánh `202`. |
-| POST | `/auth/otp/verify` | Public proof challenge; `X-CSRF-Token` khi active cookie | Xác minh OTP login mới; `200`, `400/401/404/409/410/423/503`. |
-| POST | `/auth/challenges/{challengeId}/resend` | Public challenge; `X-CSRF-Token` khi active cookie | Gửi lại challenge; API contract có `200`, lỗi `400/404/409/410/423/429/503`; runtime phụ thuộc SMS gateway. |
-| GET | `/auth/session` | Session cookie hoặc bearer theo Security chain | Bootstrap/renew CSRF/session metadata; `200`, `401`. |
-| POST | `/auth/logout` | Session + `X-CSRF-Token` với cookie | Thu hồi phiên; `204`, `401/403`. |
-| POST | `/auth/step-up/verify` | Session + `X-CSRF-Token` với cookie | Xác minh challenge OTP cho thao tác nhạy cảm; `200`, `400/401/403/404/409/410/423/429/503`. |
+| `POST` | `/api/v1/auth/login` | Công khai | Đăng nhập mật khẩu; password hợp lệ yêu cầu OTP, chưa cấp session. `202`; sai thông tin `401`, khóa `423`, giới hạn `429`, lỗi gửi OTP `503`. |
+| `POST` | `/api/v1/auth/passcode` | Công khai | Endpoint passcode legacy; flow thành công đang fail-closed vì chưa có chứng minh thiết bị được duyệt. Request hợp lệ trả `403 AUTH_DEVICE_NOT_TRUSTED` (OpenAPI còn giữ response thành công quảng bá `200`). |
+| `POST` | `/api/v1/auth/fido/verify` | Công khai | Bắt đầu/xác minh WebAuthn; `202` challenge hoặc `200` xác minh thành công; lỗi challenge có thể `404`, `409`, `410`, `423`. |
+| `POST` | `/api/v1/auth/passcode/verify` | Công khai | Alias route tới cùng WebAuthn handler; `202` challenge hoặc `200` xác minh thành công; lỗi challenge có thể `404`, `409`, `410`, `423`. |
+| `POST` | `/api/v1/auth/otp/verify` | Công khai | Xác minh OTP challenge đăng nhập và tạo session. `200`; OTP sai `401`, hết hạn `410`, khóa challenge `423`. |
+| `POST` | `/api/v1/auth/challenges/{challengeId}/resend` | Challenge login có thể công khai; challenge step-up yêu cầu phiên của đúng owner; cookie: `X-CSRF-Token`. | Gửi lại OTP. `202` sau ACK, hết hạn `410`, gửi thất bại `503`. |
+| `POST` | `/api/v1/auth/step-up/verify` | Phiên cookie hoặc Bearer; cookie: `X-CSRF-Token`. | Xác minh challenge step-up của actor; runtime xác minh OTP. `200 VERIFIED`; method không hỗ trợ hoặc không khớp `409`. |
+| `POST` | `/api/v1/auth/logout` | Phiên cookie hoặc Bearer; cookie: `X-CSRF-Token`. | Thu hồi phiên hiện tại và xóa cookie. `204`; phiên không hợp lệ `401`. |
+| `GET` | `/api/v1/auth/session` | Phiên cookie hoặc Bearer | Đọc session/authority và xoay CSRF token. `200`; session hết hạn `401`. |
+| `GET` | `/api/v1/auth/capabilities` | Công khai | Trả khả năng WebAuthn của môi trường. `200`. |
+| `GET` | `/api/v1/auth/devices` | Phiên; chỉ thiết bị của actor | Liệt kê thiết bị đã đăng ký của chính chủ. `200`. |
+| `POST` | `/api/v1/auth/devices/registration/options` | Phiên; xác thực gần đây; cookie: `X-CSRF-Token`. | Bắt đầu đăng ký WebAuthn. `200` trả tùy chọn challenge. |
+| `POST` | `/api/v1/auth/devices/registration/verify` | Phiên; xác thực gần đây; cookie: `X-CSRF-Token`. | Xác minh proof và hoàn tất đăng ký thiết bị. `200`; proof không hợp lệ/xung đột bị từ chối. |
+| `POST` | `/api/v1/auth/devices/{ref}/revoke` | Phiên, đúng chủ thiết bị, xác thực gần đây; cookie: `X-CSRF-Token`. | Thu hồi thiết bị. `204`; lỗi quyền/tài nguyên trả `403`/`404`. |
 
-#### Tài khoản
-
-| Phương thức | Endpoint | Quyền hạn / Header bắt buộc | Mô tả & Mã trạng thái chính |
-|---|---|---|---|
-| GET | `/customers/me` | `ACCOUNT_READ_SELF` + session | Hồ sơ của chủ phiên, PII được che/mask; `200`, `401/403`. |
-| GET | `/accounts` | `ACCOUNT_READ_SELF` + session | Danh sách tài khoản của customer trong phiên; `200`, `401/403`. |
-| GET | `/accounts/{accountId}` | `ACCOUNT_READ_SELF` (owner) hoặc `ACCOUNT_READ` (staff) + session | Chi tiết tài khoản; `200`, `400/401/403/404`. |
-| GET | `/admin/customers/{customerId}` | `CUSTOMER_READ` + role/scope staff theo policy | Tra cứu customer theo ID; `200`, `401/403/404`. |
-| GET | `/admin/customers/{customerId}/accounts` | `ACCOUNT_READ` + role/scope staff | Danh sách tài khoản customer; `200`, `401/403/404`. |
-
-#### Chuyển khoản & giao dịch
+### Tài khoản
 
 | Phương thức | Endpoint | Quyền hạn / Header bắt buộc | Mô tả & Mã trạng thái chính |
 |---|---|---|---|
-| POST | `/transfer-recipients/resolve` | `ROLE_CUSTOMER` + `TRANSFER_CREATE` + session/CSRF | Xác minh người nhận; `200`, `400/401/403/404/429/503`. |
-| POST | `/transfers` | `ROLE_CUSTOMER` + `TRANSFER_CREATE`; `Idempotency-Key`, session/CSRF; `X-Step-Up-Challenge` khi cần | Tạo chuyển tiền hoặc replay; `201`, step-up `428`, xung đột/replay-in-progress `409`, validation/business `4xx`, `429/5xx`. Controller là candidate boundary cần explicit registration; xác nhận runtime trước khi dùng. |
-| GET | `/transfers/{reference}` | Session; owner hoặc staff permission/scope | Tra cứu trạng thái transfer; `200`, `400/401/403/404`. |
-| GET | `/transactions` | Session; customer self hoặc quyền `TRANSACTION_READ` | Lịch sử read-only có bộ lọc/phân trang; `200`, `400/401/403`. |
-| GET | `/transactions/{reference}` | Session; ownership hoặc quyền staff | Chi tiết lịch sử; `200`, `400/401/403/404`. |
-| POST | `/transfer-risk-assessment` | `ROLE_CUSTOMER` + `TRANSFER_CREATE` + session/CSRF | Cảnh báo advisory trước xác nhận, không quyết định/ghi sổ; `200`, lỗi xác thực, quota hoặc dịch vụ theo contract. Cờ backend mặc định tắt theo tài liệu triển khai. |
+| `GET` | `/api/v1/customers/me` | `ACCOUNT_READ_SELF` | Hồ sơ customer hiện tại theo principal; `200`, chưa có ánh xạ customer `404`. |
+| `GET` | `/api/v1/customers/me/national-id` | Role `CUSTOMER` + `ACCOUNT_READ_SELF` | Đọc CCCD/ID đã che của chính chủ. `200`. |
+| `POST` | `/api/v1/customers/me/national-id` | Role `CUSTOMER` + `ACCOUNT_READ_SELF`; xác thực gần đây; cookie: `X-CSRF-Token` | Thay CCCD/ID của chính chủ. `200`; input sai `400`, thiếu phiên `401`, xác thực chưa đủ gần đây `428`. |
+| `GET` | `/api/v1/accounts` | `ACCOUNT_READ_SELF` | Danh sách tài khoản của customer trong session; `200`, status filter sai `400`. |
+| `GET` | `/api/v1/accounts/{accountId}` | `ACCOUNT_READ_SELF` (owner) hoặc `ACCOUNT_READ` (staff) | Chi tiết tài khoản, số tài khoản đã che; `200`, ngoài quyền/sở hữu `403`, không có `404`. |
+| `GET` | `/api/v1/admin/customers/{customerId}` | `CUSTOMER_READ` | Hồ sơ customer dạng mask cho staff; `200`, thiếu quyền `403`, không có `404`. |
+| `GET` | `/api/v1/admin/customers/{customerId}/accounts` | `ACCOUNT_READ` | Danh sách tài khoản customer cho staff; `200` (có thể rỗng), customer không có `404`. |
+| `GET` | `/api/v1/limits` | `LIMIT_READ_SELF` | Hạn mức hiện hành/còn lại của customer; `200`, account không tồn tại `404`, sai ownership `403`. |
 
-#### Quản trị & phê duyệt Maker-Checker
+### Chuyển khoản & Giao dịch
 
 | Phương thức | Endpoint | Quyền hạn / Header bắt buộc | Mô tả & Mã trạng thái chính |
 |---|---|---|---|
-| GET | `/admin/approvals` | OPERATIONS/ADMIN + scope ứng dụng; session | Danh sách approval metadata, read-only; `200`, `400/401/403`. |
-| GET | `/admin/approvals/{approvalId}` | OPERATIONS/ADMIN + scope; session | Chi tiết approval được mask; `200`, `400/401/404`. |
-| POST | `/admin/limits` | LIMIT maker/manage; session/CSRF; `Idempotency-Key`; step-up | Tạo yêu cầu thay hạn mức; `201`, `428`, `409`, `422`, `429/503`. |
-| POST | `/admin/limits/{id}/approve` | CHECKER + LIMIT maker/manage; session/CSRF; `Idempotency-Key`; step-up; maker khác checker | Duyệt/từ chối yêu cầu; `200`, `403/404/409/422/428/503`. |
-| POST | `/admin/roles` | ADMIN + role-management policy; session/CSRF; `Idempotency-Key` | Tạo yêu cầu thay đổi role/privilege; `201`, `403/409/428` và lỗi contract khác. |
-| POST | `/admin/roles/{id}/approve` | CHECKER + quyền tương ứng; session/CSRF; `Idempotency-Key`; step-up; maker ≠ checker | Checker xử lý thay đổi role; `200`, `403/404/409/428` và lỗi contract khác. |
-| GET | `/audit` | `AUDIT_READ` + session | Tìm kiếm audit có phân trang; `200`, `400/401/403`. |
-| GET | `/audit/export` | `AUDIT_EXPORT` + session | Xuất audit theo contract; `200`, `400/401/403/413/429`. |
+| `POST` | `/api/v1/transfer-recipients/resolve` | Role `CUSTOMER` + `TRANSFER_CREATE`; cookie: `X-CSRF-Token` | Xác minh trước người nhận, không tạo giao dịch. `200`; không xác minh được `422`, vượt quota `429`, quota không sẵn sàng `503`. |
+| `POST` | `/api/v1/transfer-risk-assessment` | Role `CUSTOMER` + `TRANSFER_CREATE`; cookie: `X-CSRF-Token` | Advisory-only cho bản nháp, không phải quyết định thanh toán; route mặc định tắt. `200` khi bật; `404` khi tắt. |
+| `POST` | `/api/v1/transfers` | `TRANSFER_CREATE`; bắt buộc `Idempotency-Key`; cookie: `X-CSRF-Token` | Tạo chuyển khoản qua controller được đăng ký tường minh trong runtime config. `201` hoàn tất hoặc `422` thất bại terminal; thiếu step-up `428`; key/payload xung đột hoặc đang xử lý `409`. |
+| `GET` | `/api/v1/transfers/{reference}` | `TRANSACTION_READ_SELF` hoặc `TRANSACTION_READ` | Đọc chi tiết/trạng thái chuyển khoản qua controller được đăng ký tường minh; `200`, ngoài scope `403`, không có `404`. |
+| `GET` | `/api/v1/transactions` | `TRANSACTION_READ_SELF` hoặc `TRANSACTION_READ` | Lịch sử có lọc/phân trang trong scope actor; `200`, query sai `400`. |
+| `GET` | `/api/v1/transactions/{reference}` | `TRANSACTION_READ_SELF` hoặc `TRANSACTION_READ` | Chi tiết giao dịch/biên nhận; `200`, ngoài scope `403`, không có `404`. |
 
-`digital-banking-v1.yaml` là nguồn API có versioned status/error, còn source controllers là bằng chứng triển khai cho các route tương ứng. Các bảng trên là danh mục rút gọn, không thay thế OpenAPI hoặc ma trận quyền hoàn chỉnh; một số operation chỉ ở contract, partial, hoặc phụ thuộc cấu hình/provider.
+### Quản trị & Phê duyệt Maker-Checker
 
-## 4. Cơ chế bảo mật & toàn vẹn dữ liệu
+| Phương thức | Endpoint | Quyền hạn / Header bắt buộc | Mô tả & Mã trạng thái chính |
+|---|---|---|---|
+| `GET` | `/api/v1/admin/users` | Role `ADMIN` + `ROLE_MANAGE` | Danh sách staff mục tiêu không có PII; `200`, query sai `400`. |
+| `GET` | `/api/v1/admin/approvals` | Role `OPERATIONS` hoặc `ADMIN`; phạm vi lọc do server áp dụng | Danh sách approval trong scope; `200`, query sai `400`. |
+| `GET` | `/api/v1/admin/approvals/{approvalId}` | Role `OPERATIONS` hoặc `ADMIN`; kiểm tra scope server-side | Chi tiết approval đã mask; `200`, không có/ngoài scope `404`. |
+| `POST` | `/api/v1/admin/roles` | `ROLE_MANAGE`; bắt buộc `Idempotency-Key`, `X-Step-Up-Challenge` sau `428`; cookie: `X-CSRF-Token` | Maker đề xuất đổi role/privilege. `201 PENDING`; cần step-up `428`; replay `201`. |
+| `POST` | `/api/v1/admin/roles/{approvalId}/approve` | `ROLE_MANAGE` + `CHECKER`, checker khác maker; bắt buộc `Idempotency-Key`, `X-Step-Up-Challenge` sau `428`; cookie: `X-CSRF-Token` | Checker duyệt/từ chối role/privilege. `200`; cần step-up `428`, xung đột `409`. |
+| `POST` | `/api/v1/admin/limits` | `LIMIT_MAKER` hoặc `LIMIT_MANAGE`; bắt buộc `Idempotency-Key`, `X-Step-Up-Challenge` sau `428`; cookie: `X-CSRF-Token` | Maker đề xuất đổi hạn mức. `201 PENDING`; policy sai `422`, cần step-up `428`. |
+| `POST` | `/api/v1/admin/limits/{approvalId}/approve` | `CHECKER` + `LIMIT_MAKER` hoặc `LIMIT_MANAGE`; bắt buộc `Idempotency-Key`, `X-Step-Up-Challenge` sau `428`; cookie: `X-CSRF-Token` | Checker duyệt/từ chối hạn mức. `200`; cần step-up `428`, xung đột `409`. |
+| `POST` | `/api/v1/admin/accounts/{accountId}/status` | Role `ADMIN` hoặc `OPERATIONS` + `ACCOUNT_MANAGE`; bắt buộc `Idempotency-Key`, `X-Step-Up-Challenge` sau `428`; cookie: `X-CSRF-Token` | Maker đề xuất đổi trạng thái tài khoản qua maker-checker. `201 PENDING`; transition sai `409`, cần step-up `428`. |
+| `POST` | `/api/v1/admin/account-status/{id}/approve` | Role `ADMIN` hoặc `OPERATIONS` + `ACCOUNT_MANAGE` + `CHECKER`; bắt buộc `Idempotency-Key`, `X-Step-Up-Challenge` sau `428`; cookie: `X-CSRF-Token` | Checker duyệt/từ chối đổi trạng thái; `200`, cần step-up `428`, xung đột `409`. |
+| `POST` | `/api/v1/admin/customers/{id}/activate` | Role `ADMIN` + `CUSTOMER_MANAGE`; xác thực gần đây; cookie: `X-CSRF-Token` | Kích hoạt customer và hạn mức mặc định. `204`; không đủ quyền `403`, lỗi trạng thái `409`. |
+| `POST` | `/api/v1/admin/limits/default-backfill` | Role `ADMIN` + `LIMIT_MANAGE`; xác thực gần đây; cookie: `X-CSRF-Token` | Preview/apply backfill hạn mức mặc định theo batch. `200`; request sai `400`. |
+| `GET` | `/api/v1/admin/retention/holds` | Role `ADMIN` + `RETENTION_MANAGE` | Danh sách legal hold; `200`. |
+| `POST` | `/api/v1/admin/retention/holds` | Role `ADMIN` + `RETENTION_MANAGE`; bắt buộc `Idempotency-Key`, `X-Step-Up-Challenge` sau `428`; cookie: `X-CSRF-Token` | Maker đề xuất đặt/gỡ legal hold. `201 PENDING`, transition sai `409`, cần step-up `428`. |
+| `POST` | `/api/v1/admin/retention/holds/{id}/approve` | Role `ADMIN` + `RETENTION_MANAGE` + `CHECKER`; bắt buộc `Idempotency-Key`, `X-Step-Up-Challenge` sau `428`; cookie: `X-CSRF-Token` | Checker duyệt/từ chối legal hold. `200`, cần step-up `428`, xung đột `409`. |
+| `GET` | `/api/v1/admin/retention/policy` | Role `ADMIN` + `RETENTION_MANAGE` | Đọc chính sách retention. `200`. |
+| `POST` | `/api/v1/admin/retention/archive` | Role `ADMIN` + `RETENTION_MANAGE`; xác thực gần đây; cookie: `X-CSRF-Token` | Tạo bản archive audit; `200`, hold đang hiệu lực/conflict `409`, storage chưa sẵn sàng `503`. |
+| `POST` | `/api/v1/admin/retention/archives/{id}/verify` | Role `ADMIN` + `RETENTION_MANAGE`; xác thực gần đây; cookie: `X-CSRF-Token` | Kiểm định archive audit; `204`, archive không hợp lệ/không tồn tại `404`/`409`. |
+| `GET` | `/api/v1/audit` | `AUDIT_READ` | Tra cứu audit có lọc/phân trang; `200`, query sai `400`. |
+| `GET` | `/api/v1/audit/{auditId}` | `AUDIT_READ` | Chi tiết audit; `200`, không có `404`. |
+| `GET` | `/api/v1/audit/export` | Role `AUDITOR` + `AUDIT_EXPORT` | Xuất CSV/JSONL tối đa 10.000 dòng; `200`, vượt giới hạn `400`, quá lớn `413`. |
+| `GET` | `/api/v1/fraud-flags` | `FRAUD_REVIEW` hoặc `FRAUD_READ` | Danh sách cờ fraud trong scope; `200`, query sai `400`. |
+| `POST` | `/api/v1/fraud-flags/{id}/review` | Role `OPERATIONS` + `FRAUD_REVIEW`; cookie: `X-CSRF-Token` | Ghi nhận review fraud flag và audit; `200`, không có `404`, state conflict `409`. |
+| `GET` | `/api/v1/admin/advisory-assessments` | `FRAUD_READ` hoặc `FRAUD_REVIEW` | Danh sách trace advisory Rule/SystemOne, chỉ đọc; `200`, query sai `400`. |
+| `GET` | `/api/v1/admin/advisory-assessments/{id}` | `FRAUD_READ` hoặc `FRAUD_REVIEW` | Chi tiết trace advisory, chỉ đọc; `200`, không có `404`. |
+| `GET` | `/api/v1/health` | Người dùng đã xác thực (`anyRequest().authenticated()`; không có matcher riêng) | Health check backend/DB; `200` UP/DEGRADED, `503` DOWN. |
 
-- **Xác thực/phân quyền:** Spring Security với session server-side opaque; `DB_SESSION` được lưu dưới dạng hash trong PostgreSQL. Có `ROLE_*`, permission và privilege `CHECKER`; service kiểm tra ownership/scope, không tin `userId`/`customerId` từ client. Cookie mutation dùng CSRF session-bound `X-CSRF-Token`.
-- **Mật khẩu, OTP, step-up:** backend dùng Argon2id cho password; OTP được hash, có trạng thái/attempt/expiry và giới hạn thử. `TRANSFER_STEP_UP` ràng buộc `request_hash` với `idempotency_key`; challenge xác thực đúng actor/purpose trước thao tác nhạy cảm. API có thể trả `428 STEP_UP_REQUIRED` trước khi tạo transfer; xác minh OTP không tự thực thi transfer.
-- **Idempotency:** transfer dùng header `Idempotency-Key`, request hash và `banking.idempotency_record`; khóa duy nhất cùng ràng buộc DB hỗ trợ replay/xử lý đồng thời. Cùng key nhưng payload khác trả conflict; request đang xử lý có thể trả `409`. Phân loại theo `Problem.code`; không xem tất cả `409` là cùng lỗi.
-- **Đồng thời / ledger:** các adapter account dùng khóa dòng PostgreSQL (`FOR UPDATE`) theo thứ tự account ID; transaction kiểm tra lại số dư/hạn mức và ghi debit/credit. `ledger_entry` có unique `(transfer_id, entry_seq)`, constraint không âm và trigger append-only. Trạng thái terminal transfer được bảo vệ bất biến.
-- **PII:** trường tên/liên hệ và account number được lưu dạng AES-256-GCM ciphertext trong các bảng tương ứng; account number có HMAC-SHA-256 blind index để đối chiếu; API/log mask PII. Key được cấu hình ngoài source qua environment/secret store; README chỉ liệt kê tên biến, không chứa giá trị.
-- **Audit:** `audit_log` append-only, database trigger chặn sửa/xóa/truncate; `record_hash` được tính theo payload canonical JCS ghép `prev_hash` rồi SHA-256. Ghi audit trong boundary nghiệp vụ tùy loại sự kiện; audit data có FK actor user nhưng `entity_id` là mã tham chiếu tổng quát.
+`/transfer-risk-assessment` chỉ được đăng ký khi `app.transfer.advisory.enabled=true` (mặc định tắt); `/transfers` được đăng ký tường minh qua `TransferCompositionConfiguration` → `TransferRuntimeConfiguration`. Lỗi còn lại dùng RFC 9457 Problem Details; mutation bằng session cookie cần CSRF như ghi trên. Quyền hạn được tóm tắt theo security chain và các kiểm tra server-side; các header `Idempotency-Key`/`X-Step-Up-Challenge` được đánh dấu bắt buộc ở từng route ghi. Kiểm kê source: quét 29 khai báo `@RestController`; 53 method mapping API v1 trên 28 controller lớp khớp với 53 operation OpenAPI sau chuẩn hóa biến path. Không còn operation source-only hoặc OpenAPI-only.
 
-## 5. Kiểm thử tải (Stress Test)
 
-### 5.1. Mục tiêu và profile
+## 5. Cơ chế Bảo mật & Toàn vẹn dữ liệu
 
-Thực hiện chỉ trong môi trường local/demo cô lập, dùng dữ liệu tổng hợp, không dùng production. Mục tiêu D5 trong `digitalbanking-docs/docs-common/09. Test plan.md`: duy trì 20 RPS trong 10 phút; transfer p95 ≤ 2 giây, p99 ≤ 5 giây, tỷ lệ lỗi ngoài dự kiến < 1%. Tập khách hàng tổng hợp đủ lớn để không vượt rate limit theo customer. Hai nhóm cần tách profile và kết quả:
+- **Xác thực & phân quyền:** Session dùng token opaque qua cookie `DB_SESSION`; backend băm token để tra phiên server-side, không dùng JWT. Security filter kiểm tra session còn hiệu lực, tải role/authority từ server; endpoint áp RBAC, còn service kiểm tra ownership theo customer từ principal, không tin ID chủ sở hữu do client gửi. Request thay đổi dữ liệu xác thực bằng cookie phải gửi `X-CSRF-Token` khớp hash gắn với phiên.
+- **Mật khẩu & Step-up OTP:** Password và OTP được băm Argon2id; khi chính sách yêu cầu step-up, API trả `428 STEP_UP_REQUIRED` trước khi tạo transfer/idempotency record. Challenge `TRANSFER_STEP_UP` ràng buộc actor, purpose, `request_hash` của payload chuẩn hóa và `idempotency_key`; xác minh không khớp, hết hạn hoặc đã tiêu thụ không được tạo lệnh.
+- **Idempotency:** `POST /transfers` yêu cầu `Idempotency-Key`; `banking.idempotency_record` lưu key, request hash, transfer và kết quả để replay cùng yêu cầu. Khác actor/payload trả `409 IDEMPOTENCY_CONFLICT`; yêu cầu đang xử lý trả `409 IDEMPOTENCY_IN_PROGRESS` kèm `Retry-After`.
+- **Đồng thời & sổ cái:** Transfer khóa các dòng account bằng `SELECT ... ORDER BY account_id FOR UPDATE` trong một transaction để giảm deadlock. `ledger_entry` ghi cặp debit/credit append-only; database trigger chặn `UPDATE`, `DELETE`, `TRUNCATE`, và role ứng dụng chỉ có quyền đọc/ghi thêm.
+- **Bảo vệ PII:** PII được mã hóa xác thực AES-256-GCM; số tài khoản có blind index HMAC-SHA-256 để tra cứu chính xác mà không cần giải mã. API projection chỉ trả dữ liệu đã mask theo phạm vi, không trả ciphertext hoặc blind index.
+- **Audit Log:** `banking.audit_log` append-only, có trigger chặn sửa/xóa/rút gọn bảng và quyền DB giới hạn ghi thêm. Mỗi `record_hash` là SHA-256 của payload JSON canonical cùng `prev_hash`; khóa giao dịch tuần tự hóa writer để duy trì hash-chain và hỗ trợ phát hiện chỉnh sửa.
 
-1. **Luồng đọc (GET):** tăng tải theo bậc từ mức thấp tới mục tiêu; chọn API accounts/history/transfer read-only phù hợp quyền và dữ liệu. Ghi request rate, p95/p99, 2xx, 4xx/5xx, CPU/RAM, DB connections/waiting/latency. Mỗi stage có thời lượng/đồng thời được ghi theo run, không coi profile dự kiến là kết quả đã chạy.
-2. **Luồng ghi / tranh chấp (POST):** trên fixture cô lập, tăng tải theo bậc riêng; phân loại chuyển tiền cùng nguồn, chuyển ngược chiều A↔B, cùng key/cùng payload, cùng key/khác payload, checker là maker và quyết định lặp. Phân biệt `2xx`, `409` theo Problem code, `428` step-up, rate limit và `5xx`. Sau mỗi lượt đối chiếu số dư, trạng thái transfer, debit/credit ledger, idempotency và audit trực tiếp trên PostgreSQL.
+Các mô tả trên đối chiếu mã Java, migration và kiểm thử backend; lần cập nhật này chỉ đọc source, không chạy API/DB. Xem phiếu [DOC-ROOT-README run-12](digitalbanking-docs/docs-frontend/evidence/DOC-ROOT-README/2026-12-10-source/run-12.md).
 
-Không chạy tải ghi vào môi trường dùng chung. `409 Conflict` có thể là kết quả nghiệp vụ mong đợi trong tranh chấp/idempotency; `5xx` ngoài dự kiến là lỗi cần điều tra. HTTP success/metric không chứng minh số dư hoặc ledger đúng.
+## 6. Kiểm thử tải (Stress Test)
 
-### 5.2. Tổng hợp k6 và tài nguyên
+### 6.1. Mục tiêu & Kịch bản tăng tải
 
-`stress-test/plot_stress.py` nhận k6 summary JSON hoặc JSON/JSONL stream và log tài nguyên CSV/JSONL. Tạo artifact từ kết quả đã thu thập, sau đó chạy từ thư mục repo:
+Tách riêng profile đọc `GET` (accounts, transactions, customer self) và profile ghi/tranh chấp `POST` transfer (replay, xung đột idempotency và nhiều yêu cầu cùng tài khoản nguồn). Profile POST hiện có giới hạn 60 giây; không thay thế profile D5 mục tiêu `20 RPS × 10 phút` (~12.000 yêu cầu). D5 dùng dữ liệu tổng hợp và tối thiểu 50–100 customer để tôn trọng rate limit; chỉ chạy local/demo cô lập, không production. POST tạo side effect tài chính: chỉ dùng tài khoản disposable, session/CSRF test, sau khi xác nhận Transfer runtime/providers sẵn sàng.
+
+Phân loại kết quả riêng theo luồng: `2xx` là phản hồi thành công; `409 Conflict` phải được đối chiếu operation và Problem `code` để xác nhận xung đột nghiệp vụ dự kiến, không tự gộp thành lỗi hệ thống; `5xx` và timeout là lỗi ngoài dự kiến. D5 yêu cầu lỗi ngoài dự kiến `<1%`, độ trễ transfer `p95 ≤ 2 giây`, `p99 ≤ 5 giây`. Sau tải, đối soát trực tiếp trên PostgreSQL 16 cô lập: không có số dư âm/ghi nợ trùng, mỗi transfer `COMPLETED` có debit/credit cân bằng, trạng thái khác không gây biến động sai, và hash-chain audit hợp lệ. Metric/biểu đồ HTTP không thay bằng chứng invariant từ DB.
+
+### 6.2. Tổng hợp kết quả k6 & tài nguyên
+
+Tạo summary và năm biểu đồ từ k6 summary JSON/JSONL cùng log tài nguyên CSV/JSON/JSONL:
 
 ```bash
-python stress-test/plot_stress.py \
-  --results <k6-summary.json-or-jsonl> \
-  --resources <resource-samples.csv-or-jsonl> \
-  --out-dir stress-test/plots
+python stress-test/plot_stress.py --results <...> --resources <...> --out-dir stress-test/plots
 ```
 
-Script xuất `summary.md`, `summary.csv` và các PNG tại thư mục output. Log tài nguyên có thể chứa timestamp, CPU %, RAM đã dùng/%, DB connections đang active/waiting, DB CPU và latency; tên alias cụ thể được xử lý trong script. Thiếu metric được ghi là thiếu, không chuyển thành 0. `stress-test/stress_report_draft.md` là bản nháp chưa có kết quả chạy; điền mã nguồn, môi trường, cấu hình, dữ liệu tổng hợp, profile, artifacts, đánh giá 409/5xx và kiểm chứng bất biến. K6 scenario/profile JSON hoặc script chưa có trong `stress-test/`; cần lấy từ nguồn test được duyệt, không giả định đã được repo cung cấp.
+Script ghi `summary.md`, `summary.csv` và biểu đồ vào `stress-test/plots`; file kết quả phải phân biệt được profile GET và POST để không gộp status/latency giữa hai luồng.
 
-### 5.3. Tổng hợp chỉ tiêu và biểu đồ
+### 6.3. Bảng tổng hợp chỉ tiêu & Biểu đồ
 
-| Chỉ tiêu | Tiêu chí tham chiếu | Kết quả thực đo |
-|---|---:|---:|
-| Tổng request / throughput | Profile đã chạy; D5 20 RPS × 10 phút nếu áp dụng | `[điền]` |
-| 2xx | Phân theo endpoint và stage | `[điền]` |
-| 409 | Phân loại code/context; không gộp các loại conflict | `[điền]` |
-| 5xx | Không có lỗi không giải thích được | `[điền]` |
-| Transfer p95 / p99 | ≤ 2 s / ≤ 5 s trong profile D5 | `[điền]` |
-| CPU / RAM / DB | Giá trị đỉnh và thời điểm; active/waiting/latency | `[điền]` |
-| Toàn vẹn số dư / ledger / audit | Không âm, không debit trùng, debit=credit, hash chain hợp lệ | `[điền]` |
+| Chỉ tiêu | Mục tiêu / cách đọc | Kết quả |
+|---|---|---|
+| Tải D5 / tổng request | `20 RPS × 10 phút` / ~`12.000` request | `[điền]` |
+| Phản hồi `2xx` | GET và POST, báo riêng | `[điền]` |
+| `409 Conflict` | Phân loại theo operation và Problem `code` | `[điền]` |
+| `5xx` / timeout / lỗi ngoài dự kiến | Tỷ lệ lỗi ngoài dự kiến `<1%` | `[điền]` |
+| Độ trễ transfer `p95` / `p99` | `≤ 2 giây` / `≤ 5 giây` | `[điền]` |
+| Tài nguyên | CPU/RAM đỉnh; DB active/waiting connections và latency | `[điền]` |
+| Transfer `PENDING` | Số lượng và tuổi giao dịch lâu nhất khi kết thúc tải | `[điền]` |
+| PostgreSQL invariants / audit | Số dư âm, ghi nợ trùng, ledger imbalance; hash-chain audit | `[điền]` |
 
-Chèn biểu đồ sau khi tạo artifacts (không phải file đang có sẵn):
+Biểu đồ do script tạo:
 
-- `![Kết quả 2xx/4xx/5xx](stress-test/plots/success_failure.png)`
-- `![Phân bố HTTP status](stress-test/plots/requests_by_status.png)`
-- `![CPU](stress-test/plots/cpu.png)`
-- `![RAM](stress-test/plots/ram.png)`
-- `![Tài nguyên DB](stress-test/plots/db.png)`
+![Biểu đồ thành công và thất bại](stress-test/plots/success_failure.png)
 
-## 6. Cấu trúc thư mục & hướng dẫn vận hành
+![Biểu đồ số request theo HTTP status](stress-test/plots/requests_by_status.png)
 
-### 6.1. Cây thư mục chính
+![Biểu đồ CPU](stress-test/plots/cpu.png)
+
+![Biểu đồ RAM](stress-test/plots/ram.png)
+
+![Biểu đồ tài nguyên DB](stress-test/plots/db.png)
+
+## 7. Cấu trúc thư mục & Hướng dẫn vận hành
+### 7.1. Cây thư mục chính
 
 ```text
 .
-├── digitalbanking-backend/       # Spring Boot, domain modules, API, migrations, Dockerfile
-├── digitalbanking-frontend/      # React SPA, feature modules, mocks, tests, pnpm lockfile
-├── digitalbanking-docs/          # Tài liệu nghiệp vụ/kỹ thuật, OpenAPI v1/v2, hướng dẫn FE/BE
-├── stress-test/                  # Script tổng hợp k6/resource và bản nháp báo cáo
-├── .github/workflows/            # CI kiểm tra; CD build/publish/deploy có điều kiện
-├── scripts/                      # Tiện ích repository
-├── DECISIONS.md                  # Quyết định và trạng thái quyết định
-└── README.md                     # Tổng quan repository
+├── .agents/
+├── .claude/
+├── .github/
+├── digitalbanking-backend/
+│   ├── docker/
+│   ├── gradle/
+│   ├── ops/
+│   ├── scripts/
+│   └── src/main/
+│       ├── java/com/simulatedbank/
+│       │   ├── banking/ (account, admin, audit, customer, fraud, identity, ledger, limit, notification, recipient, transfer; bootstrap, common)
+│       │   ├── qafixture/
+│       │   └── transfercandidate/ (persistence, recovery, web)
+│       └── resources/ (db/migration, migration-legacy, transfer-candidate, ledger-candidate)
+├── digitalbanking-docs/
+│   ├── docs-backend/
+│   ├── docs-common/
+│   ├── docs-draft/
+│   ├── docs-frontend/
+│   ├── integration-e2e-audit/
+│   └── openapi/
+├── digitalbanking-frontend/
+│   ├── public/
+│   ├── scripts/
+│   └── src/ (api, app, assets, components, features, layouts, mocks, shared, stores, test)
+├── scripts/
+└── stress-test/ (k6 scripts, plot_stress.py, collect_resources.sh, evidence, raw, plots)
 ```
 
-Backend theo module `identity`, `customer`, `account`, `transfer`, `ledger`, `limit`, `audit`, `fraud`, `notification`, `admin`, cùng `common`; bên trong module có API/adapter/application/domain. Frontend hiện có `src/app`, `src/features`, `src/shared`, `src/mocks`, `src/layouts`, `src/stores` và `src/test`.
+Trong `banking/` có 11 module nghiệp vụ được liệt kê; `bootstrap/` và `common/` là package hỗ trợ. Frontend `features/` gồm accounts, approvals, audit, auth, fraud, history, limits, staff và transfers; các feature có thư mục phiên bản `v1`/`v2` theo source hiện có. Cây chỉ liệt kê thư mục/module đang tồn tại, không gồm `.git`, dependency, build hoặc cache.
 
-### 6.2. Build và chạy local
+### 7.2. Build & chạy local
 
-**Backend:** cần Java 21 và Docker/Docker Compose. Cấu hình biến môi trường cục bộ bằng kênh an toàn; không commit tệp chứa secrets.
+Backend: chạy từ `digitalbanking-backend/` với Java 21 và Docker Compose:
 
 ```bash
-cd digitalbanking-backend
 ./gradlew clean check
-./gradlew bootJar
-# Chạy PostgreSQL và backend theo Compose trong thư mục này:
 docker compose up --build -d
 ```
 
-Compose local cung cấp PostgreSQL 16 và backend; health endpoint actuator được cấu hình trong Compose. Dừng môi trường với `docker compose down`. Tránh in environment/config hoặc log nhạy cảm khi kiểm tra vận hành.
-
-**Frontend:** cần Node 22.14.0 và pnpm 10.34.9; mock chỉ bật ở dev/test theo cờ rõ ràng.
+Frontend: chạy từ `digitalbanking-frontend/`:
 
 ```bash
-cd digitalbanking-frontend
 pnpm install --frozen-lockfile
 pnpm check
+pnpm dev:api
 pnpm dev:mock
 ```
 
-`pnpm check` lần lượt lint, typecheck, kiểm drift OpenAPI, format, tests và production build. `pnpm dev:api` dùng API proxy, không bật MSW; chỉ dùng với backend local/QA đã được cấu hình. Production workflow đặt mock tắt.
+Hai lệnh `dev` chạy riêng, mỗi lần chọn một chế độ. `dev:api` dùng proxy tới backend và chỉ sử dụng sau khi readiness/contract được review; `dev:mock` bật MSW cho phát triển.
 
-### 6.3. Nhóm biến môi trường
+### 7.3. Nhóm biến môi trường
 
-Chỉ dùng biến môi trường/secret manager theo môi trường. Bảng dưới chỉ nêu tên và vai trò, không chứa giá trị:
+Bảng nêu tên biến và vai trò, không ghi giá trị cấu hình, credential hay khóa:
 
-| Nhóm | Tên biến tiêu biểu | Vai trò |
+| Nhóm | Tên biến | Vai trò |
 |---|---|---|
-| Backend runtime | `SPRING_PROFILES_ACTIVE`, `APP_ENVIRONMENT`, `APP_VERSION`, `APP_TIMEZONE` | Profile, định danh môi trường, version và timezone nghiệp vụ |
-| Database / pool | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_APP_USER`, `DB_APP_PASSWORD`, `DB_MIGRATION_USER`, `DB_MIGRATION_PASSWORD`, `DB_POOL_MAX_SIZE`, `DB_POOL_MIN_IDLE` | Kết nối PostgreSQL, tách role ứng dụng/migration và pool |
-| Crypto / session | `APP_PII_AES_KEY_BASE64`, `APP_HMAC_KEY_BASE64`, `APP_PII_AES_KEY_ID`, `APP_COOKIE_SECURE`, `APP_CORS_ALLOWED_ORIGINS` | Key mã hóa/blind index, cookie, origin allowlist |
-| Policy / giới hạn | Các biến `APP_*` liên quan lockout, rate limit, body limit, recipient, transfer, notification và FIDO | Điều chỉnh bảo vệ request và bật/tắt tích hợp theo môi trường |
-| Frontend public config | `VITE_API_BASE_URL`, `VITE_ENABLE_MOCKS`, `API_PROXY_TARGET` | API path, bật mock dev/test, proxy dev; biến `VITE_*` được đóng gói client nên không đặt secrets |
-| AWS CI/CD | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `S3_BUCKET_NAME`, `CLOUDFRONT_DISTRIBUTION_ID`, `ECR_REPOSITORY`, `EC2_HOST`, `EC2_USER`, `EC2_SSH_PRIVATE_KEY`, `EC2_SSH_KNOWN_HOSTS`, `EC2_DEPLOY_PATH` | Credential qua GitHub Secrets; tên region/resource và deploy setting qua GitHub Variables/Secrets tùy workflow |
+| Runtime | `SPRING_PROFILES_ACTIVE`, `APP_ENVIRONMENT`, `APP_VERSION`, `SERVER_PORT`, `BACKEND_PORT`, `POSTGRES_PORT`, `APP_TIMEZONE` | Profile, nhãn môi trường/phiên bản, cổng và múi giờ. |
+| PostgreSQL | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_APP_USER`, `DB_APP_PASSWORD`, `DB_MIGRATION_USER`, `DB_MIGRATION_PASSWORD`, `POSTGRES_SUPERUSER_PASSWORD`, `DB_POOL_MAX_SIZE`, `DB_POOL_MIN_IDLE` | Kết nối DB, tài khoản runtime/migration, credential và kích thước pool. |
+| Mã hóa dữ liệu | `APP_PII_AES_KEY_ID`, `APP_PII_AES_KEY_BASE64`, `APP_HMAC_KEY_BASE64` | Định danh khóa và vật liệu khóa mã hóa PII/HMAC; chỉ cấu hình qua secret store an toàn. |
+| Web và xác thực | `APP_COOKIE_SECURE`, `APP_CORS_ALLOWED_ORIGINS`, `APP_FIDO_ENABLED`, `APP_FIDO_RP_ID`, `APP_FIDO_ALLOWED_ORIGINS`, `APP_FIDO_CHALLENGE_TTL` | Thuộc tính cookie, CORS và bật/cấu hình WebAuthn. |
+| Giới hạn và bảo vệ API | `APP_LOCKOUT_MAX_FAILED_ATTEMPTS`, `APP_LOCKOUT_DURATION_MINUTES`, `APP_LOCKOUT_MAX_LOCKS_IN_WINDOW`, `APP_LOCKOUT_WINDOW_HOURS`, `APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE`, `APP_RECIPIENT_ENABLED`, `APP_RECIPIENT_RESOLVE_PER_USER_PER_MINUTE`, `APP_RECIPIENT_RESOLVE_PER_IP_PER_MINUTE`, `APP_MAX_REQUEST_BODY_BYTES`, `APP_MAX_RATE_LIMIT_BUCKETS`, `APP_LOGIN_PER_IP_PER_MINUTE`, `APP_LOGIN_PER_USERNAME_PER_MINUTE`, `APP_STEP_UP_PER_USER_PER_5_MINUTES`, `APP_OTP_VERIFY_PER_USER_PER_MINUTE`, `APP_AUDIT_EXPORT_PER_USER_PER_HOUR`, `APP_GLOBAL_API_PER_SUBJECT_PER_MINUTE` | Chính sách khóa đăng nhập, quota/rate limit và giới hạn HTTP. |
+| Transfer, limit và vận hành | `APP_TRANSFER_ENABLED`, `APP_TRANSFER_RECOVERY_ENABLED`, `APP_LIMIT_POLICY_MAX_PER_TRANSACTION`, `APP_LIMIT_POLICY_MAX_DAILY`, `APP_ADMIN_IDEMPOTENCY_TTL_HOURS`, `APP_ADMIN_IDEMPOTENCY_PURGE_BATCH_SIZE`, `APP_ADMIN_OPS_ENABLED`, `APP_ADMIN_OPS_STUCK_AFTER`, `APP_ADMIN_OPS_ATTEMPT_WINDOW`, `APP_ADMIN_OPS_MAX_FAILED_ATTEMPTS`, `APP_ADMIN_OPS_SWEEP_DELAY`, `APP_ADMIN_OPS_SWEEP_INITIAL_DELAY` | Bật transfer/recovery; hạn mức, idempotency và theo dõi vận hành admin. |
+| Tích hợp tùy chọn | `APP_TRANSFER_ADVISORY_ENABLED`, `APP_TRANSFER_ADVISORY_BUDGET_MILLIS`, `APP_TRANSFER_ADVISORY_SYSTEM_ONE_ENABLED`, `APP_TRANSFER_ADVISORY_SYSTEM_ONE_BASE_URL`, `APP_TRANSFER_ADVISORY_SYSTEM_ONE_API_KEY`, `APP_TRANSFER_ADVISORY_SYSTEM_ONE_MODEL`, `APP_TRANSFER_ADVISORY_SYSTEM_ONE_FALLBACK_MODELS`, `APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS`, `APP_NOTIFICATION_SMS_ENABLED`, `APP_NOTIFICATION_SMS_ENDPOINT`, `APP_NOTIFICATION_WORKER_ENABLED` | Cấu hình advisory/classifier và endpoint/worker SMS; endpoint hoặc API key nhạy cảm không đưa vào tài liệu. |
+| Frontend dev | `VITE_API_BASE_URL`, `VITE_ENABLE_MOCKS`, `API_PROXY_TARGET` | Base path API, bật MSW ở dev/test và đích proxy cho API mode. |
+| Stress tooling | `BASE_URL`, `SESSION_COOKIE`, `DURATION_SCALE`, `ALLOW_REMOTE_TARGET`, `ENABLE_WRITE_TESTS`, `CSRF_TOKEN`, `SOURCE_ACCOUNT_ID`, `DESTINATION_ACCOUNT_ID`, `AMOUNT` | Đích k6, session/CSRF test, thời lượng tải, cờ cho phép remote/POST và fixture tài khoản tổng hợp. |
+| Thu thập tài nguyên | `MODE`, `INTERVAL_SECONDS`, `SSH_TARGET`, `SSH_KEY`, `OUT`, `STRESS_REMOTE_SAMPLER` | Chế độ local/SSH, chu kỳ lấy mẫu, đích/khóa SSH, file output và cờ sampler remote. |
 
-Các nhóm trên không thay thế configuration reference của từng môi trường. Dùng key/credential riêng cho local/test/demo, không dùng sample key/credential làm cấu hình triển khai.
+Giá trị local mẫu trong `.env.example` chỉ dành cho phát triển cô lập; không dùng khóa, mật khẩu hay credential mẫu ở môi trường khác.
 
-## Nguồn tham chiếu
+## 8. Nguồn tham chiếu
 
-- [Backend README](digitalbanking-backend/README.md), [Gradle dependencies](digitalbanking-backend/build.gradle.kts), [Flyway migrations](digitalbanking-backend/src/main/resources/db/migration/)
-- [Frontend README](digitalbanking-frontend/README.md), [package.json](digitalbanking-frontend/package.json)
-- [OpenAPI v1](digitalbanking-docs/openapi/digital-banking-v1.yaml), [OpenAPI v2](digitalbanking-docs/openapi/digital-banking-v2.yaml)
-- [Technical stack](digitalbanking-docs/docs-common/05.%20Technical%20stack.md), [System architecture](digitalbanking-docs/docs-common/06.%20System%20architecture.md), [Database design](digitalbanking-docs/docs-common/04.%20Database%20design%20%26%20analysis.md), [Test plan](digitalbanking-docs/docs-common/09.%20Test%20plan.md)
-- [AI advisory design](digitalbanking-docs/docs-common/design/06.%20transfer-advisory.md), [BE AI verification](digitalbanking-docs/docs-backend/modules/fraud/BE-AI-03-verification-report.md), [FE transfer feature](digitalbanking-docs/docs-frontend/features/FE-03-transfers.md)
-- [AWS cloud deployment plan](digitalbanking-docs/docs-backend/deployment/cloud-deployment-plan.md), [AWS network/TLS decision](digitalbanking-docs/docs-backend/deployment/cloud-network-dns-tls.md), [AWS database decision](digitalbanking-docs/docs-backend/deployment/cloud-database-decision.md), [AWS runbook](digitalbanking-docs/docs-backend/deployment/cloud-runbook.md)
-- [Cloud smoke evidence](digitalbanking-docs/docs-frontend/evidence/FE-REL-03/2026-12-08-b6f220f/run-01.md), [Cloud runbook (common)](digitalbanking-docs/docs-common/12.%20Cloud%20Deployment%20%26%20Runbook.md)
-- [Frontend work tracker](digitalbanking-docs/docs-frontend/management/03-work-tracker.md), [task-run evidence](digitalbanking-docs/docs-frontend/evidence/README.md)
-- [CI](.github/workflows/ci.yml), [CD](.github/workflows/cd.yml), [stress plotting tool](stress-test/plot_stress.py), [stress report draft](stress-test/stress_report_draft.md)
+- [SRS](digitalbanking-docs/docs-common/03.%20SRS.md), [thiết kế cơ sở dữ liệu](digitalbanking-docs/docs-common/04.%20Database%20design%20%26%20analysis.md), [technical stack](digitalbanking-docs/docs-common/05.%20Technical%20stack.md) và [system architecture](digitalbanking-docs/docs-common/06.%20System%20architecture.md).
+- [API contracts](digitalbanking-docs/docs-common/07.%20API%20contracts.md), [OpenAPI v1](digitalbanking-docs/openapi/digital-banking-v1.yaml) và [hợp đồng module](digitalbanking-docs/docs-common/design/05.%20Modules%20contract.md).
+- [Deployment infrastructure](digitalbanking-docs/docs-common/08.%20Deployment%20infrastructure.md) và [D5 test plan](digitalbanking-docs/docs-common/09.%20Test%20plan.md).
+- [Backend local guide](digitalbanking-backend/README.md), [frontend local guide](digitalbanking-frontend/README.md), [k6 read profile](stress-test/k6_read.js), [k6 write/contention profile](stress-test/k6_write_contention.js), [resource sampler](stress-test/collect_resources.sh) và [plot script](stress-test/plot_stress.py).
 
+- [Phiếu chạy DOC-ROOT-README run-14](digitalbanking-docs/docs-frontend/evidence/DOC-ROOT-README/2026-12-10-source/run-14.md).
