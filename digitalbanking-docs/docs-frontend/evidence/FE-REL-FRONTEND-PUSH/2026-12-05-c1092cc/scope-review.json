@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-05T05:12:48.743Z",
+  "files": 847,
+  "bytes": 40002112,
+  "requiredContracts": [
+    "digitalbanking-docs/docs-common/04. Database design & analysis.md",
+    "digitalbanking-docs/docs-common/07. API contracts.md",
+    "digitalbanking-docs/docs-common/design/01. audit-traceability.md",
+    "digitalbanking-docs/docs-common/design/03. fraud-detection-rules.md",
+    "digitalbanking-docs/docs-common/design/04. security.md",
+    "digitalbanking-docs/docs-common/design/05. Modules contract.md",
+    "digitalbanking-docs/docs-common/design/passcode-security-2026-11-30-handoff.md",
+    "digitalbanking-docs/docs-backend/workofteam/passcode-2026-11-30-handoff.md"
+  ],
+  "directFrontendDocDependencies": [
+    "digitalbanking-docs/docs-backend/modules/transfer/GAP-02-recipient-resolve-handoff.md",
+    "digitalbanking-docs/docs-common/design/GAP-02-recipient-disclosure-review.md",
+    "digitalbanking-docs/docs-backend/deployment/qa-backend-local.md",
+    "digitalbanking-docs/docs-backend/modules/identity/README.md",
+    "digitalbanking-docs/docs-backend/modules/transfer/GAP-09-frontend-recovery-handoff.md",
+    "digitalbanking-docs/docs-common/design/GAP-09-frontend-recovery-review.md",
+    "digitalbanking-docs/docs-backend/modules/transfer/GAP-08-M5-runtime-handoff.md"
+  ],
+  "excludedRecursiveDocs": 209,
+  "policy": "Explicit manifest only. Extra copied recursive docs remain unstaged in isolated worktree; no recursive backend documentation import."
+}

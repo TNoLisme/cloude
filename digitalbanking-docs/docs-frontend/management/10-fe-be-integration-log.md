@@ -50,3 +50,15 @@ Người dùng yêu cầu ghi lại phần M5 còn mở và chuyển sang M6. Tr
 ### 29/11/2026 · M6 run-02 nối Audit Export
 
 Người phụ trách FE chốt GAP-12 theo phương án tải trực tiếp tại DEC-INT-025. Audit Export v1 đã nối vào danh sách `/staff/audit` cho Auditor. Transport kiểm MIME và attachment, giữ bộ lọc đã áp dụng và xử lý lỗi 403/413/429. QA HTTP xác nhận CSV/JSONL và C2 SHA-256. Còn kiểm tải file trên Chrome và review merge. [M6 run-02](../evidence/FE-REL-V1-M6/2026-11-29-b368888/run-02.md).
+
+### 29/11/2026 · M6 run-03 nối Fraud Review
+
+DEC-INT-026 ghi quyết định GAP-07/11 cho FR-048. `/staff/risk` nối `reviewFraudFlag` v1 qua cookie session và CSRF, chỉ mở quyết định cho Operations ở `OPEN`/`UNDER_REVIEW`. Khi lỗi 409 hoặc chưa xác định kết quả, UI đọc lại đúng cờ và giữ nguyên ý định gửi lại cho người dùng quyết định sau đối chiếu. [M6 run-03](../evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-03.md).
+
+### 29/11/2026 · M7 run-01 kiểm hồi quy và smoke local
+
+FE đạt 261/261 test. Audit trên Chrome phát hiện tràn ngang ở 360 px, sau khi sửa shell staff kiểm lại đạt với staff 16/16 test và browser 360/768/1440. QA HTTP/Chrome xác nhận các lát customer, Audit export và Fraud Review tại [M7 run-01](../evidence/FE-REL-V1-M7/2026-11-29-c1092cc/run-01.md). Các ca còn thiếu và Cloud/HTTPS vẫn theo cổng M7.
+
+### 30/11/2026 — Passcode v1.3.0 theo PC-D01/02/03
+
+Người điều hành chốt cookie device30 ngày, ưu tiên PASSCODE và additive v1; scope SENSITIVE_ACTION chỉ API/helper, approval staff UI giữ chỉ đọc. Đã triển khai source FE/BE, migrationV27–28 và QA override riêng; API QA chứng minh login/passcode/transfer/replay/fallback/revoke trên dữ liệu tổng hợp. FE275 tests và BE subset745 tests đạt; full repo còn regression mở và browser lifecycle cần manual credential entry. [Kết quả](../evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/result.md), [regression còn mở](../evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/regression-open-items.md). Chưa commit/push/merge hoặc ghi review chuyên môn thay owner.

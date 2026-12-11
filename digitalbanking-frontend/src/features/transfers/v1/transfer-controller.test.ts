@@ -61,6 +61,7 @@ const disposables: (() => void)[] = [];
 afterEach(() => {
   for (const dispose of disposables.splice(0)) dispose();
 });
+
 function setup(fetcher: typeof fetch) {
   const storage = new Map<string, string>();
   let mono = 0;

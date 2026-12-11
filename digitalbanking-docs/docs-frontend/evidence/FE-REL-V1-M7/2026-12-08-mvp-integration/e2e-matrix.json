@@ -1,0 +1,591 @@
+{
+  "status": "PASS",
+  "expectedCount": 16,
+  "passedCount": 16,
+  "missing": [],
+  "applicationIdentity": {
+    "frontendTree": "2b397ccb889ef22c2dcaaafc706469d13168df90",
+    "backendTree": "c46fc2b695dd5a97a199fea2608353da6524c0c6",
+    "openapiBlob": "7e701e3dedb4e373ec225ab23d121554d00a98f0"
+  },
+  "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+  "ruleAdvisory": true,
+  "systemOne": false,
+  "mockServiceWorker": false,
+  "transport": "local HTTP synthetic QA",
+  "journeys": [
+    {
+      "scenario": "smoke",
+      "fetScope": [
+        "FET-01",
+        "FET-03",
+        "FET-04",
+        "FET-08",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "3b3a82b00f823f9c2ccf1ae10adaa0470a36492c",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 50.63,
+      "evidence": "e2e/cloude-mvp-e2e-retry/smoke"
+    },
+    {
+      "scenario": "auth",
+      "fetScope": [
+        "FET-01",
+        "FET-02",
+        "FET-04",
+        "FET-13",
+        "FET-14"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "43479275f19f41c234e8601ae00bf82bd8e35f6a",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 242.47,
+      "evidence": "e2e/cloude-mvp-e2e-auth-final-02/auth"
+    },
+    {
+      "scenario": "responsive",
+      "fetScope": [
+        "FET-14"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "3b3a82b00f823f9c2ccf1ae10adaa0470a36492c",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 53.811,
+      "evidence": "e2e/cloude-mvp-e2e-retry/responsive"
+    },
+    {
+      "scenario": "transfer",
+      "fetScope": [
+        "FET-04",
+        "FET-05",
+        "FET-06",
+        "FET-07",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 60.169,
+      "evidence": "e2e/cloude-mvp-e2e-final/transfer"
+    },
+    {
+      "scenario": "cutover",
+      "fetScope": [
+        "FET-03",
+        "FET-08",
+        "FET-09"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 91.088,
+      "evidence": "e2e/cloude-mvp-e2e-final/cutover"
+    },
+    {
+      "scenario": "limits",
+      "fetScope": [
+        "FET-09",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 100.886,
+      "evidence": "e2e/cloude-mvp-e2e-final/limits"
+    },
+    {
+      "scenario": "reads",
+      "fetScope": [
+        "FET-03",
+        "FET-08",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "3b3a82b00f823f9c2ccf1ae10adaa0470a36492c",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 73.965,
+      "evidence": "e2e/cloude-mvp-e2e-retry/reads"
+    },
+    {
+      "scenario": "roles",
+      "fetScope": [
+        "FET-12",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 75.24,
+      "evidence": "e2e/cloude-mvp-e2e-final/roles"
+    },
+    {
+      "scenario": "fraud-boundary",
+      "fetScope": [
+        "FET-04",
+        "FET-10"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 49.795,
+      "evidence": "e2e/cloude-mvp-e2e-final/fraud-boundary"
+    },
+    {
+      "scenario": "fraud-review",
+      "fetScope": [
+        "FET-10",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 56.909,
+      "evidence": "e2e/cloude-mvp-e2e-final/fraud-review"
+    },
+    {
+      "scenario": "audit-denials",
+      "fetScope": [
+        "FET-11",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 48.919,
+      "evidence": "e2e/cloude-mvp-e2e-final/audit-denials"
+    },
+    {
+      "scenario": "audit",
+      "fetScope": [
+        "FET-11",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 53.409,
+      "evidence": "e2e/cloude-mvp-e2e-final/audit"
+    },
+    {
+      "scenario": "notifications",
+      "fetScope": [
+        "FET-04"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "3b3a82b00f823f9c2ccf1ae10adaa0470a36492c",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 65.991,
+      "evidence": "e2e/cloude-mvp-e2e-retry/notifications"
+    },
+    {
+      "scenario": "contract",
+      "fetScope": [
+        "FET-15 API contract subset"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 45.072,
+      "evidence": "e2e/cloude-mvp-e2e-final/contract"
+    },
+    {
+      "scenario": "lockout",
+      "fetScope": [
+        "FET-02",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 42.166,
+      "evidence": "e2e/cloude-mvp-e2e-final/lockout"
+    },
+    {
+      "scenario": "admin-denials",
+      "fetScope": [
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 40.773,
+      "evidence": "e2e/cloude-mvp-e2e-final/admin-denials"
+    }
+  ],
+  "attemptHistory": [
+    {
+      "scenario": "smoke",
+      "fetScope": [
+        "FET-01",
+        "FET-03",
+        "FET-04",
+        "FET-08",
+        "FET-13"
+      ],
+      "status": "FAIL",
+      "exitCode": 2,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 51.978,
+      "evidence": "e2e/cloude-mvp-e2e-final/smoke"
+    },
+    {
+      "scenario": "transfer",
+      "fetScope": [
+        "FET-04",
+        "FET-05",
+        "FET-06",
+        "FET-07",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 60.169,
+      "evidence": "e2e/cloude-mvp-e2e-final/transfer"
+    },
+    {
+      "scenario": "reads",
+      "fetScope": [
+        "FET-03",
+        "FET-08",
+        "FET-13"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 72.946,
+      "evidence": "e2e/cloude-mvp-e2e-final/reads"
+    },
+    {
+      "scenario": "roles",
+      "fetScope": [
+        "FET-12",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 75.24,
+      "evidence": "e2e/cloude-mvp-e2e-final/roles"
+    },
+    {
+      "scenario": "audit",
+      "fetScope": [
+        "FET-11",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 53.409,
+      "evidence": "e2e/cloude-mvp-e2e-final/audit"
+    },
+    {
+      "scenario": "contract",
+      "fetScope": [
+        "FET-15 API contract subset"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 45.072,
+      "evidence": "e2e/cloude-mvp-e2e-final/contract"
+    },
+    {
+      "scenario": "auth",
+      "fetScope": [
+        "FET-01",
+        "FET-02",
+        "FET-04",
+        "FET-13",
+        "FET-14"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 43.298,
+      "evidence": "e2e/cloude-mvp-e2e-final/auth"
+    },
+    {
+      "scenario": "responsive",
+      "fetScope": [
+        "FET-14"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 72.748,
+      "evidence": "e2e/cloude-mvp-e2e-final/responsive"
+    },
+    {
+      "scenario": "cutover",
+      "fetScope": [
+        "FET-03",
+        "FET-08",
+        "FET-09"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 91.088,
+      "evidence": "e2e/cloude-mvp-e2e-final/cutover"
+    },
+    {
+      "scenario": "limits",
+      "fetScope": [
+        "FET-09",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 100.886,
+      "evidence": "e2e/cloude-mvp-e2e-final/limits"
+    },
+    {
+      "scenario": "fraud-boundary",
+      "fetScope": [
+        "FET-04",
+        "FET-10"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 49.795,
+      "evidence": "e2e/cloude-mvp-e2e-final/fraud-boundary"
+    },
+    {
+      "scenario": "fraud-review",
+      "fetScope": [
+        "FET-10",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 56.909,
+      "evidence": "e2e/cloude-mvp-e2e-final/fraud-review"
+    },
+    {
+      "scenario": "audit-denials",
+      "fetScope": [
+        "FET-11",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 48.919,
+      "evidence": "e2e/cloude-mvp-e2e-final/audit-denials"
+    },
+    {
+      "scenario": "notifications",
+      "fetScope": [
+        "FET-04"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 74.268,
+      "evidence": "e2e/cloude-mvp-e2e-final/notifications"
+    },
+    {
+      "scenario": "lockout",
+      "fetScope": [
+        "FET-02",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 42.166,
+      "evidence": "e2e/cloude-mvp-e2e-final/lockout"
+    },
+    {
+      "scenario": "admin-denials",
+      "fetScope": [
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 40.773,
+      "evidence": "e2e/cloude-mvp-e2e-final/admin-denials"
+    },
+    {
+      "scenario": "smoke",
+      "fetScope": [
+        "FET-01",
+        "FET-03",
+        "FET-04",
+        "FET-08",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "3b3a82b00f823f9c2ccf1ae10adaa0470a36492c",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 50.63,
+      "evidence": "e2e/cloude-mvp-e2e-retry/smoke"
+    },
+    {
+      "scenario": "reads",
+      "fetScope": [
+        "FET-03",
+        "FET-08",
+        "FET-13"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "3b3a82b00f823f9c2ccf1ae10adaa0470a36492c",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 73.965,
+      "evidence": "e2e/cloude-mvp-e2e-retry/reads"
+    },
+    {
+      "scenario": "responsive",
+      "fetScope": [
+        "FET-14"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "3b3a82b00f823f9c2ccf1ae10adaa0470a36492c",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 53.811,
+      "evidence": "e2e/cloude-mvp-e2e-retry/responsive"
+    },
+    {
+      "scenario": "notifications",
+      "fetScope": [
+        "FET-04"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "3b3a82b00f823f9c2ccf1ae10adaa0470a36492c",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 65.991,
+      "evidence": "e2e/cloude-mvp-e2e-retry/notifications"
+    },
+    {
+      "scenario": "auth",
+      "fetScope": [
+        "FET-01",
+        "FET-02",
+        "FET-04",
+        "FET-13",
+        "FET-14"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "cleanupExitCode": 0,
+      "sourceSha": "3b3a82b00f823f9c2ccf1ae10adaa0470a36492c",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 48.12,
+      "evidence": "e2e/cloude-mvp-e2e-retry/auth"
+    },
+    {
+      "scenario": "auth",
+      "fetScope": [
+        "FET-01",
+        "FET-02",
+        "FET-04",
+        "FET-13",
+        "FET-14"
+      ],
+      "status": "FAIL",
+      "exitCode": 1,
+      "cleanupExitCode": 0,
+      "sourceSha": "992538cd45db03eda1883c81b02d218d27e4458f",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 40.411,
+      "evidence": "e2e/cloude-mvp-e2e-auth-final/auth"
+    },
+    {
+      "scenario": "auth",
+      "fetScope": [
+        "FET-01",
+        "FET-02",
+        "FET-04",
+        "FET-13",
+        "FET-14"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "cleanupExitCode": 0,
+      "sourceSha": "43479275f19f41c234e8601ae00bf82bd8e35f6a",
+      "jarSha256": "82277184c359ddd6242569dc6b951bc7e18134d4c3188c8e0810770d6cf21a6f",
+      "elapsedSeconds": 242.47,
+      "evidence": "e2e/cloude-mvp-e2e-auth-final-02/auth"
+    }
+  ]
+}

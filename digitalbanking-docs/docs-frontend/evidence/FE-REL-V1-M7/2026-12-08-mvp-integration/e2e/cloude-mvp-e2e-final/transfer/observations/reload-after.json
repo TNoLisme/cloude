@@ -1,0 +1,96 @@
+{
+  "audit": [
+    {
+      "action": "TRANSFER_CREATED",
+      "outcome": "SUCCESS",
+      "correlationId": "5a22e0b8-afd0-4df4-9acc-aa053c528ab6"
+    },
+    {
+      "action": "TRANSFER_COMPLETED",
+      "outcome": "SUCCESS",
+      "correlationId": "5a22e0b8-afd0-4df4-9acc-aa053c528ab6"
+    }
+  ],
+  "flyway": 39,
+  "ledger": [
+    {
+      "type": "DEBIT",
+      "amount": "1000.01",
+      "currency": "VND",
+      "sequence": 1,
+      "accountId": "1",
+      "balanceAfter": "39996999.98",
+      "correlationId": "5a22e0b8-afd0-4df4-9acc-aa053c528ab6"
+    },
+    {
+      "type": "CREDIT",
+      "amount": "1000.01",
+      "currency": "VND",
+      "sequence": 2,
+      "accountId": "2",
+      "balanceAfter": "10003000.02",
+      "correlationId": "5a22e0b8-afd0-4df4-9acc-aa053c528ab6"
+    }
+  ],
+  "outbox": [
+    {
+      "status": "SENT",
+      "channel": "SMS",
+      "outcome": "COMPLETED",
+      "reference": "TXN91877166DLR5SDOAD5ES",
+      "accountMasked": "**** **** 0012",
+      "correlationId": "5a22e0b8-afd0-4df4-9acc-aa053c528ab6"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "1",
+      "last4": "0011",
+      "ledger": "39996999.98",
+      "status": "ACTIVE",
+      "currency": "VND",
+      "available": "39996999.98"
+    },
+    {
+      "id": "2",
+      "last4": "0012",
+      "ledger": "10003000.02",
+      "status": "ACTIVE",
+      "currency": "VND",
+      "available": "10003000.02"
+    }
+  ],
+  "movement": {
+    "amount": "1000.01",
+    "currency": "VND",
+    "sourceAccountId": "1",
+    "destinationAccountId": "2"
+  },
+  "transfer": {
+    "id": "3",
+    "amount": "1000.01",
+    "status": "COMPLETED",
+    "currency": "VND",
+    "reference": "TXN91877166DLR5SDOAD5ES",
+    "completedAt": "2026-12-08T15:51:47.341944+00:00",
+    "correlationId": "5a22e0b8-afd0-4df4-9acc-aa053c528ab6"
+  },
+  "capturedAt": "2026-12-08T15:51:55.457029+00:00",
+  "idempotency": {
+    "status": "COMPLETED",
+    "responseStatus": 201
+  },
+  "reservation": {
+    "state": "SETTLED",
+    "amount": "1000.01",
+    "effectCount": 1
+  },
+  "usageEffects": [
+    {
+      "count": 1,
+      "scope": "CUSTOMER",
+      "amount": "1000.01"
+    }
+  ],
+  "pairTransferCount": 3
+}

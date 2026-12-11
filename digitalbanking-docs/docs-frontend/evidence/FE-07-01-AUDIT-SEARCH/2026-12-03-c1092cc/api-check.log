@@ -1,0 +1,6 @@
+✨ openapi-typescript 7.6.1
+🚀 ../digitalbanking-docs/openapi/digital-banking-v1.yaml → src/shared/api/generated/openapi.check.d.ts [490.2ms]
+OpenAPI v1 generated types match the contract.
+✨ openapi-typescript 7.6.1
+🚀 ../digitalbanking-docs/openapi/digital-banking-v2.yaml → src/shared/api/generated/v2/openapi.check.d.ts [292.5ms]
+OpenAPI v2 generated types match the contract.

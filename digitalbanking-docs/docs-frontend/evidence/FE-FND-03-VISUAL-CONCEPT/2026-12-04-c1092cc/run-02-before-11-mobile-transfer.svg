@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1148" viewBox="0 0 390 1148" role="img" aria-label="Mobile — chuyển tiền"><title>Mobile — chuyển tiền — đề xuất chưa duyệt</title><rect x="0" y="0" width="390" height="48" rx="0" fill="#E5EBF2"/>
+<text x="20" y="24.560000000000002" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#173B5E" text-anchor="start">11 / CHUYỂN TIỀN · CONCEPT 01</text>
+<rect x="0" y="48" width="390" height="1100" rx="0" fill="#F5F7FB"/>
+<rect x="0" y="48" width="390" height="76" rx="0" fill="#FFFFFF"/>
+<rect x="20" y="67" width="34" height="34" rx="9" fill="#173B5E"/>
+<text x="37" y="86.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">DB</text>
+<text x="66" y="82.08" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#173B5E" text-anchor="start">Digital Banking</text>
+<text x="66" y="101.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#53667E" text-anchor="start">Nguyễn Văn A</text>
+<polyline points="349,80 367,80" fill="none" stroke="#173B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="349,86 367,86" fill="none" stroke="#173B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="349,92 367,92" fill="none" stroke="#173B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="174.76" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#173B5E" text-anchor="start">Chuyển tiền</text>
+<text x="20" y="204.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#53667E" text-anchor="start">1. Thông tin  /  2. Xem lại  /  3. Kết quả</text>
+<rect x="16" y="240" width="358" height="757" rx="16" fill="#FFFFFF" stroke="#DCE5EE"/>
+<text x="36" y="282.6" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#173B5E" text-anchor="start">Thông tin chuyển tiền</text>
+<text x="36" y="331.32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#223449" text-anchor="start">Tài khoản nguồn</text>
+<rect x="36" y="345" width="318" height="50" rx="9" fill="#FFFFFF" stroke="#8294A8"/>
+<text x="52" y="374.08" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#223449" text-anchor="start">Thanh toán · •••• 4821</text>
+<polyline points="322.5,366.75 327,371.25 331.5,366.75" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="441.32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#223449" text-anchor="start">Số tài khoản nhận</text>
+<rect x="36" y="455" width="318" height="50" rx="9" fill="#FFFFFF" stroke="#8294A8"/>
+<text x="52" y="484.08" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#223449" text-anchor="start">000000000012</text>
+<polyline points="39.75,526 43.5,529.75 51,521.5" fill="none" stroke="#237A52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="528.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#237A52" text-anchor="start">Nguyễn Thị B · Đã xác minh</text>
+<text x="36" y="578.32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#223449" text-anchor="start">Số tiền (VND)</text>
+<rect x="36" y="592" width="318" height="50" rx="9" fill="#FFFFFF" stroke="#8294A8"/>
+<text x="52" y="621.08" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#223449" text-anchor="start">1250000</text>
+<text x="36" y="695.32" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#223449" text-anchor="start">Nội dung</text>
+<rect x="36" y="710" width="318" height="88" rx="9" fill="#FFFFFF" stroke="#8294A8"/>
+<text x="52" y="744.08" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="400" fill="#223449" text-anchor="start">Chuyển tiền tháng 12</text>
+<text x="36" y="845.44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#53667E" text-anchor="start">Sẵn sàng. Xem lại trước khi gửi.</text>
+<rect x="36" y="888" width="318" height="48" rx="10" fill="#2868B2"/>
+<text x="195" y="915.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Tiếp tục</text>
+<rect x="0" y="1060" width="390" height="88" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="1060" x2="390" y2="1060" stroke="#DCE5EE" stroke-width="1"/>
+<polyline points="39.75,1083.0833333333333 48,1075.75 56.25,1083.0833333333333" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="41.583333333333336,1082.1666666666667 41.583333333333336,1092.25 54.41666666666667,1092.25 54.41666666666667,1082.1666666666667" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="46.166666666666664,1092.25 46.166666666666664,1086.75 49.833333333333336,1086.75 49.833333333333336,1092.25" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="1115.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#53667E" text-anchor="middle">Trang chủ</text>
+<polyline points="138.66666666666666,1080.3333333333333 153.33333333333334,1080.3333333333333 149.66666666666666,1076.6666666666667" fill="none" stroke="#2868B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="153.33333333333334,1087.6666666666667 138.66666666666666,1087.6666666666667 142.33333333333334,1091.3333333333333" fill="none" stroke="#2868B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="146" y="1115.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#2868B2" text-anchor="middle">Chuyển tiền</text>
+<circle cx="244" cy="1084" r="8.25" fill="none" stroke="#53667E" stroke-width="1.8"/>
+<polyline points="244,1078.5 244,1084 247.66666666666666,1085.8333333333333" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="244" y="1115.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#53667E" text-anchor="middle">Lịch sử</text>
+<circle cx="342" cy="1080.3333333333333" r="3.6666666666666665" fill="none" stroke="#53667E" stroke-width="1.8"/>
+<polyline points="334.6666666666667,1093.1666666666667 334.6666666666667,1091.3333333333333 337.4166666666667,1087.6666666666667 346.5833333333333,1087.6666666666667 349.3333333333333,1091.3333333333333 349.3333333333333,1093.1666666666667" fill="none" stroke="#53667E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="342" y="1115.56" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#53667E" text-anchor="middle">Hồ sơ</text></svg>

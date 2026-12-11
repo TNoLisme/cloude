@@ -1,0 +1,132 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ × src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > revokes the shared session from a stale tab and clears both tabs without sending tokens in signals 48ms
+   → expected false to be true // Object.is equality
+ × src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > waits for a peer bootstrap before refreshing CSRF and sending logout 11ms
+   → expected [ { …(2) }, { …(2) }, { …(2) } ] to have a length of 2 but got 3
+ × src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > does not publish refreshed authentication or revoke another actor's session 2ms
+   → expected true to be false // Object.is equality
+ × src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 401 or invalid metadata 3ms
+   → expected true to be false // Object.is equality
+ × src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 503 or invalid metadata 2ms
+   → expected true to be false // Object.is equality
+ × src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 500 or invalid metadata 3ms
+   → expected true to be false // Object.is equality
+ × src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 202 or invalid metadata 2ms
+   → expected true to be false // Object.is equality
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > never reports revocation or automatically retries logout after HTTP 403 7ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > never reports revocation or automatically retries logout after HTTP 503 2ms
+ ✓ src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > uses an exclusive, credential-free browser lock and releases it after an error 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > revokes the shared session from a stale tab and clears both tabs without sending tokens in signals
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/shared/auth/multitab-logout.test.ts:168:38
+    166|       );
+    167|       const result = await env.tabs[0].logout();
+    168|       expect(result.serverConfirmed).toBe(true);
+       |                                      ^
+    169|       expect(env.active).toBe(false);
+    170|       expect(env.tabs.every((tab) => tab.getSnapshot().auth === null))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > waits for a peer bootstrap before refreshing CSRF and sending logout
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) } ] to have a length of 2 but got 3
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ src/shared/auth/multitab-logout.test.ts:195:25
+    193|       const logout = env.tabs[0].logout();
+    194|       expect(env.tabs[0].getSnapshot().auth).toBeNull();
+    195|       expect(env.calls).toHaveLength(2);
+       |                         ^
+    196|       pending.release();
+    197|       await bootstrap;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > does not publish refreshed authentication or revoke another actor's session
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/shared/auth/multitab-logout.test.ts:213:60
+    211|       env.tabs[0].subscribe(() => states.push(env.tabs[0].getSnapshot(…
+    212|       env.setUser("9999");
+    213|       expect((await env.tabs[0].logout()).serverConfirmed).toBe(false);
+       |                                                            ^
+    214|       expect(env.calls.some((call) => call.path.endsWith("/auth/logout…
+    215|         false,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 401 or invalid metadata
+ FAIL  src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 503 or invalid metadata
+ FAIL  src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 500 or invalid metadata
+ FAIL  src/shared/auth/multitab-logout.test.ts > v1 cross-tab logout with server-side CSRF rotation > fails closed when logout preflight returns 202 or invalid metadata
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/shared/auth/multitab-logout.test.ts:231:62
+    229|         await env.tabs[0].bootstrap();
+    230|         env.failRefresh(status);
+    231|         expect((await env.tabs[0].logout()).serverConfirmed).toBe(fals…
+       |                                                              ^
+    232|         expect(env.tabs[0].getSnapshot().auth).toBeNull();
+    233|         expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+AbortError: Session context changed
+ ❯ new DOMException node:internal/per_context/domexception:53:5
+ ❯ assertCurrent src/shared/auth/session.ts:96:13
+     94|   const assertCurrent = (started: number) => {
+     95|     if (disposed || started !== generation)
+     96|       throw new DOMException("Session context changed", "AbortError");
+       |             ^
+     97|   };
+     98|   function accept(response: ApiResponse<unknown>) {
+ ❯ Object.logout src/shared/auth/session.ts:240:7
+ ❯ processTicksAndRejections node:internal/process/task_queues:105:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 20, INDEX_SIZE_ERR: 1, DOMSTRING_SIZE_ERR: 2, HIERARCHY_REQUEST_ERR: 3, WRONG_DOCUMENT_ERR: 4, INVALID_CHARACTER_ERR: 5, NO_DATA_ALLOWED_ERR: 6, NO_MODIFICATION_ALLOWED_ERR: 7, NOT_FOUND_ERR: 8, NOT_SUPPORTED_ERR: 9, INUSE_ATTRIBUTE_ERR: 10, INVALID_STATE_ERR: 11, SYNTAX_ERR: 12, INVALID_MODIFICATION_ERR: 13, NAMESPACE_ERR: 14, INVALID_ACCESS_ERR: 15, VALIDATION_ERR: 16, TYPE_MISMATCH_ERR: 17, SECURITY_ERR: 18, NETWORK_ERR: 19, ABORT_ERR: 20, URL_MISMATCH_ERR: 21, QUOTA_EXCEEDED_ERR: 22, TIMEOUT_ERR: 23, INVALID_NODE_TYPE_ERR: 24, DATA_CLONE_ERR: 25 }
+This error originated in "src/shared/auth/multitab-logout.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 3 passed (10)
+     Errors  1 error
+   Start at  00:14:06
+   Duration  2.07s (transform 152ms, setup 0ms, collect 681ms, tests 82ms, environment 0ms, prepare 208ms)
+

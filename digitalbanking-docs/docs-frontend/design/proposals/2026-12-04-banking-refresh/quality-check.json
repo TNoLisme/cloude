@@ -1,0 +1,134 @@
+{
+  "checkedAt": "2026-12-04T18:22:09.255Z",
+  "status": "Static concept checks only, not Figma, application, browser or accessibility acceptance",
+  "screens": 12,
+  "svgFiles": 12,
+  "pngFiles": 12,
+  "contrast": [
+    {
+      "role": "Body",
+      "foreground": "#223449",
+      "background": "#FFFFFF",
+      "ratio": 12.69,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "role": "Secondary on background",
+      "foreground": "#53667E",
+      "background": "#F5F7FB",
+      "ratio": 5.49,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "role": "Secondary on panel",
+      "foreground": "#53667E",
+      "background": "#FFFFFF",
+      "ratio": 5.88,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "role": "Primary button",
+      "foreground": "#FFFFFF",
+      "background": "#2868B2",
+      "ratio": 5.66,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "role": "Selected navigation",
+      "foreground": "#2868B2",
+      "background": "#EAF2FC",
+      "ratio": 5.01,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "role": "Account card",
+      "foreground": "#FFFFFF",
+      "background": "#173B5E",
+      "ratio": 11.52,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "role": "Success badge",
+      "foreground": "#237A52",
+      "background": "#EDF7F1",
+      "ratio": 4.82,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "role": "Warning text",
+      "foreground": "#8A520A",
+      "background": "#FFFFFF",
+      "ratio": 6.38,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "role": "Input border",
+      "foreground": "#8294A8",
+      "background": "#FFFFFF",
+      "ratio": 3.11,
+      "minimum": 3,
+      "pass": true
+    }
+  ],
+  "missing": [],
+  "missingLinks": [],
+  "geometryIssues": [],
+  "files": [
+    {
+      "file": "assets/01-login.svg",
+      "sha256": "217bea40f84bbf3d19e4d224d778f5cb9a3e8407f73260b71e0b934b5787ac8c"
+    },
+    {
+      "file": "assets/02-home.svg",
+      "sha256": "f9109fac0fe2a4e3d8f377423a28b7e0b554ae9bfb750a322ee00c55bb4f2a91"
+    },
+    {
+      "file": "assets/03-transfer.svg",
+      "sha256": "5747d328ef7d49ccc8cd381db551ec75593825c689f0e07c99ba18675d97554a"
+    },
+    {
+      "file": "assets/04-review.svg",
+      "sha256": "4ae25cf3ec0c0385fcd7d00948e8b8cd9ce49b0d39cc9219851ea5b10fa29330"
+    },
+    {
+      "file": "assets/05-receipt.svg",
+      "sha256": "a6c63df0bc17adbfe99efa54a6f27b59d1191e7c5ae2facdc64cda2a9d994f7b"
+    },
+    {
+      "file": "assets/06-history.svg",
+      "sha256": "cea8383eaf828ac365ebe690bab6e10c0650e9337dace530ce753cf37853c12d"
+    },
+    {
+      "file": "assets/07-audit.svg",
+      "sha256": "c0b59fcac814d667c5a0e42b801169d8d76bdaa4ff529fe5b0427b484631a477"
+    },
+    {
+      "file": "assets/08-security.svg",
+      "sha256": "efc9d3be8d99c9810a512cb862848e409cb4437a78c1e70a7f22c52454641d93"
+    },
+    {
+      "file": "assets/09-unknown.svg",
+      "sha256": "6547f492f46eed6ec0d6ec0264386d32ef2f190ccfe068e194616b784e368ec1"
+    },
+    {
+      "file": "assets/10-mobile-home.svg",
+      "sha256": "8d3f3ddd0d925fc2dcf26c2ea234787d284bf73fee75d2c82dc19708aa4d7133"
+    },
+    {
+      "file": "assets/11-mobile-transfer.svg",
+      "sha256": "dd7eda62f8ebed05b1bd524827afebca2be05943f8de0428b6e85cf3fe09efaf"
+    },
+    {
+      "file": "assets/12-transfer-challenge.svg",
+      "sha256": "a940bef0537eece3e4377e02ef4d4e8f15509b349b4131aa876ec8172c648345"
+    }
+  ]
+}

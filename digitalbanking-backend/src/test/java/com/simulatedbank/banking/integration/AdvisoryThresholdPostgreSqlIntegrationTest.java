@@ -63,32 +63,46 @@ class AdvisoryThresholdPostgreSqlIntegrationTest {
         db = new JdbcTemplate(new DriverManagerDataSource(POSTGRES.getJdbcUrl(),
                 POSTGRES.getUsername(), POSTGRES.getPassword()));
         CanonicalMigrationAssertions.assertCurrent(flyway);
-        // The container is shared by all methods, and the versioning test writes a second row.
-        // Restore the canonical seeded state so each method starts from the same evidence.
+        // The container is shared by all methods, and the versioning test writes a third row.
+        // Restore the canonical seeded state (V34 v1 retired at 2026-12-08, V40 v2 active 0.700/0.900).
         db.update("DELETE FROM banking.advisory_config"
-                + " WHERE config_code = 'SYSTEM_ONE_NOUL' AND version <> 1");
-        db.update("UPDATE banking.advisory_config SET enabled = true, effective_to = NULL"
+                + " WHERE config_code = 'SYSTEM_ONE_NOUL' AND version NOT IN (1, 2)");
+        db.update("UPDATE banking.advisory_config SET enabled = true, effective_to = TIMESTAMPTZ '2026-12-08 00:00:00+00'"
                 + " WHERE config_code = 'SYSTEM_ONE_NOUL' AND version = 1");
+        db.update("UPDATE banking.advisory_config SET enabled = true, effective_to = NULL"
+                + " WHERE config_code = 'SYSTEM_ONE_NOUL' AND version = 2");
     }
 
     @Test
     void migrationSeedsOneActiveThreshold() {
         var rows = db.queryForList(
-                "SELECT version, score_threshold, enabled, effective_to FROM banking.advisory_config"
-                        + " WHERE config_code = 'SYSTEM_ONE_NOUL'");
-        assertThat(rows).hasSize(1);
+                "SELECT version, score_threshold, red_score_threshold, enabled, effective_to FROM banking.advisory_config"
+                        + " WHERE config_code = 'SYSTEM_ONE_NOUL' ORDER BY version ASC");
+        assertThat(rows).hasSize(2);
         assertThat(rows.get(0).get("version")).isEqualTo(1);
         assertThat(((java.math.BigDecimal) rows.get(0).get("score_threshold")))
                 .isEqualByComparingTo("0.400");
-        assertThat(rows.get(0).get("enabled")).isEqualTo(true);
-        assertThat(rows.get(0).get("effective_to")).isNull();
+        assertThat(rows.get(0).get("effective_to")).isNotNull();
+
+        assertThat(rows.get(1).get("version")).isEqualTo(2);
+        assertThat(((java.math.BigDecimal) rows.get(1).get("score_threshold")))
+                .isEqualByComparingTo("0.700");
+        assertThat(((java.math.BigDecimal) rows.get(1).get("red_score_threshold")))
+                .isEqualByComparingTo("0.900");
+        assertThat(rows.get(1).get("enabled")).isEqualTo(true);
+        assertThat(rows.get(1).get("effective_to")).isNull();
     }
 
     @Test
     void readsTheSeededThresholdThroughTheContract() {
         var threshold = thresholds.activeThreshold("SYSTEM_ONE_NOUL", Instant.now());
         assertThat(threshold).isPresent();
-        assertThat(threshold.getAsDouble()).isEqualTo(0.4);
+        assertThat(threshold.getAsDouble()).isEqualTo(0.7);
+        var dual = thresholds.activeDualClassifierConfig("SYSTEM_ONE_NOUL", Instant.now());
+        assertThat(dual).isPresent();
+        assertThat(dual.get().version()).isEqualTo(2);
+        assertThat(dual.get().yellowThreshold()).isEqualTo(0.7);
+        assertThat(dual.get().redThreshold()).isEqualTo(0.9);
     }
 
     @Test
@@ -96,43 +110,53 @@ class AdvisoryThresholdPostgreSqlIntegrationTest {
         assertThat(thresholds.activeThreshold("NO_SUCH_CODE", Instant.now())).isEmpty();
         assertThat(thresholds.activeThreshold(null, Instant.now())).isEmpty();
         assertThat(thresholds.activeThreshold("SYSTEM_ONE_NOUL", null)).isEmpty();
+        assertThat(thresholds.activeDualClassifierConfig("NO_SUCH_CODE", Instant.now())).isEmpty();
+        assertThat(thresholds.activeDualClassifierConfig("SYSTEM_ONE_NOUL", null)).isEmpty();
     }
 
     @Test
     void aRetiredVersionIsIgnoredAndTheNewVersionWins() {
         var now = Instant.now();
         var actor = db.queryForObject(
-                "SELECT created_by FROM banking.advisory_config WHERE config_code = 'SYSTEM_ONE_NOUL'",
+                "SELECT created_by FROM banking.advisory_config WHERE config_code = 'SYSTEM_ONE_NOUL' AND version = 2",
                 Long.class);
         // Superseding a version closes its interval; `enabled` is a separate kill switch, so leaving
         // it true keeps the historical value readable.
         db.update("UPDATE banking.advisory_config SET effective_to = ?"
-                + " WHERE config_code = 'SYSTEM_ONE_NOUL' AND version = 1", java.sql.Timestamp.from(now));
+                + " WHERE config_code = 'SYSTEM_ONE_NOUL' AND version = 2", java.sql.Timestamp.from(now));
         db.update("INSERT INTO banking.advisory_config"
-                        + " (config_code, version, score_threshold, effective_from, created_by)"
-                        + " VALUES ('SYSTEM_ONE_NOUL', 2, 0.250, ?, ?)",
+                        + " (config_code, version, score_threshold, red_score_threshold, effective_from, created_by)"
+                        + " VALUES ('SYSTEM_ONE_NOUL', 3, 0.250, 0.850, ?, ?)",
                 java.sql.Timestamp.from(now), actor);
 
-        var current = thresholds.activeThreshold("SYSTEM_ONE_NOUL", now.plus(Duration.ofMinutes(1)));
+        var current = thresholds.activeDualClassifierConfig("SYSTEM_ONE_NOUL", now.plus(Duration.ofMinutes(1)));
         assertThat(current).isPresent();
-        assertThat(current.getAsDouble()).isEqualTo(0.25);
+        assertThat(current.get().yellowThreshold()).isEqualTo(0.25);
+        assertThat(current.get().redThreshold()).isEqualTo(0.85);
         // The historical value is still readable at its own point in time.
-        var historical = thresholds.activeThreshold("SYSTEM_ONE_NOUL", now.minus(Duration.ofMinutes(1)));
+        var historical = thresholds.activeDualClassifierConfig("SYSTEM_ONE_NOUL", now.minus(Duration.ofMinutes(1)));
         assertThat(historical).isPresent();
-        assertThat(historical.getAsDouble()).isEqualTo(0.4);
+        assertThat(historical.get().yellowThreshold()).isEqualTo(0.7);
+        assertThat(historical.get().redThreshold()).isEqualTo(0.9);
     }
 
-    /** A second open-ended enabled version would make the lookup ambiguous, so the DB rejects it. */
+    /** A second open-ended enabled version or invalid red<=yellow threshold is rejected by PostgreSQL. */
     @Test
     void theDatabaseRejectsTwoOpenEndedEnabledVersions() {
         var actor = db.queryForObject(
-                "SELECT created_by FROM banking.advisory_config WHERE config_code = 'SYSTEM_ONE_NOUL'",
+                "SELECT created_by FROM banking.advisory_config WHERE config_code = 'SYSTEM_ONE_NOUL' AND version = 2",
                 Long.class);
 
         org.assertj.core.api.Assertions.assertThatThrownBy(() -> db.update(
                         "INSERT INTO banking.advisory_config"
-                                + " (config_code, version, score_threshold, effective_from, created_by)"
-                                + " VALUES ('SYSTEM_ONE_NOUL', 9, 0.100, now(), ?)", actor))
+                                + " (config_code, version, score_threshold, red_score_threshold, effective_from, created_by)"
+                                + " VALUES ('SYSTEM_ONE_NOUL', 9, 0.100, 0.500, now(), ?)", actor))
                 .hasMessageContaining("uq_advisory_config_active");
+
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> db.update(
+                        "INSERT INTO banking.advisory_config"
+                                + " (config_code, version, score_threshold, red_score_threshold, enabled, effective_from, created_by)"
+                                + " VALUES ('SYSTEM_ONE_NOUL', 10, 0.800, 0.800, false, now(), ?)", actor))
+                .hasMessageContaining("ck_advisory_dual_threshold_range");
     }
 }

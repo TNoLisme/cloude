@@ -1,0 +1,797 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx (8 tests | 1 failed) 67767ms
+   ✓ integrated M5 form: validation/review  11310ms
+   ✓ integrated M5 form: submit/receipt  7806ms
+   ✓ integrated M5 form: submit/receipt-completed  10057ms
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  1309ms
+   ✓ opens approved M3 history and limits screens through v1 reads  3677ms
+   × reads masked v1 accounts, opens account overview, and reads profile 20697ms
+     → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ does not show another account when v1 rejects a direct URL 229ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  12679ms
+ ✓ src/mocks/CustomerPreview.test.tsx (9 tests) 45443ms
+   ✓ shows customer account, detail and masked profile through the v2 mock  5250ms
+   ✓ shows explicit forbidden and missing fixture outcomes  8217ms
+   ✓ shows an empty list and service error without stale account data  965ms
+   ✓ supports a direct detail URL and renders the fixture ownership denial  458ms
+   ✓ loads customer data under StrictMode effect replay  559ms
+   ✓ opens customer history and a masked transaction detail without transfer actions  19474ms
+   ✓ keeps a contract status filter and shows a safe missing detail  583ms
+   ✓ filters by owned account, direction, money and an exclusive time range  8418ms
+   ✓ shows customer limits, nullable empty state and service error from the mock  1504ms
+stderr | src/features/audit/v1/AuditSearch.test.tsx > applies all filters only on submit, resets page/size and exports the applied snapshot
+Error: Not implemented: window.getComputedStyle(elt, pseudoElt)
+    at module.exports (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\jsdom@26.1.0\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at window.getComputedStyle (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\jsdom@26.1.0\node_modules\jsdom\lib\jsdom\browser\Window.js:895:7)
+    at measureScrollbarSize (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\getScrollBarSize.js:35:32)
+    at getTargetScrollBarSize (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\getScrollBarSize.js:83:10)
+    at C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\@rc-component+portal@1.1.2__8aa033335f6bdcfb032385b1cecccec1\node_modules\@rc-component\portal\lib\useScrollLocker.js:27:72
+    at C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\hooks\useLayoutEffect.js:18:12
+    at Object.react-stack-bottom-frame (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:23949:20)
+    at runWithFiberInDEV (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:1522:13)
+    at commitHookEffectListMount (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:11905:29)
+    at commitHookPassiveMountEffects (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:12028:11) undefined
+
+ ❯ src/features/audit/v1/AuditSearch.test.tsx (19 tests | 1 failed) 65728ms
+   ✓ applies all filters only on submit, resets page/size and exports the applied snapshot  14527ms
+   ✓ blocks invalid Actor user ID before requesting  10872ms
+   ✓ blocks invalid Reference before requesting  9681ms
+   ✓ blocks invalid Từ (UTC, bao gồm) before requesting  7845ms
+   ✓ renders only allowed detail metadata including chain fields 175ms
+   ✓ handles detail HTTP 403 with safe feedback  932ms
+   ✓ handles detail HTTP 404 with safe feedback  947ms
+   ✓ handles detail HTTP 503 with safe feedback  825ms
+   ✓ shows empty results and hides export for operations  2087ms
+   ✓ rejects invalid wire filter {"actorUserId":"90071992547409930x"} 3ms
+   ✓ rejects invalid wire filter {"action":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"} 1ms
+   ✓ rejects invalid wire filter {"correlationId":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"} 0ms
+   ✓ rejects invalid wire filter {"entityType":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"} 0ms
+   ✓ rejects invalid wire filter {"entityId":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"} 1ms
+   ✓ rejects invalid wire filter {"from":"invalid"} 1ms
+   ✓ removes previous results after a forbidden search and does not retry automatically  8957ms
+   ✓ rejects an invalid detail ID without requesting it  861ms
+   ✓ removes cached result navigation when opening a forbidden detail  5998ms
+   × restores applied audit filters from the URL on mount 2004ms
+     → Unable to find role="link" and name "#7001"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"banking-shell staff-workspace _shell_15b275 _staffV1_15b275"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#staff-main"[39m
+      [36m>[39m
+        [0mBỏ qua điều hướng[0m
+      [36m</a>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"_sidebar_15b275"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"brand"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-mark"[39m
+          [36m>[39m
+            [0mDB[0m
+          [36m</span>[39m
+          [36m<span>[39m
+            [36m<strong>[39m
+              [0mDigital Banking[0m
+            [36m</strong>[39m
+            [36m<small>[39m
+              [0mSIMULATOR[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Điều hướng staff"[39m
+          [33mclass[39m=[32m"_nav_15b275"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/staff/customers"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33maria-label[39m=[32m"team"[39m
+              [33mclass[39m=[32m"anticon anticon-team"[39m
+              [33mrole[39m=[32m"img"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mdata-icon[39m=[32m"team"[39m
+                [33mfill[39m=[32m"currentColor"[39m
+                [33mfocusable[39m=[32m"false"[39m
+                [33mheight[39m=[32m"1em"[39m
+                [33mviewBox[39m=[32m"64 64 896 896"[39m
+                [33mwidth[39m=[32m"1em"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M824.2 699.9a301.55 301.55 0 00-86.4-60.4C783.1 602.8 812 546.8 812 484c0-110.8-92.4-201.7-203.2-200-109.1 1.7-197 90.6-197 200 0 62.8 29 118.8 74.2 155.5a300.95 300.95 0 00-86.4 60.4C345 754.6 314 826.8 312 903.8a8 8 0 008 8.2h56c4.3 0 7.9-3.4 8-7.7 1.9-58 25.4-112.3 66.7-153.5A226.62 226.62 0 01612 684c60.9 0 118.2 23.7 161.3 66.8C814.5 792 838 846.3 840 904.3c.1 4.3 3.7 7.7 8 7.7h56a8 8 0 008-8.2c-2-77-33-149.2-87.8-203.9zM612 612c-34.2 0-66.4-13.3-90.5-37.5a126.86 126.86 0 01-37.5-91.8c.3-32.8 13.4-64.5 36.3-88 24-24.6 56.1-38.3 90.4-38.7 33.9-.3 66.8 12.9 91 36.6 24.8 24.3 38.4 56.8 38.4 91.4 0 34.2-13.3 66.3-37.5 90.5A127.3 127.3 0 01612 612zM361.5 510.4c-.9-8.7-1.4-17.5-1.4-26.4 0-15.9 1.5-31.4 4.3-46.5.7-3.6-1.2-7.3-4.5-8.8-13.6-6.1-26.1-14.5-36.9-25.1a127.54 127.54 0 01-38.7-95.4c.9-32.1 13.8-62.6 36.3-85.6 24.7-25.3 57.9-39.1 93.2-38.7 31.9.3 62.7 12.6 86 34.4 7.9 7.4 14.7 15.6 20.4 24.4 2 3.1 5.9 4.4 9.3 3.2 17.6-6.1 36.2-10.4 55.3-12.4 5.6-.6 8.8-6.6 6.3-11.6-32.5-64.3-98.9-108.7-175.7-109.9-110.9-1.7-203.3 89.2-203.3 199.9 0 62.8 28.9 118.8 74.2 155.5-31.8 14.7-61.1 35-86.5 60.4-54.8 54.7-85.8 126.9-87.8 204a8 8 0 008 8.2h56.1c4.3 0 7.9-3.4 8-7.7 1.9-58 25.4-112.3 66.7-153.5 29.4-29.4 65.4-49.8 104.7-59.7 3.9-1 6.5-4.7 6-8.7z"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+            [0mKhách hàng / tài khoản[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/staff/transactions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33maria-label[39m=[32m"search"[39m
+              [33mclass[39m=[32m"anticon anticon-search"[39m
+              [33mrole[39m=[32m"img"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mdata-icon[39m=[32m"search"[39m
+                [33mfill[39m=[32m"currentColor"[39m
+                [33mfocusable[39m=[32m"false"[39m
+                [33mheight[39m=[32m"1em"[39m
+                [33mviewBox[39m=[32m"64 64 896 896"[39m
+                [33mwidth[39m=[32m"1em"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0011.6 0l43.6-43.5a8.2 8.2 0 000-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+            [0mTra cứu giao dịch[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/staff/risk"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33maria-label[39m=[32m"safety"[39m
+              [33mclass[39m=[32m"anticon anticon-safety"[39m
+              [33mrole[39m=[32m"img"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mdata-icon[39m=[32m"safety"[39m
+                [33mfill[39m=[32m"currentColor"[39m
+                [33mfocusable[39m=[32m"false"[39m
+                [33mheight[39m=[32m"1em"[39m
+                [33mviewBox[39m=[32m"0 0 1024 1024"[39m
+                [33mwidth[39m=[32m"1em"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M512 64L128 192v384c0 212.1 171.9 384 384 384s384-171.9 384-384V192L512 64zm312 512c0 172.3-139.7 312-312 312S200 748.3 200 576V246l312-110 312 110v330z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M378.4 475.1a35.91 35.91 0 00-50.9 0 35.91 35.91 0 000 50.9l129.4 129.4 2.1 2.1a33.98 33.98 0 0048.1 0L730.6 434a33.98 33.98 0 000-48.1l-2.8-2.8a33.98 33.98 0 00-48.1 0L483 579.7 378.4 475.1z"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+            [0mCờ rủi ro[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/staff/advisory"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33maria-label[39m=[32m"...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"banking-shell staff-workspace _shell_15b275 _staffV1_15b275"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#staff-main"[39m
+      [36m>[39m
+        [0mBỏ qua điều hướng[0m
+      [36m</a>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"_sidebar_15b275"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"brand"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-mark"[39m
+          [36m>[39m
+            [0mDB[0m
+          [36m</span>[39m
+          [36m<span>[39m
+            [36m<strong>[39m
+              [0mDigital Banking[0m
+            [36m</strong>[39m
+            [36m<small>[39m
+              [0mSIMULATOR[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Điều hướng staff"[39m
+          [33mclass[39m=[32m"_nav_15b275"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/staff/customers"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33maria-label[39m=[32m"team"[39m
+              [33mclass[39m=[32m"anticon anticon-team"[39m
+              [33mrole[39m=[32m"img"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mdata-icon[39m=[32m"team"[39m
+                [33mfill[39m=[32m"currentColor"[39m
+                [33mfocusable[39m=[32m"false"[39m
+                [33mheight[39m=[32m"1em"[39m
+                [33mviewBox[39m=[32m"64 64 896 896"[39m
+                [33mwidth[39m=[32m"1em"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M824.2 699.9a301.55 301.55 0 00-86.4-60.4C783.1 602.8 812 546.8 812 484c0-110.8-92.4-201.7-203.2-200-109.1 1.7-197 90.6-197 200 0 62.8 29 118.8 74.2 155.5a300.95 300.95 0 00-86.4 60.4C345 754.6 314 826.8 312 903.8a8 8 0 008 8.2h56c4.3 0 7.9-3.4 8-7.7 1.9-58 25.4-112.3 66.7-153.5A226.62 226.62 0 01612 684c60.9 0 118.2 23.7 161.3 66.8C814.5 792 838 846.3 840 904.3c.1 4.3 3.7 7.7 8 7.7h56a8 8 0 008-8.2c-2-77-33-149.2-87.8-203.9zM612 612c-34.2 0-66.4-13.3-90.5-37.5a126.86 126.86 0 01-37.5-91.8c.3-32.8 13.4-64.5 36.3-88 24-24.6 56.1-38.3 90.4-38.7 33.9-.3 66.8 12.9 91 36.6 24.8 24.3 38.4 56.8 38.4 91.4 0 34.2-13.3 66.3-37.5 90.5A127.3 127.3 0 01612 612zM361.5 510.4c-.9-8.7-1.4-17.5-1.4-26.4 0-15.9 1.5-31.4 4.3-46.5.7-3.6-1.2-7.3-4.5-8.8-13.6-6.1-26.1-14.5-36.9-25.1a127.54 127.54 0 01-38.7-95.4c.9-32.1 13.8-62.6 36.3-85.6 24.7-25.3 57.9-39.1 93.2-38.7 31.9.3 62.7 12.6 86 34.4 7.9 7.4 14.7 15.6 20.4 24.4 2 3.1 5.9 4.4 9.3 3.2 17.6-6.1 36.2-10.4 55.3-12.4 5.6-.6 8.8-6.6 6.3-11.6-32.5-64.3-98.9-108.7-175.7-109.9-110.9-1.7-203.3 89.2-203.3 199.9 0 62.8 28.9 118.8 74.2 155.5-31.8 14.7-61.1 35-86.5 60.4-54.8 54.7-85.8 126.9-87.8 204a8 8 0 008 8.2h56.1c4.3 0 7.9-3.4 8-7.7 1.9-58 25.4-112.3 66.7-153.5 29.4-29.4 65.4-49.8 104.7-59.7 3.9-1 6.5-4.7 6-8.7z"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+            [0mKhách hàng / tài khoản[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/staff/transactions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33maria-label[39m=[32m"search"[39m
+              [33mclass[39m=[32m"anticon anticon-search"[39m
+              [33mrole[39m=[32m"img"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mdata-icon[39m=[32m"search"[39m
+                [33mfill[39m=[32m"currentColor"[39m
+                [33mfocusable[39m=[32m"false"[39m
+                [33mheight[39m=[32m"1em"[39m
+                [33mviewBox[39m=[32m"64 64 896 896"[39m
+                [33mwidth[39m=[32m"1em"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0011.6 0l43.6-43.5a8.2 8.2 0 000-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+            [0mTra cứu giao dịch[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/staff/risk"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33maria-label[39m=[32m"safety"[39m
+              [33mclass[39m=[32m"anticon anticon-safety"[39m
+              [33mrole[39m=[32m"img"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mdata-icon[39m=[32m"safety"[39m
+                [33mfill[39m=[32m"currentColor"[39m
+                [33mfocusable[39m=[32m"false"[39m
+                [33mheight[39m=[32m"1em"[39m
+                [33mviewBox[39m=[32m"0 0 1024 1024"[39m
+                [33mwidth[39m=[32m"1em"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M512 64L128 192v384c0 212.1 171.9 384 384 384s384-171.9 384-384V192L512 64zm312 512c0 172.3-139.7 312-312 312S200 748.3 200 576V246l312-110 312 110v330z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M378.4 475.1a35.91 35.91 0 00-50.9 0 35.91 35.91 0 000 50.9l129.4 129.4 2.1 2.1a33.98 33.98 0 0048.1 0L730.6 434a33.98 33.98 0 000-48.1l-2.8-2.8a33.98 33.98 0 00-48.1 0L483 579.7 378.4 475.1z"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+            [0mCờ rủi ro[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/staff/advisory"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33maria-label[39m=[32m"...
+ ✓ src/features/approvals/v1/MakerCheckerWorkspace.test.tsx (5 tests) 36628ms
+   ✓ reviews a limit, locks fields during step-up, then shows server PENDING  17205ms
+   ✓ requires a fresh successful read and explicit confirmation to acknowledge  3765ms
+   ✓ does not issue requests or render forms for Auditor  349ms
+   ✓ removes all review/actions after an authoritative 403  8584ms
+   ✓ rejects malformed money before opening review  6713ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx (10 tests) 38504ms
+   ✓ blocks an auditor's direct approval URL without requesting approval data  993ms
+   ✓ shows only server decision metadata for a APPLIED limit approval  616ms
+   ✓ shows only server decision metadata for a REJECTED limit approval  477ms
+   ✓ does not expose audit export to an Admin with read access  373ms
+   ✓ shows export HTTP 413 without downloading or retrying  4787ms
+   ✓ shows export HTTP 403 without downloading or retrying  10742ms
+   ✓ shows export HTTP 429 without downloading or retrying  11020ms
+   ✓ hands a successful export to the browser once and releases its object URL  9007ms
+ ✓ src/features/auth/v2/AuthFlow.test.tsx (16 tests) 45983ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for CUSTOMER without inferring business navigation  680ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > shows bootstrap loading before anonymous login and validates required fields in Vietnamese  4194ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > logs in with username, renders an injected test-only authenticated slot and logs out  3541ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > keeps username and clears password after invalid credentials  1986ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > keeps a network bootstrap error distinct from anonymous and supports explicit retry  1145ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > can intentionally return to login from bootstrap failure  1125ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > prevents double login while a response is delayed  3720ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > handles 202/incorrect OTP/resend and keeps attempts governed by server metadata  14156ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > shows an expired challenge and only offers a restart  4285ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > a direct challenge URL without memory context returns to login  439ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > reports logout failure without claiming server revocation  6236ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > is safe under StrictMode bootstrap effect replay  2682ms
+   ✓ retains the staff role route after session bootstrap  1321ms
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx (14 tests) 17230ms
+   ✓ login OTP cooldown v1 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate  2037ms
+   ✓ login OTP cooldown v1 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate  772ms
+   ✓ login OTP cooldown v1 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After  1385ms
+   ✓ login OTP cooldown v1 > keeps resend limited after an incorrect OTP and unlocks resend at its own deadline  1236ms
+   ✓ login OTP cooldown v1 > does not allow verification after expiresAt even when resend was rate limited  1254ms
+   ✓ login OTP cooldown v1 > verify 410 remains terminal even after a resend cooldown  1363ms
+   ✓ login OTP cooldown v1 > verify 423 remains terminal even after a resend cooldown  1253ms
+   ✓ login OTP cooldown v2 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate  748ms
+   ✓ login OTP cooldown v2 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate  743ms
+   ✓ login OTP cooldown v2 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After  1369ms
+   ✓ login OTP cooldown v2 > keeps resend limited after an incorrect OTP and unlocks resend at its own deadline  1280ms
+   ✓ login OTP cooldown v2 > does not allow verification after expiresAt even when resend was rate limited  1250ms
+   ✓ login OTP cooldown v2 > verify 410 remains terminal even after a resend cooldown  1256ms
+   ✓ login OTP cooldown v2 > verify 423 remains terminal even after a resend cooldown  1273ms
+ ❯ src/mocks/AuthPreview.test.tsx (3 tests | 1 failed) 47376ms
+   × mounts the actual preview host, clears old cache, restores its fixture on remount and clears it on logout 30645ms
+     → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ runs MFA through the actual preview host and exposes only an explicit synthetic OTP helper  13368ms
+   ✓ keeps a staff fixture in the session summary without opening customer screens  3350ms
+ ✓ src/mocks/TransferPreview.test.tsx (2 tests) 11579ms
+   ✓ loads only source accounts and keeps submit disabled while recipient confirmation is unresolved  5571ms
+   ✓ reviews schema-valid input while keeping the transfer action disabled  5994ms
+ ✓ src/features/auth/AuthPages.test.tsx (2 tests) 20684ms
+   ✓ recovery never opens password form before server verification; confirmation mismatch never sends reset  12481ms
+   ✓ registration verifies OTP through the new API before displaying profile and sends proof without OTP  8200ms
+ ✓ src/features/approvals/v1/LimitApprovalActions.test.tsx (2 tests) 16310ms
+   ✓ keeps the reviewed request and key after HTTP 422  9445ms
+   ✓ keeps the reviewed request and key after HTTP 503  6858ms
+ ✓ src/features/staff/v1/StaffLookup.test.tsx (17 tests) 9043ms
+   ✓ allows OPERATIONS to list, filter, page, open detail and return with filters  3026ms
+   ✓ allows ADMIN to list, filter, page, open detail and return with filters  1918ms
+   ✓ allows AUDITOR to list, filter, page, open detail and return with filters  1747ms
+   ✓ reads a masked account without requiring owner fullName and links its history  322ms
+   ✓ resets page on filter and shows empty state  956ms
+ ✓ src/mocks/RolePreview.test.tsx (3 tests) 7441ms
+   ✓ shows review and reads only ROLE_CHANGE approvals without sending a mutation  3897ms
+   ✓ switches the approval panel to an empty GET fixture  3526ms
+ ✓ src/features/staff/v1/AdvisoryAssessmentTracePanel.test.tsx (5 tests) 3886ms
+   ✓ AdvisoryAssessmentTracePanel > explains scenarios-v2 classifier score without a rule case as non-contributing  1416ms
+   ✓ AdvisoryAssessmentTracePanel > renders scenarios-v4 warningLevel, decisionSource, dual thresholds and provider explanation  575ms
+   ✓ AdvisoryAssessmentTracePanel > navigates to advisory trace, renders list, filters, detail, and sibling pass  861ms
+   ✓ AdvisoryAssessmentTracePanel > handles empty state, error retry, and blocks customer role  491ms
+   ✓ AdvisoryAssessmentTracePanel > aborts stale list request when filter changes  537ms
+ ✓ src/mocks/AuditPreview.test.tsx (2 tests) 5397ms
+   ✓ reads the audit page and detail through the declared GET paths without rendering open state  4313ms
+   ✓ shows empty and forbidden states  1070ms
+ ✓ src/features/auth/v1/NationalIdPanel.test.tsx (3 tests) 2973ms
+   ✓ clears the input before sending and only keeps a strictly masked response  1820ms
+   ✓ does not retry a lost response or retain the secret, and permits masked reload  910ms
+ ✓ src/mocks/FraudPreview.test.tsx (2 tests) 4956ms
+   ✓ reads flags and shows detail from list with all review decisions disabled  3937ms
+   ✓ shows empty and forbidden states  1008ms
+ ✓ src/features/transfers/TransferPage.test.tsx (1 test) 4723ms
+   ✓ blocks a new transfer after an unknown response and manually reconciles with the original key and payload  4720ms
+ ✓ src/mocks/AdvisoryPreview.test.tsx (9 tests) 2385ms
+   ✓ demonstrates 3007 without submitting a transfer  1070ms
+ ✓ src/features/approvals/v1/RoleDirectory.test.tsx (4 tests) 3080ms
+   ✓ only enables a role proposal for a target returned by the real directory contract  1443ms
+   ✓ clears selection when moving to another server-controlled page  837ms
+   ✓ locks a previously selected target after a failed background refresh  505ms
+ ✓ src/mocks/StaffCustomerPreview.test.tsx (3 tests) 3693ms
+   ✓ reads masked customer and accounts by ID without sending phone search  2537ms
+   ✓ shows a safe empty-account state and a forbidden state  952ms
+ ✓ src/mocks/ApprovalPreview.test.tsx (3 tests) 3110ms
+   ✓ shows only approval metadata and disables decisions  2088ms
+   ✓ shows empty and error states from explicit fixture scenarios  657ms
+   ✓ applies contract request type filter and gives a safe missing-detail state  356ms
+ ✓ src/features/transfers/v1/TransferRecoveryView.test.tsx (5 tests) 2846ms
+   ✓ respects a valid Retry-After across reference edits without retrying automatically  1396ms
+   ✓ queries only existing GET by reference; PENDING keeps the warning and blocks acknowledgement  509ms
+   ✓ does not infer an old attempt from an arbitrary terminal lookup after reload; manual acknowledgement is explicit  512ms
+ ✓ src/features/transfers/v1/RecipientResolvePanel.test.tsx (6 tests) 2499ms
+   ✓ resolves exact input with cookie/CSRF and only permits recipient review; never sends a transfer  1533ms
+   ✓ does not reveal a name on generic unavailable and honors Retry-After for quota errors  463ms
+ ✓ src/features/accounts/v1/AccountInformation.test.tsx (2 tests) 1763ms
+   ✓ sums balances exactly beyond individual Money precision and hides every balance by default  1121ms
+   ✓ queries the selected account with UTC day boundaries and rejects an equal date range  640ms
+ ✓ src/features/fraud/v1/FraudReviewDialog.test.tsx (1 test) 1452ms
+   ✓ reconciles a lost POST response with GET and does not retry the mutation  1449ms
+ ✓ src/features/approvals/v1/AccountStatusActions.test.tsx (4 tests) 1796ms
+   ✓ reviews the account target and sends only canonical status/reason to its route  1071ms
+   ✓ rejects mismatched account payload and uses shared decision route  354ms
+ ✓ src/features/transfers/v1/TransferReceipt.test.tsx (9 tests) 1177ms
+   ✓ renders success/replay fields and exact Money without another request  371ms
+ ✓ src/features/transfers/v1/PreTransferAdvisoryPanel.test.tsx (14 tests) 930ms
+ ✓ src/features/transfers/v1/M5TransferPage.advisory.test.tsx (2 tests) 311ms
+ ✓ src/shared/ui/FeatureBoundary.test.tsx (1 test) 732ms
+   ✓ keeps the host visible and offers recovery when a feature cannot render  730ms
+ ✓ src/features/accounts/v2/CustomerPanels.test.tsx (4 tests) 498ms
+   ✓ renders masked customer profile and handles missing optional fields  350ms
+ ✓ src/mocks/v2-auth-persistence.test.ts (3 tests) 55ms
+ ✓ src/shared/ui/feedback.test.tsx (1 test) 58ms
+ ✓ src/features/fraud/v2/fraud-api.test.ts (2 tests) 38ms
+ ✓ src/mocks/legacy-preview.test.ts (2 tests) 10ms
+ ✓ src/features/approvals/v1/guard.test.ts (2 tests) 13ms
+ ↓ src/features/auth/v1/AuthApiApp.live-advisory.test.tsx (1 test | 1 skipped)
+ ↓ src/features/transfers/v1/PreTransferAdvisoryPanel.live.test.tsx (1 test | 1 skipped)
+ ✓ src/features/transfers/v1/transfer-controller.test.ts (10 tests) 708ms
+ ✓ src/shared/auth/multitab-logout.test.ts (15 tests) 370ms
+ ✓ src/features/approvals/v1/controller.test.ts (16 tests) 123ms
+ ✓ src/features/audit/v1/audit-export.test.ts (6 tests) 25ms
+ ✓ src/api/client.test.ts (8 tests) 135ms
+ ✓ src/shared/auth/session.test.ts (20 tests) 73ms
+ ✓ src/shared/auth/mfa.test.ts (9 tests) 72ms
+ ✓ src/shared/auth/trusted-login.test.ts (3 tests) 82ms
+ ✓ src/shared/api/client.test.ts (29 tests) 41ms
+ ✓ src/features/history/v1/history-read-api.test.ts (3 tests) 28ms
+ ✓ src/features/limits/v1/limits-read-api.test.ts (2 tests) 24ms
+ ✓ src/mocks/v2-auth.test.ts (4 tests) 48ms
+ ✓ src/mocks/v2-customer.test.ts (4 tests) 44ms
+ ✓ src/shared/api/v1-transport.test.mjs (2 tests) 24ms
+stderr | src/mocks/handlers.test.ts > target-contract mock API > fails closed for v1 login until the MFA flow is implemented
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • POST http://localhost/api/v1/auth/login
+
+  • Request body: {"username":"fixture","password":"fixture"}
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+stderr | src/mocks/handlers.test.ts > target-contract mock API > fails closed for an unimplemented API instead of reaching backend
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET http://localhost/api/v1/not-in-contract
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+
+ ✓ src/mocks/handlers.test.ts (3 tests) 40ms
+ ✓ src/shared/auth/v1-session.test.ts (2 tests) 34ms
+ ✓ src/features/accounts/v1/customer-read-contract.test.mjs (1 test) 47ms
+ ✓ src/shared/auth/step-up.test.ts (3 tests) 24ms
+ ✓ src/features/accounts/v1/customer-read-api.test.ts (4 tests) 29ms
+ ✓ src/features/accounts/v2/customer-api.test.ts (2 tests) 28ms
+ ✓ src/shared/api/contracts.test.mjs (21 tests) 21ms
+ ✓ src/features/approvals/v2/approval-api.test.ts (3 tests) 17ms
+ ✓ src/features/transfers/v1/transfer-recovery.test.ts (7 tests) 8ms
+ ✓ src/mocks/wait-for-control.test.ts (3 tests) 15ms
+ ✓ src/shared/lib/money.test.ts (45 tests) 9ms
+ ✓ src/shared/auth/feature-policy.test.ts (6 tests) 5ms
+ ✓ src/shared/lib/id.test.ts (18 tests) 7ms
+ ✓ src/stores/session.test.ts (3 tests) 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mocks/AuthPreview.test.tsx > mounts the actual preview host, clears old cache, restores its fixture on remount and clears it on logout
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/mocks/AuthPreview.test.tsx:74:1
+     72|   return screen.getByRole("heading", { name, level: 1 });
+     73| }
+     74| it("mounts the actual preview host, clears old cache, restores its fix…
+       | ^
+     75|   history.replaceState(null, "", "/login?authPreview=v2");
+     76|   queryClient.setQueryData(["old-user-private-data"], { balance: "123"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/features/accounts/v1/V1CustomerDashboard.test.tsx > reads masked v1 accounts, opens account overview, and reads profile
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx:295:1
+    293| });
+    294| 
+    295| it("reads masked v1 accounts, opens account overview, and reads profil…
+       | ^
+    296|   const fetcher = vi.fn<typeof fetch>().mockImplementation(async (url)…
+    297|     if (url === "/api/v1/accounts") return Response.json(accounts);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/features/audit/v1/AuditSearch.test.tsx > restores applied audit filters from the URL on mount
+TestingLibraryElementError: Unable to find role="link" and name "#7001"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="banking-shell staff-workspace _shell_15b275 _staffV1_15b275"
+    >
+      <a
+        class="skip-link"
+        href="#staff-main"
+      >
+        Bỏ qua điều hướng
+      </a>
+      <aside
+        class="_sidebar_15b275"
+      >
+        <div
+          class="brand"
+        >
+          <span
+            class="brand-mark"
+          >
+            DB
+          </span>
+          <span>
+            <strong>
+              Digital Banking
+            </strong>
+            <small>
+              SIMULATOR
+            </small>
+          </span>
+        </div>
+        <nav
+          aria-label="Điều hướng staff"
+          class="_nav_15b275"
+        >
+          <a
+            class=""
+            data-discover="true"
+            href="/staff/customers"
+          >
+            <span
+              aria-hidden="true"
+              aria-label="team"
+              class="anticon anticon-team"
+              role="img"
+            >
+              <svg
+                aria-hidden="true"
+                data-icon="team"
+                fill="currentColor"
+                focusable="false"
+                height="1em"
+                viewBox="64 64 896 896"
+                width="1em"
+              >
+                <path
+                  d="M824.2 699.9a301.55 301.55 0 00-86.4-60.4C783.1 602.8 812 546.8 812 484c0-110.8-92.4-201.7-203.2-200-109.1 1.7-197 90.6-197 200 0 62.8 29 118.8 74.2 155.5a300.95 300.95 0 00-86.4 60.4C345 754.6 314 826.8 312 903.8a8 8 0 008 8.2h56c4.3 0 7.9-3.4 8-7.7 1.9-58 25.4-112.3 66.7-153.5A226.62 226.62 0 01612 684c60.9 0 118.2 23.7 161.3 66.8C814.5 792 838 846.3 840 904.3c.1 4.3 3.7 7.7 8 7.7h56a8 8 0 008-8.2c-2-77-33-149.2-87.8-203.9zM612 612c-34.2 0-66.4-13.3-90.5-37.5a126.86 126.86 0 01-37.5-91.8c.3-32.8 13.4-64.5 36.3-88 24-24.6 56.1-38.3 90.4-38.7 33.9-.3 66.8 12.9 91 36.6 24.8 24.3 38.4 56.8 38.4 91.4 0 34.2-13.3 66.3-37.5 90.5A127.3 127.3 0 01612 612zM361.5 510.4c-.9-8.7-1.4-17.5-1.4-26.4 0-15.9 1.5-31.4 4.3-46.5.7-3.6-1.2-7.3-4.5-8.8-13.6-6.1-26.1-14.5-36.9-25.1a127.54 127.54 0 01-38.7-95.4c.9-32.1 13.8-62.6 36.3-85.6 24.7-25.3 57.9-39.1 93.2-38.7 31.9.3 62.7 12.6 86 34.4 7.9 7.4 14.7 15.6 20.4 24.4 2 3.1 5.9 4.4 9.3 3.2 17.6-6.1 36.2-10.4 55.3-12.4 5.6-.6 8.8-6.6 6.3-11.6-32.5-64.3-98.9-108.7-175.7-109.9-110.9-1.7-203.3 89.2-203.3 199.9 0 62.8 28.9 118.8 74.2 155.5-31.8 14.7-61.1 35-86.5 60.4-54.8 54.7-85.8 126.9-87.8 204a8 8 0 008 8.2h56.1c4.3 0 7.9-3.4 8-7.7 1.9-58 25.4-112.3 66.7-153.5 29.4-29.4 65.4-49.8 104.7-59.7 3.9-1 6.5-4.7 6-8.7z"
+                />
+              </svg>
+            </span>
+            Khách hàng / tài khoản
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/staff/transactions"
+          >
+            <span
+              aria-hidden="true"
+              aria-label="search"
+              class="anticon anticon-search"
+              role="img"
+            >
+              <svg
+                aria-hidden="true"
+                data-icon="search"
+                fill="currentColor"
+                focusable="false"
+                height="1em"
+                viewBox="64 64 896 896"
+                width="1em"
+              >
+                <path
+                  d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0011.6 0l43.6-43.5a8.2 8.2 0 000-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z"
+                />
+              </svg>
+            </span>
+            Tra cứu giao dịch
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/staff/risk"
+          >
+            <span
+              aria-hidden="true"
+              aria-label="safety"
+              class="anticon anticon-safety"
+              role="img"
+            >
+              <svg
+                aria-hidden="true"
+                data-icon="safety"
+                fill="currentColor"
+                focusable="false"
+                height="1em"
+                viewBox="0 0 1024 1024"
+                width="1em"
+              >
+                <path
+                  d="M512 64L128 192v384c0 212.1 171.9 384 384 384s384-171.9 384-384V192L512 64zm312 512c0 172.3-139.7 312-312 312S200 748.3 200 576V246l312-110 312 110v330z"
+                />
+                <path
+                  d="M378.4 475.1a35.91 35.91 0 00-50.9 0 35.91 35.91 0 000 50.9l129.4 129.4 2.1 2.1a33.98 33.98 0 0048.1 0L730.6 434a33.98 33.98 0 000-48.1l-2.8-2.8a33.98 33.98 0 00-48.1 0L483 579.7 378.4 475.1z"
+                />
+              </svg>
+            </span>
+            Cờ rủi ro
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/staff/advisory"
+          >
+            <span
+              aria-hidden="true"
+              aria-label="...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="banking-shell staff-workspace _shell_15b275 _staffV1_15b275"
+    >
+      <a
+        class="skip-link"
+        href="#staff-main"
+      >
+        Bỏ qua điều hướng
+      </a>
+      <aside
+        class="_sidebar_15b275"
+      >
+        <div
+          class="brand"
+        >
+          <span
+            class="brand-mark"
+          >
+            DB
+          </span>
+          <span>
+            <strong>
+              Digital Banking
+            </strong>
+            <small>
+              SIMULATOR
+            </small>
+          </span>
+        </div>
+        <nav
+          aria-label="Điều hướng staff"
+          class="_nav_15b275"
+        >
+          <a
+            class=""
+            data-discover="true"
+            href="/staff/customers"
+          >
+            <span
+              aria-hidden="true"
+              aria-label="team"
+              class="anticon anticon-team"
+              role="img"
+            >
+              <svg
+                aria-hidden="true"
+                data-icon="team"
+                fill="currentColor"
+                focusable="false"
+                height="1em"
+                viewBox="64 64 896 896"
+                width="1em"
+              >
+                <path
+                  d="M824.2 699.9a301.55 301.55 0 00-86.4-60.4C783.1 602.8 812 546.8 812 484c0-110.8-92.4-201.7-203.2-200-109.1 1.7-197 90.6-197 200 0 62.8 29 118.8 74.2 155.5a300.95 300.95 0 00-86.4 60.4C345 754.6 314 826.8 312 903.8a8 8 0 008 8.2h56c4.3 0 7.9-3.4 8-7.7 1.9-58 25.4-112.3 66.7-153.5A226.62 226.62 0 01612 684c60.9 0 118.2 23.7 161.3 66.8C814.5 792 838 846.3 840 904.3c.1 4.3 3.7 7.7 8 7.7h56a8 8 0 008-8.2c-2-77-33-149.2-87.8-203.9zM612 612c-34.2 0-66.4-13.3-90.5-37.5a126.86 126.86 0 01-37.5-91.8c.3-32.8 13.4-64.5 36.3-88 24-24.6 56.1-38.3 90.4-38.7 33.9-.3 66.8 12.9 91 36.6 24.8 24.3 38.4 56.8 38.4 91.4 0 34.2-13.3 66.3-37.5 90.5A127.3 127.3 0 01612 612zM361.5 510.4c-.9-8.7-1.4-17.5-1.4-26.4 0-15.9 1.5-31.4 4.3-46.5.7-3.6-1.2-7.3-4.5-8.8-13.6-6.1-26.1-14.5-36.9-25.1a127.54 127.54 0 01-38.7-95.4c.9-32.1 13.8-62.6 36.3-85.6 24.7-25.3 57.9-39.1 93.2-38.7 31.9.3 62.7 12.6 86 34.4 7.9 7.4 14.7 15.6 20.4 24.4 2 3.1 5.9 4.4 9.3 3.2 17.6-6.1 36.2-10.4 55.3-12.4 5.6-.6 8.8-6.6 6.3-11.6-32.5-64.3-98.9-108.7-175.7-109.9-110.9-1.7-203.3 89.2-203.3 199.9 0 62.8 28.9 118.8 74.2 155.5-31.8 14.7-61.1 35-86.5 60.4-54.8 54.7-85.8 126.9-87.8 204a8 8 0 008 8.2h56.1c4.3 0 7.9-3.4 8-7.7 1.9-58 25.4-112.3 66.7-153.5 29.4-29.4 65.4-49.8 104.7-59.7 3.9-1 6.5-4.7 6-8.7z"
+                />
+              </svg>
+            </span>
+            Khách hàng / tài khoản
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/staff/transactions"
+          >
+            <span
+              aria-hidden="true"
+              aria-label="search"
+              class="anticon anticon-search"
+              role="img"
+            >
+              <svg
+                aria-hidden="true"
+                data-icon="search"
+                fill="currentColor"
+                focusable="false"
+                height="1em"
+                viewBox="64 64 896 896"
+                width="1em"
+              >
+                <path
+                  d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0011.6 0l43.6-43.5a8.2 8.2 0 000-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z"
+                />
+              </svg>
+            </span>
+            Tra cứu giao dịch
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/staff/risk"
+          >
+            <span
+              aria-hidden="true"
+              aria-label="safety"
+              class="anticon anticon-safety"
+              role="img"
+            >
+              <svg
+                aria-hidden="true"
+                data-icon="safety"
+                fill="currentColor"
+                focusable="false"
+                height="1em"
+                viewBox="0 0 1024 1024"
+                width="1em"
+              >
+                <path
+                  d="M512 64L128 192v384c0 212.1 171.9 384 384 384s384-171.9 384-384V192L512 64zm312 512c0 172.3-139.7 312-312 312S200 748.3 200 576V246l312-110 312 110v330z"
+                />
+                <path
+                  d="M378.4 475.1a35.91 35.91 0 00-50.9 0 35.91 35.91 0 000 50.9l129.4 129.4 2.1 2.1a33.98 33.98 0 0048.1 0L730.6 434a33.98 33.98 0 000-48.1l-2.8-2.8a33.98 33.98 0 00-48.1 0L483 579.7 378.4 475.1z"
+                />
+              </svg>
+            </span>
+            Cờ rủi ro
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/staff/advisory"
+          >
+            <span
+              aria-hidden="true"
+              aria-label="...
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/audit/v1/AuditSearch.test.tsx:339:16
+    337|     "/staff/audit?correlationId=synthetic-trace&actorUserId=9007199254…
+    338|   );
+    339|   await screen.findByRole("link", { name: "#7001" });
+       |                ^
+    340|   expect(reads[0].searchParams.get("correlationId")).toBe("synthetic-t…
+    341|   expect(
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  3 failed | 62 passed | 2 skipped (67)
+      Tests  3 failed | 449 passed | 2 skipped (454)
+   Start at  14:09:46
+   Duration  1038.41s (transform 6.25s, setup 0ms, collect 494.23s, tests 480.18s, environment 33.58s, prepare 8.51s)
+

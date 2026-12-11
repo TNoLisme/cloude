@@ -1,0 +1,15 @@
+{
+  "jarSha256": "39a0b100f425d42f8a7072a3e947f9daf1a6afde7ab9669cb67033cdaf3f6342",
+  "frontendTree": "7f7601933f79df2ed8233a6ad01e3bcdae2063c4",
+  "backendTree": "f4d2c23df3347941d58cb698b498d9fc5f7dd23c",
+  "qaProject": "cloude-ai-v4-20261209",
+  "msw": false,
+  "transport": "local HTTP",
+  "provider": "controlled HTTP double; hosted config missing",
+  "validatedPrHead": "0ffb9d13bb3a7a82e0b8701f96c799615434be23",
+  "frontendChangesAfterRuntimeBaseline": [
+    "digitalbanking-frontend/src/features/accounts/v1/V1CustomerDashboard.test.tsx",
+    "digitalbanking-frontend/src/features/transfers/v1/M5TransferPage.advisory.test.tsx"
+  ],
+  "backendMainTree": "e7b43c1759a01c1c22d4e874e63c18548eb884ee"
+}

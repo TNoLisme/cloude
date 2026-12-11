@@ -1,0 +1,106 @@
+ WARN  using --force I sure hope you know what you are doing
+Lockfile is up to date, resolution step is skipped
+Packages: +448
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 0, reused 1, downloaded 0, added 0
+Progress: resolved 0, reused 362, downloaded 0, added 0
+Progress: resolved 0, reused 396, downloaded 2, added 12
+Progress: resolved 0, reused 397, downloaded 7, added 14
+Progress: resolved 0, reused 398, downloaded 13, added 15
+Progress: resolved 0, reused 398, downloaded 17, added 16
+Progress: resolved 0, reused 398, downloaded 30, added 16
+Progress: resolved 0, reused 398, downloaded 38, added 17
+Progress: resolved 0, reused 398, downloaded 40, added 18
+Progress: resolved 0, reused 398, downloaded 50, added 19
+Progress: resolved 0, reused 398, downloaded 50, added 21
+Progress: resolved 0, reused 398, downloaded 50, added 22
+Progress: resolved 0, reused 398, downloaded 50, added 24
+Progress: resolved 0, reused 398, downloaded 50, added 25
+Progress: resolved 0, reused 398, downloaded 50, added 26
+Progress: resolved 0, reused 398, downloaded 50, added 28
+Progress: resolved 0, reused 398, downloaded 50, added 29
+Progress: resolved 0, reused 398, downloaded 50, added 30
+Progress: resolved 0, reused 398, downloaded 50, added 32
+Progress: resolved 0, reused 398, downloaded 50, added 33
+Progress: resolved 0, reused 398, downloaded 50, added 34
+Progress: resolved 0, reused 398, downloaded 50, added 35
+Progress: resolved 0, reused 398, downloaded 50, added 39
+Progress: resolved 0, reused 398, downloaded 50, added 40
+Progress: resolved 0, reused 398, downloaded 50, added 41
+Progress: resolved 0, reused 398, downloaded 50, added 42
+Progress: resolved 0, reused 398, downloaded 50, added 45
+Progress: resolved 0, reused 398, downloaded 50, added 47
+Progress: resolved 0, reused 398, downloaded 50, added 49
+Progress: resolved 0, reused 398, downloaded 50, added 52
+Progress: resolved 0, reused 398, downloaded 50, added 58
+Progress: resolved 0, reused 398, downloaded 50, added 62
+Progress: resolved 0, reused 398, downloaded 50, added 64
+Progress: resolved 0, reused 398, downloaded 50, added 68
+Progress: resolved 0, reused 398, downloaded 50, added 72
+Progress: resolved 0, reused 398, downloaded 50, added 74
+Progress: resolved 0, reused 398, downloaded 50, added 80
+Progress: resolved 0, reused 398, downloaded 50, added 85
+Progress: resolved 0, reused 398, downloaded 50, added 91
+Progress: resolved 0, reused 398, downloaded 50, added 119
+Progress: resolved 0, reused 398, downloaded 50, added 130
+Progress: resolved 0, reused 398, downloaded 50, added 143
+Progress: resolved 0, reused 398, downloaded 50, added 155
+Progress: resolved 0, reused 398, downloaded 50, added 160
+Progress: resolved 0, reused 398, downloaded 50, added 162
+Progress: resolved 0, reused 398, downloaded 50, added 163
+Progress: resolved 0, reused 398, downloaded 50, added 169
+Progress: resolved 0, reused 398, downloaded 50, added 170
+Progress: resolved 0, reused 398, downloaded 50, added 174
+Progress: resolved 0, reused 398, downloaded 50, added 176
+Progress: resolved 0, reused 398, downloaded 50, added 187
+Progress: resolved 0, reused 398, downloaded 50, added 192
+Progress: resolved 0, reused 398, downloaded 50, added 199
+Progress: resolved 0, reused 398, downloaded 50, added 205
+Progress: resolved 0, reused 398, downloaded 50, added 208
+Progress: resolved 0, reused 398, downloaded 50, added 209
+Progress: resolved 0, reused 398, downloaded 50, added 214
+Progress: resolved 0, reused 398, downloaded 50, added 216
+Progress: resolved 0, reused 398, downloaded 50, added 218
+Progress: resolved 0, reused 398, downloaded 50, added 219
+Progress: resolved 0, reused 398, downloaded 50, added 225
+Progress: resolved 0, reused 398, downloaded 50, added 232
+Progress: resolved 0, reused 398, downloaded 50, added 240
+Progress: resolved 0, reused 398, downloaded 50, added 253
+Progress: resolved 0, reused 398, downloaded 50, added 255
+Progress: resolved 0, reused 398, downloaded 50, added 256
+Progress: resolved 0, reused 398, downloaded 50, added 257
+Progress: resolved 0, reused 398, downloaded 50, added 269
+Progress: resolved 0, reused 398, downloaded 50, added 282
+Progress: resolved 0, reused 398, downloaded 50, added 285
+Progress: resolved 0, reused 398, downloaded 50, added 290
+Progress: resolved 0, reused 398, downloaded 50, added 296
+Progress: resolved 0, reused 398, downloaded 50, added 309
+Progress: resolved 0, reused 398, downloaded 50, added 313
+Progress: resolved 0, reused 398, downloaded 50, added 321
+Progress: resolved 0, reused 398, downloaded 50, added 324
+Progress: resolved 0, reused 398, downloaded 50, added 332
+Progress: resolved 0, reused 398, downloaded 50, added 358
+Progress: resolved 0, reused 398, downloaded 50, added 375
+Progress: resolved 0, reused 398, downloaded 50, added 376
+Progress: resolved 0, reused 398, downloaded 50, added 382
+Progress: resolved 0, reused 398, downloaded 50, added 383
+Progress: resolved 0, reused 398, downloaded 50, added 399
+Progress: resolved 0, reused 398, downloaded 50, added 426
+Progress: resolved 0, reused 398, downloaded 50, added 431
+Progress: resolved 0, reused 398, downloaded 50, added 432
+Progress: resolved 0, reused 398, downloaded 50, added 434
+Progress: resolved 0, reused 398, downloaded 50, added 438
+Progress: resolved 0, reused 398, downloaded 50, added 445
+Progress: resolved 0, reused 398, downloaded 50, added 446
+Progress: resolved 0, reused 398, downloaded 50, added 447
+Progress: resolved 0, reused 398, downloaded 50, added 448
+Progress: resolved 0, reused 398, downloaded 50, added 448, done
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: msw@2.15.0.                                         │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 2m 23.6s using pnpm v10.34.9

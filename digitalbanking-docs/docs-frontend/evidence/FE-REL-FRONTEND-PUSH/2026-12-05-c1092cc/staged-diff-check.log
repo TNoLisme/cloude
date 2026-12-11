@@ -1,0 +1,246 @@
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-MULTITAB-LOGOUT/2026-12-03-c1092cc/regression-after.log:69: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-MULTITAB-LOGOUT/2026-12-03-c1092cc/regression-before.log:132: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-MULTITAB-LOGOUT/2026-12-03-c1092cc/regression-final.log:79: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-MULTITAB-LOGOUT/2026-12-03-c1092cc/regression-guard-final.log:46: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-MULTITAB-LOGOUT/2026-12-03-c1092cc/source-before.sha256.txt:9: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-MULTITAB-LOGOUT/2026-12-03-c1092cc/source-final.sha256.txt:17: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-MULTITAB-LOGOUT/2026-12-03-c1092cc/tests.log:332: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/dashboard-rerun.log:15: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-after.log:727: trailing whitespace.
++               
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-after.log:896: trailing whitespace.
++               
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-after.log:1065: trailing whitespace.
++               
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-after.log:1234: trailing whitespace.
++               
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-after.log:1316: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-before.log:1705: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-before.log:1881: trailing whitespace.
++           
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-before.log:1898: trailing whitespace.
++     63| 
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-before.log:1995: trailing whitespace.
++               
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-before.log:2164: trailing whitespace.
++               
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-before.log:2475: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-before.log:2651: trailing whitespace.
++           
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-before.log:2668: trailing whitespace.
++     63| 
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-before.log:2765: trailing whitespace.
++               
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-before.log:2934: trailing whitespace.
++               
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-before.log:3016: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-clock-fix.log:53: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-final.log:705: trailing whitespace.
++               
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-final.log:874: trailing whitespace.
++               
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-final.log:1043: trailing whitespace.
++               
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-final.log:1212: trailing whitespace.
++               
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/regression-final.log:1294: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/source-before.sha256.txt:5: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/source-final.sha256.txt:9: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/tests.log:322: trailing whitespace.
++     28| 
+digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/2026-12-02-c1092cc/tests.log:335: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-03-02-RECEIPT/2026-12-03-c1092cc/regression-default.log:3853: trailing whitespace.
++          Mã fixture vừa lấy: 
+digitalbanking-docs/docs-frontend/evidence/FE-03-02-RECEIPT/2026-12-03-c1092cc/regression-default.log:3970: trailing whitespace.
++          Mã fixture vừa lấy: 
+digitalbanking-docs/docs-frontend/evidence/FE-03-02-RECEIPT/2026-12-03-c1092cc/regression-default.log:4807: trailing whitespace.
++     28| 
+digitalbanking-docs/docs-frontend/evidence/FE-03-02-RECEIPT/2026-12-03-c1092cc/regression-default.log:4820: trailing whitespace.
++    236| 
+digitalbanking-docs/docs-frontend/evidence/FE-03-02-RECEIPT/2026-12-03-c1092cc/regression-default.log:5533: trailing whitespace.
++    112| 
+digitalbanking-docs/docs-frontend/evidence/FE-03-02-RECEIPT/2026-12-03-c1092cc/regression-default.log:5538: trailing whitespace.
++    116| 
+digitalbanking-docs/docs-frontend/evidence/FE-03-02-RECEIPT/2026-12-03-c1092cc/regression-default.log:5548: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-03-02-RECEIPT/2026-12-03-c1092cc/regression-workers2.log:154: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/staff-lookup-final-targeted.log:14: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/staff-lookup-full-tests-bounded.log:1620: trailing whitespace.
++    112| 
+digitalbanking-docs/docs-frontend/evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/staff-lookup-full-tests-bounded.log:1625: trailing whitespace.
++    116| 
+digitalbanking-docs/docs-frontend/evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/staff-lookup-full-tests-bounded.log:1635: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/staff-lookup-full-tests.log:658: trailing whitespace.
++     28| 
+digitalbanking-docs/docs-frontend/evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/staff-lookup-full-tests.log:671: trailing whitespace.
++    144| 
+digitalbanking-docs/docs-frontend/evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/staff-lookup-full-tests.log:684: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/staff-lookup-tests.log:1712: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/staff-lookup-workspace-recheck.log:26: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/tests-run-02-final.log:178: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/tests-run-03.log:37: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/customer-recheck.log:15: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/regression-final.log:183: trailing whitespace.
++     28| 
+digitalbanking-docs/docs-frontend/evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/regression-final.log:196: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/regression.log:1258: trailing whitespace.
++                   
+digitalbanking-docs/docs-frontend/evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/regression.log:1272: trailing whitespace.
++                  Trang 
+digitalbanking-docs/docs-frontend/evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/regression.log:1623: trailing whitespace.
++                   
+digitalbanking-docs/docs-frontend/evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/regression.log:1637: trailing whitespace.
++                  Trang 
+digitalbanking-docs/docs-frontend/evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/regression.log:1683: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/search-final.log:33: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/search-tests.log:1221: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/targeted.log:1225: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/targeted-first.log:492: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/targeted.log:492: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/test-first-pass.log:186: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/test.log:181: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:1613: trailing whitespace.
++     28| 
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:1926: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:1941: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:1956: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:1960: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:1977: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:1981: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:1999: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:2293: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:2308: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:2324: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:2328: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:2345: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:2349: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:2366: trailing whitespace.
++             
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:3187: trailing whitespace.
++    219| 
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:3192: trailing whitespace.
++    223| 
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/targeted-first.log:3202: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/tests-customer-preview-verified.log:15: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/tests-delivery.log:188: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/tests-final-changes.log:24: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/tests-full-final.log:840: trailing whitespace.
++     28| 
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/tests-full-final.log:853: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/tests-full.log:2502: trailing whitespace.
++    233| 
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/tests-full.log:3305: trailing whitespace.
++    233| 
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/tests-full.log:3315: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/tests-regression-final.log:726: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/tests-serial-verified.log:212: new blank line at EOF.
+digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/tests-wait-fix.log:19: new blank line at EOF.
+digitalbanking-frontend/passcode-full-tests-final.tmp.log:127: new blank line at EOF.
+digitalbanking-frontend/passcode-full-tests.tmp.log:168: new blank line at EOF.
+digitalbanking-frontend/passcode-tests.tmp.log:14: new blank line at EOF.
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1440: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1444: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1458: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1475: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1495: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1506: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1512: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1546: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1566: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1586: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1606: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1623: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1681: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1700: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1709: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1712: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1714: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1726: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1730: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1741: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1752: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1763: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1774: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1785: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1798: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1809: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1816: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1821: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1825: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1830: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1835: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1838: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1847: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1855: trailing whitespace.
++        
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1868: trailing whitespace.
++        
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1871: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1881: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1888: trailing whitespace.
++        
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1895: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1900: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1906: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1922: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1936: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1941: trailing whitespace.
++    
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1946: trailing whitespace.
++        
+skill-fe/ui-ux-pro-max-skill-main/.claude/skills/ui-ux-pro-max/scripts/design_system.py:1951: trailing whitespace.
++    

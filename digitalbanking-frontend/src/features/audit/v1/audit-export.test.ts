@@ -9,38 +9,6 @@ const input = {
   signal: new AbortController().signal,
 };
 
-it("exports correlation, actor, action and UTC window without pagination", async () => {
-  const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
-    new Response("", {
-      headers: {
-        "Content-Type": "application/x-ndjson",
-        "Content-Disposition": 'attachment; filename="audit-fixture.jsonl"',
-      },
-    }),
-  );
-  const filters = {
-    correlationId: "fixture-correlation",
-    actorUserId: "123",
-    action: "TRANSFER_COMPLETED",
-    from: "2026-12-04T00:00:00.000Z",
-    to: "2026-12-05T00:00:00.000Z",
-  };
-  await exportAudit(createApiClient({ baseUrl: "/api/v1", fetch: fetcher }), {
-    ...input,
-    filters,
-  });
-  const url = new URL(
-    String(fetcher.mock.calls[0][0]),
-    "http://example.invalid",
-  );
-  expect(Object.fromEntries(url.searchParams)).toEqual({
-    format: input.format,
-    maxRows: String(input.maxRows),
-    reference: input.reference,
-    ...filters,
-  });
-});
-
 it("reads an authorized attachment as binary with the applied filters and no pagination", async () => {
   const fetcher = vi.fn<typeof fetch>().mockResolvedValueOnce(
     new Response('{"auditId":"42"}\n', {

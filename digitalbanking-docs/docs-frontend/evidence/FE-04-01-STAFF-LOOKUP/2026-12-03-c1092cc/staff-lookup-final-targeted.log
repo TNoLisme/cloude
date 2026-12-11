@@ -1,0 +1,14 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/staff/v1/StaffLookup.test.tsx (17 tests) 5750ms
+   ✓ allows OPERATIONS to list, filter, page, open detail and return with filters  2107ms
+   ✓ allows ADMIN to list, filter, page, open detail and return with filters  1383ms
+   ✓ allows AUDITOR to list, filter, page, open detail and return with filters  1169ms
+   ✓ resets page on filter and shows empty state  334ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  01:14:37
+   Duration  23.20s (transform 629ms, setup 0ms, collect 13.91s, tests 5.75s, environment 1.32s, prepare 267ms)
+

@@ -31,6 +31,8 @@ UI dùng mock API để người dùng xem và yêu cầu chỉnh sửa. Mock b�
 
 ## 3. Cổng cho mỗi phần
 
+Ngoại lệ được người điều hành chốt 03/12/2026 cho P2: “tích hợp API thật còn UI tôi sẽ chốt tổng thể dự án sau”. Cho phép nối P2 trước duyệt UI riêng, vẫn kiểm readiness/contract/API/browser và giữ UI/review/merge riêng. Không ghi UI đã được duyệt. [Run-03](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-03.md).
+
 1. Đọc nguồn và mở phiếu chạy task; liệt kê AC/FET và điểm chưa rõ.
 2. Chỉ khi đầu vào rõ: triển khai UI/mock trong phạm vi task con, kiểm tra và cập nhật tài liệu.
 3. Gửi cách mở UI, màn/kịch bản và evidence cho người dùng review. Ghi trạng thái Chờ review, mức Mock; phản hồi phải được sửa và kiểm tra lại trước duyệt.

@@ -1,0 +1,33 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ❯ src/features/approvals/v1/MakerCheckerWorkspace.test.tsx (5 tests | 1 failed) 51973ms
+   × reviews a limit, locks fields during step-up, then shows server PENDING 23709ms
+     → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ requires a fresh successful read and explicit confirmation to acknowledge  5895ms
+   ✓ does not issue requests or render forms for Auditor  344ms
+   ✓ removes all review/actions after an authoritative 403  12418ms
+   ✓ rejects malformed money before opening review  9584ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/approvals/v1/MakerCheckerWorkspace.test.tsx > reviews a limit, locks fields during step-up, then shows server PENDING
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/approvals/v1/MakerCheckerWorkspace.test.tsx:76:1
+     74|   fireEvent.click(screen.getByRole("button", { name: "Kiểm tra yêu cầu…
+     75| }
+     76| it("reviews a limit, locks fields during step-up, then shows server PE…
+       | ^
+     77|   mount();
+     78|   await screen.findByText("Không có yêu cầu phù hợp.");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  14:21:14
+   Duration  70.39s (transform 1.04s, setup 0ms, collect 17.07s, tests 51.97s, environment 791ms, prepare 109ms)
+

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-10",
+  "before": "c1092cc9a42cec2896980ddcb3c55aacc10a8280",
+  "head": "8e7429ebcb6baff0809710440c1277e829dce054",
+  "upstream": "8e7429ebcb6baff0809710440c1277e829dce054",
+  "appTrackedDiff": 0,
+  "appUntrackedFiles": 0,
+  "env": [
+    {
+      "path": ".env",
+      "unchanged": true
+    },
+    {
+      "path": "digitalbanking-backend/.env",
+      "unchanged": true
+    }
+  ],
+  "stash": "8d6bb475d99422bdc8891e60a59e81f872db4c4e",
+  "stashUntrackedCount": 733,
+  "rawBackupFilesVerified": 860,
+  "backupBranch": "codex/local-before-integration-pull-20261210-20261209T184913513Z",
+  "backupPath": "C:/Users/ADMIN/AppData/Local/Temp/cloude-before-integration-pull-20261210-20261209T184913513Z",
+  "testsRun": false
+}

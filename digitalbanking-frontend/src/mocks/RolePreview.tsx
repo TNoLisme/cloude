@@ -1,3 +1,4 @@
+import { SafetyOutlined } from "@ant-design/icons";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Descriptions, Input, Select, Spin, Steps } from "antd";
@@ -72,7 +73,7 @@ function Content({ client }: { client: ApiClient }) {
   const operationLabel =
     operations.find((item) => item.value === operation)?.label ?? operation;
   return (
-    <div className={styles.shell}>
+    <div className={`staff-workspace ${styles.shell} ${styles.staffV1}`}>
       <aside className={styles.sidebar}>
         <Brand compact />
         <nav aria-label="Điều hướng preview quản trị">
@@ -105,7 +106,10 @@ function Content({ client }: { client: ApiClient }) {
             ]}
             style={{ maxWidth: 760, margin: "0 auto 24px" }}
           />
-          <Panel title={review ? "Kiểm tra yêu cầu" : "Thông tin thay đổi"}>
+          <Panel
+            icon={<SafetyOutlined aria-hidden="true" />}
+            title={review ? "Kiểm tra yêu cầu" : "Thông tin thay đổi"}
+          >
             {review ? (
               <>
                 <Descriptions
@@ -184,7 +188,10 @@ function Content({ client }: { client: ApiClient }) {
               </div>
             )}
           </Panel>
-          <Panel title="Yêu cầu đổi quyền hiện có">
+          <Panel
+            icon={<SafetyOutlined aria-hidden="true" />}
+            title="Yêu cầu đổi quyền hiện có"
+          >
             <label htmlFor="role-scenario">Kịch bản danh sách</label>
             <Select
               id="role-scenario"

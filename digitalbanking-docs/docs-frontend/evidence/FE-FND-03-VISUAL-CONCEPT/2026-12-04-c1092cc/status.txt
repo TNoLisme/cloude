@@ -1,0 +1,213 @@
+ M DECISIONS.md
+ M digitalbanking-backend/.env.example
+ M digitalbanking-backend/compose.yaml
+ M digitalbanking-backend/src/main/java/com/simulatedbank/banking/audit/api/AuditAction.java
+ M digitalbanking-backend/src/main/java/com/simulatedbank/banking/audit/domain/AuditActionCatalog.java
+ M digitalbanking-backend/src/main/java/com/simulatedbank/banking/common/config/RequestRateLimitFilter.java
+ M digitalbanking-backend/src/main/java/com/simulatedbank/banking/common/config/SecurityFilterChainConfig.java
+ M digitalbanking-backend/src/main/java/com/simulatedbank/banking/common/config/SessionAuthenticationFilter.java
+ M digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/adapter/in/AuthController.java
+ M digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/adapter/in/PasscodeController.java
+ M digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/adapter/in/StepUpVerificationController.java
+ M digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/adapter/out/JdbcChallengeRepository.java
+ M digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/adapter/out/JdbcSessionRepository.java
+ M digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/application/LoginSessionService.java
+ M digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/application/OtpChallengeService.java
+ M digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/application/SessionRepository.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/common/context/ContextHttpTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/common/error/ErrorHttpTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/identity/DeviceMfaLoginHttpIntegrationTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/identity/IdentityOpenApiContractTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/identity/IdentityRestErrorMappingTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/identity/PasscodeHistoryPostgreSqlIntegrationTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/integration/SessionCustomerAccountReadPostgreSqlIntegrationTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/integration/TransferT2PostgreSqlIntegrationTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/limit/LimitPersistenceIT.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/migration/AccountV8MigrationPostgreSqlIntegrationTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/migration/AdminIdempotencyV7MigrationPostgreSqlIntegrationTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/migration/ApprovalPrivilegesV18MigrationPostgreSqlIntegrationTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/migration/ApprovalRequestV6MigrationPostgreSqlIntegrationTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/migration/CustomerV5MigrationPostgreSqlIntegrationTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/migration/IdentityRoleLockV23PostgreSqlIntegrationTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/migration/IdentityV2MigrationPostgreSqlIntegrationTest.java
+ M digitalbanking-backend/src/test/java/com/simulatedbank/banking/migration/PostgreSqlFreshMigrationIntegrationTest.java
+ M digitalbanking-docs/docs-backend/README.md
+ M "digitalbanking-docs/docs-common/04. Database design & analysis.md"
+ M "digitalbanking-docs/docs-common/07. API contracts.md"
+ M "digitalbanking-docs/docs-common/design/01. audit-traceability.md"
+ M "digitalbanking-docs/docs-common/design/03. fraud-detection-rules.md"
+ M "digitalbanking-docs/docs-common/design/04. security.md"
+ M "digitalbanking-docs/docs-common/design/05. Modules contract.md"
+ M digitalbanking-docs/docs-frontend/README.md
+ M digitalbanking-docs/docs-frontend/design/README.md
+ M digitalbanking-docs/docs-frontend/design/screens/ADMIN-ROLES.md
+ M digitalbanking-docs/docs-frontend/design/screens/APP-BOOTSTRAP.md
+ M digitalbanking-docs/docs-frontend/design/screens/AUTH-CHALLENGE.md
+ M digitalbanking-docs/docs-frontend/design/screens/AUTH-LOGIN.md
+ M digitalbanking-docs/docs-frontend/design/screens/AUTH-WORKSPACE.md
+ M digitalbanking-docs/docs-frontend/design/screens/CUST-HOME.md
+ M digitalbanking-docs/docs-frontend/design/screens/CUST-LIMITS.md
+ M digitalbanking-docs/docs-frontend/design/screens/CUST-PROFILE.md
+ M digitalbanking-docs/docs-frontend/design/screens/CUST-RESULT.md
+ M digitalbanking-docs/docs-frontend/design/screens/CUST-TRANSFER.md
+ M digitalbanking-docs/docs-frontend/design/screens/CUST-TX.md
+ M digitalbanking-docs/docs-frontend/design/screens/OPS-CUSTOMER.md
+ M digitalbanking-docs/docs-frontend/design/screens/OPS-FRAUD.md
+ M digitalbanking-docs/docs-frontend/design/screens/STAFF-APPROVAL-DETAIL.md
+ M digitalbanking-docs/docs-frontend/design/screens/STAFF-APPROVAL-LIST.md
+ M digitalbanking-docs/docs-frontend/design/screens/STAFF-AUDIT.md
+ M digitalbanking-docs/docs-frontend/design/screens/STAFF-LIMIT.md
+ M digitalbanking-docs/docs-frontend/design/screens/STAFF-TX.md
+ M digitalbanking-docs/docs-frontend/design/shared/01-foundations-and-components.md
+ M digitalbanking-docs/docs-frontend/design/shared/02-layouts-and-navigation.md
+ M digitalbanking-docs/docs-frontend/design/shared/03-iconography.md
+ M digitalbanking-docs/docs-frontend/features/FE-01-auth-and-session.md
+ M digitalbanking-docs/docs-frontend/features/FE-02-customer-and-accounts.md
+ M digitalbanking-docs/docs-frontend/features/FE-03-transfers.md
+ M digitalbanking-docs/docs-frontend/features/FE-04-transaction-history.md
+ M digitalbanking-docs/docs-frontend/features/FE-05-limits-and-approvals.md
+ M digitalbanking-docs/docs-frontend/features/FE-06-operations-and-fraud.md
+ M digitalbanking-docs/docs-frontend/features/FE-07-audit.md
+ M digitalbanking-docs/docs-frontend/features/FE-08-administration.md
+ M digitalbanking-docs/docs-frontend/guides/01-local-development.md
+ M digitalbanking-docs/docs-frontend/management/03-work-tracker.md
+ M digitalbanking-docs/docs-frontend/management/04-mock-first-roadmap.md
+ M digitalbanking-docs/docs-frontend/management/10-fe-be-integration-log.md
+ M digitalbanking-docs/docs-frontend/management/19-m5-open-items-m6-handoff.md
+ M digitalbanking-docs/docs-frontend/management/20-integration-pending-verification.md
+ M digitalbanking-docs/docs-frontend/standards/02-ui-and-design-system.md
+ M digitalbanking-docs/docs-frontend/standards/03-api-and-data.md
+ M digitalbanking-docs/docs-frontend/standards/04-auth-and-security.md
+ M digitalbanking-docs/openapi/README.md
+ M digitalbanking-docs/openapi/digital-banking-v1.yaml
+ M digitalbanking-frontend/src/components/icons/Icons.module.css
+ M digitalbanking-frontend/src/components/icons/catalog.ts
+ M digitalbanking-frontend/src/components/shared.tsx
+ M digitalbanking-frontend/src/features/accounts/v1/V1CustomerDashboard.test.tsx
+ M digitalbanking-frontend/src/features/accounts/v1/V1CustomerDashboard.tsx
+ M digitalbanking-frontend/src/features/accounts/v1/customer-read-api.ts
+ M digitalbanking-frontend/src/features/accounts/v1/customer-read-contract.test.mjs
+ M digitalbanking-frontend/src/features/accounts/v2/CustomerPanels.tsx
+ M digitalbanking-frontend/src/features/approvals/v2/approval-api.ts
+ M digitalbanking-frontend/src/features/audit/v1/AuditExportAction.tsx
+ M digitalbanking-frontend/src/features/audit/v1/audit-export.ts
+ M digitalbanking-frontend/src/features/auth/v1/AuthApiApp.tsx
+ M digitalbanking-frontend/src/features/auth/v2/AuthFlow.tsx
+ M digitalbanking-frontend/src/features/auth/v2/AuthScreens.tsx
+ M digitalbanking-frontend/src/features/auth/v2/AuthSplitLayout.module.css
+ M digitalbanking-frontend/src/features/fraud/v2/fraud-api.ts
+ M digitalbanking-frontend/src/features/history/v1/history-read-api.ts
+ M digitalbanking-frontend/src/features/history/v2/HistoryView.module.css
+ M digitalbanking-frontend/src/features/limits/v2/LimitsView.tsx
+ M digitalbanking-frontend/src/features/staff/v1/V1StaffWorkspace.test.tsx
+ M digitalbanking-frontend/src/features/staff/v1/V1StaffWorkspace.tsx
+ M digitalbanking-frontend/src/features/transfers/v1/M5TransferPage.tsx
+ M digitalbanking-frontend/src/features/transfers/v1/RecipientResolvePanel.test.tsx
+ M digitalbanking-frontend/src/features/transfers/v1/RecipientResolvePanel.tsx
+ M digitalbanking-frontend/src/features/transfers/v1/transfer-api.ts
+ M digitalbanking-frontend/src/features/transfers/v1/transfer-controller.test.ts
+ M digitalbanking-frontend/src/features/transfers/v1/transfer-controller.ts
+ M digitalbanking-frontend/src/layouts/AppLayout.module.css
+ M digitalbanking-frontend/src/main.tsx
+ M digitalbanking-frontend/src/mocks/AuditPreview.module.css
+ M digitalbanking-frontend/src/mocks/AuthPreview.test.tsx
+ M digitalbanking-frontend/src/mocks/CustomerHome.module.css
+ M digitalbanking-frontend/src/mocks/CustomerPreview.test.tsx
+ M digitalbanking-frontend/src/mocks/browser.ts
+ M digitalbanking-frontend/src/shared/api/client.ts
+ M digitalbanking-frontend/src/shared/api/contracts.test.mjs
+ M digitalbanking-frontend/src/shared/api/generated/openapi.d.ts
+ M digitalbanking-frontend/src/shared/auth/feature-policy.ts
+ M digitalbanking-frontend/src/shared/auth/session.ts
+ M digitalbanking-frontend/src/shared/auth/v1-contracts.ts
+ M digitalbanking-frontend/src/shared/auth/v1-session.test.ts
+ M digitalbanking-frontend/src/styles.css
+?? .pnpm-store/
+?? .tmp/
+?? digitalbanking-backend/compose.passcode-qa.yaml
+?? digitalbanking-backend/scripts/qa-maker-checker-smoke.mjs
+?? digitalbanking-backend/scripts/qa-passcode-smoke.mjs
+?? digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/adapter/in/HttpDeviceProofContext.java
+?? digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/adapter/in/PasscodeLifecycleController.java
+?? digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/adapter/in/PasscodeRuntimeValidation.java
+?? digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/adapter/out/JdbcPasscodeRepository.java
+?? digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/application/PasscodeAuditService.java
+?? digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/application/PasscodeAuthenticationService.java
+?? digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/application/PasscodeChallengeService.java
+?? digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/application/PasscodeLifecycleService.java
+?? digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/application/PasscodeProperties.java
+?? digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/application/port/DeviceProofContext.java
+?? digitalbanking-backend/src/main/java/com/simulatedbank/banking/identity/application/port/PasscodeRepository.java
+?? digitalbanking-backend/src/main/resources/db/migration/V27__passcode_device_proof.sql
+?? digitalbanking-backend/src/main/resources/db/migration/V28__passcode_required_fields.sql
+?? digitalbanking-backend/src/test/java/com/simulatedbank/banking/identity/PasscodeHttpPostgreSqlIntegrationTest.java
+?? digitalbanking-backend/src/test/java/com/simulatedbank/banking/identity/PasscodeRuntimeValidationTest.java
+?? digitalbanking-docs/docs-backend/workofteam/passcode-2026-11-30-handoff.md
+?? digitalbanking-docs/docs-common/design/passcode-security-2026-11-30-handoff.md
+?? digitalbanking-docs/docs-frontend/design/proposals/
+?? digitalbanking-docs/docs-frontend/evidence/FE-01-01-MULTITAB-LOGOUT/
+?? digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-COOLDOWN/
+?? digitalbanking-docs/docs-frontend/evidence/FE-01-01-OTP-UI/
+?? digitalbanking-docs/docs-frontend/evidence/FE-01-02-PASSCODE/
+?? digitalbanking-docs/docs-frontend/evidence/FE-02-01-HOME-UI/
+?? digitalbanking-docs/docs-frontend/evidence/FE-03-01-TRANSFER-UI/
+?? digitalbanking-docs/docs-frontend/evidence/FE-03-02-RECEIPT/
+?? digitalbanking-docs/docs-frontend/evidence/FE-03-02-RECOVERY-UI/
+?? digitalbanking-docs/docs-frontend/evidence/FE-04-01-STAFF-LOOKUP/
+?? digitalbanking-docs/docs-frontend/evidence/FE-05-02-MAKER-CHECKER/
+?? digitalbanking-docs/docs-frontend/evidence/FE-07-01-AUDIT-SEARCH/
+?? digitalbanking-docs/docs-frontend/evidence/FE-DOC-GAP-REVIEW/2026-12-02-c1092cc/
+?? digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX-REVIEW/
+?? digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/
+?? digitalbanking-docs/docs-frontend/evidence/FE-FND-03-VISUAL-CONCEPT/
+?? digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M6/2026-11-29-c1092cc/
+?? digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/
+?? digitalbanking-docs/docs-frontend/management/21-passcode-implementation-plan.md
+?? digitalbanking-docs/docs-frontend/management/22-p2-maker-checker-readiness.md
+?? digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md
+?? digitalbanking-docs/docs-frontend/management/24-banking-visual-concept.md
+?? digitalbanking-frontend/passcode-build-delivery.tmp.log
+?? digitalbanking-frontend/passcode-build-final.tmp.log
+?? digitalbanking-frontend/passcode-build-ui-audit.tmp.log
+?? digitalbanking-frontend/passcode-build.tmp.log
+?? digitalbanking-frontend/passcode-full-tests-final.tmp.log
+?? digitalbanking-frontend/passcode-full-tests.tmp.log
+?? digitalbanking-frontend/passcode-tests.tmp.log
+?? digitalbanking-frontend/scripts/audit-ui-bundle.mjs
+?? digitalbanking-frontend/src/assets/icons/navigation/arrow-down-left.svg
+?? digitalbanking-frontend/src/assets/icons/navigation/arrow-up-right.svg
+?? digitalbanking-frontend/src/assets/icons/navigation/eye-off.svg
+?? digitalbanking-frontend/src/assets/icons/navigation/eye.svg
+?? digitalbanking-frontend/src/assets/icons/navigation/question.svg
+?? digitalbanking-frontend/src/features/accounts/v1/V1HomeOverview.module.css
+?? digitalbanking-frontend/src/features/accounts/v1/V1HomeOverview.tsx
+?? digitalbanking-frontend/src/features/approvals/v1/
+?? digitalbanking-frontend/src/features/audit/v1/AuditSearch.module.css
+?? digitalbanking-frontend/src/features/audit/v1/AuditSearch.test.tsx
+?? digitalbanking-frontend/src/features/audit/v1/AuditSearch.tsx
+?? digitalbanking-frontend/src/features/audit/v1/audit-search-api.ts
+?? digitalbanking-frontend/src/features/auth/v1/PasscodeLogin.tsx
+?? digitalbanking-frontend/src/features/auth/v1/PasscodeSettings.module.css
+?? digitalbanking-frontend/src/features/auth/v1/PasscodeSettings.tsx
+?? digitalbanking-frontend/src/features/auth/v1/PasscodeWorkspace.tsx
+?? digitalbanking-frontend/src/features/auth/v1/passcode-api.ts
+?? digitalbanking-frontend/src/features/auth/v1/passcode.test.tsx
+?? digitalbanking-frontend/src/features/auth/v2/OtpChallenge.module.css
+?? digitalbanking-frontend/src/features/auth/v2/OtpCooldown.test.tsx
+?? digitalbanking-frontend/src/features/fraud/v1/
+?? digitalbanking-frontend/src/features/staff/v1/StaffLookup.module.css
+?? digitalbanking-frontend/src/features/staff/v1/StaffLookup.test.tsx
+?? digitalbanking-frontend/src/features/staff/v1/StaffLookup.tsx
+?? digitalbanking-frontend/src/features/staff/v1/staff-lookup-api.ts
+?? digitalbanking-frontend/src/features/transfers/v1/TransferForm.module.css
+?? digitalbanking-frontend/src/features/transfers/v1/TransferReceipt.test.tsx
+?? digitalbanking-frontend/src/features/transfers/v1/TransferReceipt.tsx
+?? digitalbanking-frontend/src/mocks/MakerCheckerPreview.tsx
+?? digitalbanking-frontend/src/mocks/UIUXPreview.tsx
+?? digitalbanking-frontend/src/mocks/maker-checker-handlers.ts
+?? digitalbanking-frontend/src/shared/auth/multitab-logout.test.ts
+?? digitalbanking-frontend/src/shared/auth/session-coordination.ts
+?? digitalbanking-frontend/src/shared/auth/step-up.test.ts
+?? digitalbanking-frontend/src/shared/auth/step-up.ts
+?? digitalbanking-frontend/src/shared/ui/
+?? skill-fe/

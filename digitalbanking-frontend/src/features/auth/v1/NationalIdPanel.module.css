@@ -1,0 +1,139 @@
+.launchButton {
+  background: linear-gradient(110deg, #245b9d, #327abf);
+  border: 1px solid #245b9d;
+  box-shadow: 0 5px 14px #245b9d26;
+  font-weight: 600;
+}
+.launchButton:hover {
+  box-shadow: 0 7px 18px #245b9d38;
+}
+.modal :global(.ant-modal-content) {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.modal :global(.ant-modal-header) {
+  padding: 22px 28px 0;
+  margin: 0;
+}
+.modal :global(.ant-modal-body) {
+  padding: 20px 28px 28px;
+}
+.modalTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #183b67;
+}
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 14px;
+  background: linear-gradient(125deg, #183b67, #286ca9);
+  color: #fff;
+}
+.heroIcon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 58px;
+  height: 64px;
+  border: 1px solid #ffffff45;
+  background: #ffffff14;
+  border-radius: 16px;
+  font-size: 34px;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  color: #d6e7ff;
+}
+.hero h3 {
+  font-size: 20px;
+  margin: 7px 0;
+  color: #fff;
+}
+.hero p {
+  font-size: 14px;
+  color: #e2edff;
+  margin: 0;
+}
+.saved {
+  border: 1px solid #ccdaec;
+  background: #f0f5fc;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-top: 20px;
+  color: #183b67;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.saved p {
+  margin: 0;
+}
+.note {
+  color: #53667e;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 16px 0;
+}
+.note :global(.anticon) {
+  color: #286ca9;
+  margin-right: 5px;
+}
+.form {
+  margin-top: 22px;
+}
+.form > label {
+  display: block;
+  color: #183b67;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.form :global(.ant-input-affix-wrapper) {
+  min-height: 50px;
+  background: #f8faff;
+  border-radius: 10px;
+}
+.form :global(.ant-input-prefix) {
+  color: #4979ad;
+  margin-right: 10px;
+}
+.form :global(.ant-input) {
+  background: transparent;
+}
+.form > p {
+  color: #53667e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.actions {
+  width: 100%;
+  padding-top: 18px;
+  border-top: 1px solid #e5ecf5;
+}
+@media (max-width: 480px) {
+  .modal :global(.ant-modal-header) {
+    padding: 20px 18px 0;
+  }
+  .modal :global(.ant-modal-body) {
+    padding: 18px;
+  }
+  .hero {
+    padding: 20px;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .heroIcon {
+    flex-basis: 42px;
+    height: 48px;
+    font-size: 26px;
+  }
+  .hero h3 {
+    font-size: 18px;
+  }
+  .launchButton {
+    width: 100%;
+  }
+}

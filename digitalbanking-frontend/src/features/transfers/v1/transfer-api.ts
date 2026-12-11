@@ -7,6 +7,7 @@ import {
 } from "../../../shared/api/client";
 import { isApiId } from "../../../shared/lib/id";
 import { purposeSchema } from "./transfer-purpose";
+import { verifyStepUp } from "../../../shared/auth/step-up";
 import { isMoney, moneyToMinorUnits } from "../../../shared/lib/money";
 import {
   isTransferReference,
@@ -53,14 +54,6 @@ export const transferChallengeSchema = z
   })
   .refine((value) => value.remainingAttempts <= value.maxAttempts);
 export type TransferChallenge = z.infer<typeof transferChallengeSchema>;
-const verified = z.object({
-  challengeId: z.uuid(),
-  status: z.literal("VERIFIED"),
-  purpose: z.literal("TRANSFER_STEP_UP"),
-  verifiedAt: z.iso.datetime({ offset: true }),
-  expiresAt: z.iso.datetime({ offset: true }),
-  correlationId: z.string(),
-});
 export type TransferOutcome =
   | {
       kind: "completed" | "pending";
@@ -159,21 +152,7 @@ export function createTransferApi(client: ApiClient, csrf: () => string) {
       otp: string,
       signal: AbortSignal,
     ) {
-      if (!/^[0-9]{6,8}$/.test(otp) || !challenge.methods.includes("OTP"))
-        throw new TypeError("Invalid OTP proof");
-      const response = await client.request("/auth/step-up/verify", {
-        method: "POST",
-        csrfToken: csrf(),
-        signal,
-        body: { challengeId: challenge.challengeId, method: "OTP", otp },
-      });
-      const parsed = verified.safeParse(response.data);
-      if (
-        response.status !== 200 ||
-        !parsed.success ||
-        parsed.data.challengeId !== challenge.challengeId
-      )
-        throw new ApiError("INVALID_RESPONSE", response);
+      await verifyStepUp(client, csrf(), challenge, otp, signal);
     },
     async resend(challenge: TransferChallenge, signal: AbortSignal) {
       const response = await client.request(

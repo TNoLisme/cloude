@@ -67,20 +67,20 @@ it.each([
     const dailyAmount = screen.getByLabelText<HTMLInputElement>(
       "Hạn mức trong ngày (VND)",
     );
-    fireEvent.change(perAmount, { target: { value: "50000000.01" } });
-    fireEvent.change(dailyAmount, { target: { value: "100000000.00" } });
+    fireEvent.change(perAmount, { target: { value: "50000001" } });
+    fireEvent.change(dailyAmount, { target: { value: "100000000" } });
     const review = screen.getByRole<HTMLButtonElement>("button", {
       name: "Xem lại đề xuất",
     });
     expect(review.disabled).toBe(true);
-    fireEvent.change(perAmount, { target: { value: "50000000.00" } });
+    fireEvent.change(perAmount, { target: { value: "50000000" } });
     expect(review.disabled).toBe(false);
     fireEvent.click(review);
     const dialog = await screen.findByRole("dialog");
     fireEvent.click(within(dialog).getByRole("button", { name: "Xác nhận" }));
     await within(dialog).findByText(message);
-    expect(perAmount.value).toBe("50000000.00");
-    expect(dailyAmount.value).toBe("100000000.00");
+    expect(perAmount.value).toBe("50000000");
+    expect(dailyAmount.value).toBe("100000000");
     fireEvent.click(
       within(dialog).getByRole("button", { name: "Thử lại cùng yêu cầu" }),
     );
@@ -92,5 +92,9 @@ it.each([
       new Headers(first?.headers).get("Idempotency-Key"),
     );
     expect(second?.body).toBe(first?.body);
+    expect(JSON.parse(String(first?.body)).perTransactionLimit).toBe(
+      "50000000.00",
+    );
+    expect(JSON.parse(String(first?.body)).dailyLimit).toBe("100000000.00");
   },
 );
