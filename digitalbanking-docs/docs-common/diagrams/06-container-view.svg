@@ -1,108 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="06-container-view-title 06-container-view-desc">
-  <title id="06-container-view-title">Digital Banking MVP — Container view</title>
-  <desc id="06-container-view-desc">A React SPA reaches Nginx over HTTPS, which proxies API calls to the Spring Boot modular monolith; the monolith owns PostgreSQL, calls OTP, notification and FIDO simulators, and exposes metrics to Prometheus.</desc>
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
-    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
-    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
-  </defs>
-
-  <rect width="100%" height="100%" fill="#f5f5f5"/>
-
-  <line x1="220" y1="256" x2="268" y2="256" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-  <line x1="412" y1="256" x2="460" y2="256" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-  <line x1="700" y1="256" x2="748" y2="256" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
-  <line x1="580" y1="208" x2="580" y2="160" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
-  <line x1="580" y1="304" x2="580" y2="368" stroke="#2e5aa8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-link)"/>
-
-  <rect x="224" y="236" width="40" height="12" rx="2" fill="#f5f5f5"/>
-  <text x="244" y="245" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS</text>
-
-  <rect x="420" y="236" width="32" height="12" rx="2" fill="#f5f5f5"/>
-  <text x="436" y="245" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">API</text>
-
-  <rect x="706" y="236" width="36" height="12" rx="2" fill="#f5f5f5"/>
-  <text x="724" y="245" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">JDBC</text>
-
-  <rect x="588" y="178" width="52" height="12" rx="2" fill="#f5f5f5"/>
-  <text x="614" y="187" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">METRICS</text>
-
-  <rect x="588" y="330" width="84" height="12" rx="2" fill="#f5f5f5"/>
-  <text x="630" y="339" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REST/SMTP/SMS</text>
-
-  <rect x="40" y="216" width="180" height="80" rx="6" fill="#f5f5f5"/>
-  <rect x="40" y="216" width="180" height="80" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
-  <rect x="48" y="224" width="40" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
-  <text x="68" y="233" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CLIENT</text>
-  <text x="130" y="260" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Customer SPA</text>
-  <text x="130" y="276" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">React 19 · TypeScript · Vite</text>
-
-  <rect x="268" y="216" width="144" height="80" rx="6" fill="#f5f5f5"/>
-  <rect x="268" y="216" width="144" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-  <rect x="276" y="224" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
-  <text x="292" y="233" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EDGE</text>
-  <text x="340" y="260" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Nginx</text>
-  <text x="340" y="276" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">TLS 1.2+ · :443</text>
-
-  <rect x="460" y="208" width="240" height="96" rx="6" fill="#f5f5f5"/>
-  <rect x="460" y="208" width="240" height="96" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
-  <rect x="468" y="216" width="28" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
-  <text x="482" y="225" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">APP</text>
-  <text x="580" y="252" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Application</text>
-  <text x="580" y="268" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Spring Boot · Java 21</text>
-  <text x="580" y="282" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">modular monolith</text>
-
-  <rect x="748" y="216" width="160" height="80" rx="6" fill="#f5f5f5"/>
-  <rect x="748" y="216" width="160" height="80" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
-  <rect x="756" y="224" width="32" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
-  <text x="772" y="233" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
-  <text x="828" y="260" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PostgreSQL 16</text>
-  <text x="828" y="276" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">schema banking</text>
-
-  <rect x="490" y="96" width="180" height="64" rx="6" fill="#f5f5f5"/>
-  <rect x="490" y="96" width="180" height="64" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-  <rect x="498" y="104" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
-  <text x="512" y="113" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OBS</text>
-  <text x="580" y="132" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Prometheus</text>
-  <text x="580" y="148" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Grafana · /actuator</text>
-
-  <rect x="460" y="368" width="240" height="80" rx="6" fill="#f5f5f5"/>
-  <rect x="460" y="368" width="240" height="80" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
-  <rect x="468" y="376" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
-  <text x="482" y="385" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
-  <text x="580" y="412" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">External simulators</text>
-  <text x="580" y="428" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">OTP · Notification · FIDO</text>
-
-  <line x1="40" y1="504" x2="920" y2="504" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
-  <text x="40" y="520" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
-
-  <rect x="40" y="536" width="14" height="10" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
-  <text x="60" y="544" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Client</text>
-
-  <rect x="120" y="536" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-  <text x="140" y="544" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Backend</text>
-
-  <rect x="204" y="536" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
-  <text x="224" y="544" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Focal</text>
-
-  <rect x="278" y="536" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
-  <text x="298" y="544" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Store</text>
-
-  <rect x="352" y="536" width="14" height="10" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
-  <text x="372" y="544" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">External</text>
-
-  <rect x="440" y="536" width="14" height="10" rx="2" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="460" y="544" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Optional</text>
-
-  <line x1="528" y1="542" x2="556" y2="542" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-  <text x="564" y="544" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">HTTP / API</text>
-
-  <line x1="644" y1="542" x2="672" y2="542" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
-  <text x="680" y="544" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">SQL</text>
-
-  <line x1="724" y1="542" x2="752" y2="542" stroke="#2e5aa8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-link)"/>
-  <text x="760" y="544" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Notify</text>
-
-  <line x1="820" y1="542" x2="848" y2="542" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
-  <text x="856" y="544" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Metrics</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" role="img" aria-labelledby="06-container-view-title 06-container-view-desc">
+<title id="06-container-view-title">Digital Banking — topology theo code và workflow main</title>
+<desc id="06-container-view-desc">Browser tải static từ S3/CloudFront, gọi backend EC2 qua API ingress của môi trường; backend dùng RDS private, SMS gateway và advisory SystemOne opt-in. WebAuthn user verification nằm trên authenticator, metrics yêu cầu scraper cấu hình riêng.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4f5d75"/></marker></defs>
+<rect width="1200" height="650" fill="#f5f5f5"/>
+<text x="25" y="24" font-family="system-ui,sans-serif" font-size="17" fill="#2d3142">Digital Banking — container view / main</text>
+<path d="M125 200 L125 85 L280 85" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="140" y="76" font-family="system-ui,sans-serif" font-size="11" fill="#4f5d75">Static HTTPS</text>
+<path d="M225 250 L280 250" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="236" y="240" font-family="system-ui,sans-serif" font-size="11" fill="#4f5d75">API</text>
+<path d="M530 250 L610 250" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="540" y="240" font-family="system-ui,sans-serif" font-size="11" fill="#4f5d75">HTTP nội bộ</text>
+<path d="M860 250 L940 250" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="883" y="240" font-family="system-ui,sans-serif" font-size="11" fill="#4f5d75">JDBC</text>
+<path d="M735 295 L735 420" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="750" y="355" font-family="system-ui,sans-serif" font-size="11" fill="#4f5d75">HTTP, ngoài DB TX</text>
+<path d="M860 275 L900 275 L900 465 L940 465" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="902" y="360" font-family="system-ui,sans-serif" font-size="11" fill="#4f5d75">Advisory</text>
+<path d="M125 300 L125 420" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="137" y="365" font-family="system-ui,sans-serif" font-size="11" fill="#4f5d75">WebAuthn</text>
+<path d="M1055 130 L1055 170 L735 170 L735 205" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="850" y="160" font-family="system-ui,sans-serif" font-size="11" fill="#4f5d75">HTTP có auth</text>
+<g id="browser"><rect x="25" y="200" width="200" height="100" rx="5" fill="#fff" stroke="#4f5d75"/><text x="125.0" y="235" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="#2d3142">Browser</text><text x="125.0" y="260" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#4f5d75">React SPA / cookie + CSRF</text></g>
+<g id="static"><rect x="280" y="40" width="250" height="90" rx="5" fill="#fff" stroke="#4f5d75"/><text x="405.0" y="75" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="#2d3142">S3 / CloudFront</text><text x="405.0" y="100" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#4f5d75">Static dist từ workflow CD</text></g>
+<g id="ingress"><rect x="280" y="205" width="250" height="90" rx="5" fill="#fff" stroke="#4f5d75"/><text x="405.0" y="240" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="#2d3142">API ingress</text><text x="405.0" y="265" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#4f5d75">/api/v1 - cấu hình môi trường</text></g>
+<g id="backend"><rect x="610" y="205" width="250" height="90" rx="5" fill="#fff" stroke="#4f5d75"/><text x="735.0" y="240" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="#2d3142">EC2 backend container</text><text x="735.0" y="265" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#4f5d75">Java 21 / Spring Boot 4.1.3</text></g>
+<g id="db"><rect x="940" y="205" width="230" height="90" rx="5" fill="#fff" stroke="#4f5d75"/><text x="1055.0" y="240" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="#2d3142">RDS PostgreSQL 16</text><text x="1055.0" y="265" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#4f5d75">JDBC 5432 / private</text></g>
+<g id="sms"><rect x="610" y="420" width="250" height="90" rx="5" fill="#fff" stroke="#4f5d75"/><text x="735.0" y="455" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="#2d3142">SMS gateway / sns-bridge</text><text x="735.0" y="480" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#4f5d75">OTP và outbox opt-in</text></g>
+<g id="ai"><rect x="940" y="420" width="230" height="90" rx="5" fill="#fff" stroke="#4f5d75"/><text x="1055.0" y="455" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="#2d3142">SystemOne</text><text x="1055.0" y="480" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#4f5d75">Advisory opt-in, ngoài TX tiền</text></g>
+<g id="auth"><rect x="25" y="420" width="250" height="90" rx="5" fill="#fff" stroke="#4f5d75"/><text x="150.0" y="455" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="#2d3142">Native authenticator</text><text x="150.0" y="480" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#4f5d75">WebAuthn PIN / biometric UV</text></g>
+<g id="metrics"><rect x="940" y="40" width="230" height="90" rx="5" fill="#fff" stroke="#4f5d75"/><text x="1055.0" y="75" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="#2d3142">Scraper (nếu cấu hình)</text><text x="1055.0" y="100" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#4f5d75">GET /actuator/prometheus</text></g>
+<text x="25" y="560" font-family="system-ui,sans-serif" font-size="13" fill="#2d3142">API ingress/TLS và CloudFront origin phải kiểm ở môi trường: repo chưa provision đầy đủ.</text>
+<text x="25" y="585" font-family="system-ui,sans-serif" font-size="13" fill="#2d3142">Nginx là mẫu local/VPS; Fraud T2 là in-process; không có FIDO simulator RPC hoặc source purge.</text>
+<text x="25" y="610" font-family="system-ui,sans-serif" font-size="13" fill="#2d3142">OTP/outbox dispatch và SystemOne HTTP không giữ transaction tiền; score không điều khiển settlement.</text>
 </svg>

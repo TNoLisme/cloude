@@ -59,32 +59,28 @@ flowchart LR
 
 Backend là một Spring Boot modular monolith, chia theo module và lớp Ports & Adapters: adapter vào (REST), application/use case, domain và adapter ra (JPA/JDBC, gateway). Module giao tiếp nội bộ qua API/port của provider; không phải các microservice độc lập. Frontend là React SPA được tổ chức theo feature, với `app/`, `features/`, `shared/`, `mocks/` và `e2e/`.
 
-`POST /api/v1/transfer-risk-assessment` là advisory-only: kiểm tra quyền/ownership và lấy dữ liệu tổng hợp phía server, không tạo transfer, ledger hay OTP; `POST /transfers` không phụ thuộc kết quả advisory. Frontend gửi hai lượt cho cùng bản nháp: lượt một `includeClassifier=false` để trả rule nhanh, lượt hai `includeClassifier=true` để rule chạy lại rồi gọi classifier SystemOne trong ngân sách còn lại. Kết quả kết hợp theo OR: rule cảnh báo hoặc điểm SystemOne đạt ngưỡng có version trong `banking.advisory_config` thì trả cảnh báo. Thiếu lịch sử, quá hạn, classifier lỗi/không trả điểm hoặc hết quota không chặn nút xác nhận; lỗi classifier không xóa cảnh báo rule đã có. SystemOne mặc định tắt. Khi bật, thiếu URL/key/model làm ứng dụng dừng khởi động. Request đã xác thực dùng bucket quota advisory riêng, có giới hạn theo customer lấy từ `APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE` (mặc định 30/phút); không dùng bucket quota đọc chung. Backend giới hạn tối đa hai assessment đồng thời mỗi instance, ngân sách mặc định 2.000 ms và chừa 100 ms trước classifier; frontend dừng chờ sau 2.500 ms. Đây là cảnh báo bất thường, không phải xác suất gian lận hoặc quyết định chặn giao dịch.
+`POST /api/v1/transfer-risk-assessment` là advisory-only: xác thực/ownership và aggregate phía server, không tạo transfer/ledger/OTP. Client hiện gửi một request `includeClassifier=true` với capability `scenarios-v4`; rule facts được tính trước rồi đưa vào SystemOne trong deadline chung. Provider SUCCESS chọn NONE/YELLOW/RED theo threshold có version (seed0.700/0.900); có thể hạ warning rule hoặc tạo generic warning. Provider không có score hợp lệ thì fallback rule. Baseline/v1/v2/v3 giữ semantics tương thích riêng, không dùng OR baseline để mô tả v4. Backend capacity2/instance, budget4500ms, reserve100ms, provider tối đa4s; client timeout5000ms. Advisory lỗi/loading không khóa Confirm và POST /transfers không đọc score. Feature/provider mặc định tắt, enable provider thiếu URL/key/model fail startup. Quota advisory riêng theo customer mặc định30/phút. Đây không phải xác suất gian lận hoặc quyết định money path.
 
 ```mermaid
 sequenceDiagram
     actor Customer as Khách hàng
     participant FE as React review panel
     participant API as TransferRiskAssessment API
-    participant DB as Account Transfer config DB
+    participant DB as Read-only projections/config
     participant SO as SystemOne
-    Customer->>FE: Xem lại bản nháp chuyển tiền
-    FE->>API: POST assessment includeClassifier=false
-    API->>DB: Kiểm quyền ownership và tổng hợp rule
-    DB-->>API: Dữ liệu lịch sử và policy
-    API-->>FE: Kết quả rule-only
-    FE-->>Customer: Hiển thị cảnh báo nếu có
-    FE->>API: POST cùng bản nháp includeClassifier=true
-    API->>DB: Tính lại rule và đọc ngưỡng hiệu lực
-    DB-->>API: Kết quả rule và cấu hình
-    opt Đủ lịch sử và còn ngân sách
-        API->>SO: Gửi feature tối thiểu trong timeout còn lại
-        SO-->>API: Điểm hoặc lỗi
+    Customer->>FE: Xem lại nháp chuyển tiền
+    FE->>API: Một POST, scenarios-v4, includeClassifier=true
+    API->>DB: Auth/ownership, rule/scenario facts, config theo version
+    DB-->>API: Snapshot tại mốc T
+    opt Đủ dữ liệu, provider enabled và còn budget chung4500ms
+        API->>SO: Aggregate allowlist + rule facts, timeout<=4s
+        SO-->>API: Score hợp lệ hoặc outcome lỗi
     end
-    API-->>FE: Kết quả kết hợp OR hoặc trạng thái advisory
-    FE-->>Customer: Cập nhật cảnh báo, không khóa xác nhận
-    Customer->>FE: Xác nhận giao dịch
-    FE->>API: POST /transfers theo luồng độc lập
+    API->>API: SUCCESS chọn NONE/YELLOW/RED, thiếu score fallback rule
+    API-->>FE: Sáu field v4, một JSON cuối
+    FE-->>Customer: Cảnh báo nếu có, Confirm vẫn độc lập
+    Customer->>FE: Xác nhận
+    FE->>API: POST /transfers theo luồng T0/T1/T2 riêng
 ```
 
 Các biến môi trường `APP_TRANSFER_ADVISORY_*` được bind trong `application.yml`:
@@ -320,7 +316,7 @@ erDiagram
         BIGINT transfer_id PK, FK
         BIGINT customer_id FK
         BIGINT source_account_id FK
-        NUMERIC(19,2) amount FK
+        NUMERIC amount FK "precision 19, scale 2"
         CHAR(3) currency FK
         TIMESTAMPTZ transfer_created_at FK
     }

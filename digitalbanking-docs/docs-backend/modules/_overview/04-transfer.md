@@ -57,7 +57,7 @@ Module `transfer` sở hữu độc quyền 2 bảng (`04. Database design & ana
 3. **Pha `T2` — Hạch toán Nguyên tử (`READ_COMMITTED`, `lock_timeout = 2s`, `statement_timeout = 5s`):**
    - Tuân thủ nghiêm ngặt thứ tự khóa toàn cục (`DEC-TRF-008`):
      1. `Limit.lockStepUpGuard(customerId)`.
-     2. Khóa dòng `transfer` (`FOR UPDATE NOWAIT`) và kiểm tra fencing token (`attempt_epoch`/`attempt_token`).
+     2. Khóa dòng `transfer` (`FOR UPDATE SKIP LOCKED`) và kiểm tra fencing token (`attempt_epoch`/`attempt_token`).
      3. `AccountBalance.lockTransferAccounts(sourceId, destId)` (`ORDER BY account_id ASC FOR UPDATE`).
      4. Chụp mốc thời gian kết thúc logic `terminal_at = clock_timestamp()` từ primary, quy đổi ngày nghiệp vụ `Asia/Ho_Chi_Minh`, rồi gọi `TransferLimits.lockAndCheck(guard, reservation, terminalAt, businessDate)` (`CUSTOMER` trước, `ACCOUNT` sau).
      5. `FraudEvaluation.evaluateTransfer(facts)` (In-process, ngân sách 1 giây, cô lập lỗi bằng JDBC Savepoint fail-open).

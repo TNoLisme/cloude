@@ -220,7 +220,7 @@ sha256sum "$BACKUP_FILE" > "${BACKUP_FILE}.sha256"
    - Không có `available_balance < 0` hoặc `ledger_balance < 0`.
    - `available_balance <= ledger_balance`; MVP không hold nên kỳ vọng hai giá trị bằng nhau và khớp tổng ledger.
    - Tổng `DEBIT == CREDIT` trên mọi transfer `COMPLETED`.
-5. Chạy `AuditVerificationJob` để xác nhận chuỗi `prev_hash -> record_hash` liên tục; nếu fail, dừng purge/archive và chạy `R-AUD-02`.
+5. Dùng AuditChainJdbcVerifier qua harness/caller quản trị được kiểm soát để xác nhận chuỗi prev_hash → record_hash; main không có verification scheduler hoặc CLI/HTTP verify-chain riêng. Lưu kết quả và revision; nếu mismatch, dừng archive và chạy R-AUD-02.
 6. Chỉ mở lại lưu lượng sau khi health/smoke test và invariant pass.
 
 Nguồn: `08` §8.3–§8.5, `design/02` §10, `design/01` §7.6.

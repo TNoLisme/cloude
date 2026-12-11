@@ -83,17 +83,15 @@ Nguồn: `08` §4, `06` §11.3, `10` §4.7–§4.8.
 ### 3.1. Topology logic
 
 ```mermaid
-flowchart TB
-    Browser["Customer / Staff Browser (SPA)"] -->|HTTPS TLS 1.2/1.3| Nginx["Nginx Reverse Proxy\n(Static SPA + /api/v1 proxy + Rate Limit)"]
-
-    subgraph PrivateNet["Private Backend Network (Docker Compose / Cloud VPC)"]
-        Nginx -->|HTTP Internal :8080| App["Spring Boot 4.1.3\n(Java 21, 11 Modules, In-process Fraud)"]
-        App -->|JDBC :5432\nHikariCP + Flyway| PG[("PostgreSQL 16\n(Schema: banking)")]
-        App -.->|Adapter Port| Sim["OTP / Notification / FIDO\nSimulated Adapters"]
-        App -->|/actuator/prometheus| Obs["Prometheus / Grafana\n& Structured JSON Logs"]
-    end
-
-    PG -->|pg_dump / Archive| Backup[("Encrypted Backup\n& Audit Export Storage")]
+flowchart LR
+    U[Browser] -->|Static HTTPS| CF[S3 / CloudFront SPA]
+    U -->|/api/v1 HTTPS| IN[API ingress theo cấu hình môi trường]
+    IN --> BE[EC2 backend container - Java21 / Boot4.1.3]
+    BE -->|JDBC private| PG[(RDS PostgreSQL16)]
+    BE -->|HTTP OTP/outbox opt-in, ngoài money TX| SMS[SMS gateway / sns-bridge]
+    BE -.->|Advisory opt-in, ngoài money TX| AI[SystemOne]
+    U <-->|WebAuthn credential và UV| AU[Authenticator native]
+    MET[Scraper cấu hình riêng] -.->|GET /actuator/prometheus có auth| BE
 ```
 
 Nguồn: `05` §3.1, `06` §11.1, `08` §3.2.

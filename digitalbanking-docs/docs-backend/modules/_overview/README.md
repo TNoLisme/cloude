@@ -58,7 +58,7 @@ com.simulatedbank.banking.<module>/
 1. **Một chủ sở hữu ghi duy nhất cho mỗi bảng (`Single Write-Owner per Table`):** Không một module nào được phép `INSERT`, `UPDATE`, `DELETE` trực tiếp vào bảng thuộc sở hữu của module khác. Mọi thay đổi trạng thái chéo phải gọi qua interface trong gói `<target_module>.api.*`.
 2. **Đặt ranh giới Transaction ở tầng `application`:** Controller (`adapter/in`) chỉ kiểm tra cú pháp đầu vào, gọi `application` service và trả kết quả. Không gắn `@Transactional` trên Controller.
 3. **Thứ tự khóa toàn cục chống Deadlock (`Global Lock Ordering` — `DEC-TRF-008`, `design/02` §7):**
-   - Trong pha hạch toán `T2`: `1. Customer Step-Up Guard` $\rightarrow$ `2. transfer (FOR UPDATE NOWAIT)` $\rightarrow$ `3. account (ORDER BY account_id ASC FOR UPDATE)` $\rightarrow$ `4. limit_usage (CUSTOMER trước -> ACCOUNT sau FOR UPDATE)` $\rightarrow$ `5. pg_advisory_xact_lock('audit:chain')` ở bước cuối cùng trước khi commit.
+   - Trong pha hạch toán `T2`: `1. Customer Step-Up Guard` $\rightarrow$ `2. transfer (FOR UPDATE SKIP LOCKED)` $\rightarrow$ `3. account (ORDER BY account_id ASC FOR UPDATE)` $\rightarrow$ `4. limit_usage (CUSTOMER trước -> ACCOUNT sau FOR UPDATE)` $\rightarrow$ `5. pg_advisory_xact_lock(4707744067222718542)` ở bước cuối cùng trước khi commit.
 4. **Module `common` là nền tảng một chiều:** Tất cả các module nghiệp vụ (`01..10`) được phép phụ thuộc vào `common` ([[digitalbanking-docs/docs-backend/modules/_overview/11-common.md]]), nhưng `common` **tuyệt đối không** phụ thuộc ngược vào bất kỳ module nghiệp vụ nào.
 5. **Không phụ thuộc vòng (`No Circular Dependencies`):**
    - `identity`, `customer`, `account` là lớp nền tảng, không phụ thuộc `transfer`.
@@ -90,14 +90,16 @@ sequenceDiagram
         Note over Trf,Lim: Pha T0: Tra cứu Idempotency & Đánh giá Step-up dưới Customer Guard (DEC-TRF-008)
         Trf->>Lim: lockStepUpGuard(customerId) & evaluateStepUpUnderGuard()
         Trf->>Id: Nếu vượt ngưỡng Step-up & chưa có challenge VERIFIED -> requestChallenge()
-        Id-->>Client: 428 STEP_UP_REQUIRED (không tạo transfer/idempotency/ledger/reservation)
+        Id-->>Trf: Challenge đã issue/dispatch
+        Trf-->>Client: 428 STEP_UP_REQUIRED, chưa tạo intent
+        Client->>Id: Verify OTP rồi retry cùng key/payload với Transfer
     end
 
     rect rgb(235, 245, 255)
         Note over Trf,Aud: Pha T1 (Short TX): Ghi nhận ý định giao dịch bền vững (DEC-TRF-017)
         Trf->>Lim: lockStepUpGuard(customerId)
         Trf->>Trf: INSERT transfer(PENDING, step_up_challenge_id = NULL) + INSERT idempotency_record(RECEIVED)
-        Trf->>Lim: reserveForPendingTransfer(transferId, customerId, amount)
+        Trf->>Lim: reserveForPendingTransfer(guard, transferLink, stepUpDecision)
         Trf->>Id: consumeVerified(challengeRef) [status = 'VERIFIED', SET consumed_at = clock_timestamp()]
         Trf->>Trf: UPDATE transfer SET step_up_challenge_id = challengeId
         Trf->>Aud: recordInTransaction(TRANSFER_CREATED) [C1 Fail-closed]
@@ -106,13 +108,13 @@ sequenceDiagram
     rect rgb(235, 255, 240)
         Note over Trf,Aud: Pha T2 (Atomic Accounting TX): Guard -> Khóa -> Kiểm tra -> Hạch toán -> Audit
         Trf->>Lim: lockStepUpGuard(customerId)
-        Trf->>Trf: SELECT transfer FOR UPDATE NOWAIT
-        Trf->>Acc: lockTransferAccountsInOrder(sourceId, destId) [ORDER BY account_id ASC]
-        Trf->>Lim: lockAndCheckLimitsInT2(customerId, sourceId, amount)
-        Trf->>Frd: evaluateTransferInT2(transfer) [In-process 1s budget, Savepoint Fail-open]
+        Trf->>Trf: SELECT transfer FOR UPDATE SKIP LOCKED
+        Trf->>Acc: lockTransferAccounts(sourceId, destId) [ORDER BY account_id ASC]
+        Trf->>Lim: lockAndCheck(guard, reservation, terminalAt, businessDate)
+        Trf->>Frd: evaluateTransfer(facts) [In-process 1s budget, Savepoint Fail-open]
         Trf->>Acc: debitConditional(sourceId) & credit(destId)
-        Trf->>Led: postDoubleEntry(seq 1 DEBIT, seq 2 CREDIT)
-        Trf->>Lim: settleOrReleaseReservation(transferId, COMPLETED) [chốt sang limit_usage đúng 1 lần]
+        Trf->>Led: postDoubleEntry(command), verify seq1 DEBIT/seq2 CREDIT
+        Trf->>Lim: settleOrReleaseReservation(guard,reservation,outcome,terminalAt,date,completion) [chốt sang limit_usage đúng 1 lần]
         Trf->>Noti: enqueueTransferNotificationsInT2(PENDING)
         Trf->>Trf: UPDATE transfer(COMPLETED) & idempotency_record(COMPLETED)
         Trf->>Aud: recordInTransaction(FRAUD_FLAG_CREATED C2 -> TRANSFER_COMPLETED C1) [pg_advisory_xact_lock]
@@ -120,7 +122,7 @@ sequenceDiagram
     Trf-->>Client: 201 Created (Receipt)
 
     rect rgb(255, 248, 235)
-        Note over Noti: Pha T3 (Async Worker ngoài TX tiền): FOR UPDATE SKIP LOCKED -> Gửi thông báo -> SENT
+        Note over Noti: Pha T3 opt-in, claim token/lease trong TX ngắn rồi dispatch ngoài TX, ACK theo token còn hiệu lực
     end
 ```
 

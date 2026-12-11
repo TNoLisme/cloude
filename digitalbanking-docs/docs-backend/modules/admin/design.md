@@ -1,7 +1,7 @@
 # Admin module — Thiết kế triển khai (`BE-ADM-DOC-01`)
 
 > **Trạng thái:** Main đã có proposal/decision LIMIT_CHANGE, ROLE_CHANGE, ACCOUNT_STATUS_CHANGE, RETENTION_HOLD, provider thật và HTTP security; các report BE-ADM-* giữ kết quả theo revision gốc. Public tạo user/customer và đổi retention policy vẫn ngoài phạm vi.
-> **Baseline:** nhánh `datht-backend-rework`; source hiện tại được rà soát để tránh lặp lại implementation đã có.
+> **Baseline:** source main `9c52b055`; các evidence task giữ revision/lệnh và kết quả tại thời điểm chạy.
 > **Thẩm quyền:** `docs-common/01–11` > `docs-common/design/` > `docs-backend/`; mâu thuẫn chưa được chốt phải đi qua owner/reviewer tương ứng.
 
 ## 1. Căn cứ và nguyên tắc nguồn
@@ -24,7 +24,7 @@ Nguồn bắt buộc:
 1. `admin` không ghi trực tiếp bảng của `identity`, `limit`, `customer`, `account`, `fraud` hoặc `audit`.
 2. Consumer chỉ gọi `<provider>.api`; không import `application`, `domain`, `adapter` hoặc entity của provider.
 3. C2 audit và state mutation phải cùng transaction; audit failure rollback state. Không bắt exception persistence rồi tiếp tục trong transaction rollback-only.
-4. `APPROVED`, `EXPIRED` hoặc `step_up_challenge_id` xuất hiện khác nhau giữa overview/design và schema chuẩn. `04` và `07` có ưu tiên cao hơn; các điểm này là contract gates, không tự sửa bằng migration.
+4. Schema dùng BIGINT, không có EXPIRED/expiry/challenge/result column; APPROVED schema-reserved, synchronous approve persist APPLIED. Step-up binding qua Identity, không thêm cột approval ngoài migrations.
 5. Tài liệu chỉ ghi `Planned`, `Blocked`, `Not verified` cho phần chưa có evidence. Không ghi `DONE` chỉ vì interface hoặc route gate đã tồn tại.
 
 ## 2. Kết quả rà soát hiện trạng
@@ -60,7 +60,7 @@ Nguồn bắt buộc:
 - Tự quản lý `app_user`, role catalog, permission catalog, `user_role`, `user_privilege`, session hoặc `auth_challenge`.
 - Thay đổi định nghĩa role/permission (`target_type=ROLE`), đang là `OI-API-10`.
 - Search customer diện rộng, full PII, staff data-scope chưa chốt (`OI-API-08`, `OI-API-09`, `CUS-OI-05`).
-- Retention/legal-hold API/workflow chi tiết (`OI-API-07`), dù schema `approval_request` dành chỗ cho loại request này.
+- Đổi retention policy và purge nguồn. RETENTION_HOLD PLACE/RELEASE maker-checker và archive/verify đã có trong main.
 - Fraud rule engine hoặc fraud flag review state machine; Admin chỉ tích hợp read/review contract sau khi Fraud/Audit owner cung cấp.
 - Real notification/OTP provider; Admin dùng Step-up provider, không tự tạo OTP.
 - Microservice, message broker, distributed lock hoặc cache thay cho PostgreSQL transaction/row lock.
@@ -74,7 +74,7 @@ Nguồn bắt buộc:
 | `FR-050`, `UC-013`, `AC-028` | Maker tạo role/privilege request; Identity apply khi approve | role contract, expected version, revoke sessions, audit |
 | `FR-051`, `BRL-008`, `AC-028` | Four-Eyes, maker khác checker, step-up bắt buộc | DB check, service check, two-checker race, challenge single-use |
 | `FR-052`, `NFR-030` | PII/financial/audit payload phân loại và least privilege | log/response/audit scan, scope/permission matrix |
-| `FR-053`, `AC-029` | Approval path cho retention/legal hold chỉ mở sau contract | Không triển khai giả; gate OI-API-07 |
+| `FR-053`, `AC-029` | RETENTION_HOLD PLACE/RELEASE qua maker-checker, OTP và C2 | V30 hold/approval provenance, rollback; policy mutation/purge chưa mở |
 | `FR-038` | Correlation xuyên HTTP → approval → provider → audit | header/body/DB/log assertion |
 
 ## 5. Kiến trúc module và dependency
@@ -135,7 +135,7 @@ Index bắt buộc theo `04` §4.5.3: status+created time, type+status, target, 
 | Overview nêu `UUID/BIGINT`, `EXPIRED`, `expires_at`, `step_up_challenge_id`; `04` chuẩn hóa `BIGINT`, không có `EXPIRED`/expiry/challenge column | `_overview/10-admin.md` vs `04 §4.5.3` | **Đã chốt:** dùng `04`; V6 chỉ có cột canonical. Không thêm expiry/challenge/result column. |
 | `04` cho status `APPROVED` và `APPLIED`, trong khi contract apply cùng TX | `04 §4.5.3`, `design/05 §12.1` | **Đã chốt:** MVP `PENDING→APPLIED`/`REJECTED`; `APPROVED` schema-reserved, không có transition. Provider command nhận `APPROVED`, Admin persist `APPLIED`. |
 | Generic JSONB thiếu DB-level schema | `04 §4.5.3` | **Đã xử lý một phần:** typed payload + validation domain; DB vẫn chỉ có `NOT NULL`, không JSON Schema constraint. |
-| POST proposal chưa có semantics idempotency | `07 §5.6` | **Đã xử lý bởi CON-03:** V7 `admin_idempotency_record`, unique actor+operation+resource+key, insert-first, replay/conflict/in-progress, TTL/purge; ROLE proposal/decision mở, LIMIT proposal/approve fail-closed. |
+| POST proposal chưa có semantics idempotency | `07 §5.6` | **Đã xử lý bởi CON-03:** V7 `admin_idempotency_record`, unique actor+operation+resource+key, insert-first, replay/conflict/in-progress, TTL/purge; ROLE/LIMIT proposal/decision đều có provider thật; thiếu/sai numeric policy mới chặn LIMIT propose/approve503. |
 
 Migration `V6` đã chạy sau V1–V5, forward-only; không sửa migration cũ. Partial unique PENDING trên logical target vẫn **chưa được duyệt** và chưa có trong V6; không dựa vào application pre-check để tuyên bố chống race.
 
@@ -154,7 +154,7 @@ Migration `V6` đã chạy sau V1–V5, forward-only; không sửa migration cũ
 | `API-ADM-01` | `GET /api/v1/admin/customers/{customerId}` | `CUSTOMER_READ`/scope | Provider-owned read; không duplicate |
 | `API-ADM-02` | `GET /api/v1/admin/customers/{customerId}/accounts` | `ACCOUNT_READ`/scope | Provider/composition-owned read |
 
-`07` là semantic source; OpenAPI phải được cập nhật đồng thời trước code. Các API bổ sung và permission/scope vẫn có trạng thái review chưa hoàn tất. Không mở search customer, full PII, retention/legal-hold hoặc user search trong task core.
+`07` là semantic source; OpenAPI phải được cập nhật đồng thời trước code. Main còn có account-status và retention-hold proposal/decision, retention archive/verify và GET /admin/users (active staff keyset lookup) theo OpenAPI. Không có broad customer search, full PII hoặc retention policy mutation.
 
 ### 7.2. Validation và response contract
 
@@ -187,7 +187,7 @@ Hợp đồng đầy đủ nằm tại `07 §5.6`; quyết định tại `DEC-AD
 
 Maker step-up bind `bindingKey=Idempotency-Key` + proposal hash; Checker decision giữ bind `approvalId` của
 CON-02. `LIMIT_CHANGE` proposal/approve chạy thật qua `limit.api.LimitConfigMutationPort` từ BE-ADM-INT-01
-(`PENDING_APPROVAL`/`ACTIVE`/`SUPERSEDED`/`REJECTED`, `expectedVersion`); policy numeric vẫn chờ OI-API-05.
+(`PENDING_APPROVAL`/`ACTIVE`/`SUPERSEDED`/`REJECTED`, `expectedVersion`); policy numeric50M/lệnh,100M/ngày đã enforce, thiếu/sai config fail-closed503.
 
 ## 8. Workflow admin end-to-end
 
@@ -211,7 +211,7 @@ sequenceDiagram
     A-->>API: 201 ApprovalSummary
 ```
 
-Quy tắc: không tạo approval, limit pending row hoặc idempotency record trước khi step-up requirement/contract đã qua; validation thất bại không ghi audit nghiệp vụ. Nếu source owner giữ semantics `428` cho maker như `07 §8.5/§8.8`, phải chốt binding challenge khi `approvalId` chưa tồn tại; phương án an toàn là binding bằng canonical proposal hash + approved idempotency key hoặc action reference được tạo trước. Không tự đưa `approvalId = 0` hay binding lỏng.
+Quy tắc: không tạo approval, limit pending row hoặc durable idempotency record trước khi step-up đã qua; validation thất bại không ghi audit nghiệp vụ. Maker binding dùng Idempotency-Key + ADM-PROPOSAL-STEPUP-V1 hash gồm expectedVersion server capture. Không dùng approvalId giả; verified challenge được consume JOIN trong transaction tạo approval.
 
 ### 8.2. Checker approve/reject
 
@@ -224,9 +224,9 @@ sequenceDiagram
     participant LIM as Limit provider
     participant AUD as Audit C2
 
-    C->>API: POST /approvals/{id}/approve + decision + challenge
+    C->>API: POST /admin/{limits|roles}/{id}/approve + decision + challenge
     API->>API: auth + CHECKER + scope + input validation
-    API->>TX: begin; lock approval FOR UPDATE/NOWAIT
+    API->>TX: begin, lock approval FOR UPDATE chờ
     TX->>TX: status=PENDING, maker!=checker, type/target/version check
     TX->>ID: consumeVerified(SENSITIVE_ACTION), JOIN/MANDATORY
     alt APPROVE LIMIT_CHANGE
@@ -234,7 +234,8 @@ sequenceDiagram
     else APPROVE ROLE_CHANGE
         TX->>ID: applyApprovedRoleChange(...), JOIN/MANDATORY
     else REJECT
-        TX->>TX: no provider mutation
+        TX->>LIM: rejectPendingChange nếu LIMIT_CHANGE
+        TX->>TX: không apply role/limit mới
     end
     TX->>TX: set APPLIED or REJECTED + timestamps
     TX->>AUD: *_APPROVED or *_REJECTED, C2, cuối TX
@@ -243,10 +244,10 @@ sequenceDiagram
 
 Bất biến:
 
-- Lock approval trước khi đọc/validate trạng thái; nếu `NOWAIT` thất bại trả in-progress/conflict theo catalog đã chốt, không coi là reject.
+- Lock approval bằng FOR UPDATE chờ trước khi validate; checker sau đọc terminal trả409 APPROVAL_ALREADY_DECIDED. Không dùng NOWAIT/SKIP LOCKED cho approval decision; lỗi lock/timeout kỹ thuật theo Common mapping.
 - Re-check status, maker/checker, target state và provider expected version dưới transaction; preflight read không thay authoritative check.
 - `consumeVerified` chỉ được gọi trong transaction Admin; rollback apply phải hoàn lại consume theo contract.
-- `APPROVE` chỉ trả success sau provider mutation, approval state và C2 audit cùng commit. `REJECT` không gọi provider, vẫn ghi audit C2 và commit decision.
+- `APPROVE` chỉ trả success sau provider mutation, approval state và C2 audit cùng commit. `REJECT` không apply thay đổi mới; riêng LIMIT_CHANGE gọi rejectPendingChange để pending config thành REJECTED, cùng C2 và decision commit.
 - Hai Checker song song: một người thắng lock và commit; người còn lại không được apply lần hai, không consume challenge thành công lần hai.
 - Identity role apply nhận `ApprovedRoleChange` do Admin dựng từ approval đã lock/validate; không nhận raw HTTP object. `expectedVersion` lấy từ payload authoritative do Maker capture, không đọc trực tiếp bảng Identity trong Admin.
 
@@ -340,7 +341,7 @@ REST DTO, entity, domain value và provider DTO phải tách biệt. Application
 - **Controller/contract:** OpenAPI path/schema/header/status, CSRF/correlation, `428` challenge flow, `409` conflicts, pagination/sort whitelist, no-store.
 - **PostgreSQL migration:** PK/FK/check/index/status timestamp constraints, maker≠checker, duplicate PENDING race, JSON payload boundary, forward-only migration.
 - **Transaction integration:** request audit atomicity; approve limit/role + approval + C2 audit commit; reject no provider mutation; audit/provider failure rollback; challenge consume rollback.
-- **Concurrency:** two checker transactions; same-key proposal; same target proposals; stale limit/role version; lock timeout/NOWAIT; no double apply/session revoke.
+- **Concurrency:** two checker transactions; same-key proposal; same target proposals; stale limit/role version; lock timeout với FOR UPDATE chờ; no double apply/session revoke.
 - **Security:** anonymous/expired/disabled session, forged headers, missing permission, customer cross-scope, maker self-approve, self-escalation, step-up purpose/hash/key mismatch, replay consumed challenge, response/log/audit secret/PII scan.
 - **Provider contract:** Identity/Limit/Audit real implementation; fixture chỉ khi provider chưa có và phải ghi `Blocked`. Không dùng mock để chứng minh lock, unique, commit/rollback hoặc audit durability.
 - **Failure/recovery:** DB outage, provider timeout, audit C2 failure, response timeout after commit, crash before/after approval commit; retry semantics theo idempotency decision.
@@ -377,11 +378,11 @@ REST DTO, entity, domain value và provider DTO phải tách biệt. Application
 
 ## 14. Implementation gates
 
-- **Gate A — Contract:** đóng `ADM-OI-01..05`, permission/scope và OpenAPI/API error semantics; review provider owners. **CON-01: ADM-OI-03/04 chốt; ADM-OI-01/02/05 còn BLOCKED.**
-- **Gate B — Data:** canonical DDL/migration/idempotency decision, entity/repository/constraints/indexes, migration tests. **CON-01: DDL canonical + entity/repository + V6 fresh test DONE; idempotency BLOCKED.**
-- **Gate C — Core approval:** proposal service, typed payload, lock/state machine, step-up consume, idempotency, audit port; unit + PostgreSQL transaction tests. **CON-01: typed payload + lock/state machine DONE; service/step-up/idempotency/audit BLOCKED.**
-- **Gate D — Provider integration:** Limit/Identity/Audit thật; rollback/concurrency/session revoke; không fake production. **Identity DONE; Limit/Audit BLOCKED.**
+- **Gate A — Contract:** proposal/decision binding, idempotency và numeric Limit policy đã có runtime; API/OpenAPI/schema được đối chiếu. Owner sign-off theo evidence riêng, không lấy blocker CON-01 làm hiện trạng.
+- **Gate B — Data:** approval V6, admin idempotency V7 và các forward migrations tới V40 đã có; fresh-chain verification theo evidence. Không sửa migration cũ hoặc thêm result column ngoài source.
+- **Gate C — Core approval:** proposal/decision, typed payload, waiting lock/state, OTP step-up consume, idempotency và durable C2 đã triển khai; đánh giá test theo revision.
+- **Gate D — Provider integration:** Identity/Limit/Audit thật đã ghép, có rollback/concurrency/session revoke evidence; thiếu config/provider readiness vẫn fail-closed.
 - **Gate E — REST/read/security:** controllers, Problem mapping, Customer/Account scope, response/log masking, contract/security tests. **Đã mở (18/11/2026): API-01..04, SEC-01/02, TST-01..05 có evidence; tenant scope `ADM-OI-06` vẫn BLOCKED.**
 - **Gate F — Recovery/release:** timeout/crash/retry evidence, observability, OpenAPI validation, AC-028 test evidence và owner sign-off. **Technical evidence PASS (18/11/2026); owner sign-off PENDING → gate BLOCKED.** Xem [BE-ADM-REL-01.md](BE-ADM-REL-01.md).
 
-Thứ tự này là dependency plan, không phải tuyên bố runtime đã sẵn sàng.
+Các gate phân biệt source đã có với nghiệm thu/release; không tự ghi sign-off chuyên môn hoặc cloud verification từ kết quả local.

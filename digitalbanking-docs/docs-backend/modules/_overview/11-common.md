@@ -87,7 +87,7 @@ com.simulatedbank.banking.common/
 - Phản hồi lỗi theo chuẩn RFC 9457 Problem Details (`application/problem+json`) gồm: `type`, `title`, `status`, `detail`, `instance`, `code`, `correlationId`, `timestamp`, `retryable`, cùng `errors[]` cho lỗi validation và các trường mở rộng trong allowlist (`challenge`, `reference`, `transferStatus`, `failureCode`, `lockedUntil`).
 - Phản hồi thành công trả trực tiếp DTO theo schema của từng endpoint trong `07` §7.2/§8 (không bọc thêm lớp `data/meta`).
 - Ánh xạ ngoại lệ cơ sở dữ liệu PostgreSQL (`SQLSTATE`) sang mã lỗi hợp đồng API mà không bao giờ làm lộ câu lệnh SQL hay stack trace:
-  - `55P03`: owner xác định đúng `NOWAIT` in-progress $\rightarrow$ `409 IDEMPOTENCY_IN_PROGRESS`; lock timeout tài nguyên khác $\rightarrow$ `503 SERVICE_UNAVAILABLE` (`retryable = true`).
+  - `55P03`: DatabaseErrorMapper $\rightarrow$ `503 SERVICE_UNAVAILABLE`; HTTP claim busy trả409 từ empty SKIP LOCKED, không từ55P03 (`retryable = true`).
   - `40P01` (`deadlock_detected`) hoặc `57014` (`query_canceled` do `statement_timeout`): ánh xạ sang `503 SERVICE_UNAVAILABLE` (`retryable = true`).
   - `23505` (`unique_violation`): owner phân loại replay/conflict/in-progress cho idempotency hoặc mã lỗi nghiệp vụ `409` thuộc catalog; vi phạm bất biến sổ cái/hệ thống ánh xạ sang `500 INTERNAL_ERROR`.
 
