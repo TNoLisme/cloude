@@ -1,0 +1,39 @@
+{
+  "status": "FAIL",
+  "browser": "158.0.8127.107",
+  "scope": "loaded dashboard; CSS zoom only",
+  "checks": [],
+  "network": [
+    {
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 202,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/auth/otp/verify",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/accounts",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/transactions",
+      "status": 200,
+      "fromServiceWorker": false
+    },
+    {
+      "path": "/api/v1/limits",
+      "status": 200,
+      "fromServiceWorker": false
+    }
+  ],
+  "pageErrors": []
+}

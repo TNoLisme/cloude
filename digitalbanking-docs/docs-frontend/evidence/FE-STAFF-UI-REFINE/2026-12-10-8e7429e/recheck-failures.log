@@ -1,0 +1,13 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx (8 tests | 7 skipped) 6137ms
+   ✓ reads masked v1 accounts, opens account overview, and reads profile  6132ms
+ ✓ src/features/audit/v1/AuditSearch.test.tsx (19 tests | 18 skipped) 1967ms
+   ✓ restores applied audit filters from the URL on mount  1953ms
+
+ Test Files  2 passed (2)
+      Tests  2 passed | 25 skipped (27)
+   Start at  14:19:13
+   Duration  70.85s (transform 3.08s, setup 0ms, collect 58.07s, tests 8.10s, environment 2.76s, prepare 467ms)
+

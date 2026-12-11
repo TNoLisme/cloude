@@ -1,0 +1,10 @@
+browser-C3 PASS
+browser-C4 PASS
+browser-C1 PASS
+browser-Burst PASS
+browser-responsive PASS
+browser-customer-staff-denied PASS
+browser-C2-setup-new-pair PASS
+browser-C2-question PASS
+browser-C5-question PASS
+{"passed":9,"failed":0}

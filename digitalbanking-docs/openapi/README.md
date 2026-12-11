@@ -3,12 +3,24 @@
 > **Dự án:** Digital Banking MVP
 > **Tệp:** `digital-banking-v1.yaml`
 > **Phiên bản:** 1.5.0 — contract audit và extension advisory trên /api/v1
+
+> **Phiên bản:** 1.4.0 — baseline ứng dụng BE audit trên /api/v1
+
+> **Phiên bản hiện hành:** 1.9.0 — bản review bổ sung capability additive `scenarios-v4` (Provider-led two-tier warning với rule làm input & fallback) trên nền `scenarios-v3` (1.8.0) và contract audit 1.5.0; không thay nghiệm thu MVP
 > **Trạng thái:** Baseline backend bàn giao QA theo DEC-INT-020. Điều kiện cấu hình của từng phương thức Auth ghi bên dưới.
-> **Cập nhật:** 20/11/2026
+> **Cập nhật:** 07/12/2026
 
 ## 1. Mục đích
 
+**Cập nhật 08/12/2026 — scenarios-v4 (DEC-AI-04):** `X-Advisory-Capability: scenarios-v4` chuyển sang cơ chế Provider-led hai ngưỡng (`0.70` / `0.90`), trả về `warningLevel` (`NONE` / `YELLOW` / `RED`) và bỏ `reviewRecommended`; rule C1–C5 + `UNUSUAL_TRANSFER_BURST` đóng vai trò input cho SystemOne và fallback khi provider lỗi/timeout. `scenarios-v1`/`v2`/`v3` và baseline giữ tương thích.
+
+**Cập nhật07/12/2026 — scenarios-v3:** `X-Advisory-Capability: scenarios-v3` giữ C1–C5 và thêm customer-wide `UNUSUAL_TRANSFER_BURST`; response sáu trường với burst `WARNING`, reason riêng, case/question null, không câu hỏi. V2 không đổi. OpenAPI 1.8.0 và generated types đã kiểm tra bằng `api:check`; runtime QA mới/browser/owner review còn mở.
+
 **Cập nhật 04/12/2026:** thêm operation `assessTransferRisk` tại POST /transfer-risk-assessment (operation thứ 32), schema `TransferRiskAssessmentRequest`/`TransferRiskAssessmentResponse` và hai error status 409 `ACCOUNT_INACTIVE`, 503 `SERVICE_UNAVAILABLE`. Đây là bổ sung additive, giữ contract 31 operation cũ; `info.version` tăng lên `1.3.0`. Endpoint advisory thuần đọc, mặc định tắt bằng `app.transfer.advisory.enabled=false`, không tạo intent/idempotency/OTP/transfer/ledger và không ảnh hưởng POST /transfers. Response không có score hay xác suất, chỉ trạng thái và mã lý do allowlist. Request đã đăng nhập dùng bucket advisory riêng (30/phút, chặt hơn quota đọc chung) và không tiêu quota đọc chung.
+
+**FE-REL-V1-AUDIT-14 / 07/12/2026:** YAML v1 khớp BE audit tại b6f220f2; endpoint tiếp tục dưới /api/v1. WebAuthn cho thiết bị tin cậy, OTP cho step-up; v2 preview giữ YAML riêng. Mô tả kể từ v1.3.0 bên dưới là lịch sử nhánh passcode cũ. [Đối chiếu và kiểm chứng](../docs-frontend/management/26-audit-be-v14-compatibility.md).
+
+**Cập nhật 30/11/2026 / DEC-ID-PASSCODE-20261130:** thêm5 operations quản lý device proof/passcode và đổi challenge sang OTP, tổng36 operations. PC-D01/02/03 được người điều hành chốt; feature mặc định tắt, chỉ enabled mới có positive passcode với cookie DB_DEVICE. Không đổi password login OTP, business DTO/threshold hoặc FIDO enrollment. [Handoff BE](../docs-backend/workofteam/passcode-2026-11-30-handoff.md), [Security](../docs-common/design/passcode-security-2026-11-30-handoff.md), [kết quả kiểm chứng](../docs-frontend/evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/run-01.md). Các mô tả v1.1.0 bên dưới giữ lịch sử bàn giao; chi tiết method runtime được thay bởi bổ sung mới khi feature bật.
 
 **Cập nhật 28/11/2026 / DEC-INT-022:** thêm operation thứ 31 `resolveTransferRecipient` tại POST /transfer-recipients/resolve và error `RECIPIENT_UNAVAILABLE` (catalog 47 codes). Đây là bổ sung additive, giữ contract 30 operation cũ. Schema recipient chỉ tên đầy đủ theo ngoại lệ Security, số tài khoản che/last4 và correlation. Các mô tả v1.1.0 bên dưới giữ baseline bàn giao cũ; kiểm chứng bổ sung theo [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M5/2026-11-28-b368888/run-02.md]].
 

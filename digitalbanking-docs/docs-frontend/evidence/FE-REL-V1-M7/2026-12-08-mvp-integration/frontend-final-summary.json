@@ -1,0 +1,17 @@
+{
+  "sourceSha": "1d978995000ee44bb752f962e326006dda9a1bfa",
+  "node": "22.14.0",
+  "pnpm": "10.34.9",
+  "passed": 397,
+  "skipped": 1,
+  "gates": [
+    "lint",
+    "typecheck",
+    "api:check",
+    "format:check",
+    "test --maxWorkers=2",
+    "build"
+  ],
+  "logSha256": "7c5a979052bf44798358ca51d9c38029c786538abbb6bc7ddf3206a902ca3406",
+  "buildWarning": "AuthApiApp chunk exceeds 500 kB after minification"
+}

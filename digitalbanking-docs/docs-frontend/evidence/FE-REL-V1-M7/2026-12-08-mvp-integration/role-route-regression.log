@@ -1,0 +1,19 @@
+
+ RUN  v3.2.4 C:/Users/ADMIN/.codex/worktrees/fe-be-mvp-merge/cloude/digitalbanking-frontend
+
+ ✓ src/features/auth/v2/AuthFlow.test.tsx (16 tests) 9796ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for CUSTOMER without inferring business navigation  336ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > shows bootstrap loading before anonymous login and validates required fields in Vietnamese  1351ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > logs in with username, renders an injected test-only authenticated slot and logs out  974ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > keeps username and clears password after invalid credentials  322ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > prevents double login while a response is delayed  728ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > handles 202/incorrect OTP/resend and keeps attempts governed by server metadata  2275ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > shows an expired challenge and only offers a restart  721ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > reports logout failure without claiming server revocation  1388ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > is safe under StrictMode bootstrap effect replay  638ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  22:31:32
+   Duration  26.21s (transform 602ms, setup 0ms, collect 13.87s, tests 9.80s, environment 1.91s, prepare 152ms)
+

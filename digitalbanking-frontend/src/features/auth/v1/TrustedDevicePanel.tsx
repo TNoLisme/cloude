@@ -82,7 +82,9 @@ export function TrustedDevicePanel({
       if (current === ticket.current)
         setError(
           failure instanceof ApiError
-            ? failure.message
+            ? failure.code === "AUTH_REAUTH_REQUIRED"
+              ? "Hãy đăng xuất, đăng nhập bằng mật khẩu và OTP rồi thực hiện lại thao tác này."
+              : failure.message
             : "Không thể xác thực thiết bị. Bạn có thể đăng nhập bằng mật khẩu và OTP.",
         );
     } finally {

@@ -1,0 +1,156 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.card {
+  border: 1px solid #dce5f0;
+  border-radius: 18px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 6px 24px #18365705;
+}
+.identity,
+.accountHeader {
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(120deg, #edf4fd, #f9fbfe);
+  border-bottom: 1px solid #e2eaf5;
+}
+.avatar,
+.accountIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: #dceafa;
+  color: #245d9e;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 27px;
+}
+.accountIcon {
+  width: 48px;
+  height: 48px;
+  font-size: 23px;
+  background: #e8f2f4;
+  color: #276775;
+}
+.eyebrow {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #53667e;
+  margin-bottom: 6px;
+}
+.card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.card p {
+  color: #53667e;
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+.details {
+  margin: 0;
+  padding: 8px 28px 20px;
+}
+.details > div {
+  padding: 20px 0;
+  border-bottom: 1px solid #eaf0f7;
+}
+.details > div:last-child {
+  border: 0;
+}
+.details dt {
+  font-size: 14px;
+  color: #53667e;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.details dd {
+  margin: 8px 0 0 24px;
+  color: #163052;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.accounts {
+  padding: 24px;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+  list-style: none;
+}
+.accounts a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #dce5f0;
+  border-left: 4px solid #477eb9;
+  padding: 20px;
+  border-radius: 12px;
+  background: #f8fafd;
+  color: #163052;
+  text-decoration: none;
+}
+.accounts a:hover {
+  background: #edf4fd;
+  border-color: #9ab9df;
+}
+.accounts a > div {
+  display: grid;
+  gap: 8px;
+}
+.accounts a > div > span {
+  font-size: 13px;
+  color: #53667e;
+}
+.accounts strong {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.currency {
+  color: #245d9e;
+  background: #e7effa;
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.feedback {
+  padding: 24px;
+}
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .identity,
+  .accountHeader {
+    padding: 20px;
+    gap: 12px;
+  }
+  .details {
+    padding: 4px 20px 12px;
+  }
+  .accounts {
+    padding: 18px;
+  }
+  .avatar {
+    width: 48px;
+    height: 48px;
+  }
+  .card h2 {
+    font-size: 18px;
+  }
+  .accounts a {
+    padding: 16px;
+  }
+}

@@ -49,23 +49,47 @@ public final class SystemOneSyntheticContract {
                 "questions", Map.of("suspicious_transfer", Map.of("type", "noul", "instructions", QUESTION))));
     }
 
+    static final class ContractFailure extends IllegalArgumentException {
+        private final String stage;
+        ContractFailure(String stage) { super("Invalid SystemOne response"); this.stage = stage; }
+        String stage() { return stage; }
+    }
+
+    /** Fixed field names and node types only; no provider values or arbitrary field names. */
+    static String schemaSummary(ObjectMapper mapper, String response) {
+        try {
+            JsonNode root = mapper.readTree(response);
+            if (root == null) return "root=null";
+            JsonNode direct = root.path("answers");
+            JsonNode nested = root.path("result").path("answers");
+            JsonNode answer = (direct.isMissingNode() ? nested : direct).path("suspicious_transfer");
+            return "root=" + root.getNodeType() + ",answers=" + direct.getNodeType()
+                    + ",result.answers=" + nested.getNodeType() + ",suspicious_transfer=" + answer.getNodeType()
+                    + ",type=" + answer.path("type").getNodeType() + ",noul=" + answer.path("noul").getNodeType();
+        } catch (JsonProcessingException e) {
+            return "invalid_json";
+        }
+    }
+
     public static double parse(ObjectMapper mapper, String response) {
         try {
             JsonNode root = mapper.readTree(response);
+            if (root == null || root.isMissingNode()) throw new ContractFailure("parsing_json");
             JsonNode answers = root.path("answers");
             if (answers.isMissingNode()) answers = root.path("result").path("answers");
             JsonNode answer = answers.path("suspicious_transfer");
+            if (!answer.isObject()) throw new ContractFailure("locating_answer");
             JsonNode score = answer.path("noul");
             if (!"noul".equals(answer.path("type").asText()) || !score.isNumber()) {
-                throw new IllegalArgumentException("Invalid SystemOne response");
+                throw new ContractFailure("validating_score");
             }
             double value = score.doubleValue();
             if (!Double.isFinite(value) || value < 0 || value > 1) {
-                throw new IllegalArgumentException("Invalid SystemOne score");
+                throw new ContractFailure("validating_score");
             }
             return value;
-        } catch (JsonProcessingException | NullPointerException ex) {
-            throw new IllegalArgumentException("Invalid SystemOne response");
+        } catch (JsonProcessingException ex) {
+            throw new ContractFailure("parsing_json");
         }
     }
 

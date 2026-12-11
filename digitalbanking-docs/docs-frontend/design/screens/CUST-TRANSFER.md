@@ -1,5 +1,11 @@
 # CUST-TRANSFER — Chuyển tiền theo từng bước
 
+> Trong bản FE-REL-V1-AUDIT-14, xác minh chuyển tiền dùng mã OTP, giữ intent và key trong bước review/submit.
+
+> Concept05/12/2026: review bỏ box Kiểm tra trước khi gửi và câu Nếu được yêu cầu..., căn giữa card; OTP bỏ3 câu nhắc được yêu cầu, giữ expiry/countdown và điều kiện action. Box người nhận trên form giữ nguyên. Không thay code/flow/retry. [Thiết kế](../proposals/2026-12-04-banking-refresh/README.md), [evidence](../../evidence/FE-FND-03-VISUAL-CONCEPT/2026-12-05-c1092cc/run-01.md).
+
+> Concept04/12/2026, run-02: người dùng yêu cầu **box riêng hiển thị tên người nhận, chỉ sửa thiết kế chưa sửa code**. [Frame desktop/mobile và quy cách box](../proposals/2026-12-04-banking-refresh/README.md#điều-chỉnh-box-người-nhận--04122026--run-02): read-only, nhãn Người nhận, tên đậm và hàng trạng thái xác minh kèm dấu kiểm. Đây là cập nhật concept để review, không mô tả UI runtime đã thay đổi hoặc sửa baseline nghiệp vụ bên dưới. [Evidence](../../evidence/FE-FND-03-VISUAL-CONCEPT/2026-12-04-c1092cc/run-02.md).
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Phiên bản / ngày | 1.0 / 09/11/2026 |
@@ -11,6 +17,8 @@
 | Đặc tả | [[digitalbanking-docs/docs-frontend/features/FE-03-transfers.md]] |
 | Source UI | 9e09a71fd2c79c0486c4ee958e02fa2ef884314e |
 | Owner | Frontend |
+
+> **Thiết kế Advisory v4: Draft — chờ review.** Metadata Hoàn thành của baseline không nghiệm thu UI/browser/E2E của Extension. Chi tiết ở mục Advisory; [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md|demo API thật/preview và deadline]].
 
 ## 1. Nguồn UI và phạm vi
 
@@ -86,15 +94,15 @@ Khi UI đổi, cập nhật component/selector và nội dung tại file này c�
 
 Source mới src/features/transfers/v1/RecipientResolvePanel.tsx và recipient-api.ts, được mở từ dashboard v1 tại /customer/transfers/new. Dùng layout/tokens Ant hiện hành, không đổi preview legacy/v2. Panel gồm input số nhận, nút Xác minh, tên đầy đủ từ response + số che, nút Xem lại người nhận và Gửi lệnh disabled. Chưa có dữ liệu xác minh khóa xem lại; input đổi xóa kết quả ngay, abort/bỏ response cũ. Status quota có thời gian chờ; 422 chung không tiết lộ trạng thái nội bộ. Tên chỉ component memory, xóa khi rời màn/đổi phiên. Đây là lát GAP-02, không là hoàn tất form submit/OTP/result của M5. Người dùng chọn full name và quota qua chat 28/11; browser/manual review vẫn cần kết quả thực tế.
 
-### Advisory trong review v1 · 05/12/2026
+### Advisory trong review v1 — scenarios-v4, 09/12/2026
 
-`PreTransferAdvisoryPanel` nằm dưới tóm tắt nháp, trước các nút “Sửa thông tin” và “Xác nhận chuyển tiền”. Cảnh báo giải thích tín hiệu từ lịch sử và đề nghị xác minh độc lập khi bị thúc giục. Trạng thái thiếu lịch sử dùng câu riêng với lỗi dịch vụ. Khi đổi nháp, panel huỷ request cũ và chỉ hiển thị kết quả khớp nháp hiện tại. Nút xác nhận vẫn do luồng chuyển tiền điều phối. Mức hiện tại là test thành phần và smoke mở trang đăng nhập QA, chờ review UI và browser có phiên CUSTOMER. [Phiếu kiểm chứng](../../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-02.md)
+PreTransferAdvisoryPanel nằm dưới tóm tắt nháp, trước Sửa thông tin/Xác nhận chuyển tiền. Một combined request, timeout UI 5000ms; nút xác nhận không chờ assessment. Không có lượt rule sớm rồi gọi SystemOne bổ sung.
 
-Phác thảo demo ca đã duyệt đề xuất lời nhắc nội tuyến, xác minh qua kênh chính thức, giữ nguyên vị trí nút khi trạng thái đổi và không hiện cảnh báo đến muộn sau khi đã xác nhận. [Copy đề xuất, trình tự và test](../../../docs-backend/modules/fraud/BE-AI-01-advisory-implementation-status.md#8-kế-hoạch-be-fe-cho-ca-giả-danh-ngân-hàng)
+Banner vàng nhắc kiểm tra người nhận/yêu cầu; đỏ khuyên dừng lại và xác minh độc lập. Chỉ C2/C5 có một câu hỏi khi final warning giữ case; Có/Không chắc có hướng dẫn xác minh, Không vẫn có nhắc kiểm tra. Không có cảnh báo không diễn giải an toàn. Thiếu lịch sử/không khả dụng có copy trung tính riêng; feature off không hiện giả đã kiểm. Không lộ score/model/provider/error kỹ thuật.
 
-Demo v1 (`run-04`, lịch sử) từng hiển thị lời nhắc nội tuyến với lý do allowlist, dùng live region cho trạng thái và báo không thể đánh giá sau 700 ms; ở bản hiện hành (`run-08`), FE gọi hai lượt (rule trước, SystemOne sau) với deadline 2.500 ms và hỗ trợ `purposeCategory` tùy chọn. Trình duyệt đã kiểm cảnh báo, thiếu lịch sử, quá hạn và xác nhận giả lập. Cần duyệt UI riêng và kiểm hành trình browser với backend QA trước nghiệm thu tích hợp. [Phiếu run-04](../../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-04.md)
+Đổi nháp hoặc rời review hủy/bỏ response cũ. Cùng nháp không hỏi lại sau back/review; đáp án/guidance không lưu bền. Mục đích tùy chọn hiển thị cùng tóm tắt nháp và đọc lại ở history/receipt. Logic case/provider ở [[digitalbanking-docs/docs-common/design/06. transfer-advisory.md|design/06]], kết quả [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|run-06]]. Component/API pass không thay browser/UI review.
 
-Môi trường QA API mode `5184` cung cấp kịch bản thật với tài khoản tổng hợp. Trong test DOM gọi API thật, nháp 350.000 VND đến đích chưa xuất hiện nhận `WARNING`, đổi nháp còn 150.000 VND bỏ cảnh báo cũ. Lời nhắc đến từ rule BE. QA đã bỏ phụ thuộc LLM cục bộ. [Phiếu run-06](../../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-06.md)
+Preview riêng có đủ case/màu/neutral/slow/error và confirm chỉ nội bộ; xem [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md|guide demo]]. Các mốc UI 700ms/2.5s/hai POST/RULE_ONLY được giữ trong [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-verification-index.md|evidence lịch sử]], không phải thiết kế hiện tại.
 
 ### Step-up 428 trước create theo contract mới
 
@@ -109,7 +117,7 @@ Browser 22/11/2026 đã xem form, review và kịch bản tài khoản rỗng; n
 ## Bổ sung preview ngày 13/11/2026 — được duyệt UI/mock ngày 14/11/2026
 
 Source tham chiếu đã được khôi phục tại digitalbanking-frontend. Màn này có thể mở qua thanh Preview UI; APP-BOOTSTRAP dùng trạng thái Khôi phục phiên. Khung preview tại src/mocks/PreviewShell.tsx, adapter tại src/mocks/legacy-preview.ts. Đây là fixture chỉ xem được người phụ trách FE cho phép ngày 13/11/2026; thao tác thiếu contract bị khóa, không thay đặc tả nghiệp vụ đích. Các trạng thái sâu của form register/recovery/PIN chưa được mô phỏng. Task FE-FND-02-MOCK được người phụ trách FE duyệt UI/mock trong chat ngày 14/11/2026; nhiệm vụ đồng bộ contract và tích hợp vẫn mở; bằng chứng và giới hạn ở [[digitalbanking-docs/docs-frontend/evidence/FE-FND-02-MOCK/2026-11-13-c1760f1/run-01.md]].
-# Trạng thái v1 mới nhất — M5 ngày 28/11/2026
+## Mốc tích hợp v1 — M5 ngày 28/11/2026
 
 Lát v1 `/customer/transfers/new` nay dùng M5TransferPage, thay panel recipient độc lập bằng form/review/OTP/submit/result. Đây là wiring M5 user cho phép, chưa duyệt thiết kế cuối; preview mock v2/legacy bên dưới giữ nguyên. Form nguồn ACTIVE/VND, loại own/intra-bank, destination own accountId hoặc resolver embedded, Money hai số lẻ dương, nội dung255 và hạn mức server. Review khóa sửa khi bắt đầu intent. OTP/resend/cooldown theo BE; không FIDO/PASSCODE. Unknown hiện cùng-key retry có giới hạn và kiểm tra reference; không có nút tạo key thay thế. Chi tiết DEC-INT-024, management/18 và run-04; browser critical flow còn mở.
 
@@ -118,3 +126,58 @@ Lát v1 `/customer/transfers/new` nay dùng M5TransferPage, thay panel recipient
 ## Bổ sung DEC-AI-03 ngày 05/12/2026
 
 Form chọn mục đích tùy chọn bên cạnh nội dung hiện hành, review hiển thị nhãn danh mục. Backend lưu mục đích, lịch sử và chi tiết đọc lại đúng danh mục. Panel có thêm lý do tổng tiền 24h, tần suất 24h và chuỗi 10 phút toàn customer. Rule hiện trước, SystemOne bổ sung sau. Cảnh báo của cùng nháp được giữ khi request sau lỗi. Đổi purpose/source/destination/amount/session hủy luồng đánh giá cũ. [Phiếu run-08](../../evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md)
+
+## Điều chỉnh form chuyển nội bộ — 30/11/2026
+
+Theo yêu cầu người phụ trách FE trong chat, v1 có hai vùng: Thông tin chuyển tiền (tài khoản nguồn, hình thức qua số tài khoản/giữa tài khoản của tôi) và Thông tin người nhận (số tài khoản, tên chỉ đọc, số tiền, nội dung, Tiếp tục). Chỉ chuyển trong Digital Banking, không có lựa chọn ngân hàng ngoài hoặc tính năng lưu thụ hưởng từ ảnh tham khảo. Label và input thành hai cột trên desktop, một cột ở chiều rộng tối đa 900px; dùng Ant Design và palette hiện hành.
+
+Khi rời ô số tài khoản hợp lệ 6–20 chữ số, tự gọi resolver v1. Tên hiển thị trực tiếp từ response; không còn nút Xác minh trong form này. Input đổi xóa xác minh ngay, hủy request và bỏ response cũ. Không gọi lại khi số đã được xác minh giữ nguyên; số sai định dạng báo lỗi, không gọi mạng. Loading/lỗi/retry/cooldown là trạng thái của trường tên; tên không cho người dùng sửa. Chưa xác minh thành công thì không được Tiếp tục. Luồng giữa tài khoản của tôi vẫn dùng accountId theo contract.
+
+Không hiển thị số liệu hạn mức giao dịch/ngày trên form. Kiểm tra hạn mức khi chuẩn bị và gửi lệnh vẫn theo API; lỗi tải dữ liệu trình bày “Chưa thể chuẩn bị giao dịch. Vui lòng thử lại.”. Bỏ chú thích BE/FE/contract và mã lỗi/correlation thô tại kết quả; giữ lỗi nhập, OTP, giao dịch chưa rõ kết quả và mã giao dịch để người dùng xử lý. Hạn mức là màn nghiệp vụ riêng, không bị xóa trong lần sửa bố cục form này.
+
+Bằng chứng API QA/browser, ảnh desktop/mobile và giới hạn tại [[digitalbanking-docs/docs-frontend/evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-01.md]]. Thiết kế cuối còn chờ người dùng duyệt, không đóng các phần M5 còn mở.
+
+### Nhập số tiền nguyên — 30/11/2026 / run-02
+
+Theo người dùng chốt sửa riêng FE trong chat, ô Số tiền (VND) nhận số nguyên dương như `20000`; placeholder/ví dụ đổi thành `20000`. Form giữ nguyên chuỗi đang nhập, chuẩn hóa thành `20000.00` trước validation/review và gửi API, không dùng Number/parseFloat hoặc làm tròn. Số nguyên có số 0 đầu được chuẩn hóa bằng chuỗi. Giữ khả năng nhập Money hai số lẻ đang có; giá trị 0/âm/sai định dạng/vượt precision bị khóa tiếp tục. Quy tắc Money/BE, OTP, key/retry không đổi. Nội dung này thay yêu cầu người dùng phải gõ `.00` ở ghi chú ngày 29/11 và run-01. [Kết quả run-02](../../evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-02.md).
+
+### Xác thực bổ sung bằng passcode — 30/11/2026
+
+Khi v1 trả challenge methods=PASSCODE, vùng xác thực chuyển tiền dùng input password passcode6–8 số, nút Xác nhận passcode và Dùng mã OTP. Không hiển thị Gửi lại OTP khi đang PASSCODE; chuyển sang OTP phải qua API đổi phương thức, giữ challenge/intent/key/body/budget. Phương thức do BE trả, không thêm PIN vào chuyển tiền không cần step-up. Vùng review/receipt/unknown-outcome giữ hành vi hiện có. Theo DEC-ID-PASSCODE-20261130 và [phiếu chạy](../../evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/run-01.md).
+
+### P1 — Biên nhận chuyển tiền / 03/12/2026
+
+Biên nhận terminal v1 tại `/customer/transfers/new` dùng `TransferReceipt`: mã giao dịch, trạng thái tiếng Việt, số tiền chính xác kèm VND, tài khoản nguồn/nhận từ `accountNumberMasked`, thời điểm tạo từ `createdAt` server (formatter chung Asia/Ho_Chi_Minh). Không lấy thời gian máy hoặc dữ liệu nhập form để dựng biên nhận. Không đưa correlation thô trở lại UI theo yêu cầu điều chỉnh form 30/11.
+
+201/replay và terminal GET có receipt được hiển thị trực tiếp. 422 FAILED chỉ có reference thì đọc `getTransfer` một lần bằng query theo user/reference; không retry tự động, refetch focus/reconnect hoặc POST lại. Request có AbortSignal, cache receipt được thu hồi khi không còn consumer và dùng cơ chế xóa cache theo phiên hiện hữu. Chỉ hiển thị chi tiết nếu reference/status khớp kết quả terminal; đọc lỗi hoặc kết quả mâu thuẫn giữ trạng thái đã xác nhận và báo chưa tải được chi tiết, dẫn người dùng qua link Lịch sử/Đối chiếu hiện hữu. PENDING/unknown/rejected không mở receipt terminal.
+
+FET-04/AC-014/AC-023: kiểm các field server, Money tối đa, masking, success/replay, FAILED đọc GET, 404/429/500, status không khớp và abort khi rời màn. Đây là kiểm thử FE/MSW, chưa thay evidence browser/API thật hoặc nghiệm thu task cha. [Phiếu chạy](../../evidence/FE-03-02-RECEIPT/2026-12-03-c1092cc/run-01.md).
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Readiness hint cạnh Tiếp tục, accounts loading/empty/refetch; điều kiện ready giữ nguyên. Focus h2 review/challenge/unknown/result và quay về amount khi sửa. Countdown tách giây khỏi live region. Form/layout token chung; không đổi Money, key/body, OTP/passcode, TTL hoặc retry. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+M5TransferPage gom phần source/kind/destination/recipient/payment vào một card. RecipientResolvePanel embedded trả fields, box Người nhận read-only có tên/status chữ+icon và auto-wrap; đổi số xóa tên cũ, giữ epoch/abort. Stepper đổi theo UI phase; review ẩn editor, Money lớn/card căn giữa, Sửa trả focus amount. Không thêm box/câu nhắc đã bỏ, không đưa số liệu hạn mức trở lại form, không đổi controller/ready/key/retry. Challenge OTP/passcode giữ expire/cooldown và khóa hiện hành. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.
+## Ghép MVP FE–BE ngày 08/12/2026
+
+Form Banking Essential giữ purposeCategory, advisoryDraftId và panel cảnh báo của audit. Xác minh người nhận tự động khi rời input, nút Tiếp tục mở review. Step-up, key/body và retry theo server. Biên nhận hiển thị thời điểm hoàn tất khi có, dùng thời điểm tạo cho dữ liệu cũ. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].
+
+Form chọn mục đích tùy chọn cạnh nội dung, review hiển thị danh mục; history/receipt đọc lại đúng mục đích đã lưu. Flow hai lượt của [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md|run-08 ngày 05/12]] là lịch sử; semantics cảnh báo hiện tại theo phần scenarios-v4 phía trên.
+
+
+## Tích hợp AI v4 ngày09/12/2026
+
+PR23 ghép yuiyL7363fc9b vào integrationf51b267a, giữ Banking Essential/OTP/CSRF và thêm v4/V40. Đã kiểm API20/20, Chrome9/9, native OTP/replay2/2, security/trace/ledger9/9 và59biên rule; provider double được ghi rõ, hosted chưa chạy. Full CI cuối và receipt merge đang theo dõi trong [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-yuiyl-integration/report.md]]. Không thay human/owner sign-off hoặc mốc main.
+
+
+## FE-03-01-TRANSFER-UI — bỏ liên kết cuối form, 10/12/2026
+
+Theo yêu cầu chat10/12, bỏ hai link thường trực “Đối chiếu kết quả / tra soát” và “Lịch sử giao dịch” ở cuối M5TransferPage. Import Link không còn dùng đã bỏ. Menu/route lịch sử, recovery có điều kiện khi cần xác định kết quả, guard/cùng-key retry/check/receipt và API giữ nguyên. Không xóa nghiệp vụ tra cứu theo FR023/UC008. [Phiếu chạy](../../evidence/FE-03-01-TRANSFER-UI/2026-12-10-8e7429e/run-01.md). Chờ review UI, không đóng task cha.
+
+
+## FE-MONEY-INTEGER-UI — 10/12/2026
+
+Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên VND khi phần lẻ bằng00 (25.000.000 ₫); nếu API có phần lẻ khác0, giữ chính xác phần lẻ, không làm tròn/cắt. Đây là lựa chọn người dùng trả lời trực tiếp trong cùng chat. Ô nhập tiền nhận chữ số nguyên không âm (transfer/limit vẫn phải >0 và đúng trần/policy), placeholder/inputMode numeric; không chấp nhận dấu thập phân/âm/ký pháp khoa học. Helper wholeVndToMoney chuẩn hóa leading zeros, kiểm Money precision và thêm .00 cho request; schema/API/BE không đổi. Các filter URL/API vẫn canonical Money; hydrate input từ giá trị .00 thành số nguyên. Payload review/retry/idempotency dùng body đã canonical, không Number conversion. Formatter formatMoney/formatMinorUnits dùng BigInt, aggregate có thể vượt giới hạn một field Money. [Phiếu chạy](../../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md). Chưa review UI cuối hoặc nghiệm thu API thật.

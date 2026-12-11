@@ -1,0 +1,37 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx (24 tests) 83473ms
+   ✓ blocks an auditor's direct approval URL without requesting approval data  503ms
+   ✓ reads approval metadata for APPLIED without inferring applied or sending writes  369ms
+   ✓ opens the real-session maker-checker route without preview fixtures  2107ms
+   ✓ blocks Auditor direct maker-checker route without requesting data  406ms
+   ✓ keeps fraud review read-only for ADMIN  3078ms
+   ✓ keeps fraud review read-only for AUDITOR  3174ms
+   ✓ sends one v1 POST for ALLOW and displays ALLOWED  9543ms
+   ✓ sends one v1 POST for BLOCK and displays BLOCKED  6354ms
+   ✓ sends one v1 POST for ESCALATE and displays UNDER_REVIEW  7008ms
+   ✓ sends one v1 POST for CLOSE and displays CLOSED  6921ms
+   ✓ reconciles review HTTP 409 using exact reference without replay  4840ms
+   ✓ reconciles review HTTP 500 using exact reference without replay  5619ms
+   ✓ removes the fraud review action after an authoritative 403  6331ms
+   ✓ does not expose audit export to an Admin with read access  1144ms
+   ✓ shows export HTTP 413 without downloading or retrying  4643ms
+   ✓ shows export HTTP 403 without downloading or retrying  7091ms
+   ✓ shows export HTTP 429 without downloading or retrying  6812ms
+   ✓ hands a successful export to the browser once and releases its object URL  5629ms
+   ✓ reads only masked accounts for an auditor's exact-ID customer URL  1030ms
+ ✓ src/features/approvals/v1/MakerCheckerWorkspace.test.tsx (5 tests) 18506ms
+   ✓ reviews a limit, locks fields during step-up, then shows server PENDING  8304ms
+   ✓ requires a fresh successful read and explicit confirmation to acknowledge  1783ms
+   ✓ removes all review/actions after an authoritative 403  4713ms
+   ✓ rejects malformed money before opening review  3479ms
+ ✓ src/features/approvals/v1/guard.test.ts (2 tests) 9ms
+ ✓ src/features/approvals/v1/controller.test.ts (16 tests) 210ms
+ ✓ src/shared/api/client.test.ts (28 tests) 86ms
+
+ Test Files  5 passed (5)
+      Tests  75 passed (75)
+   Start at  17:08:51
+   Duration  140.22s (transform 1.87s, setup 0ms, collect 29.05s, tests 102.29s, environment 5.45s, prepare 1.05s)
+

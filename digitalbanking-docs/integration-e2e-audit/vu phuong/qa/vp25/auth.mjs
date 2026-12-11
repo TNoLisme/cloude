@@ -85,6 +85,7 @@ try {
   await verifyRemainsAvailable(customer);
   await capture(customer.page, "01-resend-cooldown-verify-available");
   await verify(customer);
+  await customer.page.getByRole("button", { name: "Đăng xuất", exact: true }).waitFor({ state: "visible" });
   check("VP04 cooldown429 permits current OTP", { status: [202, 429, 200] });
 
   for (const width of [360, 768, 1440]) {
@@ -117,10 +118,12 @@ try {
   await customer.page.goto(origin + "/customer/transfers/new");
   for (const [selector, text] of [["#transfer-source", "0011"], ["#transfer-kind", "Giữa tài khoản của tôi"], ["#transfer-destination", "0013"]]) {
     await customer.page.locator(".ant-select:has(" + selector + ") .ant-select-selector").click();
-    await customer.page.locator(".ant-select-dropdown:visible .ant-select-item-option-content").filter({ hasText: text }).click();
+    const listId = await customer.page.locator(selector).getAttribute("aria-controls");
+    assert(listId);
+    await customer.page.locator(".ant-select-dropdown").filter({ has: customer.page.locator("#" + listId) }).locator(".ant-select-item-option-content").filter({ hasText: text }).click();
   }
   await customer.page.getByLabel("Số tiền (VND)", { exact: true }).fill("2000.50");
-  await customer.page.getByRole("button", { name: "Xem lại giao dịch", exact: true }).click();
+  await customer.page.getByRole("button", { name: "Tiếp tục", exact: true }).click();
   const created = await click(customer.page, "/transfers", "Xác nhận chuyển tiền");
   assert.equal(created.status(), 201);
   const receipt = await created.json();
@@ -168,7 +171,11 @@ try {
   await customer.page.waitForURL(url => url.pathname === "/login");
   await second.waitForURL(url => url.pathname === "/login");
   const logoutStatuses = report.network.slice(start).filter(row => row.path === "/api/v1/auth/logout").map(row => row.status);
-  assert.deepEqual(logoutStatuses, [403, 204]);
+  assert.deepEqual(logoutStatuses, [204]);
+  const lifecycle = report.network.slice(start);
+  const refreshed = lifecycle.findIndex(row => row.path === "/api/v1/auth/session" && row.status === 200);
+  const revoked = lifecycle.findIndex(row => row.path === "/api/v1/auth/logout");
+  assert(refreshed >= 0 && refreshed < revoked, "Refresh CSRF before the single logout POST");
   const statuses = await Promise.all([customer.page, second].map(page => page.evaluate(async () => (await fetch("/api/v1/auth/session")).status)));
   assert.deepEqual(statuses, [401, 401]);
   await capture(customer.page, "04-multitab-confirmed-logout");

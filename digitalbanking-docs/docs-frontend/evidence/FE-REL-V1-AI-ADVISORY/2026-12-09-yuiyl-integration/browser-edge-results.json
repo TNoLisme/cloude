@@ -1,0 +1,22 @@
+{
+  "transport": "real browser + local HTTP API, MSW off",
+  "provider": "controlled HTTP provider double",
+  "rows": [
+    {
+      "id": "native-question-yes-and-unchanged-draft",
+      "status": "PASS"
+    },
+    {
+      "id": "native-question-reset-on-amount",
+      "status": "PASS"
+    },
+    {
+      "id": "native-stale-response-after-edit",
+      "status": "PASS"
+    },
+    {
+      "id": "native-staff-trace-detail",
+      "status": "PASS"
+    }
+  ]
+}

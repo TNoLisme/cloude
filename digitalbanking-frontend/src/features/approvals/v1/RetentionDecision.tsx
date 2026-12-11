@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Alert, Button, Descriptions, Space } from "antd";
 import { z } from "zod";
 import type { AuthResponse } from "../../../shared/auth/contracts";
-import type { approvalApi } from "../v2/approval-api";
+import type { v1ApprovalApi as approvalApi } from "../v2/approval-api";
 import {
   ApprovalActionDialog,
   type ApprovalAction,

@@ -1,3 +1,4 @@
+import { SafetyOutlined } from "@ant-design/icons";
 import { useEffect, useState } from "react";
 import { Alert, Button, Descriptions, Select, Spin } from "antd";
 import {
@@ -68,7 +69,7 @@ function Content({ client }: { client: ApiClient }) {
       ? "Bạn không có quyền xem cờ rủi ro."
       : "Không thể tải danh sách cờ rủi ro.";
   return (
-    <div className={styles.shell}>
+    <div className={`staff-workspace ${styles.shell} ${styles.staffV1}`}>
       <aside className={styles.sidebar}>
         <Brand compact />
         <nav aria-label="Điều hướng preview staff">Cờ rủi ro · chỉ đọc</nav>
@@ -183,7 +184,11 @@ function Content({ client }: { client: ApiClient }) {
             <>
               {list.data.items.length ? (
                 list.data.items.map((item) => (
-                  <Panel key={item.flagId} title={`Cờ #${item.flagId}`}>
+                  <Panel
+                    icon={<SafetyOutlined aria-hidden="true" />}
+                    key={item.flagId}
+                    title={`Cờ #${item.flagId}`}
+                  >
                     <p>
                       {item.rule.code} · {severityLabels[item.severity]} ·{" "}
                       {statusLabels[item.status]}
@@ -226,7 +231,10 @@ function Content({ client }: { client: ApiClient }) {
             </>
           )}
           {selected && (
-            <Panel title={`Chi tiết cờ #${selected.flagId}`}>
+            <Panel
+              icon={<SafetyOutlined aria-hidden="true" />}
+              title={`Chi tiết cờ #${selected.flagId}`}
+            >
               <Button onClick={() => setSelectedId(null)}>Đóng chi tiết</Button>
               <Descriptions
                 column={1}

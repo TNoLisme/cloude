@@ -1,0 +1,46 @@
+Bỏ qua điều hướng
+DB
+Digital Banking
+SIMULATOR
+Trang chủ
+Chuyển tiền
+Thông tin tài khoản
+Hồ sơ của tôi
+Lịch sử giao dịch
+Hạn mức
+Bảo mật
+qa-history-sender
+Khách hàng cá nhân
+Chào mừng trở lại
+qa-history-sender
+Bảo mật
+Đăng xuất
+Chuyển tiền
+
+Chuyển tiền trong Digital Banking.
+
+1
+Thông tin
+2
+Xem lại
+3
+Kết quả
+Thông tin chuyển tiền
+Tài khoản nguồn
+Hình thức chuyển
+Qua số tài khoản
+Số tài khoản người nhận
+Người nhận
+Tên người nhận sẽ hiển thị tại đây
+
+Số tiền (VND)
+VND
+Mục đích chuyển tiền (tùy chọn)
+Chưa xác định
+Nội dung
+
+Chọn tài khoản nguồn để tiếp tục.
+
+Tiếp tục
+
+Đối chiếu kết quả / tra soát · Lịch sử giao dịch

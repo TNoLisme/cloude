@@ -1,0 +1,19 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx (6 tests) 40918ms
+   ✓ reviews and submits the integrated M5 form once and shows an authoritative receipt  15833ms
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  1198ms
+   ✓ opens approved M3 history and limits screens through v1 reads  2241ms
+   ✓ reads masked v1 accounts, opens detail without inventing owner name, and reads profile  11924ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  9612ms
+ ✓ src/mocks/AuthPreview.test.tsx (3 tests) 28467ms
+   ✓ mounts the actual preview host, clears old cache, restores its fixture on remount and clears it on logout  17161ms
+   ✓ runs MFA through the actual preview host and exposes only an explicit synthetic OTP helper  8899ms
+   ✓ keeps a staff fixture in the session summary without opening customer screens  2396ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  15:45:19
+   Duration  125.24s (transform 1.89s, setup 0ms, collect 47.62s, tests 69.38s, environment 5.82s, prepare 780ms)
+

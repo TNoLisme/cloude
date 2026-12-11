@@ -1,0 +1,53 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate 1108ms
+ × src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate 172ms
+   → Cannot destructure property 'matches' of 'undefined' as it is undefined.
+ × src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After 117ms
+   → Cannot destructure property 'matches' of 'undefined' as it is undefined.
+ × src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > verify 410 remains terminal even after a resend cooldown 67ms
+   → Cannot destructure property 'matches' of 'undefined' as it is undefined.
+ × src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > verify 423 remains terminal even after a resend cooldown 53ms
+   → Cannot destructure property 'matches' of 'undefined' as it is undefined.
+ × src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate 47ms
+   → Cannot destructure property 'matches' of 'undefined' as it is undefined.
+ × src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate 37ms
+   → Cannot destructure property 'matches' of 'undefined' as it is undefined.
+ × src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After 48ms
+   → Cannot destructure property 'matches' of 'undefined' as it is undefined.
+ × src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > verify 410 remains terminal even after a resend cooldown 58ms
+   → Cannot destructure property 'matches' of 'undefined' as it is undefined.
+ × src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > verify 423 remains terminal even after a resend cooldown 48ms
+   → Cannot destructure property 'matches' of 'undefined' as it is undefined.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate
+ FAIL  src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After
+ FAIL  src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > verify 410 remains terminal even after a resend cooldown
+ FAIL  src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v1 > verify 423 remains terminal even after a resend cooldown
+ FAIL  src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > resend 429 Retry-After 60 blocks resend while the current OTP can authenticate
+ FAIL  src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > resend 429 Retry-After 300 blocks resend while the current OTP can authenticate
+ FAIL  src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > preserves a verify cooldown across successful resend and unlocks verify after Retry-After
+ FAIL  src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > verify 410 remains terminal even after a resend cooldown
+ FAIL  src/features/auth/v2/OtpCooldown.test.tsx > login OTP cooldown v2 > verify 423 remains terminal even after a resend cooldown
+TypeError: Cannot destructure property 'matches' of 'undefined' as it is undefined.
+ ❯ listener node_modules/.pnpm/antd@5.26.7_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/antd/lib/_util/responsiveObserver.js:93:13
+ ❯ node_modules/.pnpm/antd@5.26.7_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/antd/lib/_util/responsiveObserver.js:105:11
+ ❯ Object.register node_modules/.pnpm/antd@5.26.7_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/antd/lib/_util/responsiveObserver.js:91:39
+ ❯ Object.subscribe node_modules/.pnpm/antd@5.26.7_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/antd/lib/_util/responsiveObserver.js:77:16
+ ❯ node_modules/.pnpm/antd@5.26.7_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/antd/lib/grid/hooks/useBreakpoint.js:18:38
+ ❯ node_modules/.pnpm/rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/rc-util/lib/hooks/useLayoutEffect.js:18:12
+ ❯ Object.react-stack-bottom-frame node_modules/.pnpm/react-dom@19.1.0_react@19.1.0/node_modules/react-dom/cjs/react-dom-client.development.js:23949:20
+ ❯ runWithFiberInDEV node_modules/.pnpm/react-dom@19.1.0_react@19.1.0/node_modules/react-dom/cjs/react-dom-client.development.js:1522:13
+ ❯ commitHookEffectListMount node_modules/.pnpm/react-dom@19.1.0_react@19.1.0/node_modules/react-dom/cjs/react-dom-client.development.js:11905:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 1 passed (10)
+   Start at  23:46:32
+   Duration  19.60s (transform 451ms, setup 0ms, collect 12.35s, tests 1.77s, environment 1.49s, prepare 224ms)
+

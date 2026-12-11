@@ -25,9 +25,10 @@ export function V2AuthFlow({
   session,
   renderAuthenticated,
   renderFrame,
-  nativeLogin = false,
   customerDashboard = false,
   staffDashboard = false,
+  securitySettings = false,
+  renderLogin,
   pathFor = v2PreviewPath,
 }: {
   session: V2Session;
@@ -37,9 +38,10 @@ export function V2AuthFlow({
     busy: boolean,
   ) => ReactNode;
   renderFrame?: (content: ReactNode) => ReactNode;
-  nativeLogin?: boolean;
   customerDashboard?: boolean;
   staffDashboard?: boolean;
+  securitySettings?: boolean;
+  renderLogin?: (session: V2Session) => ReactNode;
   pathFor?: (path: string) => string;
 }) {
   const state = useSyncExternalStore(
@@ -126,15 +128,20 @@ export function V2AuthFlow({
         pathFor("/customer") === "/customer" &&
         location.pathname === "/customer/transfers/recovery") ||
       /^\/customer\/history\/[^/]+$/.test(location.pathname);
+    const staffLookupPath =
+      pathFor("/staff/customers") === "/staff/customers" &&
+      (location.pathname === "/staff/maker-checker" ||
+        location.pathname === "/staff/transactions" ||
+        /^\/staff\/transactions\/[^/]+$/.test(location.pathname) ||
+        location.pathname === "/staff/accounts" ||
+        /^\/staff\/accounts\/[^/]+$/.test(location.pathname));
     const staffPath =
+      staffLookupPath ||
       location.pathname === "/staff/customers" ||
       /^\/staff\/customers\/[^/]+$/.test(location.pathname) ||
-      /^\/staff\/accounts\/[^/]+$/.test(location.pathname) ||
-      location.pathname === "/staff/transactions" ||
-      /^\/staff\/transactions\/[^/]+$/.test(location.pathname) ||
-      location.pathname === "/staff/roles" ||
       location.pathname === "/staff/approvals" ||
       /^\/staff\/approvals\/[^/]+$/.test(location.pathname) ||
+      location.pathname === "/staff/roles" ||
       location.pathname === "/staff/risk" ||
       location.pathname === "/staff/advisory" ||
       location.pathname === "/staff/audit" ||
@@ -142,7 +149,12 @@ export function V2AuthFlow({
     if (
       location.pathname !== target &&
       !(isCustomer && customerPath) &&
-      !(isStaff && staffPath)
+      !(isStaff && staffPath) &&
+      !(
+        state.phase === "authenticated" &&
+        securitySettings &&
+        ["/security/devices", "/security/passcode"].includes(location.pathname)
+      )
     ) {
       if (location.pathname === "/auth/challenge" && target === "/login")
         setNotice(
@@ -153,6 +165,7 @@ export function V2AuthFlow({
   }, [
     state.phase,
     customerDashboard,
+    securitySettings,
     state.auth?.user.roles,
     isCustomer,
     isStaff,
@@ -247,7 +260,11 @@ export function V2AuthFlow({
         <V2ChallengeForm session={session} response={state.challenge} />
       ) : (
         <>
-          <V2LoginForm session={session} nativeLogin={nativeLogin} />
+          {renderLogin ? (
+            renderLogin(session)
+          ) : (
+            <V2LoginForm session={session} />
+          )}
           <Button
             className="spaced"
             type="link"

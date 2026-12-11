@@ -1,3 +1,4 @@
+import { FilterOutlined, AuditOutlined } from "@ant-design/icons";
 import { useEffect, useState } from "react";
 import { Alert, Button, Descriptions, Input, Select, Spin } from "antd";
 import {
@@ -95,7 +96,7 @@ function Content({ client }: { client: ApiClient }) {
     });
   }
   return (
-    <div className={styles.shell}>
+    <div className={`staff-workspace ${styles.shell} ${styles.staffV1}`}>
       <aside className={styles.sidebar}>
         <Brand compact />
         <nav aria-label="Điều hướng preview staff">
@@ -113,7 +114,7 @@ function Content({ client }: { client: ApiClient }) {
             title="Nhật ký kiểm toán"
             sub="Bản xem mock chỉ đọc; quyền phiên staff và xuất tệp chưa tích hợp."
           />
-          <Panel title="Bộ lọc">
+          <Panel icon={<FilterOutlined aria-hidden="true" />} title="Bộ lọc">
             <div className={auditStyles.filters}>
               <div>
                 <label htmlFor="audit-scenario">Kịch bản mock</label>
@@ -286,7 +287,10 @@ function Content({ client }: { client: ApiClient }) {
                 )}
               </Panel>
             ) : (
-              <Panel title="Danh sách bản ghi">
+              <Panel
+                icon={<AuditOutlined aria-hidden="true" />}
+                title="Danh sách bản ghi"
+              >
                 {list.isPending && (
                   <div role="status">
                     <Spin /> Đang tải nhật ký

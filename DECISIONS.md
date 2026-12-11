@@ -1,5 +1,51 @@
 # Quyết định dự án
 
+## Hợp nhất audit-E2E ngày 08/12/2026
+
+**Bối cảnh lịch sử trước stash pop:** User yêu cầu “thực hiện merge đi”, sau đó xác nhận giữ stash AI, xử lý merge hiện tại để user commit trước rồi mới pop stash. Lượt đó không apply/pop/drop stash, không tự commit/push. Audit V1–V33 giữ nguyên; migration advisory baseline chuyển V34–V38 để tránh trùng version. Sau stash pop, binding AI chuyển V32→V39; tích hợp và test revision mới được theo dõi riêng. DB advisory cũ không áp chuỗi mới trực tiếp; kiểm bằng DB test cô lập. Mapping và giới hạn tại [hồ sơ merge](digitalbanking-docs/docs-backend/modules/fraud/advisory-audit-merge-2026-12-08.md). Những mốc migration trong evidence lịch sử không bị viết lại thành kết quả mới.
+
+## DEC-ADV-20261207-E — Cảnh báo customer-wide scenarios-v3
+
+Nguồn: yêu cầu người dùng ngày 07/12/2026 duyệt cảnh báo riêng `UNUSUAL_TRANSFER_BURST`, không câu hỏi, giữ nguyên C1–C5 và tương thích validator `scenarios-v2`. Từ giao dịch thứ hai, tổng gồm nháp đạt 3 lần median nguồn và projected count vượt historical max 10 phút dương. Response v3 là `WARNING`, reason riêng, case/question null; không gán C3/C6. Không dùng AI-only warning hoặc hạ threshold provider.
+
+Đây là quyết định triển khai/QA của người dùng, không thay phê duyệt BA/Risk/Security/Privacy hoặc nghiệm thu production. OpenAPI 1.8.0 draft; tình trạng test và gate thực tế tại `digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-08.md`.
+
+## DEC-ADV-20261207-D — Hoàn thiện Rule + SystemOne theo yêu cầu người điều hành
+
+Nguồn chat07/12/2026: user xác nhận đã cho phép chạy SystemOne, sau danh sách công việc tiếp theo yêu cầu “thực hiện hết đi cho t”. Đây là quyền triển khai/kiểm thử trên fixture tổng hợp và proxy đã duyệt; không thay owner sign-off/production/merge.
+
+Triển khai chọn capability additive scenarios-v2 trên /api/v1, OpenAPI1.7.0 draft: một request, case/question vẫn do rule C1–C5; SystemOne chỉ bật reviewRecommended khi case WARNING và SUCCESS đạt ngưỡng DB. FE dùng cờ cho lời nhắc xác minh độc lập, không hiển thị score hay tạo AI-only case. Timeout/lỗi giữ rule; confirm không chờ. Hành vi một RULE_ONLY request ở DEC-ADV-20261207-C là mốc run-03 trước tích hợp; không quay lại hai POST/bỏ kết quả.
+
+V32 bổ sung binding metadata trong worker để bỏ wait150ms/SQL link đồng bộ khỏi response, ghép trace đến muộn bằng exact-match và Transfer-owned view. Enqueue vẫn best-effort trước commit, chưa thành durable outbox. Runtime từ chối tự chọn giữa nhiều config classifier active; đọc config và chuẩn bị HTTP phải trừ vào budget. Đây là lựa chọn triển khai để review, không ghi user/BA/Security đã ký riêng mọi chi tiết kỹ thuật. [BE-AI-05](digitalbanking-docs/docs-backend/modules/fraud/BE-AI-05-integrated-systemone.md), [run-04](digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-04.md).
+
+## DEC-ADV-20261207-C — Fixture lịch sử và hành vi advisory (mốc run-03, đã superseded bởi DEC-ADV-20261207-D)
+
+Ngày 07/12/2026, người điều hành quyết định trong chat; không thay phê duyệt BA/Risk/Security/Privacy hoặc nghiệm thu production.
+
+1. Fixture C3/C4 có hiệu lực theo cửa sổ thực tế, không phải cả ngày. Kiểm ngay và ghi mốc hết hiệu lực; không sửa timestamp để gia hạn. Khi cần chạy dài hạn, tạo bộ fixture mới nhất quán và giữ bộ cũ.
+2. Duyệt `qa-history-sender` (user `9000000000000014`, phone `0900000014`, account `000000000016`) và `qa-history-receiver` (user `9000000000000015`, phone `0900000015`, account `000000000017`/`000000000018` cùng chủ), kiểm không trùng trước tạo.
+3. Duyệt build và restart BE/SMS có gián đoạn ngắn, giữ DB, volume và credentials hiện tại.
+4. Duyệt thêm audit synthetic vĩnh viễn trong DB QA; `occurred_at` phản ánh lúc seed thật, thời điểm lịch sử ghi riêng trong state. Không giả audit đã tồn tại trong quá khứ.
+5. Khi chọn Không hiển thị “Bạn vẫn nên kiểm tra lại thông tin người nhận và mục đích chuyển tiền.” Giữ banner, không kết luận an toàn.
+6. Phân biệt: không cảnh báo — “Chưa ghi nhận dấu hiệu cần cảnh báo trong phạm vi kiểm tra. Bạn vẫn nên kiểm tra thông tin giao dịch.”; thiếu lịch sử — “Chưa đủ dữ liệu để đánh giá giao dịch này.”; lỗi/quá hạn — “Hiện chưa thể đánh giá giao dịch. Bạn hãy kiểm tra kỹ thông tin trước khi tiếp tục.” Feature tắt không hiển thị giả đã kiểm tra.
+7. Bỏ POST thứ hai bị bỏ kết quả; runtime hiện tại một assessment rule mỗi draft. Nếu bật SystemOne sau này phải có một luồng dùng kết quả và timeout rõ ràng, không request ngầm chỉ sinh trace. Quyết định này thay thế hành vi FE hai lượt nêu tại DEC-AI-03; không loại bỏ khả năng backend combined API.
+
+- **Mốc lịch sử run-03, đã superseded bởi DEC-ADV-20261207-D:** FE gọi một lượt `includeClassifier=false`, chỉ lưu kết quả RULE_ONLY; khi đó SystemOne runtime QA tắt. Không suy diễn mốc cũ thành trạng thái hiện hành. DEC-ADV-20261207-D ở trên chọn flow combined scenarios-v2 một request, SystemOne QA bật và kết quả được sử dụng qua `reviewRecommended`.
+
+Bằng chứng và trạng thái thực hiện: [run-02](digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-02.md), [run-03](digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-03.md), [fixture](digitalbanking-docs/docs-backend/modules/fraud/BE-AI-04-historical-fixture-proposal.md). Run-03 đã build/deploy history vào DB QA hiện có, giữ PG/volume/credentials; C3/C4 API và browser positive/negative trước deadline, audit chain thật đạt. Đây là kết quả kỹ thuật, không thêm phê duyệt owner hay sửa quyết định.
+
+## DEC-AI-QA-20261207-B — SystemOne synthetic và fixture lịch sử
+
+- User duyệt endpoint `https://sys1-proxy.uaiymygf.workers.dev` cho fixture tổng hợp và API key tại cấu hình local; không thay phê duyệt Security/Privacy hay cho phép gửi dữ liệu thật. Theo bàn giao, hosted test đã chạy riêng; QA bank runtime vẫn tắt SystemOne.
+- User duyệt mở rộng fixture lịch sử QA theo [proposal](digitalbanking-docs/docs-backend/modules/fraud/BE-AI-04-historical-fixture-proposal.md), giữ DB/volume và fixture cũ. Phê duyệt không phải bằng chứng seed hay nghiệm thu; cần kiểm PostgreSQL cô lập, transaction, ledger, audit, limit và guard trước khi áp QA.
+
+## DEC-AI-QA-20261207 — Giữ DB cũ, khôi phục QA bằng DB mới và fixture thứ ba
+
+- User chọn trong chat ngày07/12/2026: “Duyệt DB mới cùng stack và fixture thứ ba (đề xuất)”, sau đó “t cho bạn chạy đó”. Giữ project `advisory-shadow-qa`, PostgreSQL/container/volume và DB cũ; tạo DB mới qua quản trị có xác thực và seed chuẩn, không reset volume hoặc sửa hash để lấy lại quyền.
+- Đã tạo DB `advisory_scenarios_qa_20261207`, giữ `digital_banking` và volume cũ. Fixture `qa-forward` là customer thứ ba cho A→U→B; account0013/0014 của receiver không đại diện đối tác khác. Seed tùy chọn có guard và không rotate credential sẵn có.
+- Agent được cho chạy thiết lập: DB credential lấy cấu hình dự án và chỉ thử đúng giá trị cấu hình bằng password authentication; QA password/token mới tạo và lưu DPAPI ở đường gitignore trước khi dùng, không lấy secret container hoặc in giá trị. Không thêm public auth/reset flow.
+- Dùng FE localhost5173 đã nằm trong CORS allowlist; không mở rộng allowlist hoặc bỏ CSRF/TLS. Bốn actor login/OTP HTTP và C5 fixture đã đạt; browser/production acceptance còn mở. [Bằng chứng](digitalbanking-docs/docs-backend/modules/fraud/BE-AI-04-runtime-verification-2026-12-07.md).
+
 ## DEC-AI-03 — Rule và SystemOne, dữ liệu hai phía và mục đích chuyển tiền
 
 - Ngày 05/12/2026, người điều hành chốt trong chat “t kh muốn dùng ml nữa mà chỉ cần rule base và sys1”, cho phép dùng dữ liệu user. Phạm vi triển khai dùng đặc trưng tổng hợp tối thiểu của người gửi/người nhận qua backend và SystemOne. Quyền dùng dữ liệu được ghi theo người điều hành, không ghi thay chữ ký Security/Privacy.
@@ -1103,7 +1149,7 @@ Theo quyền DEC-FINAL-001, cho phép SYSTEM cấp duy nhất baseline CUSTOMER 
 - Hold có scope CUSTOMER/ACCOUNT/TRANSFER/AUDIT_LOG/DATA_SCOPE. Để không bỏ sót quan hệ dữ liệu khi chưa có provider phân giải toàn bộ graph, **bất kỳ hold ACTIVE nào chặn toàn bộ archive** (bảo toàn dư, không lọt dữ liệu). Không cần module khác ghi bảng Audit hoặc Audit đọc trực tiếp bảng nghiệp vụ. Gỡ hold phải là approval riêng, không cho maker tự duyệt.
 - Archive audit là bản sao mã hóa AES-256-GCM vào volume ngoài DB, manifest ký HMAC-SHA256 bằng khóa riêng; kiểm lại bản sao trước checkpoint và audit. DB gốc/chuỗi genesis giữ nguyên, truy vấn hiện tại không mất dữ liệu. Job chỉ bật khi khai báo đường dẫn và các khóa độc lập; không suy khóa archive từ khóa PII hoặc dùng khóa fallback.
 - Runbook purge tiền tố cũ được giữ như thiết kế tương lai, chưa được triển khai/bật bằng quyết định này. Không tuyên bố đã chứng minh DR/cloud/KMS từ bài kiểm thử filesystem local.
-# DEC-GOLIVE-001–007 — đóng gate kỹ thuật ngoài cloud/AI, 05/12/2026
+## DEC-GOLIVE-001–007 — đóng gate kỹ thuật ngoài cloud/AI, 05/12/2026
 
 - **Nguồn/quyền:** người điều hành yêu cầu trong chat: “Fix hết các mục còn chặn go-live ngoài cloud và AI giúp tôi. Bạn có quyền chốt phương án phù hợp nhất, cập nhật tài liệu và chạy lại đầy đủ kiểm thử trên bản cuối.” Quyền này thay các quyết định tạm giữ mở ở VP-23/24/25 trong phạm vi dưới đây. Không giả chữ ký BA/Security/DevOps hoặc phép triển khai, merge/push. Sản phẩm vẫn Single-bank/Core Simulated, dữ liệu synthetic theo NFR-032.
 - **001 / Account:** dùng canonical `approval_request`, không tạo workflow approval riêng. Operations/Admin có `ACCOUNT_MANAGE` đề xuất; checker độc lập có cùng quyền + `CHECKER`, OTP binding cho cả proposal/decision. ACTIVE↔LOCKED; ACTIVE/LOCKED→CLOSED chỉ khi cả hai balance bằng0. CLOSED terminal, không reopen; cùng trạng thái không là mutation. `status_version` tăng riêng cho lifecycle, expectedVersion chống stale/ABA. Row lock Account chung với T2, không network trong transaction. Provider Account sở hữu mutation; Admin điều phối; C2 cuối transaction rollback cả proof/approval/status khi lỗi. Không tự thêm lifecycle mở tài khoản/tiền đầu vào ngoài phạm vi sản phẩm.
@@ -1150,7 +1196,6 @@ Người điều hành yêu cầu trong chat: “Chạy tiếp, chạy xong nh�
 ### DEC-GOLIVE-007 — người điều hành tự push, 05/12/2026
 
 Người điều hành đổi chỉ đạo trong chat: “commit đi tôi tự push”. Codex hoàn tất gate/tài liệu và commit local nhánh `audit-E2E`; không push, merge hoặc deploy. Chỉ đạo này thay yêu cầu Codex push trước đó. Việc kiểm tra kết nối/plugin/GitHub Desktop trước đó chỉ là chuẩn bị; chưa có remote write. Giữ URL origin và nhánh/worktree dữ liệu của người dùng.
-
 ## DEC-AI-01 — Bổ sung lịch sử thiết kế
 
 ### Bổ sung 05/12/2026 · Chốt phạm vi rule + SystemOne, bỏ ML và LLM cục bộ
@@ -1175,3 +1220,168 @@ Người điều hành yêu cầu resolve xung đột PR #21 trong chat. Baselin
 ## PR #21 — tra liên kết advisory qua projection terminal, 08/12/2026
 
 Người điều hành yêu cầu “Lên plan và xử lý cho tôi!” và ghi kết quả vào docs. Phạm vi gồm sáu ca CI đã tái hiện và ADV-REV-01/02, trên nhánh PR. Giữ nguyên tài liệu nghiệp vụ về cảnh báo, scope và quyền. Dùng V39 lưu mã nháp tùy chọn trong lần INSERT Transfer, sau đó staff tra liên kết chính xác qua projection terminal. Trường hợp nhiều giao dịch cùng khớp trả reference rỗng. Quyết định kỹ thuật của lượt xử lý chưa thay xác nhận của owner hoặc quyết định merge. [Phiếu kế hoạch và kiểm thử](digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-08-93f0a5c/run-01.md).
+
+## Lịch sử các quyết định trên nhánh frontend
+
+Các quyết định passcode trước đây được thay thế ở runtime v1 theo DEC-FINAL-002 và FE-REL-V1-AUDIT-14.
+
+## DEC-INT-026 — GAP-07/11 / Fraud Review cho M6
+
+- Ngày 29/11/2026, người phụ trách FE chốt qua chat “Chốt GAP-07/11 theo đề xuất, triển khai Fraud Review cho M6”. Lát này thực hiện FR-048 qua `POST /api/v1/fraud-flags/{flagId}/review`, theo Common API §8.7.2 và OpenAPI v1.1.0.
+- Màn staff mở nút thẩm định cho Operations trên cờ `OPEN` hoặc `UNDER_REVIEW`. BE kiểm `ROLE_OPERATIONS` và `FRAUD_REVIEW`, cookie phiên và CSRF. Staff có quyền đọc xem kết quả từ GET. Customer ngoài vùng staff. Ghi chú tùy chọn tối đa 500 ký tự, giữ trong phạm vi nội bộ; reviewer/time lấy từ BE.
+- `ALLOW → ALLOWED`, `BLOCK → BLOCKED`, `ESCALATE → UNDER_REVIEW`, `CLOSE → CLOSED`. Thao tác chỉ cập nhật cờ và ghi C2 `FRAUD_FLAG_REVIEWED` cùng transaction. `BLOCK` giữ nguyên giao dịch, tài khoản và sổ cái. `409` và kết quả chưa xác định được đối chiếu qua GET theo reference và đúng flagId. Không tự gửi lại.
+- Quyết định dành cho lát FR-048 của M6. Độ phủ FR-044–047 và ma trận quyền còn lại tiếp tục theo tracker. Review riêng của BE/Security và xác nhận merge theo phiếu thực tế `docs-frontend/evidence/FE-REL-V1-M6/2026-11-29-c1092cc/run-03.md`.
+
+## DEC-FE-TRANSFER-UI-20261130 — Form chuyển nội bộ và câu chữ người dùng
+
+- Ngày/nguồn: người phụ trách FE trong chat 30/11/2026: “tôi đang thực hiện dự án chỉ chuyển tiền nội bộ nên không cần chọn ngân hàng khác, hãy tiếp tục giúp tôi sửa fe ( không hiển thị hạn mức bao nhiêu hay trong ngày còn bao nhiêu hạn mức loại bỏ các thông báo như của be hay fe trên các màn hình để người dùng thực tế sử dụng )”. Yêu cầu trước đó: nhập số tài khoản tự hiện tên, không nhấn xác minh.
+- Phạm vi FE: form chuyển nội bộ, bố cục label/input như ảnh tham khảo; tự resolve khi rời ô số nhận hợp lệ, không gọi theo từng ký tự; tên chỉ đọc từ endpoint hiện có, đổi số xóa tên và khóa tiếp tục, giữ abort/version guard và quota/cooldown. Không đưa lựa chọn ngân hàng ngoài/lưu thụ hưởng từ ảnh vào phạm vi.
+- Ẩn số hạn mức giao dịch/ngày trên form; BE vẫn kiểm tra khi gửi. Màn nghiệp vụ Hạn mức riêng ngoài phạm vi sửa form. Bỏ câu chữ chờ contract/BE/FE và mã kỹ thuật thô trong phạm vi UI thực tế được rà, giữ lỗi/trạng thái có hành động và mã giao dịch. Không đổi API, quyền, auth hoặc chính sách OTP/retry/recovery.
+- Triển khai và bằng chứng: docs-frontend/evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-01.md. Đây là chỉ đạo chỉnh FE, chưa phải người dùng duyệt thiết kế cuối hoặc owner BE/Security ký quyết định mới. Không thay trạng thái các phần M5 còn mở.
+
+## DEC-FE-TRANSFER-AMOUNT-20261130 — Nhập số tiền nguyên
+
+- Người phụ trách FE chốt trong chat 30/11/2026: “sửa riêng fe để nhập số tiền là số tự nhiên vẫn được giúp tôi”. Phạm vi là UI chuyển tiền v1, sau giải thích FE tự chuyển `20000` → `20000.00` theo contract BE.
+- Giữ chuỗi nhập riêng; chuẩn hóa số nguyên dương sang Money trước validation/review/payload, bỏ số 0 đầu bằng thao tác chuỗi. Không dùng Number/parseFloat, không làm tròn hoặc đổi precision/hạn mức/contract. Giữ khả năng nhập hai số lẻ hiện có; 0/âm không là số tiền gửi hợp lệ theo quy tắc transfer hiện hành.
+- Evidence: docs-frontend/evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-02.md. Đây là chốt FE, không ghi owner BE/Security phê duyệt mới hoặc nghiệm thu toàn bộ M5.
+
+## DEC-ID-PASSCODE-20261130 — Mở triển khai passcode có device proof
+
+- Nguồn chat 30/11/2026: người dùng yêu cầu hoàn thiện các luồng passcode và chốt PC-D01 dùng DB_DEVICE HttpOnly, hash server, hiệu lực 30 ngày; đăng ký sau password+OTP và OTP mới cho thao tác; lifecycle/reset/revoke theo management/21. Chốt ưu tiên passcode trên thiết bị đã đăng ký, OTP fallback có kiểm soát; mở rộng additive /api/v1, phát sinh breaking phải trình lại.
+- Quyết định mới thay phần positive-passcode BLOCKED do thiếu phương án proof của DEC-ID-009, và cho triển khai PASSCODE step-up thay phạm vi OTP-only của DEC-ID-012. Giữ DEC-ID-008: password login vẫn MFA OTP, không dùng metadata để bỏ OTP. Không đồng nhất cookie proof với session hoặc tự phê duyệt FIDO/enrollment khác.
+- Chốt phạm vi từ người điều hành, không ghi owner BE/Security trực tiếp ký hoặc đã nghiệm thu. Phải đồng bộ Common API/DB/Security/Modules/OpenAPI trước code phụ thuộc, có migration mới, tests PostgreSQL/browser và handoff riêng BE/Security. Không đóng FE-01-02/GAP-04 hay push/merge chỉ từ quyết định này.
+- Chốt bổ sung trong chat 30/11/2026: “Hoàn thiện API/shared step-up; giữ staff chỉ đọc hiện tại (đề xuất)”. SENSITIVE_ACTION được kiểm qua port/API/helper dùng chung; không mở nút duyệt/từ chối, thay quyền hoặc nối approval write UI v1 trong task passcode.
+
+### P1 — Staff tra cứu / 03/12/2026
+
+Người điều hành yêu cầu trong chat ngày 03/12/2026: “thực hiện **P1 — Staff tra cứu**”. Triển khai phần đọc đã có trong SRS UC-004/009, common 07 §3.4–3.6/8.2.3/8.4 và OpenAPI v1.3.0: staff tra soát giao dịch theo bộ lọc/reference và xem account detail theo ID. Không có quyết định mở rộng nghiệp vụ hoặc phê duyệt UI/integration/merge trong yêu cầu này. GAP-03 phone search và các xác nhận owner còn mở; kết quả tại `digitalbanking-docs/docs-frontend/evidence/FE-04-01-STAFF-LOOKUP/2026-12-03-c1092cc/run-01.md`.
+
+### P2 — Maker–checker / 03/12/2026
+
+Chỉ đạo tiếp cùng chat 03/12/2026: “tích hợp API thật còn UI tôi sẽ chốt tổng thể dự án sau”. Cho phép tích hợp P2 ngay theo contract/readiness; UI sẽ duyệt tổng thể sau, không cần hỏi lại gate duyệt UI riêng cho P2. Không suy ra UI đã được duyệt, owner sign-off, nghiệm thu hoặc cho phép merge. Evidence run-03 thuộc FE-05-02-MAKER-CHECKER.
+
+Chốt tiếp trong cùng chat ngày 03/12/2026: người điều hành nói “tôi đồng ý với đề xuất của bạn hãy thực hiện”, đồng ý cả 5 đề xuất: exact user ID QA có review; policy hiển thị theo role/privilege và BE gate mỗi request; retry thủ công 3 lần/15 phút, key/body memory, 428 continuation không tính retry, guard cờ không dữ liệu và đối chiếu sau reload; đích lỗi 409 ROLE_CONFLICT/generic 403; FE kiểm Money/quan hệ, BE quyết định trần. Cho phép triển khai UI/mock trước, API thật sau duyệt UI. Đây là quyết định FE, không giả BA/BE/Security đã ký hoặc policy production đã chốt. [Run-02](digitalbanking-docs/docs-frontend/evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-02.md).
+
+Người điều hành yêu cầu trong chat ngày 03/12/2026: “thực hiện **P2 — Maker–checker**”. Đây là chỉ đạo bắt đầu task, chưa có lựa chọn mới cho GAP-03/07/08. Đã hỏi người điều hành và ghi readiness tại `digitalbanking-docs/docs-frontend/management/22-p2-maker-checker-readiness.md`; không tự ghi các phương án là đã duyệt. Phần độc lập bổ sung metadata checker/decidedAt/appliedAt/decisionNote và đọc lại detail v1. Tạo/duyệt limit/role, policy numeric, UI/API/browser acceptance và merge vẫn mở. Không coi quyết định “giữ staff chỉ đọc” trong task passcode là cấm P2 vĩnh viễn; các đầu vào mutation của P2 vẫn cần chốt riêng theo AGENTS.md mục 3.
+
+### FE-07-01-AUDIT-SEARCH — 03/12/2026
+
+Nguồn chat người điều hành: “**P1 — Audit search** thực hiện task này”. Thực hiện bộ lọc và metadata read-only v1 đã có trong common 07 §8.6/OpenAPI; dùng MSW tổng hợp để kiểm FE. Không có quyết định nghiệp vụ/permission/contract mới, không ghi BE/BA/Security approval. Review UI/API/browser và mốc merge vẫn mở. Evidence: digitalbanking-docs/docs-frontend/evidence/FE-07-01-AUDIT-SEARCH/2026-12-03-c1092cc/run-01.md.
+
+## FE-FND-03-UIUX — 04/12/2026
+
+Người điều hành yêu cầu trong chat 04/12/2026: “thực hiện các đề xuất trên, hãy ghi lại tài liệu rõ ràng”. Cho triển khai UXR-01..08 từ bản review UI/UX Pro Max: form/readiness, navigation/contrast, focus, tokens, dashboard, feedback/mobile và đo hiệu năng trước tối ưu. Giữ AntD và các contract/quy tắc nghiệp vụ đã chốt; không ghi owner BE/BA/Security duyệt mới. Đây là chỉ đạo thực hiện, chưa là nghiệm thu UI hoặc cho phép commit/push/merge. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
+
+## FE-FND-03-VISUAL-CONCEPT — 04/12/2026
+
+Chỉ đạo xuất bản chat05/12/2026: “push lên nhánh frontend giúp tôi”. Cho commit/push cây FE đã kiểm thử và tài liệu/contract cần thiết lên frontend; không suy ra merge main, push backend đang dirty hoặc nghiệm thu UI/browser/API. Dùng worktree riêng từ local frontend để giữ9commit FE chưa đẩy và tránh kéo115commit lịch sử tích hợp/BE vào frontend. [Phiếu xuất bản](digitalbanking-docs/docs-frontend/evidence/FE-REL-FRONTEND-PUSH/2026-12-05-c1092cc/run-01.md).
+
+Chỉ đạo tiếp chat05/12/2026 (giữ phạm vi chỉ sửa thiết kế):
+
+1. “màn hình trang chủ của người dùng loại bỏ trường hiển thị trạng thái hoạt động của acc như trong hình hiện tại là đang hoạt động, bỏ hiển thị cập nhật lúc nào, bỏ dòng chữ \"số dư bị che ...\"”.
+2. “ở màn hình xem lại giao dịch bỏ box kiểm tra trước khi gửi và dòng nếu nhận được yêu cầu...”.
+3. “bỏ dòng nhập mã otp để mở thao tác xác minh và vui lòng chờ trước khi gửi lại mã, không chia sẻ mã otp với người khác.”
+4. “ở màn bảo mật và passcode bỏ dòng thao tác phụ thuộc .... ở box lưu ý bảo mật”.
+
+Chỉ tinh gọn nội dung artifact concept; không xóa logic account ACTIVE, quyền, Retry-After/OTP hoặc sửa application code. Đây không là duyệt toàn bộ concept hoặc nghiệm thu. [Phiếu05/12](digitalbanking-docs/docs-frontend/evidence/FE-FND-03-VISUAL-CONCEPT/2026-12-05-c1092cc/run-01.md).
+
+Điều chỉnh tiếp trong cùng chat04/12/2026: “đối với màn hình chuyển tiền thì tôi muốn có box để hiển thị tên của người nhận chứ không chỉ là dòng text chỉ hiển thị màu, chỉ sửa trên thiết kế màn hình chưa sửa code”. Chỉ cập nhật concept chuyển tiền desktop/mobile thành box read-only có tên và trạng thái xác minh rõ ràng; không triển khai vào code ứng dụng. Đây là chỉ đạo chỉnh một chi tiết thiết kế, không duyệt toàn bộ concept hoặc nghiệp vụ mới. [run-02](digitalbanking-docs/docs-frontend/evidence/FE-FND-03-VISUAL-CONCEPT/2026-12-04-c1092cc/run-02.md).
+
+Nguồn chat người dùng: “tiếp tục đến thay đổi về giao diện, hãy cho tôi đề xuất và hình ảnh minh họa của các màn hình qua figma sau khi thay đổi giao diện của dự án banking”. Trả lời câu hỏi file đích trong cùng chat: **“Tạo file đề xuất mới”**. Cho phép chuẩn bị đề xuất và tạo file Figma mới cho vòng review. Chưa có quyết định duyệt palette/layout mới, triển khai toàn bộ concept vào production hoặc nghiệm thu. Hướng Banking Essential và12 minh họa là đề xuất của FE; không gán thành sign-off BE/BA/Security. Figma hiện chờ cài/kết nối; không có file/frame native được ghi là đã tạo. [Tài liệu](digitalbanking-docs/docs-frontend/management/24-banking-visual-concept.md), [phiếu](digitalbanking-docs/docs-frontend/evidence/FE-FND-03-VISUAL-CONCEPT/2026-12-04-c1092cc/run-01.md).
+
+
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+Người dùng yêu cầu trong chat05/12/2026: “giờ hãy thiết kế UI dự án theo figma đã chỉnh sửa và giữ nguyên màn đăng nhập tôi sẽ chốt sau”. Cho triển khai visual Banking Essential sau đăng nhập theo bộ SVG/PNG đã chỉnh trong chat; không ghi native Figma đã có. Thay phạm vi chỉ thiết kế của các lượt trước. Login/password/passcode login và login OTP giữ nguyên, chờ chốt riêng. Chỉ đạo triển khai không là nghiệm thu UI cuối, sign-off BE/BA/Security hoặc cho phép merge/push. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].
+
+
+## FE-REL-V1-AUDIT-14 — 06–07/12/2026
+
+Nguồn chat: “thực hiện fe cho phù hợp với BE mới nhất, sau đó push lên nhánh fe và nhớ ghi lại đầy đủ tài liệu thay đổi những gì và đã làm được những gì và kết quả ra sao”. Đích cho lát tương thích là nhánh frontend với source BE audit. DEC-ID-PASSCODE-20261130 ghi lịch sử nhánh passcode. Bản tương thích này đối chiếu DEC-FINAL-002 và OpenAPI v1.4.0 để chạy WebAuthn/OTP theo provider BE audit. Giữ mở review owner và phạm vi release. [Bàn giao](digitalbanking-docs/docs-frontend/management/26-audit-be-v14-compatibility.md).
+
+## FE-REL-V1-M7 — thực hiện merge nhánh tích hợp ngày 08/12/2026
+
+Chat người dùng ngày 08/12/2026: “thực hiện merge vào nhánh tích hợp giúp tôi, có vấn đề gì cần chốt thì đưa câu hỏi tôi trả lơid”. Cho thực hiện mốc tích hợp FE frontend và BE audit-E2E theo kế hoạch. Bản ghép giữ luồng audit và đưa giao diện FE đã công bố vào nhánh tích hợp. Các kết quả, SHA và phần kiểm chứng còn mở ghi trong [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].
+
+Kết quả thực thi mốc tích hợp trong cùng chat08/12/2026 — PR22 merged tại320af77775365928943f9d3e27e6b7401989593e sau CI15 FE/BE/Docker đạt và16/16 browser/API synthetic. Nhánh codex/fe-be-v1-integration nhận cả FE và BE đã chốt; QA/evidence bổ sung theo cây ứng dụng đã kiểm. Chưa có chỉ đạo merge main hoặc human UI/UAT/Cloud sign-off mới. Phiếu FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md ghi phạm vi và receipt.
+
+## DEC-AI-04 — Provider-led two-tier warning với rule input & fallback, 08/12/2026
+
+- **Nguồn quyết định:** Chỉ đạo của người điều hành trong chat ngày 08/12/2026; **thay thế** thiết kế cũ “rule quyết định cảnh báo; SystemOne chỉ thêm câu nhắc” và điều kiện “cả rule và SystemOne đều đạt ngưỡng mới cảnh báo”.
+- **Nguyên tắc kết hợp:** Không ML/training, không tạo thang điểm hoặc trọng số cho rule. Rule đánh giá các dấu hiệu (`C1–C5` theo ưu tiên `C5→C2→C3→C4→C1` và customer-wide `UNUSUAL_TRANSFER_BURST`) rồi truyền kết quả/case/reasons kèm dữ liệu tổng hợp backend làm input cho SystemOne.
+- **Quyết định mức cảnh báo (`scenarios-v4`):**
+  - Khi SystemOne `SUCCESS` và điểm hữu hạn thuộc `[0, 1]`: `score >= 0.90` → cảnh báo đỏ (`RED`); `0.70 <= score < 0.90` → cảnh báo vàng (`YELLOW`); `score < 0.70` → không cảnh báo (`NONE`, không giữ banner/câu hỏi từ kết quả rule cũ).
+  - Khi SystemOne timeout/lỗi/invalid/disabled/skipped hoặc thiếu/hỏng config: fallback về kết quả rule đã tính (`WARNING` → `YELLOW`, `NO_WARNING` → `NONE`, `INSUFFICIENT_HISTORY`/`UNAVAILABLE` → `NONE` trung tính).
+  - Không coi timeout/unknown là score `0`; không dùng score từ nháp khác; không hạ ngưỡng để ép demo; ngưỡng `0.70`/`0.90` là ngưỡng thử nghiệm QA chưa hiệu chuẩn và không phải xác suất gian lận.
+- **Contract & Versioning:** Bổ sung capability `X-Advisory-Capability: scenarios-v4` với `warningLevel` (`NONE` | `YELLOW` | `RED`), không trả score/model/provider status/fallback reason cho khách hàng. Giữ tương thích `scenarios-v2` và `scenarios-v3`.
+- **Schema & Budget:** `V40__advisory_dual_thresholds.sql` bổ sung `red_score_threshold` (`0 <= yellow < red <= 1`) trong `banking.advisory_config` (version 2: `0.700`/`0.900`) và `warning_level`, `decision_source`, `classifier_red_threshold` trong `banking.advisory_assessment`. Timeout khởi điểm: SystemOne `4s` (dùng chung cho model fallback), tổng assessment backend `4.5s`, FE `5s`. Confirm chuyển tiền không chờ assessment và không lộ thuật ngữ kỹ thuật cho khách hàng.
+
+## DEC-AI-05 — Lịch sử hoạt động người nhận cho SystemOne & trace (`recipient-activity-v1`), 08/12/2026
+
+- **Phạm vi tài khoản:** Chỉ tính cho tài khoản đích `R` của nháp chuyển tiền hiện tại; chưa gộp các tài khoản khác cùng chủ của người nhận. Owner của `R` và `opened_at` lấy từ `AccountQuery` sau khi đã kiểm quyền người gửi và ownership tài khoản nguồn; không nhận `customerId`/`owner`/features từ client và không mở API cho khách xem lịch sử người nhận.
+- **Tách cùng chủ / khác chủ (`external_*` vs `same_owner_*`):** Chỉ giao dịch `COMPLETED`, `currency = 'VND'`, theo `completed_at` (không đếm hai ledger legs, không dùng `PENDING`/`FAILED`/`created_at`). Cùng chủ khi `sender_customer_id = owner(R)` (vào) hoặc `recipient_customer_id = owner(R)` (ra); khác chủ chỉ khi đã xác minh hai `customer_id` khác nhau. Nếu thiếu owner (`account_history_participant` khuyết) không coi mặc định là khác chủ mà đánh dấu `currentWindowComplete = false` / `UNAVAILABLE`. Giữ nguyên semantics các field legacy `recipient_incoming_*_24h` trong `state`.
+- **Cửa sổ `W0` và 30 cửa sổ nền `Wi`:** Chốt một `Instant T` từ `Clock` backend cho toàn assessment. `W0 = [T - 24h, T)`, `Wi = [T - (i+1)*24h, T - i*24h)` với `i = 1..30` (rolling 24h, lookback tối đa 31 ngày, không đưa `W0` vào nền). Chỉ tính `Wi` vào nền khi biết `opened_at` và `opened_at <= start(Wi)`; cửa sổ hợp lệ không có giao dịch vẫn giữ giá trị `0` trong mẫu.
+- **Trung vị, tỷ lệ & quy tắc `null`:** Tính hoàn toàn bằng `BigDecimal` (`RecipientActivityMetrics`), không dùng trung bình, không làm tròn tiền nền trước khi chia; tỷ lệ làm tròn `HALF_UP` 6 chữ số thập phân. Mẫu số bằng `0` → tỷ lệ `null` (giữ nguyên median `0`, current thực tế và số active windows). Tối thiểu `7` full windows là điều kiện đủ dữ liệu cho prototype (`< 7` hoặc không biết `opened_at` → `INSUFFICIENT_HISTORY`, medians & ratios `null`, không biến unknown thành `0`).
+- **Không thêm rule mới & versioning:** Dữ liệu mới chỉ làm input/context cho SystemOne (`recipient_activity`, `activityVersion = "recipient-activity-v1"`, `feature_version = "internal-advisory-v4"`, `prompt_version = "internal-advisory-v5"`) và lưu vào `feature_snapshot` trong trace admin + hiển thị tại Staff Detail (`AdvisoryAssessmentTracePanel`). Không thêm case/rule cảnh báo mới hay ngưỡng cố định từ lịch sử người nhận; giữ nguyên quyết định hai ngưỡng `scenarios-v4`.
+
+## DEC-AI-06 — Bàn giao để commit/audit và demo, 09/12/2026
+
+- Nguồn: user trong chat yêu cầu thực hiện để “done hết trừ cái test e2e” và chuẩn bị commit cho người khác audit/test, giải thích rõ case/cảnh báo và hướng dẫn demo. Đây là phạm vi thực hiện, không phải chữ ký nghiệm thu E2E/production/PO/BA/Security.
+- Hoàn thiện kiểm thử không browser, docs và công cụ demo; để lại browser/chuỗi giao dịch end-to-end cho người kiểm. Giữ staging có sẵn, không tự commit/push.
+- Demo tái lập dùng seed chính thức trên DB mới của stack QA, giữ DB/volume cũ; không xóa giao dịch/audit hoặc dịch timestamp để làm mới. C3/C4 có deadline thực, ghi từ dữ liệu đã lưu. SystemOne hosted không bị ép điểm; preview dev/mock trình diễn đủ UX phải được ghi rõ là mô phỏng.
+- Snapshot mới có thể khớp customer-wide burst ngay với nháp dưới sàn C1–C5; không dùng “dưới 1 triệu” làm điều kiện an toàn. Chi tiết điều kiện và thao tác ở BE-AI-07-cases-and-demo.md.
+
+
+## AI v4 — chỉ đạo tích hợp ngày09/12/2026
+
+Nguồn chat người dùng: “hiện tại trên nhánh yuiyL đã có cập nhật mới về AI hãy giúp tôi merge phần đó vào nhánh tích hợp để chốt dự án và đồng thời test tất cả các case cảnh báo luôn và đưa ra tài liệu về kết quả thực hiện các case đó”. Cho thực hiện merge mốc codex/fe-be-v1-integration và kiểm QA synthetic, báo cáo theo revision. Không ghi thành human/BA/Risk/Security sign-off hoặc cho phép merge main. Semantics v4 theo DEC-AI-06/design06/07, không tự đổi policy/threshold. Kết quả và giới hạn tại report FE-REL-V1-AI-ADVISORY/2026-12-09-yuiyl-integration.
+
+Receipt thực thi yêu cầu tích hợp AI cùng chat09/12/2026: PR #23 merged 114bfa005b5cde1d9fcdb0d176ac958411d4e8e2 sau fullCI #20 đạt và ma trận cảnh báo/runtime/browser/money-flow đạt trong phạm vi đã báo cáo. Không đổi default thành đã bật hosted, không ghi approval chuyên môn hoặc merge main. Báo cáo FE-REL-V1-AI-ADVISORY/2026-12-09-yuiyl-integration/report.md là nguồn kết quả.
+
+
+## DEC-LOCAL-SYNC-20261210 — pull nhánh tích hợp để test thủ công
+
+Nguồn chat10/12/2026: người dùng yêu cầu “hãy giúp tôi pull code của nhánh tích hợp về để thực hiện test thủ công”. Thực hiện trên C:/project/cloude, branch codex/fe-be-v1-integration: lưu860 file vào snapshot ngoài Git, stash SHA8d6bb475d99422bdc8891e60a59e81f872db4c4e, giữ cache/tmp và env, sau đó pull fast-forward c1092cc9→8e7429eb. Công việc cũ không tự apply lên bản mới. Đây là chỉ đạo đồng bộ workspace, không phải approval UI/nghiệp vụ/Security/Cloud/main; không chạy migration hay sửa các lỗi QA đã ghi nhận. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-LOCAL-SYNC/2026-12-10-8e7429eb/run-01.md.
+
+
+## DEC-ACCOUNT-UI-20261210 — màn thông tin tài khoản
+
+Nguồn chat10/12/2026 tại workspace C:/project/cloude: người dùng yêu cầu chỉnh màn thông tin tài khoản có cấu trúc/trường như ảnh, “không hiển thị các mốc thời gian như ngày mở, cập nhật, trạng thái và mã khách hàng”, “phần xuất pdf dự án không có thì không cần chức năng đó”, “chỉ chỉnh sửa UI chứ không sửa BE”. Phạm vi triển khai: tổng số dư khả dụng, danh sách tài khoản và form truy vấn lịch sử dùng API/route hiện có; số tài khoản vẫn masked theo contract/security, tên lấy từ phiên customer self; không sao chép dữ liệu cá nhân trong ảnh. Không ghi thành BE/BA/Security approval hoặc phê duyệt UI kết quả. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-02-01-ACCOUNT-UI/2026-12-10-8e7429e/run-01.md.
+
+
+## DEC-CUSTOMER-UI-REFINE-20261210
+
+Nguồn chat10/12/2026 trong lượt tiếp theo của task Account UI: người dùng yêu cầu (1) màn nhập CCCD chuyên nghiệp, có màu hơn; (2) hồ sơ bỏ trạng thái/ngày tham gia, thêm số tài khoản cá nhân, card banking tiết chế và nút CCCD góc phải trên; (3) lịch sử thêm icon lọc/nền xanh box lọc, bỏ thời gian cập nhật và trường trạng thái, thêm màu input nhẹ; (4) hạn mức chia hai box trái/phải, hiệu lực bỏ ngày sử dụng/cập nhật. Cho chỉnh FE, giữ API/BE và semantics bảo mật hiện có. Câu hỏi phạm vi “bỏ trường trạng thái” đã gửi cho người dùng (chỉ filter hoặc cả cột kết quả), đang chờ chốt trước phần phụ thuộc; phần độc lập tiếp tục. Không ghi UI kết quả đã được duyệt hoặc nghiệp vụ mới được BA/Security phê duyệt. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-CUSTOMER-UI-REFINE/2026-12-10-8e7429e/run-01.md.
+
+
+Bổ sung cùng lượt10/12: đã bỏ ô Trạng thái trong bộ lọc customer v1, là phần chung của cả hai cách hiểu đã hỏi. Không sửa query/schema/status giao dịch; cột kết quả và detail đang giữ nguyên, chờ người dùng chốt nếu muốn bỏ thêm cột. Preview v2 riêng giữ bộ lọc cũ.
+
+
+Chốt cuối trong chat10/12/2026: người dùng chọn “Chỉ bỏ ô Trạng thái trong bộ lọc; giữ trạng thái ở kết quả và chi tiết giao dịch”. Đã thực hiện đúng trên customer v1; câu hỏi phạm vi ở ghi chú trước đã đóng.
+
+
+## DEC-TRANSFER-LINKS-20261210
+
+Nguồn chat10/12: “bỏ phần đối chiếu tra soát và lịch sử giao dịch trong phần chuyển tiền”. Thực hiện bỏ đúng cặp link thường trực cuối form chuyển tiền v1; giữ menu/route và xử lý recovery có điều kiện khi giao dịch chưa rõ kết quả. Chỉ UI, không sửa BE/nghiệp vụ hoặc gán review/approval. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-03-01-TRANSFER-UI/2026-12-10-8e7429e/run-01.md.
+
+
+## DEC-FE-MONEY-INTEGER-20261210
+
+Nguồn chat10/12/2026: “hiện số dư tài khoản hay các số tiền cần nhập là số tự nhiên không phải số thập phân có 2 chữ số đằng sau dấu phẩy, chỉ sửa ở fe”. Khi được hỏi về API trả phần lẻ khác0, người dùng chọn “Giữ chính xác phần lẻ khác 0; chỉ bỏ ‘,00’”. FE bỏ phần ,00 khi render, giữ phần lẻ thực khác0; nhận số nguyên ở input chuyển tiền/filter/hạn mức và canonical hóa .00 trước API. Không sửa BE, contract Money/precision, tiền trong DB hoặc chính sách nghiệp vụ. Không làm tròn/cắt số tiền. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md.
+
+
+## DEC-STAFF-UI-REFINE-20261210
+
+Nguồn chat người dùng10/12/2026: “các màn hình staff hiện tại với các box hiển thị còn quá đơn giản là nền trắng và một số trường còn chồng lấn lên nhau thậm chí còn quá sát nhau”, yêu cầu thiết kế chuyên nghiệp cho banking, màu nhẹ nhàng, không màu mè/lòe loẹt; thêm icon vào trường/nút phù hợp, vận hành dữ liệu có màu và button sống động hơn, đăng xuất có icon và button đẹp tham khảo skill/button được đánh giá tốt trên GitHub. Cho chỉnh UI staff hiện có và nút đăng xuất; giữ stack Ant Design đã chốt, tham khảo pattern shadcn/ui thay vì thay stack/cài dependency. Không có yêu cầu đổi BE, API, quyền hoặc nghiệp vụ. Đây là chỉ đạo triển khai, chưa phải duyệt UI kết quả hoặc sign-off BE/BA/Security. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md.
+
+## DEC-FE-PUBLISH-AUDIT-PREP-20261210
+
+Nguồn chat10/12/2026: “push code fe mới sửa lên nhánh fe và chuẩn bị để push code nhánh tích hợp lên nhánh audit e2e”. Cho commit/push frontend với FE hiện tại và tài liệu/contract liên quan; chuẩn bị commit, compare và readiness integration→audit-E2E. Chưa yêu cầu thực hiện push audit-E2E (nhánh kích hoạt CD), không suy ra nghiệm thu UI/E2E/BE/BA/Security hoặc merge main. Giữ rõ kết quả full regression còn3 ca timing thất bại, các ca chạy riêng đạt. Phiếu FE-REL-FRONTEND-PUSH/2026-12-10-8e7429e/run-01.md ghi SHA/receipt thực tế.
+
+## DEC-AUDIT-PR-CI-CD-20261210
+
+Nguồn chat10/12/2026: người dùng đưa quy trình “push code xong thì tạo PR vào audit-E2E, đợi CI xanh hết rồi merge để CD deploy AWS”; sau khi được giải thích các bước, yêu cầu “bạn có thể giúp tôi thực hiện và theo dõi quá trình không”. Cho push nhánh tích hợp, tạo PR audit-E2E, theo dõi CI, merge khi mọi check/review bắt buộc đạt, theo dõi CI/CD/AWS. Chỉ đạo này mở rộng phạm vi chỉ chuẩn bị ở DEC-FE-PUBLISH-AUDIT-PREP-20261210. Không push trực tiếp audit, bypass protection/check/review, force push, thay cấu hình nghiệp vụ/DB hoặc ghi nghiệm thu chuyên môn/E2E từ CI. Phiếu FE-REL-AUDIT-PR/2026-12-10-0bf67466/run-01.md ghi kết quả thực tế.
+
+## DEC-AUDIT-TO-MAIN-20261212
+
+Nguồn chat12/12/2026: “đưa code nhánh audit e2e qua nhánh main”. Cho chuẩn bị PR/merge sau checks và review bắt buộc. main/audit phân kỳ14/53 commit; dùng nhánh riêng từ main ghép audit để giữ lịch sử, xử lý duy nhất conflict tracker bằng evidence hai phía. Chỉnh login dirty local12/12 không có trong audit, không thuộc merge. Workflow main tự chạy CI/CD hiện có; giữ EC2 giao quản trị và không suy ra nghiệm thu nghiệp vụ. Phiếu FE-REL-AUDIT-TO-MAIN/2026-12-12-f9e549f7/run-01.md.

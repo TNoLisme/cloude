@@ -69,14 +69,16 @@ Mỗi Screen ID có một file design riêng trong design/screens. Phần đã c
 
 Navigation dùng SVG outline một màu/currentColor; feature dùng cùng họ flat duotone theo primary/navy; illustration vector riêng. Dùng `Icon`, `FeatureIcon`, `Illustration` và catalog tập trung; không dùng emoji. Kích thước, trạng thái và phạm vi áp dụng tại [[digitalbanking-docs/docs-frontend/design/shared/03-iconography.md]]. Bản bổ sung này chờ review, không tự đổi baseline đã duyệt.
 
+## FE-FND-03-UIUX — 04/12/2026
 
-GO-LIVE/DEC-GOLIVE-009: secondary #5C6C80 và focus outline3px #2868B2, offset3px. Interactive focus selector phải thắng Ant Design default; kiểm computed style/native keyboard trên bản cuối. Text bình thường≥4.5, focus indicator≥3 trên adjacent surfaces, so threshold bằng ratio chưa làm tròn. Source và token changes theo shared foundations; không ghi toàn WCAG đạt chỉ từ token pairs.
-
-
-GO-LIVE browser follow-up: explicit Link/hover/active và Tertiary/Description/Placeholder tokens theo DEC-GOLIVE-009. Ant Design Select virtualization tắt qua ConfigProvider virtual=false để options thật có role/aria-selected và screen reader truy cập đủ; enum/directory UI hiện hữu bounded, không đổi API. Không bỏ axe rules hoặc sửa DOM để làm pass. Kiểm visual sau network idle và finite CSS transitions; vẫn kiểm contrast của trạng thái enabled ổn định.
+Triển khai một phần FE-UI-01..04: nguồn token dùng chung `src/shared/ui/theme.ts` cấp CSS variables và AntD, giữ palette hiện có; focus global dùng primary #2868b2. FieldFeedback gắn aria cho validation; CooldownNotice tách giây khỏi live status. Navigation v1 có skip link/active state; customer mobile có menu đầy đủ. Mobile input 16px và button min-height44px; không áp đơn vị native hoặc đổi toàn bộ font bảng staff. Không thay chuẩn quyền/secret/retry/Money. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
 
 
-Native follow-up: focus rule có thêm :root .ant-btn:not(:disabled):focus-visible để thắng Ant Design selector có :not(:disabled); generic interactive specificity trước đó chưa đủ cho Button. Input/control borders#7B899B, Select arrow#5C6C80; text/hover/active tokens giữ palette hiện hành. Native gate đo unfocused boundary≥3 và focus ring riêng.
+## FE-FND-03-UI-REFRESH — 05/12/2026
+
+Nguồn authenticated visual: BankingAppearance (ConfigProvider con + CSS .banking-refresh). Sidebar trắng240px, panel16/control10, control48, body16/table14, secondary#53667E và control border#8294A8. Login và global theme không đổi. Vùng table cuộn có tên/focus, recipient box read-only và status chữ/icon; runtime browser accessibility còn mở. Chi tiết source/phạm vi tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]].
 
 
-GO-LIVE focus lifecycle: shared ApprovalActionDialog capture opener khi mount và restore sau unmount nếu node còn connected/enabled; không lấy focus khỏi dialog khác, cho phép return vào parent modal. Conditional parent unmount từng bỏ qua Ant Design afterClose nên focus về body; native và RTL đã tái hiện lỗi. Route/user change không focus node đã bị loại khỏi DOM.
+## FE-MONEY-INTEGER-UI — 10/12/2026
+
+Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên VND khi phần lẻ bằng00 (25.000.000 ₫); nếu API có phần lẻ khác0, giữ chính xác phần lẻ, không làm tròn/cắt. Đây là lựa chọn người dùng trả lời trực tiếp trong cùng chat. Ô nhập tiền nhận chữ số nguyên không âm (transfer/limit vẫn phải >0 và đúng trần/policy), placeholder/inputMode numeric; không chấp nhận dấu thập phân/âm/ký pháp khoa học. Helper wholeVndToMoney chuẩn hóa leading zeros, kiểm Money precision và thêm .00 cho request; schema/API/BE không đổi. Các filter URL/API vẫn canonical Money; hydrate input từ giá trị .00 thành số nguyên. Payload review/retry/idempotency dùng body đã canonical, không Number conversion. Formatter formatMoney/formatMinorUnits dùng BigInt, aggregate có thể vượt giới hạn một field Money. [Phiếu chạy](../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md). Chưa review UI cuối hoặc nghiệm thu API thật.

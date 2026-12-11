@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-09T22:34:27.753Z",
+  "mode": "MSW synthetic uiuxPreview=v1",
+  "viewports": [
+    1440,
+    768,
+    360
+  ],
+  "status": "PASS",
+  "checks": [
+    "profile masked accounts",
+    "removed profile state/join date",
+    "CCCD modal/no raw ID screenshot",
+    "limits side by side desktop",
+    "no effective usage/asOf",
+    "history blue filter",
+    "no horizontal overflow",
+    "no pageerror"
+  ]
+}

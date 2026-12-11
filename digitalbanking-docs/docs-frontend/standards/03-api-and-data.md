@@ -1,5 +1,7 @@
 # API, dữ liệu và xử lý lỗi
 
+> FE-REL-V1-AUDIT-14 ghim YAML v1 từ nhánh BE audit và sinh lại types. Preview v2 tiếp tục dùng YAML và parser v2. [Bàn giao](../management/26-audit-be-v14-compatibility.md).
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Dự án / mã | Digital Banking MVP / FE-API |
@@ -21,8 +23,6 @@ Transport dùng chung đã tham chiếu type Problem v1 và kiểm bằng các e
 ## API-CLIENT-01 — Transport tập trung
 
 shared/api sở hữu base URL, credentials include, header CSRF/correlation, timeout, JSON/Problem Details, xử lý 204 và download stream. Feature gọi function theo operationId. Sinh types từ YAML hiện hành bằng công cụ được chốt tại ADR-001, file generated có quy trình regeneration/check trong CI.
-
-Mỗi HTTP response v1 có một `X-Correlation-ID`. Với replay terminal, header giữ trace của lần gọi hiện tại và body giữ correlation gốc đã lưu. UI có thể dùng hai mã này khi tra soát.
 
 Audit Export v1 theo DEC-INT-025 dùng nhánh `download` của shared API client. Phản hồi thành công phải là HTTP 200, đúng MIME và attachment. Adapter `exportAudit` kiểm tên file và phần mở rộng, FE dùng Blob tạm để giao file cho trình duyệt. Lỗi vẫn qua Problem/correlation/session callbacks. Tác vụ xuất chạy theo thao tác người dùng và tôn trọng `Retry-After` khi nhận 429.
 
@@ -68,6 +68,8 @@ Parse Problem Details với code, correlationId, retryable và errors khi có. M
 Không đưa raw stack/detail nhạy cảm vào UI/log. Hiển thị thông báo fallback an toàn khi code chưa biết.
 
 ## API-RETRY-01 — Retry và kết quả chưa rõ
+
+P2 Admin UI/mock v1 được người điều hành chốt 03/12/2026: proposal/decision giữ cùng key/body memory; retry thủ công tối đa 3 lần/15 phút monotonic từ send đầu. 428 continuation không tính retry; tôn trọng Retry-After cả write/verify/fallback. Guard giữ cờ không dữ liệu qua reload/actor change; chỉ response terminal hợp lệ của live intent mới tự xóa cờ. Sau lỗi/unknown/reload, đọc lại list/detail và xác nhận đối chiếu trước intent mới; xác nhận không phải BE proof. Không persist key/body/credential hoặc tự tính binding/version. Server semantics theo common 07 §5.6; API thật sau duyệt UI. Các đoạn “admin chưa chốt” bên dưới giữ lịch sử trước chốt P2. [Run-02](../evidence/FE-05-02-MAKER-CHECKER/2026-12-03-c1092cc/run-02.md).
 
 GET có backoff giới hạn, tôn trọng Retry-After và dừng khi logout/unmount/đổi filter hoặc lỗi không retryable. Mức đề xuất FE là tối đa 3 lần cho lỗi mạng/5xx/429 hợp lệ, phải được chốt cùng chính sách nguồn trước implementation.
 
@@ -120,3 +122,8 @@ Shared JSON client nhận `URLSearchParams` qua option `query` và ghép sau bas
 ## M5 / v1 — chốt ngày 28/11/2026
 
 DEC-INT-024: transfer chỉ retry POST thủ công cùng immutable key/body, tối đa3 retry trong15 phút monotonic từ send đầu; OTP continuation không tính retry lỗi. Tôn trọng Retry-After. Hết ngân sách hoặc unknown qua reload chỉ đọc/tra soát, không xoay key. 202 phòng vệ PENDING không là runtime promise của BE. GET reference/history theo GAP-09, không lookup-by-key. Chi tiết management/18 và evidence M5 run-04; không mở rộng policy này sang Admin mutation chưa chốt.
+
+
+## FE-MONEY-INTEGER-UI — 10/12/2026
+
+Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên VND khi phần lẻ bằng00 (25.000.000 ₫); nếu API có phần lẻ khác0, giữ chính xác phần lẻ, không làm tròn/cắt. Đây là lựa chọn người dùng trả lời trực tiếp trong cùng chat. Ô nhập tiền nhận chữ số nguyên không âm (transfer/limit vẫn phải >0 và đúng trần/policy), placeholder/inputMode numeric; không chấp nhận dấu thập phân/âm/ký pháp khoa học. Helper wholeVndToMoney chuẩn hóa leading zeros, kiểm Money precision và thêm .00 cho request; schema/API/BE không đổi. Các filter URL/API vẫn canonical Money; hydrate input từ giá trị .00 thành số nguyên. Payload review/retry/idempotency dùng body đã canonical, không Number conversion. Formatter formatMoney/formatMinorUnits dùng BigInt, aggregate có thể vượt giới hạn một field Money. [Phiếu chạy](../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md). Chưa review UI cuối hoặc nghiệm thu API thật.

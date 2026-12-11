@@ -1,0 +1,12 @@
+
+ RUN  v3.2.4 C:/Users/ADMIN/.codex/worktrees/ai-v4-integration/cloude/digitalbanking-frontend
+
+ ✓ src/features/transfers/v1/M5TransferPage.advisory.test.tsx (2 tests) 1846ms
+   ✓ flag off renders no advisory and does not request it  752ms
+   ✓ flag on suppresses repeated prompt for same draft and resets on amount and destination changes  1086ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  21:35:13
+   Duration  13.28s (transform 2.53s, setup 0ms, collect 8.14s, tests 1.85s, environment 2.41s, prepare 180ms)
+

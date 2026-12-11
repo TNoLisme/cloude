@@ -8,7 +8,11 @@ import {
 import { Brand, Heading, Panel } from "../components/shared";
 import { createApiClient, type ApiClient } from "../shared/api/client";
 import { customerApi } from "../features/accounts/v2/customer-api";
-import { formatMoney, isMoney, moneyToMinorUnits } from "../shared/lib/money";
+import {
+  formatMoney,
+  wholeVndToMoney,
+  moneyToMinorUnits,
+} from "../shared/lib/money";
 import { seedAuthenticatedV2Fixture, selectCustomerScenario } from "./v2-auth";
 import styles from "../layouts/AppLayout.module.css";
 
@@ -24,6 +28,7 @@ function Content({ client }: { client: ApiClient }) {
   const [sourceAccountId, setSourceAccountId] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
   const [amount, setAmount] = useState("");
+  const apiAmount = wholeVndToMoney(amount);
   const [description, setDescription] = useState("");
   const [review, setReview] = useState(false);
   const [error, setError] = useState("");
@@ -45,8 +50,8 @@ function Content({ client }: { client: ApiClient }) {
       setError("Số tài khoản nhận phải gồm 6–20 chữ số theo schema.");
       return;
     }
-    if (!isMoney(amount) || moneyToMinorUnits(amount) <= 0n) {
-      setError("Số tiền phải lớn hơn 0 và có đúng hai chữ số thập phân.");
+    if (!apiAmount || moneyToMinorUnits(apiAmount) <= 0n) {
+      setError("Nhập số tiền nguyên lớn hơn 0, ví dụ 150000.");
       return;
     }
     if (description.length > 255) {
@@ -169,13 +174,11 @@ function Content({ client }: { client: ApiClient }) {
                   maxLength={20}
                   style={{ display: "block", maxWidth: 420, marginBottom: 16 }}
                 />
-                <label htmlFor="transfer-amount">
-                  Số tiền (VND, hai số lẻ)
-                </label>
+                <label htmlFor="transfer-amount">Số tiền (VND)</label>
                 <Input
                   id="transfer-amount"
-                  inputMode="decimal"
-                  placeholder="150000.00"
+                  inputMode="numeric"
+                  placeholder="150000"
                   value={amount}
                   onChange={(event) => setAmount(event.target.value)}
                   style={{ display: "block", maxWidth: 420, marginBottom: 16 }}
@@ -222,7 +225,7 @@ function Content({ client }: { client: ApiClient }) {
                     {
                       key: "amount",
                       label: "Số tiền",
-                      children: isMoney(amount) ? formatMoney(amount) : "—",
+                      children: apiAmount ? formatMoney(apiAmount) : "—",
                     },
                     { key: "currency", label: "Tiền tệ", children: "VND" },
                     {
