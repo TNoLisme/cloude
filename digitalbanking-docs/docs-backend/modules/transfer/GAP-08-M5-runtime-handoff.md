@@ -1,7 +1,5 @@
 # GAP-08 / M5 — bàn giao thay đổi BE ngày 28/11/2026
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 Nền `b368888`, working tree đang chứa M4/GAP-02/09, chưa commit hoặc merge main. Chỉ đạo triển khai từ người phụ trách FE trong chat; tài liệu không đại diện chữ ký trực tiếp của BE.
 
 ## Code thay đổi trong lần M5 này

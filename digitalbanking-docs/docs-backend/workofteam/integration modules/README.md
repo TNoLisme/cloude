@@ -1,7 +1,5 @@
 # Kế hoạch tích hợp Backend — một người chịu trách nhiệm
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 > **Mã:** BE-INT-PLAN-01  
 > **Ngày cập nhật:** 20/11/2026<br>
 > **Người thực hiện và chốt duy nhất:** người điều hành/merge owner  

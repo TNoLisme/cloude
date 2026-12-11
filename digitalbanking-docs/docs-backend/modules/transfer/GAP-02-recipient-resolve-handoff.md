@@ -1,7 +1,5 @@
 # GAP-02 — thay đổi BE cần nắm
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 Ngày 28/11/2026, nguồn quyết định: người phụ trách FE trong chat, DEC-INT-022. Người dùng yêu cầu thực hiện riêng GAP-02; không thay GAP-08/09. Chưa ghi nhận owner BE trực tiếp ký duyệt.
 
 ## Đã bổ sung vào source

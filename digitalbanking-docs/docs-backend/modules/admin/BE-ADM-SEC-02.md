@@ -1,7 +1,5 @@
 # BE-ADM-SEC-02 — PII/secret/log/audit redaction và security header regression
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 > **Mã task:** `BE-ADM-SEC-02` (P0)
 > **Ngày:** 18/11/2026
 > **Branch:** `datht-backend-rework` (không tạo branch, không commit/push)

@@ -1,7 +1,5 @@
 # BE-INT-09 — Kiểm chứng Admin Maker/Checker
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 | Mục | Phạm vi |
 |---|---|
 | Trạng thái | **Verified** trong phạm vi BE-INT-09. **228/228 test liên quan / 20 class** có evidence PASS theo từng class qua hai lượt cuối, 0 failure/error/skip còn lại. Lượt cuối 55/55 PASS; nghiệm thu mới 30/30 và upgrade/lock V23 1/1 PASS. |

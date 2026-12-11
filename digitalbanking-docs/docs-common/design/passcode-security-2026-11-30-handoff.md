@@ -1,7 +1,5 @@
 # Bàn giao Security — Passcode PC-D01/02/03
 
-> **Hồ sơ theo ngày/commit.** Kết quả, blocker, rollout và chữ ký bên dưới chỉ theo mốc được ghi. Xem [hiện trạng main](../../reconciliation/current-state.md) và [phiếu cuối](../../reconciliation/evidence/run-02.md); không suy status cũ cho release mới.
-
 Ngày 30/11/2026; quyết định triển khai do người điều hành chốt trong chat, ghi DEC-ID-PASSCODE-20261130. Hồ sơ này mô tả thay đổi và phạm vi kiểm chứng để Security review; không tự ghi owner Security đã ký.
 
 ## Chính sách đã chốt

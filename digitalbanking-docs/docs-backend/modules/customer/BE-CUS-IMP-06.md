@@ -1,7 +1,5 @@
 # BE-CUS-IMP-06 — Staff `GET /api/v1/admin/customers/{customerId}` (API-ADM-01)
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 > **Ngày:** 17/11/2026 · **Branch:** `datht-backend-rework` (working tree chưa commit, giữ nguyên thay đổi IMP-01…05 + task song song)
 > **Trạng thái:** **PARTIAL** — endpoint + permission + masking + audit-deny hoàn tất và test PASS; **scope enforcement BLOCKED bởi CUS-OI-05**, oracle mask fullName tạm thời theo DEC-CUS-005 chờ sign-off CUS-OI-02, persistence `audit_log` BLOCKED bởi module audit chưa có (giống DEC-ID-003).
 > **Phụ thuộc:** [BE-CUS-IMP-04](BE-CUS-IMP-04.md) (binding `CustomerQuery`), [BE-CUS-IMP-03](BE-CUS-IMP-03.md) (PII decrypt/mask), Identity session authentication (`SessionAuthenticationFilter`, `JpaAuthorityReader`), Common security chain, `07` §3.4/§3.6/§8.2.4, design/05 §6, design/01 §5.2–§5.7.

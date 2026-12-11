@@ -1,7 +1,5 @@
 # BE-ID-IMP-12 — REST DTO, validation và error mapping API-AUTH-01..08
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 > **Ngày:** 16/11/2026 · **Owner module:** Đạt (Identity) · **Branch:** `datht-backend-rework`
 > **Baseline:** HEAD `56210cc80ad742ddad9139dc1a08fe9ff524465a` (= `origin/dev2`); giữ nguyên thay đổi chưa commit của IMP-01..11 trên worktree.
 > **Trạng thái:** **PARTIAL** — phần REST độc lập (API-AUTH-01..07 DTO/validation/error mapping, OpenAPI) đã triển khai và kiểm thử; API-AUTH-02 positive và API-AUTH-08 runtime **BLOCKED** theo quyết định đã duyệt. Không đánh DONE toàn task.

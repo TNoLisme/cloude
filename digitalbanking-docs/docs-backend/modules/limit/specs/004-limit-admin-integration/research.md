@@ -1,7 +1,5 @@
 # Nghiên cứu và quyết định
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../README.md) và [danh mục đối chiếu](../../../../../reconciliation/document-register.md).
-
 Nghiên cứu từ repo và nguồn 01–11/design05; không cần tra cứu bên ngoài, không dùng subagent theo yêu cầu lượt làm.
 
 - **Decision**: approval thật hẹp trong admin. **Rationale**: clarify user; cần chứng minh approval/config/audit cùng TX. **Alternative**: fake approval chỉ chứng minh điều phối, không đáp ứng mục tiêu lần này.

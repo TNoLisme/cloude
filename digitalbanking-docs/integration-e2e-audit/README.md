@@ -1,7 +1,5 @@
 # Audit tích hợp FE–BE và kiểm thử E2E
 
-> **Kho bằng chứng theo ngày/commit, không phải trạng thái runtime main.** Nội dung bên dưới và các runner/evidence giữ ngữ cảnh gốc. Từ12/12/2026 xem [current-state](../reconciliation/current-state.md), [test plan](../docs-common/09.%20Test%20plan.md) và [register](../reconciliation/document-register.md); không sửa evidence/output/hash để làm khớp code mới. Lượt docs không chạy lại toàn audit/browser/cloud.
-
 | Thuộc tính | Giá trị |
 |---|---|
 | Phạm vi | Digital Banking MVP, Single-Bank, Core Simulated |

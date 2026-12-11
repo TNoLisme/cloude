@@ -1,7 +1,5 @@
 # Báo cáo Tổng hợp Tuần 2 (`Week 2`)
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 > **Dự án:** Digital Banking MVP — Single-Bank, Core Simulated
 > **Mã tài liệu:** `WORK-W2-SUMMARY`
 > **Tuần:** 2 (Hợp đồng API, Thiết kế Chuyên sâu, Hợp đồng 11 Module & Khởi tạo Dự án Cơ sở)

@@ -1,7 +1,5 @@
 # Transfer Advisory — Các tình huống cảnh báo và cách demo
 
-> **Hồ sơ theo ngày/commit.** Kết quả, blocker, rollout và chữ ký bên dưới chỉ theo mốc được ghi. Xem [hiện trạng main](../../../reconciliation/current-state.md) và [phiếu cuối](../../../reconciliation/evidence/run-02.md); không suy status cũ cho release mới.
-
 > **Dự án / mã:** Digital Banking MVP / BE-AI-07
 > **Phiên bản / ngày:** 1.1 draft / 09/12/2026
 > **Trạng thái:** Draft — chờ review; guide demo, không phải production acceptance

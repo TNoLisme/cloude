@@ -1,7 +1,5 @@
 # BE-COM-IMP-08 — Readiness, Cloud verification và bàn giao
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../README.md) và [danh mục đối chiếu](../../../../reconciliation/document-register.md).
-
 > **Dự án:** Digital Banking MVP
 > **Phiên bản / ngày:** v1.0 / 12/11/2026
 > **Trạng thái:** Blocked — W6 readiness local đã kiểm; thiếu release candidate qua 07, Cloud và owner hạ tầng; xem [verification](../report/BE-COM-IMP-08-verification.md)

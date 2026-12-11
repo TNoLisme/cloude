@@ -1,7 +1,5 @@
 # BE-ACC-05 — GET Account APIs + security/C3
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 > **Cập nhật DEC-INT-020:** OpenAPI v1.1.0 dùng `AccountOwner {customerId,status}`. Các ghi chú về `owner.fullName` bên dưới ghi lại giới hạn của hợp đồng trước v1.1.0.
 
 > **Dự án:** Digital Banking MVP

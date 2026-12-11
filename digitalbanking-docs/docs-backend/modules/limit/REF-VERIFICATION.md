@@ -1,7 +1,5 @@
 # Kiểm chứng refactor Limit và Admin LIMIT_CHANGE
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 ## Phạm vi và căn cứ
 
 Phần REF-01–05 trong `DELIVERY-PLAN.md` áp dụng cho Limit E1–E4 và approval LIMIT_CHANGE thuộc Admin. Nguồn yêu cầu: `docs-common/03` (FR-016, FR-031–033, AC-009–013/017/019/028/034), `04` §4.5/§7.7, `05` §5.2, `06` §6–8, `07` §8.5, `09` và `design/05` §9–§13. `DEC-LIM-001` áp dụng cho GET không chọn account. Các contract liên module không đổi; chữ ký candidate và provider thật vẫn cần owner review.

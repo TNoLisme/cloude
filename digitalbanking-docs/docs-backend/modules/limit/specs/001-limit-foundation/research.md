@@ -1,7 +1,5 @@
 # E1 Research
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../README.md) và [danh mục đối chiếu](../../../../../reconciliation/document-register.md).
-
 ## Persistence
 
 Decision: V3 after V1 schema/V2 audit, JdbcTemplate and immutable snapshots following local modules. Adopt source 04 §4.5.1–2 fields/checks/partial indexes plus per-transaction ≤ daily from 07 §8.5.2. Validate decimal precision/range before PostgreSQL rounds NUMERIC(19,2); reject nonfinite database numerics.

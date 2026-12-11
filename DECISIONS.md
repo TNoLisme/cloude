@@ -1,14 +1,4 @@
 # Quyết định dự án
-> **Cách đọc sổ quyết định sau chốt main12/12/2026:** các quyết định/bổ sung bên dưới giữ nguyên theo ngày/nguồn chat và có thể đã được quyết định sau thay thế. Mô tả runtime hiện hành tại [current-state](digitalbanking-docs/reconciliation/current-state.md); không coi mọi trạng thái “blocked/chưa nối” cũ là còn đúng hoặc tự ghi phê duyệt owner.
-
-## DEC-DOC-20261212 — Đồng bộ tài liệu ngoài frontend theo main
-
-- Nguồn chat12/12/2026, người điều hành: “Chốt ở nhánh main, trên remote có một số thay đổi tôi chưa pull về, bạn có thể xoá main hiện tại và thay bằng main ở remote cũng được. Tôi cần sửa lại hết tất cả các docs trừ docs của frontend sao cho chuẩn với code đã chốt. Bạn có toàn quyền quyết định”.
-- Lấy remote main `9c52b055` làm mốc as-built, ban đầu fast-forward tới bea52f66 sau bảo toàn tracked local bằng stash/backup branch; khi remote cập nhật, rebase docs lên9c52b055 và đối chiếu lại phần bị ảnh hưởng. Không thay đổi code/DDL/contract để làm khớp thiết kế cũ; sửa docs hiện hành theo code và ghi rõ giới hạn cấu hình/evidence.
-- Giữ mã yêu cầu để truy vết, thay mô tả skeleton/candidate/chờ ghép đã lỗi thời; phân loại kế hoạch/decision/task/test theo ngày là lịch sử. Không sửa raw evidence/hashes/ảnh để giả kiểm thử; không ghi thay chữ ký BA/Security/Cloud.
-- Tài liệu frontend và FE/mock v2 ngoài phạm vi; không push/merge/deploy trong lượt docs này. Quyền sửa docs không phải phê duyệt nghiệm thu toàn bộ hệ thống.
-- [Danh mục](digitalbanking-docs/reconciliation/document-register.md), [phiếu kiểm và bảo toàn local](digitalbanking-docs/reconciliation/evidence/run-02.md).
-
 
 ## Hợp nhất audit-E2E ngày 08/12/2026
 
@@ -1395,3 +1385,8 @@ Nguồn chat10/12/2026: người dùng đưa quy trình “push code xong thì t
 ## DEC-AUDIT-TO-MAIN-20261212
 
 Nguồn chat12/12/2026: “đưa code nhánh audit e2e qua nhánh main”. Cho chuẩn bị PR/merge sau checks và review bắt buộc. main/audit phân kỳ14/53 commit; dùng nhánh riêng từ main ghép audit để giữ lịch sử, xử lý duy nhất conflict tracker bằng evidence hai phía. Chỉnh login dirty local12/12 không có trong audit, không thuộc merge. Workflow main tự chạy CI/CD hiện có; giữ EC2 giao quản trị và không suy ra nghiệm thu nghiệp vụ. Phiếu FE-REL-AUDIT-TO-MAIN/2026-12-12-f9e549f7/run-01.md.
+
+
+## DEC-DOC-CORRECTION-20261212
+
+Nguồn chat người dùng ngày 12/12/2026: “Tôi cần bạn sửa những chỗ conflict mà, sao bạn xoá hết đi rồi”. Giữ nguyên nội dung chi tiết của tài liệu, sửa từng đoạn mâu thuẫn theo code đã chốt; không thay cả tài liệu bằng bản tóm tắt. Khôi phục nội dung từ main remote `9c52b055` rồi áp dụng các sửa đổi có nguồn đối chiếu. Phạm vi vẫn loại trừ tài liệu frontend. Đây là chỉ đạo sửa tài liệu, không phải nghiệm thu nghiệp vụ hay kết quả kiểm thử cũ. Ghi nhận tại [DOC-ALIGN correction](digitalbanking-docs/docs-backend/workofteam/DOC-ALIGN-2026-12-12-correction.md).

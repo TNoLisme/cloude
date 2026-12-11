@@ -1,5 +1,3 @@
-> **Kế hoạch lịch sử, không phải tiến độ/phân công hiện hành.** Kế hoạch tám tuần và owner bên dưới giữ theo thời điểm lập; code không chứng minh nhân sự hay chữ ký nghiệm thu. Từ 12/12/2026 xem [trạng thái main](../reconciliation/current-state.md) và [phiếu đồng bộ](../reconciliation/evidence/run-01.md); không dùng các mốc/chờ ghép cũ để mô tả bản chốt.
-
 # 10. Master Timelines — Digital Banking MVP
 
 > **Dự án:** Digital Banking MVP

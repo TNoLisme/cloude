@@ -1,7 +1,5 @@
 # BE-INT-01 — Khóa ma trận hợp đồng tích hợp Backend
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 Các hàng dưới đây ghi baseline của BE-INT-01. Runtime Limit và V20 ở [BE-INT-04](BE-INT-04.md). Fraud, Audit và V21 ở [BE-INT-07](BE-INT-07.md).
 
 > **Ưu tiên:** P0 — gate G0, ngày T1 của W6  

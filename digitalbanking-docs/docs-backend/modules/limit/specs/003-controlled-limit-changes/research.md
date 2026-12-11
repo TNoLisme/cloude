@@ -1,7 +1,5 @@
 # Research
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../README.md) và [danh mục đối chiếu](../../../../../reconciliation/document-register.md).
-
 Phase 0 research delegated to limit_change_research; repository-only, no files edited by researcher. No technology unknown remains.
 
 - **Decision**: caller-owned physical writable READ COMMITTED transaction. **Rationale**: matches existing E2 and real AuditRecorder; afterCommit resources alone are insufficient. **Alternative**: REQUIRES_NEW rejected because breaks atomic approval/audit.

@@ -1,7 +1,5 @@
 # BE-CUS-IMP-09 — Customer provisioning, creation, update và status workflows
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 > **Ngày:** 17/11/2026 · **Branch:** `datht-backend-rework`
 > **Trạng thái:** **BLOCKED** — không có write contract đủ điều kiện để mở production workflow; các primitive Customer đã được duyệt được giữ nguyên và bổ sung regression test.
 > **Quyết định:** [DEC-CUS-007](../../../../DECISIONS.md) · Modules contract §6.5.

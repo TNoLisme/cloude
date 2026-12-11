@@ -1,7 +1,5 @@
 # BE-INT-07 — Kiểm chứng Fraud và Audit trong Transfer T2
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../../reconciliation/current-state.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 | Mục | Kết quả |
 |---|---|
 | Ngày và revision | 19/11/2026, Asia/Ho_Chi_Minh. Working tree trên `dev2@ba3441cc035ed34c5153e28c10b7e86cb7011971`. [Manifest SHA-256](evidence/BE-INT-07/source-manifest.sha256). |

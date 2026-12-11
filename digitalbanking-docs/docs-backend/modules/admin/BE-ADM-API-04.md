@@ -1,7 +1,5 @@
 # BE-ADM-API-04 — Customer/Account operational lookup integration
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 > **Trạng thái:** **DONE (18/11/2026, `datht-backend-rework`)** — provider runtime thật, authorization/scope theo contract đã duyệt, C3 audit và test PostgreSQL/HTTP thật PASS.
 >
 > **Giới hạn còn mở (không chặn task):** data scope staff theo chi nhánh/segment/tenant (`ADM-OI-06`, `ACC-DR-13`, `CUS-OI-05`) chưa có model được duyệt. Task này **không** tự chế scope; gate hiện tại là permission + fail-closed trên identity context không nhất quán. Chi tiết §9.

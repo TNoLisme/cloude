@@ -1,7 +1,5 @@
 # BE-ID-IMP-09 — Passcode fail-closed và Password History
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 > **Ngày/branch:** 16/11/2026 · `datht-backend-rework`.
 > **Mã/phiên bản:** BE-ID-IMP-09 · v1.1 (audit kiến trúc/persistence).
 > **Owner:** Đạt (module); **Người thực hiện:** Codex; **Reviewer:** Backend Lead/Security — chưa có sign-off.

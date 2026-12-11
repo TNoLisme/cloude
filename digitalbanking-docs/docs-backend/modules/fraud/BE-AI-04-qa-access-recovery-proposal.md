@@ -1,7 +1,5 @@
 # BE-AI-04 — Phương án khôi phục quyền truy cập QA
 
-> **Hồ sơ theo ngày/commit.** Kết quả, blocker, rollout và chữ ký bên dưới chỉ theo mốc được ghi. Xem [hiện trạng main](../../../reconciliation/current-state.md) và [phiếu cuối](../../../reconciliation/evidence/run-02.md); không suy status cũ cho release mới.
-
 Ngày 07/12/2026. Người điều hành đã duyệt lựa chọn B và fixture customer thứ ba trong chat, sau đó cho phép agent chạy thiết lập. Đã tạo DB mới và chuyển backend/SMS; giữ DB/volume cũ. Bằng chứng chi tiết tại [verification runtime](BE-AI-04-runtime-verification-2026-12-07.md). Các mục phương án dưới đây giữ lý do và tác động của quyết định.
 
 ## 1. Bằng chứng và nguyên nhân

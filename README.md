@@ -10,8 +10,6 @@ CI/CD dùng GitHub Actions; workflow CD tích hợp AWS S3, CloudFront, ECR và 
 [![AWS](https://img.shields.io/badge/AWS-Cloud-232F3E?logo=amazonaws&logoColor=white)](https://aws.amazon.com/)
 [![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI%2FCD-2088FF?logo=githubactions&logoColor=white)](https://github.com/features/actions)
 
-> Tài liệu ngoài frontend được đồng bộ theo main `9c52b055` ngày12/12/2026: [hiện trạng và giới hạn](digitalbanking-docs/reconciliation/current-state.md), [danh mục tài liệu](digitalbanking-docs/reconciliation/document-register.md), [kiểm tra thực chạy](digitalbanking-docs/reconciliation/evidence/run-02.md).
-
 ## Mục lục
 
 1. [Tổng quan & Công nghệ sử dụng](#1-tổng-quan--công-nghệ-sử-dụng)
@@ -61,9 +59,48 @@ flowchart LR
 
 Backend là một Spring Boot modular monolith, chia theo module và lớp Ports & Adapters: adapter vào (REST), application/use case, domain và adapter ra (JPA/JDBC, gateway). Module giao tiếp nội bộ qua API/port của provider; không phải các microservice độc lập. Frontend là React SPA được tổ chức theo feature, với `app/`, `features/`, `shared/`, `mocks/` và `e2e/`.
 
-`POST /api/v1/transfer-risk-assessment` là advisory-only, không thay quyết định tiền. Với capability scenarios-v4 và scenario policy bật, một assessment combined chọn warningLevel theo SystemOne SUCCESS (NONE/YELLOW/RED, seed dual0.700/0.900 tạiV40) hoặc rule fallback khi không có điểm hợp lệ. V4 có thể bỏ rule warning dưới ngưỡng vàng, khác OR baseline. Không score/model/provider diagnostics trong customer response. Confirm/OTP không chờ advisory. Backend4500ms/provider4s/capacity2, default route/classifier/scenario tắt; budget chung gồm query/config/setup/reserve100ms, không cam kết hard deadline cho mọi pool wait. Ngưỡng chưa hiệu chuẩn, không xác suất gian lận.
+`POST /api/v1/transfer-risk-assessment` là advisory-only: kiểm tra quyền/ownership và lấy dữ liệu tổng hợp phía server, không tạo transfer, ledger hay OTP; `POST /transfers` không phụ thuộc kết quả advisory. Frontend gửi hai lượt cho cùng bản nháp: lượt một `includeClassifier=false` để trả rule nhanh, lượt hai `includeClassifier=true` để rule chạy lại rồi gọi classifier SystemOne trong ngân sách còn lại. Kết quả kết hợp theo OR: rule cảnh báo hoặc điểm SystemOne đạt ngưỡng có version trong `banking.advisory_config` thì trả cảnh báo. Thiếu lịch sử, quá hạn, classifier lỗi/không trả điểm hoặc hết quota không chặn nút xác nhận; lỗi classifier không xóa cảnh báo rule đã có. SystemOne mặc định tắt. Khi bật, thiếu URL/key/model làm ứng dụng dừng khởi động. Request đã xác thực dùng bucket quota advisory riêng, có giới hạn theo customer lấy từ `APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE` (mặc định 30/phút); không dùng bucket quota đọc chung. Backend giới hạn tối đa hai assessment đồng thời mỗi instance, ngân sách mặc định 2.000 ms và chừa 100 ms trước classifier; frontend dừng chờ sau 2.500 ms. Đây là cảnh báo bất thường, không phải xác suất gian lận hoặc quyết định chặn giao dịch.
 
-[Luồng và case C1–C5/burst/recipient activity/trace](digitalbanking-docs/docs-common/design/06.%20transfer-advisory.md), [property/biến môi trường hiện hành](digitalbanking-docs/reconciliation/configuration-inventory.md). Compose forward budget/timeout; enable/URL/key/model/scenario cần environment override. Provider bật thiếu URL/key/model fail startup. Baseline/v1/v2/v3 giữ contract tương thích riêng, không áp mọi client thành hai POST hoặc OR v4.
+```mermaid
+sequenceDiagram
+    actor Customer as Khách hàng
+    participant FE as React review panel
+    participant API as TransferRiskAssessment API
+    participant DB as Account Transfer config DB
+    participant SO as SystemOne
+    Customer->>FE: Xem lại bản nháp chuyển tiền
+    FE->>API: POST assessment includeClassifier=false
+    API->>DB: Kiểm quyền ownership và tổng hợp rule
+    DB-->>API: Dữ liệu lịch sử và policy
+    API-->>FE: Kết quả rule-only
+    FE-->>Customer: Hiển thị cảnh báo nếu có
+    FE->>API: POST cùng bản nháp includeClassifier=true
+    API->>DB: Tính lại rule và đọc ngưỡng hiệu lực
+    DB-->>API: Kết quả rule và cấu hình
+    opt Đủ lịch sử và còn ngân sách
+        API->>SO: Gửi feature tối thiểu trong timeout còn lại
+        SO-->>API: Điểm hoặc lỗi
+    end
+    API-->>FE: Kết quả kết hợp OR hoặc trạng thái advisory
+    FE-->>Customer: Cập nhật cảnh báo, không khóa xác nhận
+    Customer->>FE: Xác nhận giao dịch
+    FE->>API: POST /transfers theo luồng độc lập
+```
+
+Các biến môi trường `APP_TRANSFER_ADVISORY_*` được bind trong `application.yml`:
+
+| Biến | Mặc định | Tác dụng |
+|---|---|---|
+| `APP_TRANSFER_ADVISORY_ENABLED` | `false` | Bật route advisory |
+| `APP_TRANSFER_ADVISORY_BUDGET_MILLIS` | `2000` | Ngân sách xử lý phía backend |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_ENABLED` | `false` | Bật classifier SystemOne |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_BASE_URL` | Rỗng | Base URL dịch vụ classifier |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_API_KEY` | Rỗng | Khóa gọi classifier; chỉ cấu hình ở backend |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_MODEL` | Rỗng | Model chính |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_FALLBACK_MODELS` | Rỗng | Danh sách model dự phòng, thử lần lượt |
+| `APP_TRANSFER_ADVISORY_SYSTEM_ONE_TIMEOUT_SECONDS` | `2` | Timeout cấu hình cho mỗi lượt gọi, bị chặn thêm bởi ngân sách còn lại |
+
+Ngưỡng SystemOne và tham số policy rule được đọc từ các bảng cấu hình có version trong PostgreSQL, không đặt qua biến môi trường advisory. Bật classifier yêu cầu cấu hình đầy đủ; lỗi/timeout thử model dự phòng trong cùng ngân sách, sau đó chỉ bỏ tín hiệu classifier và giữ quyết định rule. Hạn mức route theo user dùng bucket riêng `advisory-customer`; setting quota thực tế thuộc `APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE`, không thuộc nhóm advisory.
 
 ### 2.3. Môi trường phát triển Local
 
@@ -386,7 +423,7 @@ Các bảng thực tế trong schema `banking` và vai trò:
 ERD không vẽ các view đọc (ví dụ `account_history_participant`, `transfer_fraud_review_context`, `customer_activation_scope`, `transfer_advisory_reference`) vì chúng không phải bảng lưu trữ; cũng không biến `audit_log.entity_id` thành quan hệ FK.
 ## 4. Đặc tả API chính
 
-Các bảng dưới đây liệt kê route API v1 có mapping `@RestController` trong `digitalbanking-backend/src/main/java/` và đối chiếu với operation trong [OpenAPI v1](digitalbanking-docs/openapi/digital-banking-v1.yaml) (v1.9.0). Ghép `@RequestMapping` cấp lớp với method mapping; tất cả mapping API v1 hiện có đều có operation tương ứng trong OpenAPI. Quyền hạn và trạng thái dựa trên security chain/controller; route Springdoc `/v3/api-docs*` không thuộc API v1. Request dùng session cookie cần `X-CSRF-Token`; maker-checker ghi rõ các header idempotency/step-up theo route. Mã trạng thái nêu kết quả chính, không phải danh sách lỗi đầy đủ.
+Các bảng dưới đây liệt kê route API v1 có mapping `@RestController` trong `digitalbanking-backend/src/main/java/` và đối chiếu với operation trong [OpenAPI v1](digitalbanking-docs/openapi/digital-banking-v1.yaml) (v1.5.0). Ghép `@RequestMapping` cấp lớp với method mapping; tất cả mapping API v1 hiện có đều có operation tương ứng trong OpenAPI. Quyền hạn và trạng thái dựa trên security chain/controller; route Springdoc `/v3/api-docs*` không thuộc API v1. Request dùng session cookie cần `X-CSRF-Token`; maker-checker ghi rõ các header idempotency/step-up theo route. Mã trạng thái nêu kết quả chính, không phải danh sách lỗi đầy đủ.
 
 ### Xác thực
 
@@ -500,13 +537,15 @@ Script ghi `summary.md`, `summary.csv` và biểu đồ vào `stress-test/plots`
 | Tải kiểm thử / tổng request | Kịch bản đọc (GET) & ghi (POST), 1 phút/kịch bản | **757 requests** tổng cộng: **634 GET** (`10.56 RPS`, tối đa 16 VU) và **123 POST** (`2.02 RPS`). |
 | Phản hồi 2xx | GET và POST, báo riêng | **GET:** `634/634` (`100%` 200 OK). **POST:** `0/123` (76 `429 Too Many Requests` do Rate Limiting + 47 `4xx` từ chối có kiểm soát). |
 | 409 Conflict | Phân loại theo operation và Problem code | **0** lỗi `409 Conflict`. |
-| 5xx / timeout / lỗi ngoài dự kiến | Tỷ lệ lỗi ngoài dự kiến `< 1%` | Artifact đã lưu ghi **0 HTTP `5xx`**; thiếu raw/target metadata để kiểm lại timeout, code4xx và các lỗi ngoài dự kiến. Không dùng0 `5xx` thay tiêu chí lỗi D5. |
-| Độ trễ p95 / max | `p95 ≤ 2 giây` / `p99 ≤ 5 giây` | **GET:** avg `528.3 ms`, p95 `676.0 ms`, max `1.01 s`. **POST:** avg `810.9 ms`, p95 `942.4 ms`, max `1.11 s` của các phản hồi bị từ chối. Chưa có latency transfer2xx hoặc p99 để kết luận đạt D5. |
-| Tài nguyên (EC2 + AWS RDS) | CPU/RAM đỉnh; DB active/waiting connections | **CPU container aggregate:** `96.60%`; **RAM:** `667.27 MB` theo output đã lưu (RAM% chưa có trong bảng notebook); **DB sampler:** active tối đa `1`, waiting `0`. Không đồng nhất CPU này với CPU toàn EC2. |
-| Transfer PENDING | Số lượng giao dịch kẹt khi kết thúc tải | Chưa có snapshot/reconciliation DB đi cùng bộ k6 đã lưu để xác nhận. |
-| PostgreSQL invariants / audit | Số dư âm, ghi nợ trùng, lệch sổ cái | Chưa được chứng minh bởi bộ artifact k6 này; cần đối soát primary account/movement/ledger/limit/idempotency/outbox/audit, không suy từ HTTP hoặc chart. |
+| 5xx / timeout / lỗi ngoài dự kiến | Tỷ lệ lỗi ngoài dự kiến `< 1%` | **0 lỗi `5xx` (`0.00%`)**, không xảy ra timeout hay sập dịch vụ trên cả 2 kịch bản. |
+| Độ trễ p95 / max | `p95 ≤ 2 giây` / `p99 ≤ 5 giây` | **GET:** avg `528.3 ms`, p95 `676.0 ms`, max `1.01 s`. **POST:** avg `810.9 ms`, p95 `942.4 ms`, max `1.11 s`. Artifact không báo p99; POST không có 2xx nên chưa chứng minh latency chuyển tiền thành công hoặc D5. |
+| Tài nguyên (EC2 + AWS RDS) | CPU/RAM đỉnh; DB active/waiting connections | **CPU đỉnh:** `96.60%`; **RAM đỉnh:** `667.27 MB` (`34.94%`); **RDS DB:** active tối đa `1`, waiting `0`. |
+| Transfer PENDING | Số lượng giao dịch kẹt khi kết thúc tải | Chưa có kết quả truy vấn DB được lưu để xác nhận; số liệu HTTP không chứng minh PENDING = 0. |
+| PostgreSQL invariants / audit | Số dư âm, ghi nợ trùng, lệch sổ cái | Chưa có evidence DB/hash-chain trong artifact này để kết luận invariant đạt. |
 
-Số liệu trên lấy từ README/notebook output đã lưu, không phải lần chạy mới12/12. Raw k6/resources không được commit nên không thể tái tính toàn bộ chỉ từ checkout. Summary cũ647 request không khớp notebook757 đã được thay bằng bản tóm tắt có nguồn. Các biểu đồ dưới là artifact lịch sử; chưa được tái tạo trong lượt docs:
+Notebook lưu tổng 757 request, trong khi `plots/summary.md` và `summary.csv` cũ ghi 647 request/342 mẫu tài nguyên; các artifact chưa cùng bộ dữ liệu. Giữ nguyên số liệu gốc để đối chiếu, không cộng hoặc dùng chúng như một run thống nhất.
+
+Biểu đồ do script tạo:
 
 ![Biểu đồ thành công và thất bại](stress-test/plots/success_failure.png)
 

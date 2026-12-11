@@ -1,7 +1,5 @@
 # Bàn giao audit và E2E — Transfer Advisory v4
 
-> **Hồ sơ theo ngày/commit.** Kết quả, blocker, rollout và chữ ký bên dưới chỉ theo mốc được ghi. Xem [hiện trạng main](../../../reconciliation/current-state.md) và [phiếu cuối](../../../reconciliation/evidence/run-02.md); không suy status cũ cho release mới.
-
 > **Dự án / mã:** Digital Banking MVP / BE-AI-06
 > **Phiên bản / ngày:** 2.0 draft / 09/12/2026
 > **Trạng thái:** Draft — chờ review; checklist cho agent tiếp theo, không phải evidence PASS

@@ -1,7 +1,5 @@
 # BE-AI-04 — Kiểm chứng thực hiện
 
-> **Hồ sơ theo ngày/commit.** Kết quả, blocker, rollout và chữ ký bên dưới chỉ theo mốc được ghi. Xem [hiện trạng main](../../../reconciliation/current-state.md) và [phiếu cuối](../../../reconciliation/evidence/run-02.md); không suy status cũ cho release mới.
-
 > Kết quả tiếp nối hiện hành tại [BE-AI-05](BE-AI-05-integrated-systemone.md)/[run-04](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-04.md): QA SystemOneON, scenarios-v2 có dùng recommendation,77backend pass/1skip,34FEpass/gatesđạt và live DOM+API1test đạt riêng, API hosted/trace/transfer/replay/audit đạt. V32 khắc phục wait đồng bộ và trace muộn sau persisted binding; enqueue vẫn best-effort. Browser cuối bị lỗi công cụ kernel assets/os error3 sau reset/retry; chưa nghiệm thu SLA/owner/production/merge. Nội dung run-03 dưới đây giữ lịch sử.
 
 ## Kết quả hiện hành ngày 07/12/2026

@@ -1,7 +1,5 @@
 # Tasks: E2 — LIM-03/04 provider
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../README.md) và [danh mục đối chiếu](../../../../../reconciliation/document-register.md).
-
 **Input**: spec.md, plan.md, research.md, data-model.md, contracts/limit-enforcement.md.
 **Tests**: PostgreSQL integration required by user; no full unrelated regression.
 

@@ -1,7 +1,5 @@
 # BE-CUS-IMP-10 — Staff search / full-PII access
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 > **Ngày:** 17/11/2026 · **Branch:** `datht-backend-rework` · **Baseline:** `60809371ca97b6c9e2f9859d2cb7cc3c22d9ec01`
 > **Trạng thái:** **P2 BLOCKED** — `OI-API-08/09` vẫn là open issue; không có BA/Security approval cho staff search hoặc full-PII disclosure.
 > **Quyết định:** [DEC-CUS-008](../../../../DECISIONS.md) · Modules contract §6.6.

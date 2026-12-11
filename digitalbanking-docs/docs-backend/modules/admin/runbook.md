@@ -1,12 +1,10 @@
 # Admin Operations Runbook — Phê duyệt Maker/Checker
 
-> **Mã tài liệu:** BE-ADM-OPS-01 · **Cập nhật:** 12/12/2026
-> **Phạm vi:** vận hành luồng phê duyệt `ROLE_CHANGE`/`LIMIT_CHANGE`/`ACCOUNT_STATUS_CHANGE`/`RETENTION_HOLD` của module Admin, provider Identity/Limit/Audit.
+> **Mã tài liệu:** BE-ADM-OPS-01 · **Cập nhật:** 18/11/2026
+> **Phạm vi:** vận hành luồng phê duyệt `ROLE_CHANGE`/`LIMIT_CHANGE` của module Admin, provider Identity/Limit/Audit.
 > **Nguyên tắc bất biến:** recovery **chỉ** là một quyết định checker hợp lệ chạy lại qua API chuẩn (step-up +
 > `Idempotency-Key` + Maker–Checker). Không có endpoint/job nào được tự đổi trạng thái approval, tự áp provider hoặc
 > bypass audit. Không retry với key khác khi chưa xác định giao dịch trước đã commit hay chưa.
-
-> Đối chiếu main `9c52b055` ngày12/12/2026. Detector chỉ quan sát, không tự approve/apply. Các mốc kiểm cũ không thay release gate; xem [trạng thái hệ thống](../../../reconciliation/current-state.md). Lệnh log chạy trong thư mục Compose của host; cloud ghi nhận Docker container, không yêu cầu systemd service.
 
 ## 1. Tín hiệu vận hành
 
@@ -58,9 +56,9 @@ OTP, token, hash challenge.
 
 ```bash
 # Tìm toàn bộ dấu vết một request
-docker compose logs --no-log-prefix backend | jq -c 'select(.correlation_id=="<corr>")'
+journalctl -u digitalbanking-backend | jq -c 'select(.correlation_id=="<corr>")'
 # Các lần quyết định lỗi của một approval
-docker compose logs --no-log-prefix backend | jq -c 'select(.event=="ADMIN_APPROVAL_WORKFLOW" and .approval_id=="<id>")'
+journalctl -u digitalbanking-backend | jq -c 'select(.event=="ADMIN_APPROVAL_WORKFLOW" and .approval_id=="<id>")'
 ```
 
 ## 2. Phân loại cảnh báo và phản ứng
@@ -75,7 +73,7 @@ docker compose logs --no-log-prefix backend | jq -c 'select(.event=="ADMIN_APPRO
 | `AdminAuditPersistenceFailure` | critical | Dừng thay đổi nghiệp vụ nếu C2 lỗi; xử lý theo §8 |
 | `AdminApprovalRecoverySweepFailure` | critical | Job quét mù → kiểm tra DB/health; xử lý theo §9 |
 
-Severity theo rule YAML hiện hành và phân loại sự cố: lỗi audit/khôi phục hệ thống
+Severity theo `docs-common/design/04. security.md` §9 và thông lệ deployment hiện có: lỗi audit/khôi phục hệ thống
 = critical; retry/kẹt/version = warning (cần người vận hành).
 
 ## 3. Tra cứu dữ liệu (read-only)
@@ -97,19 +95,15 @@ FROM banking.admin_approval_attempt ORDER BY attempted_at DESC LIMIT 50;
 SELECT limit_id, status, version, per_transaction_limit, daily_limit, approved_by, approved_at
 FROM banking.limit_config WHERE approval_id = :approvalId;
 
--- Audit của một approval (đã lọc, không phải toàn bộ chain)
+-- Chuỗi audit của một approval (hash phải liên tục)
 SELECT audit_id, action, outcome, prev_hash, record_hash
 FROM banking.audit_log WHERE entity_type='APPROVAL_REQUEST' AND entity_id = :approvalId
 ORDER BY audit_id;
 ```
 
-Kết quả audit đã lọc theo approval có thể xen kẽ record của nghiệp vụ khác; kiểm toàn chain bằng verifier, không đòi prev_hash trỏ record kế trước trong tập đã lọc.
-
 `audit_log` là append-only (trigger chặn UPDATE/DELETE/TRUNCATE). Không dùng `DELETE` để “dọn” bằng chứng.
 
 ## 4. Provider integration failure (Identity / Limit)
-
-Ví dụ role/limit bên dưới giữ đường API của chúng. Account status dùng `/admin/account-status/{id}/approve`, legal hold dùng `/admin/retention/holds/{id}/approve`; cả hai cùng ApprovalDecisionService/checker/proof/idempotency, không dùng URL role/limit để retry loại khác. Maker không được tự reject. Metric provider catalog chỉ IDENTITY/LIMIT/AUDIT; request_type có cả ACCOUNT_STATUS_CHANGE/RETENTION_HOLD, không bịa thêm provider label.
 
 **Detection:** `AdminProviderIntegrationFailure`, `admin.provider.executions{outcome="FAILURE"}`, log
 `ADMIN_APPROVAL_WORKFLOW` outcome `FAILURE`, attempt row `PROVIDER_FAILURE`/`TECHNICAL_FAILURE`.
@@ -118,7 +112,7 @@ Ví dụ role/limit bên dưới giữ đường API của chúng. Account statu
 
 1. Xác định `provider` + `operation` (`APPLY_ROLE_CHANGE`, `APPLY_LIMIT_CHANGE`).
 2. Đọc approval: vẫn `PENDING`? (C2 fail-closed ⇒ mọi thứ rollback).
-3. Kiểm tra DB: lock/timeout (`55P03`), connection pool, canonical migrations V1–V40/grants hiện hành.
+3. Kiểm tra DB: lock/timeout (`55P03`), connection pool, migration V9/V10 hiện hành.
 4. Identity: `USER_NOT_FOUND`/`ROLE_NOT_FOUND`/`ROLE_CONFLICT`; Limit: `ACCOUNT_NOT_FOUND`, `LIMIT_OUT_OF_POLICY`,
    `INVALID_STATE_TRANSITION`.
 5. **Không** sửa bảng provider bằng tay để “cho khớp”.
@@ -163,7 +157,7 @@ lại với cùng key (nếu payload không đổi) hoặc Maker tạo proposal 
 4. Không có dấu hiệu provider đã áp dụng (đây là điều kiện bắt buộc trước khi quyết định lại).
 
 **Authorized action:** checker có `CHECKER` + quyền loại (`ROLE_MANAGE` hoặc `LIMIT_MAKER/LIMIT_MANAGE`) thực hiện
-quyết định lại qua API chuẩn với step-up mới + `Idempotency-Key`. Checker độc lập có thể `REJECT` để đóng an toàn nếu không
+quyết định lại qua API chuẩn với step-up mới + `Idempotency-Key`. Maker có thể `REJECT` để đóng an toàn nếu không
 còn nhu cầu.
 
 **Expected result:** `APPLIED` hoặc `REJECTED`; limit pending không còn `PENDING_APPROVAL` mồ côi.
@@ -233,7 +227,7 @@ approval trước/sau quét không đổi (job read-only).
 
 - Đọc approval/limit/audit/attempt (read-only).
 - Yêu cầu checker hợp lệ quyết định lại qua API chuẩn (step-up mới, cùng key nếu payload không đổi).
-- Checker độc lập `REJECT` proposal không còn nhu cầu (không áp provider; limit pending → REJECTED).
+- Maker `REJECT` proposal không còn nhu cầu (không áp provider; limit pending → REJECTED).
 
 Không được phép:
 

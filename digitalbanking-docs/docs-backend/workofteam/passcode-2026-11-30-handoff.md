@@ -1,7 +1,5 @@
 # Bàn giao BE — Passcode và thiết bị tin cậy
 
-> **Hồ sơ theo ngày/commit.** Kết quả, blocker, rollout và chữ ký bên dưới chỉ theo mốc được ghi. Xem [hiện trạng main](../../reconciliation/current-state.md) và [phiếu cuối](../../reconciliation/evidence/run-02.md); không suy status cũ cho release mới.
-
 Ngày 30/11/2026; nền `codex/fe-be-v1-integration@c1092cc`, source chưa commit. Quyết định nguồn: người điều hành chốt PC-D01/02/03 trong chat, ghi tại `DEC-ID-PASSCODE-20261130`. Đây là hồ sơ triển khai để BE đọc/review; không ghi thay xác nhận của owner BE.
 
 ## Contract và tương thích

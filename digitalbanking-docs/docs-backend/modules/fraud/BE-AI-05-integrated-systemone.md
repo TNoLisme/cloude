@@ -1,7 +1,5 @@
 # BE-AI-05 — Transfer Advisory: thiết kế hiện hành và mức kiểm chứng
 
-> **Hồ sơ theo ngày/commit.** Kết quả, blocker, rollout và chữ ký bên dưới chỉ theo mốc được ghi. Xem [hiện trạng main](../../../reconciliation/current-state.md) và [phiếu cuối](../../../reconciliation/evidence/run-02.md); không suy status cũ cho release mới.
-
 > **Dự án / mã:** Digital Banking MVP / BE-AI-05
 > **Phiên bản / ngày:** 2.0 draft / 09/12/2026
 > **Trạng thái:** Draft — chờ review; checks ngoài E2E đạt không thay nghiệm thu task cha

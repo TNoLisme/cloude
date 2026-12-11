@@ -1,7 +1,5 @@
 # BE-ADM-OPS-01 — Observability, retry/recovery và runbook vận hành Admin
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 > **Trạng thái:** **DONE (18/11/2026)** — phần runtime + cấu hình cảnh báo + runbook trong repository.
 > **Nguồn chuẩn:** `docs-common/design/01. audit-traceability.md`, `docs-common/design/02. consistency-concurrency.md`,
 > `docs-common/design/04. security.md` §9, `docs-backend/00. architecture & conventions.md` (BE-OBS), `12. admin design §10`.

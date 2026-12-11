@@ -1,42 +1,28 @@
-# Account — hiện trạng module
+# Account module
 
-> Bản hiện hành theo main `9c52b055` · 12/12/2026 · [hồ sơ đồng bộ](../../../reconciliation/README.md).
-> Mô tả source đã chốt; không phải xác nhận nghiệm thu hoặc trạng thái cloud trực tiếp.
+[BE-INT-03](../../workofteam/integration%20modules/BE-INT-03.md) xác minh cả ba route đọc Account. Staff được đọc exact ID theo role và `ACCOUNT_READ`. Staff list trả 404 cho Customer vắng và 200 với items rỗng cho Customer tồn tại chưa có tài khoản. `owner.status` lấy từ CustomerQuery và `owner.fullName` là chênh lệch OpenAPI còn ghi nhận.
 
-AccountQuery read/resolve/ownership, AccountBalance lock accounts theo account_id ASC và conditional debit/credit tham gia cùng T2. Credit savepoint hỗ trợ owner phân loại lỗi; không tự transaction riêng giữa debit và credit. AccountTransferEvidence đọc account_transfer_movement cho recovery bên cạnh ledger evidence.
+Trạng thái: **Schema `V8` VERIFIED (BE-ACC-02) + read/crypto/repository COMPLETED (BE-ACC-03) + read/ownership/resolve COMPLETED (BE-ACC-04) + REST/security COMPLETED (BE-ACC-05) + ASC row lock COMPLETED (BE-ACC-06) + conditional debit/credit + rollback COMPLETED (BE-ACC-07) + staff list PARTIAL (BE-ACC-09) + PostgreSQL concurrency/security/failure tests COMPLETED (BE-ACC-11) + evidence/handoff COMPLETED (BE-ACC-12)**, baseline `07188e9` (18/11/2026). Bảng `banking.account` có migration canonical; Account có entity/crypto/blind index/read service, REST `GET /api/v1/accounts[/{id}]` và `GET /api/v1/admin/customers/{customerId}/accounts`, pessimistic row lock `ORDER BY account_id FOR UPDATE` và money path conditional debit/credit trong T2 (`AccountBalanceService`, rollback same-transaction); consumer T2 thật (Transfer/Ledger) đã chạy trong context BE-INT-06; opening provenance/reconciliation BLOCKED (BE-ACC-10). Account suite **128/128 PASS** trên PostgreSQL 16; full `clean build --max-workers=1` **PASS 1244/1244** (8m20s) — xem [BE-ACC-12](BE-ACC-12.md).
 
-Read self chỉ ownership, staff exact-ID/list theo role+ACCOUNT_READ/CustomerQuery, PII mask. Số tài khoản mã hóa/blind index, không plaintext lookup. Status ACTIVE/LOCKED/CLOSED qua AccountStatusCommand/Admin maker-checker và OTP/idempotency/expected status_version; row lock đồng bộ money, CLOSED terminal và hai balances0. V33 đã có status lifecycle/C2, không còn blocker chờ viết status transition. Public onboarding/mở tài khoản và provenance tiền đầu vào production chưa có.
+- [BE-ACC-01 — Resolve schema/API/ports & open decisions](BE-ACC-01.md)
+- [BE-ACC-02 — Flyway schema, constraints & indexes](BE-ACC-02.md)
+- [BE-ACC-03 — Entity / Crypto / Blind index / Repository](BE-ACC-03.md)
+- [BE-ACC-04 — Account Read / Ownership / Resolve](BE-ACC-04.md)
+- [BE-ACC-05 — GET Account APIs + security/C3](BE-ACC-05.md)
+- [BE-ACC-06 — ASC row lock FOR UPDATE](BE-ACC-06.md)
+- [BE-ACC-07 — Conditional debit/credit và rollback](BE-ACC-07.md)
+- [BE-ACC-09 — Staff-scoped list `API-ADM-02`](BE-ACC-09.md) — PARTIAL
+- [BE-ACC-10 — Opening provenance/reconciliation](BE-ACC-10.md) — BLOCKED
+- [BE-ACC-11 — PostgreSQL concurrency, security & failure tests](BE-ACC-11.md) — COMPLETED (Account scope)
+- [BE-ACC-12 — Verification evidence & handoff](BE-ACC-12.md) — COMPLETED
+- [BE-ACC-DOC-01 — Kế hoạch triển khai và phân rã công việc](BE-ACC-DOC-01.md)
+- [Task checklist](tasks/README.md)
+- [Module overview](../_overview/03-account.md)
+- Nguồn chuẩn: `docs-common/03. SRS.md`, `04. Database design & analysis.md` §4.3.1, `07. API contracts.md` §8.2, `design/02. consistency-concurrency.md`, `design/05. Modules contract.md` §7, OpenAPI.
 
-## Source và giao tiếp
+Đã chốt tại BE-ACC-01: status `ACTIVE|LOCKED|CLOSED` (không `FROZEN`), ID `BIGINT` (không UUID), không có `account_type` trong MVP, balance `NUMERIC(19,2)`, chỉ 3 operation GET, port `account.api.AccountQuery`/`AccountBalance` với transaction expectation rõ ràng. BE-ACC-02 đã tạo schema: `V8__create_account_table.sql` (12 cột, PK/FK RESTRICT/unique blind index/8 CHECK/4 index) chạy sạch trên PostgreSQL 16 fresh + upgrade từ `V7` — chi tiết [BE-ACC-02](BE-ACC-02.md). BE-ACC-03 đã hiện thực `AccountEntity`/`AccountJpaRepository`/`AccountReadPort`, crypto AES-256-GCM + HMAC-SHA256 blind index qua Common, normalize strict `^[0-9]{6,20}$` và test PostgreSQL 16 — chi tiết [BE-ACC-03](BE-ACC-03.md). BE-ACC-04 đã hiện thực `AccountQueryService` (find/resolve/view/ownership) và `AccountAccessService` (userId→customer self read) với 403 + C3, 404 không audit — chi tiết [BE-ACC-04](BE-ACC-04.md). REST adapter `API-ACC-01/02` có runtime với 401/403/404/400 + C3 metric (BE-ACC-05, `owner.fullName`/durable C3/staff scope còn BLOCKED); row lock `FOR UPDATE` có PostgreSQL 16 concurrency evidence (BE-ACC-06). Conditional debit/credit + rollback (BE-ACC-07) đã có runtime với PostgreSQL 16 concurrency/rollback evidence; BE-INT-06 ghép thật Account với Transfer/Ledger. Entry point `findAndLockTransferAccounts` và `creditUnderSavepoint` trả empty cho trường hợp thiếu row và credit 0 row tương ứng. Các caller cũ giữ cách báo lỗi hiện có. [Kiểm chứng](../../workofteam/integration%20modules/BE-INT-06-verification.md) Phần còn ngoài phạm vi là chính sách sinh số tài khoản/public provisioning và opening-balance provenance. StaffCustomerDetailService/CustomerPiiService, staff scope/durable C3 và status transition+C2(V33) đã có; `getCustomerView` là tên draft, không phải method CustomerQuery runtime — xem [decision register](BE-ACC-01.md#e-decision-register).
 
-- [Source module](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/account)
-- [AccountBalance](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/account/api/AccountBalance.java)
-- [AccountContractChecks](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/account/api/AccountContractChecks.java)
-- [AccountQuery](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/account/api/AccountQuery.java)
-- [AccountStatusCommand](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/account/api/AccountStatusCommand.java)
-- [AccountTransferEvidence](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/account/api/AccountTransferEvidence.java)
-- [AccountController](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/account/adapter/in/AccountController.java)
-- [AdminCustomerAccountsController](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/account/adapter/in/AdminCustomerAccountsController.java)
 
-[Chữ ký API và consumer](../../../reconciliation/module-inventory.md) · [HTTP contract](../../../reconciliation/api-inventory.md) · [DDL cuối V40](../../../reconciliation/database-inventory.md)
+## GO-LIVE / DEC-GOLIVE-001, V33
 
-## Hồ sơ task theo thời điểm
-
-Các file dưới đây là kế hoạch/báo cáo của lần thực hiện gốc; trạng thái test/blocker trong đó không phải main hiện hành. Dùng mô tả ở trên và nguồn code khi đối chiếu bản chốt.
-
-- [BE-ACC-01](BE-ACC-01.md)
-- [BE-ACC-02](BE-ACC-02.md)
-- [BE-ACC-03](BE-ACC-03.md)
-- [BE-ACC-04](BE-ACC-04.md)
-- [BE-ACC-05](BE-ACC-05.md)
-- [BE-ACC-06](BE-ACC-06.md)
-- [BE-ACC-07](BE-ACC-07.md)
-- [BE-ACC-09](BE-ACC-09.md)
-- [BE-ACC-10](BE-ACC-10.md)
-- [BE-ACC-11](BE-ACC-11.md)
-- [BE-ACC-12](BE-ACC-12.md)
-- [BE-ACC-DOC-01](BE-ACC-DOC-01.md)
-
-## Kiểm chứng
-
-Không dùng số suite cũ để tuyên bố gate mới. [Test plan](../../../docs-common/09.%20Test%20plan.md) nêu oracle; [phiếu đồng bộ](../../../reconciliation/evidence/run-02.md) ghi lệnh/kết quả thực chạy.
+Status transition+C2 đã được hiện thực bằng AccountStatusCommand (JDK-only API), AccountStatusService/JdbcAccountStatusStore và canonical Admin AccountStatusProposalService/ApprovalDecisionService. Operations/Admin+ACCOUNT_MANAGE, checker độc lập+CHECKER, OTP proposal/decision, idempotency. ACTIVE↔LOCKED; closure chỉ hai balances0, CLOSED terminal; status_version riêng chống stale/ABA. Row lock serialize với T2; rollback proof/approval/account/idempotency khi C2 lỗi. Contract hiện hành ở Modules contract/OpenAPI; các BLOCKED lịch sử về status transition được thay bằng implementation này, opening/provisioning ngoài phạm vi vẫn không được tự mở. Gate account-status-04:70/70 (lifecycle/architecture/migration/domain/OpenAPI), full release/browser còn chờ gate cuối. Admin failure attempts/recovery read-only/metric allowlist gồm RETENTION_HOLD và ACCOUNT_STATUS_CHANGE, không tự apply pending request.

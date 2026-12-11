@@ -1,7 +1,5 @@
 # GAP-02 — bản ghi thay đổi dành cho Security
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](../../reconciliation/current-state.md) và [danh mục đối chiếu](../../reconciliation/document-register.md).
-
 Nguồn quyết định: người phụ trách FE trong chat 28/11/2026, DEC-INT-022. Người dùng chọn hiển thị tên đầy đủ thay vì che tên, và chốt quota chia sẻ/422 chung/429 Retry-After/503 fail closed. Đây không phải tuyên bố Security owner trực tiếp ký duyệt.
 
 ## Phạm vi ngoại lệ và code tương ứng

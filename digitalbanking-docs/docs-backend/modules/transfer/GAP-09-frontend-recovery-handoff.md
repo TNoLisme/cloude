@@ -1,7 +1,5 @@
 # GAP-09 — FE dùng recovery/GET hiện có của BE
 
-> **Hồ sơ lịch sử — không dùng làm trạng thái main hiện hành.** Giữ quyết định, kế hoạch, blocker và kết quả theo ngày/commit của lần gốc; các phần đã được code mới thay thế không còn là yêu cầu/chờ triển khai hiện tại. Từ12/12/2026 đọc [bản hiện hành](README.md) và [danh mục đối chiếu](../../../reconciliation/document-register.md).
-
 Ngày 28/11/2026; người dùng ủy quyền chốt FE theo BE, DEC-INT-023. Không ghi owner BE trực tiếp ký.
 
 ## BE không phải sửa trong lát này
