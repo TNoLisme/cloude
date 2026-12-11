@@ -10,6 +10,8 @@ CI/CD dùng GitHub Actions; workflow CD tích hợp AWS S3, CloudFront, ECR và 
 [![AWS](https://img.shields.io/badge/AWS-Cloud-232F3E?logo=amazonaws&logoColor=white)](https://aws.amazon.com/)
 [![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI%2FCD-2088FF?logo=githubactions&logoColor=white)](https://github.com/features/actions)
 
+> Tài liệu ngoài frontend được đồng bộ theo main `bea52f66` ngày12/12/2026: [hiện trạng và giới hạn](digitalbanking-docs/reconciliation/current-state.md), [danh mục tài liệu](digitalbanking-docs/reconciliation/document-register.md), [kiểm tra thực chạy](digitalbanking-docs/reconciliation/evidence/run-01.md).
+
 ## Mục lục
 
 1. [Tổng quan & Công nghệ sử dụng](#1-tổng-quan--công-nghệ-sử-dụng)
@@ -537,13 +539,13 @@ Script ghi `summary.md`, `summary.csv` và biểu đồ vào `stress-test/plots`
 | Tải kiểm thử / tổng request | Kịch bản đọc (GET) & ghi (POST), 1 phút/kịch bản | **757 requests** tổng cộng: **634 GET** (`10.56 RPS`, tối đa 16 VU) và **123 POST** (`2.02 RPS`). |
 | Phản hồi 2xx | GET và POST, báo riêng | **GET:** `634/634` (`100%` 200 OK). **POST:** `0/123` (76 `429 Too Many Requests` do Rate Limiting + 47 `4xx` từ chối có kiểm soát). |
 | 409 Conflict | Phân loại theo operation và Problem code | **0** lỗi `409 Conflict`. |
-| 5xx / timeout / lỗi ngoài dự kiến | Tỷ lệ lỗi ngoài dự kiến `< 1%` | **0 lỗi `5xx` (`0.00%`)**, không xảy ra timeout hay sập dịch vụ trên cả 2 kịch bản. |
-| Độ trễ p95 / max | `p95 ≤ 2 giây` / `p99 ≤ 5 giây` | **GET:** avg `528.3 ms`, p95 `676.0 ms`, max `1.01 s`. **POST:** avg `810.9 ms`, p95 `942.4 ms`, max `1.11 s` *(đạt mục tiêu)*. |
-| Tài nguyên (EC2 + AWS RDS) | CPU/RAM đỉnh; DB active/waiting connections | **CPU đỉnh:** `96.60%`; **RAM đỉnh:** `667.27 MB` (`34.94%`); **RDS DB:** active tối đa `1`, waiting `0`. |
-| Transfer PENDING | Số lượng giao dịch kẹt khi kết thúc tải | **0** giao dịch kẹt ở trạng thái `PENDING`. |
-| PostgreSQL invariants / audit | Số dư âm, ghi nợ trùng, lệch sổ cái | Không phát sinh số dư âm, ghi nợ trùng hay sai lệch số dư trên các tài khoản demo trong và sau khi chạy tải. |
+| 5xx / timeout / lỗi ngoài dự kiến | Tỷ lệ lỗi ngoài dự kiến `< 1%` | Artifact đã lưu ghi **0 HTTP `5xx`**; thiếu raw/target metadata để kiểm lại timeout, code4xx và các lỗi ngoài dự kiến. Không dùng0 `5xx` thay tiêu chí lỗi D5. |
+| Độ trễ p95 / max | `p95 ≤ 2 giây` / `p99 ≤ 5 giây` | **GET:** avg `528.3 ms`, p95 `676.0 ms`, max `1.01 s`. **POST:** avg `810.9 ms`, p95 `942.4 ms`, max `1.11 s` của các phản hồi bị từ chối. Chưa có latency transfer2xx hoặc p99 để kết luận đạt D5. |
+| Tài nguyên (EC2 + AWS RDS) | CPU/RAM đỉnh; DB active/waiting connections | **CPU container aggregate:** `96.60%`; **RAM:** `667.27 MB` theo output đã lưu (RAM% chưa có trong bảng notebook); **DB sampler:** active tối đa `1`, waiting `0`. Không đồng nhất CPU này với CPU toàn EC2. |
+| Transfer PENDING | Số lượng giao dịch kẹt khi kết thúc tải | Chưa có snapshot/reconciliation DB đi cùng bộ k6 đã lưu để xác nhận. |
+| PostgreSQL invariants / audit | Số dư âm, ghi nợ trùng, lệch sổ cái | Chưa được chứng minh bởi bộ artifact k6 này; cần đối soát primary account/movement/ledger/limit/idempotency/outbox/audit, không suy từ HTTP hoặc chart. |
 
-Biểu đồ do script tạo:
+Số liệu trên lấy từ README/notebook output đã lưu, không phải lần chạy mới12/12. Raw k6/resources không được commit nên không thể tái tính toàn bộ chỉ từ checkout. Summary cũ647 request không khớp notebook757 đã được thay bằng bản tóm tắt có nguồn. Các biểu đồ dưới là artifact lịch sử; chưa được tái tạo trong lượt docs:
 
 ![Biểu đồ thành công và thất bại](stress-test/plots/success_failure.png)
 
