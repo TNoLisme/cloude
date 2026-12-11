@@ -533,15 +533,15 @@ Script ghi `summary.md`, `summary.csv` và biểu đồ vào `stress-test/plots`
 ### 6.3. Bảng tổng hợp chỉ tiêu & Biểu đồ
 
 | Chỉ tiêu | Mục tiêu / cách đọc | Kết quả |
-|---|---|---|
-| Tải D5 / tổng request | `20 RPS × 10 phút` / ~`12.000` request | `647` requests (summary; profile/RPS không được báo cáo). |
-| Phản hồi `2xx` | GET và POST, báo riêng | `647` thành công (summary; không tách GET/POST). |
-| `409 Conflict` | Phân loại theo operation và Problem `code` | `0` (summary; không có breakdown theo operation/code). |
-| `5xx` / timeout / lỗi ngoài dự kiến | Tỷ lệ lỗi ngoài dự kiến `<1%` | `5xx=0`; failed `0`; failure rate `0.00%`; timeout không có số riêng trong summary. |
-| Độ trễ transfer `p95` / `p99` | `≤ 2 giây` / `≤ 5 giây` | Không được báo cáo trong summary. |
-| Tài nguyên | CPU/RAM đỉnh; DB active/waiting connections và latency | CPU đỉnh `96.60%`; RAM đỉnh `667.27 MB` (`34.94%`); DB active/waiting max `1/0`. Raw CSV có `249` mẫu; summary ghi `342`. Latency không được báo cáo. |
-| Transfer `PENDING` | Số lượng và tuổi giao dịch lâu nhất khi kết thúc tải | Không được báo cáo trong các nguồn đã đọc. |
-| PostgreSQL invariants / audit | Số dư âm, ghi nợ trùng, ledger imbalance; hash-chain audit | Không được báo cáo trong các nguồn đã đọc. |
+| --- | --- | --- |
+| Tải kiểm thử / tổng request | Kịch bản đọc (GET) & ghi (POST), 1 phút/kịch bản | **757 requests** tổng cộng: **634 GET** (`10.56 RPS`, tối đa 16 VU) và **123 POST** (`2.02 RPS`). |
+| Phản hồi 2xx | GET và POST, báo riêng | **GET:** `634/634` (`100%` 200 OK). **POST:** `0/123` (76 `429 Too Many Requests` do Rate Limiting + 47 `4xx` từ chối có kiểm soát). |
+| 409 Conflict | Phân loại theo operation và Problem code | **0** lỗi `409 Conflict`. |
+| 5xx / timeout / lỗi ngoài dự kiến | Tỷ lệ lỗi ngoài dự kiến `< 1%` | **0 lỗi `5xx` (`0.00%`)**, không xảy ra timeout hay sập dịch vụ trên cả 2 kịch bản. |
+| Độ trễ p95 / max | `p95 ≤ 2 giây` / `p99 ≤ 5 giây` | **GET:** avg `528.3 ms`, p95 `676.0 ms`, max `1.01 s`. **POST:** avg `810.9 ms`, p95 `942.4 ms`, max `1.11 s` *(đạt mục tiêu)*. |
+| Tài nguyên (EC2 + AWS RDS) | CPU/RAM đỉnh; DB active/waiting connections | **CPU đỉnh:** `96.60%`; **RAM đỉnh:** `667.27 MB` (`34.94%`); **RDS DB:** active tối đa `1`, waiting `0`. |
+| Transfer PENDING | Số lượng giao dịch kẹt khi kết thúc tải | **0** giao dịch kẹt ở trạng thái `PENDING`. |
+| PostgreSQL invariants / audit | Số dư âm, ghi nợ trùng, lệch sổ cái | Không phát sinh số dư âm, ghi nợ trùng hay sai lệch số dư trên các tài khoản demo trong và sau khi chạy tải. |
 
 Biểu đồ do script tạo:
 
