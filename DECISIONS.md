@@ -1390,3 +1390,8 @@ Nguồn chat12/12/2026: “đưa code nhánh audit e2e qua nhánh main”. Cho c
 ## DEC-DOC-CORRECTION-20261212
 
 Nguồn chat người dùng ngày 12/12/2026: “Tôi cần bạn sửa những chỗ conflict mà, sao bạn xoá hết đi rồi”. Giữ nguyên nội dung chi tiết của tài liệu, sửa từng đoạn mâu thuẫn theo code đã chốt; không thay cả tài liệu bằng bản tóm tắt. Khôi phục nội dung từ main remote `9c52b055` rồi áp dụng các sửa đổi có nguồn đối chiếu. Phạm vi vẫn loại trừ tài liệu frontend. Đây là chỉ đạo sửa tài liệu, không phải nghiệm thu nghiệp vụ hay kết quả kiểm thử cũ. Ghi nhận tại [DOC-ALIGN correction](digitalbanking-docs/docs-backend/workofteam/DOC-ALIGN-2026-12-12-correction.md).
+
+
+## DEC-DOC-FULL-AUDIT-20261212
+
+Nguồn chat12/12/2026: “Kiểm tra lại hết tất cả tài liệu và code, tôi thấy có quá nhiều chỗ còn conflict đấy”. Tiếp tục rà toàn repository để sửa tài liệu theo main đã chốt, ngoài tài liệu frontend; giữ nội dung chi tiết, ID yêu cầu, ERD và kết quả report lịch sử. Đối chiếu endpoint/controller/OpenAPI, schema thực sau V1–V40, provider signatures, security/configuration, CI/CD và code giao tiếp frontend. Các thiếu sót runtime/workflow được ghi đúng như hiện trạng, không tự biến yêu cầu sửa docs thành thay chính sách/hành vi code đã chốt. Kết quả mới và phạm vi kiểm chứng tại [DOC-ALIGN full audit](digitalbanking-docs/docs-backend/workofteam/DOC-ALIGN-2026-12-12-audit.md).

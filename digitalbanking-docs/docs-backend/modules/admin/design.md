@@ -1,6 +1,6 @@
 # Admin module — Thiết kế triển khai (`BE-ADM-DOC-01`)
 
-> **Trạng thái:** PARTIAL — DOC-01 đã được cập nhật bởi `BE-ADM-CON-01/02/03` và `BE-ADM-APP-02/03`: Admin domain/persistence, Checker step-up, idempotency (V7), ROLE_CHANGE proposal/decision, checker lock/revalidate/rollback và Identity provider integration đã triển khai; LIMIT_CHANGE proposal/approve, durable Audit và HTTP security contract đầy đủ còn BLOCKED.
+> **Trạng thái:** Main đã có proposal/decision LIMIT_CHANGE, ROLE_CHANGE, ACCOUNT_STATUS_CHANGE, RETENTION_HOLD, provider thật và HTTP security; các report BE-ADM-* giữ kết quả theo revision gốc. Public tạo user/customer và đổi retention policy vẫn ngoài phạm vi.
 > **Baseline:** nhánh `datht-backend-rework`; source hiện tại được rà soát để tránh lặp lại implementation đã có.
 > **Thẩm quyền:** `docs-common/01–11` > `docs-common/design/` > `docs-backend/`; mâu thuẫn chưa được chốt phải đi qua owner/reviewer tương ứng.
 
@@ -31,15 +31,15 @@ Nguồn bắt buộc:
 
 | Khu vực | Đã có trong source hiện tại | Kết luận cho Admin |
 |---|---|---|
-| Package admin | CON-01 đã thêm `admin.domain`, `admin.application.port`, `admin.adapter.out`; CON-02 thêm `ApprovalStepUpBinding/Service`, `ApprovalDecisionService`, `AdminAuthorization`, `AdminAuditPort` | Còn proposal application service + REST adapter; không tạo lại domain/persistence |
+| Package admin | Domain/persistence, proposal/decision/step-up/idempotency, REST và ops detector đã có | Không tạo lại stack; kiểm activation flags và evidence theo revision |
 | DDL/admin persistence | `V6__create_approval_request_table.sql` đã có; fresh migration V1–V6 pass | Không sửa V6 sau khi áp dụng; thay đổi schema phải forward-only + review DB owner |
 | HTTP route security | Common đã khai báo permission/role gates cho limit, role, approvals và customer/account lookup | Tái sử dụng security chain; service re-check privilege `CHECKER` đã có cho decision |
 | Error catalog | Common đã có `APPROVAL_NOT_FOUND`, `APPROVAL_ALREADY_DECIDED`, `ROLE_CONFLICT`, `STEP_UP_*` và Problem pipeline | Không tạo error handler/catalog thứ hai; map provider outcome qua Common |
-| Step-up | `identity.api.StepUpChallengePort` có `SENSITIVE_ACTION`, binding hash/key, `consumeVerified` JOIN/MANDATORY; CON-02 đã bind Checker theo `approvalId` + canonical hash | Checker binding DONE; Maker binding trước proposal chưa chốt (`MOD-OI-10`) |
+| Step-up | Maker bound theo Idempotency-Key + payload hash, Checker theo approvalId + decision hash, SENSITIVE_ACTION OTP single-use | Đã ghép ApprovalStepUpService/StepUpChallengePort, consume JOIN cùng transaction nghiệp vụ |
 | Role mutation | `identity.api.IdentityRoleCommand` và `IdentityRoleCommandService` đã có expected version, role mutation và session revoke | Không tạo role repository/service thứ hai trong Admin; `ApprovalDecisionService` tạo trusted command rồi gọi provider |
-| Customer lookup | Exact-ID masked `API-ADM-01` (Customer adapter) đã kiểm chứng trên PostgreSQL/HTTP thật; `403`+C3 cho CUSTOMER/thiếu quyền, `404 CUSTOMER_NOT_FOUND`; data-scope staff/durable audit còn BLOCKED | Không duplicate controller/customer PII service; integration là provider-owned route + `customer.api` (BE-ADM-API-04) |
-| Account lookup | `API-ADM-02` (Account adapter) masked list/status/ownership runtime thật; `404 CUSTOMER_NOT_FOUND` qua `customer.api.CustomerQuery.findByCustomerId`; staff data scope BLOCKED | Không đọc bảng account từ Admin/Customer; provider contract thật, không fake production (BE-ADM-API-04) |
-| Limit/Audit | Limit provider và durable `AuditModuleApi` vẫn chưa có runtime | Dùng provider contract fixture chỉ ở test; không fake production bean |
+| Customer lookup | Masked exact-ID read và durable C3 đã có, single-bank scope | Provider-owned route, không duplicate Customer PII/crypto |
+| Account lookup | Account masked list/detail/status/ownership và C3 đã ghép | Customer absent404, customer có nhưng không account trả items rỗng; không đọc bảng Account từ Admin |
+| Limit/Audit | Provider Limit/AuditModuleApi thật đã nối proposal/decision | C2 fail-closed trong transaction cuối; C3 standalone best-effort, fake chỉ ở test |
 | Tests | CON-01: 29 test Admin/migration; CON-02: 31 test step-up/decision (7 unit binding, 7 unit gate, 17 PostgreSQL/Identity) pass | Bổ sung HTTP/limit/durable-audit tests khi contract gate mở |
 
 ## 3. Scope và trách nhiệm
@@ -97,10 +97,10 @@ flowchart LR
 | Provider | Operation Admin cần | TX/ownership | Readiness/gate |
 |---|---|---|---|
 | `identity` | `SessionAuthenticator`; `StepUpChallengePort.consumeVerified`; `IdentityRoleCommand.getRoleAssignmentVersion`; `applyApprovedRoleChange` | Step-up consume và role apply `JOIN/MANDATORY`; Identity giữ user/role/session | Runtime thật; V23 khóa role SELECT-only theo DEC-INT-018. Bằng chứng hiện hành: BE-INT-09 |
-| `limit` | `LimitConfigMutationPort.currentVersion/reservePendingChange/applyApprovedLimitChange/rejectPendingChange` | `JOIN/MANDATORY`; Limit giữ `limit_config`/version/policy, guard chung với Transfer | Runtime thật theo DEC-ADM-015/DEC-INT-011; OI-API-05 còn mở cho giá trị policy triển khai |
+| `limit` | `LimitConfigMutationPort.currentVersion/reservePendingChange/applyApprovedLimitChange/rejectPendingChange` | `JOIN/MANDATORY`; Limit giữ `limit_config`/version/policy, guard chung với Transfer | Runtime thật theo DEC-ADM-015/DEC-INT-011; trần policy đã chốt 50M/lệnh,100M/ngày; thiếu/sai app.limit.policy.* chặn propose/approve503, reject vẫn được |
 | `audit` | `AuditModuleApi.recordInTransaction`, `recordStandalone` qua `AdminAuditPort` | C2 là pha DB cuối transaction; hash-chain writer do Audit sở hữu | Runtime bền vững; payload approval JPA bất biến, flush quyết định trước Audit (DEC-INT-018). Retention/export là scope riêng |
-| `customer` | exact-ID masked customer view | Read-only; Customer kiểm PII/mask, Admin kiểm use-case scope | API có nhưng staff data-scope còn BLOCKED |
-| `account` | masked account list/view, ownership/scope result | Read-only; Account giữ ownership/status | Runtime chưa có |
+| `customer` | exact-ID masked customer view | Read-only; Customer kiểm PII/mask, Admin kiểm use-case scope | Runtime single-bank exact-ID masked scope đã có; multi-tenant/search ngoài scope |
+| `account` | masked account list/view, ownership/scope result | Read-only; Account giữ ownership/status | Runtime AccountQuery/CustomerQuery và scope thật đã có |
 | `fraud` | flag/rule read/review nếu được giao | Fraud giữ rule/flag; không Admin ghi bảng Fraud | Contract/use case chưa đủ cho core approval |
 | `common` | session context, `Clock`, Problem/RFC 9457, correlation, rate limit, crypto/masking primitives | Không business table/transaction | Đã có; tái sử dụng |
 
@@ -115,7 +115,7 @@ Theo `04 §4.5.3`, Admin là write-owner của bảng sau; entity không lộ qu
 | Field | Quy tắc triển khai |
 |---|---|
 | `approval_id` | `BIGINT` identity PK; API serialize dạng string `ID` |
-| `request_type` | `LIMIT_CHANGE`, `ROLE_CHANGE`; giữ các loại retention theo schema chuẩn nhưng không mở API khi OI-API-07 chưa đóng |
+| `request_type` | LIMIT_CHANGE, ROLE_CHANGE, ACCOUNT_STATUS_CHANGE, RETENTION_HOLD đang có flow; RETENTION_POLICY_CHANGE còn giữ schema nhưng không mở mutation API |
 | `target_type`, `target_id` | Schema chuẩn giới hạn `CUSTOMER`, `ACCOUNT`, `APP_USER`, `DATA_SCOPE`, `RETENTION_POLICY`; validate pair theo request type |
 | `payload` | JSONB theo typed schema của request type; gồm current snapshot, proposed change, expected provider version, reason đã validate; không secret/full PII |
 | `status` | Canonical: `PENDING`, `APPROVED`, `REJECTED`, `APPLIED`, `CANCELLED`. MVP synchronous nên approve thành công phải commit `APPLIED`; `APPROVED` chỉ là trạng thái trung gian nếu provider/contract sau này tách apply |
@@ -367,12 +367,12 @@ REST DTO, entity, domain value và provider DTO phải tách biệt. Application
 | `ADM-OI-02` | Idempotency Admin proposal/decision (`OI-API-19`) | P0 | API, DB, BA, Admin | **Đã xử lý bởi CON-03:** V7 unique scope, canonical hash, insert-first, replay/conflict/in-progress, TTL/purge, concurrent tests; LIMIT proposal/approve vẫn phụ thuộc `ADM-OI-05` |
 | `ADM-OI-03` | `approval_request` overview vs `04`: UUID/BIGINT, EXPIRED, expiry/challenge columns | P0 | DB, API, Security, Architect | **Đã chốt CON-01/DB-01:** `04` canonical, `V6` verified trên fresh PostgreSQL; partial unique PENDING không thuộc canonical, nếu duyệt cần migration mới; reviewer DB/Architect vẫn cần ký |
 | `ADM-OI-04` | Persist `APPROVED` hay synchronous `APPLIED` | P0 | Admin, Limit, Identity, Architect | **Đã chốt CON-01:** synchronous `APPLIED`; `APPROVED` schema-reserved; recovery async chưa mở |
-| `ADM-OI-05` | Limit `expectedVersion` và current snapshot chưa có input public rõ | P0 | Limit, Admin, API | **Đã xử lý runtime bởi INT-01:** `LimitConfigMutationPort` + `limit_config` V9, version/current/policy re-check dưới lock, stale test. Còn OPEN: **giá trị numeric policy** (OI-API-05) và sign-off Limit owner |
-| `ADM-OI-06` | Staff data scope cho customer/account/approval chưa có authoritative model | P1 | Admin, Security, BA, Customer, Account | Scope contract, permission/purpose, anti-enumeration và tests |
+| `ADM-OI-05` | Limit `expectedVersion` và current snapshot chưa có input public rõ | P0 | Limit, Admin, API | **Đã xử lý runtime bởi INT-01:** `LimitConfigMutationPort` + `limit_config` V9, version/current/policy re-check dưới lock, stale test. Numeric policy đã chốt50M/100M, cần env hợp lệ; sign-off chuyên môn theo evidence riêng |
+| `ADM-OI-06` | Staff scope customer/account/approval | P1 | Admin/Security | Single-bank role/permission + exact-ID masked scope đã có; mở rộng tenant/search cần quyết định riêng |
 | `ADM-OI-07` | Durable AuditModuleApi/audit_log/hash chain chưa có runtime | P0 | Audit, Admin, Security | **Đã xử lý runtime bởi INT-01:** `AuditModuleApi` + `audit_log` V10 (append-only, advisory lock, SHA-256 JCS chain), C2 rollback/C3 fallback evidence; search/export/retention vẫn thuộc task Audit |
-| `ADM-OI-08` | Retention/legal-hold workflow/API còn `OI-API-07` | P2 | Audit, Admin, BA | Contract riêng trước khi mở request type/API |
-| `ADM-OI-09` | User/staff lookup cho role proposal chưa có API (`OI-API-18`) | P1 | Identity, Admin, API | Approved read contract hoặc server-side selection policy; không query chéo bảng |
-| `ADM-OI-10` | Limit/Account/Fraud runtime chưa đủ trên baseline | P0/P1 | Provider owners | Contract test → integration thật; fixture không được đóng gate |
+| `ADM-OI-08` | Retention/legal-hold workflow/API | P2 | Audit/Admin | Hold OTP maker/checker và archive/verify V30 đã có; đổi policy và purge chưa mở |
+| `ADM-OI-09` | Staff lookup cho role proposal | P1 | Identity/Admin | GET /admin/users đã có: ADMIN+ROLE_MANAGE, active STAFF, keyset after/size<=50, không self/CUSTOMER-role hoặc PII |
+| `ADM-OI-10` | Limit/Account/Fraud provider | P0/P1 | Provider owners | Main đã ghép provider thật; kiểm chứng theo BE-INT/check đúng revision, không còn blocker thiếu source |
 | `ADM-OI-11` | `GET /admin/approvals/{id}` cần `result` sau `APPLIED` nhưng `04` không có cột result; Identity không có read-by-approvalId | P1 | Admin, API, DB, Identity/Limit | Chốt persist result/correlation hoặc provider read contract trước API-APR-02; không suy diễn từ bảng provider |
 
 ## 14. Implementation gates

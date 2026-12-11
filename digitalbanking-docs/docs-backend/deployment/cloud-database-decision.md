@@ -87,7 +87,7 @@ Nếu managed service không cho role model cần thiết, fallback PostgreSQL 1
 - [ ] Advisory lock pass.
 - [ ] `NOWAIT` lock pass.
 - [ ] `SKIP LOCKED` worker pass.
-- [ ] Flyway clean install/upgrade reaches current migration `V26`.
+- [ ] Flyway clean install/upgrade reaches current migration `V40`.
 - [ ] `banking_app` không có DDL privilege.
 - [ ] Audit/ledger append-only restriction pass.
 - [ ] Backup download pass.

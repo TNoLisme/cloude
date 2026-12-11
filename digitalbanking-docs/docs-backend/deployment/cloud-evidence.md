@@ -77,7 +77,7 @@ Artifact lớn có thể ở CI/object storage. Manifest ghi URL, retention và 
 - OpenAPI version.
 - Artifact digest.
 - Redacted config version.
-- Migration version; expected current version is `V26` for this source revision.
+- Migration version; expected current version is `V40` for main 9c52b055; migration V26 chỉ áp dụng snapshot QA cũ.
 - Frontend `pnpm check` output and workflow/run ID.
 - Backend/cloud CI status; mark missing AWS deployment workflow as `Not implemented`.
 - Expected/actual/timestamp.

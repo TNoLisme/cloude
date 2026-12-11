@@ -44,7 +44,7 @@ MVP **không có** cột `account_type`: `04` §4.3.1, `07` §7.2.7 và OpenAPI 
 |---|---|---|---|
 | `API-ACC-01` | `GET /api/v1/accounts` | `CUSTOMER` | Lấy danh sách toàn bộ tài khoản thuộc sở hữu của khách hàng đang đăng nhập kèm số dư và `maskedAccountNumber`. |
 | `API-ACC-02` | `GET /api/v1/accounts/{accountId}` | `CUSTOMER` (Owner) hoặc `STAFF` (`ACCOUNT_READ`) | Xem chi tiết tài khoản. **Kiểm tra Ownership bắt buộc (`AC-024`):** Nếu `CUSTOMER` gọi vào `accountId` của khách hàng khác $\rightarrow$ trả về `403 AUTH_FORBIDDEN` và ghi audit `SECURITY_ACCESS_DENIED` (`C3`). |
-| `API-ADM-02` | `GET /api/v1/admin/customers/{customerId}/accounts` | `STAFF` (`ACCOUNT_READ`) | Nhân viên tra cứu danh sách tài khoản của một khách hàng cụ thể. **Đã có runtime (BE-ACC-09, PARTIAL):** `AdminCustomerAccountsController`, masked `AccountsResponse`, `status` optional, không pagination/sort; data scope staff (ACC-DR-13) và `404 CUSTOMER_NOT_FOUND` (ACC-DR-10) còn BLOCKED. |
+| `API-ADM-02` | `GET /api/v1/admin/customers/{customerId}/accounts` | `STAFF` (`ACCOUNT_READ`) | Nhân viên tra cứu danh sách tài khoản của một khách hàng cụ thể. **Đã có runtime:** `AdminCustomerAccountsController`, masked `AccountsResponse`, `status` optional, không pagination/sort; single-bank staff scope và lookup Customer thật đã ghép; Customer vắng trả404, có nhưng không account trả items rỗng. Nhãn PARTIAL trong report BE-ACC-09 là snapshot cũ. |
 
 ---
 
@@ -62,14 +62,14 @@ MVP **không có** cột `account_type`: `04` §4.3.1, `07` §7.2.7 và OpenAPI 
 
 ### 4.2. Ports của module khác mà `account` cần gọi
 - **`customer.api.CustomerQuery`** (đã có runtime): resolve `userId → customerId` + status phục vụ ownership và `AccountDetail.owner.customerId/status`; Account không đọc bảng/PII Customer.
-- **`getCustomerView` của Customer** (chưa có): chỉ cần cho `AccountDetail.owner.fullName`; đang BLOCKED (ACC-DR-10) — Account không tự decrypt/thay thế.
-- **`AuditModuleApi`** (của module `audit`, chưa có runtime): ghi `ACCOUNT_STATUS_CHANGED` (`C2`) khi đổi trạng thái (chưa có transition được duyệt) và `SECURITY_ACCESS_DENIED` (`C3`); hiện dùng structured security log như DEC-CUS-005, durable audit vẫn BLOCKED.
+- **CustomerQuery / owner PII projection của Customer:** đã có provider ánh xạ/status và đọc tên theo quyền; Account không tự decrypt PII của Customer. Public account opening/provenance vẫn ngoài phạm vi.
+- **`AuditModuleApi`** (runtime đã có): C2 ACCOUNT_STATUS_CHANGED trong account-status maker/checker V33; C3 SECURITY_ACCESS_DENIED cho deny. Structured security log là fallback khi durable C3 lỗi, không thay ghi audit thường lệ.
 
 ---
 
 ## 5. Danh sách Công việc Cần Triển khai & Viết Thiết kế Chi tiết
 
-Trạng thái: BE-ACC-01 chốt schema/API/ports; BE-ACC-02 tạo `V8`; BE-ACC-03 hiện thực entity/crypto/blind index/read repository; BE-ACC-04 hiện thực read/ownership/resolve; BE-ACC-05 hiện thực REST `API-ACC-01/02` + security/C3 runtime; BE-ACC-06 hiện thực ASC row lock `FOR UPDATE`; BE-ACC-07 hiện thực conditional debit/credit + rollback same-transaction; BE-ACC-11 hoàn tất PostgreSQL concurrency/security/failure tests (Account **128/128 PASS**); BE-ACC-12 hoàn tất evidence + handoff, full `clean build` **PASS 1244/1244** (xem [BE-ACC-03](../account/BE-ACC-03.md)…[BE-ACC-07](../account/BE-ACC-07.md), [BE-ACC-11](../account/BE-ACC-11.md), [BE-ACC-12](../account/BE-ACC-12.md), [DEC-ACC-003/004/005/006/007/010/011](../../../../DECISIONS.md)). T2 end-to-end với Transfer/Ledger (BE-ACC-08) chưa có runtime vì chưa có consumer/orchestrator.
+Trạng thái task gốc (các mốc BE-ACC-* giữ lịch sử): BE-ACC-01 chốt schema/API/ports; BE-ACC-02 tạo `V8`; BE-ACC-03 hiện thực entity/crypto/blind index/read repository; BE-ACC-04 hiện thực read/ownership/resolve; BE-ACC-05 hiện thực REST `API-ACC-01/02` + security/C3 runtime; BE-ACC-06 hiện thực ASC row lock `FOR UPDATE`; BE-ACC-07 hiện thực conditional debit/credit + rollback same-transaction; BE-ACC-11 hoàn tất PostgreSQL concurrency/security/failure tests (Account **128/128 PASS**); BE-ACC-12 hoàn tất evidence + handoff, full `clean build` **PASS 1244/1244** (xem [BE-ACC-03](../account/BE-ACC-03.md)…[BE-ACC-07](../account/BE-ACC-07.md), [BE-ACC-11](../account/BE-ACC-11.md), [BE-ACC-12](../account/BE-ACC-12.md), [DEC-ACC-003/004/005/006/007/010/011](../../../../DECISIONS.md)). T2/recovery hiện đã ghép với Transfer/Ledger/Limit/Audit; các số 128/1244 ở trên thuộc report gốc, không thay kết quả check hiện hành.
 
 1. [x] Hiện thực `AccountEntity`, `AccountReadPort`/`JpaAccountReader` và mã hóa/băm số tài khoản (`account_no_enc`, `account_no_hash`, `account_no_last4`) — BE-ACC-03.
 2. [x] Hiện thực row lock `ORDER BY account_id ASC FOR UPDATE` (`AccountLockService`/`AccountLockPort`/`JdbcAccountLockAdapter`) — BE-ACC-06; [x] `debitConditional` + `credit` conditional UPDATE, rollback/`MANDATORY` transaction (`AccountBalanceService`/`AccountBalancePort`/`JdbcAccountBalanceAdapter`) — BE-ACC-07.

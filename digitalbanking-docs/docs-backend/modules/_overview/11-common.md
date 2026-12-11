@@ -3,7 +3,7 @@
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-MOD-SUM-11`
 > **Phiên bản:** 1.3
-> **Ngày cập nhật:** 18/11/2026
+> **Ngày cập nhật:** 12/12/2026 (số test component giữ theo report gốc)
 > **Module:** `com.simulatedbank.banking.common`
 > **Owner chính:** **Phương** (Phối hợp: Vũ, Đạt, Thịnh — cung cấp hạ tầng dùng chung cho cả 10 module nghiệp vụ)
 > **Mốc tập trung:** **Tuần 2 – Tuần 3 (W2–W3)** và duy trì xuyên suốt theo `11. Resource & Staffing Plan.md`
@@ -17,7 +17,9 @@ Module `common` chứa toàn bộ các thành phần kỹ thuật xuyên suốt 
 
 ---
 
-## 2. Cấu trúc Package Chuẩn của Module `common` (30 Java Files / 5 Gói con)
+## 2. Cấu trúc Package Chuẩn của Module `common` (39 Java Files / 5 Gói con)
+
+Cây dưới liệt kê các primitive chính, không phải manifest đủ39 file; inventory hiện hành ở CURRENT-STATE.
 
 ```text
 com.simulatedbank.banking.common/
@@ -50,7 +52,7 @@ com.simulatedbank.banking.common/
 ├── error/
 │   ├── BankingBusinessException.java         // Ngoại lệ nghiệp vụ chuẩn mang ErrorCode, safeDetail, extensions, retryAfterSeconds
 │   ├── DatabaseErrorMapper.java              // Ánh xạ SQLSTATE PostgreSQL (55P03, 40P01, 57014, 23505, ...) sang ErrorCode
-│   ├── ErrorCode.java                        // Danh mục 46 mã lỗi công khai chuẩn theo 07. API contracts.md §4.3
+│   ├── ErrorCode.java                        // Danh mục 48 mã lỗi công khai chuẩn theo 07. API contracts.md §4.3
 │   ├── GlobalExceptionHandler.java           // @RestControllerAdvice ánh xạ ngoại lệ MVC/nghiệp vụ/DB về ProblemResponse
 │   ├── ProblemResponse.java                  // Khung phản hồi lỗi chuẩn RFC 9457 Problem Details
 │   └── ProblemWriter.java                    // Ghi phản hồi application/problem+json cho cả MVC, Filter và Security handlers
@@ -76,7 +78,7 @@ com.simulatedbank.banking.common/
    - Nạp khóa `256-bit` (`32 bytes`) từ biến môi trường `APP_PII_AES_KEY_BASE64` qua `CryptoConfig` (kiểm tra **Fail-fast** lúc khởi động).
    - Mỗi lần gọi `encrypt(plaintext)` sinh mới `12 bytes` IV từ `SecureRandom` và trả về mảng byte `IV (12B) || Ciphertext || AuthTag (16B)` để lưu vào cột `BYTEA` (`account_no_enc`, `national_id_enc`, `full_name_enc`, `phone_enc`, `email_enc`).
 2. **`HmacService` (`HMAC-SHA256` & `SHA-256`):**
-   - Tính `hmacSha256Hex(normalizedInput)` dùng khóa `APP_HMAC_KEY_BASE64` để tạo blind index (`account_no_hash`, `national_id_hash`, `phone_hash`, `email_hash`, `device_fingerprint_hash`).
+   - Tính `hmacSha256Hex(normalizedInput)` dùng khóa `APP_HMAC_KEY_BASE64` để tạo blind index (`account_no_hash`, `device_fingerprint_hash`); Customer không có national_id_hash/phone_hash/email_hash trong schema.
    - Tính `sha256Hex(input)` và so sánh hằng thời gian `constantTimeEquals(...)` (`MessageDigest.isEqual`) cho `session_token_hash`, `csrf_token_hash` và chuỗi băm `audit_log.record_hash`.
 3. **`JcsCanonicalizer` (`RFC 8785`):**
    - Chuẩn hóa JSON nghiêm ngặt theo RFC 8785 (sắp xếp khóa theo UTF-16 code units, định dạng số theo ECMAScript, từ chối khóa trùng lặp ngay từ bước parse) phục vụ tính `request_hash` của `transfer` và `canonical_payload` của `audit`.
@@ -94,11 +96,11 @@ com.simulatedbank.banking.common/
 ## 4. Trạng thái và Tài liệu Chi tiết Module `common`
 
 - [Hướng dẫn sử dụng & tra cứu (`README.md`)](../common/README.md)
-- [Thiết kế chi tiết (`TKCT.md`)](../common/TKCT.md): đầy đủ chữ ký 30 Java files, quy tắc HTTP/SQLSTATE, luồng xử lý và danh mục kiểm thử.
+- [Thiết kế chi tiết (`TKCT.md`)](../common/TKCT.md): chữ ký các primitive và phần mở rộng HTTP hiện hành, quy tắc HTTP/SQLSTATE, luồng xử lý và danh mục kiểm thử.
 - [Trạng thái hiện tại (`CURRENT-STATE.md`)](../common/CURRENT-STATE.md): tổng hợp tiến độ các task `BE-COM-IMP-01..08`, báo cáo kiểm chứng và các cổng tích hợp liên module.
 - [Danh mục công việc (`tasks/README.md`)](../common/tasks/README.md)
 
-Toàn bộ **30 Java files trên 5 gói con** (`config`, `context`, `crypto`, `error`, `logging`) của module `common` đã hoàn thành triển khai và được kiểm chứng tự động.
+Main hiện có **39 Java files trên 5 gói con** (`config`, `context`, `crypto`, `error`, `logging`) của module `common` đã hoàn thành triển khai và được kiểm chứng tự động.
 
 ## Change Log
 

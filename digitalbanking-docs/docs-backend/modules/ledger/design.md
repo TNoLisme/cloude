@@ -58,10 +58,10 @@ DEC-LED-002 dùng Transfer intent làm nguồn duy nhất cho list/detail để 
 
 | Điểm mở / owner | Ảnh hưởng |
 |---|---|
-| MOD-OI-08: API/Transfer/Account/Security/DB review Account projection, staff scope và query plan | Blocked history integration/authorization khi thiếu provider thật. |
+| MOD-OI-08: API/Transfer/Account/Security/DB review Account projection, staff scope và query plan | TransactionHistory/TransferQueryService và Account projections đã ghép provider thật; review scope/query plan theo revision/evidence, không còn blocker thiếu provider. |
 | Account/Ledger/DB/Audit/BA xác nhận opening provenance, storage và dữ liệu seed | Blocked chứng minh balance toàn hệ thống; không tự tạo entry không có transfer. |
 | MOD-OI-02/03/04, DEC-TRF-003/004/006: BA/Transfer/Ledger/Audit/Ops review failure, recovery và replay | Blocked release money path khi chưa chứng minh transaction/fence/evidence. |
-| DB/Account/Transfer chốt migration order, FK, quyền/trigger và evidence per-transfer | Blocked migration/integration; không sửa migration của owner khác. |
+| DB/Account/Transfer chốt migration order, FK, quyền/trigger và evidence per-transfer | V13/V14 và provider FK/trigger đã ghép; opening provenance và acceptance toàn hệ thống vẫn cần evidence riêng, không sửa migration đã áp dụng. |
 
 ## 7. Kiểm thử và nghiệm thu
 

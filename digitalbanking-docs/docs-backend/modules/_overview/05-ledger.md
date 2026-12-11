@@ -3,7 +3,7 @@
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-MOD-SUM-05`
 > **Phiên bản:** 1.1
-> **Ngày cập nhật:** 18/11/2026
+> **Ngày cập nhật:** 12/12/2026 (số test component giữ theo report gốc)
 > **Module:** `com.simulatedbank.banking.ledger`
 > **Owner chính:** **Phương** (Phối hợp: Vũ — `transfer`, Đạt — `account`, Thịnh — `audit`)
 > **Mốc tập trung:** **Tuần 4 (W4)** theo `10 Master timelines.md`
@@ -19,7 +19,7 @@ Module `ledger` quản lý sổ cái bút toán kép bất biến (**Append-Only
 
 ## 2. Dữ liệu Sở hữu Độc quyền (`Write-Owner` trong Schema `banking`)
 
-Module `ledger` là chủ sở hữu ghi duy nhất của bảng **`banking.ledger_entry`** (`04. Database design & analysis.md` §4.4.2, migration `V8` theo `DEC-COM-001`):
+Module `ledger` là chủ sở hữu ghi duy nhất của bảng **`banking.ledger_entry`** (`04. Database design & analysis.md` §4.4.2, migration `V14__create_ledger_entry.sql` trong chuỗi tích hợp):
 
 | Cột chính | Kiểu & Ràng buộc | Quy tắc Nghiệp vụ & Bất biến Sổ cái |
 |---|---|---|
@@ -58,12 +58,12 @@ Theo quyết định kiến trúc **`DEC-LED-002`**, hai endpoint tra cứu lị
     - Chạy bắt buộc bên trong giao dịch `T2` của `transfer` với `@Transactional(propagation = Propagation.MANDATORY)`.
     - Kiểm tra nghiêm ngặt `transferId > 0`, `sourceAccountId != destinationAccountId`, `amount > 0` (`scale <= 2`), `sourceBalanceAfter >= 0`, `destinationBalanceAfter >= 0`, `currency = 'VND'` và `correlationId` hợp lệ trước khi ghi.
     - Chèn 2 dòng bút toán (`seq 1 DEBIT` nguồn, `seq 2 CREDIT` đích), thực hiện `flush()`, sau đó đọc lại trực tiếp từ cơ sở dữ liệu bằng truy vấn native scalar projection (`ORDER BY entry_seq, entry_id`) để `PairVerifier` kiểm chứng đồng bộ cả cặp bút toán trước khi trả về `PostingRef` (`DEC-TRF-009`, `DEC-LED-005`). Nếu thiếu transaction, vi phạm unique/FK hoặc lệch dữ liệu đọc lại, ném ngoại lệ để rollback toàn bộ `T2`.
-- **`LedgerQuery`** (`TRFC-LE-02`, `DEC-LED-001`):
-  - `findEvidence(long transferId, SystemActorContext systemContext) -> Optional<LedgerEvidence>`:
+- **`LedgerPosting.findEvidence`** (`TRFC-LE-02`, `DEC-LED-001`):
+  - `findEvidence(long transferId) -> List<EntryEvidence>`:
     - Đọc trên primary trong giao dịch đối soát/phục hồi của `transfer` (`BE-LED-06`), trả về danh sách các dòng bút toán thực tế gắn với `transferId` để phân biệt rõ trường hợp chưa có bút toán, đã có đủ cặp hợp lệ, hay bị lệch bất thường.
 
 ### 4.2. Ports của module khác mà `ledger` phối hợp
-- **`AccountReconciliationQuery.readOpeningBalance`** (của module `account` — `DEC-LED-003`): Cung cấp số dư mở sổ đầu kỳ (`OpeningBalance`) có nguồn gốc kiểm toán trước bút toán đầu tiên để job đối soát sổ cái kiểm tra bất biến `opening + SUM(CREDIT) - SUM(DEBIT) == account.ledger_balance`.
+- **Opening-balance provenance** (DEC-LED-003, ngoài scope runtime): chưa có AccountReconciliationQuery.readOpeningBalance hoặc opening journal có provenance. Thiết kế cần cung cấp số dư mở sổ đầu kỳ (`OpeningBalance`) có nguồn gốc kiểm toán trước bút toán đầu tiên để job đối soát sổ cái kiểm tra bất biến `opening + SUM(CREDIT) - SUM(DEBIT) == account.ledger_balance`.
 
 ---
 
@@ -72,7 +72,7 @@ Theo quyết định kiến trúc **`DEC-LED-002`**, hai endpoint tra cứu lị
 1. [x] Chốt hợp đồng giao tiếp `TRFC-LE-01/02`, phân định quyền sở hữu projection lịch sử giao dịch (`DEC-LED-002`), quy tắc số dư mở sổ (`DEC-LED-003`) và bộ 32 test vectors hợp đồng (`BE-LED-01`).
 2. [x] Hiện thực migration schema `banking.ledger_entry`, constraints, indexes, trigger chặn `UPDATE/DELETE/TRUNCATE` (`SQLSTATE 55000`), phân quyền `banking_app` và 14 PostgreSQL integration tests (`BE-LED-02`).
 3. [x] Hiện thực đầy đủ provider `LedgerPosting` (`PostingCommand`, `PostingRef`, `Money`, `EntryDraft`, `ValidatedPosting`, `PairVerifier`, `LedgerPostingService`, `LedgerEntryPersistenceAdapter`) cùng 103 tests (`LED-POST-01..14`) trên PostgreSQL 16 Testcontainers (`BE-LED-03`, `DEC-LED-005`).
-4. [ ] Chuyển migration từ `db/ledger-candidate` sang `V8__create_ledger_entry.sql` theo chuỗi chuẩn `DEC-COM-001`, hiện thực `LedgerQuery.findEvidence` và ghép nối trực tiếp vào giao dịch `T2` / tiến trình phục hồi cùng `transfer`, `account`, `limit`, `audit` (`BE-LED-04..09`).
+4. [x] Migration canonical V14, `LedgerPosting.findEvidence` và provider posting đã nối T2/recovery với Transfer/Account/Limit/Audit; không có public Ledger REST riêng.
 
 **Tài liệu chi tiết module `ledger`:**
 - [Chỉ mục Module Ledger](../ledger/README.md) · [Thiết kế chi tiết](../ledger/design.md) · [Kế hoạch & Checklist](../ledger/tasks/README.md)

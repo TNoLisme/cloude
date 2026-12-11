@@ -17,7 +17,7 @@ Tài liệu này quy định danh mục kiểm tra sẵn sàng cấp ứng dụn
 
 Trước khi mở cổng phát hành lên môi trường `demo`/Cloud (`W7`/`W8`), hệ thống bắt buộc đạt đủ các điều kiện sau:
 1. Hoàn tất ghép tích hợp các module nghiệp vụ (`identity`, `customer`, `account`, `transfer`, `ledger`, `limit`, `audit`, `fraud`, `notification`, `admin`) và vượt qua cổng kiểm thử chất lượng tích hợp ([BE-COM-IMP-07-verification.md](../modules/common/report/BE-COM-IMP-07-verification.md)).
-2. Chuỗi Flyway migration chuẩn `V1`–`V10` (`DEC-COM-001`) chạy sạch từ cơ sở dữ liệu trống với `ddl-auto: validate`.
+2. Chuỗi Flyway migration canonical `V1`–`V40` chạy sạch từ cơ sở dữ liệu trống với `ddl-auto: validate`.
 3. Cấp phát đầy đủ hạ tầng mạng riêng (`Private DB`), chứng chỉ HTTPS/TLS tại Nginx, và các tham chiếu secret độc lập cho `banking_app`, `banking_migrator`, khóa `AES-256-GCM` và khóa `HMAC-SHA256`.
 4. Có gói artifact bất biến kèm mã băm `SHA-256` / image digest và bản sao lưu cơ sở dữ liệu đã kiểm chứng khôi phục (`restore drill`).
 
@@ -83,7 +83,7 @@ Bài kiểm thử tích hợp `PackagedApplicationReadinessIntegrationTest` kh�
 
 | Hạng mục | Kỳ vọng & Bằng chứng nghiệm thu | Đầu mối phối hợp |
 |---|---|---|
-| **W7 — Deploy & Startup** | URL HTTPS hoạt động, ghi nhận deployment ID, commit SHA, image digest, kết quả Flyway `V1`–`V10` và `/actuator/health` `UP`. | Hạ tầng / DevOps + Phương (`common`) |
+| **W7 — Deploy & Startup** | URL HTTPS hoạt động, ghi nhận deployment ID, commit SHA, image digest, kết quả Flyway `V1`–`V40` và `/actuator/health` `UP`. | Hạ tầng / DevOps + Phương (`common`) |
 | **W7 — Negative Config Gate** | Cấu hình thiếu secret hoặc dùng khóa mẫu trên môi trường cô lập bị từ chối khởi động an toàn, không lộ secret trong log. | Phương (`common`) + Security |
 | **W7 — Reverse Proxy & TLS** | TLS 1.2/1.3 hợp lệ; cổng Backend và PostgreSQL không public ra Internet; Nginx ghi đè an toàn `X-Forwarded-*`. | Hạ tầng / Security |
 | **W7/W8 — HTTP Trace & Error Contract** | Phản hồi thành công và lỗi (`400`, `401`, `403`, `413`, `429`) trả đúng định dạng RFC 9457 Problem Details kèm `X-Correlation-ID` và security headers. | Phương (`common`) + Đạt (`identity`) |

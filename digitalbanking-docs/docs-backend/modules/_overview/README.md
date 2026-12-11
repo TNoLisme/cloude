@@ -3,7 +3,7 @@
 > **Dự án:** Digital Banking MVP (Single-Bank, Core Simulated)
 > **Mã tài liệu:** `BE-MOD-COMMON`
 > **Phiên bản:** 1.1
-> **Ngày cập nhật:** 18/11/2026
+> **Ngày cập nhật:** 12/12/2026 (số test component giữ theo report gốc)
 > **Trạng thái:** Hoàn thành — Chỉ mục tổng hợp & tham chiếu cho 11 Module Backend
 > **Nguồn tham chiếu:** [[digitalbanking-docs/docs-common/03. SRS.md]], [[digitalbanking-docs/docs-common/04. Database design & analysis.md]], [[digitalbanking-docs/docs-common/06. System architecture.md]] (§6, §7), [[digitalbanking-docs/docs-common/07. API contracts.md]], [[digitalbanking-docs/docs-common/10 Master timelines.md]], [[digitalbanking-docs/docs-common/11. Resource & Staffing Plan.md]], [[digitalbanking-docs/docs-common/design/README.md]], [[DECISIONS.md]]
 
@@ -28,8 +28,8 @@ Thư mục `docs-backend/modules/_overview/` là **tài liệu tổng hợp trun
 | **03** | **`account`** | [[digitalbanking-docs/docs-backend/modules/_overview/03-account.md]] | **Đạt** | Phương (`ledger`), Vũ (`transfer`), Thắng (FE) | **W3–W4** | `account` |
 | **04** | **`transfer`** | [[digitalbanking-docs/docs-backend/modules/_overview/04-transfer.md]] | **Vũ** | Phương (`ledger`), Đạt (`account`, `identity`), Thịnh (`fraud`, `audit`, `notification`), Thắng (FE) | **W4** | `transfer`, `idempotency_record` |
 | **05** | **`ledger`** | [[digitalbanking-docs/docs-backend/modules/_overview/05-ledger.md]] | **Phương** | Vũ (`transfer`), Đạt (`account`) | **W4** | `ledger_entry` *(Append-only)* |
-| **06** | **`limit`** | [[digitalbanking-docs/docs-backend/modules/_overview/06-limit.md]] | **Vũ** | Phương (`ledger`), Đạt (`admin`), Thắng (FE) | **W4–W5** | `limit_config`, `limit_usage`, `limit_reservation` |
-| **07** | **`audit`** | [[digitalbanking-docs/docs-backend/modules/_overview/07-audit.md]] | **Thịnh** | Đạt (`identity`, `admin`), Vũ & Phương (`transfer`/`ledger`) | **W3–W5** | `audit_log` *(Append-only)*, `legal_hold`, `retention_policy`, `audit_chain_checkpoint` |
+| **06** | **`limit`** | [[digitalbanking-docs/docs-backend/modules/_overview/06-limit.md]] | **Vũ** | Phương (`ledger`), Đạt (`admin`), Thắng (FE) | **W4–W5** | `limit_config`, `limit_usage`, `limit_transfer_reservation`, `limit_transfer_usage_effect` |
+| **07** | **`audit`** | [[digitalbanking-docs/docs-backend/modules/_overview/07-audit.md]] | **Thịnh** | Đạt (`identity`, `admin`), Vũ & Phương (`transfer`/`ledger`) | **W3–W5** | `audit_log` *(Append-only)*, `legal_hold`, `retention_policy`, `audit_archive_checkpoint` |
 | **08** | **`fraud`** | [[digitalbanking-docs/docs-backend/modules/_overview/08-fraud.md]] | **Thịnh** | Vũ (`transfer`, `limit`), Đạt (`admin`), Thắng (FE) | **W5** | `fraud_rule_config`, `fraud_flag` |
 | **09** | **`notification`** | [[digitalbanking-docs/docs-backend/modules/_overview/09-notification.md]] | **Thịnh** | Đạt (`identity`), Vũ (`transfer`), Thắng (FE) | **W4–W5** | `notification` |
 | **10** | **`admin`** | [[digitalbanking-docs/docs-backend/modules/_overview/10-admin.md]] | **Đạt** *(Thịnh đồng phát triển)* | Thịnh (`fraud`, `audit`), Vũ (`limit`), Thắng (FE) | **W5** | `approval_request` |

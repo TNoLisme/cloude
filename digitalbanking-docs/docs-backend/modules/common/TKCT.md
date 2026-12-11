@@ -188,7 +188,7 @@ Các class config đã có ngoài accessor:
 | SafeJsonLogEncoder | Public Logback encoder qua logback-spring.xml; allowlist toàn logger, không arbitrary message/stack (§6.2) |
 | HealthController | Public operational controller dùng Actuator/availability/Clock, safe HealthResponse (§4.6) |
 
-Profiles: application.yml nền; local/test dùng fixtures phát triển. application-demo.yml đặt Secure=true và CORS explicit không fallback localhost, log environment mặc định demo; cần external DB/AES/HMAC secrets. Không ghép local/test vào demo hoặc dùng Compose local làm Cloud config. [Runbook](../../deployment/common-readiness.md) ghi start/restart/rollback và NO-GO; actual Set-Cookie còn thiếu identity.
+Profiles: application.yml nền; local/test dùng fixtures phát triển. application-demo.yml đặt Secure=true và CORS explicit không fallback localhost, log environment mặc định demo; cần external DB/AES/HMAC secrets. Không ghép local/test vào demo hoặc dùng Compose local làm Cloud config. [Runbook](../../deployment/common-readiness.md) ghi start/restart/rollback và NO-GO; actual Set-Cookie do Identity session/OTP services phát; các report profile cũ không thay kiểm chứng cookie ở đúng môi trường.
 
 APP_PII_AES_KEY_BASE64 → `app.crypto.aes-key-base64`, APP_HMAC_KEY_BASE64 → `app.crypto.hmac-key-base64`: Base64 decode đúng 32 byte, tách khóa AES/HMAC; thiếu/sai phải fail-fast, thông báo không chứa key. Rotation bị ràng buộc OI-COM-05.
 
@@ -696,7 +696,7 @@ BE-COM-IMP-08 bổ sung profile demo (Secure cookie config, CORS explicit), test
 | COM-CRY-01..03/JCS-01/PII-01 | CryptoPrimitivesTest/CryptoConfigTest/JcsCanonicalizerTest/PiiMaskingUtilsTest | Ciphertext/blind index persistence, rotation, role-aware name policy chưa kiểm |
 | COM-CRY-04/JCS-02 | Primitive/caller fixtures hash/JCS | Actual challenge binding/normalized transfer payload/persisted audit chain chưa có |
 | COM-PII-02/03/SEC-01 | Safe errors, HTTP/log synthetic leak tests, packaged safe startup | Audit allowlist/storage/notification/ownership và full D4 scan còn thiếu |
-| COM-HTTP-01/02/03 | ErrorContractTest/ErrorHttpTest/HttpSecurity tests: 46 code, headers/schema/CSRF/RBAC wiring | Login/expiry/revoke/session-CSRF thật, resource ownership/maker-checker, replay/step-up consumers |
+| COM-HTTP-01/02/03 | ErrorContractTest/ErrorHttpTest/HttpSecurity tests: 48 code, headers/schema/CSRF/RBAC wiring | Login/expiry/revoke/session-CSRF thật, resource ownership/maker-checker, replay/step-up consumers |
 | COM-DB-01/02/03 | PostgreSqlErrorPipelineIntegrationTest: 55P03/40P01/40001/57014/23505/23514/08003 thật, probe rollback/no HTTP retry/context priority | Không actual idempotency/ledger constraints, owner retry/backoff/alerts hoặc financial invariants |
 | COM-DB-04 | Closed connection thật và probe audit-error classification | C1/C2 cùng TX tiền, C3 fallback/denial, commit uncertain/reconciliation chưa Verified |
 | COM-OBS-01 | JSON log/metric export/UP-DOWN health/protected endpoints common-local | Business signals/data flow, operator identity thật và Cloud chưa có |

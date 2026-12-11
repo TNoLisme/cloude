@@ -3,7 +3,7 @@
 > **Dự án:** Digital Banking MVP; **Mã tài liệu:** BE-WORK-THINH-01
 > **Phiên bản:** 1.1; **Ngày:** 18/11/2026; **Baseline:** `c570986` + Common implementation
 > **Người đề xuất:** Thịnh; **Reviewer đề xuất:** Đạt, Vũ, Phương
-> **Trạng thái:** Hoàn thành cấp độ Component Verified — chờ ghép tích hợp liên module
+> **Trạng thái:** Workflow và mốc Component Verified lịch sử; runtime main đã ghép Audit/Fraud/Notification/Admin qua BE-INT. Các checklist/kết quả component bên dưới giữ đúng phạm vi revision gốc.
 > **Nguồn:** [[digitalbanking-docs/docs-common/11. Resource & Staffing Plan.md]]; [[digitalbanking-docs/docs-backend/00. architecture & conventions.md]]; [[digitalbanking-docs/docs-common/09. Test plan.md]]; [[digitalbanking-docs/docs-backend/modules/common/CURRENT-STATE.md]]; [[digitalbanking-docs/docs-backend/modules/common/TKCT.md]].
 
 ## 1. Phạm vi sau khi hợp nhất Common
@@ -95,7 +95,7 @@ Sử dụng thống nhất các mức trạng thái:
 | Independent component | Query/detail/verifier có code và tests; hash v1 vẫn proposal | Review diff và compatibility/security edge cases; không gọi toàn task Done |
 | Verification report | Report có matrix và evidence run 14/11/2026: 153 tests | Bổ sung fresh run 15/11/2026 nếu dùng làm evidence chuẩn bị commit; giữ evidence lịch sử và không ghi đè kết quả owner khác |
 | DB integration | Fresh targeted suite 15/11/2026: `BUILD SUCCESSFUL`; 153 tests, 0 failures/errors/skips; disposable PostgreSQL Testcontainers | Ghi command, môi trường, revision/working-tree và test scope vào report; không dùng test run này để claim public API/RBAC |
-| Integration | Public controller, export, real identity/RBAC/data scope, C3 chưa triển khai | Chốt D1–D5; kiểm tra actual callers và API/security contracts |
+| Integration | Public controller/export/Identity/RBAC/C3 đã triển khai trên main; snapshot component gốc chưa chứng minh các phần đó | Chốt D1–D5; kiểm tra actual callers và API/security contracts |
 | Verifier operations | Component scan theo upper watermark và payload/column comparison | D6 job/checkpoint/anchor; không claim tail-truncation hoặc post-purge verification |
 | Commit preparation | 7 AUD-02 source và 5 AUD-02 test files hiện untracked; AUD-02 docs modified; Fraud/Notification docs cũng modified | Phân loại đúng file; review untracked source/test bằng cách đọc trực tiếp vì `git diff` không hiển thị; stage khi user cho phép, xem cached diff và không gom module khác |
 

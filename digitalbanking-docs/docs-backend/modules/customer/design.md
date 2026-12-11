@@ -17,15 +17,19 @@ Customer là write-owner của `banking.customer`: ánh xạ duy nhất `user_id
 | FR-049, AC-027 | Staff lookup | `CUSTOMER_READ` + scope, deny/audit khi sai quyền |
 | FR-011, AC-024 | Hỗ trợ Account ownership | CustomerQuery tối thiểu, Account tự enforce ownership |
 
-**Ngoài phạm vi v1 theo nguồn chuẩn:** POST tạo customer từ client, update/delete customer, full PII disclosure, KYC, CIF, national ID, tìm kiếm staff. Đây là các đề xuất/điểm mở, không được tự thêm API, bảng hoặc status.
+**Ngoài phạm vi hiện hành:** POST tạo customer từ client, update/delete hồ sơ tùy ý, KYC/CIF và tìm kiếm staff. CCCD optional đã có V32 và self-service với recent MFA; không mở full PII disclosure qua profile chung. Đây là các đề xuất/điểm mở, không được tự thêm API, bảng hoặc status.
 
-## 3. Hiện trạng mã nguồn dev2
+<a id="3-hiện-trạng-mã-nguồn-dev2"></a>
+
+## 3. Snapshot mã nguồn dev2 và trạng thái main
 
 - `digitalbanking-backend/src/main/java/com/simulatedbank/banking/customer/{api,application,domain,adapter/in,adapter/out}` chỉ có `.gitkeep`; chưa thấy source Customer triển khai.
 - `digitalbanking-backend/src/main/resources/db/migration/V1__init_schema.sql` chỉ có `CREATE SCHEMA IF NOT EXISTS banking;`, chưa có bảng Customer.
 - `docs-backend/modules/customer/README.md` ban đầu chỉ có `# customer`.
 - Common đã có `PiiCryptoService`, `PiiMaskingUtils`, security/context/error plumbing và `SessionAuthenticator` SPI; **tái sử dụng, không implement lại**. Identity authentication binding thực tế và Audit integration chưa được xác nhận tại baseline.
 - Không đánh dấu implementation DONE chỉ dựa trên thiết kế hoặc Common component đã tồn tại.
+
+**Main hiện hành:** Customer V5/V22/V32, Self/Staff read, CustomerQuery/DeliveryContact/RecipientNameQuery, C3 denial, activation/default Limit và national-id self-service đã có code. Các bullet dev2 phía trên chỉ là snapshot 16/11; không dùng làm blocker thiếu provider hiện tại.
 
 ## 4. Database và persistence
 
@@ -40,7 +44,7 @@ Theo `04` §4.2.2, bảng `banking.customer` có:
 | `status` | VARCHAR(16) | NOT NULL DEFAULT `ACTIVE`, CHECK `ACTIVE/INACTIVE` |
 | `created_at`, `updated_at` | TIMESTAMPTZ | NOT NULL DEFAULT now() |
 
-Index `uq_customer_user_id`, `ix_customer_status`. Không hard delete, không cascade; Flyway forward-only, không sửa V1. Migration phải được đánh số phối hợp với Identity vì FK tới `app_user`. App-layer AES-256-GCM dùng Common primitive, không encrypt trong SQL; ciphertext không dùng để tìm kiếm chính xác hay unique. Không tự bổ sung national ID, CIF, KYC columns hoặc blind indexes. Persistence theo Spring Data JPA/Hibernate trong backend conventions; JDBC trên sơ đồ kiến trúc chỉ là lớp kết nối tới PostgreSQL, không có quy định cấm JPA. Entity không được expose trực tiếp qua REST hoặc module public API.
+Index `uq_customer_user_id`, `ix_customer_status`. Không hard delete, không cascade; Flyway forward-only, không sửa V1. Migration phải được đánh số phối hợp với Identity vì FK tới `app_user`. App-layer AES-256-GCM dùng Common primitive, không encrypt trong SQL; ciphertext không dùng để tìm kiếm chính xác hay unique. V32 đã thêm national_id_enc optional; V22 có transfer_sms_allowed. Không có CIF/KYC hoặc blind index CCCD/contact; không tự thêm các cột đó. Persistence theo Spring Data JPA/Hibernate trong backend conventions; JDBC trên sơ đồ kiến trúc chỉ là lớp kết nối tới PostgreSQL, không có quy định cấm JPA. Entity không được expose trực tiếp qua REST hoặc module public API.
 
 ## 5. Nội bộ và dependencies
 
@@ -53,7 +57,7 @@ Index `uq_customer_user_id`, `ix_customer_status`. Không hard delete, không ca
 | Audit | SECURITY_ACCESS_DENIED khi truy cập trái phép | Chốt audit service API và failure semantics |
 | DB owner | Tên migration và FK app_user | Tránh đụng Flyway version |
 
-Interface đề xuất: `CustomerQuery.findByUserId(userId) -> Optional<CustomerIdentity(customerId,userId,status)>`; `CustomerQuery.getCustomerView(customerId, actorContext) -> masked CustomerView`. Public API module chỉ dùng immutable DTO, không trả JPA entity hoặc raw PII. Dependency hướng consumer → provider `api`; không tạo chu trình customer ↔ identity.
+Interface hiện hành: CustomerQuery.findByUserId/findByCustomerId trả Optional<CustomerIdentity(customerId,userId,status)>. Hồ sơ self/staff do CustomerProfileService/StaffCustomerDetailService; không có getCustomerView trên CustomerQuery. CustomerDeliveryContact cung cấp routing SMS theo purpose cố định. Public API module chỉ dùng immutable DTO, không trả JPA entity hoặc raw PII. Dependency hướng consumer → provider `api`; không tạo chu trình customer ↔ identity.
 
 ## 6. REST contract
 
@@ -104,8 +108,8 @@ CustomerProfile: `customerId`, `userId`, `fullName`, `phoneMasked?`, `emailMaske
 | CUS-OI-01 | DEC-GOLIVE-003/V32 đóng phần CCCD tùy chọn self masked/AAD/C2; Customer status vẫn ACTIVE/INACTIVE | CIF/KYC và các status ngoài SRS tiếp tục ngoài phạm vi; không suy CCCD thành KYC |
 | CUS-OI-02 | Staff view yêu cầu mask `fullName`, chưa rõ quy tắc mask chuẩn | API/BA/Security chốt oracle |
 | CUS-OI-03 | FE mô tả OPS-CREATE-CUSTOMER nhưng API chuẩn chưa có create; OI-API-08 search chưa chốt | Admin/BA/API chốt scope và contract |
-| CUS-OI-04 | Customer provisioning, migration FK, Identity session mapping chưa có implementation | Identity/DB owner chốt giao diện, thứ tự migration |
-| CUS-OI-05 | Data scope staff và audit deny policy chưa có runtime integration xác nhận | Admin/Audit/Security |
+| CUS-OI-04 | Migration V5/Identity session mapping đã có; activation/default Limit và V32 đã ghép. Public creation/provisioning nghiệp vụ vẫn ngoài scope. | Theo CustomerLifecycleService/CustomerQuery và canonical migrations |
+| CUS-OI-05 | Main đã áp single-bank staff exact-ID masked scope và durable C3; scope đa tenant/mở rộng cần quyết định riêng. | StaffReadAccess/StaffCustomerDetailService/Audit |
 | CUS-OI-06 | POST Transfer với key mới trả 403 khi Customer INACTIVE theo DEC-INT-013. Các mutation và cascade khác vẫn chờ chính sách. | BA/Account/Transfer |
 
 ## 10. Implementation gates

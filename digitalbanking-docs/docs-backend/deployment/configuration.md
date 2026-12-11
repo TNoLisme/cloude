@@ -87,7 +87,7 @@ flowchart TB
     Browser["Customer / Staff Browser (SPA)"] -->|HTTPS TLS 1.2/1.3| Nginx["Nginx Reverse Proxy\n(Static SPA + /api/v1 proxy + Rate Limit)"]
 
     subgraph PrivateNet["Private Backend Network (Docker Compose / Cloud VPC)"]
-        Nginx -->|HTTP Internal :8080| App["Spring Boot 4.x (fallback 3.5.x)\n(Java 21, 11 Modules, In-process Fraud)"]
+        Nginx -->|HTTP Internal :8080| App["Spring Boot 4.1.3\n(Java 21, 11 Modules, In-process Fraud)"]
         App -->|JDBC :5432\nHikariCP + Flyway| PG[("PostgreSQL 16\n(Schema: banking)")]
         App -.->|Adapter Port| Sim["OTP / Notification / FIDO\nSimulated Adapters"]
         App -->|/actuator/prometheus| Obs["Prometheus / Grafana\n& Structured JSON Logs"]
@@ -362,8 +362,8 @@ app:
       max-daily: 100000000.00                      # Trần ngày inclusive; vẫn cần cấu hình CUSTOMER/ACCOUNT có hiệu lực
 
   fraud:
-    velocity-count: 5                              # DEC-TRF-009 / 04 §4.7.1: > 5 lệnh chuyển tiền
-    velocity-window-seconds: 600                   # trong cửa sổ trượt 600 giây (10 phút)
+    velocity-count: 3                              # Legacy AppProperties default; rule T2 đọc DB V21/V27 (5/600)
+    velocity-window-seconds: 120                   # Legacy property; không thay DB fraud_rule_config window_seconds=600
     warning-ttl-minutes: 15                        # design/03 §6.1
     review-timeout-minutes: 30                     # design/03 §6.1
 
@@ -432,19 +432,48 @@ Khi vượt ngưỡng, hệ thống trả về `429 RATE_LIMITED` kèm header `R
 
 | Phiên bản | File migration tại `classpath:db/migration` | Nội dung chính |
 |---|---|---|
-| `V1` | `V1__init_schema.sql` | Khởi tạo schema `banking`. |
-| `V2` | `V2__create_identity_and_rbac_tables.sql` | Bảng `app_user`, `device`, `session` (`csrf_token_hash`), `auth_challenge` (`resend_count`), `auth_attempt`, `password_history`, `role`, `permission`, `user_role`, `role_permission`, `user_privilege` và **seed danh mục RBAC chuẩn** (`DEC-ID-001`, V25 bổ sung `FRAUD_READ` cho `AUDITOR`). |
-| `V3` | `V3__add_fido_verification_material.sql` | Bổ sung các cột xác thực FIDO2/WebAuthn trên `device` và `auth_challenge` (`DEC-ID-010`). |
-| `V4` | `V4__add_role_assignment_version.sql` | Bổ sung `app_user.role_assignment_version` (`DEC-ID-011`). |
-| `V5` | `V5__create_audit_log.sql` | Bảng `audit_log` (`canonical_payload`), `audit_chain_checkpoint`, `legal_hold`, `retention_policy`, trigger chặn `UPDATE/DELETE/TRUNCATE` và phân quyền `banking_app` (đánh số lại từ `V2__create_audit_log.sql` khi ghép tích hợp). |
-| `V6` | `V6__create_customer_and_account_tables.sql` | Bảng `customer` và `account` (`available_balance >= 0`, `ledger_balance >= 0`). |
-| `V7` | `V7__create_transfer_and_idempotency_tables.sql` | Bảng `transfer` (kèm cột fencing/recovery) và `idempotency_record` (kèm cột TTL snapshot) — chuyển từ `db/transfer-candidate/V2__transfer.sql` khi ghép tích hợp. |
-| `V8` | `V8__create_ledger_entry.sql` | Bảng `ledger_entry`, unique `(transfer_id, entry_seq)`, trigger append-only và phân quyền `banking_app` — chuyển từ `db/ledger-candidate/V2__create_ledger_entry.sql` khi ghép tích hợp. |
-| `V9` | `V9__create_limit_and_approval_tables.sql` | Bảng `limit_config`, `limit_usage`, `limit_reservation` và `approval_request`. |
-| `V10` | `V10__create_fraud_and_notification_tables.sql` | Bảng `fraud_rule_config`, `fraud_flag` và `notification`. |
-| `V25` | `V25__api_read_projections.sql` | Projection chỉ đọc cho Transaction History, Fraud và quyền `FRAUD_READ` của Auditor. |
+| `V1` | `V1__init_schema.sql` | Khởi tạo schema banking. |
+| `V2` | `V2__create_identity_and_rbac_tables.sql` | Identity/session/challenge/RBAC và seed quyền gốc. |
+| `V3` | `V3__add_fido_verification_material.sql` | FIDO verification material. |
+| `V4` | `V4__add_role_assignment_version.sql` | Role assignment version. |
+| `V5` | `V5__create_customer_table.sql` | Customer profile ACTIVE/INACTIVE. |
+| `V6` | `V6__create_approval_request_table.sql` | Approval request maker/checker. |
+| `V7` | `V7__create_admin_idempotency_record_table.sql` | Admin idempotency record. |
+| `V8` | `V8__create_account_table.sql` | Account/balance constraints. |
+| `V9` | `V9__create_limit_config_table.sql` | Limit config CUSTOMER/ACCOUNT. |
+| `V10` | `V10__create_audit_log_table.sql` | Audit log append-only, trigger và runtime grants. |
+| `V11` | `V11__create_admin_approval_attempt_table.sql` | Admin approval attempt. |
+| `V12` | `V12__create_limit_usage_and_runtime_grants.sql` | Limit usage và grants runtime. |
+| `V13` | `V13__create_transfer_and_idempotency.sql` | Transfer/idempotency, TTL snapshot, attempt fence/recovery. |
+| `V14` | `V14__create_ledger_entry.sql` | Ledger double-entry append-only. |
+| `V15` | `V15__create_fraud_tables.sql` | Fraud rule config/flag. |
+| `V16` | `V16__create_notification_table.sql` | Notification outbox/lease. |
+| `V17` | `V17__bridge_audit_canonical_payload.sql` | Audit canonical payload bridge. |
+| `V18` | `V18__restrict_approval_update_privileges.sql` | Giới hạn quyền update approval. |
+| `V19` | `V19__reject_non_finite_limit_amounts.sql` | Chặn Limit non-finite. |
+| `V20` | `V20__create_limit_transfer_evidence.sql` | Limit transfer reservation/usage effect. |
+| `V21` | `V21__integrate_transfer_fraud.sql` | Tích hợp fraud T2/config version. |
+| `V22` | `V22__fence_otp_resend.sql` | OTP resend fence, SMS consent và outbox uniqueness. |
+| `V23` | `V23__identity_role_read_lock.sql` | Role read lock Identity-owned. |
+| `V24` | `V24__transfer_recovery_evidence.sql` | Durable Transfer T1/recovery evidence. |
+| `V25` | `V25__api_read_projections.sql` | Read projections và FRAUD_READ cho Auditor. |
+| `V26` | `V26__recipient_lookup_quota.sql` | Recipient shared quota. |
+| `V27` | `V27__raise_default_large_value_fraud_threshold.sql` | Nâng default LARGE_VALUE seed còn nguyên lên 50M. |
+| `V28` | `V28__provision_default_customer_limits.sql` | Default CUSTOMER 5M/20M và provisioning actor. |
+| `V29` | `V29__trusted_credential_enrollment.sql` | Trusted WebAuthn enrollment và recent MFA. |
+| `V30` | `V30__retention_and_legal_hold.sql` | Retention policy/legal hold/checkpoint/archive manifest. |
+| `V31` | `V31__auditor_masked_customer_read.sql` | Auditor masked CUSTOMER_READ. |
+| `V32` | `V32__protect_optional_customer_national_id.sql` | CCCD optional AES-GCM. |
+| `V33` | `V33__account_status_approval.sql` | Account-status approval/version. |
+| `V34` | `V34__create_advisory_config.sql` | Advisory SystemOne config. |
+| `V35` | `V35__advisory_completed_activity_indexes.sql` | Completed activity indexes. |
+| `V36` | `V36__transfer_purpose_category.sql` | Transfer purpose category. |
+| `V37` | `V37__version_advisory_rule_policy.sql` | Versioned advisory rule policy. |
+| `V38` | `V38__create_advisory_assessment_trace.sql` | Assessment trace. |
+| `V39` | `V39__transfer_advisory_reference.sql` | Draft metadata/read-only transfer reference projection. |
+| `V40` | `V40__advisory_dual_thresholds.sql` | Advisory yellow/red thresholds và trace decision levels. |
 
-Nguồn: `08` §8.1, `04` §3–§8, `DEC-COM-001`, `DEC-ID-001`. Trong giai đoạn phát triển độc lập từng module, SQL của `transfer` và `ledger` được đặt tại `db/transfer-candidate` và `db/ledger-candidate` để kiểm thử độc lập trước khi hợp nhất vào chuỗi `V1`–`V10`.
+Nguồn hiện hành: `src/main/resources/db/migration/V1`–`V40`. Các số hiệu DEC-COM-001/V1–V10 trước tích hợp là lịch sử; không chạy DDL candidate song song với canonical chain hoặc sửa checksum migration đã áp dụng.
 
 ### 6.3. Tài khoản DB và quyền tối thiểu
 
@@ -603,7 +632,7 @@ Bảng dưới ghi lại các điểm Backend từng mô tả chưa khớp hoặ
 
 | Chủ đề | `docs-common` | Cách Backend áp dụng |
 |---|---|---|
-| Framework/build | `05` §4.1/§8.1: Spring Boot 4.x (fallback 3.5.x), Java 21, Gradle Kotlin DSL | Sửa từ Spring Boot 3.3/Maven sang Spring Boot 4.x (fallback 3.5.x), lệnh `./gradlew` |
+| Framework/build | `05` §4.1/§8.1: Spring Boot 4.1.3, Java 21, Gradle Kotlin DSL | Sửa từ Spring Boot 3.3/Maven sang Spring Boot 4.1.3, lệnh `./gradlew` |
 | Health công khai | `07` §8.9.1: `/actuator/health` là infra probe; `/api/v1/health` yêu cầu Admin/Auditor | Không mô tả `/api/v1/health` là public; tách hai endpoint |
 | OTP TTL | `design/04` §4.2/§4.4: 5 phút; `design/03` §4.1: recovery OTP 120 giây | Mặc định 300 giây; recovery override 120 giây |
 | Lockout | `03` §4.5/`06` §9.2/`07` §3.7: 5 lần/10 phút, Đề xuất; design/04 nêu 15 phút | Theo `01–11`: baseline 10 phút, giữ Đề xuất; IMP-01 đã đồng bộ config, chưa enforcement/đóng OI nghiệp vụ |
@@ -617,7 +646,7 @@ Bảng dưới ghi lại các điểm Backend từng mô tả chưa khớp hoặ
 | Reconciliation | `DEC-TRF-010` & `design/02` §10.3: chu kỳ `60 giây` (`60000 ms`); quét `PENDING` có tuổi `>= 300 giây` (5 phút). | Đồng bộ `reconciliation-interval-ms: 60000` và `reconciliation-pending-age-seconds: 300`. |
 | Audit/retention job | `design/01` §7.6: incremental 15 phút, full verify hằng ngày, retention hằng ngày. | Cấu hình cron chuẩn tại `app.jobs.*`. |
 | Metric names | `design/01` §12.2, `design/02` §13.1 dùng `transfer_*`, `idempotency_*`, `audit_*`, `db_*`. | Sử dụng tên metric chuẩn không gắn nhãn cardinality cao (`BE-OBS-18`). |
-| Chuỗi Flyway Migration | `DEC-COM-001` & `DEC-ID-001`: chuỗi `V1`–`V10` và seed RBAC tại `V2`. | Đánh số chuẩn `V1` (schema) → `V2`–`V4` (identity/RBAC/FIDO/role version) → `V5` (audit) → `V6` (customer/account) → `V7` (transfer/idempotency) → `V8` (ledger) → `V9` (limit/approval) → `V10` (fraud/notification). |
+| Chuỗi Flyway Migration | Canonical V1–V40, source tại src/main/resources/db/migration; bảng §6.2 là đầy đủ. | Giữ số hiệu/checksum thực tế; DEC-COM-001 trước tích hợp là lịch sử, không deploy lại mapping V5 audit/V7 transfer cũ. |
 
 ---
 
@@ -627,7 +656,7 @@ Các quyết định cấu hình nền tảng được ghi nhận tại [[DECISI
 
 | Yêu cầu | Cấu hình liên quan | Mục |
 |---|---|---|
-| `TC-001` Spring Boot + PostgreSQL | Runtime, datasource, Flyway `V1`–`V10` | §3, §5, §6 |
+| `TC-001` Spring Boot + PostgreSQL | Runtime, datasource, Flyway `V1`–`V40` | §3, §5, §6 |
 | `TC-002` REST/JSON/HTTPS | Nginx TLS, CORS, security headers | §3.2, §5.3 |
 | `NFR-007` RTO/RPO | Backup/restore, retention | §6.6, README §5 |
 | `NFR-013`–`NFR-020` security | TLS, AES/HMAC, session, password, FIDO, OTP, lockout, rate limit, secret | §4, §5, §6.3 |

@@ -5,14 +5,14 @@
 > **Phiên bản / ngày cập nhật:** v1.1 / 18/11/2026
 > **Owner module:** Phương
 > **Baseline báo cáo lịch sử:** `5bf84a6d4ca887084daa0803aae55ed088bdf01a` + cập nhật `LogRedaction` (`BE-ID-IMP-13`) và `SecurityAuditFallbackLog` (`BE-TRF-07`)
-> **Trạng thái tổng thể:** Nền tảng common đã triển khai hoàn chỉnh (30 Java files / 5 sub-packages) và kiểm chứng local; chờ nghiệm thu tích hợp toàn hệ thống / Cloud
+> **Trạng thái tổng thể:** Nền tảng common đã triển khai hoàn chỉnh (39 Java files / 5 sub-packages hiện hành; các task/count dưới giữ snapshot lịch sử) và kiểm chứng local; chờ nghiệm thu tích hợp toàn hệ thống / Cloud
 > **Review / sign-off:** Chưa review; đây là snapshot tổng hợp của module `common`
 
 ## 1. Kết luận về state hiện tại
 
 Đối chiếu main9c52b055 ngày12/12/2026: Common có39Java files (`config`22,`context`5,`crypto`4,`error`7,`logging`1),48ErrorCode; IdentitySessionAuthenticator và provider nghiệp vụ đã ghép. Các số30files/203tests, AC task và dependency matrix dưới đây mô tả snapshot18/11/2026, không phải inventory hoặc kết quả kiểm mới của main.
 
-Common có **30 Java files trong 5 sub-packages**: `config` (14), `context` (5 — gồm `CorrelationAndRequestIdFilter`, `HttpRequestLog`, `RequestContext`, `RequestContextHolder`, `SecurityAuditFallbackLog`), `crypto` (4), `error` (6), và `logging` (1 — `LogRedaction`). Toàn bộ primitive cấu hình, xử lý lỗi RFC 9457, ngữ cảnh request/correlation, mật mã AES-256-GCM/HMAC/JCS, che dấu PII, HTTP security filter chain và observability nền tảng đã hoàn thiện. Trên nhánh tích hợp hiện tại, module `identity` đã triển khai `SessionAuthenticator` thật (`IdentitySessionAuthenticator`), và các module `audit`, `fraud`, `notification`, `ledger`, `transfer` đã triển khai các thành phần core/candidate sử dụng trực tiếp `common`.
+Common có **39 Java files trong 5 sub-packages**: `config` (22), `context` (5 — gồm `CorrelationAndRequestIdFilter`, `HttpRequestLog`, `RequestContext`, `RequestContextHolder`, `SecurityAuditFallbackLog`), `crypto` (4), `error` (7), và `logging` (1 — `LogRedaction`). Toàn bộ primitive cấu hình, xử lý lỗi RFC 9457, ngữ cảnh request/correlation, mật mã AES-256-GCM/HMAC/JCS, che dấu PII, HTTP security filter chain và observability nền tảng đã hoàn thiện. Trên nhánh tích hợp hiện tại, module `identity` đã triển khai `SessionAuthenticator` thật (`IdentitySessionAuthenticator`), và các module `audit`, `fraud`, `notification`, `ledger`, `transfer` đã triển khai các thành phần runtime sử dụng trực tiếp `common`.
 
 Trong **8 task implementation**, **5 Done** trong phạm vi được công bố (01–04, 06), **3 Blocked** ở các tiêu chí nghiệm thu phụ thuộc tích hợp toàn hệ thống / Cloud (05, 07, 08). Ngoài ra có 2 task tài liệu DOC-01/02 đã hoàn thành nội dung/verification tài liệu.
 

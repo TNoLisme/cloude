@@ -3,7 +3,7 @@
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-MOD-SUM-09`
 > **Phiên bản:** 1.1
-> **Ngày cập nhật:** 18/11/2026
+> **Ngày cập nhật:** 12/12/2026 (số test component giữ theo report gốc)
 > **Module:** `com.simulatedbank.banking.notification`
 > **Owner chính:** **Thịnh** (Phối hợp: Đạt — `identity` & `customer`, Vũ — `transfer`, Thắng — FE)
 > **Mốc tập trung:** **Tuần 4 – Tuần 5 (W4–W5)** theo `10 Master timelines.md`
@@ -21,7 +21,7 @@ Module `notification` chịu trách nhiệm tiếp nhận yêu cầu thông báo
 
 ## 2. Dữ liệu Sở hữu Độc quyền (`Write-Owner` trong Schema `banking`)
 
-Module `notification` sở hữu độc quyền bảng **`banking.notification`** (`04. Database design & analysis.md` §4.7.3, migration `V10` theo `DEC-COM-001` & `DEC-TRF-011`):
+Module `notification` sở hữu độc quyền bảng **`banking.notification`** (`04. Database design & analysis.md` §4.7.3, migration V16/V22 trong chuỗi tích hợp):
 
 | Cột chính | Kiểu & Ràng buộc | Quy tắc Vận hành Outbox |
 |---|---|---|
@@ -56,7 +56,7 @@ Module `notification` sở hữu độc quyền bảng **`banking.notification`*
    - Quét định kỳ mỗi **2 giây**, chọn tối đa **50 bản ghi** đến hạn (`status IN ('PENDING','RETRYING')` và `next_retry_at <= clock_timestamp()` hoặc lease `locked_until` đã hết hạn).
    - Tăng `retry_count`, gán `claim_token` mới và `locked_until = clock_timestamp() + 30s`, rồi commit giao dịch ngắn. Nếu `retry_count` vượt quá giới hạn tối đa (`5 lần`), chuyển ngay sang `status = 'FAILED'` (`failure_code = 'DELIVERY_EXHAUSTED'`) để chặn vòng lặp crash.
 2. **Bước 2 — Giải mã địa chỉ nhận & Gọi Gateway bên ngoài DB Transaction (`NOT_SUPPORTED`):**
-   - Kiểm tra đảm bảo không có giao dịch DB nào đang mở trên luồng hiện tại; giải mã địa chỉ nhận tạm thời qua `CustomerQuery.resolveNotificationDestination` (`DEC-TRF-011`) và gọi `NotificationDeliveryPort` (`SimulatedNotificationGateway`, timeout `5 giây`).
+   - Kiểm tra đảm bảo không có giao dịch DB nào đang mở trên luồng hiện tại; giải mã địa chỉ nhận tạm thời qua `CustomerDeliveryContact.forTransferOutcome` (`DEC-TRF-011`) và gọi `NotificationDeliveryPort` (`SimulatedNotificationGateway`, timeout `5 giây`).
 3. **Bước 3 — Cập nhật kết quả gửi có điều kiện theo `claim_token` (`REQUIRES_NEW`):**
    - Nếu thành công: cập nhật `status = 'SENT'`, `sent_at = clock_timestamp()`, xóa lease khi `claim_token` còn khớp.
    - Nếu thất bại: tính thời gian lùi hàm mũ qua `NotificationRetryPolicy` ($2^{k-1} \times \text{baseBackoff}$), cập nhật `status = 'RETRYING'` (hoặc `FAILED` khi chạm ngưỡng tối đa) kèm `failure_code` an toàn.
@@ -68,7 +68,7 @@ Module `notification` sở hữu độc quyền bảng **`banking.notification`*
 1. [x] Hiện thực domain & validator (`TransferNotice`, `NotificationItem`, `NotificationChannel`, `NotificationType`, `NotificationStatus`, `NotificationPayloadValidator` với 44 unit tests chặn PII/secret, `NotificationRetryPolicy`) (`BE-NOT-01`).
 2. [x] Hiện thực tầng persistence & ports (`NotificationOutboxPort`, `OtpGateway`, `NotificationPersistencePort`, `NotificationDeliveryPort`, `NotificationEntity`, `NotificationJpaRepository`, `NotificationMapper`, `NotificationJdbcRepository`) (`BE-NOT-01`).
 3. [x] Hiện thực `NotificationOutboxService` (`MANDATORY`), `NotificationOutboxWorker` (`SKIP LOCKED` + lease recovery + fencing token + active-transaction guard), `NotificationOutboxMetrics` và `SimulatedNotificationGateway` (chỉ bật khi opt-in rõ ràng) — tổng cộng **72 tests PASS** (unit + PostgreSQL 16 Testcontainers) (`BE-NOT-01`).
-4. [ ] Đưa bảng `banking.notification` vào migration `V10` theo chuỗi `DEC-COM-001` và ghép nối runtime với `transfer` (`T2`), `identity` (`OtpGateway`) và `customer` (`resolveNotificationDestination`).
+4. [x] V16/V22 và runtime Transfer T2/outbox, Identity OtpGateway, CustomerDeliveryContact đã ghép. SMS/worker opt-in; gateway mô phỏng chỉ bật rõ ràng ở dev/test.
 
 **Tài liệu chi tiết module `notification`:**
 - [Chỉ mục Module Notification](../notification/README.md)
