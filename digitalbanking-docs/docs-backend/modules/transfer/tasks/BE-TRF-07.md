@@ -24,7 +24,7 @@ Task tích hợp các control của [BE-TRF-03](BE-TRF-03.md), [04](BE-TRF-04.md
 | [[digitalbanking-docs/docs-common/08. Deployment infrastructure.md]] §§9–10; [deployment](../../../deployment/README.md) §7; [configuration](../../../deployment/configuration.md) | Structured logs, metrics, alert, runbook và cấu hình vận hành. Ngưỡng Proposed/Open giữ nguyên nhãn. |
 | [[digitalbanking-docs/docs-common/09. Test plan.md]] §§7–10 | T-AUD-06/07, T-OUT-01/02, D3/D4/D5 và evidence. |
 | [DECISIONS.md](../../../../../DECISIONS.md) DEC-TRF-004, 007, 010–012, 014–018 | Replay correlation; audit order; notification lease/retry/dedupe/contact resolution; quyền và quota; recovery. |
-| [BE-NOT-01](../../notification/BE-NOT-01-transactional-outbox.md), [Common current state](../../common/CURRENT-STATE.md) | Component/provider đã có, proposal và giới hạn bằng chứng tích hợp. |
+| [BE-NOT-01](../../notification/tasks/BE-NOT-01-transactional-outbox.md), [Common current state](../../common/CURRENT-STATE.md) | Component/provider đã có, proposal và giới hạn bằng chứng tích hợp. |
 
 **Hiện trạng quan sát ngày 17/11/2026, chưa chạy lại test trong task viết tài liệu này:**
 

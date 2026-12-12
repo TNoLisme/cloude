@@ -5,7 +5,7 @@
 > **Phiên bản:** 1.0
 > **Ngày cập nhật:** 18/11/2026
 > **Trạng thái:** Đã kiểm chứng thành phần (`Component Verified` — 72 tests Notification + ArchUnit PASS trên PostgreSQL 16 Testcontainers)
-> **Đặc tả công việc:** [BE-NOT-01-transactional-outbox.md](BE-NOT-01-transactional-outbox.md)
+> **Đặc tả công việc:** [BE-NOT-01-transactional-outbox.md](../BE-NOT-01-transactional-outbox.md)
 
 ---
 
@@ -17,7 +17,7 @@
 | Chính sách thử lại theo hàm mũ (`Exponential Backoff`) | `NotificationRetryPolicyTest` (3 tests) | Tính chính xác $2^{k-1} \times \text{baseBackoff}$ (trần hệ số `64x`, không tràn số) và ánh xạ mã lỗi an toàn (`GATEWAY_TIMEOUT`, `PROVIDER_UNAVAILABLE`, `DELIVERY_EXHAUSTED`) | **3/3 tests PASS** | **Verified** |
 | Cấu hình kích hoạt Simulator an toàn (`Explicit Opt-In`) | `NotificationConfigurationTest` (7 tests) | Simulator không tự bật ngầm ở profile mặc định; chỉ đăng ký khi opt-in tường minh; worker chỉ khởi tạo khi có bean `NotificationDeliveryPort` | **7/7 tests PASS** | **Verified** |
 | Lưu trữ JPA & MapStruct Mapper | `NotificationJpaRepositoryIT` (3 tests), `NotificationMapperTest` (1 test) | Ánh xạ hai chiều `NotificationEntity` ↔ `NotificationItem`, lưu cột `payload_masked JSONB` qua `@JdbcTypeCode(SqlTypes.JSON)` và kiểm tra cô lập giao dịch | **4/4 tests PASS** trên PostgreSQL 16 Testcontainers | **Verified** |
-| Rollback giao dịch `T2` không để lại thông báo mồ côi | `NotificationTransactionalOutboxIT.testT2RollbackLeavesNoOutboxRows` | Khi giao dịch `T2` bị rollback, bảng `banking.notification` có `0` dòng được lưu | **PASS** trên PostgreSQL 16 Testcontainers | **Verified** |
+| Rollback giao dịch `T2` không để lại thông báo mồ côi | `NotificationTransactionalOutboxIT.testT2RollbackLeavesNoOutboxRows` | Khi giao dịch `T2` bị rollback, bảng `banking.notification` có `0` dòng được lưu | **PASS** trên PostgreSQL 16 Testcontainers (ghi nhận trong báo cáo 18/11) | Xem đối chiếu ngày 12/12 bên dưới. |
 | Đua chiếm lô đồng thời (`FOR UPDATE SKIP LOCKED`) | `NotificationTransactionalOutboxIT.testConcurrentBatchClaimSkipLocked` | Hai kết nối DB độc lập gọi `claimBatch` cùng lúc phân chia các dòng không trùng lặp; không xảy ra tranh chấp cùng một thông báo | **PASS** trên PostgreSQL 16 Testcontainers | **Verified** |
 | Cô lập lỗi Gateway ở Pha `T3` (`AC-025`) | `NotificationTransactionalOutboxIT.testT3WorkerGatewayFailureDoesNotAffectT2` | Khi cổng gửi ở `T3` báo lỗi, trạng thái giao dịch `T2` đã commit giữ nguyên; bản ghi outbox chuyển sang `RETRYING` | **PASS** trên PostgreSQL 16 Testcontainers | **Verified** |
 | Thu hồi Lease hết hạn & Chặn Stale Worker bằng `claim_token` | `testLeaseExpiryAllowsReclaimByAnotherWorker` & `testStaleWorkerCannotOverwriteAfterLeaseExpired` | Sau khi lease `locked_until` hết hạn, worker mới thu hồi và gửi thành công; worker cũ hoàn tất muộn bị từ chối bởi điều kiện `WHERE claim_token = ?` (`0` dòng cập nhật) | **PASS** trên PostgreSQL 16 Testcontainers | **Verified** |
@@ -26,6 +26,8 @@
 | Kiểm tra ranh giới kiến trúc Hexagonal (`ArchUnit`) | `ModuleBoundaryArchTest` (`notificationApplicationMustNotDependOnOutboundAdapters`) | `NotificationOutboxService` và `NotificationOutboxWorker` chỉ phụ thuộc vào `NotificationPersistencePort` / `NotificationDeliveryPort`, không import `adapter.out` | **PASS** | **Verified** |
 
 ---
+
+**Đối chiếu ngày 12/12 đối với dòng rollback T2.** Tại commit `72b00b9d` ngày 18/11, tên method ở bảng trên không khớp source. Method `t2RollbackLeavesZeroNotificationRows` có phần thân nhưng thiếu `@Test`. Riêng ghi nhận PASS ngày 18/11 chưa đủ để xác nhận JUnit đã chạy ca này. Sau khi khôi phục đăng ký test, JUnit của VP-02 ghi nhận thành công ca **1. T2 rollback leaves zero notification rows**. [Phân tích VP-02](../../../../../integration-e2e-audit/evidence/VP-02/2026-12-03-195549-vp02-repair-bdee2c9/run.md) · [JUnit của lượt backend-check-success](../../../../../integration-e2e-audit/evidence/VP-02/2026-12-03-195549-vp02-repair-bdee2c9/backend-check-success/junit/TEST-com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT.xml)
 
 ## 2. Lệnh Tái lập Kiểm thử
 
@@ -46,15 +48,7 @@ Từ thư mục `digitalbanking-backend/` (yêu cầu Java 21 và Docker cho Tes
 
 ---
 
-## 3. Phân tích Thiết kế Persistence & Chuẩn hóa Kiến trúc (`BE-ARCH-00` §3, §4, §6)
-
-| Thành phần / Phương thức | Bản chất thao tác | Công nghệ áp dụng | Lý do kỹ thuật | Bài kiểm thử |
-|---|---|---|---|---|
-| `insert(NotificationItem)`, `findById(long)` (`NotificationJpaRepository`) | CRUD thông thường (chèn thông báo trong `T2` và tra cứu theo PK) | **Spring Data JPA + MapStruct** | Chuyển đổi qua `NotificationMapper` và lưu `NotificationEntity` với `@JdbcTypeCode(SqlTypes.JSON)` cho cột `payload_masked`. | `NotificationTransactionalOutboxIT`, `NotificationJpaRepositoryIT`, `NotificationMapperTest` |
-| `claimBatch`, `markSent`, `markRetryOrFailed` (`NotificationJdbcRepository`) | Kiểm soát đồng thời và hàng đợi PostgreSQL | **Native SQL / `JdbcTemplate`** | Cần truy vấn con nguyên tử `FOR UPDATE SKIP LOCKED` kết hợp `UPDATE ... RETURNING` để cấp lease (`claim_token`, `locked_until`) và cập nhật có điều kiện `WHERE notification_id = ? AND claim_token = ?`. | `NotificationTransactionalOutboxIT` |
-| `NotificationPersistencePort` & `NotificationDeliveryPort` (`application.port`) | Đảo ngược phụ thuộc (`Dependency Inversion`) | **Hexagonal Outbound Ports** | Tách biệt hoàn toàn tầng `application` khỏi `adapter.out`; lớp cấu hình `NotificationConfiguration` đặt tại gói `notification.configuration`. | `NotificationConfigurationTest`, `ModuleBoundaryArchTest` |
-
----
+Chi tiết lựa chọn lưu trữ và ánh xạ tới bài kiểm thử nằm trong [task triển khai](../BE-NOT-01-transactional-outbox.md).
 
 ## 4. Change Log
 

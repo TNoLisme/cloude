@@ -4,13 +4,17 @@
 > **Mã tài liệu:** `BE-MOD-NOTIFICATION-01` (`Task: BE-NOT-01`)
 > **Phiên bản:** 1.0
 > **Ngày cập nhật:** 18/11/2026
-> **Trạng thái:** Đã triển khai component (72 tests PASS — chờ ghép nối caller `T2`, `OtpGateway` & `CustomerQuery`)
+> **Trạng thái:** OTP, contact Customer và outbox T2/T3 đã ghép; 72 tests là snapshot component lịch sử. Evidence tích hợp: [BE-INT-08](../../../workofteam/integration%20modules/BE-INT-08-verification.md).
 > **Owner:** Thịnh · **Reviewer:** Vũ (`transfer`), Đạt (`identity`, `customer`), Phương (`common`)
 > **Nguồn tham chiếu:** [[digitalbanking-docs/docs-common/04. Database design & analysis.md]] (§4.7.3), [[digitalbanking-docs/docs-common/design/02. consistency-concurrency.md]] (§5.4, §10.4, Phụ lục A.10, A.13, B.6), [[digitalbanking-docs/docs-common/design/05. Modules contract.md]] (§11.3), [[digitalbanking-docs/docs-backend/modules/common/CURRENT-STATE.md]], [[digitalbanking-docs/docs-backend/modules/common/TKCT.md]], [[DECISIONS.md]] (`DEC-COM-001`, `DEC-ID-006`, `DEC-TRF-011`)
 
 ---
 
+**Tình huống nghiệp vụ.** Ví dụ khách đã chuyển tiền thành công nhưng cổng SMS tạm ngắt. Giao dịch vẫn hoàn tất. Hệ thống giữ việc cần gửi và thử lại theo lịch để tránh xử lý tiền lần thứ hai. OTP phục vụ bước xác thực trước giao dịch, nên được gửi riêng sau khi Identity đã lưu yêu cầu xác thực.
+
 ## 1. Mục tiêu và Phạm vi
+
+Phạm vi GO-LIVE của FR-041 dùng SMS simulated adapter, không bao gồm inbox/email. Các enum kênh trong schema dưới đây không chứng minh các kênh đó đã được cung cấp. OTP gửi đồng bộ sau commit challenge; không đi chung outbox kết quả chuyển tiền.
 
 Thực hiện các yêu cầu `FR-041..043`, `AC-025`, `NFR-008`:
 - Ghi nhận yêu cầu thông báo kết quả giao dịch (`TRANSFER_RESULT`) và cảnh báo bảo mật (`SECURITY_ALERT`) với dữ liệu đã được che dấu PII (`payload_masked`) vào bảng hàng đợi `banking.notification` ngay trong giao dịch `T2` (**Transactional Outbox**).
@@ -48,7 +52,7 @@ Thực hiện các yêu cầu `FR-041..043`, `AC-025`, `NFR-008`:
    - Cung cấp phương thức gửi mã OTP đồng bộ bên ngoài giao dịch DB (sau khi `identity` đã commit `auth_challenge` ở trạng thái `CREATED`).
    - Mã OTP chỉ được truyền qua mảng `char[]` tạm thời trong bộ nhớ và xóa trắng ngay sau khi gửi; không bao giờ lưu mã OTP bản rõ vào bảng `banking.notification` hoặc ghi ra log.
 
-### 3.2. Cấu trúc Bảng `banking.notification` (`04` §4.7.3, Migration `V10`, `DEC-TRF-011`)
+### 3.2. Cấu trúc Bảng `banking.notification` (`04` §4.7.3, canonical migrations `V16/V22`, `DEC-TRF-011`)
 
 | Cột | Kiểu & Ràng buộc | Mô tả |
 |---|---|---|
@@ -105,3 +109,15 @@ Thực hiện các yêu cầu `FR-041..043`, `AC-025`, `NFR-008`:
 |---|---|---|
 | `v0.1`–`v0.4` | 11–14/11/2026 | Khởi tạo đặc tả Transactional Outbox, cơ chế lease/fencing token và đối chiếu schema `04` §4.7.3. |
 | `v1.0` | 18/11/2026 | Chuẩn hóa văn phong tiếng Việt, đồng bộ đầy đủ quyết định `DEC-TRF-011` (`UNIQUE (transfer_id, customer_id, notification_type, channel)`, lease 30s, poll 2s, batch 50, max 5 retries, `resolveNotificationDestination`), `DEC-ID-006` (`OtpGateway`) và chuỗi migration `V10` (`DEC-COM-001`). |
+
+
+## Lựa chọn kỹ thuật và phép kiểm liên quan
+
+
+| Thành phần / Phương thức | Bản chất thao tác | Công nghệ áp dụng | Lý do kỹ thuật | Bài kiểm thử |
+|---|---|---|---|---|
+| `insert(NotificationItem)`, `findById(long)` (`NotificationJpaRepository`) | CRUD thông thường (chèn thông báo trong `T2` và tra cứu theo PK) | **Spring Data JPA + MapStruct** | Chuyển đổi qua `NotificationMapper` và lưu `NotificationEntity` với `@JdbcTypeCode(SqlTypes.JSON)` cho cột `payload_masked`. | `NotificationTransactionalOutboxIT`, `NotificationJpaRepositoryIT`, `NotificationMapperTest` |
+| `claimBatch`, `markSent`, `markRetryOrFailed` (`NotificationJdbcRepository`) | Kiểm soát đồng thời và hàng đợi PostgreSQL | **Native SQL / `JdbcTemplate`** | Cần truy vấn con nguyên tử `FOR UPDATE SKIP LOCKED` kết hợp `UPDATE ... RETURNING` để cấp lease (`claim_token`, `locked_until`) và cập nhật có điều kiện `WHERE notification_id = ? AND claim_token = ?`. | `NotificationTransactionalOutboxIT` |
+| `NotificationPersistencePort` & `NotificationDeliveryPort` (`application.port`) | Đảo ngược phụ thuộc (`Dependency Inversion`) | **Hexagonal Outbound Ports** | Tách biệt hoàn toàn tầng `application` khỏi `adapter.out`; lớp cấu hình `NotificationConfiguration` đặt tại gói `notification.configuration`. | `NotificationConfigurationTest`, `ModuleBoundaryArchTest` |
+
+---

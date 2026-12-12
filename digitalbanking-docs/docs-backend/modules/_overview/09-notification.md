@@ -13,9 +13,9 @@
 
 ## 1. Mục tiêu và Phạm vi Trách nhiệm
 
-Module `notification` chịu trách nhiệm tiếp nhận yêu cầu thông báo kết quả giao dịch (`TRANSFER_RESULT`) và cảnh báo bảo mật (`SECURITY_ALERT`) theo mẫu **Transactional Outbox (`T2` enqueue $\rightarrow$ `T3` async worker delivery)**, đồng thời cung cấp cổng gửi mã OTP đồng bộ sau khi commit (`OtpGateway`) cho module `identity`. Thiết kế này đảm bảo:
+Module `notification` chịu trách nhiệm tiếp nhận yêu cầu thông báo kết quả giao dịch (`TRANSFER_RESULT`) qua SMS mô phỏng trong release đầu (BR-033), theo mẫu **Transactional Outbox (`T2` enqueue $\rightarrow$ `T3` async worker delivery)**, đồng thời cung cấp cổng gửi mã OTP đồng bộ sau khi commit (`OtpGateway`) cho module `identity`. Thiết kế này đảm bảo:
 1. Không bao giờ gửi thông báo biến động số dư giả nếu giao dịch `T2` bị rollback.
-2. Lỗi hoặc độ trễ của cổng gửi thông báo bên ngoài (SMS/Email/In-App simulator) **không bao giờ** làm đảo ngược hay làm thất bại một giao dịch chuyển tiền đã `COMPLETED` (`NFR-008`, `AC-025`).
+2. Lỗi hoặc độ trễ của cổng gửi thông báo SMS mô phỏng **không bao giờ** làm đảo ngược hay làm thất bại một giao dịch chuyển tiền đã `COMPLETED` (`NFR-008`, `AC-025`).
 
 ---
 
@@ -30,7 +30,7 @@ Module `notification` sở hữu độc quyền bảng **`banking.notification`*
 | `transfer_id` | `BIGINT NULL FK -> transfer` | Giao dịch chuyển tiền liên quan (nếu là thông báo kết quả chuyển tiền). |
 | `auth_challenge_id` | `BIGINT NULL FK -> auth_challenge` | Liên kết truy vết tới challenge xác thực (không lưu mã OTP bản rõ trong bảng này). |
 | `notification_type` | `VARCHAR(24) NOT NULL CHECK IN ('TRANSFER_RESULT','OTP_DELIVERY','SECURITY_ALERT')` | Phân loại nghiệp vụ của thông báo (`NotificationType`). |
-| `channel` | `VARCHAR(16) NOT NULL CHECK IN ('IN_APP','EMAIL','SMS')` | Kênh gửi thông báo (`NotificationChannel`). |
+| `channel` | `VARCHAR(16) NOT NULL CHECK IN ('IN_APP','EMAIL','SMS')` | Các giá trị schema cho phép. Inbox/email được hoãn theo BR-033. |
 | `template_code` | `VARCHAR(32) NOT NULL` | Mã mẫu thông báo (VD: `TRANSFER_DEBIT_ALERT`, `TRANSFER_CREDIT_ALERT`). |
 | `payload_masked` | `JSONB NOT NULL` | Dữ liệu thông báo **đã được che dấu PII** (`reference`, `amount`, `currency`, `maskedAccountNo`, `balanceAfter`), kiểm tra nghiêm ngặt qua `NotificationPayloadValidator`. |
 | `status` | `VARCHAR(16) NOT NULL CHECK IN ('PENDING','SENT','FAILED','RETRYING','CANCELLED')` | Trạng thái gửi thông báo (`NotificationStatus`, mặc định `PENDING`). |
@@ -72,4 +72,4 @@ Module `notification` sở hữu độc quyền bảng **`banking.notification`*
 
 **Tài liệu chi tiết module `notification`:**
 - [Chỉ mục Module Notification](../notification/README.md)
-- [BE-NOT-01 — Transactional Outbox, Delivery & Simulator](../notification/BE-NOT-01-transactional-outbox.md) ([Báo cáo kiểm chứng](../notification/BE-NOT-01-verification-report.md))
+- [BE-NOT-01 — Transactional Outbox, Delivery & Simulator](../notification/tasks/BE-NOT-01-transactional-outbox.md) ([Báo cáo kiểm chứng](../notification/tasks/evidence/BE-NOT-01-verification-report.md))
