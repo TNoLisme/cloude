@@ -18,7 +18,7 @@ TransferSettlementAdapter.primaryClockTimestamp lấy store.primaryTime, SQL SEL
 
 ## Tác động và kiểm chứng
 
-**Runtime run-03 đã áp dụng:** image history004c43f9… khớp913class source; chín transfer fixture kèm audit writer thật đã được seed vào DB QA hiện tại. Full runtime audit chain PASS, ledger18legs cân bằng; API C3/C4 tại1M WARNING/questionnull và999.999 NO_WARNING. Seed13:47:29.556511 ngày07/12/2026; với QA defaults/draft1M, C3 hết14:03:29.556512 cùng ngày, C4 hết01:37:29.556512 ngày08/12 (Asia/Bangkok). Không restart để gia hạn. Browser C3/C4 positive/đối chứng đã kiểm13:54–13:55 trước deadline, không câu hỏi/confirm enabled; không gửi transfer. [run-03](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-03.md) ghi giới hạn.
+**Runtime run-03 đã áp dụng:** image history004c43f9… khớp913class source; chín transfer fixture kèm audit writer thật đã được seed vào DB QA hiện tại. Full runtime audit chain PASS, ledger18legs cân bằng; API C3/C4 tại1M WARNING/questionnull và999.999 NO_WARNING. Seed13:47:29.556511 ngày07/12/2026; với QA defaults/draft1M, C3 hết14:03:29.556512 cùng ngày, C4 hết01:37:29.556512 ngày08/12 (Asia/Bangkok). Không restart để gia hạn. Browser C3/C4 positive/đối chứng đã kiểm13:54–13:55 trước deadline, không câu hỏi/confirm enabled; không gửi transfer. [run-03](../../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-03.md) ghi giới hạn.
 
 Snapshot giả lập không phải giao dịch thực sự đã xảy ra trước thời điểm seed. Deployment được user cho phép qua build và recreate backend/SMS, giữ nguyên DB/volume/credentials; không recreate PostgreSQL/xóa dữ liệu.
 

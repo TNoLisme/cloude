@@ -1,6 +1,8 @@
 # BE-AI-04 — Kiểm chứng runtime và khôi phục QA ngày 07/12/2026
 
-> **Mốc tiếp nối run-04:** image hiện tại89f30dcb…/914class+SQLV32khớp source, SystemOneQAON qua proxy đã duyệt. API scenarios-v2 dùng kết quả provider để bổ sung reviewRecommended trong allowlist rule; hosted SUCCESS/TIMEOUT thật, false khi điểm chưa đạt0.400. V32 worker binding ghép trace qua restart, transferQA1M/refTXN23417730JP9D01P1VLQ9 và replay không trừ thêm; audit/ledger invariant đạt. [run-04](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-04.md) ghi exactchecks/latency và phần browser/SLA/review chưa đạt. Run-03 bên dưới là lịch sử trước bước này.
+> **Hồ sơ lịch sử.** Các ngưỡng, cách kết hợp cảnh báo và kết quả QA dưới đây thuộc phiên bản ghi tại từng mốc. Đối chiếu bản demo v4 tại [thiết kế nghiệp vụ](../design.md).
+
+> **Mốc tiếp nối run-04:** image hiện tại89f30dcb…/914class+SQLV32khớp source, SystemOneQAON qua proxy đã duyệt. API scenarios-v2 dùng kết quả provider để bổ sung reviewRecommended trong allowlist rule; hosted SUCCESS/TIMEOUT thật, false khi điểm chưa đạt0.400. V32 worker binding ghép trace qua restart, transferQA1M/refTXN23417730JP9D01P1VLQ9 và replay không trừ thêm; audit/ledger invariant đạt. [run-04](../../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-04.md) ghi exactchecks/latency và phần browser/SLA/review chưa đạt. Run-03 bên dưới là lịch sử trước bước này.
 
 ## Trạng thái mới nhất — run-03 ngày07/12, 13:47–13:50 Asia/Bangkok
 
@@ -13,9 +15,9 @@
 - Seed13:47:29.556511 ngày07/12; C3 deadline14:03:29.556512 cùng ngày; C4 deadline01:37:29.556512 ngày08/12, theo Asia/Bangkok với QA defaults/draft1M. Không refresh timestamp. Workflow tạo bộ fixture mới lâu dài chưa có.
 - Browser qa-receiver thật đã kiểm post-fix C5/Không, unchanged-draft không hỏi lại, reset amount→NO_WARNING copy và đổi recipient→C1 banner-only. Sau user login qa-history-sender, browser13:54–13:55 đã kiểm0016→0017/0018 tại1M: banner C3/C4 đúng copy, không câu hỏi, confirm enabled;999.999 ở mỗi đích hiện NO_WARNING copy. Kiểm trước deadline, chỉ review, không tạo transfer. Không có network capture chứng minh số POST ở browser; source/component xác minh một request. SystemOne runtime vẫn OFF.
 
-Bằng chứng chi tiết và giới hạn: [run-03](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-03.md). Các phần run-01/run-02 dưới đây là lịch sử; task cha/review/merge chưa đóng.
+Bằng chứng chi tiết và giới hạn: [run-03](../../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-03.md). Các phần run-01/run-02 dưới đây là lịch sử; task cha/review/merge chưa đóng.
 
-> **Bổ sung sau run-01:** user bàn giao browser C1/C2/C5 đã chạy, gồm một transfer C2 mô phỏng; SystemOne hosted chỉ được kiểm riêng với payload tổng hợp. Phiên tiếp tục chưa chạy lại browser hoặc hosted provider. Xem [run-02](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-02.md). §7 bên dưới là trạng thái cũ run-01. Fixture lịch sử C3/C4 đã được duyệt nhưng chưa triển khai.
+> **Bổ sung sau run-01:** user bàn giao browser C1/C2/C5 đã chạy, gồm một transfer C2 mô phỏng; SystemOne hosted chỉ được kiểm riêng với payload tổng hợp. Phiên tiếp tục chưa chạy lại browser hoặc hosted provider. Xem [run-02](../../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-07-6b1ada9c/run-02.md). §7 bên dưới là trạng thái cũ run-01. Fixture lịch sử C3/C4 đã được duyệt nhưng chưa triển khai.
 
 ## 1. Revision và ủy quyền
 

@@ -1,6 +1,8 @@
 # BE-AI-01 — Nghiên cứu Khả thi AI/ML Hỗ trợ Phát hiện Gian lận (`Fraud AI/ML Feasibility`)
 
-> **Bản hiện hành 05/12/2026:** [Common design/06](../../../docs-common/design/06.%20transfer-advisory.md), [triển khai/review BE-AI-03](BE-AI-03-implementation-and-review.md) và [verification BE-AI-03](BE-AI-03-verification-report.md) là nguồn mô tả runtime Rule + SystemOne, purpose/velocity và trace V31. Các mục bên dưới giữ lịch sử nghiên cứu/lần chạy trước. Nhận định “SystemOne chưa nối”, “chỉ fixture”, “ML runtime” hoặc đề xuất ba mức/payload cũ không phải trạng thái hiện hành; không dùng bảng score cũ để tuyên bố hiệu quả. User đã cho dùng dữ liệu user trong chat, review Security/Privacy phát hành vẫn mở.
+> **Hồ sơ lịch sử.** Các ngưỡng, cách kết hợp cảnh báo và kết quả QA dưới đây thuộc phiên bản ghi tại từng mốc. Đối chiếu bản demo v4 tại [thiết kế nghiệp vụ](../design.md).
+
+> **Bản hiện hành 05/12/2026:** [Common design/06](../../../../docs-common/design/06.%20transfer-advisory.md), [triển khai/review BE-AI-03](BE-AI-03-implementation-and-review.md) và [verification BE-AI-03](BE-AI-03-verification-report.md) là nguồn mô tả runtime Rule + SystemOne, purpose/velocity và trace V31. Các mục bên dưới giữ lịch sử nghiên cứu/lần chạy trước. Nhận định “SystemOne chưa nối”, “chỉ fixture”, “ML runtime” hoặc đề xuất ba mức/payload cũ không phải trạng thái hiện hành; không dùng bảng score cũ để tuyên bố hiệu quả. User đã cho dùng dữ liệu user trong chat, review Security/Privacy phát hành vẫn mở.
 
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-MOD-FRAUD-02` (`Task: BE-AI-01`)
@@ -8,7 +10,7 @@
 > **Ngày cập nhật:** 18/11/2026
 > **Trạng thái:** Hoàn thành thiết kế khung nghiên cứu (Hạng mục nghiên cứu offline ngoài phạm vi luồng tiền `T2` của MVP)
 > **Owner:** Thịnh · **Reviewer:** Vũ (`transfer`), Đạt (`admin`, `identity`), Phương (`common`)
-> **Nguồn tham chiếu:** [[digitalbanking-docs/docs-common/11. Resource & Staffing Plan.md]] (§5), [[digitalbanking-docs/docs-common/design/03. fraud-detection-rules.md]], [[digitalbanking-docs/docs-backend/modules/fraud/BE-FRD-01-rules-and-review.md]], [[digitalbanking-docs/docs-backend/modules/common/CURRENT-STATE.md]]
+> **Nguồn tham chiếu:** [[digitalbanking-docs/docs-common/11. Resource & Staffing Plan.md]] (§5), [[digitalbanking-docs/docs-common/design/03. fraud-detection-rules.md]], [[digitalbanking-docs/docs-backend/modules/fraud/tasks/BE-FRD-01-rules-and-review.md]], [[digitalbanking-docs/docs-backend/modules/common/CURRENT-STATE.md]]
 
 ---
 

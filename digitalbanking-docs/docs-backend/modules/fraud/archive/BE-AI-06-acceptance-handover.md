@@ -2,18 +2,20 @@
 
 > **Dự án / mã:** Digital Banking MVP / BE-AI-06
 > **Phiên bản / ngày:** 2.0 draft / 09/12/2026
-> **Trạng thái:** Draft — chờ review; checklist cho agent tiếp theo, không phải evidence PASS
+> **Trạng thái:** Hồ sơ bàn giao tại mốc run-06. Kết quả tích hợp tiếp theo nằm trong báo cáo ngày 09/12.
 > **Owner / reviewer:** Nhóm advisory phối hợp auditor/QA; chưa có nghiệm thu chuyên môn
 
 ## 1. Điểm xuất phát
 
-Workspace Windows: D:\work\Xgame\XCreative\yuiyL\cloude. HEAD được report gần nhất ghi là 6503c165 cộng thay đổi chưa commit. User có thể đã stage/commit sau đó: đọc Git state thật, không suy từ report. Không sửa index/commit/push/reset/stash hoặc xóa artifact ngoài yêu cầu cụ thể.
+**Cập nhật đối chiếu 12/12/2026:** kế hoạch run-06 bên dưới là mốc lịch sử. [Báo cáo tích hợp 09/12](../../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-yuiyl-integration/report.md) đã bổ sung Chrome/money-flow local, C1–C5/burst, OTP/replay và ledger/audit với provider double. Hosted không chạy trong lượt đó; không suy kết quả cho web triển khai hiện tại. Khi được giao kiểm mới, xác minh môi trường và phần còn thiếu, không mặc định mọi ca browser bên dưới đều chưa từng chạy.
 
-Đọc AGENTS; docs-frontend README, tracker, roadmap/lifecycle/template và standards. Nguồn nghiệp vụ: [design/06](../../../docs-common/design/06.%20transfer-advisory.md), [API §8.3.3.4](../../../docs-common/07.%20API%20contracts.md), [acceptance](../../../docs-common/design/07.%20transfer-advisory-scenarios-acceptance.md). [BE-AI-05](BE-AI-05-integrated-systemone.md) mô tả code; [BE-AI-07](BE-AI-07-cases-and-demo.md) hướng dẫn demo.
+Workspace Windows: D:\work\Xgame\XCreative\yuiyL\cloude. HEAD tại mốc run-06 là 6503c165 cộng thay đổi chưa commit; báo cáo tích hợp sau đó ghi revision riêng. User có thể đã stage/commit sau đó: đọc Git state thật, không suy từ report. Không sửa index/commit/push/reset/stash hoặc xóa artifact ngoài yêu cầu cụ thể.
 
-## 2. Phần đã kiểm và giới hạn
+Đọc AGENTS; docs-frontend README, tracker, roadmap/lifecycle/template và standards. Nguồn nghiệp vụ: [design/06](../../../../docs-common/design/06.%20transfer-advisory.md), [API §8.3.3.4](../../../../docs-common/07.%20API%20contracts.md), [acceptance](../../../../docs-common/design/07.%20transfer-advisory-scenarios-acceptance.md). [BE-AI-05](../tasks/BE-AI-05-integrated-systemone.md) mô tả code; [BE-AI-07](../demo/BE-AI-07-cases-and-demo.md) hướng dẫn demo.
 
-[Run-06](../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md) ghi full FE cuối 338 pass/2 live opt-in skip, lint/type/API/format/build đạt; BE targeted/PostgreSQL đạt; HTTP provider double cục bộ qua adapter/Fraud/controller/JSON/trace; FE component và một combined live rerun customer→assessment→staff. Không coi đây là native browser hoặc chuỗi chuyển tiền E2E.
+## 2. Phần đã kiểm tại mốc run-06 và giới hạn
+
+[Run-06](../../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md) ghi full FE cuối 338 pass/2 live opt-in skip, lint/type/API/format/build đạt; BE targeted/PostgreSQL đạt; HTTP provider double cục bộ qua adapter/Fraud/controller/JSON/trace; FE component và một combined live rerun customer→assessment→staff. Không coi đây là native browser hoặc chuỗi chuyển tiền E2E.
 
 Demo wrapper đã chạy trọn bài trên DB mới, rule-only C1/burst/C3/C4 đạt, CUSTOMER403 và số dư không đổi; không submit transfer. Môi trường không phải mặc định DB 20261209 nữa. Đọc build/advisory-qa/demo-session.json để biết database/image/deadline đã ghi, rồi tự đối chiếu runtime. Manifest không chứng minh fixture chưa hết hạn hoặc runtime chưa đổi.
 

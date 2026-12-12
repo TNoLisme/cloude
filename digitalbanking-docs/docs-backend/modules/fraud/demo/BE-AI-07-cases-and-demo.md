@@ -2,10 +2,10 @@
 
 > **Dự án / mã:** Digital Banking MVP / BE-AI-07
 > **Phiên bản / ngày:** 1.1 draft / 09/12/2026
-> **Trạng thái:** Draft — chờ review; guide demo, không phải production acceptance
+> **Trạng thái:** Hướng dẫn demo theo DEC-AI-06. Kiểm tra dữ liệu và thời hạn của từng tình huống trước khi trình diễn.
 > **Owner / reviewer:** Fraud/Transfer/FE phối hợp QA; chưa có chữ ký nghiệm thu
 
-Cập nhật 09/12/2026. Nguồn nghiệp vụ là [DESIGN-ADV-06](../../../docs-common/design/06.%20transfer-advisory.md); dùng cùng [hiện thực backend](BE-AI-05-integrated-systemone.md) và [bằng chứng](BE-AI-verification-index.md). Đây là cảnh báo bất thường để khách tự kiểm tra, chưa phải kết luận gian lận hoặc cam kết bắt được người lừa đảo.
+Cập nhật 09/12/2026. Nguồn nghiệp vụ là [DESIGN-ADV-06](../../../../docs-common/design/06.%20transfer-advisory.md); dùng cùng [hiện thực backend](../tasks/BE-AI-05-integrated-systemone.md) và [bằng chứng](../tasks/evidence/BE-AI-verification-index.md). Đây là cảnh báo bất thường để khách tự kiểm tra, chưa phải kết luận gian lận hoặc cam kết bắt được người lừa đảo.
 
 ## 1. Cảnh báo được quyết định thế nào?
 
@@ -96,7 +96,7 @@ $demo = Get-Content -Raw build\advisory-qa\demo-session.json | ConvertFrom-Json
 & .\scripts\Test-AdvisoryQaV4Frontend.ps1 -ExpectedDatabase $demo.database
 ```
 
-### Chuỗi C2/C5 và burst — cần giao dịch QA, chưa nghiệm thu E2E
+### Chuỗi C2/C5 — hướng dẫn tái lập, không tự nghiệm thu môi trường đích
 
 C2: qa-sender chuyển 100.000 tới 000000000012; sau COMPLETED, trong 2h review 1.000.000 tới cùng đích. C5: dùng phiên mới để tránh chồng case, qa-sender chuyển 1.000.000 tới 000000000012; qa-receiver review 1.000.000 tới 000000000015 trong 12h. Xác nhận OTP theo UI nếu có; không giả lập COMPLETED bằng SQL. Các bước này làm thay đổi balance/history/ledger/audit QA, phải lên lịch với người kiểm. Không chạy chặng chuyển thật trong lượt run-06 này.
 
@@ -119,4 +119,4 @@ Mở http://localhost:5174/?advisoryPreview=v1. Chọn C1–C5, Burst hoặc Đ�
 
 ## 5. Phạm vi bàn giao
 
-Code/tests/docs/demo tooling được chuẩn bị để audit và commit. Browser E2E, chuỗi transfer/OTP/replay/link/ledger end-to-end và hiệu năng dưới tải vẫn cần người kiểm chạy/duyệt. Không lấy provider score làm xác suất gian lận đã hiệu chuẩn; PO/BA/Security/retention và production rollout là review riêng, không tự ký bằng test xanh.
+Code/tests/docs/demo tooling được chuẩn bị để audit và commit. [Lượt tích hợp 09/12](../../../../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-yuiyl-integration/report.md) đã kiểm browser local và chuỗi transfer/OTP/replay/link/ledger với provider double. Hosted không chạy trong lượt đó; không suy trạng thái web triển khai hiện tại. Hiệu năng dưới tải, PO/BA/Security/retention và production rollout vẫn là review riêng, không tự ký bằng test xanh.

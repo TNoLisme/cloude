@@ -1,8 +1,8 @@
 # BE-AI-03 — Triển khai advisory Rule + SystemOne và hồ sơ review
 
-> 05/12/2026 · baseline b514ffe + working tree chưa commit · trạng thái Implemented, chưa nghiệm thu.
+> **Hồ sơ lịch sử 05/12/2026** · baseline b514ffe + working tree chưa commit. Các mô tả OR/hai lượt/không hạ rule thuộc baseline cũ, không phải semantics v4 hiện hành; xem [DESIGN-ADV-06](../../../../docs-common/design/06.%20transfer-advisory.md). Kết quả và review bên dưới giữ phạm vi lịch sử.
 > User yêu cầu hoàn thiện hồ sơ common/backend để chuẩn bị commit/PR. Không tự stage, commit, push hoặc merge.
-> [Nguồn nghiệp vụ hiện hành](../../../docs-common/design/06.%20transfer-advisory.md) · [Verification](BE-AI-03-verification-report.md)
+> [Nguồn nghiệp vụ hiện hành](../../../../docs-common/design/06.%20transfer-advisory.md) · [Verification](BE-AI-03-verification-report.md)
 
 ## 1. Mục tiêu và quyết định
 
@@ -123,7 +123,7 @@ Các ID sau phục vụ hồ sơ này, không tự thay FR/AC trong SRS.
 
 Theo yêu cầu tiếp theo của người dùng, toàn bộ thư mục `digitalbanking-backend/ml/` (hai script nghiên cứu và hai test Python) đã được xóa khỏi working tree. Không thay đổi rule hay client SystemOne trong lượt xóa này. Vì vậy các lệnh Python ở tài liệu nghiên cứu BE-AI-01 là lịch sử, không thể chạy lại từ source hiện tại. Báo cáo verification run-10 là kết quả kế thừa trước thay đổi này, không phải kiểm chứng source revision mới; cần chạy lại các gate trên commit dự kiến trước PR.
 
-Một gateway SystemOne do người dùng triển khai bên ngoài repo đã qua smoke test synthetic: model cho phép 200, đường dẫn và model bị chặn 403, token sai 401. Đây không chứng minh gateway đủ an toàn hoặc sẵn sàng xử lý dữ liệu thật. Ranh giới secret, giới hạn abuse và các bước Security/Ops review được ghi trong [cấu hình triển khai](../../deployment/configuration.md#431-gateway-systemone-cho-qa).
+Một gateway SystemOne do người dùng triển khai bên ngoài repo đã qua smoke test synthetic: model cho phép 200, đường dẫn và model bị chặn 403, token sai 401. Đây không chứng minh gateway đủ an toàn hoặc sẵn sàng xử lý dữ liệu thật. Ranh giới secret, giới hạn abuse và các bước Security/Ops review được ghi trong [cấu hình triển khai](../../../deployment/configuration.md#431-gateway-systemone-cho-qa).
 
 Xem báo cáo verification để phân biệt review gốc với lượt sửa ADV-REV-01/02. Partial unique chỉ chặn các version mở, trace early return chưa đầy đủ và timer chưa phản ánh toàn request.
 

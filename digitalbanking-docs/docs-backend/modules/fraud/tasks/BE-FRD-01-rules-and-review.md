@@ -3,12 +3,14 @@
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-MOD-FRAUD-01` (`Task: BE-FRD-01`)
 > **Phiên bản:** 1.0
-> **Ngày cập nhật:** 18/11/2026
-> **Trạng thái:** Đã triển khai component (45 tests PASS — chờ ghép nối caller `T2` & REST Controller)
+> **Ngày cập nhật:** 12/12/2026
+> **Trạng thái:** Component đã ghép T2; REST/review thuộc luồng tích hợp riêng. 45 tests là kết quả lịch sử; xem [README Fraud](../README.md) và [BE-INT-07](../../../workofteam/integration%20modules/BE-INT-07-verification.md).
 > **Owner:** Thịnh · **Reviewer:** Vũ (`transfer`, `limit`), Đạt (`identity`, `admin`), Phương (`common`)
 > **Nguồn tham chiếu:** [[digitalbanking-docs/docs-common/04. Database design & analysis.md]] (§4.7), [[digitalbanking-docs/docs-common/design/02. consistency-concurrency.md]] (§5.3, §5.6), [[digitalbanking-docs/docs-common/design/03. fraud-detection-rules.md]], [[digitalbanking-docs/docs-common/07. API contracts.md]] (§8.7), [[digitalbanking-docs/openapi/digital-banking-v1.yaml]], [[digitalbanking-docs/docs-backend/modules/common/CURRENT-STATE.md]], [[DECISIONS.md]] (`DEC-COM-001`, `DEC-TRF-007/009`)
 
 ---
+
+**Tình huống nghiệp vụ.** Một cờ là hồ sơ cần nhân viên xem xét. Khi lệnh chuyển chạm ngưỡng đã cấu hình, hệ thống lưu giao dịch, quy tắc và phiên bản đã khớp. Operations mở cờ, xem dữ kiện và chọn quyết định. Hệ thống lưu quyết định cùng nhật ký người thực hiện. Trạng thái cờ và trạng thái tiền được theo dõi riêng để một kết luận hậu kiểm không làm thay đổi số dư.
 
 ## 1. Mục tiêu và Phạm vi
 
@@ -17,7 +19,7 @@ Thực hiện các yêu cầu `FR-044..048`, `AC-026`, `AC-027`:
 - Lưu trữ cờ cảnh báo gian lận (`banking.fraud_flag`) gắn với phiên bản quy tắc (`(rule_code, rule_version)`).
 - Cung cấp quy trình thẩm định cờ gian lận (`Operator Review Workflow`) cho nhân viên vận hành (`OPERATIONS`).
 
-Module `fraud` sở hữu độc quyền hai bảng `banking.fraud_rule_config` và `banking.fraud_flag`; không trực tiếp sửa trạng thái của `transfer`, `account`, `ledger_entry` hay `limit_usage`. Module `transfer` sở hữu trạng thái giao dịch tiền tệ, truy vấn số lượng giao dịch trong cửa sổ trượt dưới customer guard và áp dụng kết quả đánh giá trong `T2`.
+Module `fraud` sở hữu độc quyền hai bảng `banking.fraud_rule_config` và `banking.fraud_flag`; không trực tiếp sửa trạng thái của `transfer`, `account`, `ledger_entry` hay `limit_usage`. Transfer sở hữu các lệnh đã tiếp nhận (intent) và cung cấp lịch sử qua projection `banking.fraud_transfer_intent_history`. Trong T2, khi Transfer đang giữ khóa theo khách hàng, Fraud đếm các intent đủ điều kiện qua projection này và đánh giá quy tắc. Transfer áp dụng kết quả trước khi ghi nợ và ghi có. [Hợp đồng liên module, §11.2](../../../../docs-common/design/05.%20Modules%20contract.md)
 
 ---
 
@@ -35,39 +37,40 @@ Module `fraud` sở hữu độc quyền hai bảng `banking.fraud_rule_config` 
 ### 3.1. Hợp đồng Port đánh giá trong `T2`
 
 ```java
-public interface FraudEvaluationPort {
-    FraudEvaluationResult evaluateTransferInT2(FraudTransferSnapshot input);
+public interface FraudEvaluation {
+    void verifyReady();
+    Decision evaluateTransfer(Facts facts);
 }
 ```
 
-`FraudTransferSnapshot` là Java `record` bất biến gồm 10 trường: `transferId`, `customerId`, `sourceAccountId`, `destinationAccountId`, `amount`, `currency`, `occurredAt`, `windowTransactionCount`, `isReplay`, `correlationId`.
+`Facts` gồm `transferId`, `customerId`, `sourceId`, `destinationId`, `amount`, `currency`, `terminalAt`, `correlationId`. Bộ đánh giá đếm lịch sử intent qua projection của Transfer.
 
 ### 3.2. Danh mục Quy tắc Gian lận Chuẩn (`DEC-TRF-009`)
 
 | Quy tắc (`rule_type`) | Điều kiện kích hoạt chuẩn | Hành vi trong MVP |
 |---|---|---|
-| `LARGE_VALUE` | Giá trị giao dịch `amount >= threshold_amount`; mặc định sản phẩm `50.000.000,00 VND` theo DEC-AUDIT-001 ngày 03/12/2026 và SRS §2.13.5. | Mặc định severity HIGH, gắn cờ `fraud_flag (status = 'OPEN')` và tiếp tục; chỉ chặn `422 FRAUD_BLOCKED` nếu có policy auto-block riêng được bật tường minh. |
+| `LARGE_VALUE` | Giá trị giao dịch `amount >= threshold_amount`; mặc định sản phẩm `50.000.000,00 VND` theo DEC-AUDIT-001 ngày 03/12/2026 và SRS §2.13.5. | Mặc định severity HIGH, gắn cờ `fraud_flag (status = 'OPEN')` và tiếp tục. Theo ràng buộc V21, auto-block chỉ được cấu hình cho `UNUSUAL_PATTERN`, không cho `LARGE_VALUE`. |
 | `HIGH_FREQUENCY` | Số lượng lệnh chuyển tiền (`transfer` intent đã commit `T1`) của cùng khách hàng trong cửa sổ trượt `window_seconds = 600` giây (10 phút) **lớn hơn `threshold_count = 5`** (tức từ lệnh thứ `6` trở đi trong 10 phút — `DEC-TRF-009`, `04` §4.7.1). Các yêu cầu phát lại (`isReplay = true`) bị loại trừ. | Gắn cờ `fraud_flag (status = 'OPEN')` và tiếp tục xử lý giao dịch. |
 | `UNUSUAL_PATTERN` | Quy tắc mở rộng (`Should` trong `FR-047`). | Giữ ở trạng thái tắt mặc định (`disabled`) trong phạm vi MVP. |
 
-DEC-AUDIT-001 sửa mặc định tài liệu; seed/runtime V21 hiện có và báo cáo kiểm chứng cũ dùng ngưỡng 10 triệu. Bổ sung rule version/migration tiến và retest trước nghiệm thu 50 triệu, giữ nguyên V21 và lịch sử cờ. Step-up vẫn độc lập ở 10 triệu/lệnh hoặc tổng dự kiến ngày >20 triệu. Kiểm evaluator ba biên quanh 50 triệu; E2E tại 50 triệu cần hạn mức được duyệt và đủ số dư, còn trên trần 50 triệu phải bị Limit từ chối.
+V27 cập nhật seed V21 chưa bị sửa sang ngưỡng 50 triệu; giữ rule quản lý và lịch sử cờ. Ngưỡng và giao dịch có hạn mức được duyệt đã được kiểm tại [VP-16](../../../../integration-e2e-audit/evidence/VP-16/2026-12-04-221521-1dd27fa/run.md). Step-up độc lập ở 10 triệu/lệnh hoặc tổng dự kiến ngày >20 triệu.
 
 ---
 
 ## 4. Mô hình Dữ liệu, Ranh giới Giao dịch `T2` và Chính sách Cô lập Lỗi
 
-### 4.1. Cấu trúc Bảng theo `04. Database design & analysis.md` §4.7.1–§4.7.2 (Migration `V10`)
+### 4.1. Cấu trúc Bảng theo canonical migrations (`V15`, seed/config `V21`, policy update `V27`)
 
 - **`banking.fraud_rule_config`:**
   - Khóa chính tổ hợp `(rule_code, version)` (`FraudRuleConfigId`), `rule_type IN ('LARGE_VALUE','HIGH_FREQUENCY','UNUSUAL_PATTERN')`, `threshold_amount`, `threshold_count`, `window_seconds`, `severity IN ('LOW','MEDIUM','HIGH','CRITICAL')`, `enabled`, `effective_from`, `effective_to`, `created_by`, `approved_by`, `created_at`.
 - **`banking.fraud_flag`:**
-  - Khóa chính `flag_id BIGINT IDENTITY`, `transfer_id`, khóa ngoại tổ hợp `(rule_code, rule_version)`, `severity`, `status IN ('OPEN','UNDER_REVIEW','ALLOWED','BLOCKED','CLOSED')`, `matched_value JSONB NOT NULL`, `reviewed_by`, `reviewed_at`, `decision IN ('ALLOW','BLOCK','ESCALATE','CLOSE')`, `notes VARCHAR(500)`, `correlation_id`, `created_at`.
+  - Khóa chính `flag_id BIGINT IDENTITY`, `transfer_id`, khóa ngoại tổ hợp `(rule_code, rule_version)`, `severity`, `status IN ('OPEN','UNDER_REVIEW','ALLOWED','BLOCKED','CLOSED')`, `matched_value JSONB` (cho phép NULL theo schema), `reviewed_by`, `reviewed_at`, `decision IN ('ALLOW','BLOCK','ESCALATE','CLOSE')`, `notes VARCHAR(500)`, `correlation_id`, `created_at`.
   - Ràng buộc duy nhất: `UNIQUE (transfer_id, rule_code, rule_version)`.
 
 ### 4.2. Thực thi trong `T2`, Savepoint Fail-Open và Kiểm toán `C2` (`DEC-TRF-007`)
 
 1. Bước đánh giá gian lận chạy đồng bộ trong `T2` sau khi đã giữ `Customer Guard`, khóa dòng `transfer`, khóa hai tài khoản (`account_id ASC`) và khóa `limit_usage`, nhưng trước bước ghi nợ/ghi có tài khoản.
-2. **Cô lập lỗi `Fail-Open` (`NFR-008`, `design/02` §5.6):** Bước đánh giá bổ trợ được bọc trong **JDBC Savepoint (`PROPAGATION_NESTED`)** với ngân sách mục tiêu `1000 ms`. Nếu engine gặp lỗi kỹ thuật, rollback về Savepoint để giữ cho giao dịch `T2` không bị đánh dấu aborted, ghi sự kiện vận hành `FRAUD_ENGINE_ERROR` (`C4`) và tiếp tục xử lý giao dịch hợp lệ.
+2. **Cô lập lỗi có điều kiện:** JDBC savepoint khôi phục các lỗi thuộc diện phục hồi, phát log/metric `FRAUD_ENGINE_ERROR` và trả `ENGINE_ERROR`. Lỗi constraint, contention, cancellation, connection, cấu hình chồng lấn hoặc transaction rollback-only không mặc định bị bỏ qua; xem [thiết kế Fraud §8](../../../../docs-common/design/03.%20fraud-detection-rules.md).
 3. **Ghi kiểm toán `C2` cuối giao dịch `T2` (`DEC-TRF-007`):** Đối với các cờ `fraud_flag` hợp lệ được giữ lại sau savepoint, sau khi toàn bộ thay đổi nghiệp vụ của `T2` đã `flush`, `transfer` gọi `AuditModuleApi.recordInTransaction` (`MANDATORY`) tuần tự cho từng sự kiện `FRAUD_FLAG_CREATED` (`C2`) theo `flag_id ASC` trước khi ghi sự kiện `TRANSFER_COMPLETED`/`FAILED` (`C1`). Lỗi ghi audit `C2` bắt buộc fail-closed (rollback toàn bộ `T2`).
 
 ---
@@ -87,3 +90,16 @@ DEC-AUDIT-001 sửa mặc định tài liệu; seed/runtime V21 hiện có và b
 |---|---|---|
 | `v0.1`–`v0.4` | 11–14/11/2026 | Khởi tạo đặc tả rule engine, review workflow và đối chiếu schema `04` §4.7 / OpenAPI. |
 | `v1.0` | 18/11/2026 | Chuẩn hóa văn phong tiếng Việt, đồng bộ ngưỡng `HIGH_FREQUENCY` (`> 5` lệnh trong `600s` theo `DEC-TRF-009`), thứ tự ghi audit `C2` (`DEC-TRF-007`) và chuỗi migration `V10` (`DEC-COM-001`). |
+
+
+## Lựa chọn kỹ thuật và phép kiểm liên quan
+
+
+| Thành phần / Phương thức | Bản chất thao tác | Công nghệ áp dụng | Lý do kỹ thuật | Bài kiểm thử |
+|---|---|---|---|---|
+| `insertRuleConfig`, `findActiveRuleConfigs` (`FraudRuleConfigJpaRepository`) | CRUD cấu hình quy tắc | **Spring Data JPA + MapStruct** | Bảng `fraud_rule_config` dùng composite PK `@IdClass(FraudRuleConfigId.class)` và triển khai `Persistable<FraudRuleConfigId>` kết hợp `saveAndFlush` để giữ ngữ nghĩa `INSERT` nghiêm ngặt; truy vấn `findActiveRules` sắp xếp theo `ruleCode ASC, version DESC`. | `FraudJpaRepositoryIT`, `FraudMapperTest` |
+| `insertFlag`, `findFlagById`, `findFlagsByTransferId` (`FraudFlagJpaRepository`) | CRUD cờ gian lận thông thường | **Spring Data JPA + MapStruct** | Sau khi kiểm tra allowlist qua `FraudMatchedValueValidator.validate`, lưu `FraudFlagEntity` với `@JdbcTypeCode(SqlTypes.JSON)` cho cột `matched_value`. | `FraudFlagIT`, `FraudJpaRepositoryIT` |
+| `findFlagForUpdateNowait`, `updateReview` (`FraudJdbcRepository`) | Kiểm soát đồng thời đặc thù PostgreSQL | **Native SQL / `JdbcTemplate`** | Thực thi `SELECT ... FOR UPDATE NOWAIT` và `UPDATE ... WHERE flag_id = ? AND status IN ('OPEN', 'UNDER_REVIEW')` để đảm bảo đúng 1 người duyệt thắng cuộc mà không cần thêm cột `version` ngoài thiết kế `04` §4.7.2. | `FraudFlagIT` |
+| `FraudPersistencePort` & `FraudReviewService` | Đảo ngược phụ thuộc (`Dependency Inversion`) | **Hexagonal Outbound Port** | `FraudReviewService` (`application`) chỉ phụ thuộc vào `FraudPersistencePort` (`application.port`), được kiểm tra tự động bởi `ModuleBoundaryArchTest`. | `FraudFlagIT`, `ModuleBoundaryArchTest` |
+
+---

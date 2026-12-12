@@ -5,7 +5,7 @@
 > **Phiên bản:** 1.0
 > **Ngày cập nhật:** 18/11/2026
 > **Trạng thái:** Đã kiểm chứng thành phần (`Component Verified` — 45 tests Fraud + ArchUnit PASS trên PostgreSQL 16 Testcontainers)
-> **Đặc tả công việc:** [BE-FRD-01-rules-and-review.md](BE-FRD-01-rules-and-review.md)
+> **Đặc tả công việc:** [BE-FRD-01-rules-and-review.md](../BE-FRD-01-rules-and-review.md)
 
 ---
 
@@ -43,16 +43,7 @@ Từ thư mục `digitalbanking-backend/` (yêu cầu Java 21 và Docker cho Tes
 
 ---
 
-## 3. Phân tích Thiết kế Persistence & Chuẩn hóa Kiến trúc (`BE-ARCH-00` §3, §4, §6)
-
-| Thành phần / Phương thức | Bản chất thao tác | Công nghệ áp dụng | Lý do kỹ thuật | Bài kiểm thử |
-|---|---|---|---|---|
-| `insertRuleConfig`, `findActiveRuleConfigs` (`FraudRuleConfigJpaRepository`) | CRUD cấu hình quy tắc | **Spring Data JPA + MapStruct** | Bảng `fraud_rule_config` dùng composite PK `@IdClass(FraudRuleConfigId.class)` và triển khai `Persistable<FraudRuleConfigId>` kết hợp `saveAndFlush` để giữ ngữ nghĩa `INSERT` nghiêm ngặt; truy vấn `findActiveRules` sắp xếp theo `ruleCode ASC, version DESC`. | `FraudJpaRepositoryIT`, `FraudMapperTest` |
-| `insertFlag`, `findFlagById`, `findFlagsByTransferId` (`FraudFlagJpaRepository`) | CRUD cờ gian lận thông thường | **Spring Data JPA + MapStruct** | Sau khi kiểm tra allowlist qua `FraudMatchedValueValidator.validate`, lưu `FraudFlagEntity` với `@JdbcTypeCode(SqlTypes.JSON)` cho cột `matched_value`. | `FraudFlagIT`, `FraudJpaRepositoryIT` |
-| `findFlagForUpdateNowait`, `updateReview` (`FraudJdbcRepository`) | Kiểm soát đồng thời đặc thù PostgreSQL | **Native SQL / `JdbcTemplate`** | Thực thi `SELECT ... FOR UPDATE NOWAIT` và `UPDATE ... WHERE flag_id = ? AND status IN ('OPEN', 'UNDER_REVIEW')` để đảm bảo đúng 1 người duyệt thắng cuộc mà không cần thêm cột `version` ngoài thiết kế `04` §4.7.2. | `FraudFlagIT` |
-| `FraudPersistencePort` & `FraudReviewService` | Đảo ngược phụ thuộc (`Dependency Inversion`) | **Hexagonal Outbound Port** | `FraudReviewService` (`application`) chỉ phụ thuộc vào `FraudPersistencePort` (`application.port`), được kiểm tra tự động bởi `ModuleBoundaryArchTest`. | `FraudFlagIT`, `ModuleBoundaryArchTest` |
-
----
+Chi tiết lựa chọn lưu trữ và ánh xạ tới bài kiểm thử nằm trong [task triển khai](../BE-FRD-01-rules-and-review.md).
 
 ## 4. Change Log
 
