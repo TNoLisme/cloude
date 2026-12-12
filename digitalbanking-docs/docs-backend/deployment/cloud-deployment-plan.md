@@ -54,10 +54,9 @@ PostgreSQL
   -> private Amazon S3 bucket
 
 GitHub Actions
-  -> GitHub OIDC
-  -> AWS IAM deploy role
+  -> AWS credentials trong GitHub secrets
   -> Amazon ECR immutable image
-  -> AWS Systems Manager deployment
+  -> optional SSH EC2 deployment (strict known-hosts)
 
 AWS CloudWatch
   -> EC2/RDS logs, metrics and alarms
@@ -135,9 +134,9 @@ Estimated duration is intentionally not fixed before provider/account access is 
 - Frontend asset và SPA deep-link hoạt động.
 - `/api/v1` proxy tới Backend.
 - Artifact có FE SHA, BE SHA và image/JAR digest.
-- Flyway chạy sạch tới migration hiện tại `V26` trên PostgreSQL 16.
+- Flyway chạy sạch tới migration hiện tại `V40` trên PostgreSQL 16.
 - Frontend source/toolchain đã có; `pnpm check` pass trên commit release.
-- Backend/cloud CI còn thiếu phải ghi `Not implemented` hoặc hoàn thiện trước release.
+- CI backend + Docker build và CD ECR/SSH đã có. Chưa có CD→CI dependency/automatic health-backup-rollback gate; ghi kết quả release tương ứng, không báo thiếu toàn pipeline.
 - PostgreSQL không public Internet.
 - Secret không xuất hiện trong Git, image, log hoặc evidence.
 - Login, account, transfer, step-up, history, fraud và audit chạy đúng phạm vi release.

@@ -33,7 +33,7 @@
 
 CloudWatch is selected over a self-managed Prometheus baseline because AWS already owns EC2/RDS signals and D5 can combine CloudWatch metrics, Actuator metrics and k6 JSON output.
 
-- CloudWatch Logs: Nginx, Spring Boot and deployment logs.
+- Mục tiêu CloudWatch Logs cho ingress, Spring Boot và deploy; workflow chưa provision log agent/group/alarms. Nginx logs chỉ khi có Nginx. CloudWatch metrics artifacts trong README không chứng minh toàn bộ log/alert pipeline đã cấu hình.
 - CloudWatch metrics: EC2 CPU/network/disk and RDS health/connections/storage.
 - Actuator/Micrometer: application and DB pool metrics.
 - k6 JSON output: request count, p95, p99, error rate and thresholds.

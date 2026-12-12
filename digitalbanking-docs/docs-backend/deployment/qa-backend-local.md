@@ -2,7 +2,7 @@
 
 ## Advisory QA ngày 07/12/2026 — môi trường hiện hành
 
-Theo user duyệt, dùng chính project `advisory-shadow-qa`: BE18083, PostgreSQL15434, SMS18084; DB mới `advisory_scenarios_qa_20261207`. DB cũ `digital_banking` và volume giữ nguyên. FE API mode **http://localhost:5173**, mock tắt, scenarios bật, proxy18083; origin này đã có trong allowlist nên không cần sửa CORS.
+Theo user duyệt, dùng chính project `advisory-shadow-qa`: BE18083, PostgreSQL15434, SMS18084; DB mới `advisory_scenarios_qa_20261207`. DB cũ `digital_banking` và volume giữ nguyên. FE API mode **http://localhost:5173**, mock tắt, scenarios bật, proxy18083; Vite proxy dùng same-origin nên không có preflight CORS trực tiếp. Origin allowlist một mình không đủ cho cross-origin scenarios-v4 vì SecurityFilterChainConfig hiện thiếu allowed header X-Advisory-Capability.
 
 Thêm fixture tùy chọn `APP_QA_ADVISORY_THIRD_CUSTOMER=true`: `qa-forward`, phone0900000013, account000000000015, customer riêng với sender/receiver. Demo accounts0012/0013/0014 vẫn cùng qa-receiver, không được dùng như ba đối tác. Seed lặp không rotate password.
 
@@ -55,7 +55,7 @@ Swagger UI local đọc OpenAPI v1 đóng gói từ YAML chuẩn của repo, qua
 
 Gửi `POST /auth/login` với `username`, mật khẩu QA và `deviceFingerprint`. Lấy mã mới nhất cho số tương ứng từ `GET http://127.0.0.1:18081/messages?destination=<phone>` với header `X-QA-SMS-Token`. Gửi `challengeId` và `otp` tới `POST /auth/otp/verify`. Khi ghi bằng cookie, gửi CSRF token mới nhất và dùng `Idempotency-Key` ở Transfer/Approval.
 
-Mailbox giữ tối đa 100 tin trong bộ nhớ tiến trình. Mật khẩu fixture được đặt lần đầu khi seed. Lần khởi động lại dùng lại fixture và dữ liệu giao dịch đã có. QA bật recovery và job gửi kết quả chuyển tiền. Baseline `audit-E2E@bdee2c9` dùng OpenAPI **1.2.0** trên `/api/v1` và Flyway **V1–V26**; phần bàn giao ngày 20/11 bên dưới giữ đúng revision lịch sử.
+Mailbox giữ tối đa 100 tin trong bộ nhớ tiến trình. Mật khẩu fixture được đặt lần đầu khi seed. Lần khởi động lại dùng lại fixture và dữ liệu giao dịch đã có. QA bật recovery và job gửi kết quả chuyển tiền. Snapshot `audit-E2E@bdee2c9` dùng OpenAPI **1.2.0** trên `/api/v1` và Flyway **V1–V26**; phần bàn giao ngày 20/11 bên dưới giữ đúng revision lịch sử.
 
 Lượt VP-01 ngày 03/12/2026 có [script tái lập riêng](<../../integration-e2e-audit/vu phuong/qa/README.md>) và [bằng chứng kiểm chứng](<../../integration-e2e-audit/evidence/VP-01/2026-12-03-184921-bdee2c9/run.md>): project `banking-qa-vp01`, BE18180/DB15532/SMS18181/FE5181, allowlist origin chính xác. Seed Limit 20M/50M là fixture hiện có, không phải default sản phẩm 5M/20M hoặc approval/audit đã chạy. Không dùng kết quả HTTP local này để đóng HTTPS/D5/recovery restart.
 

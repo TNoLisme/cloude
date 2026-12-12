@@ -33,10 +33,10 @@ Không đưa secret vào source, image, command line, log, screenshot hoặc evi
 
 ## 3. Proposed model
 
-- AWS Secrets Manager là baseline runtime secret store.
-- GitHub Actions dùng GitHub OIDC để assume AWS IAM role; không lưu AWS access key dài hạn.
-- EC2 Instance Profile đọc secrets theo ARN/prefix tối thiểu.
-- Secrets Manager quản lý DB passwords, AES/HMAC keys và backup encryption identity reference.
+- Ứng dụng hiện nhận DB/crypto/advisory secret qua environment/property; repo không có Secrets Manager fetch/ARN binding.
+- GitHub Actions hiện dùng AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY từ GitHub secrets, chưa OIDC.
+- Identity pull ECR trên EC2 và runtime secret provisioning do host quản lý; repo không định nghĩa đủ IAM profile/policy để khẳng định cách cấp quyền.
+- Secrets Manager/SSM trong bảng candidates là phương án thiết kế có thể áp dụng sau, không mô tả wiring đã có.
 - AWS CloudTrail ghi access/configuration event.
 - Secret tách theo environment.
 - Key ID ghi config/evidence; key value không ghi.

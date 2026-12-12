@@ -9,7 +9,7 @@
 
 ## 1. Mục tiêu thực thi
 
-Dựng Option A — Single VPS Self-managed cho Digital Banking MVP trên một máy Cloud/VPS có thể truy cập qua HTTPS, dùng dữ liệu synthetic và chạy được Backend, Frontend, PostgreSQL 16, Nginx, migration, backup/restore và smoke test.
+Đây là kế hoạch fallback Option A — Single VPS Self-managed, không mô tả topology AWS CD hiện hành. Khi thực hiện fallback, dựng cho Digital Banking MVP trên một máy Cloud/VPS có thể truy cập qua HTTPS, dùng dữ liệu synthetic và chạy được Backend, Frontend, PostgreSQL 16, Nginx, migration, backup/restore và smoke test.
 
 Ưu tiên triển khai:
 
@@ -187,7 +187,7 @@ Ghi:
 - FE commit SHA.
 - BE commit SHA.
 - OpenAPI version/hash.
-- Migration version hiện tại: `V26`.
+- Migration version hiện tại: `V40`.
 - Node version: `22.14.0`.
 - pnpm version: `10.34.9`.
 - Java version: `21`.
@@ -323,7 +323,7 @@ Quy tắc:
 - Nginx proxy tới `127.0.0.1:18080`.
 - Flyway tự chạy khi Backend start bằng `banking_migrator`.
 - Runtime dùng `banking_app`.
-- Migration phải đạt `V26`.
+- Migration phải đạt `V40`.
 
 Kiểm tra trước khi start:
 
@@ -372,7 +372,7 @@ docker compose exec -T postgres psql \
   -c "select version, success from banking.flyway_schema_history order by installed_rank desc limit 3;"
 ```
 
-Kỳ vọng migration cuối là `V26`, `success = t`.
+Kỳ vọng migration cuối là `V40`, `success = t`.
 
 Kiểm tra role:
 
@@ -489,7 +489,7 @@ sha256sum "$BACKUP_FILE.age" > "$BACKUP_FILE.age.sha256"
 - Không giữ backup duy nhất trên VM.
 - Ghi timestamp/checksum/key ID.
 - Restore vào DB cô lập.
-- Chạy Flyway validation tới `V26`.
+- Chạy Flyway validation tới `V40`.
 - Kiểm balance, ledger, audit chain và recipient quota.
 - Ghi thời gian restore.
 
@@ -521,7 +521,7 @@ Evidence phải ghi:
 - FE SHA.
 - BE SHA.
 - OpenAPI version/hash.
-- Migration `V26`.
+- Migration `V40`.
 - Image digest.
 - Tool versions.
 - Commands/exit code.
@@ -536,7 +536,7 @@ Evidence phải ghi:
 | VM không đủ RAM/disk | Dừng deploy, tăng plan hoặc đổi provider |
 | Backend `DOWN` | Kiểm secrets/DB/log; không mở public DB |
 | Migration fail | Dừng traffic; không sửa migration đã chạy |
-| Flyway không tới V26 | `NO-GO`; kiểm database chain/role |
+| Flyway không tới V40 | `NO-GO`; kiểm database chain/role |
 | Nginx `502` | Kiểm Backend loopback/health/proxy path |
 | TLS fail | Không disable HTTPS; kiểm DNS/ACME/certificate |
 | Backup fail | `NO-GO`; không coi backup là evidence |
@@ -550,7 +550,7 @@ Evidence phải ghi:
 - Frontend load và deep-link hoạt động.
 - Backend health `UP`.
 - PostgreSQL không public.
-- Flyway V26 pass.
+- Flyway V40 pass.
 - Role `banking_app`/`banking_migrator` pass.
 - Nginx proxy `/api/v1` pass.
 - Login/account/history smoke pass.

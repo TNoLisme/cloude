@@ -27,7 +27,7 @@
 | 01 | [[digitalbanking-docs/docs-common/01. Introduction.md]] | Bối cảnh, mục tiêu, phạm vi, stakeholder, glossary, quy ước ID | Nền tảng dự án | Hoàn thành — v1.0 |
 | 02 | [[digitalbanking-docs/docs-common/02. BRD.md]] | Business requirements, quy trình nghiệp vụ, business rules, tham số chuẩn | Nguồn yêu cầu nghiệp vụ | Hoàn thành — v1.0 |
 | 03 | [[digitalbanking-docs/docs-common/03. SRS.md]] | Functional/non-functional requirements, use case, acceptance criteria | Nguồn hành vi hệ thống | Hoàn thành — v1.0 |
-| 04 | [[digitalbanking-docs/docs-common/04. Database design & analysis.md]] | ERD, schema 16 bảng, ràng buộc, indexing, phân quyền và vòng đời dữ liệu | Nguồn mô hình dữ liệu | Hoàn thành — v1.0 |
+| 04 | [[digitalbanking-docs/docs-common/04. Database design & analysis.md]] | ERD lõi và schema vật lý hiện hành 37 bảng/5 view sau V1–V40, ràng buộc, indexing, phân quyền và vòng đời dữ liệu | Nguồn mô hình dữ liệu | Hoàn thành — v1.0 |
 | 05 | [[digitalbanking-docs/docs-common/05. Technical stack.md]] | Lựa chọn công nghệ, phiên bản baseline, cấu hình bảo mật và rủi ro | Nguồn công nghệ | Hoàn thành — v1.0 |
 | 06 | [[digitalbanking-docs/docs-common/06. System architecture.md]] | Sơ đồ C4, luồng runtime `T0–T3`, topology triển khai, ADR | Nguồn kiến trúc | Hoàn thành — v1.0 |
 | 07 | [[digitalbanking-docs/docs-common/07. API contracts.md]] | Ngữ nghĩa REST API, danh mục mã lỗi RFC 9457, idempotency, step-up | Nguồn hợp đồng API | Hoàn thành — v1.0 |

@@ -65,9 +65,9 @@ Hoàn thiện `common` không tự chứng minh toàn hệ thống đạt các N
 | Nhóm | Đã triển khai | Verification / giới hạn |
 |---|---|---|
 | Cấu hình/thời gian | AppProperties, TimeConfig, CryptoConfig và profiles | [01](report/BE-COM-IMP-01-verification.md)/[04](report/BE-COM-IMP-04-verification.md)/[08](report/BE-COM-IMP-08-verification.md); field nghiệp vụ không tự enforce |
-| Error/context | Catalog 46, Problem/writer/advice/SQLSTATE; filter/holder/MDC/completion | [02](report/BE-COM-IMP-02-verification.md)/[03](report/BE-COM-IMP-03-verification.md)/[06](report/BE-COM-IMP-06-verification.md); [07](report/BE-COM-IMP-07-verification.md) PG probe thật, chưa money/audit atomicity |
+| Error/context | Catalog 48, Problem/writer/advice/SQLSTATE; filter/holder/MDC/completion | [02](report/BE-COM-IMP-02-verification.md)/[03](report/BE-COM-IMP-03-verification.md)/[06](report/BE-COM-IMP-06-verification.md); [07](report/BE-COM-IMP-07-verification.md) PG probe thật, chưa money/audit atomicity |
 | Crypto/JCS/masking | AES/HMAC/SHA/constant-time/RFC8785/PII helpers | [04](report/BE-COM-IMP-04-verification.md): primitive/caller fixtures, không consumer persistence/rotation |
-| Security | SPI identity, CSRF/CORS/headers/body limit/token buckets | [05](report/BE-COM-IMP-05-verification.md): common wiring đã có, task vẫn Blocked thiếu identity thật |
+| Security | SPI identity, CSRF/CORS/headers/body limit/token buckets | [05](report/BE-COM-IMP-05-verification.md): common wiring và IdentitySessionAuthenticator thật đã có; report05 giữ kết quả tại revision gốc |
 | Observability/health | SafeJsonLogEncoder, HttpRequestLog, HTTP timer/histogram, HealthController | [06](report/BE-COM-IMP-06-verification.md): Done common/local, không business audit/metrics |
 | Quality/readiness | Real PostgreSQL errors, 5 ArchUnit rules; packaged demo JAR | [07](report/BE-COM-IMP-07-verification.md)/[08](report/BE-COM-IMP-08-verification.md): phần độc lập đạt; consumer/Cloud/RC chưa đạt, release NO-GO |
 
@@ -188,7 +188,7 @@ Các class config đã có ngoài accessor:
 | SafeJsonLogEncoder | Public Logback encoder qua logback-spring.xml; allowlist toàn logger, không arbitrary message/stack (§6.2) |
 | HealthController | Public operational controller dùng Actuator/availability/Clock, safe HealthResponse (§4.6) |
 
-Profiles: application.yml nền; local/test dùng fixtures phát triển. application-demo.yml đặt Secure=true và CORS explicit không fallback localhost, log environment mặc định demo; cần external DB/AES/HMAC secrets. Không ghép local/test vào demo hoặc dùng Compose local làm Cloud config. [Runbook](../../deployment/common-readiness.md) ghi start/restart/rollback và NO-GO; actual Set-Cookie còn thiếu identity.
+Profiles: application.yml nền; local/test dùng fixtures phát triển. application-demo.yml đặt Secure=true và CORS explicit không fallback localhost, log environment mặc định demo; cần external DB/AES/HMAC secrets. Không ghép local/test vào demo hoặc dùng Compose local làm Cloud config. [Runbook](../../deployment/common-readiness.md) ghi start/restart/rollback và NO-GO; actual Set-Cookie do Identity session/OTP services phát; các report profile cũ không thay kiểm chứng cookie ở đúng môi trường.
 
 APP_PII_AES_KEY_BASE64 → `app.crypto.aes-key-base64`, APP_HMAC_KEY_BASE64 → `app.crypto.hmac-key-base64`: Base64 decode đúng 32 byte, tách khóa AES/HMAC; thiếu/sai phải fail-fast, thông báo không chứa key. Rotation bị ràng buộc OI-COM-05.
 
@@ -278,7 +278,7 @@ Chữ ký dưới đây phản ánh implementation BE-COM-IMP-02; nguồn hành 
 
 ```java
 public enum ErrorCode {
-    // 46 mã public theo §4.3; không chứa internal codes hoặc alias.
+    // 48 mã public theo §4.3; không chứa internal codes hoặc alias.
     public int httpStatus();
     public boolean retryable();
     public URI type();
@@ -322,16 +322,19 @@ Không triển khai ApiResponse/success wrapper (OI-COM-01). `ProblemResponse` f
 
 Advice map MVC validation/JSON/media/method/route và 401/403, giữ Allow cho 405. HandlerMethodValidationException/ConstraintViolationException ở return-value thành INTERNAL_ERROR; input validation dùng errors với field an toàn và thông điệp cố định, không echo annotation/rejected value. Lỗi đã được owner bọc BankingBusinessException được giữ trước generic SQLSTATE, kể cả bọc trong DataAccessException. Mọi handler không query owner, ghi audit hoặc đổi trạng thái transfer.
 
-Filter, AuthenticationEntryPoint và AccessDeniedHandler gọi writer vì lỗi trước MVC không tự vào advice. Writer không ghi lại response đã committed, dùng application/problem+json, X-Correlation-ID, WWW-Authenticate cho 401. Retry-After fallback 2 giây cho in-progress/rate-limit/service-unavailable đã được chốt cho error layer theo ủy quyền owner ngày 12/11/2026 ([report DEC-02](report/BE-COM-IMP-02-verification.md#51-quyết-định-đã-chốt-theo-ủy-quyền-owner)); khoảng 1–5s trong design/02 §7.10 vẫn mang nhãn đề xuất tại nguồn. IMP-05 token bucket đã truyền thời gian chờ token thực qua overload write(response, problem, retryAfterSeconds); fallback 2s không chứng minh enforcement owner đã tích hợp. Security wiring/body-limit đã có trong IMP-05; identity/cookie integration còn Blocked; IMP-07 đã kiểm PostgreSQL error pipeline/probe rollback thật; business retry/idempotency/audit atomicity còn Blocked thiếu consumer.
+Filter, AuthenticationEntryPoint và AccessDeniedHandler gọi writer vì lỗi trước MVC không tự vào advice. Writer không ghi lại response đã committed, dùng application/problem+json, X-Correlation-ID, WWW-Authenticate cho 401. Retry-After fallback 2 giây cho in-progress/rate-limit/service-unavailable đã được chốt cho error layer theo ủy quyền owner ngày 12/11/2026 ([report DEC-02](report/BE-COM-IMP-02-verification.md#51-quyết-định-đã-chốt-theo-ủy-quyền-owner)); khoảng 1–5s trong design/02 §7.10 vẫn mang nhãn đề xuất tại nguồn. IMP-05 token bucket đã truyền thời gian chờ token thực qua overload write(response, problem, retryAfterSeconds); fallback 2s không chứng minh enforcement owner đã tích hợp. Security wiring/body-limit đã có trong IMP-05; identity/cookie integration đã có qua IdentitySessionAuthenticator và session/OTP services; IMP-07 đã kiểm PostgreSQL error pipeline/probe rollback thật; consumer Transfer/Limit/Ledger/Audit đã ghép; atomicity cần test provider thật theo từng revision.
 
-### 2.5. HTTP security đã triển khai, identity còn thiếu
+<a id="25-http-security-đã-triển-khai-identity-còn-thiếu"></a>
+
+### 2.5. HTTP security và Identity đã ghép
 
 Chữ ký SPI/limiter hiện có (rút gọn):
 
 ```java
 public interface SessionAuthenticator {
     Optional<Session> authenticate(String opaqueToken);
-    record Session(String userId, String customerId, Set<String> authorities, String csrfTokenHash) {}
+    record Session(String userId, String customerId, Set<String> authorities, String csrfTokenHash,
+                   String sessionId, Instant authenticatedAt) {}
 }
 public final class RequestRateLimiter {
     public synchronized long acquire(String group, String subject, int limit, Duration duration);
@@ -340,11 +343,11 @@ public final class RequestRateLimiter {
 
 Session record kiểm user/customer ID là chuỗi số dương tối đa 19 chữ số, customerId có thể null cho staff; authorities copy bất biến, CSRF hash 64 lowercase hex, toString redact. Identity phải kiểm active user/session, expiry/revoke và permission/customer trước khi trả snapshot; đây không phải DTO/auth response. Không có adapter thì credential không được chấp nhận; các public routes không vì thế trở thành login đã implement.
 
-`SessionAuthenticator` là điểm nối common để owner identity triển khai, chưa có adapter production. Snapshot nội bộ gồm `userId`, `customerId`, authorities (permission + `ROLE_*`) và SHA-256 CSRF hash, không raw token. Chain reject duplicate/mixed credentials, không fallback Bearer lỗi sang cookie; cookie inactive chỉ được bỏ qua trên POST auth public để cho phép đăng nhập lại. Valid cookie mutation vẫn yêu cầu CSRF. Method security và permission URL gates không thay ownership/maker-checker ở owner.
+`SessionAuthenticator` là SPI common, được `IdentitySessionAuthenticator` của Identity hiện thực trong runtime. Snapshot nội bộ gồm `userId`, `customerId`, authorities (permission + `ROLE_*`) và SHA-256 CSRF hash, không raw token. Chain reject duplicate/mixed credentials, không fallback Bearer lỗi sang cookie; cookie inactive chỉ được bỏ qua trên POST auth public để cho phép đăng nhập lại. Valid cookie mutation vẫn yêu cầu CSRF. Method security và permission URL gates không thay ownership/maker-checker ở owner.
 
-Header filter đặt trước correlation; CORS chạy một lần bên trong Spring Security và mọi rejection dùng Problem. Body limit 65536 bytes (Đề xuất) kiểm declared/streamed/chunked; buffer đọc tối đa limit+1, chưa hỗ trợ Servlet nonblocking ReadListener. Token buckets có burst bằng quota, refill liên tục, đồng bộ theo Clock UTC; global user/IP, login peer IP, OTP/step-up user, transfer customer, audit export user. Retry-After tính ceil đến token kế tiếp; map bounded 10000 bucket, hết dung lượng trả 503. State chỉ trong một process, không tổng hợp qua replicas. Identity phải gọi limiter cho username chuẩn hóa (10/min theo 07) và quota OTP/challenge trước xác thực; phần này còn Blocked. Sau resolver reject, HTTP post-auth limiter chưa chạy; bảo vệ lookup token cần identity/edge bổ sung. Không trust X-Forwarded-For.
+Header filter đặt trước correlation; CORS chạy một lần bên trong Spring Security và mọi rejection dùng Problem. Body limit 65536 bytes (Đề xuất) kiểm declared/streamed/chunked; buffer đọc tối đa limit+1, chưa hỗ trợ Servlet nonblocking ReadListener. Token buckets có burst bằng quota, refill liên tục, đồng bộ theo Clock UTC; global user/IP, login peer IP, OTP/step-up user, transfer customer, audit export user. Retry-After tính ceil đến token kế tiếp; map bounded 10000 bucket, hết dung lượng trả 503. State chỉ trong một process, không tổng hợp qua replicas. PasswordLoginService đã gọi limiter cho username chuẩn hóa (10/min theo 07); OTP/challenge có kiểm soát attempt/resend riêng trong Identity. Các limiter process-local không chứng minh quota tổng qua nhiều replica. Sau resolver reject, HTTP post-auth limiter chưa chạy; bảo vệ lookup token cần identity/edge bổ sung. Không trust X-Forwarded-For.
 
-Cấu hình `app.security.http.*`, rate-limit env và contract/case đầy đủ tại [handoff backend](../../../../digitalbanking-backend/README.md#http-security-and-identity-integration), [verification](report/BE-COM-IMP-05-verification.md). Set-Cookie/CSRF persistence chưa có code identity; không tự thêm schema session. Header HSTS chỉ khi request thực secure; TLS/full SPA CSP/proxy cần 08. Không đánh dấu Done cho task 05 chỉ vì harness/build pass.
+Cấu hình `app.security.http.*`, rate-limit env và contract/case đầy đủ tại [handoff backend](../../../../digitalbanking-backend/README.md#http-security-and-identity-integration), [verification](report/BE-COM-IMP-05-verification.md). Set-Cookie/CSRF persistence đã có ở Identity và session.csrf_token_hash(V2); không thêm schema session song song. Header HSTS chỉ khi request thực secure; TLS/full SPA CSP/proxy cần 08. Không đánh dấu Done cho task 05 chỉ vì harness/build pass.
 
 ## 3. Chi tiết Bảng Dữ liệu & SQL/Locking
 
@@ -693,7 +696,7 @@ BE-COM-IMP-08 bổ sung profile demo (Secure cookie config, CORS explicit), test
 | COM-CRY-01..03/JCS-01/PII-01 | CryptoPrimitivesTest/CryptoConfigTest/JcsCanonicalizerTest/PiiMaskingUtilsTest | Ciphertext/blind index persistence, rotation, role-aware name policy chưa kiểm |
 | COM-CRY-04/JCS-02 | Primitive/caller fixtures hash/JCS | Actual challenge binding/normalized transfer payload/persisted audit chain chưa có |
 | COM-PII-02/03/SEC-01 | Safe errors, HTTP/log synthetic leak tests, packaged safe startup | Audit allowlist/storage/notification/ownership và full D4 scan còn thiếu |
-| COM-HTTP-01/02/03 | ErrorContractTest/ErrorHttpTest/HttpSecurity tests: 46 code, headers/schema/CSRF/RBAC wiring | Login/expiry/revoke/session-CSRF thật, resource ownership/maker-checker, replay/step-up consumers |
+| COM-HTTP-01/02/03 | ErrorContractTest/ErrorHttpTest/HttpSecurity tests: 48 code, headers/schema/CSRF/RBAC wiring | Login/expiry/revoke/session-CSRF thật, resource ownership/maker-checker, replay/step-up consumers |
 | COM-DB-01/02/03 | PostgreSqlErrorPipelineIntegrationTest: 55P03/40P01/40001/57014/23505/23514/08003 thật, probe rollback/no HTTP retry/context priority | Không actual idempotency/ledger constraints, owner retry/backoff/alerts hoặc financial invariants |
 | COM-DB-04 | Closed connection thật và probe audit-error classification | C1/C2 cùng TX tiền, C3 fallback/denial, commit uncertain/reconciliation chưa Verified |
 | COM-OBS-01 | JSON log/metric export/UP-DOWN health/protected endpoints common-local | Business signals/data flow, operator identity thật và Cloud chưa có |

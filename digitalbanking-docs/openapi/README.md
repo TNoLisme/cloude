@@ -2,9 +2,9 @@
 
 > **Dự án:** Digital Banking MVP
 > **Tệp:** `digital-banking-v1.yaml`
-> **Phiên bản:** 1.5.0 — contract audit và extension advisory trên /api/v1
+> **Phiên bản lịch sử:** 1.5.0 — contract audit và extension advisory trên /api/v1
 
-> **Phiên bản:** 1.4.0 — baseline ứng dụng BE audit trên /api/v1
+> **Phiên bản lịch sử:** 1.4.0 — baseline ứng dụng BE audit trên /api/v1
 
 > **Phiên bản hiện hành:** 1.9.0 — bản review bổ sung capability additive `scenarios-v4` (Provider-led two-tier warning với rule làm input & fallback) trên nền `scenarios-v3` (1.8.0) và contract audit 1.5.0; không thay nghiệm thu MVP
 > **Trạng thái:** Baseline backend bàn giao QA theo DEC-INT-020. Điều kiện cấu hình của từng phương thức Auth ghi bên dưới.
@@ -20,7 +20,7 @@
 
 **FE-REL-V1-AUDIT-14 / 07/12/2026:** YAML v1 khớp BE audit tại b6f220f2; endpoint tiếp tục dưới /api/v1. WebAuthn cho thiết bị tin cậy, OTP cho step-up; v2 preview giữ YAML riêng. Mô tả kể từ v1.3.0 bên dưới là lịch sử nhánh passcode cũ. [Đối chiếu và kiểm chứng](../docs-frontend/management/26-audit-be-v14-compatibility.md).
 
-**Cập nhật 30/11/2026 / DEC-ID-PASSCODE-20261130:** thêm5 operations quản lý device proof/passcode và đổi challenge sang OTP, tổng36 operations. PC-D01/02/03 được người điều hành chốt; feature mặc định tắt, chỉ enabled mới có positive passcode với cookie DB_DEVICE. Không đổi password login OTP, business DTO/threshold hoặc FIDO enrollment. [Handoff BE](../docs-backend/workofteam/passcode-2026-11-30-handoff.md), [Security](../docs-common/design/passcode-security-2026-11-30-handoff.md), [kết quả kiểm chứng](../docs-frontend/evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/run-01.md). Các mô tả v1.1.0 bên dưới giữ lịch sử bàn giao; chi tiết method runtime được thay bởi bổ sung mới khi feature bật.
+**Cập nhật 30/11/2026 / DEC-ID-PASSCODE-20261130:** thêm5 operations quản lý device proof/passcode và đổi challenge sang OTP, tổng36 operations. PC-D01/02/03 được người điều hành chốt; feature mặc định tắt, chỉ enabled mới có positive passcode với cookie DB_DEVICE. Không đổi password login OTP, business DTO/threshold hoặc FIDO enrollment. [Handoff BE](../docs-backend/workofteam/passcode-2026-11-30-handoff.md), [Security](../docs-common/design/passcode-security-2026-11-30-handoff.md), [kết quả kiểm chứng](../docs-frontend/evidence/FE-01-02-PASSCODE/2026-11-30-c1092cc/run-01.md). Đây là lịch sử nhánh passcode trước tích hợp; không mô tả runtime main. Main giữ WebAuthn/native UV, legacy `/auth/passcode` fail-closed và không có cookie `DB_DEVICE`.
 
 **Cập nhật 28/11/2026 / DEC-INT-022:** thêm operation thứ 31 `resolveTransferRecipient` tại POST /transfer-recipients/resolve và error `RECIPIENT_UNAVAILABLE` (catalog 47 codes). Đây là bổ sung additive, giữ contract 30 operation cũ. Schema recipient chỉ tên đầy đủ theo ngoại lệ Security, số tài khoản che/last4 và correlation. Các mô tả v1.1.0 bên dưới giữ baseline bàn giao cũ; kiểm chứng bổ sung theo [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M5/2026-11-28-b368888/run-02.md]].
 
@@ -40,9 +40,11 @@ Profile BE `local` công bố YAML chuẩn ở `/v3/api-docs.yaml` và cùng n�
 
 Khi hai bên mâu thuẫn, **`07. API contracts` là nguồn ngữ nghĩa**; cập nhật `07` trước, sau đó đồng bộ YAML.
 
-## 3. Nội dung chính (`digital-banking-v1.yaml` v1.1.0)
+<a id="3-nội-dung-chính-digital-banking-v1yaml-v110"></a>
 
-- Chuẩn **OpenAPI 3.1.0**, gồm **30 operations** trên base path `/api/v1`.
+## 3. Nội dung chính (`digital-banking-v1.yaml` v1.9.0)
+
+- Chuẩn **OpenAPI 3.1.0**, gồm **53 operations**, 48 mã `ErrorCode` trên base path `/api/v1`.
 - Khai báo server môi trường `demo` (`https://api.demo.local/api/v1`) và `local` (`http://localhost:8080/api/v1`).
 - 11 nhóm tag nghiệp vụ: `Auth`, `Customer`, `Account`, `Transfer`, `Transaction`, `Limit`, `Audit`, `Fraud`, `Role`, `Approval`, `Health`.
 - Cơ chế bảo mật: `sessionCookie` (`DB_SESSION` opaque cookie) kết hợp `X-CSRF-Token` cho các thao tác ghi dùng cookie, và `bearerAuth` cho API client/test; các endpoint xác thực công khai dùng `security: []`.
@@ -58,8 +60,8 @@ Một hợp đồng canonical duy nhất ở YAML này; không tạo spec Identi
 |---|---|---|---|
 | `login` | `POST /auth/login` | Public | Password đúng luôn 202 OTP, không session; metadata không bypass MFA (DEC-ID-008). Nhánh 200 được giữ nhưng chưa kích hoạt. |
 | `loginPasscode` | `POST /auth/passcode` | Public | Giữ advertised 200; positive flow BLOCKED: thiếu enrollment/device-proof/expiry được duyệt. Request hợp lệ fail-closed 403 `AUTH_DEVICE_NOT_TRUSTED` (DEC-ID-009). |
-| `loginFido` | `POST /auth/fido/verify` | Public | Begin/finish cùng route; UV required, RP/origin/signature/nonce/counter theo DEC-ID-010. Credential phải provision bên ngoài; enrollment/Audit thật còn dependency. |
-| `verifyOtp` | `POST /auth/otp/verify` | Public | Challenge + OTP; chỉ SENT; session + consume atomic, không tự trust. Notification/Audit production còn dependency. |
+| `loginFido` | `POST /auth/fido/verify` | Public | Begin/finish cùng route; UV required, RP/origin/signature/nonce/counter theo DEC-ID-010. Enrollment/list/revoke đã có qua `TrustedDeviceController`/`TrustedDeviceService`; FIDO vẫn cần bật và cấu hình RP/origins/credential hợp lệ. |
+| `verifyOtp` | `POST /auth/otp/verify` | Public | Challenge + OTP; chỉ SENT; session + consume atomic, không tự trust. `OtpGateway`/`AuditModuleApi` đã ghép; gửi thật vẫn cần contact/gateway cấu hình và ACK. |
 | `verifyStepUp` | `POST /auth/step-up/verify` | Session cookie hoặc bearer | Chỉ challenge thuộc user và purpose step-up/sensitive. Schema giữ ba method; runtime chỉ OTP, method khác không tạo success. |
 | `logout` | `POST /auth/logout` | Session cookie hoặc bearer | Không body; 204 không body, xóa cookie; token hết hiệu lực có thể 401. |
 | `getSession` | `GET /auth/session` | Session cookie hoặc bearer | Trả authorities/session và rotate CSRF; không trả opaque session token. |
@@ -74,7 +76,7 @@ Một hợp đồng canonical duy nhất ở YAML này; không tạo spec Identi
 
 ### Admin/Approval — BE-ADM-REL-01
 
-8 operation Admin được document và kiểm chứng hai chiều với controller:
+Tám operation Admin của BE-ADM-REL-01 bên dưới giữ nhóm bàn giao gốc; bản chốt còn có activation/default-backfill, account-status, retention và staff directory trong YAML. Danh sách tám dòng này không phải toàn bộ Admin API hiện hành:
 
 | OperationId | Method/path |
 |---|---|
@@ -90,7 +92,7 @@ Một hợp đồng canonical duy nhất ở YAML này; không tạo spec Identi
 - `AdminOpenApiContractTest` parse YAML (không so khớp source text) và kiểm tra path/method/`operationId`, security kế thừa, write headers (`Idempotency-Key`/`X-CSRF-Token`/`X-Step-Up-Challenge`), tập status, Problem schema, request schema ↔ DTO/enum, `$ref`, `openapi: 3.1.0`, operationId duy nhất toàn document và path template ↔ parameter `in: path` ↔ `@PathVariable`.
 - `AdminHttpContractPostgreSqlIntegrationTest` kiểm chứng runtime: security headers/no-store/envelope trên 200/400/401/403/404/428, CSRF cookie-vs-bearer, forged metadata và IDOR actor-scope.
 - Chạy từ `digitalbanking-backend`: `./gradlew test --tests 'com.simulatedbank.banking.admin.adapter.in.AdminOpenApiContractTest' --tests 'com.simulatedbank.banking.admin.adapter.in.AdminHttpContractPostgreSqlIntegrationTest'`.
-- Trạng thái: **PASS** (18/11/2026); evidence tại [BE-ADM-REL-01](../docs-backend/modules/admin/BE-ADM-REL-01.md). 422 chỉ có ở hai route limit; policy numeric `OI-API-05` vẫn chưa chốt nên runtime chỉ trả 422 khi cấu hình `app.limit.policy.*`.
+- Trạng thái: **PASS** (18/11/2026); evidence tại [BE-ADM-REL-01](../docs-backend/modules/admin/BE-ADM-REL-01.md). 422 chỉ có ở hai route limit; trần MVP đã chốt 50M/lệnh,100M/ngày. `LimitPolicy` vẫn cần `app.limit.policy.*` hợp lệ; thiếu/sai cấu hình chặn proposal/approve bằng503, vượt trần trả422.
 
 ## 4. Quy trình thay đổi
 
@@ -122,7 +124,7 @@ Một hợp đồng canonical duy nhất ở YAML này; không tạo spec Identi
 
 | Contract | Version / base | Nguồn ngữ nghĩa | Trạng thái |
 |---|---|---|---|
-| [[digitalbanking-docs/openapi/digital-banking-v1.yaml]] | 1.0.0 /api/v1 | [[digitalbanking-docs/docs-common/07. API contracts.md]] | Giữ nguyên baseline cũ |
+| [[digitalbanking-docs/openapi/digital-banking-v1.yaml]] | 1.9.0 /api/v1 | [[digitalbanking-docs/docs-common/07. API contracts.md]] | Runtime v1 hiện hành; tương thích client capability cũ |
 | [[digitalbanking-docs/openapi/digital-banking-v2.yaml]] | 2.0.0 /api/v2 | [[digitalbanking-docs/docs-common/07a. API contracts v2.md]] | Draft FE/mock, chờ BE/Security runtime |
 
 Theo quyết định người phụ trách FE, v2 dùng SESSION_TOKEN/Path=/api/LOGIN_MFA, giữ v1. Tách version vì đây là thay đổi breaking; không sửa evidence/DDL cũ. Cookie header, DB purpose, coexistence và routing v2 phải được BE/Security/DB kiểm chứng trước tích hợp thật. Generated types v1/v2 tách riêng; api:check kiểm tra cả hai.

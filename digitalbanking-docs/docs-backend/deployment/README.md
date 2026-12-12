@@ -65,7 +65,7 @@ Tài liệu này là **hướng dẫn triển khai và vận hành** Backend Spr
 
 | Thành phần | Yêu cầu |
 |---|---|
-| Runtime | Java 21 LTS; Spring Boot 4.x (fallback 3.5.x nếu tương thích thư viện); Gradle Kotlin DSL (`05` §4.1, §8.1) |
+| Runtime | Java 21 LTS; Spring Boot 4.1.3; Gradle Kotlin DSL (`05` §4.1, §8.1) |
 | Database | PostgreSQL 16.x; Testcontainers PostgreSQL 16 cho `test` |
 | Container | Docker + Docker Compose; Nginx stable cho TLS/static/reverse proxy (`05` §5.7) |
 | Build | Gradle Wrapper; dependency pin; không dùng dynamic version (`05` §8.2) |
@@ -73,7 +73,7 @@ Tài liệu này là **hướng dẫn triển khai và vận hành** Backend Spr
 | Secret | Secret store/environment variable/Docker Secret; không commit `.env` (`08` §6.1) |
 | Evidence | Nơi lưu deployment log, test report, health output, backup checksum, ảnh/video demo |
 
-> **Lưu ý:** Tên file/câu lệnh implementation cụ thể chưa được chốt trong `docs-common` (`OI-DEP-03`). Các lệnh dưới đây là baseline theo stack `05`/`06`; cập nhật khi repository Backend được khởi tạo và CI/CD được chốt.
+> **Hiện hành:** Backend đã có Gradle Wrapper, compose.yaml và workflow CI/CD. Lệnh dưới đây chạy từ digitalbanking-backend; cloud dùng S3/CloudFront + ECR/optional SSH EC2 theo cd.yml. Nginx là mẫu local/VPS; không coi secret-store/SSM/OIDC là wiring đã có.
 
 ---
 
@@ -100,7 +100,7 @@ Dùng [stack QA backend local](qa-backend-local.md) khi cần tài khoản thử
 ./gradlew clean build
 ```
 
-- CI phải chạy thêm OpenAPI validation, Docker build và Trivy scan theo `05` §5.7.3/`06` §11.4.
+- CI hiện chạy backend clean check và Docker build, frontend pnpm check, contract validation qua test/checks. Trivy/secret/image scan là release requirement cần bổ sung, chưa có step trong ci.yml.
 - Không deploy nếu test critical fail, OpenAPI lệch contract hoặc security scan còn Critical/High chưa xử lý (`08` §7.2).
 - Build artifact phải bất biến và có version/commit identifier; không deploy mutable artifact (`08` §7.2).
 
@@ -125,7 +125,7 @@ Kỳ vọng:
 
 ### 3.4. Triển khai `demo`/Cloud (W7)
 
-**Điều kiện trước khi phát hành (`Release Gate`):** Chỉ triển khai lên môi trường `demo`/Cloud sau khi hoàn tất ghép tích hợp các module nghiệp vụ (`BE-COM-IMP-07`), chuỗi migration `V1`–`V10` (`DEC-COM-001`) chạy sạch và được cấp phát đầy đủ hạ tầng/secret store. Danh mục kiểm tra sẵn sàng cấp ứng dụng và quy trình khởi động/rollback gói JAR xem tại [common-readiness.md](common-readiness.md) và [báo cáo kiểm chứng BE-COM-IMP-08](../modules/common/report/BE-COM-IMP-08-verification.md).
+**Điều kiện trước khi phát hành (`Release Gate`):** Module nghiệp vụ đã ghép qua composition; trước mỗi release vẫn cần kiểm tra đúng revision và môi trường, chuỗi canonical `V1`–`V40` chạy sạch và được cấp phát đầy đủ hạ tầng/secret store. Danh mục kiểm tra sẵn sàng cấp ứng dụng và quy trình khởi động/rollback gói JAR xem tại [common-readiness.md](common-readiness.md) và [báo cáo kiểm chứng BE-COM-IMP-08](../modules/common/report/BE-COM-IMP-08-verification.md).
 
 
 1. Provision PostgreSQL 16, private network, Nginx/TLS, secret store và backup storage.
@@ -137,7 +137,7 @@ Kỳ vọng:
 
 ### 3.5. Kiểm tra lại trên Cloud (W8)
 
-- Chạy regression các hành trình critical: đăng nhập, tài khoản, chuyển tiền PIN/OTP, lịch sử, quyền vận hành.
+- Chạy regression các hành trình critical: đăng nhập, tài khoản, chuyển tiền với OTP step-up (native PIN chỉ dùng WebAuthn UV khi đăng nhập), lịch sử, quyền vận hành.
 - Kiểm tra lại backup/restore, health, log, metric và alert.
 - Sửa lỗi sau deploy, cập nhật phiên bản, deploy lại và xác minh (`10` §4.8).
 - Hoàn thiện evidence package, video/slide demo và bàn giao (`10` §8.3).
@@ -220,7 +220,7 @@ sha256sum "$BACKUP_FILE" > "${BACKUP_FILE}.sha256"
    - Không có `available_balance < 0` hoặc `ledger_balance < 0`.
    - `available_balance <= ledger_balance`; MVP không hold nên kỳ vọng hai giá trị bằng nhau và khớp tổng ledger.
    - Tổng `DEBIT == CREDIT` trên mọi transfer `COMPLETED`.
-5. Chạy `AuditVerificationJob` để xác nhận chuỗi `prev_hash -> record_hash` liên tục; nếu fail, dừng purge/archive và chạy `R-AUD-02`.
+5. Dùng AuditChainJdbcVerifier qua harness/caller quản trị được kiểm soát để xác nhận chuỗi prev_hash → record_hash; main không có verification scheduler hoặc CLI/HTTP verify-chain riêng. Lưu kết quả và revision; nếu mismatch, dừng archive và chạy R-AUD-02.
 6. Chỉ mở lại lưu lượng sau khi health/smoke test và invariant pass.
 
 Nguồn: `08` §8.3–§8.5, `design/02` §10, `design/01` §7.6.
@@ -229,7 +229,7 @@ Nguồn: `08` §8.3–§8.5, `design/02` §10, `design/01` §7.6.
 
 - RTO ≤ 30 phút, RPO ≤ 5 phút là **đề xuất** (NFR-007); chưa phải cam kết cho đến khi đo lường restore/data-loss (`08` §8.4).
 - Lịch backup định kỳ/WAL-PITR chưa chốt; không được tuyên bố RPO nếu chưa có evidence (`08` §8.3).
-- Backup/restore phải bao gồm `audit_log`, `audit_chain_checkpoint`, `legal_hold`, `retention_policy` (`design/01` §4).
+- Backup/restore phải bao gồm `audit_log`, `audit_archive_checkpoint`, `legal_hold`, `retention_policy` (`design/01` §4).
 
 ---
 

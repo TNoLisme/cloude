@@ -1407,3 +1407,21 @@ Nguồn chat người dùng12/12/2026: “trong trang hồ sơ thì hiển thị
 ## DEC-TRANSFER-REVIEW-RECEIPT-UI-20261212
 
 Nguồn chat người dùng12/12/2026: bỏ trạng thái trên màn chuyển tiền thành công; đổi “Về form chuyển tiền” thành “Thực hiện giao dịch khác”, thiết kế box có icon quay lại; đổi “Thời điểm hoàn tất” thành “Thời gian hoàn thành giao dịch”; thiết kế lại màn thành công và xem lại thông tin cho nổi bật, dễ đọc. Triển khai FE v1 M5/TransferReceipt theo field hiện có, giữ masking/server time/intent/OTP/retry và guard. Khi chưa có completedAt vẫn ghi thời điểm tạo đúng nghĩa. Đây là chỉ đạo UI, chưa duyệt kết quả UI hoặc BA/BE/Security, không đổi common/API/module contract. Phiếu FE-03-02-RECEIPT-UI/2026-12-12-f9e549f7/run-01.md.
+
+## DEC-DOC-CORRECTION-20261212
+
+Nguồn chat người dùng ngày 12/12/2026: “Tôi cần bạn sửa những chỗ conflict mà, sao bạn xoá hết đi rồi”. Sửa nội dung mâu thuẫn theo code đã chốt; không thay cả tài liệu bằng bản tóm tắt. Nội dung chi tiết chỉ giữ khi còn đúng, không có yêu cầu đóng băng sơ đồ hoặc bảng đang sai. Khôi phục nội dung từ main remote `9c52b055` rồi áp dụng các sửa đổi có nguồn đối chiếu. Phạm vi vẫn loại trừ tài liệu frontend. Đây là chỉ đạo sửa tài liệu, không phải nghiệm thu nghiệp vụ hay kết quả kiểm thử cũ. Ghi nhận tại [DOC-ALIGN correction](digitalbanking-docs/docs-backend/workofteam/DOC-ALIGN-2026-12-12-correction.md).
+
+
+## DEC-DOC-FULL-AUDIT-20261212
+
+Nguồn chat12/12/2026: “Kiểm tra lại hết tất cả tài liệu và code, tôi thấy có quá nhiều chỗ còn conflict đấy”. Tiếp tục rà toàn repository để sửa tài liệu theo main đã chốt, ngoài tài liệu frontend; sửa mọi nội dung mâu thuẫn, gồm cả ERD/schema, bảng, ví dụ và mô tả; giữ phần đúng và truy vết yêu cầu. Report lịch sử giữ kết quả thực tại revision gốc, không dùng làm hiện trạng main. Đối chiếu endpoint/controller/OpenAPI, schema thực sau V1–V40, provider signatures, security/configuration, CI/CD và code giao tiếp frontend. Các thiếu sót runtime/workflow được ghi đúng như hiện trạng, không tự biến yêu cầu sửa docs thành thay chính sách/hành vi code đã chốt. Kết quả mới và phạm vi kiểm chứng tại [DOC-ALIGN full audit](digitalbanking-docs/docs-backend/workofteam/DOC-ALIGN-2026-12-12-audit.md).
+
+
+## DEC-DOC-SEMANTIC-CORRECTION-20261212
+
+Nguồn chat12/12/2026: “Tôi yêu cầu sửa lại hết các conflict mà, giữ nguyên ERD,... làm gì trong khi chúng conflict rõ ràng. Tôi không bảo bạn phải xoá hết đi viết lại, tôi chỉ cần sửa lại những gì conflict”, tiếp theo “Tất cả các tài liệu hiện tại đang conflict chứ không phải mỗi ERD”. Phạm vi là toàn bộ docs ngoài frontend theo yêu cầu ban đầu; không có ngoại lệ bảo toàn ERD/schema/chương/số dòng khi nội dung sai. Sửa trực tiếp từng phần mâu thuẫn theo code chốt, gồm cấu trúc quan hệ, bảng, ràng buộc, ví dụ, use case, sequence, kiến trúc và runbook; không dùng ghi chú cuối tài liệu để giữ mô tả sai trong phần chính. Các câu “giữ ERD” ở ghi nhận trước là cách hiểu sai của agent, không phải chỉ đạo người dùng. Kết quả tại [semantic correction](digitalbanking-docs/docs-backend/workofteam/DOC-ALIGN-2026-12-12-semantic-correction.md).
+
+## DEC-FE-NEW-CODE-MAIN-20261212
+
+Nguồn chat người dùng 12/12/2026: “push code mới lên nhánh main giúp tôi”. Cho commit/push và đưa các chỉnh FE login/history/transfer receipt đang có lên main sau kiểm tra. Giữ nội dung mới của main, không force push, không suy ra nghiệm thu UI/BE/BA/Security hoặc FE-TEST-03. Profile phone vẫn chờ contract, không thêm implementation. Kết quả tại docs-frontend/evidence/FE-REL-NEW-CODE-MAIN/2026-12-12-f9e549f7/run-01.md.

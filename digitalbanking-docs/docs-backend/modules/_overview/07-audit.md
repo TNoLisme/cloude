@@ -3,7 +3,7 @@
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-MOD-SUM-07`
 > **Phiên bản:** 1.1
-> **Ngày cập nhật:** 18/11/2026
+> **Ngày cập nhật:** 12/12/2026 (số test component giữ theo report gốc)
 > **Module:** `com.simulatedbank.banking.audit`
 > **Owner chính:** **Thịnh** (Phối hợp: Đạt — `identity` & `admin`, Vũ & Phương — `transfer` & `ledger`, Thắng — FE)
 > **Mốc tập trung:** **Tuần 3 – Tuần 5 (W3–W5)** theo `10 Master timelines.md`
@@ -19,14 +19,14 @@ Module `audit` cung cấp hệ thống bằng chứng kiểm toán nghiệp vụ
 
 ## 2. Dữ liệu Sở hữu Độc quyền (`Write-Owner` trong Schema `banking`)
 
-Module `audit` sở hữu độc quyền 4 bảng (`04. Database design & analysis.md` §4.6, `design/01` §6.5, migration `V5` theo `DEC-COM-001`):
+Module `audit` sở hữu độc quyền 4 bảng (`04. Database design & analysis.md` §4.6, `design/01` §6.5, migration `V10` (retention/hold/checkpoint tại V30) theo `DEC-COM-001`):
 
 | Bảng | Mục đích & Ràng buộc Trọng tâm | Quy tắc Bảo toàn Bằng chứng |
 |---|---|---|
-| **`banking.audit_log`** | Lưu nhật ký kiểm toán với `audit_id BIGINT IDENTITY PK`, `occurred_at`, `actor_type`, `actor_user_id`, `actor_role`, `action`, `entity_type`, `entity_id`, `before_state JSONB`, `after_state JSONB`, `amount`, `currency`, `correlation_id`, `request_id`, `outcome`, **`client_info_masked JSONB`**, **`canonical_payload JSONB NOT NULL`**, `prev_hash CHAR(64) NOT NULL`, `record_hash CHAR(64) NOT NULL`, `hash_version SMALLINT NOT NULL` | **Append-only tuyệt đối (`I-AUD-02`, `DEC-COM-002`):** Tài khoản DB `banking_app` chỉ có quyền `SELECT, INSERT` (thu hồi `UPDATE, DELETE, TRUNCATE`), kết hợp trigger mức câu lệnh chặn mọi thao tác sửa/xóa. Cột `canonical_payload` lưu biểu diễn chuẩn phục vụ `AuditChainVerifier` tái chuẩn hóa qua `JcsCanonicalizer` và đối chiếu khớp với từng cột hiển thị. |
-| **`banking.legal_hold`** | Quản lý lệnh giữ pháp lý (`hold_id`, `scope_type`, `scope_id`, `status IN ('ACTIVE','RELEASED')`, `placed_by`, `released_by`, `approval_request_id`) | **Ưu tiên cao hơn Retention (`I-AUD-06`):** Chặn mọi lệnh xóa/purge đối với dữ liệu đang nằm trong phạm vi giữ pháp lý `ACTIVE`. |
-| **`banking.retention_policy`** | Chính sách thời hạn lưu trữ theo `data_class` (`AUDIT_LOG`, `TRANSFER`, `LEDGER_ENTRY`, ...) | Mặc định lưu trữ tối thiểu `5 năm` (`1.825 ngày`) cho dữ liệu tài chính và kiểm toán. |
-| **`banking.audit_chain_checkpoint`** | Lưu các mốc kiểm định chuỗi băm (`VERIFIED`, `PURGE`, `ANCHOR`) với `through_audit_id` và `through_record_hash` | Hỗ trợ kiểm định chuỗi băm tăng dần (incremental verification) và giữ gốc kiểm định sau khi lưu trữ/purge dữ liệu cũ. |
+| **`banking.audit_log`** | Lưu nhật ký kiểm toán với `audit_id BIGINT IDENTITY PK`, `occurred_at`, `actor_type`, `actor_user_id`, `actor_role`, `action`, `entity_type`, `entity_id`, `before_state JSONB`, `after_state JSONB`, `amount`, `currency`, `correlation_id`, `request_id`, `outcome`, **`client_info_masked JSONB`**, **`canonical_payload JSONB NULL` (V17 bridge, writer mới luôn có payload)**, `prev_hash CHAR(64) NULL` (writer mới luôn cung cấp), `record_hash CHAR(64) NOT NULL`, `hash_version SMALLINT NOT NULL` | **Append-only tuyệt đối (`I-AUD-02`, `DEC-COM-002`):** Tài khoản DB `banking_app` chỉ có quyền `SELECT, INSERT` (thu hồi `UPDATE, DELETE, TRUNCATE`), kết hợp trigger mức câu lệnh chặn mọi thao tác sửa/xóa. Cột `canonical_payload` lưu biểu diễn chuẩn phục vụ `AuditChainVerifier` tái chuẩn hóa qua `JcsCanonicalizer` và đối chiếu khớp với từng cột hiển thị. |
+| **`banking.legal_hold`** | UUID hold_ref, scope_type/scope_id, reason_code, status ACTIVE/RELEASED, version, placed/last approval IDs, actors/times | OTP maker/checker; any ACTIVE hold chặn toàn archive batch; source purge disabled. |
+| **`banking.retention_policy`** | PK data_class AUDIT_LOG/TRANSFER/LEDGER_ENTRY, minimum_years>=5, archive_after_years>=4 nullable, purge_enabled=false | Immutable V30; AUDIT_LOG copy sau4 năm, không DELETE source. |
+| **`banking.audit_archive_checkpoint`** | archive_id UUID, after/through_audit_id, through_record_hash, row_count<=1000, file_hash, manifest_json, created_at | Archive witness append-only; không phải checkpoint PURGE/ANCHOR hoặc external daily anchoring job. |
 
 ---
 
@@ -47,7 +47,7 @@ Module `audit` cung cấp các giao diện ghi và truy vấn bằng chứng ki�
 1. **`recordInTransaction(AuditEvent event)` (`Propagation.MANDATORY`):**
    - Dùng cho nhóm **`C1` (Financial Atomic: `TRANSFER_CREATED`, `TRANSFER_COMPLETED`, `TRANSFER_FAILED`, `TRANSFER_RECONCILED`)** và nhóm **`C2` (Sensitive State Atomic: `AUTH_LOGIN_SUCCESS`, `AUTH_CHALLENGE_CREATED`, `AUTH_STEP_UP_VERIFIED`, `LIMIT_CHANGE_*`, `ROLE_CHANGE_*`, `FRAUD_FLAG_CREATED`, `FRAUD_FLAG_REVIEWED`, `LEGAL_HOLD_*`, `AUDIT_EXPORTED`)**.
    - **Nguyên tắc Fail-closed (`AC-034`, `DEC-TRF-007`):** Nếu ghi audit thất bại, đánh dấu rollback và ném ngoại lệ để rollback toàn bộ giao dịch nghiệp vụ hiện tại.
-   - **Nguyên tắc giữ khóa ngắn nhất:** Luôn được gọi ở thao tác DB cuối cùng ngay trước khi transaction commit (`SELECT pg_advisory_xact_lock(hashtextextended('audit:chain', 0))`).
+   - **Nguyên tắc giữ khóa ngắn nhất:** Luôn được gọi ở thao tác DB cuối cùng ngay trước khi transaction commit (`SELECT pg_advisory_xact_lock(4707744067222718542)`).
 2. **`recordStandalone(AuditEvent event)` (`Propagation.REQUIRES_NEW`):**
    - Dùng cho nhóm **`C3` (Security Best-effort: `AUTH_LOGIN_FAILED`, `AUTH_ACCOUNT_LOCKED`, `AUTH_SESSION_LOGOUT`, `AUTH_CHALLENGE_LOCKED`, `AUTH_STEP_UP_FAILED`, `SECURITY_ACCESS_DENIED`, `SECURITY_IDEMPOTENCY_CONFLICT`)**.
    - Chạy trong transaction riêng để lưu lại bằng chứng kể cả khi request nghiệp vụ bị từ chối (`401`/`403`/`409`/`423`); nếu lỗi ghi DB thì kích hoạt `SecurityAuditFallbackLog` + metric cảnh báo mà không làm đổi phản hồi từ chối.
@@ -57,10 +57,10 @@ Module `audit` cung cấp các giao diện ghi và truy vấn bằng chứng ki�
 ## 5. Danh sách Công việc & Trạng thái Triển khai
 
 1. [x] Hiện thực domain & validator kiểm toán (`AuditActionCatalog`, `AuditEvent`, `AuditEventValidator`, `AuditSnapshotValues`, `AuditCanonicalJson` ủy quyền RFC 8785 cho `common.crypto.JcsCanonicalizer`, `AuditHashing` dùng `HmacService.sha256Hex`) (`BE-AUD-01`).
-2. [x] Hiện thực `AuditRecorder` (`MANDATORY`), outbound port `AuditRecordWriterPort`, `AuditJdbcWriter` (`READ COMMITTED` guard + `pg_advisory_xact_lock(hashtextextended('audit:chain', 0))`) và migration schema/triggers/permissions cùng 14 PostgreSQL concurrency/rollback integration tests (`BE-AUD-01`).
+2. [x] Hiện thực `AuditRecorder` (`MANDATORY`), outbound port `AuditRecordWriterPort`, `AuditJdbcWriter` (`READ COMMITTED` guard + `pg_advisory_xact_lock(4707744067222718542)`) và migration schema/triggers/permissions cùng 14 PostgreSQL concurrency/rollback integration tests (`BE-AUD-01`).
 3. [x] Hiện thực `AuditSearchQuery`, `AuditQueryPort`, `AuditQueryJdbcStore`, `AuditQuerySql`, `AuditDetailProjection` (bảo vệ read-time allowlist 14 entity types) và `AuditQueryService` (`BE-AUD-02`).
 4. [x] Hiện thực `AuditChainVerifier` và `AuditChainJdbcVerifier` (quét theo lô keyset `1.000` bản ghi, tái chuẩn hóa JCS và đối chiếu khớp toàn bộ cột DB với `canonical_payload`) — tổng cộng **171 tests PASS** trên PostgreSQL 16 Testcontainers (`BE-AUD-01/02`).
-5. [ ] Đánh số migration sang `V5__create_audit_log.sql` theo chuỗi `DEC-COM-001`, mở public port `AuditModuleApi` (gồm cả `C3` standalone), hoàn thiện `AuditExportService` / `AuditController` (`BE-AUD-02`) và cơ chế `Retention` / `Legal Hold` (`BE-AUD-03`).
+5. [x] Canonical V10/V17/V30, AuditModuleApi C1/C2/C3, AuditController/export và retention/legal-hold/archive đã có. Archive storage/job opt-in; purge disabled, không coi copy là xóa source.
 
 **Tài liệu chi tiết module `audit`:**
 - [Chỉ mục Module Audit](../audit/README.md)

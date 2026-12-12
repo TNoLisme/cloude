@@ -20,23 +20,23 @@
 ## 2. Start baseline
 
 ```bash
-# Run on EC2 through AWS Systems Manager Session Manager.
-docker compose pull
-docker compose up -d backend nginx
+# Run in the managed deployment directory on EC2.
+# CD reaches this host through SSH with strict known-hosts.
+docker compose up -d --no-deps --no-build backend
 docker compose ps
 curl -fsS https://$DOMAIN/actuator/health
 ```
 
-RDS is managed outside this Compose project. Compose service names and commands must match the actual deployment file. ECR pull uses EC2 Instance Profile; runtime secrets come from AWS Secrets Manager. Do not run unverified commands.
+RDS is managed outside the local Compose project. Match the actual host Compose/env; the repo does not contain a complete cloud manifest. CD logs in to ECR with the host AWS CLI identity, pulls latest and retags it before starting backend. Neither Instance Profile nor Secrets Manager provisioning is defined by this workflow. The example above assumes the selected image has already been pulled/tagged; it is not a full deploy/rollback command.
 
 ## 3. Frontend deploy/update
 
 1. Check actual Frontend package manager and build script from repository.
 2. Build from reviewed FE commit.
 3. Record build output, FE SHA and dependency lock version.
-4. Copy output to a versioned release directory on Nginx host.
-5. Update Nginx release path and SPA fallback.
-6. Validate `nginx -t`; graceful reload.
+4. Theo workflow CD, sync dist lên S3_BUCKET_NAME và invalidate CLOUDFRONT_DISTRIBUTION_ID.
+5. Kiểm asset/cache/deep-link và API origin/behavior của distribution thực tế; cấu hình này chưa đầy đủ trong repo.
+6. Nginx release-directory/reload chỉ dùng nếu triển khai phương án VPS riêng, không giả thành CD S3/CloudFront.
 7. Verify asset load, direct route/reload, `/api/v1` proxy, cookie flags and browser console.
 8. Keep previous FE release directory for rollback.
 
@@ -94,9 +94,9 @@ Kịch bản mất toàn bộ VM phải dùng resource mới hoặc snapshot đ�
 
 1. Apply AWS Security Group/approved firewall rules; public ports only `80/443`.
 2. Create replacement EC2 x86_64 instance and attach least-privilege Instance Profile.
-3. Register instance with AWS Systems Manager; do not enable public SSH baseline.
+3. Cấp đường SSH deployment/strict known-hosts theo workflow và network policy thực tế; SSM là lựa chọn quản trị riêng chưa có trong CD.
 4. Install pinned Docker Engine/Compose versions.
-5. Restore runtime secret references from AWS Secrets Manager; do not copy secret from evidence.
+5. Cấp runtime secrets qua kênh quản trị môi trường đã chọn; chỉ dùng Secrets Manager khi host thực sự có integration, không chép secret từ evidence.
 6. Pull verified Backend image from ECR using Instance Profile.
 7. Retrieve Frontend release artifact and configure Nginx/TLS; run `nginx -t`.
 8. Connect private RDS or restore latest verified encrypted dump into PostgreSQL 16 isolated target.

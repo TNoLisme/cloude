@@ -13,7 +13,7 @@
 | Contract | OpenAPI validation pass | Stop release |
 | Backend | Relevant tests pass | Stop release |
 | Frontend | lint/typecheck/build pass | Stop release |
-| Migration | Clean install + upgrade reaches current `V26` | Stop release |
+| Migration | Clean install + upgrade reaches current `V40` | Stop release |
 | Security | No unresolved Critical/High in scope | Stop release |
 | Artifact | SHA/digest immutable | Rebuild |
 | Backup | Pre-release backup + checksum | Stop release |
@@ -25,13 +25,13 @@
 
 1. Confirm release commit and ECR image digest.
 2. Confirm RDS backup/snapshot and restore status.
-3. Confirm Secrets Manager references and IAM role.
+3. Confirm runtime environment secret references và identity cấp cho host/AWS CLI; không suy Secrets Manager/Instance Profile từ repo.
 4. Maintenance mode if migration requires.
-5. Pull immutable image from ECR using EC2 Instance Profile.
+5. Workflow hiện pull latest từ ECR qua AWS CLI host rồi retag; ghi digest thực tế. Digest-pinned deployment/automatic rollback chưa có trong CD.
 6. Start Backend profile `demo`.
 7. Run Flyway against private RDS using `banking_migrator`.
 8. Check health.
-9. Serve/update Frontend static files using versioned release directory.
+9. CD hiện sync frontend static lên S3 và invalidate CloudFront; versioned directory/symlink chỉ cho phương án VPS.
 10. Configure SPA fallback, API proxy and cache headers.
 11. Run API/FE browser smoke.
 12. Remove maintenance mode.
@@ -42,7 +42,7 @@
 - Stop new traffic if needed.
 - Preserve current logs/evidence.
 - Deploy previous verified Backend image digest.
-- Switch Nginx to previous verified Frontend release directory.
+- Khôi phục frontend artifact trước trên S3/CloudFront theo quy trình môi trường; Nginx symlink chỉ áp dụng VPS. CD hiện chưa tự lưu/chọn previous FE artifact để rollback.
 - Check schema compatibility.
 - Start application.
 - Validate `nginx -t` and graceful reload.

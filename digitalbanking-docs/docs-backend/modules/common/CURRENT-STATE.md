@@ -4,13 +4,15 @@
 > **Mã tài liệu:** BE-COM-CURRENT-STATE
 > **Phiên bản / ngày cập nhật:** v1.1 / 18/11/2026
 > **Owner module:** Phương
-> **Baseline runtime:** `5bf84a6d4ca887084daa0803aae55ed088bdf01a` + cập nhật `LogRedaction` (`BE-ID-IMP-13`) và `SecurityAuditFallbackLog` (`BE-TRF-07`)
-> **Trạng thái tổng thể:** Nền tảng common đã triển khai hoàn chỉnh (30 Java files / 5 sub-packages) và kiểm chứng local; chờ nghiệm thu tích hợp toàn hệ thống / Cloud
+> **Baseline báo cáo lịch sử:** `5bf84a6d4ca887084daa0803aae55ed088bdf01a` + cập nhật `LogRedaction` (`BE-ID-IMP-13`) và `SecurityAuditFallbackLog` (`BE-TRF-07`)
+> **Trạng thái tổng thể:** Nền tảng common đã triển khai hoàn chỉnh (39 Java files / 5 sub-packages hiện hành; các task/count dưới giữ snapshot lịch sử) và kiểm chứng local; chờ nghiệm thu tích hợp toàn hệ thống / Cloud
 > **Review / sign-off:** Chưa review; đây là snapshot tổng hợp của module `common`
 
 ## 1. Kết luận về state hiện tại
 
-Common có **30 Java files trong 5 sub-packages**: `config` (14), `context` (5 — gồm `CorrelationAndRequestIdFilter`, `HttpRequestLog`, `RequestContext`, `RequestContextHolder`, `SecurityAuditFallbackLog`), `crypto` (4), `error` (6), và `logging` (1 — `LogRedaction`). Toàn bộ primitive cấu hình, xử lý lỗi RFC 9457, ngữ cảnh request/correlation, mật mã AES-256-GCM/HMAC/JCS, che dấu PII, HTTP security filter chain và observability nền tảng đã hoàn thiện. Trên nhánh tích hợp hiện tại, module `identity` đã triển khai `SessionAuthenticator` thật (`SessionAuthAdapter`), và các module `audit`, `fraud`, `notification`, `ledger`, `transfer` đã triển khai các thành phần core/candidate sử dụng trực tiếp `common`.
+Đối chiếu main9c52b055 ngày12/12/2026: Common có39Java files (`config`22,`context`5,`crypto`4,`error`7,`logging`1),48ErrorCode; IdentitySessionAuthenticator và provider nghiệp vụ đã ghép. Các số30files/203tests, AC task và dependency matrix dưới đây mô tả snapshot18/11/2026, không phải inventory hoặc kết quả kiểm mới của main.
+
+Common có **39 Java files trong 5 sub-packages**: `config` (22), `context` (5 — gồm `CorrelationAndRequestIdFilter`, `HttpRequestLog`, `RequestContext`, `RequestContextHolder`, `SecurityAuditFallbackLog`), `crypto` (4), `error` (7), và `logging` (1 — `LogRedaction`). Toàn bộ primitive cấu hình, xử lý lỗi RFC 9457, ngữ cảnh request/correlation, mật mã AES-256-GCM/HMAC/JCS, che dấu PII, HTTP security filter chain và observability nền tảng đã hoàn thiện. Trên nhánh tích hợp hiện tại, module `identity` đã triển khai `SessionAuthenticator` thật (`IdentitySessionAuthenticator`), và các module `audit`, `fraud`, `notification`, `ledger`, `transfer` đã triển khai các thành phần runtime sử dụng trực tiếp `common`.
 
 Trong **8 task implementation**, **5 Done** trong phạm vi được công bố (01–04, 06), **3 Blocked** ở các tiêu chí nghiệm thu phụ thuộc tích hợp toàn hệ thống / Cloud (05, 07, 08). Ngoài ra có 2 task tài liệu DOC-01/02 đã hoàn thành nội dung/verification tài liệu.
 
@@ -25,7 +27,7 @@ Quyết định release toàn hệ thống giữ **NO-GO** cho đến khi hoàn 
 | [BE-COM-DOC-01](tasks/BE-COM-DOC-01.md) | Thiết kế chi tiết common, traceability, class/error/security/crypto/context/test catalog trước code | Hoàn thành tài liệu; không runtime evidence | [DOC-01](report/BE-COM-DOC-01-verification.md) |
 | [BE-COM-DOC-02](tasks/BE-COM-DOC-02.md) | Phân xử nguồn, giữ rotation/ngưỡng còn mở, chuẩn bị baseline triển khai | Hoàn thành tài liệu; không phê duyệt release policy | [DOC-02](report/BE-COM-DOC-02-verification.md) |
 | [BE-COM-IMP-01](tasks/BE-COM-IMP-01.md) | AppProperties/nested defaults/validation, Clock UTC/business zone, đồng bộ baseline cấu hình | **Done — scope cấu hình/thời gian**, chờ review | [01](report/BE-COM-IMP-01-verification.md) |
-| [BE-COM-IMP-02](tasks/BE-COM-IMP-02.md) | 46-code ErrorCode, RFC9457 Problem/writer/advice/extension allowlist, safe MVC/security/SQLSTATE formatting | **Done — scope error layer**, không tự điều phối rollback/retry | [02](report/BE-COM-IMP-02-verification.md) |
+| [BE-COM-IMP-02](tasks/BE-COM-IMP-02.md) | 48-code ErrorCode, RFC9457 Problem/writer/advice/extension allowlist, safe MVC/security/SQLSTATE formatting | **Done — scope error layer**, không tự điều phối rollback/retry | [02](report/BE-COM-IMP-02-verification.md) |
 | [BE-COM-IMP-03](tasks/BE-COM-IMP-03.md) | Correlation/request IDs, request snapshot/MDC/scope, outer filter/error/async cleanup, proxy trust disabled | **Done — scope HTTP/context**, chưa propagation qua bảng nghiệp vụ | [03](report/BE-COM-IMP-03-verification.md) |
 | [BE-COM-IMP-04](tasks/BE-COM-IMP-04.md) | AES256-GCM/HMAC/SHA/constant-time, RFC8785 JCS/raw duplicate detection, PII masking, crypto fail-fast | **Done — primitive/caller-fixture scope**, không storage/consumer/rotation toàn hệ thống | [04](report/BE-COM-IMP-04-verification.md) |
 | [BE-COM-IMP-05](tasks/BE-COM-IMP-05.md) | Production chain, SPI SessionAuthenticator, CSRF/CORS/headers/permission gates, bounded body reader/token buckets, tests | **Blocked — 5/9 AC Verified, 4 Blocked**; chờ nghiệm thu tích hợp toàn hệ thống | [05](report/BE-COM-IMP-05-verification.md) |
@@ -43,9 +45,9 @@ Các commit runtime baseline của common: 01 `00a5823`, 02 `8b7298a`, 03 `99147
 |---|---|---|
 | Cấu hình/thời gian | AppProperties, UTC Clock, businessZoneId, validated HTTP/crypto config; local/test/demo profiles | Owner tự áp policy và transaction/business date theo nguồn; jobs config không có nghĩa scheduler đã chạy |
 | Context | Filter trước security, validated correlation/server requestId, bind/restore MDC/ThreadLocal, async-safe HTTP completion, `SecurityAuditFallbackLog` | Owner bind worker và persist đúng IDs trong challenge/transfer/ledger/audit/notification/job; ThreadLocal không tự propagate |
-| Error | 46 public codes, safe Problem, flattened checked extensions, MVC/servlet/security writer, DB generic mapping | Owner phân loại context sau rollback/retry; common không đoán outcome tiền hoặc ghi audit. SQLSTATE không thay idempotency/business rule |
+| Error | 48 public codes, safe Problem, flattened checked extensions, MVC/servlet/security writer, DB generic mapping | Owner phân loại context sau rollback/retry; common không đoán outcome tiền hoặc ghi audit. SQLSTATE không thay idempotency/business rule |
 | Crypto/JCS/PII | Một active AES/HMAC key, strict RFC8785, masking helpers và safe failures | Normalize/payload/hash protocol/storage/authorization do owner; chưa rotation, name policy/IPv6 mở rộng, audit scanner hay blind-index migration |
-| HTTP security | Chain/SPI/CSRF/CORS/headers/body 65536B/token buckets; Secure=true/explicit origins cho demo | Identity cung cấp `SessionAuthenticator` (`SessionAuthAdapter`); ownership/maker-checker thuộc module nghiệp vụ; buckets process-local, chưa distributed |
+| HTTP security | Chain/SPI/CSRF/CORS/headers/body 65536B/token buckets; Secure=true/explicit origins cho demo | Identity cung cấp `SessionAuthenticator` (`IdentitySessionAuthenticator`); ownership/maker-checker thuộc module nghiệp vụ; buckets process-local, chưa distributed |
 | Logging | JSON stdout, completion route template/status/latency/error/trace, masked internal user ID, global allowlist, `LogRedaction`, `SecurityAuditFallbackLog` | Generic message/arguments/stack/unknown MDC bị bỏ; technical log không thay durable audit |
 | Metrics/health | HTTP count/latency/histogram, low-cardinality tags; actual operational HealthController và public probe | Không emit business metrics/outbox count giả; chưa Cloud scraping/alerts/retention |
 | Quality/readiness | PostgreSQL primitive failures qua HTTP handler, probe rollback/no generic retry, architecture rules, demo JAR smoke/negative config | Probe/harness không thay tiền/audit/session consumer; same-JAR restart không phải rollback accepted prior release hoặc Cloud deployment |
@@ -54,7 +56,7 @@ Xem [README hướng dẫn sử dụng](README.md), [TKCT](TKCT.md), [runtime ba
 
 ## 4. Dependency còn chặn hoàn thiện
 
-Đây là backlog tích hợp thực tế, không phải các primitive cần viết lại. Mười module nghiệp vụ đều 0 Java tại snapshot; owner theo tài liệu 11, không suy trách nhiệm hạ tầng từ vai trò module/PM.
+Đây là dependency matrix của lần18/11/2026, giữ để truy vết task/report gốc; không dùng làm backlog thiếu-code của main. Mười module nghiệp vụ đều 0 Java tại snapshot gốc5bf84a6; main hiện đã có implementation/provider, nên các dòng thiếu-code bên dưới chỉ truy vết nguyên nhân Blocked cũ; owner theo tài liệu11, không suy trách nhiệm hạ tầng từ vai trò module/PM.
 
 | Dependency / owner | Phần thiếu | Task/AC bị ảnh hưởng | Điều kiện tiếp tục |
 |---|---|---|---|
@@ -101,7 +103,7 @@ Không sửa production code, migrations, runtime tests hoặc policy trong đ�
 
 ## 6. Căn cứ kiểm chứng và cách tiếp tục
 
-Runtime baseline 5bf84a6 trùng source/config/test hiện tại khi bỏ qua .gitkeep. Lần chạy gần nhất là E03 report 08: clean check, 203 pass/0 fail/error/skip, 23 suites; report chứa artifact JAR/source hashes, packaged demo startup/restart và 10 negative config cases. Đợt này đọc XML hiện có và đối chiếu metadata, **không gán timestamp mới cho lần test cũ**.
+Runtime baseline5bf84a6 là mốc của report08 gốc; không trùng main9c52b055 hiện hành. Lần chạy gần nhất là E03 report 08: clean check, 203 pass/0 fail/error/skip, 23 suites; report chứa artifact JAR/source hashes, packaged demo startup/restart và 10 negative config cases. Đợt này đọc XML hiện có và đối chiếu metadata, **không gán timestamp mới cho lần test cũ**.
 
 | Kiểm tra trong đợt docs này | Actual |
 |---|---|

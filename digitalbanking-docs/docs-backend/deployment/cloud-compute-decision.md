@@ -38,7 +38,7 @@ Chọn **AWS EC2 x86_64**, instance class `t3` hoặc `t3a`, Ubuntu LTS, Docker 
 
 Không chọn `t4g` vì `t4g` dùng ARM64. Chỉ dùng ARM sau khi kiểm tra toàn bộ image và native dependency.
 
-EC2 được đặt trong public subnet để giảm NAT Gateway cost; chỉ Nginx `80/443` public. Đóng `22/tcp` và dùng AWS Systems Manager Session Manager. RDS nằm private subnet, không public.
+EC2 được đặt trong public subnet để giảm NAT Gateway cost; chỉ Nginx `80/443` public. CD hiện cần đường SSH tới host với strict known-hosts; giới hạn network theo cấu hình thật. SSM chưa được workflow dùng để deploy. RDS nằm private subnet, không public.
 
 Baseline resource không phải capacity proof. D5 phải đo CPU, memory, disk I/O, DB pool và latency trước khi kết luận.
 

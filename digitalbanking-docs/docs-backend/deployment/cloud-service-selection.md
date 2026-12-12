@@ -34,8 +34,8 @@ Mỗi service phải có đủ:
 | DNS | Cloudflare DNS, DNS-only | Route 53, Cloud DNS, DO DNS | Domain, DNS plan, query/proxy cost | Provider-neutral DNSSEC/API; does not couple domain to AWS |
 | TLS | Let's Encrypt + Nginx | ACM, managed LB, Origin Cert | Renewal and operational cost | Portable termination on existing Nginx topology |
 | Registry | Amazon ECR | GHCR, GAR, DOCR, Docker Hub | Private storage, scan, pull egress, retention | EC2 IAM pull, private digest and AWS security evidence |
-| CI/CD | GitHub Actions + GitHub OIDC | GitLab CI, Cloud Build, Jenkins | Runner, artifact retention, deploy runs | Existing source/review platform; no long-lived AWS key |
-| Runtime secrets | AWS Secrets Manager | SSM Parameter Store, protected file, Vault | Secret count, API calls, KMS, rotation | IAM, versioning, CloudTrail and rotation path |
+| CI/CD | GitHub Actions + GitHub secrets + optional SSH EC2 | OIDC/SSM, GitLab CI, Cloud Build, Jenkins | Runner, artifact retention, deploy runs | Hiện thực trong ci.yml/cd.yml; OIDC/SSM chưa được cấu hình |
+| Runtime secrets | Environment/property của process/host | Secrets Manager, SSM Parameter Store, protected file, Vault | Theo cơ chế thực tế của môi trường | Source chưa có runtime fetch từ Secrets Manager/SSM |
 | Monitoring | CloudWatch + Actuator + k6 | Prometheus/Grafana, Grafana Cloud | Log ingestion, retention, alarms | Native EC2/RDS logs, metrics and alarms; enough for D5 |
 | Backup | RDS backup/PITR + encrypted `pg_dump` to S3 | Provider snapshot, R2/Spaces | DB backup, S3 storage/requests, restore egress | Managed recovery plus portable encrypted restore |
 

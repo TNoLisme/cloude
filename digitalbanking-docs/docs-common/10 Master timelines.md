@@ -34,7 +34,7 @@ Kế hoạch mô tả công việc theo các nhóm **Thiết kế & Docs, Backen
 | --- | --- | --- | --- |
 | M1 — Requirements & Planning | Cuối W1 | Phạm vi, vai trò người dùng, các nghiệp vụ chính và thứ tự thực hiện được xác định | Scope, use cases, backlog, phân công theo vai trò |
 | M2 — Design & Documentation | Cuối W2 | Hoàn thiện thiết kế tổng thể và Docs làm cơ sở triển khai | Bộ Docs thiết kế, sơ đồ luồng, kế hoạch và tiêu chí nghiệm thu |
-| M3 — Identity & Account | Cuối W3 | Xác thực người dùng (password, passcode/FIDO/OTP), quản lý phiên và tài khoản hoạt động trên môi trường phát triển | Nghiệp vụ xác thực và quản lý tài khoản |
+| M3 — Identity & Account | Cuối W3 | Xác thực người dùng (password+OTP, native WebAuthn UV), quản lý phiên và tài khoản hoạt động trên môi trường phát triển | Nghiệp vụ xác thực và quản lý tài khoản |
 | M4 — Transfer & Ledger | Cuối W4 | Chuyển tiền, step-up authentication, kiểm soát số dư, trạng thái giao dịch và chống xử lý trùng hoạt động đúng | Nghiệp vụ chuyển tiền có kiểm tra tính nhất quán |
 | M5 — Operation & Risk | Cuối W5 | Nghiệp vụ Operator/Admin, maker/checker, audit, rule-based fraud flagging và rà soát cờ hoàn thiện | Các luồng quản lý và kiểm soát rủi ro |
 | M6 — Integration & Quality Gate | Cuối W6 | Các nghiệp vụ kết nối thành một ứng dụng; kiểm thử bảo mật và tiền, sửa lỗi nghiêm trọng | Test report, known issues, release candidate |
@@ -80,12 +80,12 @@ Kế hoạch mô tả công việc theo các nhóm **Thiết kế & Docs, Backen
 | --- | --- | --- | --- |
 | 3.1 | Xây dựng luồng đăng nhập password, kiểm soát trạng thái người dùng và khóa tạm thời khi nhập sai | Backend | Luồng đăng nhập và kiểm soát trạng thái |
 | 3.2 | Xử lý opaque session, CSRF token, đăng xuất và các tình huống hết hạn phiên | Backend | Quản lý phiên an toàn |
-| 3.3 | Triển khai xác thực passcode/FIDO/WebAuthn trên thiết bị tin cậy và challenge OTP (`LOGIN_NEW_DEVICE`, step-up) | Backend | Các luồng passcode/FIDO/OTP |
+| 3.3 | Triển khai xác thực native PIN/WebAuthn credential và raw-passcode fail-closed trên thiết bị tin cậy và challenge OTP (`LOGIN_NEW_DEVICE`, step-up) | Backend | Các luồng password+OTP/native UV |
 | 3.4 | Xây dựng thông tin khách hàng, tài khoản, kiểm tra quyền sở hữu, che dấu PII và truy vấn số dư | Backend | Nghiệp vụ customer & account |
 | 3.5 | Xây dựng màn hình đăng nhập, xác thực OTP/FIDO, danh sách/chi tiết tài khoản và dữ liệu seed mô phỏng | Frontend, Backend | Nhóm chức năng sử dụng được |
 | 3.6 | Cập nhật Docs theo quyết định kỹ thuật đã thực hiện và đồng bộ hợp đồng module | Thiết kế & Docs | Docs nhất quán với module định danh/tài khoản |
 
-**Cuối tuần:** người dùng có thể đăng nhập, xác thực đa phương thức và tra cứu tài khoản trong môi trường phát triển; các quy tắc passcode/FIDO/OTP và kiểm soát truy cập đã được thực thi.
+**Cuối tuần:** người dùng có thể đăng nhập, xác thực đa phương thức và tra cứu tài khoản trong môi trường phát triển; các quy tắc password+OTP/native UV và kiểm soát truy cập đã được thực thi.
 
 ### 4.4. Tuần 4 — Nghiệp vụ chuyển tiền và tính nhất quán tài chính
 

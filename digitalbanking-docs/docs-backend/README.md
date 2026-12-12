@@ -29,7 +29,7 @@ docs-backend/
 ├── 00. architecture & conventions.md           # [BE-ARCH-00] Chuẩn kiến trúc, phân lớp, giao dịch, bảo mật & quy ước Backend
 ├── deployment/
 │   ├── README.md                               # [BE-DEP-01] Hướng dẫn triển khai, release gate, backup/restore, rollback & runbooks
-│   ├── configuration.md                        # [BE-DEP-02] Cấu hình môi trường, application.yml, DB/Flyway V1-V10 & observability
+│   ├── configuration.md                        # [BE-DEP-02] Cấu hình môi trường, application.yml, DB/Flyway V1–V40 & observability
 │   └── common-readiness.md                     # [BE-COM-OPS-08] Checklist sẵn sàng ứng dụng, quản lý secret & vận hành gói JAR
 ├── workofteam/
 │   ├── README.md                               # Chỉ mục công việc chung của nhóm Backend
@@ -68,19 +68,19 @@ docs-backend/
 
 ## 3. Danh mục, Phân công & Trạng thái Thực thi 11 Module Backend
 
-| # | Thư mục Module | File Tham chiếu Tóm tắt | Owner chính | Mốc tập trung | Trạng thái triển khai (`18/11/2026`) |
+| # | Thư mục Module | File Tham chiếu Tóm tắt | Owner chính | Mốc tập trung | Trạng thái triển khai (`main 9c52b055`, 12/12/2026) |
 |---:|---|---|---|---:|---|
-| 1 | [[digitalbanking-docs/docs-backend/modules/identity/README.md]] | `modules/_overview/01-identity-auth.md` | **Đạt** | W3 | **Đã triển khai core/REST** (75 classes, migrations `V2`–`V4`, 597 tests; chờ ghép `AuditModuleApi`/`OtpGateway`/`CustomerQuery`) |
-| 2 | [[digitalbanking-docs/docs-backend/modules/customer/README.md]] | `modules/_overview/02-customer.md` | **Đạt** | W3 | **Đang phát triển / Skeleton** (Đã chốt hợp đồng `CustomerQuery` & schema `04` §4.2.2) |
-| 3 | [[digitalbanking-docs/docs-backend/modules/account/README.md]] | `modules/_overview/03-account.md` | **Đạt** | W3–W4 | **Đang phát triển / Skeleton** (Đã chốt hợp đồng `AccountQuery`, `AccountBalance` & schema `04` §4.3.1) |
-| 4 | [[digitalbanking-docs/docs-backend/modules/transfer/README.md]] | `modules/_overview/04-transfer.md` | **Vũ** | W4 | **Đã triển khai component/candidate, chờ ghép tích hợp** (`BE-TRF-01..07`, 163 tests Transfer; chờ ghép provider thật) |
-| 5 | [[digitalbanking-docs/docs-backend/modules/ledger/README.md]] | `modules/_overview/05-ledger.md` | **Phương** | W4 | **Đã triển khai component/candidate, chờ ghép tích hợp** (`BE-LED-01..03`, 162 tests Ledger + ArchUnit; chờ ghép `T2` & `V8`) |
-| 6 | [[digitalbanking-docs/docs-backend/modules/limit/README.md]] | `modules/_overview/06-limit.md` | **Vũ** | W4–W5 | **Đang phát triển / Skeleton** (Đã chốt hợp đồng guard/reservation `DEC-TRF-008` & schema `04` §4.5) |
-| 7 | [[digitalbanking-docs/docs-backend/modules/audit/README.md]] | `modules/_overview/07-audit.md` | **Thịnh** | W3–W5 | **Đã triển khai component/candidate, chờ ghép tích hợp** (`BE-AUD-01/02` writer, query, chain verifier — 171 tests; chờ mở public port & REST) |
-| 8 | [[digitalbanking-docs/docs-backend/modules/fraud/README.md]] | `modules/_overview/08-fraud.md` | **Thịnh** | W5 | **Đã triển khai component/candidate, chờ ghép tích hợp** (`BE-FRD-01` evaluator, JPA/JDBC persistence, review service — 45 tests) |
-| 9 | [[digitalbanking-docs/docs-backend/modules/notification/README.md]] | `modules/_overview/09-notification.md` | **Thịnh** | W4–W5 | **Đã triển khai component/candidate, chờ ghép tích hợp** (`BE-NOT-01` outbox service, `SKIP LOCKED` worker, simulator — 72 tests) |
-| 10 | [[digitalbanking-docs/docs-backend/modules/admin/README.md]] | `modules/_overview/10-admin.md` | **Đạt** *(Thịnh đồng phát triển)* | W5 | **Đang phát triển / Skeleton** (Đã chốt hợp đồng Maker-Checker, `IdentityRoleCommand` & `BE-ADM-01`) |
-| 11 | [[digitalbanking-docs/docs-backend/modules/common/README.md]] | `modules/_overview/11-common.md` | **Phương** | W2–W3 (duy trì) | **Hoàn thành** (30 Java files trên 5 sub-packages: `config`, `context`, `crypto`, `error`, `logging`) |
+| 1 | [[digitalbanking-docs/docs-backend/modules/identity/README.md]] | `modules/_overview/01-identity-auth.md` | **Đạt** | W3 | Đã ghép runtime opaque session/OTP/WebAuthn, StepUp/role providers và Customer/Audit/Notification; FIDO/SMS cần cấu hình môi trường. |
+| 2 | [[digitalbanking-docs/docs-backend/modules/customer/README.md]] | `modules/_overview/02-customer.md` | **Đạt** | W3 | Đã có self/staff read, CustomerQuery/DeliveryContact/RecipientNameQuery; activation + default Limit và CCCD self mã hóa. |
+| 3 | [[digitalbanking-docs/docs-backend/modules/account/README.md]] | `modules/_overview/03-account.md` | **Đạt** | W3–W4 | Đã có read/ownership, ASC lock/debit/credit và movement evidence; account status maker/checker V33, opening production ngoài scope. |
+| 4 | [[digitalbanking-docs/docs-backend/modules/transfer/README.md]] | `modules/_overview/04-transfer.md` | **Vũ** | W4 | Đã ghép T0/T1/T2/provider thật qua TransferCompositionConfiguration; HTTP retry/recovery evidence; scheduler recovery opt-in. |
+| 5 | [[digitalbanking-docs/docs-backend/modules/ledger/README.md]] | `modules/_overview/05-ledger.md` | **Phương** | W4 | LedgerPosting.postDoubleEntry/findEvidence đã ghép T2, MANDATORY và balanced pair; canonical V14. |
+| 6 | [[digitalbanking-docs/docs-backend/modules/limit/README.md]] | `modules/_overview/06-limit.md` | **Vũ** | W4–W5 | Đã có config/usage/reservation/effect, TransferLimits guard, default5M/20M và activation/backfill; LimitPolicy cần env trần hợp lệ. |
+| 7 | [[digitalbanking-docs/docs-backend/modules/audit/README.md]] | `modules/_overview/07-audit.md` | **Thịnh** | W3–W5 | Đã có AuditModuleApi C1/C2/C3, query/export, chain và retention/hold/archive copy; purge false, storage/job opt-in. |
+| 8 | [[digitalbanking-docs/docs-backend/modules/fraud/README.md]] | `modules/_overview/08-fraud.md` | **Thịnh** | W5 | Đã ghép rule/flag/review T2 và advisory v4/recipient activity/trace V34–V40; không dùng score quyết định tiền. |
+| 9 | [[digitalbanking-docs/docs-backend/modules/notification/README.md]] | `modules/_overview/09-notification.md` | **Thịnh** | W4–W5 | Đã ghép OTP gateway + transfer outbox/worker/lease/fence; SMS/worker opt-in, simulator chỉ test/dev opt-in. |
+| 10 | [[digitalbanking-docs/docs-backend/modules/admin/README.md]] | `modules/_overview/10-admin.md` | **Đạt** *(Thịnh đồng phát triển)* | W5 | Đã có role/limit/account-status/hold maker-checker, proof/idempotency/version, reads và ops detector; không tự duyệt. |
+| 11 | [[digitalbanking-docs/docs-backend/modules/common/README.md]] | `modules/_overview/11-common.md` | **Phương** | W2–W3 (duy trì) | Đã ghép IdentitySessionAuthenticator và provider nghiệp vụ; config/context/crypto/error/logging, HTTP quota process-local. |
 
 ---
 

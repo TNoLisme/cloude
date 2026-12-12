@@ -4,7 +4,7 @@
 > **Mã tài liệu:** BE-COM-GUIDE
 > **Phiên bản / ngày:** v1.1 / 18/11/2026
 > **Owner:** Phương; reviewer/sign-off: chưa review
-> **Trạng thái:** Hoàn thành nền tảng (30 Java files / 5 sub-packages); chờ nghiệm thu tích hợp toàn hệ thống / Cloud
+> **Trạng thái:** Nền tảng có39Java files/5packages ở main9c52b055; Identity và consumer nghiệp vụ đã ghép, nghiệm thu theo evidence từng release
 
 `common` cung cấp cấu hình/thời gian, request context, HTTP security, crypto/JCS/masking, lỗi và observability cho các module backend. Thư mục này chứa **tài liệu**; [Java source](../../../../digitalbanking-backend/src/main/java/com/simulatedbank/banking/common) nằm trong backend. Common không sở hữu bảng nghiệp vụ, không mở transaction tiền và không ghi audit thay owner.
 
@@ -37,7 +37,7 @@ Người mới nên đọc README → [CURRENT-STATE.md](CURRENT-STATE.md) → p
 
 README hướng dẫn sử dụng; TKCT mô tả thiết kế/implementation; task quy định AC; verification ghi kết quả thực; final report tổng hợp state. Không lấy report làm đặc tả mới.
 
-Hiện **5/8 task implementation Done** trong phạm vi công bố (01–04, 06), **3/8 Blocked** (05, 07, 08); chưa sign-off toàn module. Code/test pass hoặc Done local không chứng minh consumer thật, Cloud hay toàn D1–D5 đã nghiệm thu. Các policy Đề xuất/Open giữ trạng thái nguồn.
+Tracker IMP-01..08 giữ trạng thái của lượt18/11/2026 (**5Done/3Blocked** tại revision đó). Main hiện đã có provider Identity/consumer nghiệp vụ và migrations; không coi các mục Blocked lịch sử là thiếu code hiện tại. Không tự đổi chữ ký nghiệm thu. Code/test pass hoặc Done local không chứng minh consumer thật, Cloud hay toàn D1–D5 đã nghiệm thu. Các policy Đề xuất/Open giữ trạng thái nguồn.
 
 ## 3. Sử dụng trong module của bạn
 
@@ -45,7 +45,7 @@ Hiện **5/8 task implementation Done** trong phạm vi công bố (01–04, 06)
 
 Inject `AppProperties`, `Clock` UTC và bean `businessZoneId`; không copy defaults. Dùng `clock.instant()` cho timestamp/TTL; business date theo nguồn và transaction boundary của owner. Các nhóm transfer/fraud/jobs trong AppProperties là cấu hình, không phải rule/job đã được common thực thi. Xem [TKCT §2.1](TKCT.md#21-gói-config).
 
-Demo dùng [application-demo.yml](../../../../digitalbanking-backend/src/main/resources/application-demo.yml): Secure=true, CORS origin tường minh và external DB/AES/HMAC secrets. Không ghép profile local/test vào demo hoặc lấy Compose local/.env.example làm cấu hình Cloud. Rotation nhiều khóa chưa hỗ trợ.
+Demo dùng [application-demo.yml](../../../../digitalbanking-backend/src/main/resources/application-demo.yml): Secure=true, CORS origin tường minh và external DB/AES/HMAC secrets. Không ghép profile local/test vào demo hoặc lấy Compose local/.env.example làm cấu hình Cloud. PII crypto có previous-keys để đọc khóa cũ; quy trình rotation/HMAC index/backups toàn môi trường vẫn phải được kiểm riêng.
 
 ### 3.2. Context và job
 
@@ -86,7 +86,7 @@ Cookie mutation cần session-bound CSRF; Bearer hợp lệ miễn CSRF theo con
 
 Từ response `X-Correlation-ID`, tìm `correlation_id` trong JSON log, dùng `request_id` phân biệt từng lần xử lý. Encoder **bỏ arbitrary message/arguments/stack trace và unknown MDC**; không dựa vào `logger.info(...)` tùy ý để lưu audit/business event. Owner cần coded event an toàn và audit port đúng trách nhiệm; technical log không thay C1/C2/C3 audit.
 
-Timer/histogram HTTP dùng route template, không gắn ID user/account/request/correlation/idempotency vào metric tags. `/actuator/health` là public probe tối giản; API health/metrics/Prometheus yêu cầu Admin/Auditor. Thiếu identity adapter thì authenticated production access chưa sẵn sàng. Xem [health](TKCT.md#46-health-và-operational-endpoints-đã-triển-khai), [observability](TKCT.md#62-logsmetricshealth).
+Timer/histogram HTTP dùng route template, không gắn ID user/account/request/correlation/idempotency vào metric tags. `/actuator/health` là public probe tối giản; API health/metrics/Prometheus yêu cầu Admin/Auditor. Main đã có `IdentitySessionAuthenticator`; health/metrics vẫn kiểm role từ phiên thật. Xem [health](TKCT.md#46-health-và-operational-endpoints-đã-triển-khai), [observability](TKCT.md#62-logsmetricshealth).
 
 ## 4. Chạy và kiểm tra
 

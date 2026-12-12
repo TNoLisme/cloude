@@ -3,7 +3,7 @@
 > **Dự án:** Digital Banking MVP
 > **Mã tài liệu:** `BE-MOD-SUM-04`
 > **Phiên bản:** 1.1
-> **Ngày cập nhật:** 18/11/2026
+> **Ngày cập nhật:** 12/12/2026 (số test component giữ theo report gốc)
 > **Module:** `com.simulatedbank.banking.transfer`
 > **Owner chính:** **Vũ** (Phối hợp: Phương — `ledger`, Đạt — `account` & `identity`, Thịnh — `fraud`, `audit`, `notification`, Thắng — FE)
 > **Mốc tập trung:** **Tuần 4 (W4)** theo `10 Master timelines.md`
@@ -19,12 +19,12 @@ Module `transfer` là bộ điều phối trung tâm của luồng chuyển ti�
 
 ## 2. Dữ liệu Sở hữu Độc quyền (`Write-Owner` trong Schema `banking`)
 
-Module `transfer` sở hữu độc quyền 2 bảng (`04. Database design & analysis.md` §4.4.1 & §4.4.3, migration `V7`):
+Module `transfer` sở hữu độc quyền 2 bảng (`04. Database design & analysis.md` §4.4.1 & §4.4.3, migration `V13`/`V24` (purpose V36, draft metadata V39)):
 
 | Bảng | Cột & Ràng buộc Trọng tâm | Quy tắc & Bất biến |
 |---|---|---|
-| **`banking.transfer`** | - `transfer_id BIGINT IDENTITY PK`, `reference_no VARCHAR(32) UNIQUE NOT NULL`<br>- `customer_id`, `initiated_by_user_id`, `source_account_id`, `destination_account_id`, `amount NUMERIC(19,2) CHECK (> 0)`, `currency CHAR(3) ('VND')`, `description`<br>- `status IN ('PENDING','COMPLETED','FAILED')`, `failure_code`, `step_up_challenge_id` (partial unique), `correlation_id`, `created_at`, `completed_at`, `updated_at`<br>- **Các cột Fencing & Recovery (`DEC-TRF-013/014`):** `attempt_epoch BIGINT NOT NULL DEFAULT 0`, `attempt_token VARCHAR(64)`, `attempt_owner VARCHAR(64)`, `attempt_lease_expires_at TIMESTAMPTZ`, `attempt_state IN ('NONE','CLAIMED','MANUAL')`, `recovery_attempt_count INT NOT NULL DEFAULT 0`, `recovery_first_attempt_at TIMESTAMPTZ`, `recovery_next_attempt_at TIMESTAMPTZ` | - `source_account_id <> destination_account_id`, `amount > 0`.<br>- **Terminal State Guard (`T-STATE-01`):** một khi đã chuyển sang `COMPLETED` hoặc `FAILED` thì bất biến, không bao giờ chuyển sang trạng thái khác.<br>- Token fencing (`attempt_epoch` / `attempt_token`) ngăn chặn worker cũ hoặc tiến trình bị treo ghi đè kết quả. |
-| **`banking.idempotency_record`** | - `idempotency_key VARCHAR(255) PK` (khóa toàn cục)<br>- `transfer_id BIGINT NOT NULL UNIQUE FK -> transfer`<br>- `request_hash CHAR(64) NOT NULL` (SHA-256 của JCS payload)<br>- `status IN ('RECEIVED','IN_PROGRESS','COMPLETED','FAILED')`<br>- `response_status SMALLINT`, `response_body JSONB` (đã che dấu PII)<br>- `created_at`, `completed_at`, `expires_at`<br>- **Các cột TTL Snapshot (`DEC-TRF-013`):** `ttl_t1_seconds INT NOT NULL`, `ttl_t1_config_version VARCHAR(128) NOT NULL`, `ttl_terminal_seconds INT`, `ttl_terminal_config_version VARCHAR(128)` | - Một `idempotency_key` toàn cục gắn với tối đa một `transfer_id`; kiểm tra khớp `initiated_by_user_id`, `customer_id` và `request_hash` trước khi replay.<br>- Thời hạn lưu trữ mặc định/tối thiểu **24 giờ (`86400 giây`)** tính từ `completed_at` (`expires_at = GREATEST(expires_at, completed_at + ttl_terminal_seconds)`); tuyệt đối không xóa (`purge`) bản ghi của giao dịch còn `PENDING` (`DEC-TRF-005`). |
+| **`banking.transfer`** | - `transfer_id BIGINT IDENTITY PK`, `reference_no VARCHAR(32) UNIQUE NOT NULL`<br>- `customer_id`, `initiated_by_user_id`, `source_account_id`, `destination_account_id`, `amount NUMERIC(19,2) CHECK (> 0)`, `currency CHAR(3) ('VND')`, `description`<br>- `status IN ('PENDING','COMPLETED','FAILED')`, `failure_code`, `step_up_challenge_id` (partial unique), `correlation_id`, `created_at`, `completed_at`, `updated_at`<br>- **Các cột Fencing & Recovery (`DEC-TRF-013/014`):** `attempt_epoch BIGINT NOT NULL DEFAULT 0`, `attempt_token UUID`, `attempt_owner VARCHAR(64)`, `attempt_lease_expires_at TIMESTAMPTZ`, `attempt_state IN ('IDLE','CLAIMED','FAILURE_PENDING','MANUAL','DONE')`, `recovery_attempt_count INT NOT NULL DEFAULT 0`, `recovery_first_attempt_at TIMESTAMPTZ`, `recovery_next_attempt_at TIMESTAMPTZ` | - `source_account_id <> destination_account_id`, `amount > 0`.<br>- **Terminal State Guard (`T-STATE-01`):** một khi đã chuyển sang `COMPLETED` hoặc `FAILED` thì bất biến, không bao giờ chuyển sang trạng thái khác.<br>- Token fencing (`attempt_epoch` / `attempt_token`) ngăn chặn worker cũ hoặc tiến trình bị treo ghi đè kết quả. |
+| **`banking.idempotency_record`** | - `idempotency_key VARCHAR(255) PK` (khóa toàn cục)<br>- `transfer_id BIGINT NOT NULL UNIQUE FK -> transfer`<br>- `request_hash CHAR(64) NOT NULL` (SHA-256 của JCS payload)<br>- `status IN ('RECEIVED','IN_PROGRESS','COMPLETED','FAILED')`<br>- `response_status SMALLINT`, `response_body JSONB` (đã che dấu PII)<br>- `created_at`, `completed_at`, `expires_at`<br>- **Các cột TTL Snapshot (`DEC-TRF-013`):** `ttl_t1_seconds BIGINT NOT NULL`, `ttl_t1_config_version VARCHAR(128) NOT NULL`, `ttl_terminal_seconds BIGINT`, `ttl_terminal_config_version VARCHAR(128)` | - Một `idempotency_key` toàn cục gắn với tối đa một `transfer_id`; kiểm tra khớp `initiated_by_user_id`, `customer_id` và `request_hash` trước khi replay.<br>- Thời hạn lưu trữ mặc định/tối thiểu **24 giờ (`86400 giây`)** tính từ `completed_at` (`expires_at = GREATEST(expires_at, completed_at + ttl_terminal_seconds)`); tuyệt đối không xóa (`purge`) bản ghi của giao dịch còn `PENDING` (`DEC-TRF-005`). |
 
 ---
 
@@ -57,10 +57,10 @@ Module `transfer` sở hữu độc quyền 2 bảng (`04. Database design & ana
 3. **Pha `T2` — Hạch toán Nguyên tử (`READ_COMMITTED`, `lock_timeout = 2s`, `statement_timeout = 5s`):**
    - Tuân thủ nghiêm ngặt thứ tự khóa toàn cục (`DEC-TRF-008`):
      1. `Limit.lockStepUpGuard(customerId)`.
-     2. Khóa dòng `transfer` (`FOR UPDATE NOWAIT`) và kiểm tra fencing token (`attempt_epoch`/`attempt_token`).
+     2. Khóa dòng `transfer` (`FOR UPDATE SKIP LOCKED`) và kiểm tra fencing token (`attempt_epoch`/`attempt_token`).
      3. `AccountBalance.lockTransferAccounts(sourceId, destId)` (`ORDER BY account_id ASC FOR UPDATE`).
-     4. Chụp mốc thời gian kết thúc logic `terminal_at = clock_timestamp()` từ primary, quy đổi ngày nghiệp vụ `Asia/Ho_Chi_Minh`, rồi gọi `Limit.lockAndCheckLimitsInT2(customerId, sourceId, amount, businessDate)` (`CUSTOMER` trước, `ACCOUNT` sau).
-     5. `FraudEvaluationPort.evaluateTransferInT2(snapshot)` (In-process, ngân sách 1 giây, cô lập lỗi bằng JDBC Savepoint fail-open).
+     4. Chụp mốc thời gian kết thúc logic `terminal_at = clock_timestamp()` từ primary, quy đổi ngày nghiệp vụ `Asia/Ho_Chi_Minh`, rồi gọi `TransferLimits.lockAndCheck(guard, reservation, terminalAt, businessDate)` (`CUSTOMER` trước, `ACCOUNT` sau).
+     5. `FraudEvaluation.evaluateTransfer(facts)` (In-process, ngân sách 1 giây, cô lập lỗi bằng JDBC Savepoint fail-open).
      6. `AccountBalance.debitConditional(...)` & `AccountBalance.credit(...)`.
      7. `LedgerPosting.postDoubleEntry(...)` (ghi 2 dòng `seq 1 DEBIT` & `seq 2 CREDIT`, kiểm tra đồng bộ cặp bút toán trước pha audit theo `DEC-TRF-009`).
      8. `Limit.settleOrReleaseReservation(...)` (chốt sang `limit_usage` đúng một lần khi `COMPLETED`, hoặc giải phóng reservation khi `FAILED`).
@@ -68,7 +68,7 @@ Module `transfer` sở hữu độc quyền 2 bảng (`04. Database design & ana
      10. Cập nhật `transfer` và `idempotency_record` sang `COMPLETED` (`HTTP 201`) hoặc `FAILED` (`HTTP 422`), cập nhật `ttl_terminal_seconds` và `expires_at`.
      11. Flush toàn bộ thay đổi nghiệp vụ trước khi lấy khóa audit; gọi `AuditModuleApi.recordInTransaction` tuần tự cho từng cờ `FRAUD_FLAG_CREATED` (`C2`) theo `flag_id ASC`, sau đó ghi `TRANSFER_COMPLETED` hoặc `TRANSFER_FAILED` (`C1`) ở bước cuối cùng. Mọi lỗi ghi audit `C1`/`C2` đều làm rollback toàn bộ `T2` (`DEC-TRF-007`).
 4. **Đối soát & Phục hồi Giao dịch `PENDING` (`TransferRecoveryJob` — `DEC-TRF-006/010/014`):**
-   - Chạy khi khởi động và định kỳ mỗi **60 giây**, quét các giao dịch `PENDING` có tuổi $\ge 300\text{ giây}$ theo giao thức 2 pha (Pha 1: chiếm quyền xử lý dưới customer guard + `SKIP LOCKED` và commit `attempt_epoch`/`attempt_token`/lease; Pha 2: kiểm tra bằng chứng trên `Account`, `Ledger`, `Limit`, `Audit` để hoàn tất `TRANSFER_RECONCILED`, chạy lại `T2` nếu chưa phát sinh hiệu ứng tiền tệ, hoặc chuyển `MANUAL` + phát cảnh báo khi bằng chứng lệch).
+   - Chỉ đăng ký khi `app.transfer.recovery.enabled=true` (mặc định false); khi bật chạy tại ApplicationReady và fixed delay **60 giây**, quét các giao dịch `PENDING` có tuổi $\ge 300\text{ giây}$ theo giao thức 2 pha (Pha 1: chiếm quyền xử lý dưới customer guard + `SKIP LOCKED` và commit `attempt_epoch`/`attempt_token`/lease; Pha 2: kiểm tra bằng chứng trên `Account`, `Ledger`, `Limit`, `Audit` để hoàn tất `TRANSFER_RECONCILED`, chạy lại `T2` nếu chưa phát sinh hiệu ứng tiền tệ, hoặc chuyển `MANUAL` + phát cảnh báo khi bằng chứng lệch).
 
 ---
 
@@ -79,4 +79,4 @@ Module `transfer` sở hữu độc quyền 2 bảng (`04. Database design & ana
 3. [x] Hiện thực HTTP boundary candidate (`TransferController`, `TransferCreateInput`, `TransferCreateService`, `TransferQueryService`, `SecurityDenyAudit`) (`BE-TRF-03`).
 4. [x] Hiện thực `TransferRequestHash`, `IdempotencyDecision`, `StepUpAmountPolicy`, `IdempotencyRetention`, `TransferReferenceGenerator`, `TransferPreflightCandidate`, `TransferIntentCandidate` và `TransferCreateOrchestrator` (`BE-TRF-04`).
 5. [x] Hiện thực `TransferSettlementCandidate` (`T2`), `TransferRecoveryCandidate` / `TransferRecoveryJob` (`BE-TRF-05`, `BE-TRF-06`) cùng tích hợp telemetry/metrics/outbox mapping (`BE-TRF-07`) với 163 tests Transfer PASS.
-6. [ ] Đánh số migration `V7` theo chuỗi `DEC-COM-001`, ghép nối các provider thật (`account`, `limit`, `ledger`, `identity`, `audit`, `fraud`, `notification`), kích hoạt bean production và chạy bộ kiểm thử nghiệm thu `D1`–`D5` (`BE-TRF-08`, `BE-TRF-09`).
+6. [x] Migration V13/V24 và provider Account/Limit/Ledger/Identity/Audit/Fraud/Notification đã ghép qua TransferCompositionConfiguration; bean HTTP/T1/T2 đã kích hoạt. D1–D5/cloud nghiệm thu theo evidence riêng, recovery scheduler opt-in.
