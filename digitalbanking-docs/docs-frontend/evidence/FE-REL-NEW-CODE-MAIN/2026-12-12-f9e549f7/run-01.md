@@ -31,3 +31,15 @@ Design/feature đã được đồng bộ trong các task nguồn. Lượt xuấ
 ## 6. Kết quả lần chạy
 
 Đang kiểm tra. `git fetch origin` ban đầu bị sandbox chặn ghi FETCH_HEAD; chạy với quyền mở rộng thành công. `gh` không có trong PATH; dùng GitHub connector cho PR/checks.
+
+## Kiểm tra và xuất bản nhánh — 12/12/2026
+
+- Commit FE e39ae255 và merge main 64333190274a7711ba3e075fd7d48aa5e49d7b56; đã push origin/codex/fe-main-update-20261212 bằng git push thông thường. Không force push.
+- Merge origin/main@16884b60 có 3 conflict tài liệu: DECISIONS nối các quyết định FE mới với các quyết định DOC trên main; tracker giữ cập nhật main ngoài conflict và nhật ký FE đầy đủ hơn; phiếu audit-to-main giữ receipt kết quả thực tế thay đoạn chuẩn bị cũ. Source FE/BE không có conflict.
+- git diff origin/main...HEAD --check -- . ':!*.log': exit0. Raw logs cũ có blank line EOF; giữ nguyên bằng chứng. Không diff backend/OpenAPI/workflows so với main.
+- pnpm check: exit1; lint/typecheck/api:check/format:check đạt; test 458 pass, 5 fail, 2 skip / 67 file. Bốn fail timeout20s (AuthPreview, CustomerPreview, dashboard profile, MakerChecker), một TransferPreview không tìm thấy combobox trong findByRole. Build chưa chạy trong lệnh này vì test fail. Log .tmp/fe-main-publish-check.log local. Đang chạy full suite tuần tự --maxWorkers=1, giữ timeout mặc định20s.
+- GitHub connector create_pull_request: 403 Resource not accessible by integration, chưa tạo PR. Cách gọi API dùng credential Git hiện có bị auto-review từ chối vì chưa được người dùng chấp thuận rõ việc dùng credential cho API mutations; chưa chạy lệnh/script đó. Đã hỏi người dùng cho phép dùng phiên Git tạo/merge PR; đang chờ. Không bypass rejection, không merge/push main.
+
+Nguồn chat cùng lượt 12/12/2026: người dùng trả lời câu hỏi quyền API “Cho phép dùng phiên Git để tạo/merge PR”. Sau chấp thuận, script .tmp/fe-main-publish.cjs dùng Git Credential Manager chỉ trong memory, không ghi/in credential; tạo draft PR #27 thành công: https://github.com/TNoLisme/cloude/pull/27 ; head64333190274a7711ba3e075fd7d48aa5e49d7b56/base16884b6094877810b5b96f35764bd18a2cd914c3. API branch cho thấy main chưa bật protection; vẫn giữ gate CI/review, không tự bỏ checks. Chưa merge.
+
+`pnpm build` sau merge main: exit0, Vite build17.52s; giữ warning bundle>500kB/Zod annotation. CI PR #27 run48963605838 đang chạy; changes success, backend skipped vì không thay BE/API/workflows. Các ca fail ban đầu (dashboard profile, CustomerPreview, MakerChecker, AuthPreview, TransferPreview) đã đạt trong lượt tuần tự mặc định20s; chưa kết luận toàn suite cho tới khi lệnh kết thúc.
