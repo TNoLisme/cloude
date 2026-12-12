@@ -78,3 +78,7 @@ Desktop và tablet giữ artwork hiện có của `AuthSplitLayout`. Nửa phả
 ## FE-FND-03-UIUX — 04/12/2026
 
 Màu/radius/spacing tương đương chuyển sang semantic token, input mobile và reduced-motion theo shared foundation. Bố cục OTP, slot6–8, contract, expiresAt và các budget login giữ nguyên. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
+
+## Dùng chung UI OTP với chuyển tiền — 12/12/2026
+
+Theo yêu cầu dùng kiểu OTP login cho transfer step-up, CSS OtpChallenge chuyển từ features/auth/v2 sang shared/ui. Login dùng OtpCodeInput chung: một input thật giữ RHF/ref/onBlur/errors, autocomplete/caret/paste6–8 số và các ô trang trí aria-hidden. Giao diện và controller/cooldown/expiry/attempts của login giữ nguyên; transfer không dùng controller/session login. Kiểm chứng và giới hạn tại [phiếu OTP UI](../../evidence/FE-03-01-OTP-UI/2026-12-12-4ddaf17c/run-01.md).

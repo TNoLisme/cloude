@@ -632,7 +632,7 @@ Kết quả FE-04-01-COMPLETED-HISTORY: lint/typecheck/API generated/format/buil
 
 ### FE-02-01-PROFILE-PHONE — 12/12/2026
 
-Yêu cầu hiện số điện thoại đầy đủ trong hồ sơ customer. Điều tra source xong: BE trả phoneMasked, contract self hiện vẫn mask và DTO dùng chung staff. Phần code bị chặn chờ chốt đề xuất field phone nullable chỉ cho GET /customers/me, staff tiếp tục masked; không tự nới permission/schema. Chưa sửa ứng dụng, chưa API/browser/tests mới. [Phiếu và phương án](../evidence/FE-02-01-PROFILE-PHONE/2026-12-12-f9e549f7/run-01.md).
+Yêu cầu hiện số điện thoại đầy đủ trong hồ sơ customer. Điều tra source xong: BE trả phoneMasked, contract self hiện vẫn mask và DTO dùng chung staff. Mốc điều tra ban đầu chờ chốt field phone nullable chỉ self; đã được người dùng chốt tiếp trong DEC-SELF-FULL-NUMBERS-20261212 và chuyển triển khai tại FE-02-01-SELF-FULL-NUMBERS phía dưới. Không còn blocker phạm vi này; review/acceptance giữ riêng. [Phiếu và phương án](../evidence/FE-02-01-PROFILE-PHONE/2026-12-12-f9e549f7/run-01.md).
 
 ## FE-03-02-RECEIPT-UI — 12/12/2026
 
@@ -643,3 +643,35 @@ Kết quả FE-03-02-RECEIPT-UI12/12: Chờ review UI/mock; lint/typecheck/build
 ## FE-REL-NEW-CODE-MAIN — 12/12/2026
 
 Theo chat người dùng “push code mới lên nhánh main giúp tôi”: xuất bản các sửa login/history/transfer receipt và evidence có sẵn; giữ các thay đổi riêng của main. Đang kiểm tra trước PR/merge, không đóng task cha hoặc GAP phone. [Phiếu xuất bản](../evidence/FE-REL-NEW-CODE-MAIN/2026-12-12-f9e549f7/run-01.md).
+
+Kết quả FE-REL-NEW-CODE-MAIN12/12: PR #27 merged main9e6692ef sau CI #30/run48963897257 success (FE pnpm check đạt, backend skipped đúng path). Local lint/type/API/format/build đạt; full suite tuần tự timeout20s đạt463pass/2skip; lượt pnpm check parallel ban đầu458pass/5fail/2skip giữ trong evidence. Đã fetch xác minh commit4ddaf17c là ancestor main và source FE khớp. Không đóng UI/API thật/GAP phone/task cha; receipt này còn local sau merge.
+
+## FE-01-01-QUICK-LOGIN-UI — 12/12/2026
+
+Theo ảnh/chat người dùng: thiết kế lựa chọn PIN/sinh trắc/FIDO thành box riêng với khoảng cách/phân cách, icon bảo mật, nền xanh nhẹ, nhãn hai dòng và mũi tên. Giữ native guard/username/pending/cooldown/contract. Đang kiểm browser và checks; chưa duyệt UI, không đóng FE-01-01/GAP-04, chưa commit/push. [Phiếu](../evidence/FE-01-01-QUICK-LOGIN-UI/2026-12-12-4ddaf17c/run-01.md).
+
+Kết quả QUICK-LOGIN-UI12/12: Chờ review UI; lint/typecheck/format/API/build đạt, AuthFlow22/22 đạt. Chrome headless component harness1440/768/360 đạt khoảng cách60px, no overflow, keyboard/username/pending/capability checks; ảnh và giới hạn native test tại phiếu trên. Chưa commit/push, không đóng task cha/API thật.
+
+## FE-03-01-OTP-UI — 12/12/2026
+
+Áp dụng kiểu OTP login cho M5 challenge theo chat người dùng: shared CSS/input6–8 ô, card/icon/countdown/action, giữ canVerify/canResend/intent/key/body và purpose API riêng. Không đổi ngưỡng step-up/hard limit. Regression56/56 đạt; đang hoàn tất browser/docs, chờ review UI, chưa API thật/commit/push/merge. [Phiếu/ảnh](../evidence/FE-03-01-OTP-UI/2026-12-12-4ddaf17c/run-01.md).
+
+Kết quả FE-03-01-OTP-UI12/12: Chờ review UI/mock; lint/type/API/format/build đạt,4file/56test đạt (AuthFlow22/cooldown14/dashboard10/controller10). Chrome MSW1440/768/360 đạt OTP sai/resend/đúng,6–8ô/Enter, không overflow/pageerror và giữ cùng key/body; desktop thêm expired/cancel đạt. Không kiểm BE thật/invariant, không đóng task cha/GAP hoặc push/merge; [phiếu và ảnh](../evidence/FE-03-01-OTP-UI/2026-12-12-4ddaf17c/run-01.md).
+
+## FE-04-01-COLLAPSIBLE-FILTER — 12/12/2026
+
+Theo chat người dùng: thêm Thu gọn/Mở rộng bộ lọc lịch sử customer (v1/preview); mặc định mở, giữ draft/filter/URL/query/COMPLETED khi ẩn. Checks lint/type/API/format/build đạt;15/15 regression tests và Chrome mock1440/768/360 đạt keyboard/hidden-tab/draft/query/no-refetch/no-overflow. Chờ review UI; chưa API hosted hoặc đóng task cha, chưa commit/push bản chỉnh mới. [Phiếu và ảnh](../evidence/FE-04-01-COLLAPSIBLE-FILTER/2026-12-12-4ddaf17c/run-01.md).
+
+## FE-02-01-HEADER-SECURITY — 12/12/2026
+
+Đã bỏ nút Bảo mật khỏi customer header theo ảnh/chat người dùng, giữ mục menu và Đăng xuất. Lint/type/format/build đạt; Chrome MSW1440/768/360 xác nhận menu mở được workspace, header không còn nút trùng, logout hiện và không overflow/pageerror. Chờ review UI, không đổi API/quyền hoặc đóng task cha; chưa commit/push. [Phiếu/ảnh](../evidence/FE-02-01-HEADER-SECURITY/2026-12-12-4ddaf17c/run-01.md).
+
+## FE-02-01-SELF-FULL-NUMBERS — 12/12/2026
+
+Chốt người điều hành12/12/2026: self phone đầy đủ/null tại hồ sơ; STK chính chủ đầy đủ tại home/account/source selector/history account filter. Không mở phone/accountNumber cho staff hoặc counterparty/history/receipt. Email/CCCD/OTP/quyền/DB schema không đổi. Hiện trực tiếp, không OTP riêng khi đọc; no-store và không plaintext log/persistent storage. Người dùng đã chốt toàn bộ đề xuất, thay blocker PROFILE-PHONE về phạm vi. Đã đồng bộ common07/security/modules/SRS/OpenAPI1.10.0 và implementation owner HTTP DTO/FE/mock; đang kiểm tra ownership/foreign/staff/crypto/no-store và hồi quy. Chưa BE/BA/Security sign-off, API hosted/UI acceptance/task cha chưa đóng; không commit/push/merge/deploy. [Phiếu](../evidence/FE-02-01-SELF-FULL-NUMBERS/2026-12-12-4ddaf17c/run-01.md).
+
+Kết quả SELF-FULL-NUMBERS12/12: implementation theo chốt đã có; BE local PostgreSQL/HTTP/architecture/unit86/86 đạt, FE targeted56/56 và lint/type/API/format/build đạt. Browser MSW1440/768/360 kiểm full self/null/zero đầu/nguồn tiền/filter và masked counterpart/email/storage/URL đạt. Self-only response fields mới, staff giữ masked, không migration. Full FE lượt rộng còn lỗi timeout/selector và đã dừng, không ghi full gate xanh. Chờ review UI/owner và hosted API/browser trên deployment mới, task cha/GAP khác không đóng; chưa commit/push/merge. [Phiếu và artifacts](../evidence/FE-02-01-SELF-FULL-NUMBERS/2026-12-12-4ddaf17c/run-01.md).
+
+## FE-REL-SELF-NUMBERS-CLOUD — 12/12/2026
+
+Theo yêu cầu push main và theo dõi cloud: xuất bản quick login/transfer OTP/history filter/header/self phone-STK cùng contract/docs/evidence; chờ full CI FE/BE/Docker trước merge, theo dõi CD hiện có và ghi rõ EC2 nếu skipped. Không đóng task cha/owner/human UAT từ thao tác release. [Phiếu](../evidence/FE-REL-SELF-NUMBERS-CLOUD/2026-12-12-4ddaf17c/run-01.md).

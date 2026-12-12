@@ -189,3 +189,11 @@ Environment: PostgreSQL 16 (Testcontainers, Flyway `V1`–`V8`, Hibernate `valid
 | Version | Ngày | Nội dung |
 |---|---|---|
 | v1.0 | 18/11/2026 | `AccountController` + DTO `AccountSummary`/`AccountDetail`/`AccountsResponse`, owner/staff dispatch, 17 HTTP tests trên PostgreSQL 16; full `./gradlew build --max-workers=1` **BUILD SUCCESSFUL**: 98 classes / 1166 tests / 0 failure/error/skip; [DEC-ACC-005](../../../../DECISIONS.md) |
+
+## DEC-SELF-FULL-NUMBERS-20261212 — 12/12/2026
+
+Chốt người điều hành12/12/2026: self phone đầy đủ/null tại hồ sơ; STK chính chủ đầy đủ tại home/account/source selector/history account filter. Không mở phone/accountNumber cho staff hoặc counterparty/history/receipt. Email/CCCD/OTP/quyền/DB schema không đổi. Hiện trực tiếp, không OTP riêng khi đọc; no-store và không plaintext log/persistent storage.
+
+Implementation FE-02-01-SELF-FULL-NUMBERS: CustomerProfileController chỉ role CUSTOMER self → CustomerProfileService.getMyProfileWithPhone → requireOwned rồi giải mã, OwnerCustomerProfileResponse bọc masked DTO với JsonUnwrapped; staff DTO/service không thêm phone. AccountController list/self detail → OwnerAccountReadService: gọi AccountAccessService trước; port JdbcOwnerAccountNumbers truy vấn account_no_enc theo customer_id và tập account_id đã xác thực, giải mã+kiểm định dạng/last4, thiếu hàng/crypto lỗi fail-closed. Owner HTTP DTO bọc masked AccountSummary/Detail; AccountQuery/customer.api/AccountRef không chứa trường đầy đủ. DTO/application wrappers redacted toString. Không migration, không thay permission hay tiền/OTP. Không ghi owner BE/Security đã duyệt từ chốt người dùng.
+
+Phiếu: docs-frontend/evidence/FE-02-01-SELF-FULL-NUMBERS/2026-12-12-4ddaf17c/run-01.md. Các evidence cũ thuộc revision gốc, không chứng minh bản sửa mới.

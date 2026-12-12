@@ -220,11 +220,6 @@ export function V1CustomerDashboard({
             <strong>{auth.user.displayName}</strong>
           </div>
           <div className={styles.topActions}>
-            {securitySettings && (
-              <Button disabled={ending} onClick={() => go("/security/devices")}>
-                Bảo mật
-              </Button>
-            )}
             <Button
               className="banking-logout"
               icon={<LogoutOutlined aria-hidden="true" />}

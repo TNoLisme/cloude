@@ -353,3 +353,7 @@ C:/project/cloude đã pull fast-forward tới8e7429eb, OpenAPI1.9.0/FlywayV1–
 Để test API thật, trong digitalbanking-frontend cài dependency theo frozen lockfile và dùng pnpm dev:api --host localhost; pnpm dev mặc định chạy mode mock. Dùng origin/CORS và API_PROXY_TARGET đúng môi trường được cấp. Rebuild/restart BE/FE đang chạy sau khi cập nhật source. Lượt đồng bộ này giữ .env, không khởi động lại runtime, chạy migration hoặc xác nhận manual test đạt.
 
 Toolchain Windows10/12/2026: đã cài pnpm10.34.9 tại user npm prefix; PowerShell mới dùng pnpm.cmd để gọi CLI. Frozen install đã đạt trên source8e7429eb, xem [phiếu pnpm](../evidence/FE-REL-V1-LOCAL-SYNC/2026-12-10-8e7429eb/run-02-pnpm.md). API_PROXY_TARGET dùng URL http://127.0.0.1:18080 không thêm dấu gạch chéo ngược.
+
+## Self phone/accountNumber — 12/12/2026
+
+Dev mock v1: /customer?uiuxPreview=v1, /customer/profile?uiuxPreview=v1 và /customer/accounts/3001?uiuxPreview=v1 dùng fixture ownerProfile/ownerAccount/ownerAccounts tổng hợp (SĐT0901234123/STK000000003001). /customer/profile?uiuxPreview=v1&uiuxState=profile-no-phone kiểm phone=null → Chưa cập nhật. Chỉ dev/test MSW, không fallback BE. uiuxRole=staff giữ masked account detail và403 cho self profile/accounts. Schema v2 Draft không đổi. Tài liệu/receipt kiểm chứng: evidence/FE-02-01-SELF-FULL-NUMBERS/2026-12-12-4ddaf17c/run-01.md. Không dùng fixture để suy ra quy tắc BE hoặc OTP thật.

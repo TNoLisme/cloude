@@ -167,3 +167,7 @@ BankingAppearance chỉ bọc renderAuthenticated. Login/password/passcode picke
 ## FE-01-01-LOGIN-MESSAGES — 12/12/2026
 
 Quyết định từ chat người dùng: chỉ hiện lỗi sai tên đăng nhập/mật khẩu trên form login, bỏ phần kiểm tra lại phiên và ghi chú đăng ký/khôi phục đang chờ hợp đồng. V1/v2 dùng thông báo chung AUTH_INVALID_CREDENTIALS, không hiển thị code/mã hỗ trợ hoặc lỗi API khác; ẩn flow notice khi anonymous. Validation nhập liệu và cơ chế khóa request/Retry-After vẫn áp dụng. Không đổi bootstrap/OTP/thu hồi phiên phía BE. Đây là ngoại lệ UI login so với thông báo session/logout và API-ERR-01 ở các mục lịch sử; không thay việc phân loại kết quả server trong controller. [Evidence](../evidence/FE-01-01-LOGIN-MESSAGES/2026-12-12-f9e549f7/run-01.md); chờ review, không đóng FET-01/13/task cha.
+
+### FE-01-01-QUICK-LOGIN-UI — 12/12/2026
+
+Theo ảnh và yêu cầu người dùng: tách lựa chọn PIN/sinh trắc/FIDO khỏi submit mật khẩu bằng phân cách/khoảng cách, trình bày box có icon/nhãn chính-phụ/mũi tên. Giữ toàn bộ điều kiện capability/browser/device, username validation, pending/cooldown và loginWithDevice; chỉ đổi UI, không đổi API/security. Chờ người dùng review. [Design](../design/screens/AUTH-LOGIN.md), [phiếu và checks](../evidence/FE-01-01-QUICK-LOGIN-UI/2026-12-12-4ddaf17c/run-01.md).

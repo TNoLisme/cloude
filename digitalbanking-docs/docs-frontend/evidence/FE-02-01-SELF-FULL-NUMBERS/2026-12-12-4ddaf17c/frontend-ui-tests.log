@@ -1,0 +1,25 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx (10 tests) 38080ms
+   ✓ integrated M5 form: validation/review  3991ms
+   ✓ integrated M5 form: submit/receipt  2980ms
+   ✓ integrated M5 form: submit/receipt-completed  2804ms
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  411ms
+   ✓ opens completed M3 history and limits through v1 reads:   4403ms
+   ✓ opens completed M3 history and limits through v1 reads: ?status=FAILED  4832ms
+   ✓ opens completed M3 history and limits through v1 reads: ?status=PENDING  5203ms
+   ✓ reads masked v1 accounts, opens account overview, and reads profile  9081ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  4293ms
+ ✓ src/features/staff/v1/StaffLookup.test.tsx (17 tests) 3665ms
+   ✓ allows OPERATIONS to list, filter, page, open detail and return with filters  1201ms
+   ✓ allows ADMIN to list, filter, page, open detail and return with filters  717ms
+   ✓ allows AUDITOR to list, filter, page, open detail and return with filters  816ms
+ ✓ src/features/accounts/v1/AccountInformation.test.tsx (2 tests) 576ms
+   ✓ sums balances exactly beyond individual Money precision and hides every balance by default  378ms
+
+ Test Files  3 passed (3)
+      Tests  29 passed (29)
+   Start at  20:02:27
+   Duration  66.18s (transform 833ms, setup 0ms, collect 19.65s, tests 42.32s, environment 2.82s, prepare 335ms)
+

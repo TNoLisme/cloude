@@ -181,3 +181,7 @@ Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên V
 ## FE-03-02-RECEIPT-UI — 12/12/2026
 
 Theo chat người dùng12/12: màn thành công bỏ dòng Trạng thái, đổi nhãn completedAt thành “Thời gian hoàn thành giao dịch” (thiếu completedAt vẫn ghi Thời điểm tạo), đổi nút về form thành “Thực hiện giao dịch khác” với icon quay lại và box riêng. Review và receipt dùng TransferSummary.module.css: số tiền lớn trên nền nhẹ, nhãn trên/giá trị đậm bên dưới, phân cách từng trường, xuống dòng cho dữ liệu dài và mobile. Receipt chỉ dùng field server/reference/status khớp; số tài khoản vẫn masked, không dựng dữ liệu từ form. Review giữ recipient đã xác minh, nội dung và mục đích; nút xác nhận/sửa, OTP/retry/guard giữ nguyên. Chờ review UI, không thay nghiệm thu task cha/API thật. [Phiếu chạy](../evidence/FE-03-02-RECEIPT-UI/2026-12-12-f9e549f7/run-01.md).
+
+### FE-03-01-OTP-UI — 12/12/2026
+
+Theo chat người dùng, step-up chuyển tiền dùng kiểu OTP login: card/icon, timer và ô số, giữ verify/resend/cancel theo controller chuyển tiền. Dùng chung OtpCodeInput/CSS; login và transfer vẫn giữ endpoint/purpose riêng. Chỉ server428 yêu cầu step-up; không đổi ngưỡng/hard limit, cùng key/body khi verify thành công. Chờ review UI; [design](../design/screens/CUST-TRANSFER.md), [phiếu/checks](../evidence/FE-03-01-OTP-UI/2026-12-12-4ddaf17c/run-01.md).

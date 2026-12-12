@@ -160,8 +160,20 @@ describe("advisory capability payload contract", () => {
   );
 });
 describe("separate v1/v2 contracts", () => {
-  it("preserves v1 session and masked account owner in the additive v1.9.0 contract", () => {
-    expect(v1.info.version).toBe("1.9.0");
+  it("preserves v1 session and masked account owner with self-only numbers in v1.10.0", () => {
+    expect(v1.info.version).toBe("1.10.0");
+    expect(
+      v1.components.schemas.OwnerAccountSummary.allOf[1].required,
+    ).toContain("accountNumber");
+    expect(
+      v1.components.schemas.OwnerCustomerProfile.allOf[1].required,
+    ).toContain("phone");
+    expect(v1.components.schemas.CustomerProfile.properties).not.toHaveProperty(
+      "phone",
+    );
+    expect(v1.components.schemas.AccountSummary.properties).not.toHaveProperty(
+      "accountNumber",
+    );
     expect(v1.components.securitySchemes.sessionCookie.name).toBe("DB_SESSION");
     expect(v1.components.schemas.ChallengePurpose.enum).toContain(
       "LOGIN_NEW_DEVICE",

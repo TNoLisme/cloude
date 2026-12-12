@@ -1,0 +1,35 @@
+[
+  {
+    "width": 1440,
+    "wrongOtp": true,
+    "resendClears": true,
+    "sixAndEightSlots": true,
+    "enterVerify": true,
+    "sameKeyAndBody": true,
+    "noOverflow": true,
+    "expiryAndCancel": "PASS",
+    "pageErrors": []
+  },
+  {
+    "width": 768,
+    "wrongOtp": true,
+    "resendClears": true,
+    "sixAndEightSlots": true,
+    "enterVerify": true,
+    "sameKeyAndBody": true,
+    "noOverflow": true,
+    "expiryAndCancel": "not repeated",
+    "pageErrors": []
+  },
+  {
+    "width": 360,
+    "wrongOtp": true,
+    "resendClears": true,
+    "sixAndEightSlots": true,
+    "enterVerify": true,
+    "sameKeyAndBody": true,
+    "noOverflow": true,
+    "expiryAndCancel": "not repeated",
+    "pageErrors": []
+  }
+]

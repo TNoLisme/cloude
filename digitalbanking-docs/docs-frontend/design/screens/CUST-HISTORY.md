@@ -109,3 +109,13 @@ Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên V
 ## FE-04-01-COMPLETED-HISTORY — 12/12/2026
 
 HistoryView customer (v1 và preview) chỉ lấy giao dịch COMPLETED bằng API status filter trước phân trang. URL status cũ không thể chọn FAILED/PENDING; nút Lọc/Trang trước/Trang sau/Về lịch sử luôn tạo URL status=COMPLETED. Bỏ ô chọn Trạng thái trong preview, giữ cột Trạng thái và detail hiện có. Subtitle nêu “Các giao dịch đã hoàn tất của bạn.”; giao diện lọc còn lại và empty/loading/error không đổi. Chỉ đạo mới thay phần chọn trạng thái của preview trong ghi chú cũ. [Phiếu chạy](../../evidence/FE-04-01-COMPLETED-HISTORY/2026-12-12-f9e549f7/run-01.md). Chưa review/browser/API hosted mới.
+
+## FE-04-01-COLLAPSIBLE-FILTER — 12/12/2026
+
+Header xanh của bộ lọc thêm nút Thu gọn bộ lọc/Mở rộng bộ lọc với chevron lên/xuống. Mặc định mở. Thu gọn giữ header và danh sách kết quả, ẩn vùng nhập/nút Lọc bằng hidden wrapper (vẫn mount để giữ draft). Button có aria-expanded/aria-controls=history-filter-fields, keyboard Enter/Space, focus ring trắng; control ẩn không vào tab order. Trạng thái toggle chỉ trong component; không xóa draft/filter đã áp dụng, không đổi URL/phân trang/query/COMPLETED hoặc gọi API. Mobile<=600px nút chiếm một hàng đầy chiều rộng, header wrap, giữ tương phản. Style scoped HistoryView.module.css; cùng HistoryView cho customer v1/preview, không sửa staff.
+
+Đã kiểm browser1440/768/360 và15 regression tests; chờ review UI. [Phiếu/ảnh](../../evidence/FE-04-01-COLLAPSIBLE-FILTER/2026-12-12-4ddaf17c/run-01.md).
+
+## FE-02-01-SELF-FULL-NUMBERS — 12/12/2026
+
+Chốt người điều hành12/12/2026: self phone đầy đủ/null tại hồ sơ; STK chính chủ đầy đủ tại home/account/source selector/history account filter. Không mở phone/accountNumber cho staff hoặc counterparty/history/receipt. Email/CCCD/OTP/quyền/DB schema không đổi. Hiện trực tiếp, không OTP riêng khi đọc; no-store và không plaintext log/persistent storage. Source v1: HomeAccountSummary/V1HomeOverview, AccountInformation/AccountDetail, CustomerProfileView, M5TransferPage (source/own-account selectors) và HistoryView (account filter). Những mô tả masked ở các mốc trước giữ lịch sử; trong phạm vi self đã chốt, UI ưu tiên accountNumber/phone do BE trả. Không thay số tiền/description/destination trong request, không đổi các trường tài khoản masked ở review/receipt/counterparty. Khi phone=null hiển thị Chưa cập nhật; giữ số0 đầu. [Phiếu](../../evidence/FE-02-01-SELF-FULL-NUMBERS/2026-12-12-4ddaf17c/run-01.md), chờ review UI/API hosted và task cha vẫn mở.

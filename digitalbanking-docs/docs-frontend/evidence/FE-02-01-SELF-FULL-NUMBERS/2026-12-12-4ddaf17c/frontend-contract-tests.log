@@ -1,0 +1,12 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/accounts/v1/customer-read-api.test.ts (5 tests) 38ms
+ ✓ src/features/accounts/v1/customer-read-contract.test.mjs (1 test) 22ms
+ ✓ src/shared/api/contracts.test.mjs (21 tests) 18ms
+
+ Test Files  3 passed (3)
+      Tests  27 passed (27)
+   Start at  19:57:43
+   Duration  2.03s (transform 90ms, setup 0ms, collect 461ms, tests 79ms, environment 1ms, prepare 523ms)
+

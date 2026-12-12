@@ -43,3 +43,17 @@ Design/feature đã được đồng bộ trong các task nguồn. Lượt xuấ
 Nguồn chat cùng lượt 12/12/2026: người dùng trả lời câu hỏi quyền API “Cho phép dùng phiên Git để tạo/merge PR”. Sau chấp thuận, script .tmp/fe-main-publish.cjs dùng Git Credential Manager chỉ trong memory, không ghi/in credential; tạo draft PR #27 thành công: https://github.com/TNoLisme/cloude/pull/27 ; head64333190274a7711ba3e075fd7d48aa5e49d7b56/base16884b6094877810b5b96f35764bd18a2cd914c3. API branch cho thấy main chưa bật protection; vẫn giữ gate CI/review, không tự bỏ checks. Chưa merge.
 
 `pnpm build` sau merge main: exit0, Vite build17.52s; giữ warning bundle>500kB/Zod annotation. CI PR #27 run48963605838 đang chạy; changes success, backend skipped vì không thay BE/API/workflows. Các ca fail ban đầu (dashboard profile, CustomerPreview, MakerChecker, AuthPreview, TransferPreview) đã đạt trong lượt tuần tự mặc định20s; chưa kết luận toàn suite cho tới khi lệnh kết thúc.
+
+## Readiness trước merge
+
+`pnpm exec vitest run --maxWorkers=1`: exit0, 65 files pass/2 skipped; 463 tests pass/2 opt-in skipped/0 fail, duration523.35s, timeout mặc định20s không thay cấu hình. Không sửa source/tests để đạt rerun. Cộng lint/typecheck/API/format trước đó và build riêng đạt; giữ kết quả pnpm check mặc định ban đầu fail ở trên.
+
+GitHub CI PR #27 run48963897257 trên head4ddaf17c78ebe5e0c6e80684d3ebab3b99a83412: changes success, frontend success (pnpm check), backend skipped theo path. Quyền merge mốc main từ yêu cầu đầu và quyền dùng API từ câu trả lời cùng chat. Đang xác minh SHA/review/checks lần cuối bằng script; chưa ghi merge thành công trước receipt.
+
+## Kết quả xuất bản
+
+PR #27 đã chuyển ready và merge thành công; merge commit main9e6692ef4a0f1efa2989f09c294810fd60248edd. Gate ngay trước merge: head4ddaf17c/base16884b60 đúng, mergeableState clean, CI/checks success (backend skipped đúng path), không changes requested. Không force push hoặc bypass review/checks.
+
+`git fetch origin main` exit0; `git merge-base --is-ancestor 4ddaf17c78ebe5e0c6e80684d3ebab3b99a83412 origin/main` exit0; `git diff --quiet origin/main HEAD -- digitalbanking-frontend/src` exit0. Code mới đã ở main remote, giữ lịch sử và tài liệu riêng main. CI/CD push main tự khởi chạy; không suy ra AWS/EC2/runtime nghiệm thu từ việc merge.
+
+Workspace giữ branch codex/fe-main-update-20261212, cache/build output untracked như đầu lượt; receipt kết quả sau merge trong phiếu/tracker/DECISIONS còn local, không tạo lượt release mới chỉ để bổ sung receipt. Yêu cầu xuất bản code đã hoàn tất; task cha/GAP phone/UI/API thật giữ trạng thái nguồn.

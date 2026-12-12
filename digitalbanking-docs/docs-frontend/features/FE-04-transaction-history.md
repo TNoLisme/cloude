@@ -131,3 +131,7 @@ Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên V
 ## FE-04-01-COMPLETED-HISTORY — 12/12/2026
 
 Theo chỉ đạo người dùng trong chat12/12/2026, danh sách lịch sử customer chỉ hiển thị giao dịch thành công COMPLETED. HistoryView v1 và preview dùng chung luôn gửi status=COMPLETED tới listTransactions, kể cả URL cũ có FAILED/PENDING; query key/filter/page dùng cùng trạng thái cố định để server phân trang đúng tập kết quả. Không còn control lựa chọn trạng thái ở preview; giữ nhãn trạng thái kết quả/detail, các bộ lọc account/direction/date/money, quyền/masking và API chi tiết theo reference. Staff lookup và API/schema không đổi. Quyết định FE này thay phần danh sách mọi trạng thái đã mô tả trước; không thay trạng thái money path hoặc sign-off common. [Phiếu chạy](../evidence/FE-04-01-COMPLETED-HISTORY/2026-12-12-f9e549f7/run-01.md).
+
+### FE-04-01-COLLAPSIBLE-FILTER — 12/12/2026
+
+Theo chat người dùng, bộ lọc lịch sử customer có Thu gọn/Mở rộng ở header, mặc định mở. Ẩn chỉ phần nhập/nút Lọc, giữ draft và filter đã áp dụng, URL/query/page và tập COMPLETED. Không reset filter hay refetch chỉ do toggle; kết quả và điều hướng vẫn dùng được, keyboard/screen reader có expanded/controls. Không lưu preference qua reload hoặc đổi API/BE/staff. [Design](../design/screens/CUST-HISTORY.md), [phiếu/checks](../evidence/FE-04-01-COLLAPSIBLE-FILTER/2026-12-12-4ddaf17c/run-01.md).

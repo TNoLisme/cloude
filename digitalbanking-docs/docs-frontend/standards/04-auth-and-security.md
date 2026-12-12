@@ -71,7 +71,7 @@ Login OTP: cooldown của `resendChallenge` và `verifyOtp` được giữ riên
 | Browser local/session storage | Preference vô hại; GAP-09/DEC-INT-023 chỉ thêm cờ db.transfer-review-required.v1 = 1 không định danh/tài chính. Không lưu key/payload/reference/user/token/CSRF/OTP/PII; không TTL tự xóa; logout giữ cờ và xóa memory context. Cờ không là security boundary hoặc bằng chứng outcome. |
 | Ảnh/video/test fixture | Dữ liệu tổng hợp, mask trước lưu evidence |
 
-Số tài khoản và PII lấy masked fields từ server. UI render text qua React, HTML bên ngoài cần sanitize theo policy được review. Clipboard/export chỉ cho field và quyền đã chốt. Build env VITE_* là public, secret thuộc backend/secret store.
+Số tài khoản và PII mặc định lấy masked fields từ server; DEC-SELF-FULL-NUMBERS-20261212 cho phép self phone/accountNumber tại các màn chính chủ đã chốt, giữ trong memory theo phiên và xóa cùng cache khi logout/đổi user. Staff/history/receipt vẫn masked. UI render text qua React, HTML bên ngoài cần sanitize theo policy được review. Clipboard/export chỉ cho field và quyền đã chốt. Build env VITE_* là public, secret thuộc backend/secret store.
 
 ## FE-SEC-04 — Kiểm chứng
 

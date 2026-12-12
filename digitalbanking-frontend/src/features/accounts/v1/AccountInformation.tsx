@@ -122,7 +122,9 @@ export function AccountInformation({
                 >
                   <span className={styles.owner}>{displayName}</span>
                   <span className={styles.accountLine}>
-                    <strong>{item.accountNumberMasked}</strong>
+                    <strong>
+                      {item.accountNumber ?? item.accountNumberMasked}
+                    </strong>
                     <strong>
                       {visible
                         ? formatMoney(item.availableBalance).replace(/ ₫$/, "")
@@ -157,7 +159,8 @@ export function AccountInformation({
               </option>
               {items.map((item) => (
                 <option key={item.accountId} value={item.accountId}>
-                  {item.accountNumberMasked} / {displayName} ({item.currency})
+                  {item.accountNumber ?? item.accountNumberMasked} /{" "}
+                  {displayName} ({item.currency})
                 </option>
               ))}
             </select>

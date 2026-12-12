@@ -99,12 +99,13 @@ class CustomerProfileControllerPostgreSqlIntegrationTest {
         assertThat(response.statusCode()).isEqualTo(200);
         JsonNode body = JSON.readTree(response.body());
         assertThat(fieldNames(body)).isEqualTo(Set.of(
-                "customerId", "userId", "fullName", "phoneMasked", "emailMasked", "status", "createdAt",
+                "customerId", "userId", "fullName", "phone", "phoneMasked", "emailMasked", "status", "createdAt",
                 "updatedAt"));
         assertThat(body.get("customerId").asText()).isEqualTo(Long.toString(created.getCustomerId()));
         assertThat(body.get("userId").asText()).isEqualTo(Long.toString(userId));
         assertThat(body.get("fullName").asText()).isEqualTo("Nguyễn Văn A");
         assertThat(body.get("phoneMasked").asText()).isEqualTo("********123");
+        assertThat(body.get("phone").asText()).isEqualTo("+84900000123");
         assertThat(body.get("emailMasked").asText()).isEqualTo("n***@example.com");
         assertThat(body.get("status").asText()).isEqualTo("ACTIVE");
         // Query parameter không thể đổi chủ thể: response vẫn là chính chủ (anti-IDOR theo cấu trúc).
@@ -295,6 +296,7 @@ class CustomerProfileControllerPostgreSqlIntegrationTest {
         assertThat(body.get("status").asText()).isEqualTo("INACTIVE");
         assertThat(body.get("customerId").asText()).isEqualTo(Long.toString(created.getCustomerId()));
         assertThat(body.get("phoneMasked").isNull()).isTrue();
+        assertThat(body.get("phone").isNull()).isTrue();
         assertThat(body.get("emailMasked").isNull()).isTrue();
     }
 

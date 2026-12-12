@@ -52,7 +52,7 @@ Kiểm tra keyboard-only, thứ tự focus, tên accessible cho icon button, hea
 
 Dùng formatter trong shared/lib theo API-DATA-01. API UTC, UI timezone cấu hình mặc định theo môi trường dự án. Ngày lọc dùng ranh giới UTC rõ ràng. Hiển thị tiền cùng đơn vị, giữ giá trị decimal chính xác khi parse.
 
-PII hiển thị từ field masked do server trả. Cảnh báo fraud mô tả dấu hiệu cần rà soát và trạng thái review. Label thuật ngữ chung tập trung trong shared, feature chỉ bổ sung copy riêng đã review.
+PII hiển thị theo field được server cấp: ngoại lệ DEC-SELF-FULL-NUMBERS-20261212 cho phone/STK chính chủ; các scope còn lại dùng field masked. Cảnh báo fraud mô tả dấu hiệu cần rà soát và trạng thái review. Label thuật ngữ chung tập trung trong shared, feature chỉ bổ sung copy riêng đã review.
 
 ## 2. Nguồn liên quan
 

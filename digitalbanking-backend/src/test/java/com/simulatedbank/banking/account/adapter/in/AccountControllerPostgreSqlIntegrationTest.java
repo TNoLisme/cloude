@@ -58,10 +58,10 @@ class AccountControllerPostgreSqlIntegrationTest {
             .build();
 
     private static final Set<String> SUMMARY_FIELDS = Set.of(
-            "accountId", "accountNumberMasked", "accountNumberLast4", "currency", "status",
+            "accountId", "accountNumber", "accountNumberMasked", "accountNumberLast4", "currency", "status",
             "availableBalance", "ledgerBalance", "asOf");
     private static final Set<String> DETAIL_FIELDS = Set.of(
-            "accountId", "accountNumberMasked", "accountNumberLast4", "currency", "status",
+            "accountId", "accountNumber", "accountNumberMasked", "accountNumberLast4", "currency", "status",
             "availableBalance", "ledgerBalance", "asOf", "owner", "createdAt", "updatedAt");
 
     @Container
@@ -130,6 +130,7 @@ class AccountControllerPostgreSqlIntegrationTest {
         assertThat(firstItem.get("accountNumberMasked").asText()).matches("^\\*{4} \\*{4} [0-9]{4}$");
         assertThat(firstItem.get("accountNumberMasked").asText()).isEqualTo("**** **** 1111");
         assertThat(firstItem.get("accountNumberLast4").asText()).isEqualTo("1111");
+        assertThat(firstItem.get("accountNumber").asText()).isEqualTo("0011111111");
         assertThat(firstItem.get("currency").asText()).isEqualTo("VND");
         assertThat(firstItem.get("status").asText()).isEqualTo("ACTIVE");
         // OpenAPI Money is a decimal string with exactly two fraction digits (not a JSON number).
@@ -216,6 +217,7 @@ class AccountControllerPostgreSqlIntegrationTest {
         assertThat(body.get("accountId").asText()).isEqualTo(Long.toString(account));
         assertThat(body.get("accountNumberMasked").asText()).isEqualTo("**** **** 5678");
         assertThat(body.get("accountNumberLast4").asText()).isEqualTo("5678");
+        assertThat(body.get("accountNumber").asText()).isEqualTo("0012345678");
         assertThat(body.get("currency").asText()).isEqualTo("VND");
         assertThat(body.get("status").asText()).isEqualTo("ACTIVE");
         assertThat(body.get("availableBalance").asText()).isEqualTo("12500000.00");
@@ -229,7 +231,7 @@ class AccountControllerPostgreSqlIntegrationTest {
         assertThat(fieldNames(ownerNode)).isEqualTo(Set.of("customerId", "status"));
         assertThat(ownerNode.get("customerId").asText()).isEqualTo(Long.toString(owner.customerId()));
         assertThat(ownerNode.get("status").asText()).isEqualTo("ACTIVE");
-        assertThat(response.body()).doesNotContain("0012345678", "account_no_hash", "accountNoEnc",
+        assertThat(response.body()).doesNotContain("account_no_hash", "accountNoEnc",
                 "fullName", "full_name");
         // GET is side-effect free: the row is byte-for-byte unchanged afterwards.
         assertThat(row(account)).isEqualTo(before);
@@ -313,6 +315,8 @@ class AccountControllerPostgreSqlIntegrationTest {
         // ACC-DR-13 (staff data scope) is BLOCKED; the approved gate is the ACCOUNT_READ permission.
         assertThat(response.statusCode()).isEqualTo(200);
         JsonNode body = JSON.readTree(response.body());
+        assertThat(body.has("accountNumber")).isFalse();
+        assertThat(response.body()).doesNotContain("0012345678");
         assertThat(body.get("accountId").asText()).isEqualTo(Long.toString(account));
         assertThat(body.get("owner").get("customerId").asText()).isEqualTo(Long.toString(owner.customerId()));
     }

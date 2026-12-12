@@ -20,7 +20,7 @@ export function HomeAccountSummary({
         <span>{account.currency}</span>
       </div>
       <Button type="text" onClick={onDetails} className={styles.accountNumber}>
-        {account.accountNumberMasked}
+        {account.accountNumber ?? account.accountNumberMasked}
         <Icon name="chevronRight" size="sm" />
       </Button>
       <p className={styles.balanceLabel}>Số dư khả dụng</p>

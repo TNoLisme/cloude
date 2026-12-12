@@ -26,3 +26,11 @@ Trạng thái: **Schema `V8` VERIFIED (BE-ACC-02) + read/crypto/repository COMPL
 ## GO-LIVE / DEC-GOLIVE-001, V33
 
 Status transition+C2 đã được hiện thực bằng AccountStatusCommand (JDK-only API), AccountStatusService/JdbcAccountStatusStore và canonical Admin AccountStatusProposalService/ApprovalDecisionService. Operations/Admin+ACCOUNT_MANAGE, checker độc lập+CHECKER, OTP proposal/decision, idempotency. ACTIVE↔LOCKED; closure chỉ hai balances0, CLOSED terminal; status_version riêng chống stale/ABA. Row lock serialize với T2; rollback proof/approval/account/idempotency khi C2 lỗi. Contract hiện hành ở Modules contract/OpenAPI; các BLOCKED lịch sử về status transition được thay bằng implementation này, opening/provisioning ngoài phạm vi vẫn không được tự mở. Gate account-status-04:70/70 (lifecycle/architecture/migration/domain/OpenAPI), full release/browser còn chờ gate cuối. Admin failure attempts/recovery read-only/metric allowlist gồm RETENTION_HOLD và ACCOUNT_STATUS_CHANGE, không tự apply pending request.
+
+## DEC-SELF-FULL-NUMBERS-20261212 — 12/12/2026
+
+Chốt người điều hành12/12/2026: self phone đầy đủ/null tại hồ sơ; STK chính chủ đầy đủ tại home/account/source selector/history account filter. Không mở phone/accountNumber cho staff hoặc counterparty/history/receipt. Email/CCCD/OTP/quyền/DB schema không đổi. Hiện trực tiếp, không OTP riêng khi đọc; no-store và không plaintext log/persistent storage.
+
+Implementation FE-02-01-SELF-FULL-NUMBERS: CustomerProfileController chỉ role CUSTOMER self → CustomerProfileService.getMyProfileWithPhone → requireOwned rồi giải mã, OwnerCustomerProfileResponse bọc masked DTO với JsonUnwrapped; staff DTO/service không thêm phone. AccountController list/self detail → OwnerAccountReadService: gọi AccountAccessService trước; port JdbcOwnerAccountNumbers truy vấn account_no_enc theo customer_id và tập account_id đã xác thực, giải mã+kiểm định dạng/last4, thiếu hàng/crypto lỗi fail-closed. Owner HTTP DTO bọc masked AccountSummary/Detail; AccountQuery/customer.api/AccountRef không chứa trường đầy đủ. DTO/application wrappers redacted toString. Không migration, không thay permission hay tiền/OTP. Không ghi owner BE/Security đã duyệt từ chốt người dùng.
+
+Phiếu: docs-frontend/evidence/FE-02-01-SELF-FULL-NUMBERS/2026-12-12-4ddaf17c/run-01.md. Các evidence cũ thuộc revision gốc, không chứng minh bản sửa mới.

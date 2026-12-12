@@ -1,0 +1,32 @@
+[
+  {
+    "width": 1440,
+    "keyboardToggle": true,
+    "hiddenFieldsSkippedByTab": true,
+    "draftPreserved": true,
+    "urlAndQueryPreserved": true,
+    "completedOnly": true,
+    "noOverflow": true,
+    "pageErrors": []
+  },
+  {
+    "width": 768,
+    "keyboardToggle": true,
+    "hiddenFieldsSkippedByTab": true,
+    "draftPreserved": true,
+    "urlAndQueryPreserved": true,
+    "completedOnly": true,
+    "noOverflow": true,
+    "pageErrors": []
+  },
+  {
+    "width": 360,
+    "keyboardToggle": true,
+    "hiddenFieldsSkippedByTab": true,
+    "draftPreserved": true,
+    "urlAndQueryPreserved": true,
+    "completedOnly": true,
+    "noOverflow": true,
+    "pageErrors": []
+  }
+]

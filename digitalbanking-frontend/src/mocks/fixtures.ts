@@ -29,6 +29,19 @@ export const accounts: Schema<"AccountsResponse"> = {
   items: [account],
   asOf: fixtureTime,
 };
+// Self-only fixtures. Keep the base masked fixtures safe for staff/receipt consumers.
+export const ownerProfile: Schema<"OwnerCustomerProfile"> = {
+  ...profile,
+  phone: "0901234123",
+};
+export const ownerAccount: Schema<"OwnerAccountDetail"> = {
+  ...account,
+  accountNumber: "000000003001",
+};
+export const ownerAccounts: Schema<"OwnerAccountsResponse"> = {
+  items: [ownerAccount],
+  asOf: fixtureTime,
+};
 export function authFixture(): Schema<"AuthResponse"> {
   return {
     user: {

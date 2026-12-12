@@ -37,7 +37,7 @@ Mọi request có cancellation, bỏ qua kết quả response cũ sau khi user/f
 | Tính toán tiền | Integer minor units bằng BigInt hoặc decimal implementation được review, parse/format tập trung |
 | Instant | ISO UTC có Z, chuyển timezone khi hiển thị |
 | LocalDate | Giữ ngày nghiệp vụ, tách khỏi Instant |
-| Account number | String giữ số 0 đầu, chỉ masked khi hiển thị dữ liệu trả về |
+| Account number | String giữ số 0 đầu. Self v1 dùng accountNumber theo DEC-SELF-FULL-NUMBERS-20261212; staff/transaction vẫn dùng accountNumberMasked |
 | Unknown enum | Fallback nhãn trạng thái chưa hỗ trợ, giữ dữ liệu an toàn và vô hiệu action chưa hiểu |
 
 Một số DTO cho Money nullable phải hiển thị chưa có dữ liệu. Kiểm tra max length/precision theo YAML. Tránh đi qua floating-point khi parse, tính và serialize tiền. Formatter Intl phải được dùng trên representation giữ đủ precision. Unit test boundary, decimal và ID vượt MAX_SAFE_INTEGER.
@@ -131,3 +131,7 @@ Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên V
 ### Ngoại lệ form login — 12/12/2026
 
 Theo chỉ đạo người dùng, form login chỉ hiện câu tiếng Việt chung cho AUTH_INVALID_CREDENTIALS; không hiển thị mã hỗ trợ/code, các lỗi API khác hay map errors.field từ server vào form login. Validation local vẫn giữ; controller tiếp tục phân loại lỗi, tuân thủ Retry-After và không tự retry. Ngoại lệ chỉ áp dụng form login, không đổi OTP hoặc màn bootstrap riêng. [Phiếu quyết định và checks](../evidence/FE-01-01-LOGIN-MESSAGES/2026-12-12-f9e549f7/run-01.md).
+
+### DEC-SELF-FULL-NUMBERS-20261212 — tương thích khi triển khai
+
+OpenAPI v1.10.0 self schemas bắt buộc phone nullable/accountNumber string. FE v1 parser cho phép field mới vắng trong rollout BE cũ: khi undefined hiển thị masked cũ; khi phone=null hiển thị Chưa cập nhật, không dùng mask làm số đầy đủ. Không đổi shared staff parser (vẫn strip plaintext fields); không nới v2 Draft. Bản BE mới phải có field theo contract, được kiểm bằng HTTP tests.

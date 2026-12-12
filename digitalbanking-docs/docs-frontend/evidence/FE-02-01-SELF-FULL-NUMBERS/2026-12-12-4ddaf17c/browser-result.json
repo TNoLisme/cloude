@@ -1,0 +1,41 @@
+[
+  {
+    "width": 1440,
+    "homeAndAccountFull": true,
+    "selfPhone": true,
+    "nullPhonePlaceholder": true,
+    "sourceAndFilterFull": true,
+    "counterpartyMasked": true,
+    "emailMasked": true,
+    "noPersistentNumbers": true,
+    "noSensitiveUrl": true,
+    "noOverflow": true,
+    "pageErrors": []
+  },
+  {
+    "width": 768,
+    "homeAndAccountFull": true,
+    "selfPhone": true,
+    "nullPhonePlaceholder": true,
+    "sourceAndFilterFull": true,
+    "counterpartyMasked": true,
+    "emailMasked": true,
+    "noPersistentNumbers": true,
+    "noSensitiveUrl": true,
+    "noOverflow": true,
+    "pageErrors": []
+  },
+  {
+    "width": 360,
+    "homeAndAccountFull": true,
+    "selfPhone": true,
+    "nullPhonePlaceholder": true,
+    "sourceAndFilterFull": true,
+    "counterpartyMasked": true,
+    "emailMasked": true,
+    "noPersistentNumbers": true,
+    "noSensitiveUrl": true,
+    "noOverflow": true,
+    "pageErrors": []
+  }
+]

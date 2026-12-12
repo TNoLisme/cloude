@@ -66,6 +66,23 @@ public class CustomerPiiService {
         return view(stored, pii.fullName(), pii.phoneMasked(), pii.emailMasked());
     }
 
+    public record OwnerProfile(OwnerCustomerPiiView profile, String phone) {
+        @Override public String toString() { return "OwnerProfile[redacted]"; }
+    }
+
+    /** Self-only contact disclosure; do not use for staff or cross-module API. */
+    @Transactional(readOnly = true)
+    public OwnerProfile getForOwnerWithPhone(long customerId, long actorUserId) {
+        var stored = requireOwned(customerId, actorUserId);
+        var pii = decrypt(stored);
+        try {
+            return new OwnerProfile(view(stored, pii.fullName(), pii.phoneMasked(), pii.emailMasked()),
+                    decryptNullable(stored.phoneEncrypted()));
+        } catch (RuntimeException unsafeFailure) {
+            throw cryptoFailure();
+        }
+    }
+
     /**
      * Staff projection của `API-ADM-01` (BE-CUS-IMP-06): decrypt trong scope Customer rồi mask
      * TẤT CẢ PII (fullName theo DEC-CUS-005/CUS-OI-02; phone/email như owner). Không kiểm

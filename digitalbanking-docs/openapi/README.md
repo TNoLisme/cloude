@@ -6,7 +6,7 @@
 
 > **Phiên bản lịch sử:** 1.4.0 — baseline ứng dụng BE audit trên /api/v1
 
-> **Phiên bản hiện hành:** 1.9.0 — bản review bổ sung capability additive `scenarios-v4` (Provider-led two-tier warning với rule làm input & fallback) trên nền `scenarios-v3` (1.8.0) và contract audit 1.5.0; không thay nghiệm thu MVP
+> **Phiên bản hiện hành:** 1.10.0 — self phone/accountNumber theo DEC-SELF-FULL-NUMBERS-20261212; giữ capability additive `scenarios-v4` (Provider-led two-tier warning với rule làm input & fallback) trên nền `scenarios-v3` (1.8.0) và contract audit 1.5.0; không thay nghiệm thu MVP
 > **Trạng thái:** Baseline backend bàn giao QA theo DEC-INT-020. Điều kiện cấu hình của từng phương thức Auth ghi bên dưới.
 > **Cập nhật:** 07/12/2026
 
@@ -42,7 +42,7 @@ Khi hai bên mâu thuẫn, **`07. API contracts` là nguồn ngữ nghĩa**; c�
 
 <a id="3-nội-dung-chính-digital-banking-v1yaml-v110"></a>
 
-## 3. Nội dung chính (`digital-banking-v1.yaml` v1.9.0)
+## 3. Nội dung chính (`digital-banking-v1.yaml` v1.10.0)
 
 - Chuẩn **OpenAPI 3.1.0**, gồm **53 operations**, 48 mã `ErrorCode` trên base path `/api/v1`.
 - Khai báo server môi trường `demo` (`https://api.demo.local/api/v1`) và `local` (`http://localhost:8080/api/v1`).
@@ -132,3 +132,7 @@ Theo quyết định người phụ trách FE, v2 dùng SESSION_TOKEN/Path=/api/
 ## Bổ sung v1.5.0 — advisory trước chuyển tiền
 
 DEC-AI-03 và 07 §8.3.3 bổ sung purposeCategory tùy chọn trong create/advisory, trả trong receipt/history, includeClassifier boolean cho hai lượt kiểm tra và thêm ba reason advisory. Mục đích UNKNOWN giữ canonical hash legacy, mục đích khác được bind với OTP/key. Generated types được đồng bộ. [Phiếu run-08](../docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-05-b514ffe/run-08.md)
+
+## 1.10.0 — self phone/accountNumber, 12/12/2026
+
+DEC-SELF-FULL-NUMBERS-20261212: additive OwnerCustomerProfile.phone nullable, OwnerAccountSummary/Detail.accountNumber và OwnerAccountsResponse; giữ endpoint và schemas masked cũ cho staff/modules/transactions. Account detail anyOf theo scope principal, staff không có accountNumber. Không migration/OTP/quyền mới. Generated FE types phải sinh lại sau YAML; evidence FE-02-01-SELF-FULL-NUMBERS/run-01.

@@ -39,12 +39,12 @@ public class CustomerProfileController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<CustomerProfileResponse> me(HttpServletRequest servlet) {
+    public ResponseEntity<OwnerCustomerProfileResponse> me(HttpServletRequest servlet) {
         long actorUserId = Long.parseLong(actorUserId(servlet));
-        OwnerCustomerPiiView view = profileService.getMyProfile(actorUserId);
+        var own = profileService.getMyProfileWithPhone(actorUserId);
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.noStore())
-                .body(toResponse(view));
+                .body(new OwnerCustomerProfileResponse(toResponse(own.profile()), own.phone()));
     }
 
     private static CustomerProfileResponse toResponse(OwnerCustomerPiiView view) {
@@ -64,6 +64,9 @@ public class CustomerProfileController {
         Object session = request.getAttribute(
                 "com.simulatedbank.banking.common.config.SessionAuthenticationFilter.session");
         if (session instanceof SessionAuthenticator.Session snapshot) {
+            if (!snapshot.authorities().contains("ROLE_CUSTOMER")) {
+                throw new BankingBusinessException(ErrorCode.AUTH_FORBIDDEN);
+            }
             return snapshot.userId();
         }
         throw new BankingBusinessException(ErrorCode.AUTH_SESSION_EXPIRED);
