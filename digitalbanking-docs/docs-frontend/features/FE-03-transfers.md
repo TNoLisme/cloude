@@ -11,7 +11,7 @@
 | Baseline đã chốt | Nội dung trước phần bổ sung design được người phụ trách FE xác nhận ngày 09/11/2026 |
 | Owner / reviewer | Frontend / Backend, QA |
 
-> **Advisory v4 (09/12/2026): Draft — chờ review.** Phê duyệt baseline trong bảng trên không nghiệm thu Extension/browser/E2E. Đặc tả hiện hành ở mục Advisory phía dưới; [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md|hướng dẫn demo]], [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|checks ngoài E2E]].
+> **Advisory v4 (09/12/2026): Draft — chờ review.** Phê duyệt baseline trong bảng trên không nghiệm thu Extension/browser/E2E. Đặc tả hiện hành ở mục Advisory phía dưới; [[digitalbanking-docs/docs-backend/modules/fraud/demo/BE-AI-07-cases-and-demo.md|hướng dẫn demo]], [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|checks ngoài E2E]].
 
 ## 1. Mục tiêu và phạm vi
 
@@ -130,7 +130,7 @@ Backend chọn C1–C5/burst làm context, provider SUCCESS quyết định NONE
 
 Đổi nguồn/đích/amount/currency/purpose/session hoặc rời review phải loại kết quả cũ. Đáp án chỉ ở component memory; không gửi backend hoặc lưu bền. Quay lại nháp không đổi không hỏi lại. Purpose tùy chọn default UNKNOWN, hiển thị review/receipt/history; purpose khác UNKNOWN được bind vào hash/OTP/idempotency theo API. Không thêm thang điểm rule/ML.
 
-Nguồn nghiệp vụ: [[digitalbanking-docs/docs-common/design/06. transfer-advisory.md|design/06]], [[digitalbanking-docs/docs-common/design/07. transfer-advisory-scenarios-acceptance.md|acceptance]], OpenAPI 1.9.0. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|Run-06]] ghi checks ngoài E2E; [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md|demo guide]] tách API thật và preview. Browser/money-flow E2E và review tích hợp vẫn mở. Các flow 700ms/2.5s/hai POST/RULE_ONLY/v2/v3 nằm trong [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-verification-index.md|chỉ mục lịch sử]], không phải yêu cầu hiện hành.
+Nguồn nghiệp vụ: [[digitalbanking-docs/docs-common/design/06. transfer-advisory.md|design/06]], [[digitalbanking-docs/docs-common/design/07. transfer-advisory-scenarios-acceptance.md|acceptance]], OpenAPI 1.9.0. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|Run-06]] ghi checks ngoài E2E; [[digitalbanking-docs/docs-backend/modules/fraud/demo/BE-AI-07-cases-and-demo.md|demo guide]] tách API thật và preview. Browser/money-flow E2E và review tích hợp vẫn mở. Các flow 700ms/2.5s/hai POST/RULE_ONLY/v2/v3 nằm trong [[digitalbanking-docs/docs-backend/modules/fraud/tasks/evidence/BE-AI-verification-index.md|chỉ mục lịch sử]], không phải yêu cầu hiện hành.
 
 29/11/2026 — form v1 hướng dẫn định dạng Money tại ô số tiền và báo lỗi sau khi rời ô. FET-04 bao gồm thao tác nhập `20000`, thấy lỗi và nút xem lại khóa, sau đó sửa thành số tiền hợp lệ với hai chữ số thập phân. Evidence M5 `2026-11-29-b368888/run-06.md`.
 

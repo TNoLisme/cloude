@@ -10,7 +10,7 @@
 
 ## Transfer Advisory v4 — demo bổ sung, Draft — chờ review
 
-Đọc [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md|hướng dẫn case/demo]] cho seed DB mới, đăng nhập/OTP, C1–C5/burst, deadline và API thật/preview. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|Run-06]] ghi checks ngoài E2E; không nhận approval baseline thành approval advisory. Không xóa lịch sử/volume hoặc ép điểm hosted.
+Đọc [[digitalbanking-docs/docs-backend/modules/fraud/demo/BE-AI-07-cases-and-demo.md|hướng dẫn case/demo]] cho seed DB mới, đăng nhập/OTP, C1–C5/burst, deadline và API thật/preview. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|Run-06]] ghi checks ngoài E2E; không nhận approval baseline thành approval advisory. Không xóa lịch sử/volume hoặc ép điểm hosted.
 
 ## 1. Điều kiện chuẩn bị
 

@@ -16,6 +16,8 @@ Ghi nhận task nền tảng, tích hợp, review và công việc khác của B
 | `BE-WORK-THINH-01` | Quy trình làm việc, phân rã gate kiểm chứng và thứ tự triển khai nhóm module `audit`, `notification`, `fraud` và phối hợp `admin` | [thinh-backend-workflow.md](thinh-backend-workflow.md) | Xem verification report trong từng thư mục module (`audit/`, `notification/`, `fraud/`, `admin/`) | Đã chuẩn hóa v1.1 (Component Verified trên cả 4 nhóm task) |
 | `BE-INT-PLAN-01` | Timeline W6 và backlog ghép phụ thuộc giữa 11 module Backend | [integration modules/README.md](integration%20modules/README.md) | Tạo theo từng `BE-INT-*` khi bắt đầu thực thi | Kế hoạch W6 lịch sử; các BE-INT-* đã có implementation/report riêng, xem README integration |
 
+Hồ sơ [rà soát nghiệp vụ của Thịnh](DOC-REVIEW-THINH-2026-12-12.md) nối BRD, SRS, đặc tả module và bằng chứng theo câu hỏi bảo vệ.
+
 ## Quy ước report
 
 Mỗi task ghi trong `workofteam/` cần có:

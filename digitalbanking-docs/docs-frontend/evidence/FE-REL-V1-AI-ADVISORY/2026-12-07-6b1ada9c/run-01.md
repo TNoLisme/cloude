@@ -18,7 +18,7 @@ User ngày07/12 chọn “Duyệt DB mới cùng stack và fixture thứ ba (đ�
 
 PostgreSQL/volume `advisory-shadow-qa` giữ nguyên, BE18083/SMS18084 vào DB `advisory_scenarios_qa_20261207`. Backend image seed mở rộng đối chiếu910 class với source. Mocks tắt, scenarios bật, Node22 Vite **http://localhost:5173**, proxy18083. Origin5186 trước đó không nằm trong allowlist; dùng5173 đã được cấu hình, không sửa CORS. Không đổi code FE trong lượt này.
 
-Seed QA thêm customer `qa-forward`/phone0900000013/account0015 qua flag, guard sáu/bảy fixture. SMS allowlist cập nhật. [Source/script/test/image/reference](../../../../docs-backend/modules/fraud/BE-AI-04-runtime-verification-2026-12-07.md).
+Seed QA thêm customer `qa-forward`/phone0900000013/account0015 qua flag, guard sáu/bảy fixture. SMS allowlist cập nhật. [Source/script/test/image/reference](../../../../docs-backend/modules/fraud/archive/BE-AI-04-runtime-verification-2026-12-07.md).
 
 ## 4. Kiểm chứng thực tế
 

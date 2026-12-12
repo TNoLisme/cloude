@@ -18,7 +18,7 @@
 | Source UI | 9e09a71fd2c79c0486c4ee958e02fa2ef884314e |
 | Owner | Frontend |
 
-> **Thiết kế Advisory v4: Draft — chờ review.** Metadata Hoàn thành của baseline không nghiệm thu UI/browser/E2E của Extension. Chi tiết ở mục Advisory; [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md|demo API thật/preview và deadline]].
+> **Thiết kế Advisory v4: Draft — chờ review.** Metadata Hoàn thành của baseline không nghiệm thu UI/browser/E2E của Extension. Chi tiết ở mục Advisory; [[digitalbanking-docs/docs-backend/modules/fraud/demo/BE-AI-07-cases-and-demo.md|demo API thật/preview và deadline]].
 
 ## 1. Nguồn UI và phạm vi
 
@@ -102,7 +102,7 @@ Banner vàng nhắc kiểm tra người nhận/yêu cầu; đỏ khuyên dừng 
 
 Đổi nháp hoặc rời review hủy/bỏ response cũ. Cùng nháp không hỏi lại sau back/review; đáp án/guidance không lưu bền. Mục đích tùy chọn hiển thị cùng tóm tắt nháp và đọc lại ở history/receipt. Logic case/provider ở [[digitalbanking-docs/docs-common/design/06. transfer-advisory.md|design/06]], kết quả [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-09-6503c165/run-06-commit-readiness.md|run-06]]. Component/API pass không thay browser/UI review.
 
-Preview riêng có đủ case/màu/neutral/slow/error và confirm chỉ nội bộ; xem [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md|guide demo]]. Các mốc UI 700ms/2.5s/hai POST/RULE_ONLY được giữ trong [[digitalbanking-docs/docs-backend/modules/fraud/BE-AI-verification-index.md|evidence lịch sử]], không phải thiết kế hiện tại.
+Preview riêng có đủ case/màu/neutral/slow/error và confirm chỉ nội bộ; xem [[digitalbanking-docs/docs-backend/modules/fraud/demo/BE-AI-07-cases-and-demo.md|guide demo]]. Các mốc UI 700ms/2.5s/hai POST/RULE_ONLY được giữ trong [[digitalbanking-docs/docs-backend/modules/fraud/tasks/evidence/BE-AI-verification-index.md|evidence lịch sử]], không phải thiết kế hiện tại.
 
 ### Step-up 428 trước create theo contract mới
 

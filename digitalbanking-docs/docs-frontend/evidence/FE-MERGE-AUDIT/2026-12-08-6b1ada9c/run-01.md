@@ -6,7 +6,7 @@
 
 ## 2. Kiểm tra sẵn sàng
 
-Backup refs và index/working conflict được lưu trước sửa; xem [mapping migration](../../../../docs-backend/modules/fraud/advisory-audit-merge-2026-12-08.md). Stash a1d0cc71 giữ nguyên. Không dùng DB QA cũ với chuỗi migration tích hợp; kiểm bằng Testcontainers cô lập. Không reset/deploy/đọc secret.
+Backup refs và index/working conflict được lưu trước sửa; xem [mapping migration](../../../../docs-backend/modules/fraud/archive/advisory-audit-merge-2026-12-08.md). Stash a1d0cc71 giữ nguyên. Không dùng DB QA cũ với chuỗi migration tích hợp; kiểm bằng Testcontainers cô lập. Không reset/deploy/đọc secret.
 
 ## 3. Thay đổi và kịch bản
 

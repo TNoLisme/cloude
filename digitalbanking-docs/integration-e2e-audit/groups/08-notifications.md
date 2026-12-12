@@ -1,6 +1,6 @@
 # OTP và thông báo kết quả
 
-Nguồn [BRD](<../../docs-common/02. BRD.md>) BR-033/034, BRL-004/028, [SRS](<../../docs-common/03. SRS.md>) UC-003/008/015, FR-041–043, AC-003/023/025/033, [nhất quán và outbox](<../../docs-common/design/02. consistency-concurrency.md>), [thiết kế thông báo BE](../../docs-backend/modules/notification/BE-NOT-01-transactional-outbox.md), [báo cáo tích hợp BE](<../../docs-backend/workofteam/integration modules/BE-INT-08-verification.md>) và GAP-10.
+Nguồn [BRD](<../../docs-common/02. BRD.md>) BR-033/034, BRL-004/028, [SRS](<../../docs-common/03. SRS.md>) UC-003/008/015, FR-041–043, AC-003/023/025/033, [nhất quán và outbox](<../../docs-common/design/02. consistency-concurrency.md>), [thiết kế thông báo BE](../../docs-backend/modules/notification/tasks/BE-NOT-01-transactional-outbox.md), [báo cáo tích hợp BE](<../../docs-backend/workofteam/integration modules/BE-INT-08-verification.md>) và GAP-10.
 
 ## E2E-NOT-01
 

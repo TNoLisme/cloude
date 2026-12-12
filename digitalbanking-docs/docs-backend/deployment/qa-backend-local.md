@@ -16,7 +16,7 @@ Credential hiện lưu SecureString/DPAPI trong backend `build/advisory-qa/crede
 
 Dán từ clipboard trực tiếp vào UI, không gửi giá trị qua chat. Mật khẩu dùng chung cho fixture của DB mới. Không dùng nó để giả định đăng nhập DB cũ được. OTP helper lấy tin mới nhất; phải dùng challenge mới vừa yêu cầu, không dùng lại OTP đã verify.
 
-`Set-AdvisoryQaCredentials.ps1` hỗ trợ nhập tay hoặc mode lấy đúng cấu hình DB dự án và tạo QA secrets rồi lưu DPAPI. Không ghi đè credential file đã tồn tại. `Restore-AdvisoryQa.ps1` chỉ tạo target DB chưa tồn tại, không phải lệnh reset/retry deployment vô điều kiện. Phương án đã thực hiện và lệnh/test/hạn chế tại [BE-AI-04 runtime verification](../modules/fraud/BE-AI-04-runtime-verification-2026-12-07.md). `Test-AdvisoryQaAccess.ps1 -ExerciseC5` ghi một transfer synthetic theo key cố định; chỉ dùng DB/fixture được script xác nhận. Browser còn mở, không coi health/API smoke là nghiệm thu toàn task.
+`Set-AdvisoryQaCredentials.ps1` hỗ trợ nhập tay hoặc mode lấy đúng cấu hình DB dự án và tạo QA secrets rồi lưu DPAPI. Không ghi đè credential file đã tồn tại. `Restore-AdvisoryQa.ps1` chỉ tạo target DB chưa tồn tại, không phải lệnh reset/retry deployment vô điều kiện. Phương án đã thực hiện và lệnh/test/hạn chế tại [BE-AI-04 runtime verification](../modules/fraud/archive/BE-AI-04-runtime-verification-2026-12-07.md). `Test-AdvisoryQaAccess.ps1 -ExerciseC5` ghi một transfer synthetic theo key cố định; chỉ dùng DB/fixture được script xác nhận. Browser còn mở, không coi health/API smoke là nghiệm thu toàn task.
 
 ## Advisory history — deploy-only và kiểm chứng run-03
 

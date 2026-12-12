@@ -22,7 +22,7 @@ Thêm common design/06, BE-AI-03 implementation/review và verification. Đồng
 
 ## 4. Kiểm chứng
 
-Lệnh/kết quả đầy đủ và ma trận ADV-AC nằm trong [BE-AI-03 verification](../../../../docs-backend/modules/fraud/BE-AI-03-verification-report.md). Full Vitest Node22 lần đầu có 265 pass/1fail/1skip do version test cũ, đã sửa và chạy lại. Không xóa dấu vết lần fail. Chạy riêng gates và backend suites; chỉ chốt số sau khi đọc kết quả kết thúc.
+Lệnh/kết quả đầy đủ và ma trận ADV-AC nằm trong [BE-AI-03 verification](../../../../docs-backend/modules/fraud/archive/BE-AI-03-verification-report.md). Full Vitest Node22 lần đầu có 265 pass/1fail/1skip do version test cũ, đã sửa và chạy lại. Không xóa dấu vết lần fail. Chạy riêng gates và backend suites; chỉ chốt số sau khi đọc kết quả kết thúc.
 
 ## 5. Vấn đề, phụ thuộc và review
 

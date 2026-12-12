@@ -39,4 +39,4 @@ Kiểm link cuối chạy bằng Python đọc Markdown, resolve target tương 
 
 ## 5. Review và bàn giao
 
-Không có review PO/BA/Security mới hoặc xác nhận merge. [Prompt nghiệm thu](../../../../docs-backend/modules/fraud/BE-AI-06-acceptance-handover.md) nêu rõ provider colors/failure wiring, combined rerun, browser, transfer/replay/ledger/audit và latency. Cần review rồi stage lại các bản docs mới trước commit; index cũ chưa chứa cleanup này.
+Không có review PO/BA/Security mới hoặc xác nhận merge. [Prompt nghiệm thu](../../../../docs-backend/modules/fraud/archive/BE-AI-06-acceptance-handover.md) nêu rõ provider colors/failure wiring, combined rerun, browser, transfer/replay/ledger/audit và latency. Cần review rồi stage lại các bản docs mới trước commit; index cũ chưa chứa cleanup này.

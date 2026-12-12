@@ -37,8 +37,8 @@ Không cần thay contract cho role routing ở FE nếu server đã thực thi 
 - `digital-banking-v1.yaml`: operations `getAdminCustomer`, `getAdminCustomerAccounts`, `listApprovals`, `getApproval`, `listFraudFlags`, `searchAudit`, `getAuditRecord`.
 - `docs-backend/workofteam/integration modules/BE-INT-03.md` và verification.
 - `docs-backend/modules/admin/BE-ADM-API-03.md`, `BE-ADM-CON-01.md`.
-- `docs-backend/modules/fraud/BE-FRD-01-rules-and-review.md` / verification.
-- `docs-backend/modules/audit/BE-AUD-02-query-export-verification.md`.
+- `docs-backend/modules/fraud/tasks/BE-FRD-01-rules-and-review.md` / verification.
+- `docs-backend/modules/audit/tasks/BE-AUD-02-query-export-verification.md`.
 
 ## Điều kiện mở M4 API
 

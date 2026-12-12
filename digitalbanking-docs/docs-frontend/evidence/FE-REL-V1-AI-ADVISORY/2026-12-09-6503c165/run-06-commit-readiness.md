@@ -56,7 +56,7 @@ Hai lần wrapper trước bị dừng an toàn sau tạo DB: lần một phát 
 
 ## 4. Tài liệu và trạng thái bàn giao
 
-[BE-AI-07](../../../../docs-backend/modules/fraud/BE-AI-07-cases-and-demo.md) chứa điều kiện/công thức/copy C1–C5/burst, thao tác thật và preview riêng, login/OTP và deadline. Đồng bộ BE-AI-05/index/handover/tracker/FE-03/CUST-TRANSFER, ghi quyết định user trong DEC-AI-06. Không tạo phê duyệt PO/BA/Security hoặc xác nhận merge.
+[BE-AI-07](../../../../docs-backend/modules/fraud/demo/BE-AI-07-cases-and-demo.md) chứa điều kiện/công thức/copy C1–C5/burst, thao tác thật và preview riêng, login/OTP và deadline. Đồng bộ BE-AI-05/index/handover/tracker/FE-03/CUST-TRANSFER, ghi quyết định user trong DEC-AI-06. Không tạo phê duyệt PO/BA/Security hoặc xác nhận merge.
 
 E2E browser/money journey chưa chạy theo yêu cầu user. Chưa xác nhận SLA/FPR/threshold calibration, owner/privacy/retention review hay production rollout. Code/docs/demo chuẩn bị cho audit/commit là mốc riêng, không tự đóng task cha theo FE-TEST-03. Không staging/commit/push. Index SHA-256 trước/sau các sửa đến mốc kiểm: 5E5C5C3F2D1522D63FD8DE5914E4023DDCFE17B75991E853A4603AABEE524DB6.
 

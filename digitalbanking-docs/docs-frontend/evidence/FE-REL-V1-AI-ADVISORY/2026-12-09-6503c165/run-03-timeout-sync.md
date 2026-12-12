@@ -126,7 +126,7 @@ Content type application/json, exception class null, schema `root=OBJECT,answers
 
 ## 8. Docs, review, an toàn và bàn giao
 
-- Cập nhật [BE-AI-05-integrated-systemone.md](../../../../docs-backend/modules/fraud/BE-AI-05-integrated-systemone.md) và tracker: đường nạp, runtime/image boundary, kết quả thực tế; đánh dấu phần cũ là lịch sử. Không sửa run-01/run-02 thành giá trị mới.
+- Cập nhật [BE-AI-05-integrated-systemone.md](../../../../docs-backend/modules/fraud/tasks/BE-AI-05-integrated-systemone.md) và tracker: đường nạp, runtime/image boundary, kết quả thực tế; đánh dấu phần cũ là lịch sử. Không sửa run-01/run-02 thành giá trị mới.
 - Sự cố thao tác: một lần dùng read_file đã đưa nội dung `.env` chứa key vào kết quả công cụ, trái giới hạn người dùng. Đã báo người dùng, không lặp key/secret trong docs/evidence. Cần người dùng thay key theo quy trình của họ; không tự rotate hoặc đổi credential trong task này.
 - Không add/commit/push/merge/stash. Index SHA256 trước và sau là `0B98EA25A80F10FE969D7CFC0B5C6A02DA622B8BBF97AB07AF22248EFAE92FD2`; staged 45 file giữ nguyên. `.env` vẫn gitignored; không unmerged entry.
 - File touched của timeout task: ignored `.env`, unstaged `.env.example`, compose base, YAML comment, config test, diagnostics test untracked từ task trước, BE-AI-05/tracker, evidence này. Các sửa adapter/parser/client-test và evidence run-02 là có sẵn, không gán thành sửa mới của timeout task.
@@ -144,6 +144,6 @@ Thay đổi mới của task này để review:
 - [application.yml](../../../../../digitalbanking-backend/src/main/resources/application.yml): giữ phần staged cũ, chỉ thêm unstaged comment.
 - [TransferAdvisoryConfigurationTest.java](../../../../../digitalbanking-backend/src/test/java/com/simulatedbank/transfercandidate/web/TransferAdvisoryConfigurationTest.java): unstaged.
 - [SystemOneDiagnosticsTest.java](../../../../../digitalbanking-backend/src/test/java/com/simulatedbank/banking/fraud/domain/SystemOneDiagnosticsTest.java): vẫn untracked như trước, thêm nhận budget assessment độc lập.
-- [BE-AI-05-integrated-systemone.md](../../../../docs-backend/modules/fraud/BE-AI-05-integrated-systemone.md), [03-work-tracker.md](../../../management/03-work-tracker.md): thêm docs unstaged, giữ phần có sẵn; evidence này untracked.
+- [BE-AI-05-integrated-systemone.md](../../../../docs-backend/modules/fraud/tasks/BE-AI-05-integrated-systemone.md), [03-work-tracker.md](../../../management/03-work-tracker.md): thêm docs unstaged, giữ phần có sẵn; evidence này untracked.
 
 Không commit/push/stage, không nâng dependency. Chờ review người dùng, không tự nghiệm thu toàn bộ AI.

@@ -5,7 +5,7 @@
 | Trường | Giá trị |
 |---|---|
 | Ngày / người thực hiện | 05/12/2026, Asia/Bangkok · Codex |
-| Task cha / con | [FE-REL-V1-AI-ADVISORY](../../../management/03-work-tracker.md), [BE-AI-01](../../../../docs-backend/modules/fraud/BE-AI-01-fraud-feasibility.md) |
+| Task cha / con | [FE-REL-V1-AI-ADVISORY](../../../management/03-work-tracker.md), [BE-AI-01](../../../../docs-backend/modules/fraud/archive/BE-AI-01-fraud-feasibility.md) |
 | FE SHA / working tree | `b514ffe27260cd22c2d38a595f8757aa57795d44`, `yuiyL`, dirty từ trước, index rỗng trước/sau. Code FE hiện có được kiểm chứng theo working tree. |
 | BE SHA / môi trường | Cùng nền. Gradle dùng Java 21 và PostgreSQL 16 Testcontainer cô lập. JAR QA hiện có SHA-256 `01be477151b21d7d10a12cb87b3e7db516da7b6b6763e3c8ec2700ddc8d1013e`. |
 | Contract | OpenAPI v1.3.0, `assessTransferRisk`; SHA-256 YAML `53b8e8e55e8e27fc646a33ede2205cc6b57ec698053ff8e4961a02706950a7b8` |
@@ -64,7 +64,7 @@ python -m unittest discover -s ml -p 'test_*.py'
 python ml/evaluate_app_advisory.py build/advisory-synsepa/synsep_full_dataset.csv
 ```
 
-11/11 test pass, gồm 8 pipeline và 3 Isolation Forest có sẵn. CLI xuất `BLOCKED`, exit 2 vì train và validation có 0 ca dương. Holdout có 299 ca dương. Không huấn luyện model trên CSV, không xuất metrics hay weights. [Kết quả và protocol](../../../../docs-backend/modules/fraud/BE-AI-01-app-scam-offline-evaluation.md)
+11/11 test pass, gồm 8 pipeline và 3 Isolation Forest có sẵn. CLI xuất `BLOCKED`, exit 2 vì train và validation có 0 ca dương. Holdout có 299 ca dương. Không huấn luyện model trên CSV, không xuất metrics hay weights. [Kết quả và protocol](../../../../docs-backend/modules/fraud/archive/BE-AI-01-app-scam-offline-evaluation.md)
 
 ### Browser và API thật
 

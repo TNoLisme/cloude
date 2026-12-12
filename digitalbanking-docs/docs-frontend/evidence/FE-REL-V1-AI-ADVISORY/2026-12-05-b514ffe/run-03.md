@@ -23,7 +23,7 @@
 
 ## 3. Thay đổi và kịch bản
 
-Đã ghi quyết định ngày 05/12, đồng bộ tracker, FE-03 và CUST-TRANSFER. [Kế hoạch BE/FE](../../../../docs-backend/modules/fraud/BE-AI-01-advisory-implementation-status.md#8-kế-hoạch-be-fe-cho-ca-giả-danh-ngân-hàng) có luồng request, copy cảnh báo, ngân sách độ trễ đề xuất, seed tổng hợp và các mốc tích hợp.
+Đã ghi quyết định ngày 05/12, đồng bộ tracker, FE-03 và CUST-TRANSFER. [Kế hoạch BE/FE](../../../../docs-backend/modules/fraud/archive/BE-AI-01-advisory-implementation-status.md#8-kế-hoạch-be-fe-cho-ca-giả-danh-ngân-hàng) có luồng request, copy cảnh báo, ngân sách độ trễ đề xuất, seed tổng hợp và các mốc tích hợp.
 
 ## 4. Đối chiếu hoàn thành
 

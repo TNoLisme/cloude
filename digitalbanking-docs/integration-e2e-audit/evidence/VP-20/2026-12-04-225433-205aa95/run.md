@@ -31,4 +31,4 @@ GRADLE_USER_HOME=/tmp/vp10-gradle ./gradlew --offline --no-daemon --max-workers=
   --tests '*SafeJsonLogEncoderTest' --tests 'com.simulatedbank.banking.notification.*'
 ```
 
-[Cách chạy browser và fault](<../../../vu phuong/qa/vp20/README.md>) · [Tra log và metric](../../../../docs-backend/modules/notification/BE-NOT-01-transactional-outbox.md#quan-sát-lỗi-gửi).
+[Cách chạy browser và fault](<../../../vu phuong/qa/vp20/README.md>) · [Tra log và metric](../../../../docs-backend/modules/notification/tasks/BE-NOT-01-transactional-outbox.md#quan-sát-lỗi-gửi).

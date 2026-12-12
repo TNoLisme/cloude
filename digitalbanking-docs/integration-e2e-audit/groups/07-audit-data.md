@@ -24,7 +24,7 @@ Nguồn [BRD](<../../docs-common/02. BRD.md>) BP-004, BRL-021–027/033/034, [SR
 
 ## E2E-AUD-03
 
-**D4, dữ liệu và job nội bộ.** Dùng bộ test Audit/Security có sẵn, dữ liệu synthetic và tài liệu [retention/legal hold](../../docs-backend/modules/audit/BE-AUD-03-retention-legal-hold.md). Ghi mức chứng minh theo từng ca và dùng test report cho phần hệ thống không có màn hình.
+**D4, dữ liệu và job nội bộ.** Dùng bộ test Audit/Security có sẵn, dữ liệu synthetic và tài liệu [retention/legal hold](../../docs-backend/modules/audit/tasks/BE-AUD-03-retention-legal-hold.md). Ghi mức chứng minh theo từng ca và dùng test report cho phần hệ thống không có màn hình.
 
 | Ca | Các bước và kết quả kỳ vọng | Bằng chứng |
 |---|---|---|
