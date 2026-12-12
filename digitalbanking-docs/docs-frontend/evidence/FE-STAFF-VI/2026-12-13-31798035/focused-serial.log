@@ -1,0 +1,99 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+stderr | src/features/audit/v1/AuditSearch.test.tsx > applies all filters only on submit, resets page/size and exports the applied snapshot
+Error: Not implemented: window.getComputedStyle(elt, pseudoElt)
+    at module.exports (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\jsdom@26.1.0\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at window.getComputedStyle (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\jsdom@26.1.0\node_modules\jsdom\lib\jsdom\browser\Window.js:895:7)
+    at measureScrollbarSize (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\getScrollBarSize.js:35:32)
+    at getTargetScrollBarSize (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\getScrollBarSize.js:83:10)
+    at C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\@rc-component+portal@1.1.2__8aa033335f6bdcfb032385b1cecccec1\node_modules\@rc-component\portal\lib\useScrollLocker.js:27:72
+    at C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\rc-util@5.44.4_react-dom@19.1.0_react@19.1.0__react@19.1.0\node_modules\rc-util\lib\hooks\useLayoutEffect.js:18:12
+    at Object.react-stack-bottom-frame (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:23949:20)
+    at runWithFiberInDEV (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:1522:13)
+    at commitHookEffectListMount (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:11905:29)
+    at commitHookPassiveMountEffects (C:\project\cloude\digitalbanking-frontend\node_modules\.pnpm\react-dom@19.1.0_react@19.1.0\node_modules\react-dom\cjs\react-dom-client.development.js:12028:11) undefined
+
+ ✓ src/features/audit/v1/AuditSearch.test.tsx (19 tests) 65010ms
+   ✓ applies all filters only on submit, resets page/size and exports the applied snapshot  16097ms
+   ✓ blocks invalid Mã người thực hiện before requesting  7226ms
+   ✓ blocks invalid Mã giao dịch before requesting  7114ms
+   ✓ blocks invalid Từ (UTC, bao gồm) before requesting  7689ms
+   ✓ renders only allowed detail metadata including chain fields  304ms
+   ✓ handles detail HTTP 403 with safe feedback  1053ms
+   ✓ handles detail HTTP 404 with safe feedback  1054ms
+   ✓ handles detail HTTP 503 with safe feedback  1035ms
+   ✓ shows empty results and hides export for operations  2332ms
+   ✓ removes previous results after a forbidden search and does not retry automatically  10176ms
+   ✓ rejects an invalid detail ID without requesting it  982ms
+   ✓ removes cached result navigation when opening a forbidden detail  5516ms
+   ✓ restores applied audit filters from the URL on mount  4416ms
+ ✓ src/features/staff/v1/V1StaffWorkspace.test.tsx (11 tests) 54375ms
+   ✓ blocks an auditor's direct approval URL without requesting approval data  826ms
+   ✓ shows only server decision metadata for a APPLIED limit approval  737ms
+   ✓ shows only server decision metadata for a REJECTED limit approval  303ms
+   ✓ shows only server decision metadata for a PENDING limit approval  376ms
+   ✓ does not expose audit export to an Admin with read access  463ms
+   ✓ shows export HTTP 413 without downloading or retrying  5511ms
+   ✓ shows export HTTP 403 without downloading or retrying  11768ms
+   ✓ shows export HTTP 429 without downloading or retrying  12663ms
+   ✓ hands a successful export to the browser once and releases its object URL  9194ms
+   ✓ separates the signed-in maker from independent review and preserves paging  12320ms
+ ❯ src/features/approvals/v1/MakerCheckerWorkspace.test.tsx (5 tests | 1 failed) 55889ms
+   × reviews a limit, locks fields during step-up, then shows server PENDING 20100ms
+     → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ requires a fresh successful read and explicit confirmation to acknowledge  10850ms
+   ✓ does not issue requests or render forms for Auditor 267ms
+   ✓ removes all review/actions after an authoritative 403  13145ms
+   ✓ rejects malformed money before opening review  11516ms
+ ✓ src/features/approvals/v1/LimitApprovalActions.test.tsx (2 tests) 9662ms
+   ✓ keeps the reviewed request and key after HTTP 422  5548ms
+   ✓ keeps the reviewed request and key after HTTP 503  4111ms
+ ✓ src/features/staff/v1/StaffLookup.test.tsx (17 tests) 9628ms
+   ✓ allows OPERATIONS to list, filter, page, open detail and return with filters  3525ms
+   ✓ allows ADMIN to list, filter, page, open detail and return with filters  2071ms
+   ✓ allows AUDITOR to list, filter, page, open detail and return with filters  1946ms
+   ✓ resets page on filter and shows empty state  641ms
+ ✓ src/features/staff/v1/AdvisoryAssessmentTracePanel.test.tsx (5 tests) 11049ms
+   ✓ AdvisoryAssessmentTracePanel > explains scenarios-v2 classifier score without a rule case as non-contributing  956ms
+   ✓ AdvisoryAssessmentTracePanel > renders scenarios-v4 warningLevel, decisionSource, dual thresholds and provider explanation  319ms
+   ✓ AdvisoryAssessmentTracePanel > navigates to advisory trace, renders list, filters, detail, and sibling pass  8310ms
+   ✓ AdvisoryAssessmentTracePanel > handles empty state, error retry, and blocks customer role  899ms
+   ✓ AdvisoryAssessmentTracePanel > aborts stale list request when filter changes  561ms
+ ✓ src/features/approvals/v1/RoleDirectory.test.tsx (4 tests) 4384ms
+   ✓ only enables a role proposal for a target returned by the real directory contract  1831ms
+   ✓ clears selection when moving to another server-controlled page  1281ms
+   ✓ keeps mutation disabled when the directory is unavailable  452ms
+   ✓ locks a previously selected target after a failed background refresh  817ms
+ ✓ src/features/fraud/v1/FraudReviewDialog.test.tsx (1 test) 2313ms
+   ✓ reconciles a lost POST response with GET and does not retry the mutation  2311ms
+ ✓ src/features/approvals/v1/AccountStatusActions.test.tsx (4 tests) 2449ms
+   ✓ reviews the account target and sends only canonical status/reason to its route  1252ms
+   ✓ rejects mismatched account payload and uses shared decision route  611ms
+   ✓ returns focus to the status proposal trigger after cancelling its conditional dialog  482ms
+ ✓ src/features/approvals/v1/guard.test.ts (2 tests) 7ms
+ ✓ src/features/approvals/v1/controller.test.ts (16 tests) 349ms
+ ✓ src/features/audit/v1/audit-export.test.ts (6 tests) 28ms
+ ✓ src/features/approvals/v1/responsibility.test.ts (5 tests) 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/approvals/v1/MakerCheckerWorkspace.test.tsx > reviews a limit, locks fields during step-up, then shows server PENDING
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/approvals/v1/MakerCheckerWorkspace.test.tsx:76:1
+     74|     screen.getByLabelText("Hạn mức ngày (VND)", { selector: "input" }),
+     75|     { target: { value: "20000000" } },
+     76|   );
+       | ^
+     77|   fireEvent.click(screen.getByRole("button", { name: "Kiểm tra yêu cầu…
+     78| }
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  1 failed | 96 passed (97)
+   Start at  00:46:00
+   Duration  398.64s (transform 2.74s, setup 0ms, collect 166.62s, tests 215.15s, environment 9.60s, prepare 2.03s)

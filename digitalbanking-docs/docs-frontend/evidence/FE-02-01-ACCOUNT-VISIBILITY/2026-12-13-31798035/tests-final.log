@@ -1,0 +1,60 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx (10 tests | 2 failed) 120628ms
+   × integrated M5 form: validation/review 23161ms
+     → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ integrated M5 form: submit/receipt  9438ms
+   ✓ integrated M5 form: submit/receipt-completed  10601ms
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  1567ms
+   ✓ opens completed M3 history and limits through v1 reads:   13159ms
+   ✓ opens completed M3 history and limits through v1 reads: ?status=FAILED  13112ms
+   ✓ opens completed M3 history and limits through v1 reads: ?status=PENDING  12405ms
+   × reads masked v1 accounts, opens account overview, and reads profile 23549ms
+     → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ does not show another account when v1 rejects a direct URL 190ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  13442ms
+ ✓ src/features/accounts/v1/AccountInformation.test.tsx (2 tests) 1674ms
+   ✓ sums balances exactly beyond individual Money precision and hides every balance by default  1073ms
+   ✓ queries the selected account with UTC day boundaries and rejects an equal date range  598ms
+ ✓ src/features/transfers/v1/M5TransferPage.advisory.test.tsx (3 tests) 1459ms
+   ✓ keeps the two owner selectors independent and masks them again on review  480ms
+   ✓ flag on suppresses repeated prompt for same draft and resets on amount and destination changes  819ms
+ ✓ src/features/accounts/v1/customer-read-api.test.ts (5 tests) 36ms
+ ✓ src/features/accounts/v1/customer-read-contract.test.mjs (1 test) 30ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/accounts/v1/V1CustomerDashboard.test.tsx > integrated M5 form: validation/review
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx:36:11
+     34|   "submit/receipt",
+     35|   "submit/receipt-completed",
+     36| ] as const)("integrated M5 form: %s", async (scenario) => {
+       |           ^
+     37|   vi.stubEnv("VITE_ADVISORY_SCENARIOS", "true");
+     38|   const completedAt =
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/features/accounts/v1/V1CustomerDashboard.test.tsx > reads masked v1 accounts, opens account overview, and reads profile
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx:324:1
+    322| );
+    323|
+    324| it("reads masked v1 accounts, opens account overview, and reads profil…
+       | ^
+    325|   const fetcher = vi.fn<typeof fetch>().mockImplementation(async (url)…
+    326|     if (url === "/api/v1/accounts") return Response.json(accounts);
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 19 passed (21)
+   Start at  02:00:49
+   Duration  181.34s (transform 3.29s, setup 0ms, collect 51.26s, tests 123.83s, environment 2.94s, prepare 750ms)

@@ -103,3 +103,12 @@ Audit list dùng bảng native với time/action/entity/actor/outcome và correl
 ## UI staff — 10/12/2026
 
 Thiết kế lại card/form/button/icon theo yêu cầu người dùng, chỉ trình bày. Hành vi nghiệp vụ và contract không đổi. Shared và screen design ghi phạm vi; [phiếu thực thi](../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md). Chờ review UI.
+
+
+## FE-STAFF-RESPONSIBILITIES — 13/12/2026
+
+Ưu tiên Nhật ký kiểm toán trong điều hướng Auditor. Hướng dẫn tra cứu/đọc và xuất theo quyền hiện có. Giữ kiểm tra canExportAudit và xử lý từ chối của server. [Phiếu và ảnh](../evidence/FE-STAFF-RESPONSIBILITIES/2026-12-13-31798035/run-01.md). Chờ người dùng review UI.
+
+## Giao diện nhân viên bằng tiếng Việt · 13/12/2026
+
+Tra cứu, chi tiết và xác nhận xuất cùng dùng nhãn tiếng Việt cho hành động, chủ thể, đối tượng và kết quả. Chi tiết giữ mã hành động gốc phục vụ đối chiếu. Truy vấn và tệp xuất giữ mã theo hợp đồng. [Phiếu kiểm tra](../evidence/FE-STAFF-VI/2026-12-13-31798035/run-01.md).

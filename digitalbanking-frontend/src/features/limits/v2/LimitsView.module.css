@@ -1,3 +1,8 @@
+.accountPicker {
+  width: 100%;
+  max-width: 390px;
+  min-width: 0;
+}
 .toolbar {
   border: 1px solid #dce5f0;
   background: #f1f5fb;

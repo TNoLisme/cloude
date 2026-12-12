@@ -1,0 +1,11 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/audit/v1/AuditSearch.test.tsx (19 tests | 17 skipped) 5310ms
+   ✓ removes cached result navigation when opening a forbidden detail  3981ms
+   ✓ restores applied audit filters from the URL on mount  1308ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 17 skipped (19)
+   Start at  00:55:03
+   Duration  36.99s (transform 2.49s, setup 0ms, collect 29.13s, tests 5.31s, environment 1.64s, prepare 270ms)

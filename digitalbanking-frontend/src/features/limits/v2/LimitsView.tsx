@@ -1,3 +1,5 @@
+import { AccountNumberField } from "../../../shared/ui/AccountNumberField";
+import { ownerNumber } from "../../../shared/lib/owner-number";
 import { Alert, Button, Descriptions, Select, Spin } from "antd";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -51,6 +53,7 @@ export function LimitsView({
   v1Limits?: ReturnType<typeof createV1LimitsReadApi>;
   v1Customer?: ReturnType<typeof createV1CustomerReadApi>;
 }) {
+  const [showNumbers, setShowNumbers] = useState(false);
   const [accountId, setAccountId] = useState("");
   const accounts = useQuery({
     queryKey: [v1Limits ? "v1" : "v2", userId, "limit-accounts"],
@@ -87,26 +90,41 @@ export function LimitsView({
       <Heading title="Hạn mức của tôi" sub="Hạn mức chuyển tiền của bạn." />
       <div className={styles.toolbar}>
         <label htmlFor="limit-account">Tài khoản</label>
-        <Select
-          id="limit-account"
-          aria-label="Lọc hạn mức theo tài khoản"
-          value={accountId}
-          style={{
-            width: "100%",
-            maxWidth: 340,
-            display: "block",
-            marginBottom: 20,
-          }}
-          onChange={setAccountId}
-          loading={accounts.isPending}
-          options={[
-            { value: "", label: "Tất cả hạn mức" },
-            ...(accounts.data?.items.map((a) => ({
-              value: a.accountId,
-              label: a.accountNumberMasked,
-            })) ?? []),
-          ]}
-        />
+        <div className={styles.accountPicker}>
+          <AccountNumberField
+            visible={showNumbers}
+            onChange={setShowNumbers}
+            canReveal={!!v1Customer && !!accounts.data?.items.length}
+          >
+            <Select
+              key={String(showNumbers)}
+              id="limit-account"
+              aria-label="Lọc hạn mức theo tài khoản"
+              value={accountId}
+              style={{
+                width: "100%",
+                maxWidth: 340,
+                display: "block",
+                marginBottom: 20,
+              }}
+              onChange={setAccountId}
+              loading={accounts.isPending}
+              options={[
+                { value: "", label: "Tất cả hạn mức" },
+                ...(accounts.data?.items.map((a, index, items) => ({
+                  value: a.accountId,
+                  label: v1Customer
+                    ? ownerNumber(
+                        a,
+                        showNumbers,
+                        items.length > 1 ? index + 1 : undefined,
+                      )
+                    : a.accountNumberMasked,
+                })) ?? []),
+              ]}
+            />
+          </AccountNumberField>
+        </div>
       </div>
       {accounts.isError && (
         <Alert

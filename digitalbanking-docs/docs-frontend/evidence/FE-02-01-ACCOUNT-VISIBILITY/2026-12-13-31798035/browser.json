@@ -1,0 +1,125 @@
+{
+  "checks": [
+    {
+      "name": "home",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "account",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "account-visible",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "profile",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "transfer",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "history",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "limits",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "security",
+      "width": 1440
+    },
+    {
+      "name": "home",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "account",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "account-visible",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "profile",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "transfer",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "history",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "limits",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "security",
+      "width": 768
+    },
+    {
+      "name": "home",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "name": "account",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "name": "account-visible",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "name": "profile",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "name": "transfer",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "name": "history",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "name": "limits",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "name": "security",
+      "width": 360
+    }
+  ],
+  "errors": [],
+  "network": [],
+  "version": "151.0.7922.34",
+  "pass": true
+}

@@ -1,0 +1,14 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx (10 tests | 5 skipped) 51381ms
+   ✓ integrated M5 form: validation/review  13174ms
+   ✓ integrated M5 form: submit/receipt  12919ms
+   ✓ integrated M5 form: submit/receipt-completed  12635ms
+   ✓ reads masked v1 accounts, opens account overview, and reads profile  6577ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  6073ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed | 5 skipped (10)
+   Start at  02:04:30
+   Duration  109.33s (transform 4.45s, setup 0ms, collect 54.59s, tests 51.38s, environment 1.70s, prepare 263ms)

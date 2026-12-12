@@ -1,0 +1,15 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/accounts/v1/V1CustomerDashboard.test.tsx (10 tests | 8 skipped) 12222ms
+   ✓ integrated M5 form: validation/review  4430ms
+   ✓ reads masked v1 accounts, opens account overview, and reads profile  7791ms
+ ✓ src/mocks/CustomerPreview.test.tsx (12 tests | 11 skipped) 1367ms
+   ✓ opens customer history and a masked transaction detail without transfer actions  1363ms
+ ✓ src/features/audit/v1/AuditSearch.test.tsx (19 tests | 18 skipped) 691ms
+   ✓ removes cached result navigation when opening a forbidden detail  688ms
+
+ Test Files  3 passed (3)
+      Tests  4 passed | 37 skipped (41)
+   Start at  00:18:44
+   Duration  42.38s (transform 903ms, setup 0ms, collect 23.50s, tests 14.28s, environment 3.12s, prepare 532ms)

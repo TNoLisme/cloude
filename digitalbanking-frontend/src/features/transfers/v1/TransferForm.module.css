@@ -169,3 +169,11 @@
     margin-left: 0;
   }
 }
+
+.sourceOption {
+  display: block;
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}

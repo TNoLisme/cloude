@@ -29,6 +29,12 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
+function formButton(text: string) {
+  const button = screen.getByText(text).closest("button");
+  if (!button) throw new Error("Không tìm thấy nút " + text);
+  return button;
+}
+
 it.each([
   "validation/review",
   "submit/receipt",
@@ -102,14 +108,14 @@ it.each([
   const unmount = mount("/customer/transfers/new", fetcher);
   try {
     fireEvent.mouseDown(await screen.findByLabelText("Tài khoản nguồn"));
-    fireEvent.click(await screen.findByText("**** **** 3001 · 25.000.000 ₫"));
+    fireEvent.click(await screen.findByText("•••• •••• •••• · 25.000.000 ₫"));
     fireEvent.change(screen.getByLabelText("Số tài khoản người nhận"), {
       target: { value: "000000000012" },
     });
     fireEvent.blur(screen.getByLabelText("Số tài khoản người nhận"));
     await screen.findByText("Nguyễn Văn An Fixture");
     const amount = screen.getByLabelText("Số tiền (VND)");
-    let review = screen.getByRole("button", { name: "Tiếp tục" });
+    let review = formButton("Tiếp tục");
     expect(
       screen.queryByText(
         /Hạn mức mỗi giao dịch|còn lại trong ngày|BE kiểm tra/,
@@ -135,9 +141,9 @@ it.each([
       fireEvent.click(review);
       expect(document.activeElement?.textContent).toBe("Xem lại giao dịch");
       expect(screen.getByText("99.999.999.999.999.999 ₫")).toBeTruthy();
-      fireEvent.click(screen.getByRole("button", { name: "Sửa thông tin" }));
+      fireEvent.click(formButton("Sửa thông tin"));
       expect(document.activeElement).toBe(amount);
-      review = screen.getByRole("button", { name: "Tiếp tục" });
+      review = formButton("Tiếp tục");
       fireEvent.change(amount, { target: { value: "2000.50" } });
       expect(amount.getAttribute("aria-invalid")).toBe("true");
       expect((review as HTMLButtonElement).disabled).toBe(true);
@@ -349,28 +355,32 @@ it("reads masked v1 accounts, opens account overview, and reads profile", async 
     throw new Error(`Unexpected request: ${url}`);
   });
   const unmount = mount("/customer", fetcher);
-  expect((await screen.findAllByText("**** **** 3001")).length).toBeGreaterThan(
-    0,
-  );
+  await screen.findByText("•••• •••• ••••");
+  expect(screen.queryByText("**** **** 3001")).toBeNull();
+  fireEvent.click(screen.getByLabelText("Hiện số tài khoản"));
+  expect(screen.getByText("**** **** 3001")).toBeTruthy();
+  fireEvent.click(screen.getByLabelText("Ẩn số tài khoản"));
   expect(screen.queryByText("Đang hoạt động")).toBeNull();
   expect(screen.queryByText(/^Cập nhật:/)).toBeNull();
   expect(await screen.findByText("17.500.000 ₫")).toBeTruthy();
   expect(screen.getByLabelText("Số dư đang được che")).toBeTruthy();
   expect(screen.queryByText("25.000.000 ₫")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Hiện số dư" }));
+  fireEvent.click(screen.getByLabelText("Hiện số dư", { selector: "button" }));
   expect(screen.getByText("25.000.000 ₫")).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Ẩn số dư" }));
+  fireEvent.click(screen.getByLabelText("Ẩn số dư", { selector: "button" }));
   expect(screen.queryByText("25.000.000 ₫")).toBeNull();
   expect(await screen.findByText("Nguyễn Thị B")).toBeTruthy();
   fireEvent.click(
-    screen.getByRole("button", { name: "Xem 5 giao dịch nhận tiền gần nhất" }),
+    screen.getByLabelText("Xem 5 giao dịch nhận tiền gần nhất", {
+      selector: "button",
+    }),
   );
   expect(
     await screen.findByText("Chưa có giao dịch nhận tiền hoàn tất."),
   ).toBeTruthy();
   expect(screen.queryByText("Nguyễn Thị B")).toBeNull();
   fireEvent.click(
-    screen.getByRole("button", { name: /\*\*\*\* \*\*\*\* 3001/ }),
+    screen.getByLabelText("Xem thông tin tài khoản", { selector: "button" }),
   );
   expect(await screen.findByText("1 tài khoản")).toBeTruthy();
   for (const label of [
@@ -478,16 +488,20 @@ it("scopes recent transactions to the chosen account and direction and resets it
   });
   const unmount = mount("/customer", fetcher);
   await screen.findByText("3001-DEBIT");
-  fireEvent.click(screen.getByRole("button", { name: "Hiện số dư" }));
+  fireEvent.click(screen.getByLabelText("Hiện số dư", { selector: "button" }));
+  fireEvent.click(screen.getByLabelText("Hiện số tài khoản"));
   fireEvent.mouseDown(
     screen.getByRole("combobox", { name: "Tài khoản đang xem" }),
   );
   fireEvent.click(await screen.findByTitle("**** **** 3002"));
   await screen.findByText("3002-DEBIT");
+  expect(screen.getByLabelText("Hiện số tài khoản")).toBeTruthy();
   expect(screen.getByLabelText("Số dư đang được che")).toBeTruthy();
   expect(screen.queryByText("3001-DEBIT")).toBeNull();
   fireEvent.click(
-    screen.getByRole("button", { name: "Xem 5 giao dịch nhận tiền gần nhất" }),
+    screen.getByLabelText("Xem 5 giao dịch nhận tiền gần nhất", {
+      selector: "button",
+    }),
   );
   await screen.findByText("3002-CREDIT");
   expect(screen.queryByText("3002-DEBIT")).toBeNull();

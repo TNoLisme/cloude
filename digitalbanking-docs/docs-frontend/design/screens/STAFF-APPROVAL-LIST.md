@@ -64,3 +64,16 @@ Các giá trị dùng formatter Money chung bỏ ,00 khi phần lẻ bằng0; gi
 Theo yêu cầu người dùng trong chat10/12, staff dùng nền xanh xám, header card xanh nhạt, viền/shadow nhẹ, icon outline cạnh tiêu đề và nhãn; khoảng cách body18px, panel24px, input nền nhạt, ID dài wrap. CSS `src/shared/ui/staff-appearance.css` scoped `.staff-workspace` dùng chung cho workspace v1 và các preview staff sẵn có. `Panel.icon` là tùy chọn trang trí, giữ heading/text/label. Maker–checker grid min440px, gap24px, field gap8px; màn hẹp tự về một cột. Button có trạng thái hover/focus/disabled/loading, chữ được wrap, hỗ trợ reduced motion. Nút đăng xuất v1 staff/customer có icon và nền đỏ nhạt. Modal vận hành dùng `.staff-maintenance` riêng để áp style qua portal, tab teal nhạt, label trên input, primary action rõ ràng. Tham khảo pattern button của [shadcn/ui](https://github.com/shadcn-ui/ui) và [tài liệu button](https://ui.shadcn.com/docs/components/button), triển khai bằng Ant Design hiện có, không thêm dependency.
 
 Phạm vi chỉ trình bày; quyền, masking, API/payload, validation, dữ liệu và quy trình approval giữ nguyên. Chờ người dùng review UI; kết quả và giới hạn tại [phiếu chạy](../../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md).
+
+## Control quay lại — 12/12/2026
+
+Control quay lại trong source/preview của màn kế thừa BackButton/BackLink có ArrowLeftOutlined, nền xanh nhạt, min44px, hover/focus/disabled và chữ wrap theo [shared navigation](../shared/02-layouts-and-navigation.md). Giữ destination/callback/flow/permissions hiện có; không đổi API. [phiếu và ảnh](../../evidence/FE-04-01-TX-READABILITY/2026-12-12-31798035/run-01.md).
+
+
+## FE-STAFF-RESPONSIBILITIES — 13/12/2026
+
+/staff/approvals giữ mặc định Tất cả yêu cầu trong phạm vi phiên. Đề xuất của tôi gửi makerId của phiên. Yêu cầu có thể duyệt chỉ hiện cho CHECKER thuộc Admin hoặc Operations, gửi status=PENDING và kiểm tra tiếp theo loại, người tạo và đích thay đổi quyền trên từng trang. Không dùng checkerId để tìm việc chưa quyết định. Nếu trang hiện tại không có mục đủ điều kiện, thông báo theo trang và cho chuyển tiếp theo page.last. Dòng hiển thị mã, loại, trạng thái, người tạo và thời gian. Phạm vi là nhóm nút aria-pressed, đổi nhóm đưa về trang đầu. /staff/maker-checker mở vùng tạo riêng bên cạnh vùng theo dõi, mặc định Đề xuất của tôi, danh sách có thể duyệt ở đó chỉ hỗ trợ hạn mức và vai trò. Dùng danh sách phê duyệt chung để xử lý đủ bốn loại. [Phiếu và ảnh](../../evidence/FE-STAFF-RESPONSIBILITIES/2026-12-13-31798035/run-01.md). Chờ người dùng review UI.
+
+## Giao diện nhân viên bằng tiếng Việt · 13/12/2026
+
+Mỗi dòng có mã và loại yêu cầu, người tạo, thời gian và nhãn trạng thái. Mở chi tiết bằng cả dòng. Bộ lọc có nhãn riêng, phân trang đặt cuối danh sách. [Phiếu kiểm tra](../../evidence/FE-STAFF-VI/2026-12-13-31798035/run-01.md).

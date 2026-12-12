@@ -1,0 +1,80 @@
+{
+  "browser": "158.0.8127.108",
+  "results": [
+    {
+      "width": 1440,
+      "listDebitRed": true,
+      "listCreditGreen": true,
+      "detailNoStatusOrDirection": true,
+      "createdAtRelabelled": true,
+      "backIconBackgroundKeyboardAndFilters": true,
+      "homeBothFlows": true,
+      "noOverflow": true,
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "direction": "CREDIT",
+      "syntheticFetchStub": true,
+      "exactFractionAndLongText": true,
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "direction": "INTERNAL",
+      "syntheticFetchStub": true,
+      "exactFractionAndLongText": true,
+      "noOverflow": true
+    },
+    {
+      "width": 768,
+      "listDebitRed": true,
+      "listCreditGreen": true,
+      "detailNoStatusOrDirection": true,
+      "createdAtRelabelled": true,
+      "backIconBackgroundKeyboardAndFilters": true,
+      "homeBothFlows": true,
+      "noOverflow": true,
+      "pageErrors": []
+    },
+    {
+      "width": 768,
+      "direction": "CREDIT",
+      "syntheticFetchStub": true,
+      "exactFractionAndLongText": true,
+      "noOverflow": true
+    },
+    {
+      "width": 768,
+      "direction": "INTERNAL",
+      "syntheticFetchStub": true,
+      "exactFractionAndLongText": true,
+      "noOverflow": true
+    },
+    {
+      "width": 360,
+      "listDebitRed": true,
+      "listCreditGreen": true,
+      "detailNoStatusOrDirection": true,
+      "createdAtRelabelled": true,
+      "backIconBackgroundKeyboardAndFilters": true,
+      "homeBothFlows": true,
+      "noOverflow": true,
+      "pageErrors": []
+    },
+    {
+      "width": 360,
+      "direction": "CREDIT",
+      "syntheticFetchStub": true,
+      "exactFractionAndLongText": true,
+      "noOverflow": true
+    },
+    {
+      "width": 360,
+      "direction": "INTERNAL",
+      "syntheticFetchStub": true,
+      "exactFractionAndLongText": true,
+      "noOverflow": true
+    }
+  ]
+}

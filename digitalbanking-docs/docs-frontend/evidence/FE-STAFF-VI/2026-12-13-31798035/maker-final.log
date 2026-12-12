@@ -1,0 +1,14 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/approvals/v1/MakerCheckerWorkspace.test.tsx (5 tests) 20483ms
+   ✓ reviews a limit, locks fields during step-up, then shows server PENDING  7916ms
+   ✓ requires a fresh successful read and explicit confirmation to acknowledge  7457ms
+   ✓ does not issue requests or render forms for Auditor  303ms
+   ✓ removes all review/actions after an authoritative 403  797ms
+   ✓ rejects malformed money before opening review  4001ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  00:55:57
+   Duration  48.36s (transform 1.26s, setup 0ms, collect 25.58s, tests 20.48s, environment 1.46s, prepare 232ms)

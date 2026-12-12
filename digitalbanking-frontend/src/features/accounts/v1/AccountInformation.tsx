@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Alert, Button, Spin } from "antd";
-import { EyeInvisibleOutlined, EyeOutlined } from "@ant-design/icons";
+import { AccountVisibilityButton } from "../../../shared/ui/AccountVisibilityButton";
+import { ownerNumber } from "../../../shared/lib/owner-number";
+
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import {
@@ -89,12 +91,10 @@ export function AccountInformation({
         <div className={styles.summary}>
           <div className={styles.summaryHeading}>
             <h2>Tổng số dư</h2>
-            <Button
-              type="text"
-              aria-label={visible ? "Ẩn số dư" : "Hiện số dư"}
-              aria-pressed={visible}
-              onClick={() => setVisible(!visible)}
-              icon={visible ? <EyeOutlined /> : <EyeInvisibleOutlined />}
+            <AccountVisibilityButton
+              subject="số dư và số tài khoản"
+              visible={visible}
+              onChange={setVisible}
             />
           </div>
           <div className={styles.ring}>
@@ -110,7 +110,7 @@ export function AccountInformation({
         <div className={styles.accounts}>
           <h2>{items.length} tài khoản</h2>
           <ul className={styles.list}>
-            {items.map((item) => (
+            {items.map((item, index) => (
               <li key={item.accountId}>
                 <button
                   className={styles.account}
@@ -123,7 +123,11 @@ export function AccountInformation({
                   <span className={styles.owner}>{displayName}</span>
                   <span className={styles.accountLine}>
                     <strong>
-                      {item.accountNumber ?? item.accountNumberMasked}
+                      {ownerNumber(
+                        item,
+                        visible,
+                        items.length > 1 ? index + 1 : undefined,
+                      )}
                     </strong>
                     <strong>
                       {visible
@@ -157,10 +161,14 @@ export function AccountInformation({
               <option value="" disabled>
                 Chọn tài khoản
               </option>
-              {items.map((item) => (
+              {items.map((item, index) => (
                 <option key={item.accountId} value={item.accountId}>
-                  {item.accountNumber ?? item.accountNumberMasked} /{" "}
-                  {displayName} ({item.currency})
+                  {ownerNumber(
+                    item,
+                    visible,
+                    items.length > 1 ? index + 1 : undefined,
+                  )}{" "}
+                  / {displayName} ({item.currency})
                 </option>
               ))}
             </select>

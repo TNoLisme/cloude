@@ -118,3 +118,17 @@ Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên V
 ## UI staff — 10/12/2026
 
 Thiết kế lại card/form/button/icon theo yêu cầu người dùng, chỉ trình bày. Hành vi nghiệp vụ và contract không đổi. Shared và screen design ghi phạm vi; [phiếu thực thi](../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md). Chờ review UI.
+
+
+## FE-STAFF-RESPONSIBILITIES — 13/12/2026
+
+Phân vùng tạo, theo dõi và duyệt độc lập trên giao diện v1. Lọc theo makerId của phiên hoặc trạng thái PENDING của listApprovals, kiểm tra từng dòng trên trang hiện tại và kiểm tra lại chi tiết trước khi cho thao tác. Không suy diễn số lượng toàn bộ yêu cầu đủ điều kiện từ tổng trang server. GET và quyết định vẫn do server kiểm soát. [Phiếu và ảnh](../evidence/FE-STAFF-RESPONSIBILITIES/2026-12-13-31798035/run-01.md). Chờ người dùng review UI.
+
+## Giao diện nhân viên bằng tiếng Việt · 13/12/2026
+
+Danh sách phê duyệt và đối chiếu dùng chung nhãn loại yêu cầu, người tạo và trạng thái. “Đã duyệt” và “Đã áp dụng” có ý nghĩa riêng. Giữ mã gốc khi lọc và gửi quyết định. [Phiếu kiểm tra](../evidence/FE-STAFF-VI/2026-12-13-31798035/run-01.md).
+
+
+## Số tài khoản và điều hướng khách hàng · 13/12/2026
+
+Bộ chọn tài khoản của chính chủ trong Hạn mức v1 mặc định che toàn bộ chữ số. Nút mắt thay nhãn hiển thị theo dữ liệu chính chủ sẵn có, không đổi truy vấn hạn mức. [Phiếu kiểm tra](../evidence/FE-02-01-ACCOUNT-VISIBILITY/2026-12-13-31798035/run-01.md).

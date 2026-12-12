@@ -1,4 +1,16 @@
 import {
+  roleActions,
+  roleNames,
+  approvalStatuses,
+  entities,
+  displayCode,
+} from "../../../shared/lib/staff-labels";
+import {
+  ApprovalRowContent,
+  StaffPager,
+} from "../../../shared/ui/StaffRecords";
+import { BackButton } from "../../../shared/ui/BackAction";
+import {
   FormOutlined,
   CheckSquareOutlined,
   FileSearchOutlined,
@@ -32,6 +44,7 @@ import {
 import {
   canMake,
   canDecide,
+  decisionBlockReason,
   isSupportedApproval,
   reviewApproval,
   roleProposalSchema,
@@ -42,14 +55,20 @@ import {
   type RequestType,
 } from "./model";
 import { StaffTargetPicker, useStaffDirectory } from "./StaffTargetPicker";
+import {
+  ApprovalScope,
+  scopeFilters,
+  inScope,
+  type Scope,
+} from "./ApprovalScope";
 import styles from "./MakerCheckerWorkspace.module.css";
 const labels: Record<string, string> = {
-  targetUserId: "User ID đích",
+  targetUserId: "Mã nhân viên",
   operation: "Thao tác",
   roleCode: "Vai trò",
   privilegeCode: "Đặc quyền",
-  customerId: "Customer ID",
-  accountId: "Account ID",
+  customerId: "Mã khách hàng",
+  accountId: "Mã tài khoản",
   perTransactionLimit: "Hạn mức mỗi giao dịch (VND)",
   dailyLimit: "Hạn mức ngày (VND)",
   currency: "Tiền tệ",
@@ -58,6 +77,24 @@ const labels: Record<string, string> = {
   decision: "Quyết định",
   decisionNote: "Ghi chú quyết định",
 };
+function reviewValue(key: string, value: unknown) {
+  if (value == null) return "—";
+  const raw = String(value);
+  switch (key) {
+    case "perTransactionLimit":
+    case "dailyLimit":
+      return isMoney(value) ? formatMoney(value) : raw;
+    case "operation":
+      return displayCode(roleActions, raw);
+    case "roleCode":
+    case "privilegeCode":
+      return displayCode(roleNames, raw);
+    case "decision":
+      return displayCode({ APPROVE: "Duyệt", REJECT: "Từ chối" }, raw);
+    default:
+      return raw;
+  }
+}
 function ReviewFields({ body }: { body: object }) {
   return (
     <Descriptions
@@ -66,13 +103,7 @@ function ReviewFields({ body }: { body: object }) {
       items={Object.entries(body).map(([key, value]) => ({
         key,
         label: labels[key] ?? key,
-        children:
-          value == null
-            ? "—"
-            : ["perTransactionLimit", "dailyLimit"].includes(key) &&
-                isMoney(value)
-              ? formatMoney(value)
-              : String(value),
+        children: reviewValue(key, value),
       }))}
     />
   );
@@ -133,6 +164,7 @@ export function MakerCheckerWorkspace({
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [page, setPage] = useState(0);
+  const [scope, setScope] = useState<Scope>("mine");
   const [filter, setFilter] = useState<RequestType | undefined>();
   const [statusFilter, setStatusFilter] = useState<
     "PENDING" | "APPLIED" | "REJECTED" | undefined
@@ -147,17 +179,28 @@ export function MakerCheckerWorkspace({
     allowed && type === "ROLE_CHANGE" && canMake(actor, type),
   );
   const list = useQuery({
-    queryKey: ["p2", actor.userId, "list", page, filter, statusFilter],
+    queryKey: ["p2", actor.userId, "list", scope, page, filter, statusFilter],
     queryFn: ({ signal }) =>
       v1ApprovalApi.list(
         client,
-        { page, requestType: filter, status: statusFilter },
+        {
+          page,
+          requestType: filter,
+          status: statusFilter,
+          ...scopeFilters(scope, actor),
+        },
         signal,
       ),
     enabled: allowed,
     retry: false,
     gcTime: 0,
   });
+  const rows =
+    list.data?.items.filter(
+      (row) =>
+        inScope(scope, actor, row) &&
+        (scope !== "review" || isSupportedApproval(row.requestType)),
+    ) ?? [];
   const detail = useQuery({
     queryKey: ["p2", actor.userId, "detail", selected],
     queryFn: ({ signal }) => v1ApprovalApi.detail(client, selected!, signal),
@@ -185,6 +228,7 @@ export function MakerCheckerWorkspace({
     item && isSupportedApproval(item.requestType)
       ? item.requestType
       : undefined;
+  const blocked = item && decisionBlockReason(actor, item);
   const busy = state.phase === "sending";
   const locked = state.phase !== "idle" || !!review;
   useEffect(() => {
@@ -214,14 +258,14 @@ export function MakerCheckerWorkspace({
       <Alert
         role="alert"
         type="error"
-        message="Bạn không có quyền thực hiện P2 trong phiên này. Đã khóa thao tác và xóa dữ liệu bị từ chối."
+        message="Bạn không có quyền xử lý đề xuất trong phiên này."
       />
     );
   return (
     <>
       <Heading
-        title="Maker–checker"
-        sub="Tạo yêu cầu, đọc nội dung thay đổi và quyết định bằng hai người khác nhau."
+        title="Tạo đề xuất"
+        sub="Gửi thay đổi để người khác xem xét. Bạn không thể duyệt đề xuất do chính mình tạo."
       />
       <div className={styles.grid}>
         <Panel
@@ -265,7 +309,7 @@ export function MakerCheckerWorkspace({
                   !targets.options.some((option) => option.value === target))
               ) {
                 setError(
-                  "Kiểm tra ID, hạn mức, thời điểm ISO và quan hệ giá trị. Không thể đề xuất thay quyền chính mình.",
+                  "Kiểm tra mã, hạn mức và thời điểm có hiệu lực. Bạn không thể tự đề xuất đổi quyền cho mình.",
                 );
                 return;
               }
@@ -286,7 +330,7 @@ export function MakerCheckerWorkspace({
                 options={[
                   { value: "LIMIT_CHANGE", label: "Hạn mức" },
                   ...(canMake(actor, "ROLE_CHANGE")
-                    ? [{ value: "ROLE_CHANGE", label: "Role / privilege" }]
+                    ? [{ value: "ROLE_CHANGE", label: "Vai trò và đặc quyền" }]
                     : []),
                 ]}
               />
@@ -310,7 +354,7 @@ export function MakerCheckerWorkspace({
                     onChange={setOperation}
                     options={roleOperations.map((value) => ({
                       value,
-                      label: value,
+                      label: roleActions[value],
                     }))}
                   />
                 </label>
@@ -324,18 +368,18 @@ export function MakerCheckerWorkspace({
                       onChange={setRole}
                       options={roleCodes.map((value) => ({
                         value,
-                        label: value,
+                        label: roleNames[value],
                       }))}
                     />
                   </label>
                 ) : (
-                  <p>Đặc quyền: CHECKER</p>
+                  <p>Đặc quyền phê duyệt</p>
                 )}
               </>
             ) : (
               <>
                 <label className={styles.field}>
-                  Customer ID
+                  Mã khách hàng
                   <Input
                     value={customer}
                     disabled={locked}
@@ -343,7 +387,7 @@ export function MakerCheckerWorkspace({
                   />
                 </label>
                 <label className={styles.field}>
-                  Account ID (tùy chọn)
+                  Mã tài khoản (tùy chọn)
                   <Input
                     value={account}
                     disabled={locked}
@@ -371,8 +415,9 @@ export function MakerCheckerWorkspace({
                   />
                 </label>
                 <label className={styles.field}>
-                  Hiệu lực từ (ISO có múi giờ, tùy chọn)
+                  Có hiệu lực từ (kèm múi giờ, tùy chọn)
                   <Input
+                    placeholder="Ví dụ 2026-12-20T08:00:00+07:00"
                     value={effective}
                     disabled={locked}
                     onChange={(e) => setEffective(e.target.value)}
@@ -406,46 +451,71 @@ export function MakerCheckerWorkspace({
         </Panel>
         <Panel
           icon={<CheckSquareOutlined aria-hidden="true" />}
-          title="Danh sách và đối chiếu"
+          title="Theo dõi và đối chiếu"
         >
+          <ApprovalScope
+            actor={actor}
+            scope={scope}
+            disabled={busy || Boolean(review)}
+            onChange={(value) => {
+              setScope(value);
+              setPage(0);
+              setSelected(undefined);
+              setStatusFilter(undefined);
+              setReadCompleted(false);
+              setAck(false);
+              setNote("");
+            }}
+          />
+          <div className="staff-filters">
+            <div>
+              <label htmlFor="mc-type">Loại yêu cầu</label>
+              <Select
+                id="mc-type"
+                aria-label="Lọc loại yêu cầu"
+                value={filter ?? "ALL"}
+                onChange={(v) => {
+                  setFilter(
+                    v === "ROLE_CHANGE" || v === "LIMIT_CHANGE" ? v : undefined,
+                  );
+                  setPage(0);
+                  setReadCompleted(false);
+                }}
+                options={[
+                  { value: "ALL", label: "Tất cả loại" },
+                  { value: "LIMIT_CHANGE", label: "Hạn mức" },
+                  { value: "ROLE_CHANGE", label: "Vai trò và đặc quyền" },
+                ]}
+              />
+            </div>
+            <div>
+              <label htmlFor="mc-status">Trạng thái</label>
+              <Select
+                id="mc-status"
+                aria-label="Lọc trạng thái"
+                disabled={scope === "review"}
+                value={scope === "review" ? "PENDING" : (statusFilter ?? "ALL")}
+                onChange={(v) => {
+                  setStatusFilter(
+                    v === "PENDING" || v === "APPLIED" || v === "REJECTED"
+                      ? v
+                      : undefined,
+                  );
+                  setPage(0);
+                  setReadCompleted(false);
+                }}
+                options={[
+                  { value: "ALL", label: "Tất cả trạng thái" },
+                  ...["PENDING", "APPLIED", "REJECTED"].map((value) => ({
+                    value,
+                    label: displayCode(approvalStatuses, value),
+                  })),
+                ]}
+              />
+            </div>
+          </div>
           <div className={styles.actions}>
-            <Select
-              aria-label="Lọc loại yêu cầu"
-              value={filter ?? "ALL"}
-              onChange={(v) => {
-                setFilter(
-                  v === "ROLE_CHANGE" || v === "LIMIT_CHANGE" ? v : undefined,
-                );
-                setPage(0);
-                setReadCompleted(false);
-              }}
-              options={[
-                { value: "ALL", label: "Tất cả loại" },
-                { value: "LIMIT_CHANGE", label: "Hạn mức" },
-                { value: "ROLE_CHANGE", label: "Role / privilege" },
-              ]}
-            />
-            <Select
-              aria-label="Lọc trạng thái"
-              value={statusFilter ?? "ALL"}
-              onChange={(v) => {
-                setStatusFilter(
-                  v === "PENDING" || v === "APPLIED" || v === "REJECTED"
-                    ? v
-                    : undefined,
-                );
-                setPage(0);
-                setReadCompleted(false);
-              }}
-              options={[
-                { value: "ALL", label: "Tất cả trạng thái" },
-                ...["PENDING", "APPLIED", "REJECTED"].map((value) => ({
-                  value,
-                  label: value,
-                })),
-              ]}
-            />
-            <Button
+            <BackButton
               disabled={busy}
               onClick={() => {
                 setSelected(undefined);
@@ -454,7 +524,7 @@ export function MakerCheckerWorkspace({
               }}
             >
               Về danh sách
-            </Button>
+            </BackButton>
             <Button
               disabled={busy || list.isFetching || detail.isFetching}
               onClick={() => void refresh()}
@@ -472,33 +542,37 @@ export function MakerCheckerWorkspace({
           )}
           {!list.isError && list.data && (
             <>
-              <ul>
-                {list.data.items.map((row) => (
+              <ul className="staff-records">
+                {rows.map((row) => (
                   <li key={row.approvalId}>
-                    <Button
-                      type="link"
+                    <button
+                      className="staff-record"
+                      type="button"
                       disabled={busy}
+                      aria-expanded={selected === row.approvalId}
                       onClick={() => {
                         setSelected(row.approvalId);
                         setReadCompleted(false);
                         setAck(false);
                       }}
-                    >{`#${row.approvalId} · ${row.requestType} · ${row.status}`}</Button>
+                    >
+                      <ApprovalRowContent item={row} userId={actor.userId} />
+                    </button>
                   </li>
                 ))}
               </ul>
-              {!list.data.items.length && <p>Không có yêu cầu phù hợp.</p>}
-              <div className={styles.actions}>
-                <Button disabled={page === 0} onClick={() => setPage(page - 1)}>
-                  Trước
-                </Button>
-                <Button
-                  disabled={list.data.page.last}
-                  onClick={() => setPage(page + 1)}
-                >
-                  Sau
-                </Button>
-              </div>
+              {!rows.length && (
+                <p role="status">
+                  {scope === "review"
+                    ? "Không có đề xuất hạn mức hoặc vai trò bạn có thể duyệt trên trang này."
+                    : "Không có yêu cầu phù hợp."}
+                </p>
+              )}
+              <StaffPager
+                page={page}
+                last={list.data.page.last}
+                onChange={setPage}
+              />
             </>
           )}
           {selected && detail.isFetching && <Spin />}
@@ -515,20 +589,24 @@ export function MakerCheckerWorkspace({
               <Descriptions
                 column={1}
                 items={[
-                  { key: "status", label: "Trạng thái", children: item.status },
+                  {
+                    key: "status",
+                    label: "Trạng thái",
+                    children: approvalStatuses[item.status],
+                  },
                   {
                     key: "target",
                     label: "Đối tượng",
-                    children: `${item.targetType} · ${item.targetId}`,
+                    children: `${entities[item.targetType]} · ${item.targetId}`,
                   },
                   {
                     key: "maker",
-                    label: "Maker",
+                    label: "Người tạo",
                     children: `${item.maker.displayName} · ${item.maker.userId}`,
                   },
                   {
                     key: "checker",
-                    label: "Checker",
+                    label: "Người xử lý",
                     children: item.checker
                       ? `${item.checker.displayName} · ${item.checker.userId}`
                       : "—",
@@ -560,7 +638,11 @@ export function MakerCheckerWorkspace({
               ) : (
                 <Alert
                   type="warning"
-                  message="Chưa đủ nội dung thay đổi theo schema. Không thể quyết định."
+                  message={
+                    decisionType
+                      ? "Chưa đủ thông tin để duyệt đề xuất này."
+                      : "Mở mục Yêu cầu phê duyệt để xem chi tiết loại đề xuất này."
+                  }
                 />
               )}
               {decisionType && canDecide(actor, item) && payload ? (
@@ -601,10 +683,7 @@ export function MakerCheckerWorkspace({
                   </Button>
                 </div>
               ) : (
-                <p>
-                  Yêu cầu chỉ đọc: cần CHECKER đúng loại, khác maker và user
-                  đích, trạng thái PENDING và đủ nội dung.
-                </p>
+                blocked && <p>{blocked}</p>
               )}
             </>
           )}
@@ -637,13 +716,14 @@ export function MakerCheckerWorkspace({
           <ReviewFields body={review.body as object} />
           {review.approval && (
             <p>
-              Approval #{review.approval.approvalId} · Maker{" "}
-              {review.approval.maker.userId} · Target {review.approval.targetId}
+              Yêu cầu #{review.approval.approvalId} · Người tạo{" "}
+              {review.approval.maker.userId} · Đối tượng{" "}
+              {review.approval.targetId}
             </p>
           )}
           <p>
-            Yêu cầu tạo mới ở trạng thái PENDING; chỉ hệ thống xác nhận APPLIED
-            mới là đã áp dụng.
+            Đề xuất mới cần người khác phê duyệt. Thay đổi chỉ có hiệu lực khi
+            hệ thống xác nhận đã áp dụng.
           </p>
           <div className={styles.actions}>
             <Button

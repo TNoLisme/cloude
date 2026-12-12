@@ -1,4 +1,14 @@
-import { SafetyOutlined } from "@ant-design/icons";
+import {
+  roleNames,
+  roleActions as operations,
+} from "../../../shared/lib/staff-labels";
+import { BackButton } from "../../../shared/ui/BackAction";
+import {
+  ArrowRightOutlined,
+  SafetyOutlined,
+  TeamOutlined,
+} from "@ant-design/icons";
+import { decisionBlockReason } from "./model";
 import { useState } from "react";
 import { Alert, Button, Descriptions, Input } from "antd";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -16,17 +26,13 @@ import {
   type ApprovalAction,
 } from "./ApprovalActionDialog";
 
+import styles from "./RoleApprovalActions.module.css";
+
 type User = AuthResponse["user"];
 type Detail = Awaited<ReturnType<typeof approvalApi.detail>>;
 type RoleRequest = components["schemas"]["RoleChangeRequest"];
 type Operation = RoleRequest["operation"];
 type Role = components["schemas"]["RoleCode"];
-const operations: Record<Operation, string> = {
-  ASSIGN_ROLE: "Gán vai trò",
-  REVOKE_ROLE: "Thu hồi vai trò",
-  GRANT_PRIVILEGE: "Cấp đặc quyền CHECKER",
-  REVOKE_PRIVILEGE: "Thu hồi đặc quyền CHECKER",
-};
 const roleCodes = ["CUSTOMER", "OPERATIONS", "ADMIN", "AUDITOR"] as const;
 const roleCodeSchema = z.enum(roleCodes);
 const operationSchema = z.enum([
@@ -152,119 +158,209 @@ export function RoleProposal({
         />
       )}
       <form
+        className={styles.form}
         onSubmit={(event) => {
           event.preventDefault();
           if (valid) setReview(createBody(operation, targetId, role, reason));
         }}
       >
-        <label htmlFor="role-target">Mã người dùng</label>
-        <select
-          id="role-target"
-          value={target}
-          onChange={(event) => setTarget(event.target.value)}
-          disabled={
-            directory.isFetching || directory.isError || Boolean(review)
-          }
-          aria-busy={directory.isFetching}
-        >
-          <option value="">
-            {directory.isFetching ? "Đang tải nhân viên…" : "Chọn nhân viên"}
-          </option>
-          {targets.map((item) => (
-            <option key={item.userId} value={item.userId}>
-              {item.userId} · {item.roleCodes.join(", ") || "Chưa gán vai trò"}
-              {item.privilegeCodes.length ? " · CHECKER" : ""}
-            </option>
-          ))}
-        </select>
-        <div>
-          <Button
-            disabled={
-              after === "0" ||
-              directory.isFetching ||
-              directory.isError ||
-              Boolean(review)
-            }
-            onClick={() => {
-              setTarget("");
-              setAfter("0");
-            }}
-          >
-            Về đầu danh sách
-          </Button>
-          <Button
-            disabled={
-              !directory.data?.hasMore ||
-              directory.isError ||
-              !directory.data.nextAfter ||
-              directory.isFetching ||
-              Boolean(review)
-            }
-            onClick={() => {
-              const next = directory.data?.nextAfter;
-              if (next) {
-                setTarget("");
-                setAfter(next);
-              }
-            }}
-          >
-            Nhân viên tiếp theo
-          </Button>
-        </div>
-        <label htmlFor="role-operation">Thao tác</label>
-        <select
-          id="role-operation"
-          value={operation}
-          onChange={(event) =>
-            setOperation(operationSchema.parse(event.target.value))
-          }
-        >
-          {Object.entries(operations).map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-        {roleChange && (
-          <>
-            <label htmlFor="role-code">Vai trò</label>
-            <select
-              id="role-code"
-              value={role}
-              onChange={(event) =>
-                setRole(roleCodeSchema.parse(event.target.value))
-              }
-            >
-              {roleCodes
-                .filter((value) => value !== "CUSTOMER")
-                .map((value) => (
-                  <option key={value} value={value}>
-                    {value}
+        <div className={styles.layout}>
+          <div className={styles.sections}>
+            <fieldset className={styles.section}>
+              <legend className={styles.legend}>
+                <span className={styles.number}>01</span>Nhân viên
+              </legend>
+              <p className={styles.description}>
+                Chọn nhân viên cần điều chỉnh quyền truy cập.
+              </p>
+              <div className={styles.field}>
+                <label htmlFor="role-target">Mã người dùng</label>
+                <select
+                  id="role-target"
+                  value={target}
+                  onChange={(event) => setTarget(event.target.value)}
+                  disabled={
+                    directory.isFetching || directory.isError || Boolean(review)
+                  }
+                  aria-busy={directory.isFetching}
+                >
+                  <option value="">
+                    {directory.isFetching
+                      ? "Đang tải nhân viên…"
+                      : "Chọn nhân viên"}
                   </option>
-                ))}
-            </select>
-          </>
-        )}
-        <label htmlFor="role-reason">Lý do</label>
-        <Input.TextArea
-          id="role-reason"
-          maxLength={500}
-          value={reason}
-          onChange={(event) => setReason(event.target.value)}
-        />
+                  {targets.map((item) => (
+                    <option key={item.userId} value={item.userId}>
+                      {item.userId} ·{" "}
+                      {item.roleCodes
+                        .map((code) => roleNames[code])
+                        .join(", ") || "Chưa gán vai trò"}
+                      {item.privilegeCodes.length ? " · Có quyền duyệt" : ""}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className={styles.pagination}>
+                <BackButton
+                  disabled={
+                    after === "0" ||
+                    directory.isFetching ||
+                    directory.isError ||
+                    Boolean(review)
+                  }
+                  onClick={() => {
+                    setTarget("");
+                    setAfter("0");
+                  }}
+                >
+                  Về đầu danh sách
+                </BackButton>
+                <Button
+                  disabled={
+                    !directory.data?.hasMore ||
+                    directory.isError ||
+                    !directory.data.nextAfter ||
+                    directory.isFetching ||
+                    Boolean(review)
+                  }
+                  onClick={() => {
+                    const next = directory.data?.nextAfter;
+                    if (next) {
+                      setTarget("");
+                      setAfter(next);
+                    }
+                  }}
+                >
+                  Nhân viên tiếp theo
+                </Button>
+              </div>
+            </fieldset>
+            <fieldset className={styles.section}>
+              <legend className={styles.legend}>
+                <span className={styles.number}>02</span>Nội dung thay đổi
+              </legend>
+              <p className={styles.description}>
+                Chọn thao tác và vai trò hoặc đặc quyền tương ứng.
+              </p>
+              <div className={styles.fields}>
+                <div className={styles.field}>
+                  <label htmlFor="role-operation">Thao tác</label>
+                  <select
+                    id="role-operation"
+                    value={operation}
+                    onChange={(event) =>
+                      setOperation(operationSchema.parse(event.target.value))
+                    }
+                  >
+                    {Object.entries(operations).map(([value, label]) => (
+                      <option key={value} value={value}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                {roleChange ? (
+                  <div className={styles.field}>
+                    <label htmlFor="role-code">Vai trò</label>
+                    <select
+                      id="role-code"
+                      value={role}
+                      onChange={(event) =>
+                        setRole(roleCodeSchema.parse(event.target.value))
+                      }
+                    >
+                      {roleCodes
+                        .filter((value) => value !== "CUSTOMER")
+                        .map((value) => (
+                          <option key={value} value={value}>
+                            {roleNames[value]}
+                          </option>
+                        ))}
+                    </select>
+                  </div>
+                ) : (
+                  <div className={styles.field}>
+                    <span className={styles.fieldLabel}>Đặc quyền</span>
+                    <div className={styles.readonly}>Phê duyệt</div>
+                  </div>
+                )}
+              </div>
+            </fieldset>
+            <fieldset className={styles.section}>
+              <legend className={styles.legend}>
+                <span className={styles.number}>03</span>Lý do đề xuất
+              </legend>
+              <p id="role-reason-help" className={styles.description}>
+                Nêu lý do để người duyệt có cơ sở xem xét. Không nhập thông tin
+                nhạy cảm.
+              </p>
+              <div className={styles.field}>
+                <label htmlFor="role-reason">
+                  Lý do{" "}
+                  <span className={styles.optional}>(không bắt buộc)</span>
+                </label>
+                <Input.TextArea
+                  id="role-reason"
+                  aria-describedby="role-reason-help"
+                  rows={4}
+                  showCount
+                  placeholder="Nhập lý do thay đổi vai trò hoặc đặc quyền…"
+                  maxLength={500}
+                  value={reason}
+                  onChange={(event) => setReason(event.target.value)}
+                />
+              </div>
+            </fieldset>
+          </div>
+          <aside
+            className={styles.summary}
+            aria-labelledby="role-summary-title"
+          >
+            <span className={styles.summaryIcon}>
+              <TeamOutlined aria-hidden="true" />
+            </span>
+            <h3 id="role-summary-title">Tóm tắt đề xuất</h3>
+            <p className={styles.description}>
+              Kiểm tra thông tin trước khi chuyển sang bước xem lại.
+            </p>
+            <dl className={styles.summaryList}>
+              <div>
+                <dt>Nhân viên</dt>
+                <dd>{valid ? `#${targetId}` : "Chưa chọn nhân viên"}</dd>
+              </div>
+              <div>
+                <dt>Thao tác</dt>
+                <dd>{operations[operation]}</dd>
+              </div>
+              <div>
+                <dt>{roleChange ? "Vai trò" : "Đặc quyền"}</dt>
+                <dd>{roleChange ? roleNames[role] : "Phê duyệt"}</dd>
+              </div>
+            </dl>
+            <div className={styles.approvalNote}>
+              <SafetyOutlined aria-hidden="true" />
+              <p>Thay đổi quyền cần được người duyệt độc lập phê duyệt.</p>
+            </div>
+          </aside>
+        </div>
         {targetId === user.userId && (
           <Alert
             type="warning"
             message="Không thể tạo đề xuất cho chính mình."
           />
         )}
-        <Button
-          htmlType="submit"
-          type="primary"
-          disabled={!valid || Boolean(review)}
-        >
-          Xem lại đề xuất
-        </Button>
+        <div className={styles.footer}>
+          <p>Kiểm tra nhân viên và nội dung thay đổi trước khi tiếp tục.</p>
+          <Button
+            icon={<ArrowRightOutlined aria-hidden="true" />}
+            iconPosition="end"
+            htmlType="submit"
+            type="primary"
+            disabled={!valid || Boolean(review)}
+          >
+            Xem lại đề xuất
+          </Button>
+        </div>
       </form>
       {review && (
         <ApprovalActionDialog
@@ -281,7 +377,7 @@ export function RoleProposal({
               <p>Người dùng {review.targetUserId}</p>
               <p>
                 {operations[review.operation]}
-                {"roleCode" in review && ` · ${review.roleCode}`}
+                {"roleCode" in review && ` · ${roleNames[review.roleCode]}`}
               </p>
               {review.reason && <p>{review.reason}</p>}
             </>
@@ -314,13 +410,8 @@ export function RoleDecision({
     detail.targetId === parsed.data.targetUserId
       ? parsed.data
       : undefined;
-  const allow =
-    payload &&
-    canManageRoles(user) &&
-    user.privileges.includes("CHECKER") &&
-    detail.status === "PENDING" &&
-    detail.maker.userId !== user.userId &&
-    payload.targetUserId !== user.userId;
+  const blocked = decisionBlockReason(user, detail);
+  const allow = payload && !blocked;
 
   return (
     <>
@@ -336,7 +427,9 @@ export function RoleDecision({
             {
               key: "code",
               label: "Giá trị",
-              children: payload.roleCode ?? payload.privilegeCode,
+              children: payload.roleCode
+                ? roleNames[payload.roleCode]
+                : "Phê duyệt",
             },
             ...(payload.reason
               ? [{ key: "reason", label: "Lý do", children: payload.reason }]
@@ -375,7 +468,14 @@ export function RoleDecision({
           ))}
         </>
       ) : (
-        <Button disabled>Duyệt / từ chối</Button>
+        <>
+          <p id="approval-block-reason">
+            {blocked ?? "Chưa đủ thông tin để duyệt đề xuất này."}
+          </p>
+          <Button disabled aria-describedby="approval-block-reason">
+            Duyệt / từ chối
+          </Button>
+        </>
       )}
       {action && (
         <ApprovalActionDialog

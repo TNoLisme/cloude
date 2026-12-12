@@ -1455,3 +1455,29 @@ Nguồn chat12/12/2026: “push code lên nhánh main giúp tôi và theo dõi q
 ## 12/12/2026 — Tổ chức tài liệu nghiệp vụ của Thịnh
 
 Theo yêu cầu của Thịnh trong chat ngày 12/12, chỉ mục từng module dẫn từ nhu cầu tới quyết định, lý do, đặc tả và bằng chứng. Phương án AI cũ được giữ trong thư mục archive để tra lịch sử. Phạm vi demo dùng các quyết định DEC-AI-04…06, DEC-TRF-007/009/011 và DEC-FINAL-004. Xác nhận production và kết quả kiểm thử vẫn gắn với người duyệt, phiên bản và môi trường tương ứng.
+
+## DEC-TX-READABILITY-20261212
+
+Nguồn chat12/12/2026 và ảnh màn Chi tiết giao dịch: người dùng yêu cầu “thiết kế lại màn thông tin giao dịch dễ đọc các thông tin hơn, bỏ trạng thái, thay tạo lúc thành thời gian giao dịch”, bỏ dòng chiều và dùng + xanh cho tiền đến/− đỏ cho tiền đi, áp tương tự các vùng hiển thị tiền vào/ra; thiết kế các nơi quay lại có icon và tránh chỉ chữ/nền trắng. Thực hiện customer detail theo ảnh, shared signed amount chỉ khi có direction API (INTERNAL trung tính theo common07), giữ thời điểm createdAt với nhãn mới, không đổi contract/BE/trạng thái nghiệp vụ. Nút back dùng shared arrow-left/nền xanh và giữ điều hướng. Chưa duyệt UI sau sửa, chưa cho mốc push/merge mới. Phiếu FE-04-01-TX-READABILITY/2026-12-12-31798035/run-01.md.
+
+## DEC-ROLE-LAYOUT-20261212
+
+Nguồn chat12/12/2026 kèm ảnh: “thiết kế lại màn quản trị vai trò cho các trường không gần nhau quá và không đơn giản quá”. Cho sửa trình bày form v1: phân nhóm ba phần, khoảng cách rõ, tóm tắt và footer hành động riêng, responsive. Không có quyết định thay đổi nghiệp vụ/endpoint/payload/permission hoặc owner approval. Kết quả chờ review UI; không commit/push/merge. Phiếu FE-08-01-ROLE-LAYOUT/2026-12-12-31798035/run-01.md.
+
+
+## DEC-STAFF-RESPONSIBILITIES-20261213
+
+Trong chat ngày 13/12/2026, người điều hành trả lời “tôi đồng ý với đề xuất giúp tôi thực hiện để rõ việc trách nhiệm hơn” sau bốn đề xuất của FE-08-RBAC-REVIEW. Hiển thị vai trò và đặc quyền theo phiên, phân biệt tạo đề xuất, theo dõi đề xuất của mình và duyệt độc lập, ưu tiên nhật ký cho Auditor, giải thích từng lý do chỉ đọc. Phạm vi là giao diện theo các quyền đang có. Giữ quy tắc maker khác checker trên cùng yêu cầu và cả hai khác đích khi đổi quyền. Chưa có quyết định cấm kiêm nhiệm, thay đổi chính sách phiên, duyệt UI cuối hoặc xác nhận merge. [Phiếu FE](digitalbanking-docs/docs-frontend/evidence/FE-STAFF-RESPONSIBILITIES/2026-12-13-31798035/run-01.md).
+
+## DEC-STAFF-VI-20261213
+
+Theo chat ngày 13/12/2026 kèm năm ảnh, người dùng yêu cầu chuyển thành phần tiếng Anh sang tiếng Việt dễ hiểu theo nghiệp vụ, sắp xếp giao diện chuyên nghiệp và tiết chế màu sắc cho ngân hàng. Áp dụng cho danh sách phê duyệt, đối chiếu, cờ rủi ro, đánh giá trước chuyển tiền, nhật ký và các trường liên quan. Giữ nguyên mã dữ liệu, phạm vi quyền và luồng duyệt độc lập. Chưa có xác nhận nghiệm thu. [Phiếu FE](digitalbanking-docs/docs-frontend/evidence/FE-STAFF-VI/2026-12-13-31798035/run-01.md).
+
+
+## DEC-ACCOUNT-VISIBILITY-20261213
+
+Theo chat ngày 13/12/2026, che toàn bộ số tài khoản chính chủ khi mở màn hình, dùng nút mắt để xem. Thông tin tài khoản dùng chung trạng thái với số dư, Hồ sơ luôn hiện theo dữ liệu máy chủ. Bỏ nút “Về khu vực làm việc” ở phần khách hàng. Quyết định sửa cách hiển thị của DEC-SELF-FULL-NUMBERS-20261212, không thay đổi API, quyền, OTP, giao dịch, dữ liệu đối tác hay nhân viên. [Phiếu FE](digitalbanking-docs/docs-frontend/evidence/FE-02-01-ACCOUNT-VISIBILITY/2026-12-13-31798035/run-01.md).
+
+## DEC-UI-PUSH-MAIN-20261213
+
+Nguồn chat ngày 13/12/2026, người dùng yêu cầu “giúp tôi push nhánh main”. Xuất bản giao diện khách hàng và nhân viên cùng tài liệu FE hiện tại, giữ lịch sử main. Chưa có xác nhận nghiệm thu hay kết quả CI/CD cho phiên bản mới. [Phiếu phát hành](digitalbanking-docs/docs-frontend/evidence/FE-REL-UI-MAIN/2026-12-13-31798035/run-01.md).

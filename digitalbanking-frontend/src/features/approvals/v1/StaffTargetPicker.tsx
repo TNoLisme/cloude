@@ -1,3 +1,4 @@
+import { roleNames } from "../../../shared/lib/staff-labels";
 import { Alert, Button, Select, Space } from "antd";
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
@@ -48,7 +49,7 @@ export function useStaffDirectory(
     )
     .map((row) => ({
       value: row.userId,
-      label: `#${row.userId} · ${row.roleCodes.join(", ")}`,
+      label: `#${row.userId} · ${row.roleCodes.map((code) => roleNames[code]).join(", ")}`,
     }));
   return { directory, options };
 }

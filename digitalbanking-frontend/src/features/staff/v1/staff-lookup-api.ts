@@ -30,7 +30,9 @@ export function staffFilters(params: URLSearchParams) {
   }
   for (const key of ["customerId", "accountId"])
     if (query.has(key) && !isApiId(query.get(key)))
-      throw new TypeError("ID phải là chuỗi số hợp lệ.");
+      throw new TypeError(
+        "Mã khách hàng và mã tài khoản phải là dãy số hợp lệ.",
+      );
   if (
     query.has("status") &&
     !["PENDING", "COMPLETED", "FAILED"].includes(query.get("status")!)
@@ -41,7 +43,7 @@ export function staffFilters(params: URLSearchParams) {
     (!query.has("accountId") ||
       !["DEBIT", "CREDIT", "INTERNAL"].includes(query.get("direction")!))
   )
-    throw new TypeError("Chiều giao dịch yêu cầu Account ID hợp lệ.");
+    throw new TypeError("Chọn chiều giao dịch cần có mã tài khoản hợp lệ.");
   for (const key of ["from", "to"])
     if (query.has(key) && !instant.safeParse(query.get(key)).success)
       throw new TypeError("Thời gian phải là ISO có múi giờ.");

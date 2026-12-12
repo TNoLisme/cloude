@@ -1,3 +1,4 @@
+import { auditFields, auditValue } from "./audit-labels";
 import type { AuditSearchFilters } from "./audit-search-api";
 import { useEffect, useRef, useState } from "react";
 import { Alert, Button, Form, InputNumber, Modal, Radio } from "antd";
@@ -174,15 +175,15 @@ export function AuditExportAction({
       >
         <p>
           {snapshot?.reference
-            ? `Reference đang áp dụng: ${snapshot.reference}`
-            : "Không lọc theo reference."}
+            ? `Mã giao dịch đang áp dụng: ${snapshot.reference}`
+            : "Không lọc theo mã giao dịch."}
         </p>
         {snapshot &&
           Object.entries(snapshot)
             .filter(([key]) => key !== "reference")
             .map(([key, value]) => (
               <p key={key}>
-                {key}: {value}
+                {auditFields[key] ?? key}: {auditValue(key, value)}
               </p>
             ))}
         <Form layout="vertical" component="div">

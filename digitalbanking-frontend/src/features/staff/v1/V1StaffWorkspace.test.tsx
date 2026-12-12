@@ -50,7 +50,12 @@ const auth: AuthResponse = {
   correlationId: "fixture-only",
 };
 
-function mount(path: string, client: ApiClient, roles = auth.user.roles) {
+function mount(
+  path: string,
+  client: ApiClient,
+  roles = auth.user.roles,
+  privileges = auth.user.privileges,
+) {
   const query = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   });
@@ -58,7 +63,7 @@ function mount(path: string, client: ApiClient, roles = auth.user.roles) {
     <QueryClientProvider client={query}>
       <MemoryRouter initialEntries={[path]}>
         <V1StaffWorkspace
-          auth={{ ...auth, user: { ...auth.user, roles } }}
+          auth={{ ...auth, user: { ...auth.user, roles, privileges } }}
           client={client}
           logout={async () => {}}
           ending={false}
@@ -75,6 +80,11 @@ it("blocks an auditor's direct approval URL without requesting approval data", (
     "Bạn không có quyền mở khu vực này.",
   );
   expect(screen.queryByRole("link", { name: "Yêu cầu phê duyệt" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Tạo đề xuất" })).toBeNull();
+  expect(screen.getByText("Kiểm toán viên")).toBeTruthy();
+  expect(
+    within(screen.getByRole("navigation")).getAllByRole("link")[0].textContent,
+  ).toContain("Nhật ký kiểm toán");
   expect(request).not.toHaveBeenCalled();
 });
 
@@ -107,7 +117,9 @@ it.each([
       createApiClient({ baseUrl: "/api/v1", fetch: fetcher }),
       ["OPERATIONS"],
     );
-    await screen.findByText(status);
+    await screen.findByText(
+      applied ? "Đã áp dụng" : decided ? "Đã từ chối" : "Chờ duyệt",
+    );
     expect(screen.getByText("QA Maker")).toBeTruthy();
     expect(Boolean(screen.queryByText("QA Checker"))).toBe(decided);
     expect(Boolean(screen.queryByText("Quyết định lúc"))).toBe(decided);
@@ -178,7 +190,7 @@ it.each([
     });
     const client = createApiClient({ baseUrl: "/api/v1", fetch: fetcher });
     mount("/staff/audit", client);
-    const reference = screen.getByRole("textbox", { name: "Reference" });
+    const reference = screen.getByRole("textbox", { name: "Mã giao dịch" });
     fireEvent.change(reference, {
       target: { value: "TXN538482496MK35UJPYC5V" },
     });
@@ -188,7 +200,7 @@ it.each([
     const dialog = await screen.findByRole("dialog");
     expect(
       within(dialog).getByText(
-        "Reference đang áp dụng: TXN538482496MK35UJPYC5V",
+        "Mã giao dịch đang áp dụng: TXN538482496MK35UJPYC5V",
       ),
     ).toBeTruthy();
     const download = within(dialog).getByRole("button", { name: "Tải tệp" });
@@ -303,4 +315,59 @@ it("reads masked profile and accounts for an auditor's exact-ID customer URL", a
   await screen.findByText(/\*\*\*\* \*\*\*\* 0011/);
   expect(await screen.findByText("S*** P***")).toBeTruthy();
   await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
+});
+
+it("separates the signed-in maker from independent review and preserves paging", async () => {
+  const other = {
+    approvalId: "501",
+    requestType: "ROLE_CHANGE",
+    status: "PENDING",
+    targetId: "51",
+    targetType: "APP_USER",
+    maker: { userId: "52", displayName: "Nhân viên A" },
+    createdAt: auditPage.asOf,
+    correlationId: "fixture",
+  };
+  const mine = {
+    ...other,
+    approvalId: "502",
+    maker: { userId: "24", displayName: "Nhân viên B" },
+  };
+  const target = { ...other, approvalId: "503", targetId: "24" };
+  const request = vi.fn(
+    async (_path: string, { query }: { query: URLSearchParams }) => {
+      const review = query.get("status") === "PENDING";
+      const first = query.get("page") === "0";
+      return {
+        status: 200,
+        data: {
+          ...auditPage,
+          items: query.has("makerId")
+            ? [mine]
+            : review && first
+              ? [mine, target]
+              : [other],
+          page: { ...auditPage.page, last: !review || !first },
+        },
+      };
+    },
+  );
+  mount(
+    "/staff/approvals",
+    { request } as unknown as ApiClient,
+    ["ADMIN"],
+    ["CHECKER"],
+  );
+  await screen.findByText(/#501/);
+  fireEvent.click(screen.getByRole("button", { name: "Yêu cầu có thể duyệt" }));
+  await screen.findByText(/Không có yêu cầu bạn có thể duyệt trên trang này/);
+  expect(screen.queryByText(/#50[23]/)).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Sau" }));
+  await screen.findByText(/#501/);
+  fireEvent.click(screen.getByRole("button", { name: "Đề xuất của tôi" }));
+  await screen.findByText(/#502/);
+  const last = request.mock.calls.at(-1)![1].query;
+  expect(last.get("makerId")).toBe("24");
+  expect(last.get("page")).toBe("0");
+  expect(last.has("status")).toBe(false);
 });

@@ -89,3 +89,7 @@ HistoryView detail giữ fields/query/reference/return-list và Money/server dat
 ## FE-MONEY-INTEGER-UI — 10/12/2026
 
 Các giá trị dùng formatter Money chung bỏ ,00 khi phần lẻ bằng0; giữ nguyên phần lẻ thực khác0 theo chốt người dùng trong chat. Không làm tròn/cắt, không đổi dữ liệu/schema/API. Shared design/standards và [phiếu chạy](../../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md) ghi chi tiết.
+
+## Thiết kế hiện hành — FE-04-01-TX-READABILITY, 12/12/2026
+
+Route /customer/history/:reference, source HistoryView.tsx/module.css trên working tree nền31798035. Phần này thay bố cục detail cũ: BackButton Về lịch sử có icon/nền xanh, cách card24px; card tối đa840px, header icon swap và heading20px, vùng amount/time nền nhẹ theo chiều, số tiền26–38px. Bỏ status/dòng chiều theo ảnh/chat người dùng, chỉ thay nhãn createdAt thành Thời gian giao dịch, không dùng completedAt thay nguồn thời gian. Chi tiết dl có mã giao dịch full row monospace, đối tác/tài khoản masked2 cột, nội dung/mục đích full row, viền ngăn và khoảng cách20px. Mobile≤600px1 cột, padding16–20px, wrap mã/nội dung/tiền dài. CREDIT +xanh, DEBIT −đỏ, INTERNAL trung tính. Loading/403/404/retry/readonly và filter/page khi back giữ nguyên. Chưa hosted API/human acceptance; [phiếu và ảnh](../../evidence/FE-04-01-TX-READABILITY/2026-12-12-31798035/run-01.md).

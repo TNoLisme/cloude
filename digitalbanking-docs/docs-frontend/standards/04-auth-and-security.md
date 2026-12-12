@@ -113,3 +113,8 @@ Cập nhật18/11/2026: browser17/11 đã hiển thị login và màn phiên chu
 ## M5 / v1 — wiring ngày 28/11/2026
 
 Transfer POST/OTP/resend dùng session cookie do BE quản lý và CSRF hiện hành; 428 TRANSFER_STEP_UP kiểm metadata/schema, OTP verify rồi tiếp tục cùng intent/key/body. Không thêm Bearer, không threshold/rule FE, chưa FIDO/PASSCODE. Key/body/OTP chỉ memory; Web Lock+cờ không dữ liệu trước submit theo GAP-09, dispose giữ cờ đối chiếu khi chưa rõ. DEC-INT-024, management/18; Security handoff riêng docs-common/design/GAP-08-M5-security-review.md, không giả owner ký.
+
+
+## Số tài khoản và điều hướng khách hàng · 13/12/2026
+
+Cập nhật cách hiển thị của DEC-SELF-FULL-NUMBERS-20261212 theo DEC-ACCOUNT-VISIBILITY-20261213. Khi ẩn, không đưa số đầy đủ vào nội dung trang, thuộc tính tiêu đề hay các tùy chọn. Không lưu trạng thái xem dài hạn. Chỉ dùng dữ liệu chính chủ từ API. Khi không có accountNumber, lúc mở chỉ hiện accountNumberMasked. Hồ sơ hiển thị ngay theo cùng quy tắc nguồn dữ liệu. [Phiếu kiểm tra](../evidence/FE-02-01-ACCOUNT-VISIBILITY/2026-12-13-31798035/run-01.md).

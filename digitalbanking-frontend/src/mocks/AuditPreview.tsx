@@ -1,3 +1,4 @@
+import { BackButton } from "../shared/ui/BackAction";
 import { FilterOutlined, AuditOutlined } from "@ant-design/icons";
 import { useEffect, useState } from "react";
 import { Alert, Button, Descriptions, Input, Select, Spin } from "antd";
@@ -211,11 +212,11 @@ function Content({ client }: { client: ApiClient }) {
           <div style={{ marginTop: 20 }}>
             {auditId ? (
               <Panel title={`Bản ghi #${auditId}`}>
-                <Button
+                <BackButton
                   onClick={() => void navigate("/staff/audit?auditPreview=v2")}
                 >
                   Quay lại danh sách
-                </Button>
+                </BackButton>
                 {!isApiId(auditId) && (
                   <Alert type="error" message="Audit ID không hợp lệ." />
                 )}

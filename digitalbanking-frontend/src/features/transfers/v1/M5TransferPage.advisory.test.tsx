@@ -28,10 +28,15 @@ vi.mock("antd", () => ({
   ),
   Button: ({
     children,
+    "aria-label": label,
     onClick,
     disabled,
-  }: React.PropsWithChildren<{ onClick?: () => void; disabled?: boolean }>) => (
-    <button onClick={onClick} disabled={disabled}>
+  }: React.PropsWithChildren<{
+    "aria-label"?: string;
+    onClick?: () => void;
+    disabled?: boolean;
+  }>) => (
+    <button aria-label={label} onClick={onClick} disabled={disabled}>
       {children}
     </button>
   ),
@@ -121,7 +126,7 @@ afterEach(() => {
   cleanup();
   vi.unstubAllEnvs();
 });
-async function setup(enabled: boolean) {
+async function setup(enabled: boolean, checkNumbers = false) {
   vi.stubEnv("VITE_ADVISORY_SCENARIOS", enabled ? "true" : "false");
   const fetcher = vi
     .fn<typeof fetch>()
@@ -135,6 +140,7 @@ async function setup(enabled: boolean) {
         currency: "VND",
         availableBalance: "999999.00",
         accountNumberMasked: accountId,
+        accountNumber: "00000000" + accountId,
       })),
     }),
     invalidate: vi.fn(),
@@ -178,6 +184,20 @@ async function setup(enabled: boolean) {
   fireEvent.change(screen.getByLabelText("Tài khoản nhận"), {
     target: { value: "3002" },
   });
+  if (checkNumbers) {
+    expect(document.body.textContent).not.toContain("00000000300");
+    fireEvent.click(screen.getByLabelText("Hiện số tài khoản nguồn"));
+    expect(screen.getByLabelText("Tài khoản nguồn").textContent).toContain(
+      "000000003001",
+    );
+    expect(screen.getByLabelText("Tài khoản nhận").textContent).not.toContain(
+      "000000003002",
+    );
+    fireEvent.click(screen.getByLabelText("Hiện số tài khoản nhận"));
+    expect(screen.getByLabelText("Tài khoản nhận").textContent).toContain(
+      "000000003002",
+    );
+  }
   fireEvent.change(screen.getByLabelText("Số tiền (VND)"), {
     target: { value: "6000" },
   });
@@ -190,6 +210,11 @@ async function setup(enabled: boolean) {
   return fetcher;
 }
 
+it("keeps the two owner selectors independent and masks them again on review", async () => {
+  await setup(false, true);
+  expect(document.body.textContent).not.toContain("00000000300");
+  expect(screen.getByText("Xem lại giao dịch")).toBeTruthy();
+});
 it("flag off renders no advisory and does not request it", async () => {
   const fetcher = await setup(false);
   expect(screen.getByText("Xác nhận chuyển tiền")).toBeTruthy();

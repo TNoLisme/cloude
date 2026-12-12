@@ -185,3 +185,8 @@ Theo chat người dùng12/12: màn thành công bỏ dòng Trạng thái, đổ
 ### FE-03-01-OTP-UI — 12/12/2026
 
 Theo chat người dùng, step-up chuyển tiền dùng kiểu OTP login: card/icon, timer và ô số, giữ verify/resend/cancel theo controller chuyển tiền. Dùng chung OtpCodeInput/CSS; login và transfer vẫn giữ endpoint/purpose riêng. Chỉ server428 yêu cầu step-up; không đổi ngưỡng/hard limit, cùng key/body khi verify thành công. Chờ review UI; [design](../design/screens/CUST-TRANSFER.md), [phiếu/checks](../evidence/FE-03-01-OTP-UI/2026-12-12-4ddaf17c/run-01.md).
+
+
+## Số tài khoản và điều hướng khách hàng · 13/12/2026
+
+Bộ chọn nguồn và tài khoản nhận cùng chủ có nút mắt độc lập. Che toàn bộ chữ số mặc định và khi sang bước xem lại. Giữ giá trị gửi theo accountId. Không đổi thông tin người nhận khác chủ, dữ liệu xem lại và biên lai. [Phiếu kiểm tra](../evidence/FE-02-01-ACCOUNT-VISIBILITY/2026-12-13-31798035/run-01.md).

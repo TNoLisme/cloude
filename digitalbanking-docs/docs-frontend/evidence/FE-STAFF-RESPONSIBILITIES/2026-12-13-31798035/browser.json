@@ -1,0 +1,149 @@
+{
+  "calls": [
+    {
+      "key": "checker",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities"
+    },
+    {
+      "key": "checker",
+      "method": "GET",
+      "path": "/api/v1/auth/session"
+    },
+    {
+      "key": "checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?page=0&size=20"
+    },
+    {
+      "key": "checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?page=0&size=20&status=PENDING"
+    },
+    {
+      "key": "checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/103"
+    },
+    {
+      "key": "checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?page=0&size=20&status=PENDING"
+    },
+    {
+      "key": "checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?page=0&size=20&makerId=11"
+    },
+    {
+      "key": "checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/101"
+    },
+    {
+      "key": "checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?page=0&size=20&makerId=11"
+    },
+    {
+      "key": "checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?page=0&size=20"
+    },
+    {
+      "key": "checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/102"
+    },
+    {
+      "key": "maker",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities"
+    },
+    {
+      "key": "maker",
+      "method": "GET",
+      "path": "/api/v1/auth/session"
+    },
+    {
+      "key": "maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?page=0&size=20"
+    },
+    {
+      "key": "maker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?page=0&size=20&makerId=11"
+    },
+    {
+      "key": "auditor",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities"
+    },
+    {
+      "key": "auditor",
+      "method": "GET",
+      "path": "/api/v1/auth/session"
+    },
+    {
+      "key": "auditor",
+      "method": "GET",
+      "path": "/api/v1/audit?page=0&size=20"
+    },
+    {
+      "key": "auditor",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities"
+    },
+    {
+      "key": "auditor",
+      "method": "GET",
+      "path": "/api/v1/auth/session"
+    }
+  ],
+  "screens": [
+    {
+      "name": "checker",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "checker",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "checker",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "name": "own",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "maker",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "maker",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "name": "auditor",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "auditor",
+      "width": 360,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "browser": "151.0.7922.34",
+  "pass": true
+}

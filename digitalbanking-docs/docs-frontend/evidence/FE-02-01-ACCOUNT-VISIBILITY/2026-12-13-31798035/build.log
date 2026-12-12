@@ -1,0 +1,37 @@
+vite v7.3.8 building client environment for production...
+transforming...
+node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 3580 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.51 kB │ gzip:   0.32 kB
+dist/assets/transfer-status-api-go7c3fhs.css    0.30 kB │ gzip:   0.18 kB
+dist/assets/NationalIdPanel-8Vs5_DyQ.css        2.10 kB │ gzip:   0.79 kB
+dist/assets/V1StaffWorkspace-JE7h85Br.css       7.96 kB │ gzip:   2.06 kB
+dist/assets/index-x2_kivvf.css                 20.43 kB │ gzip:   4.66 kB
+dist/assets/AuthApiApp-IEf2Tk1c.css            21.85 kB │ gzip:   4.98 kB
+dist/assets/V1CustomerDashboard-z_PUtQR_.css   26.46 kB │ gzip:   5.87 kB
+dist/assets/NationalIdPanel-gsa3jsJM.js         6.01 kB │ gzip:   2.94 kB
+dist/assets/TrustedDevicePanel-DWuQ4US1.js      9.01 kB │ gzip:   3.77 kB
+dist/assets/transfer-status-api-CshavB6f.js    22.60 kB │ gzip:   8.76 kB
+dist/assets/V1CustomerDashboard-B0M-C0Ex.js    77.32 kB │ gzip:  23.19 kB
+dist/assets/V1StaffWorkspace-D_0Xmx9g.js      160.65 kB │ gzip:  46.86 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+dist/assets/index-URpBUCUs.js                 316.41 kB │ gzip: 104.22 kB
+dist/assets/AuthApiApp-Ca88R5YN.js            770.57 kB │ gzip: 243.25 kB
+✓ built in 41.59s

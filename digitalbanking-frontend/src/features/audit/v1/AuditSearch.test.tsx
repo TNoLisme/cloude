@@ -113,13 +113,13 @@ it("applies all filters only on submit, resets page/size and exports the applied
   fireEvent.click(screen.getByRole("button", { name: "Sau" }));
   await screen.findByText("Trang 2");
   await waitFor(() => expect(reads.at(-1)?.searchParams.get("page")).toBe("1"));
-  change("Reference", record.entity.id);
-  change("Correlation ID", record.correlationId);
-  change("Actor user ID", record.actor.userId);
+  change("Mã giao dịch", record.entity.id);
+  change("Mã truy vết", record.correlationId);
+  change("Mã người thực hiện", record.actor.userId);
   change("Hành động", record.action);
-  change("Loại actor", "USER");
+  change("Loại chủ thể", "USER");
   change("Loại đối tượng", "TRANSFER");
-  change("ID đối tượng", record.entity.id);
+  change("Mã đối tượng", record.entity.id);
   change("Kết quả", "SUCCESS");
   change("Từ (UTC, bao gồm)", "2026-12-03T01:00");
   change("Đến (UTC, không bao gồm)", "2026-12-04T01:00");
@@ -141,11 +141,11 @@ it("applies all filters only on submit, resets page/size and exports the applied
     size: "20",
   };
   expect(Object.fromEntries(reads[2].searchParams)).toEqual(expected);
-  change("Correlation ID", "unapplied");
+  change("Mã truy vết", "unapplied");
   fireEvent.click(screen.getByRole("button", { name: "Xuất nhật ký" }));
   const dialog = await screen.findByRole("dialog");
   expect(
-    within(dialog).getByText(`correlationId: ${record.correlationId}`),
+    within(dialog).getByText(`Mã truy vết: ${record.correlationId}`),
   ).toBeTruthy();
   fireEvent.click(within(dialog).getByRole("button", { name: "Tải tệp" }));
   await within(dialog).findByText(/Kết quả vượt giới hạn dòng/);
@@ -173,8 +173,8 @@ it("applies all filters only on submit, resets page/size and exports the applied
   );
 });
 it.each([
-  ["Actor user ID", "01"],
-  ["Reference", "bad"],
+  ["Mã người thực hiện", "01"],
+  ["Mã giao dịch", "bad"],
   ["Từ (UTC, bao gồm)", "2026-12-05T01:00"],
 ])("blocks invalid %s before requesting", async (label, value) => {
   let calls = 0;
@@ -203,9 +203,12 @@ it("renders only allowed detail metadata including chain fields", async () => {
   );
   mount("/staff/audit/7001");
   await screen.findByText(record.recordHash);
+  expect(screen.getByText(record.action)).toBeTruthy();
   for (const value of [record.prevHash, record.requestId, record.correlationId])
     expect(screen.getByText(value)).toBeTruthy();
-  expect(screen.getByText(/USER · 9007199254740993 · OPERATIONS/)).toBeTruthy();
+  expect(
+    screen.getByText(/Người dùng · 9007199254740993 · Vận hành/),
+  ).toBeTruthy();
   expect(screen.queryByText("DO-NOT-RENDER")).toBeNull();
 });
 it.each([403, 404, 503])(
@@ -282,7 +285,7 @@ it("removes previous results after a forbidden search and does not retry automat
   );
   mount();
   await screen.findByRole("link", { name: "#7001" }, { timeout: 5000 });
-  change("Correlation ID", "forbidden");
+  change("Mã truy vết", "forbidden");
   fireEvent.click(screen.getByRole("button", { name: "Tra cứu" }));
   await screen.findByRole("alert");
   expect(screen.queryByRole("link", { name: "#7001" })).toBeNull();
@@ -293,7 +296,7 @@ it("removes previous results after a forbidden search and does not retry automat
 it("rejects an invalid detail ID without requesting it", () => {
   mount("/staff/audit/01");
   expect(screen.getByRole("alert").textContent).toContain(
-    "Audit ID không hợp lệ.",
+    "Mã bản ghi không hợp lệ.",
   );
 });
 
@@ -318,10 +321,12 @@ it("removes cached result navigation when opening a forbidden detail", async () 
     ),
   );
   mount();
-  fireEvent.click(await screen.findByRole("link", { name: "#7001" }));
+  await screen.findByText("Chuyển tiền thành công", { selector: "strong" });
+  fireEvent.click(screen.getByRole("link", { name: "#7001" }));
   await screen.findByText("Bạn không còn quyền xem dữ liệu này.");
   expect(screen.queryByRole("heading", { name: "Kết quả tra cứu" })).toBeNull();
   expect(screen.queryByText(record.action)).toBeNull();
+  expect(screen.queryByText("Chuyển tiền thành công")).toBeNull();
   expect(screen.queryByText(record.recordHash)).toBeNull();
 });
 
@@ -336,9 +341,10 @@ it("restores applied audit filters from the URL on mount", async () => {
   mount(
     "/staff/audit?correlationId=synthetic-trace&actorUserId=9007199254740993",
   );
-  await screen.findByRole("link", { name: "#7001" });
+  await screen.findByText("Chuyển tiền thành công", { selector: "strong" });
+  expect(screen.getByRole("link", { name: "#7001" })).toBeTruthy();
   expect(reads[0].searchParams.get("correlationId")).toBe("synthetic-trace");
-  expect(
-    (screen.getByLabelText("Correlation ID") as HTMLInputElement).value,
-  ).toBe("synthetic-trace");
+  expect((screen.getByLabelText("Mã truy vết") as HTMLInputElement).value).toBe(
+    "synthetic-trace",
+  );
 });

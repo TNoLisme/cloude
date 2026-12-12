@@ -72,6 +72,7 @@ function createApprovalReader<S, D>(
       filters: {
         page: number;
         size?: number;
+        makerId?: string;
         requestType?: S extends {
           requestType: infer RequestType extends string;
         }
@@ -87,6 +88,10 @@ function createApprovalReader<S, D>(
         page: String(filters.page),
         size: String(filters.size ?? 20),
       });
+      if (filters.makerId !== undefined) {
+        if (!isApiId(filters.makerId)) throw new TypeError("Invalid maker ID");
+        query.set("makerId", filters.makerId);
+      }
       if (filters.requestType) query.set("requestType", filters.requestType);
       if (filters.status) query.set("status", filters.status);
       return read(client, "/admin/approvals", pageSchema, signal, query);

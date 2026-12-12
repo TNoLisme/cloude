@@ -357,3 +357,21 @@ Toolchain Windows10/12/2026: đã cài pnpm10.34.9 tại user npm prefix; PowerS
 ## Self phone/accountNumber — 12/12/2026
 
 Dev mock v1: /customer?uiuxPreview=v1, /customer/profile?uiuxPreview=v1 và /customer/accounts/3001?uiuxPreview=v1 dùng fixture ownerProfile/ownerAccount/ownerAccounts tổng hợp (SĐT0901234123/STK000000003001). /customer/profile?uiuxPreview=v1&uiuxState=profile-no-phone kiểm phone=null → Chưa cập nhật. Chỉ dev/test MSW, không fallback BE. uiuxRole=staff giữ masked account detail và403 cho self profile/accounts. Schema v2 Draft không đổi. Tài liệu/receipt kiểm chứng: evidence/FE-02-01-SELF-FULL-NUMBERS/2026-12-12-4ddaf17c/run-01.md. Không dùng fixture để suy ra quy tắc BE hoặc OTP thật.
+
+## Preview thông tin giao dịch — 12/12/2026
+
+Chạy pnpm dev:mock --port 5199 tại digitalbanking-frontend; mở /customer/history?uiuxPreview=v1 hoặc /customer?uiuxPreview=v1 để xem +xanh/−đỏ theo chiều, account detail để xem BackButton. UIUXPreview hiện không có handler v1 detail nên không suy ra detail API thật từ host này. Bài browser trong evidence FE-04-01-TX-READABILITY dùng response GET detail tổng hợp bám TransactionDetail qua fetch stub riêng của bài test, kiểm debit/credit/internal, fraction/chuỗi dài1440/768/360; không thêm handler runtime hoặc fallback BE. Hướng dẫn tái lập: node digitalbanking-docs/docs-frontend/evidence/FE-04-01-TX-READABILITY/2026-12-12-31798035/browser-check.cjs từ repo root, Playwright local tại .tmp/ai-v4-tools như các phiếu trước; chưa integration/hosted acceptance.
+
+
+## FE-STAFF-RESPONSIBILITIES — 13/12/2026
+
+Kiểm tra staff bằng phiên QA phù hợp tại /staff/approvals và /staff/maker-checker. Auditor mở /staff/audit. Để tái lập ảnh tổng hợp, chạy Vite development cổng 5196 theo phiếu, chạy browser.cjs từ repo root trong môi trường Windows có Playwright như phiếu. Script intercept toàn bộ /api/ trong browser context riêng. Không dùng URL dev không có fixture làm bằng chứng mock. Preview makerCheckerPreview=v1 dùng MSW trong chế độ mock cho luồng hạn mức/vai trò. [Phiếu và ảnh](../evidence/FE-STAFF-RESPONSIBILITIES/2026-12-13-31798035/run-01.md). Chờ người dùng review UI.
+
+## Giao diện nhân viên bằng tiếng Việt · 13/12/2026
+
+Từ digitalbanking-frontend chạy `node node_modules/vite/bin/vite.js --mode development --host 127.0.0.1 --port 5196 --strictPort`. Từ gốc repo, khi đã có Playwright và Chromium theo đường dẫn trong browser.cjs, chạy `node digitalbanking-docs/docs-frontend/evidence/FE-STAFF-VI/2026-12-13-31798035/browser.cjs`. Kịch bản chặn service worker và mọi yêu cầu /api/, chỉ cấp dữ liệu tổng hợp cho các GET đã khai báo. Kiểm tra nhãn và tràn ngang ở 360, 768, 1440 px. Không dùng kết quả này để xác nhận API thật. [Phiếu kiểm tra](../evidence/FE-STAFF-VI/2026-12-13-31798035/run-01.md).
+
+
+## Số tài khoản và điều hướng khách hàng · 13/12/2026
+
+Trong digitalbanking-frontend, dùng PowerShell đặt `$env:VITE_ENABLE_MOCKS='true'` và chạy `node node_modules/vite/bin/vite.js --mode development --host 127.0.0.1 --port 5196 --strictPort`. Mở `/customer?uiuxPreview=v1` để kiểm tra với MSW. Từ gốc repo có Playwright trong .tmp/ai-v4-tools, chạy `node digitalbanking-docs/docs-frontend/evidence/FE-02-01-ACCOUNT-VISIBILITY/2026-12-13-31798035/browser.cjs` để kiểm tra nút mắt ở 1440/768/360 px, hồ sơ, bảo mật và số trong các bộ chọn. Dữ liệu kiểm thử tổng hợp. [Phiếu kiểm tra](../evidence/FE-02-01-ACCOUNT-VISIBILITY/2026-12-13-31798035/run-01.md).

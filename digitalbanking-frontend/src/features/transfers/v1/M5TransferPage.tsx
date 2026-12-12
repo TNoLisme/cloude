@@ -1,3 +1,5 @@
+import { AccountNumberField } from "../../../shared/ui/AccountNumberField";
+import { ownerNumber } from "../../../shared/lib/owner-number";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Button, Descriptions, Form, Input, Select } from "antd";
@@ -77,6 +79,8 @@ export function M5TransferPage({
     const timer = setInterval(() => tick((n) => n + 1), 1000);
     return () => clearInterval(timer);
   }, []);
+  const [showSource, setShowSource] = useState(false);
+  const [showDestination, setShowDestination] = useState(false);
   const [source, setSource] = useState("");
   const [own, setOwn] = useState(false);
   const [destination, setDestination] = useState("");
@@ -107,6 +111,7 @@ export function M5TransferPage({
     accounts.data?.items.filter(
       (a) => a.status === "ACTIVE" && a.currency === "VND",
     ) ?? [];
+  const destinations = active.filter((a) => a.accountId !== source);
   const editing = state.phase === "idle" && !review;
   // Keep the user's input separate from the exact Money string sent to the API.
   const apiAmount = wholeVndToMoney(amount) ?? "";
@@ -263,11 +268,14 @@ export function M5TransferPage({
             disabled={!ready}
             aria-describedby="transfer-readiness"
             onClick={() => {
-              if (parsed.success && ready)
+              if (parsed.success && ready) {
+                setShowSource(false);
+                setShowDestination(false);
                 setReview({
                   ...parsed.data,
                   advisoryDraftId: crypto.randomUUID(),
                 });
+              }
             }}
           >
             Tiếp tục
@@ -330,18 +338,32 @@ export function M5TransferPage({
               )}
               <div className={styles.field}>
                 <label htmlFor="transfer-source">Tài khoản nguồn</label>
-                <Select
-                  id="transfer-source"
-                  aria-required="true"
-                  style={{ width: "100%" }}
-                  disabled={!editing}
-                  value={source || undefined}
-                  onChange={setSource}
-                  options={active.map((a) => ({
-                    value: a.accountId,
-                    label: `${a.accountNumber ?? a.accountNumberMasked} · ${formatMoney(a.availableBalance)}`,
-                  }))}
-                />
+                <AccountNumberField
+                  visible={showSource}
+                  onChange={setShowSource}
+                  subject="số tài khoản nguồn"
+                  canReveal={active.length > 0}
+                >
+                  <Select
+                    key={String(showSource)}
+                    id="transfer-source"
+                    optionRender={({ label }) => (
+                      <span className={styles.sourceOption}>{label}</span>
+                    )}
+                    aria-required="true"
+                    style={{ width: "100%" }}
+                    disabled={!editing}
+                    value={source || undefined}
+                    onChange={(id) => {
+                      setSource(id);
+                      setShowDestination(false);
+                    }}
+                    options={active.map((a, index) => ({
+                      value: a.accountId,
+                      label: `${ownerNumber(a, showSource, active.length > 1 ? index + 1 : undefined)} · ${formatMoney(a.availableBalance)}`,
+                    }))}
+                  />
+                </AccountNumberField>
               </div>
               <div className={styles.field}>
                 <label htmlFor="transfer-kind">Hình thức chuyển</label>
@@ -352,6 +374,7 @@ export function M5TransferPage({
                   value={own ? "own" : "bank"}
                   onChange={(v) => {
                     setOwn(v === "own");
+                    setShowDestination(false);
                     setDestination("");
                     setVerified(undefined);
                   }}
@@ -364,20 +387,30 @@ export function M5TransferPage({
               {own && (
                 <div className={styles.field}>
                   <label htmlFor="transfer-destination">Tài khoản nhận</label>
-                  <Select
-                    id="transfer-destination"
-                    aria-required="true"
-                    style={{ width: "100%" }}
-                    disabled={!editing}
-                    value={destination || undefined}
-                    onChange={setDestination}
-                    options={active
-                      .filter((a) => a.accountId !== source)
-                      .map((a) => ({
+                  <AccountNumberField
+                    visible={showDestination}
+                    onChange={setShowDestination}
+                    subject="số tài khoản nhận"
+                    canReveal={destinations.length > 0}
+                  >
+                    <Select
+                      key={String(showDestination)}
+                      id="transfer-destination"
+                      aria-required="true"
+                      style={{ width: "100%" }}
+                      disabled={!editing}
+                      value={destination || undefined}
+                      onChange={setDestination}
+                      options={destinations.map((a) => ({
                         value: a.accountId,
-                        label: a.accountNumber ?? a.accountNumberMasked,
+                        label: ownerNumber(
+                          a,
+                          showDestination,
+                          active.length > 1 ? active.indexOf(a) + 1 : undefined,
+                        ),
                       }))}
-                  />
+                    />
+                  </AccountNumberField>
                 </div>
               )}
               {!own && (

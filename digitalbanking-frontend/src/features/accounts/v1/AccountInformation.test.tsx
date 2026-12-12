@@ -23,10 +23,15 @@ function mount() {
     Response.json({
       ...accounts,
       items: [
-        { ...accounts.items[0], availableBalance: "99999999999999999.99" },
+        {
+          ...accounts.items[0],
+          accountNumber: "000000003001",
+          availableBalance: "99999999999999999.99",
+        },
         {
           ...accounts.items[0],
           accountId: "3002",
+          accountNumber: "000000003002",
           accountNumberMasked: "**** **** 3002",
           accountNumberLast4: "3002",
           availableBalance: "0.02",
@@ -64,11 +69,20 @@ function mount() {
 it("sums balances exactly beyond individual Money precision and hides every balance by default", async () => {
   const fetcher = mount();
   await screen.findByText("2 tài khoản");
+  expect(document.body.textContent).not.toMatch(/00000000300[12]/);
+  expect(screen.getByLabelText("Số tài khoản").textContent).toContain("TK 2");
   expect(screen.queryByText("100.000.000.000.000.000,01 ₫")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Hiện số dư" }));
+  fireEvent.click(
+    screen.getByRole("button", { name: "Hiện số dư và số tài khoản" }),
+  );
+  expect(screen.getAllByText(/000000003001/)).toHaveLength(2);
+  expect(screen.getAllByText(/000000003002/)).toHaveLength(2);
   expect(screen.getByText("100.000.000.000.000.000,01 ₫")).toBeTruthy();
   expect(screen.getByText(/99.999.999.999.999.999,99/)).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Ẩn số dư" }));
+  fireEvent.click(
+    screen.getByRole("button", { name: "Ẩn số dư và số tài khoản" }),
+  );
+  expect(document.body.textContent).not.toMatch(/00000000300[12]/);
   expect(screen.queryByText(/99.999.999.999.999.999,99/)).toBeNull();
   expect(fetcher.mock.calls.map(([url]) => url)).toEqual(["/api/v1/accounts"]);
 });

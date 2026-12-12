@@ -1,3 +1,4 @@
+import { BackButton } from "../shared/ui/BackAction";
 import { CheckSquareOutlined } from "@ant-design/icons";
 import { useEffect, useState } from "react";
 import { Alert, Button, Descriptions, Select, Spin } from "antd";
@@ -127,7 +128,7 @@ function Content({ client }: { client: ApiClient }) {
           />
           {detailMatch ? (
             <>
-              <Button onClick={goBack}>Về danh sách</Button>
+              <BackButton onClick={goBack}>Về danh sách</BackButton>
               {detail.isPending && (
                 <div role="status">
                   <Spin /> Đang tải chi tiết

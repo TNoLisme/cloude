@@ -100,3 +100,7 @@ PasscodeWorkspace dùng SecurityWorkspaceShell theo user/capability hiện có; 
 ## Ghép MVP FE–BE ngày 08/12/2026
 
 Host authenticated dùng Banking Essential và DeviceWorkspace. Staff giữ /staff/roles và /staff/advisory sau bootstrap, có lối vào maintenance và quản lý thiết bị. Quyền được kiểm lại tại workspace và API. [[digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-M7/2026-12-08-mvp-integration/run-01.md]].
+
+## Control quay lại — 12/12/2026
+
+Control quay lại trong source/preview của màn kế thừa BackButton/BackLink có ArrowLeftOutlined, nền xanh nhạt, min44px, hover/focus/disabled và chữ wrap theo [shared navigation](../shared/02-layouts-and-navigation.md). Giữ destination/callback/flow/permissions hiện có; không đổi API. [phiếu và ảnh](../../evidence/FE-04-01-TX-READABILITY/2026-12-12-31798035/run-01.md).

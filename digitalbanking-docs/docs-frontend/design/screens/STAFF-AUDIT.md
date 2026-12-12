@@ -119,3 +119,16 @@ Các giá trị dùng formatter Money chung bỏ ,00 khi phần lẻ bằng0; gi
 Theo yêu cầu người dùng trong chat10/12, staff dùng nền xanh xám, header card xanh nhạt, viền/shadow nhẹ, icon outline cạnh tiêu đề và nhãn; khoảng cách body18px, panel24px, input nền nhạt, ID dài wrap. CSS `src/shared/ui/staff-appearance.css` scoped `.staff-workspace` dùng chung cho workspace v1 và các preview staff sẵn có. `Panel.icon` là tùy chọn trang trí, giữ heading/text/label. Maker–checker grid min440px, gap24px, field gap8px; màn hẹp tự về một cột. Button có trạng thái hover/focus/disabled/loading, chữ được wrap, hỗ trợ reduced motion. Nút đăng xuất v1 staff/customer có icon và nền đỏ nhạt. Modal vận hành dùng `.staff-maintenance` riêng để áp style qua portal, tab teal nhạt, label trên input, primary action rõ ràng. Tham khảo pattern button của [shadcn/ui](https://github.com/shadcn-ui/ui) và [tài liệu button](https://ui.shadcn.com/docs/components/button), triển khai bằng Ant Design hiện có, không thêm dependency.
 
 Phạm vi chỉ trình bày; quyền, masking, API/payload, validation, dữ liệu và quy trình approval giữ nguyên. Chờ người dùng review UI; kết quả và giới hạn tại [phiếu chạy](../../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md).
+
+## Control quay lại — 12/12/2026
+
+Control quay lại trong source/preview của màn kế thừa BackButton/BackLink có ArrowLeftOutlined, nền xanh nhạt, min44px, hover/focus/disabled và chữ wrap theo [shared navigation](../shared/02-layouts-and-navigation.md). Giữ destination/callback/flow/permissions hiện có; không đổi API. [phiếu và ảnh](../../evidence/FE-04-01-TX-READABILITY/2026-12-12-31798035/run-01.md).
+
+
+## FE-STAFF-RESPONSIBILITIES — 13/12/2026
+
+Auditor có Nhật ký kiểm toán đầu menu và nhãn Kiểm toán viên. Mô tả màn chỉ nhắc xuất khi canExportAudit cho phép. Admin hoặc Operations chỉ có quyền đọc nhật ký thấy hướng dẫn tra cứu. Auditor đơn vai trò không có mục tạo/duyệt hoặc quản trị vai trò, kể cả khi mở URL phê duyệt trực tiếp. [Phiếu và ảnh](../../evidence/FE-STAFF-RESPONSIBILITIES/2026-12-13-31798035/run-01.md). Chờ người dùng review UI.
+
+## Giao diện nhân viên bằng tiếng Việt · 13/12/2026
+
+Bảng nhật ký có bốn cột cho thời gian, hành động và đối tượng, người thực hiện, kết quả. Trong vùng hẹp, từng bản ghi xếp dọc và mã dài được xuống dòng. Bộ lọc hành động có gợi ý tên tiếng Việt kèm mã. Giữ mã chưa có nhãn để tra soát. [Phiếu kiểm tra](../../evidence/FE-STAFF-VI/2026-12-13-31798035/run-01.md).

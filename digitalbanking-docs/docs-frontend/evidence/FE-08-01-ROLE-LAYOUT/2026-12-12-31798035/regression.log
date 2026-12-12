@@ -1,0 +1,20 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ❯ src/features/accounts/v1/V1CustomerDashboard.test.tsx (10 tests | 3 failed) 129261ms
+   ✓ integrated M5 form: validation/review  6621ms
+   ✓ integrated M5 form: submit/receipt  11399ms
+   ✓ integrated M5 form: submit/receipt-completed  10180ms
+   ✓ opens the GAP-02 recipient route and resolves through v1 without calling a transfer mutation  1430ms
+   ✓ opens completed M3 history and limits through v1 reads:   14767ms
+   × opens completed M3 history and limits through v1 reads: ?status=FAILED 20932ms
+     → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   × opens completed M3 history and limits through v1 reads: ?status=PENDING 23037ms
+     → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   × reads masked v1 accounts, opens account overview, and reads profile 23650ms
+     → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ does not show another account when v1 rejects a direct URL 282ms
+   ✓ scopes recent transactions to the chosen account and direction and resets its balance mask  16958ms

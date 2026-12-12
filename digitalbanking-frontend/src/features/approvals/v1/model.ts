@@ -77,25 +77,44 @@ export function canMake(actor: Actor, type: RequestType) {
       (type === "LIMIT_CHANGE" && actor.roles.includes("OPERATIONS")))
   );
 }
-export function canDecide(
-  actor: Actor,
-  approval: {
-    requestType: string;
-    status: string;
-    maker: { userId: string };
-    targetId: string;
-  },
-) {
+export type ApprovalRow = {
+  requestType: string;
+  status: string;
+  maker: { userId: string };
+  targetId: string;
+};
+
+export function decisionBlockReason(actor: Actor, row: ApprovalRow) {
+  if (row.status !== "PENDING")
+    return "Yêu cầu không còn ở trạng thái chờ duyệt.";
+  if (actor.userId === row.maker.userId)
+    return "Bạn là người tạo đề xuất. Một người khác phải duyệt yêu cầu này.";
+  if (row.requestType === "ROLE_CHANGE" && actor.userId === row.targetId)
+    return "Bạn là người được thay đổi quyền nên không thể duyệt đề xuất này.";
+  if (!actor.privileges.includes("CHECKER"))
+    return "Bạn chưa được cấp quyền phê duyệt.";
+  const admin = actor.roles.includes("ADMIN");
+  const operations = actor.roles.includes("OPERATIONS");
+  const permitted =
+    actor.userType === "STAFF" &&
+    !actor.roles.includes("CUSTOMER") &&
+    ((admin &&
+      (row.requestType === "ROLE_CHANGE" ||
+        row.requestType === "RETENTION_HOLD")) ||
+      ((admin || operations) &&
+        (row.requestType === "LIMIT_CHANGE" ||
+          row.requestType === "ACCOUNT_STATUS_CHANGE")));
+  if (!permitted) return "Vai trò của bạn không được duyệt loại yêu cầu này.";
+  return undefined;
+}
+
+export function canDecide(actor: Actor, approval: ApprovalRow) {
   return (
     isSupportedApproval(approval.requestType) &&
-    canMake(actor, approval.requestType) &&
-    actor.privileges.includes("CHECKER") &&
-    approval.status === "PENDING" &&
-    actor.userId !== approval.maker.userId &&
-    (approval.requestType !== "ROLE_CHANGE" ||
-      actor.userId !== approval.targetId)
+    !decisionBlockReason(actor, approval)
   );
 }
+
 // Select only declared request fields; never render arbitrary JSON or versions.
 export function reviewPayload(type: RequestType, payload: unknown) {
   if (!payload || typeof payload !== "object") return null;

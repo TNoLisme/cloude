@@ -1,3 +1,4 @@
+import { BackButton } from "../../../shared/ui/BackAction";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Alert, Button, Input, Modal } from "antd";
 import { z } from "zod";
@@ -286,9 +287,9 @@ export function ApprovalActionDialog({
       maskClosable={false}
       keyboard={!busy && !uncertain}
       footer={[
-        <Button key="cancel" disabled={busy || uncertain} onClick={onClose}>
+        <BackButton key="cancel" disabled={busy || uncertain} onClick={onClose}>
           Quay lại
-        </Button>,
+        </BackButton>,
         <Button
           key="submit"
           type="primary"

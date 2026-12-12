@@ -1,3 +1,4 @@
+import { BackButton } from "../../../shared/ui/BackAction";
 import {
   FilterOutlined,
   AuditOutlined,
@@ -22,15 +23,23 @@ import {
   type AuditSearchFilters,
 } from "./audit-search-api";
 import { AuditExportAction } from "./AuditExportAction";
+import {
+  displayCode,
+  entities,
+  roleNames,
+  reasons,
+} from "../../../shared/lib/staff-labels";
+import { auditOutcomes, auditActions, auditFields } from "./audit-labels";
+import { StatusLabel } from "../../../shared/ui/StaffRecords";
 import styles from "./AuditSearch.module.css";
 
 const fields = [
-  ["reference", "Reference", 31],
-  ["correlationId", "Correlation ID", 64],
-  ["actorUserId", "Actor user ID", 19],
-  ["action", "Hành động", 64],
-  ["entityType", "Loại đối tượng", 32],
-  ["entityId", "ID đối tượng", 64],
+  ["reference", 31],
+  ["correlationId", 64],
+  ["actorUserId", 19],
+  ["action", 64],
+  ["entityType", 32],
+  ["entityId", 64],
 ] as const;
 type Draft = Record<
   (typeof fields)[number][0] | "actorType" | "outcome" | "from" | "to",
@@ -172,7 +181,11 @@ export function AuditRead({
     <>
       <Heading
         title="Nhật ký kiểm toán"
-        sub="Tra cứu và xem chi tiết chỉ đọc theo quyền AUDIT_READ."
+        sub={
+          canExportAudit(user)
+            ? "Tra cứu, kiểm tra chi tiết và xuất nhật ký theo bộ lọc."
+            : "Bạn có thể tra cứu và xem chi tiết nhật ký."
+        }
       />
       {auditId ? (
         <div className={styles.detailGrid}>
@@ -185,22 +198,22 @@ export function AuditRead({
                   to={`/staff/audit/${item.auditId}${location.search}`}
                   aria-current={auditId === item.auditId ? "page" : undefined}
                 >
-                  #{item.auditId} · {item.action}
+                  #{item.auditId} · {displayCode(auditActions, item.action)}
                 </Link>
               ))}
             </aside>
           ) : null}
           <Panel icon={<AuditOutlined aria-hidden="true" />} title="Chi tiết">
-            <Button
+            <BackButton
               onClick={() => void navigate("/staff/audit" + location.search)}
             >
               Về danh sách
-            </Button>
+            </BackButton>
             {!isApiId(auditId) && (
               <Alert
                 role="alert"
                 type="warning"
-                message="Audit ID không hợp lệ."
+                message="Mã bản ghi không hợp lệ."
               />
             )}
             {detail.isFetching && <Spin />}
@@ -210,7 +223,7 @@ export function AuditRead({
               <Descriptions
                 column={1}
                 items={[
-                  { key: "id", label: "Audit ID", children: record.auditId },
+                  { key: "id", label: "Mã bản ghi", children: record.auditId },
                   ...(record.amount
                     ? [
                         {
@@ -225,7 +238,10 @@ export function AuditRead({
                         {
                           key: "reason",
                           label: "Mã lý do",
-                          children: record.afterState.reasonCode,
+                          children: displayCode(
+                            reasons,
+                            record.afterState.reasonCode,
+                          ),
                         },
                       ]
                     : []),
@@ -241,13 +257,18 @@ export function AuditRead({
                   },
                   {
                     key: "actor",
-                    label: "Actor",
-                    children: `${record.actor.type} · ${record.actor.userId ?? "—"} · ${record.actor.role}`,
+                    label: "Người thực hiện",
+                    children: `${displayCode(entities, record.actor.type)} · ${record.actor.userId ?? "—"} · ${displayCode(roleNames, record.actor.role)}`,
                   },
                   {
                     key: "action",
                     label: "Hành động",
-                    children: record.action,
+                    children: (
+                      <span>
+                        {displayCode(auditActions, record.action)}
+                        <small className={styles.code}>{record.action}</small>
+                      </span>
+                    ),
                   },
                   {
                     key: "entity",
@@ -259,37 +280,37 @@ export function AuditRead({
                           {record.entity.id}
                         </Link>
                       ) : (
-                        `${record.entity.type} · ${record.entity.id}`
+                        `${displayCode(entities, record.entity.type)} · ${record.entity.id}`
                       ),
                   },
                   {
                     key: "outcome",
                     label: "Kết quả",
-                    children: record.outcome,
+                    children: auditOutcomes[record.outcome],
                   },
                   {
                     key: "correlation",
-                    label: "Correlation ID",
+                    label: "Mã truy vết",
                     children: record.correlationId,
                   },
                   {
                     key: "request",
-                    label: "Request ID",
+                    label: "Mã yêu cầu",
                     children: record.requestId ?? "—",
                   },
                   {
                     key: "hash",
-                    label: "Record hash",
+                    label: "Mã băm bản ghi",
                     children: record.recordHash,
                   },
                   {
                     key: "prev",
-                    label: "Previous hash",
+                    label: "Mã băm trước đó",
                     children: record.prevHash ?? "—",
                   },
                   {
                     key: "version",
-                    label: "Hash version",
+                    label: "Phiên bản mã băm",
                     children: record.hashVersion,
                   },
                 ]}
@@ -313,10 +334,11 @@ export function AuditRead({
                 }
               }}
             >
-              {fields.map(([key, label, maxLength]) => (
+              {fields.map(([key, maxLength]) => (
                 <label key={key}>
-                  {label}
+                  {auditFields[key]}
                   <input
+                    list={key === "action" ? "audit-actions" : undefined}
                     value={draft[key]}
                     maxLength={maxLength}
                     onChange={(e) =>
@@ -325,8 +347,13 @@ export function AuditRead({
                   />
                 </label>
               ))}
+              <datalist id="audit-actions">
+                {Object.entries(auditActions).map(([code, name]) => (
+                  <option key={code} value={code} label={name} />
+                ))}
+              </datalist>
               <label>
-                Loại actor
+                Loại chủ thể
                 <select
                   value={draft.actorType}
                   onChange={(e) =>
@@ -334,8 +361,8 @@ export function AuditRead({
                   }
                 >
                   <option value="">Tất cả</option>
-                  <option>USER</option>
-                  <option>SYSTEM</option>
+                  <option value="USER">Người dùng</option>
+                  <option value="SYSTEM">Hệ thống</option>
                 </select>
               </label>
               <label>
@@ -348,7 +375,9 @@ export function AuditRead({
                 >
                   <option value="">Tất cả</option>
                   {outcomes.map((v) => (
-                    <option key={v}>{v}</option>
+                    <option key={v} value={v}>
+                      {auditOutcomes[v]}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -372,10 +401,10 @@ export function AuditRead({
                 <Alert
                   role="alert"
                   type="warning"
-                  message="Bộ lọc không hợp lệ. Kiểm tra Reference, ID, độ dài và thời điểm kết thúc phải sau bắt đầu."
+                  message="Bộ lọc không hợp lệ. Kiểm tra các mã và độ dài trường. Thời điểm kết thúc phải sau thời điểm bắt đầu."
                 />
               )}
-              <Button htmlType="submit" disabled={ending}>
+              <Button type="primary" htmlType="submit" disabled={ending}>
                 Tra cứu
               </Button>
               <Button
@@ -399,7 +428,7 @@ export function AuditRead({
           </Panel>
           <Panel
             icon={<UnorderedListOutlined aria-hidden="true" />}
-            title="Danh sách"
+            title="Kết quả tra cứu"
           >
             {list.isFetching && <Spin />}
             {list.isError && problem(list.error, () => void list.refetch())}
@@ -417,8 +446,8 @@ export function AuditRead({
                       <thead>
                         <tr>
                           <th scope="col">Thời gian</th>
-                          <th scope="col">Action / đối tượng</th>
-                          <th scope="col">Actor</th>
+                          <th scope="col">Hành động và đối tượng</th>
+                          <th scope="col">Người thực hiện</th>
                           <th scope="col">Kết quả</th>
                         </tr>
                       </thead>
@@ -434,25 +463,24 @@ export function AuditRead({
                               <small>{date(item.occurredAt)}</small>
                             </td>
                             <td>
-                              <strong>{item.action}</strong>
+                              <strong>
+                                {displayCode(auditActions, item.action)}
+                              </strong>
                               <small>
-                                {item.entity.type} · {item.entity.id}
+                                {displayCode(entities, item.entity.type)} ·{" "}
+                                {item.entity.id}
                               </small>
-                              <small>
-                                Correlation ID: {item.correlationId}
-                              </small>
+                              <small>Mã truy vết: {item.correlationId}</small>
                             </td>
                             <td>
-                              {item.actor.type} · {item.actor.userId ?? "—"} ·{" "}
-                              {item.actor.role}
+                              {displayCode(entities, item.actor.type)} ·{" "}
+                              {item.actor.userId ?? "—"} ·{" "}
+                              {displayCode(roleNames, item.actor.role)}
                             </td>
                             <td>
-                              <span
-                                className={styles.outcome}
-                                data-outcome={item.outcome}
-                              >
-                                {item.outcome}
-                              </span>
+                              <StatusLabel code={item.outcome}>
+                                {auditOutcomes[item.outcome]}
+                              </StatusLabel>
                             </td>
                           </tr>
                         ))}
@@ -478,21 +506,23 @@ export function AuditRead({
                   <option>100</option>
                 </select>
               </label>
-              <span>Trang {page + 1}</span>
-              <Button
-                disabled={ending || list.isFetching || !page}
-                onClick={() => applyFilters(filters, page - 1)}
-              >
-                Trước
-              </Button>
-              <Button
-                disabled={
-                  ending || list.isFetching || !result || result.page.last
-                }
-                onClick={() => applyFilters(filters, page + 1)}
-              >
-                Sau
-              </Button>
+              <div className={styles.pageControls}>
+                <span>Trang {page + 1}</span>
+                <Button
+                  disabled={ending || list.isFetching || !page}
+                  onClick={() => applyFilters(filters, page - 1)}
+                >
+                  Trước
+                </Button>
+                <Button
+                  disabled={
+                    ending || list.isFetching || !result || result.page.last
+                  }
+                  onClick={() => applyFilters(filters, page + 1)}
+                >
+                  Sau
+                </Button>
+              </div>
             </div>
           </Panel>
         </>
