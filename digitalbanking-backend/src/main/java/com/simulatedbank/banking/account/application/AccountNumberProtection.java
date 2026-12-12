@@ -27,8 +27,9 @@ public interface AccountNumberProtection {
 
     /**
      * Giải mã ciphertext {@code account_no_enc}. Read contract {@code account.api} KHÔNG dùng
-     * operation này (không trả plaintext); chỉ dùng cho provisioning/verify khi policy được duyệt
-     * (ACC-DR-04) và trong test round-trip.
+     * operation này (không trả plaintext). DEC-SELF-FULL-NUMBERS-20261212 cho phép HTTP self
+     * read service nội bộ giải mã sau ownership check; account.api và staff vẫn masked.
+     * Ngoài ngoại lệ này chỉ provisioning/verify khi policy được duyệt và test round-trip.
      *
      * @throws IllegalArgumentException khi ciphertext hỏng/không qua xác thực GCM
      */

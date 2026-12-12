@@ -52,7 +52,11 @@ export function CustomerProfileView({
             <dt>
               <PhoneOutlined aria-hidden="true" /> Điện thoại
             </dt>
-            <dd>{profile.phoneMasked ?? "Chưa có thông tin"}</dd>
+            <dd>
+              {profile.phone === undefined
+                ? (profile.phoneMasked ?? "Chưa cập nhật")
+                : (profile.phone ?? "Chưa cập nhật")}
+            </dd>
           </div>
           <div>
             <dt>
@@ -101,7 +105,9 @@ export function CustomerProfileView({
                   <Link to={`/customer/accounts/${account.accountId}`}>
                     <div>
                       <span>Số tài khoản</span>
-                      <strong>{account.accountNumberMasked}</strong>
+                      <strong>
+                        {account.accountNumber ?? account.accountNumberMasked}
+                      </strong>
                     </div>
                     <span className={styles.currency}>{account.currency}</span>
                   </Link>

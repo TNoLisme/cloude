@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1440,
+    "noHeaderSecurity": true,
+    "logoutVisible": true,
+    "menuSecurityOpens": true,
+    "noOverflow": true,
+    "pageErrors": []
+  },
+  {
+    "width": 768,
+    "noHeaderSecurity": true,
+    "logoutVisible": true,
+    "menuSecurityOpens": true,
+    "noOverflow": true,
+    "pageErrors": []
+  },
+  {
+    "width": 360,
+    "noHeaderSecurity": true,
+    "logoutVisible": true,
+    "menuSecurityOpens": true,
+    "noOverflow": true,
+    "pageErrors": []
+  }
+]

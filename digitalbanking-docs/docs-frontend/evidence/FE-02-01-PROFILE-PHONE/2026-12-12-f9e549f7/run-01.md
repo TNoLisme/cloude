@@ -33,3 +33,7 @@ Ghi yêu cầu vào DECISIONS và tracker, chưa đổi feature/design đích ho
 ## 6. Kết quả
 
 Phần triển khai phụ thuộc đang chờ người điều hành chốt phương án response self-only nêu trên. Không sửa FE để giả số, không lấy mock/credential làm dữ liệu profile. Phần điều tra đã xong, chưa đáp ứng hiển thị số đầy đủ trên app.
+
+## Chốt tiếp — 12/12/2026
+
+Blocker phạm vi ở mục6 đã được người điều hành chốt trong cùng chat bằng “tôi chốt phạm vi trên thực hiện theo đề xuất, nhớ chỉnh sửa các tài liệu liên quan”, mở rộng gồm cả STK chính chủ. Không sửa kết quả điều tra lịch sử; implementation/checks mới theo FE-02-01-SELF-FULL-NUMBERS/2026-12-12-4ddaf17c/run-01.md, không tự đóng task cha/owner sign-off.

@@ -1425,3 +1425,29 @@ Nguồn chat12/12/2026: “Tôi yêu cầu sửa lại hết các conflict mà, 
 ## DEC-FE-NEW-CODE-MAIN-20261212
 
 Nguồn chat người dùng 12/12/2026: “push code mới lên nhánh main giúp tôi”. Cho commit/push và đưa các chỉnh FE login/history/transfer receipt đang có lên main sau kiểm tra. Giữ nội dung mới của main, không force push, không suy ra nghiệm thu UI/BE/BA/Security hoặc FE-TEST-03. Profile phone vẫn chờ contract, không thêm implementation. Kết quả tại docs-frontend/evidence/FE-REL-NEW-CODE-MAIN/2026-12-12-f9e549f7/run-01.md.
+
+Receipt DEC-FE-NEW-CODE-MAIN-20261212: người dùng cho phép dùng phiên Git để tạo/merge PR qua câu trả lời cùng chat; credential chỉ dùng memory. PR #27 merged main9e6692ef sau CI #30 success, không bypass/force push. Local463pass/2skip với timeout20s tuần tự; full pnpm check parallel ban đầu có5fail được ghi đầy đủ. Source FE đã được xác minh trên remote main; không ghi nghiệm thu UI/BE/BA/Security. Chi tiết FE-REL-NEW-CODE-MAIN/run-01, receipt bổ sung còn local.
+
+## DEC-QUICK-LOGIN-UI-20261212
+
+Nguồn chat người dùng12/12/2026 cùng ảnh hai nút login: “thiết kế box đăng nhập dưới cách phần đăng nhập trên ra và khác một chút không quá đơn giản”. Cho chỉnh riêng trình bày lựa chọn PIN/sinh trắc/FIDO: tách khoảng cách/phân cách, box xanh nhẹ, icon bảo mật, nhãn chính Đăng nhập nhanh/nhãn phụ phương thức và mũi tên. Giữ điều kiện hiển thị, username validation, pending/cooldown và native auth hiện hành; không đổi contract/BE hay ghi nghiệm thu UI/owner. Phiếu FE-01-01-QUICK-LOGIN-UI/2026-12-12-4ddaf17c/run-01.md. Chưa commit/push bản chỉnh này.
+
+## DEC-TRANSFER-OTP-STYLE-20261212
+
+Nguồn chat12/12/2026: “tôi muốn dùng kiểu otp ở đăng nhập vào otp của chuyển tiền vượt hạn mức chứ màn hình otp hiện tại của vượt hạn mức không chuyên nghiệp và không đẹp thì có được không”. Áp dụng kiểu trình bày OTP login cho challenge chuyển tiền: card/icon, countdown, ô số và hành động. Dùng chung UI/input, giữ controller/purpose/endpoint/binding riêng. Chỉ server428 mới mở step-up; không đổi ngưỡng hoặc bỏ hard limit. Không ghi owner/người dùng đã duyệt UI kết quả hoặc cho phép push/merge lần chỉnh này. Phiếu FE-03-01-OTP-UI/2026-12-12-4ddaf17c/run-01.md.
+
+## DEC-HISTORY-COLLAPSIBLE-FILTER-20261212
+
+Nguồn chat12/12/2026: “tôi muốn ở lịch sử giao dịch có thể thu nhỏ bộ lọc nếu người dùng không muốn dùng bộ lọc giao dịch”. Cho thêm Thu gọn/Mở rộng bộ lọc ở HistoryView dùng chung. Giữ mặc định mở như trước; trạng thái mở/đóng chỉ trong component, giữ draft/filter URL/query/COMPLETED khi ẩn, không gọi API do toggle. Chỉ trình bày FE, không đổi BE/contract/permission và không ghi UI đã được duyệt. Phiếu FE-04-01-COLLAPSIBLE-FILTER/2026-12-12-4ddaf17c/run-01.md; chưa commit/push lần chỉnh này.
+
+## DEC-CUSTOMER-HEADER-SECURITY-20261212
+
+Nguồn chat12/12/2026 kèm ảnh header: “không cần hiển thị bảo mật trên thanh này vì trên menu đã có rồi tránh việc lặp lại”. Bỏ nút Bảo mật cạnh lời chào và Đăng xuất trong customer V1CustomerDashboard; giữ mục Bảo mật trên menu desktop/mobile với securitySettings/route hiện hành. Không thay chức năng/quyền/API hoặc staff. Phiếu FE-02-01-HEADER-SECURITY/2026-12-12-4ddaf17c/run-01.md. Chưa người dùng duyệt UI kết quả hoặc commit/push bản chỉnh này.
+
+## DEC-SELF-FULL-NUMBERS-20261212
+
+Nguồn chat12/12/2026: “tôi chốt phạm vi trên thực hiện theo đề xuất, nhớ chỉnh sửa các tài liệu liên quan”. Chấp thuận toàn bộ đề xuất ngay trước: SĐT đầy đủ ở hồ sơ self; STK đầy đủ ở home/account/source picker/history account filter của chính chủ. GET /customers/me thêm phone nullable; GET /accounts thêm accountNumber; detail chỉ owner có accountNumber, staff giữ masked. Giữ field Masked/Last4, history/counterparty/receipt/staff masked, email/CCCD không đổi. Hiện trực tiếp trong phiên, không OTP riêng khi đọc; no-store, không ghi plaintext vào log/storage. Không migration vì đã có encrypted fields. Đây là quyết định phạm vi của người điều hành, không thay owner BE/BA/Security hoặc nghiệm thu/push/merge. Phiếu FE-02-01-SELF-FULL-NUMBERS/2026-12-12-4ddaf17c/run-01.md.
+
+## DEC-SELF-NUMBERS-MAIN-CLOUD-20261212
+
+Nguồn chat12/12/2026: “push code lên nhánh main giúp tôi và theo dõi quá trình deploy lên cloud”. Cho xuất bản các sửa UI/self phone/STK/docs hiện có qua PR vào main, merge sau CI/review bắt buộc đạt và theo dõi CI/CD hiện hành. Giữ quyền dùng phiên Git cho API PR đã được user cho phép cùng chat, credential chỉ memory. Không force push/bypass, không tự thêm SSH/biến deploy; EC2 nếu thiếu cấu hình vẫn bàn giao quản trị theo chốt10/12. Không coi release thao tác là owner/human/nghiệp vụ nghiệm thu. Phiếu FE-REL-SELF-NUMBERS-CLOUD/2026-12-12-4ddaf17c/run-01.md.

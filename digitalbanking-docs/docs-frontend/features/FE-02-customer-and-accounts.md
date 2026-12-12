@@ -19,7 +19,7 @@
 
 ## 1. Mục tiêu và phạm vi
 
-Customer xem hồ sơ, danh sách tài khoản, số dư và chi tiết masked. Account status được dùng để hướng dẫn lựa chọn nguồn tiền. Các màn staff đọc customer/account thuộc FE-06 và dùng lại component trình bày.
+Customer xem hồ sơ, danh sách tài khoản, số dư và chi tiết; DEC-SELF-FULL-NUMBERS-20261212 cho phép phone/STK chính chủ đầy đủ, các scope khác tiếp tục masked. Account status được dùng để hướng dẫn lựa chọn nguồn tiền. Các màn staff đọc customer/account thuộc FE-06 và dùng lại component trình bày.
 
 ## 2. Nguồn và phụ thuộc
 
@@ -149,3 +149,11 @@ Hồ sơ runtime v1 bỏ trạng thái/ngày tham gia, thêm danh sách số tà
 ## FE-MONEY-INTEGER-UI — 10/12/2026
 
 Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên VND khi phần lẻ bằng00 (25.000.000 ₫); nếu API có phần lẻ khác0, giữ chính xác phần lẻ, không làm tròn/cắt. Đây là lựa chọn người dùng trả lời trực tiếp trong cùng chat. Ô nhập tiền nhận chữ số nguyên không âm (transfer/limit vẫn phải >0 và đúng trần/policy), placeholder/inputMode numeric; không chấp nhận dấu thập phân/âm/ký pháp khoa học. Helper wholeVndToMoney chuẩn hóa leading zeros, kiểm Money precision và thêm .00 cho request; schema/API/BE không đổi. Các filter URL/API vẫn canonical Money; hydrate input từ giá trị .00 thành số nguyên. Payload review/retry/idempotency dùng body đã canonical, không Number conversion. Formatter formatMoney/formatMinorUnits dùng BigInt, aggregate có thể vượt giới hạn một field Money. [Phiếu chạy](../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md). Chưa review UI cuối hoặc nghiệm thu API thật.
+
+### FE-02-01-HEADER-SECURITY — 12/12/2026
+
+Theo chat người dùng, bỏ nút Bảo mật ở thanh lời chào customer vì đã có trong menu. Giữ Đăng xuất, menu securitySettings và đường vào /security/devices; không đổi capability/BE. [Design](../design/shared/02-layouts-and-navigation.md), [phiếu/checks](../evidence/FE-02-01-HEADER-SECURITY/2026-12-12-4ddaf17c/run-01.md). Chưa duyệt UI kết quả/commit/push.
+
+### FE-02-01-SELF-FULL-NUMBERS — 12/12/2026
+
+Chốt người điều hành12/12/2026: self phone đầy đủ/null tại hồ sơ; STK chính chủ đầy đủ tại home/account/source selector/history account filter. Không mở phone/accountNumber cho staff hoặc counterparty/history/receipt. Email/CCCD/OTP/quyền/DB schema không đổi. Hiện trực tiếp, không OTP riêng khi đọc; no-store và không plaintext log/persistent storage. GET self dùng OwnerCustomerProfile/OwnerAccountsResponse/OwnerAccountDetail theo v1.10.0; giữ DTO cũ cho staff. Chốt mới thay ghi chú PROFILE-PHONE chờ quyết định. Hành vi rollout và fallback ở API standard; [phiếu](../evidence/FE-02-01-SELF-FULL-NUMBERS/2026-12-12-4ddaf17c/run-01.md). Chưa owner sign-off hoặc nghiệm thu task cha.

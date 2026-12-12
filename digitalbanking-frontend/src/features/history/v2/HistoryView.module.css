@@ -7,11 +7,37 @@
 }
 .filterHeader {
   display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   align-items: center;
   padding: 20px 24px;
   color: #fff;
   background: linear-gradient(115deg, #1e4f89, #286eb0);
+}
+.filterHeading {
+  flex: 1;
+  min-width: 150px;
+}
+.filterToggle:global(.ant-btn) {
+  min-height: 44px;
+  border-color: #ffffff70;
+  background: #ffffff14;
+  color: #fff;
+  box-shadow: none;
+}
+.filterToggle:global(.ant-btn):not(:disabled):hover {
+  border-color: #fff;
+  background: #ffffff26;
+  color: #fff;
+}
+.filterToggle:global(.ant-btn):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .filterToggle:global(.ant-btn) {
+    width: 100%;
+  }
 }
 .filterHeader > span {
   width: 44px;

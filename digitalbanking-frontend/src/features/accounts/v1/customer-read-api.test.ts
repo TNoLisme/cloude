@@ -1,6 +1,36 @@
 import { expect, it, vi } from "vitest";
 import { account, accounts, profile } from "../../../mocks/fixtures";
 import { createV1CustomerReadApi } from "./customer-read-api";
+import { v1AccountDetailSchema } from "./customer-read-api";
+import {
+  ownerAccount,
+  ownerAccounts,
+  ownerProfile,
+} from "../../../mocks/fixtures";
+
+it("retains full self numbers and zeroes while the staff projection stays masked", async () => {
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(Response.json(ownerProfile))
+    .mockResolvedValueOnce(Response.json(ownerAccounts))
+    .mockResolvedValueOnce(Response.json(ownerAccount))
+    .mockResolvedValueOnce(Response.json({ ...ownerProfile, phone: null }));
+  const api = createV1CustomerReadApi({ baseUrl: "/api/v1", fetch: fetcher });
+  expect((await api.profile()).phone).toBe("0901234123");
+  expect((await api.accounts()).items[0].accountNumber).toBe("000000003001");
+  expect((await api.detail("3001")).accountNumber).toBe("000000003001");
+  expect(await api.profile()).toMatchObject({ phone: null });
+  expect(v1AccountDetailSchema.parse(ownerAccount)).not.toHaveProperty(
+    "accountNumber",
+  );
+  expect(v1AccountDetailSchema.parse(ownerAccount).accountNumberMasked).toBe(
+    "**** **** 3001",
+  );
+  expect(
+    fetcher.mock.calls.every(([, init]) => init?.cache === "no-store"),
+  ).toBe(true);
+  api.dispose();
+});
 
 it("reads v1 customer endpoints and retains only the masked owner projection", async () => {
   const fetcher = vi

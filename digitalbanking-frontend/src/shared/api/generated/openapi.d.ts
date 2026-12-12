@@ -1312,6 +1312,21 @@ export interface components {
             customerId: components["schemas"]["ID"];
             status: components["schemas"]["CustomerStatus"];
         };
+        OwnerCustomerProfile: components["schemas"]["CustomerProfile"] & {
+            /** @description SĐT đầy đủ của chính chủ, giữ số 0 đầu; null khi chưa có. Chỉ GET /customers/me. */
+            phone: string | null;
+        };
+        OwnerAccountSummary: components["schemas"]["AccountSummary"] & {
+            /** @description STK đầy đủ của chính chủ sau ownership check. Không trả cho staff/giao dịch. */
+            accountNumber: string;
+        };
+        OwnerAccountDetail: components["schemas"]["AccountDetail"] & {
+            accountNumber: string;
+        };
+        OwnerAccountsResponse: {
+            items: components["schemas"]["OwnerAccountSummary"][];
+            asOf: components["schemas"]["Instant"];
+        };
         CustomerProfile: {
             customerId: components["schemas"]["ID"];
             userId: components["schemas"]["ID"];
@@ -2442,7 +2457,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["CustomerProfile"];
+                    "application/json": components["schemas"]["OwnerCustomerProfile"];
                 };
             };
             401: components["responses"]["Unauthorized"];
@@ -2473,7 +2488,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AccountsResponse"];
+                    "application/json": components["schemas"]["OwnerAccountsResponse"];
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -2505,7 +2520,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AccountDetail"];
+                    "application/json": components["schemas"]["AccountDetail"] | components["schemas"]["OwnerAccountDetail"];
                 };
             };
             400: components["responses"]["BadRequest"];

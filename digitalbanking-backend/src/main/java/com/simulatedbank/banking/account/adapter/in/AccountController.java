@@ -2,6 +2,7 @@ package com.simulatedbank.banking.account.adapter.in;
 
 import com.simulatedbank.banking.account.api.AccountQuery;
 import com.simulatedbank.banking.account.application.AccountAccessService;
+import com.simulatedbank.banking.account.application.OwnerAccountReadService;
 import com.simulatedbank.banking.common.config.SessionAuthenticator;
 import com.simulatedbank.banking.common.error.BankingBusinessException;
 import com.simulatedbank.banking.common.error.ErrorCode;
@@ -45,25 +46,32 @@ public class AccountController {
     static final String STAFF_READ = "ACCOUNT_READ";
 
     private final AccountAccessService accounts;
+    private final OwnerAccountReadService ownerAccounts;
 
-    public AccountController(AccountAccessService accounts) {
+    public AccountController(AccountAccessService accounts, OwnerAccountReadService ownerAccounts) {
         this.accounts = accounts;
+        this.ownerAccounts = ownerAccounts;
     }
 
     /** `API-ACC-01`: chỉ tài khoản thuộc customer của principal; filter status tùy chọn. */
     @GetMapping
-    public ResponseEntity<AccountsResponse> list(@RequestParam(name = "status", required = false) String status,
+    public ResponseEntity<OwnerAccountResponses.Accounts> list(@RequestParam(name = "status", required = false) String status,
             HttpServletRequest servlet) {
         SessionAuthenticator.Session principal = AccountHttpSupport.principal(servlet);
-        AccountAccessService.AccountList owned = accounts.listOwnAccounts(
+        if (!principal.authorities().contains("ROLE_CUSTOMER")) {
+            throw new BankingBusinessException(ErrorCode.AUTH_FORBIDDEN);
+        }
+        var own = ownerAccounts.list(
                 Long.parseLong(principal.userId()), AccountHttpSupport.status(status),
                 AccountHttpSupport.correlationId(servlet));
-        List<AccountSummaryResponse> items = owned.items().stream()
-                .map(AccountHttpSupport::toSummary)
+        var owned = own.masked();
+        var items = owned.items().stream()
+                .map(account -> new OwnerAccountResponses.Summary(AccountHttpSupport.toSummary(account),
+                        own.accountNumbers().get(account.accountId())))
                 .toList();
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.noStore())
-                .body(new AccountsResponse(items, owned.asOf()));
+                .body(new OwnerAccountResponses.Accounts(items, owned.asOf()));
     }
 
     /**
@@ -71,7 +79,7 @@ public class AccountController {
      * `accountId` sai định dạng → 400 trước persistence; vắng → 404; khác chủ → 403 + C3.
      */
     @GetMapping("/{accountId}")
-    public ResponseEntity<AccountDetailResponse> detail(@PathVariable String accountId,
+    public ResponseEntity<?> detail(@PathVariable String accountId,
             HttpServletRequest servlet) {
         long accountKey = AccountHttpSupport.parseId(accountId);
         SessionAuthenticator.Session principal = AccountHttpSupport.principal(servlet);
@@ -80,8 +88,10 @@ public class AccountController {
         AccountAccessService.AccountDetail detail;
         if (authorities.contains(STAFF_READ)) {
             detail = accounts.getAccountForStaff(accountKey, principal, correlation);
-        } else if (authorities.contains(OWNER_READ)) {
-            detail = accounts.getOwnAccount(Long.parseLong(principal.userId()), accountKey, correlation);
+        } else if (authorities.contains(OWNER_READ) && authorities.contains("ROLE_CUSTOMER")) {
+            var own = ownerAccounts.detail(Long.parseLong(principal.userId()), accountKey, correlation);
+            return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                    .body(new OwnerAccountResponses.Detail(toDetail(own.masked()), own.accountNumber()));
         } else {
             // Defense-in-depth: chain đã chặn trước handler; không bao giờ suy scope từ client.
             throw new BankingBusinessException(ErrorCode.AUTH_FORBIDDEN);

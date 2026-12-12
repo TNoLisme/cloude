@@ -1,7 +1,12 @@
 import { deviceHint, nativeAvailable } from "../../../shared/auth/webauthn";
 import { useEffect, useRef, useState } from "react";
 import { Alert, Button, Descriptions, Form, Input } from "antd";
-import { ClockCircleOutlined, MobileOutlined } from "@ant-design/icons";
+import {
+  ArrowRightOutlined,
+  ClockCircleOutlined,
+  MobileOutlined,
+  SafetyCertificateOutlined,
+} from "@ant-design/icons";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -16,7 +21,9 @@ import type {
   createV2Session,
   SessionChallenge,
 } from "../../../shared/auth/session";
-import styles from "./OtpChallenge.module.css";
+import styles from "../../../shared/ui/OtpChallenge.module.css";
+import { OtpCodeInput } from "../../../shared/ui/OtpCodeInput";
+import loginStyles from "./QuickLogin.module.css";
 
 export type V2Session = ReturnType<typeof createV2Session>;
 export function V2SessionSummary({
@@ -306,34 +313,55 @@ export function V2LoginForm({
         </Button>
       </form>
       {nativeLogin && nativeAvailable() && deviceHint() && (
-        <Button
-          block
-          disabled={busy || now < retryAt}
-          onClick={() => {
-            if (locked.current) return;
-            const username = getValues("username").trim();
-            if (!username) {
-              setError("username", { message: "Vui lòng nhập tên đăng nhập." });
-              return;
-            }
-            locked.current = true;
-            setBusy(true);
-            setFailure(null);
-            resetField("password");
-            void session
-              .loginWithDevice(username)
-              .catch((failure) => {
-                setFailure(failure);
-                setRetryAt(waitUntil(failure));
-              })
-              .finally(() => {
-                locked.current = false;
-                setBusy(false);
-              });
-          }}
-        >
-          Đăng nhập bằng PIN / sinh trắc / FIDO
-        </Button>
+        <div className={loginStyles.alternative}>
+          <div className={loginStyles.divider} aria-hidden="true">
+            <span>hoặc</span>
+          </div>
+          <Button
+            className={loginStyles.card}
+            aria-label="Đăng nhập bằng PIN / sinh trắc / FIDO"
+            block
+            disabled={busy || now < retryAt}
+            onClick={() => {
+              if (locked.current) return;
+              const username = getValues("username").trim();
+              if (!username) {
+                setError("username", {
+                  message: "Vui lòng nhập tên đăng nhập.",
+                });
+                return;
+              }
+              locked.current = true;
+              setBusy(true);
+              setFailure(null);
+              resetField("password");
+              void session
+                .loginWithDevice(username)
+                .catch((failure) => {
+                  setFailure(failure);
+                  setRetryAt(waitUntil(failure));
+                })
+                .finally(() => {
+                  locked.current = false;
+                  setBusy(false);
+                });
+            }}
+          >
+            <span className={loginStyles.icon} aria-hidden="true">
+              <SafetyCertificateOutlined />
+            </span>
+            <span className={loginStyles.copy}>
+              <span className={loginStyles.title}>Đăng nhập nhanh</span>
+              <span className={loginStyles.subtitle}>
+                PIN / sinh trắc / FIDO
+              </span>
+            </span>
+            <ArrowRightOutlined
+              className={loginStyles.arrow}
+              aria-hidden="true"
+            />
+          </Button>
+        </div>
       )}
     </>
   );
@@ -380,7 +408,6 @@ export function V2ChallengeForm({
     [attemptsKnown, setAttemptsKnown] = useState(true);
   const [verifyRetryAt, setVerifyRetryAt] = useState(0);
   const [resendRetryAt, setResendRetryAt] = useState(0);
-  const [otpCaret, setOtpCaret] = useState(0);
   const locked = useRef(false);
   const now = useClock();
   useEffect(() => {
@@ -498,51 +525,16 @@ export function V2ChallengeForm({
             <Controller
               name="otp"
               control={control}
-              render={({ field }) => {
-                const slotCount = field.value.length > 6 ? 8 : 6;
-                const active = Math.min(
-                  otpCaret,
-                  field.value.length,
-                  slotCount - 1,
-                );
-                return (
-                  <div className={styles.code}>
-                    <input
-                      {...field}
-                      id="v2-otp"
-                      className={styles.codeInput}
-                      autoComplete="one-time-code"
-                      inputMode="numeric"
-                      maxLength={8}
-                      disabled={verifyDisabled}
-                      aria-required="true"
-                      aria-invalid={!!errors.otp}
-                      aria-describedby={errors.otp ? "v2-otp-error" : undefined}
-                      onChange={(event) => {
-                        field.onChange(event.currentTarget.value);
-                        setOtpCaret(
-                          event.currentTarget.selectionStart ??
-                            event.currentTarget.value.length,
-                        );
-                      }}
-                      onSelect={(event) =>
-                        setOtpCaret(event.currentTarget.selectionStart ?? 0)
-                      }
-                    />
-                    <div className={styles.slots} aria-hidden="true">
-                      {Array.from({ length: slotCount }, (_, index) => (
-                        <span
-                          key={index}
-                          className={styles.slot}
-                          data-active={index === active}
-                        >
-                          {field.value[index] ?? ""}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                );
-              }}
+              render={({ field }) => (
+                <OtpCodeInput
+                  {...field}
+                  id="v2-otp"
+                  disabled={verifyDisabled}
+                  aria-required="true"
+                  aria-invalid={!!errors.otp}
+                  aria-describedby={errors.otp ? "v2-otp-error" : undefined}
+                />
+              )}
             />
           </Form.Item>
           <Button

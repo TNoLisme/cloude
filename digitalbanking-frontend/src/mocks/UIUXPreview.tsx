@@ -3,10 +3,11 @@ import { AuthApiApp } from "../features/auth/v1/AuthApiApp";
 import { worker } from "./browser";
 import {
   account,
-  accounts,
   authFixture,
   fixtureTime,
-  profile,
+  ownerProfile,
+  ownerAccount,
+  ownerAccounts,
 } from "./fixtures";
 import { limitsFixture } from "./limits-fixtures";
 import type { components } from "../shared/api/generated/openapi";
@@ -21,6 +22,21 @@ export function prepareUIUXPreview() {
   const params = new URLSearchParams(location.search);
   const mode = params.get("uiuxRole") || "customer";
   const scenario = params.get("uiuxState") || "normal";
+  const denySelf = () =>
+    HttpResponse.json(
+      {
+        type: "about:blank",
+        title: "Forbidden",
+        status: 403,
+        code: "AUTH_FORBIDDEN",
+        detail: "Self scope required",
+        instance: "/api/v1",
+        correlationId: "fixture-self-scope",
+        timestamp: fixtureTime,
+        retryable: false,
+      },
+      { status: 403 },
+    );
   let signedIn = mode !== "login";
   const auth: Schema<"AuthResponse"> = authFixture();
   if (mode === "staff")
@@ -119,7 +135,15 @@ export function prepareUIUXPreview() {
     http.post("*/api/v1/auth/challenges/:id/resend", () =>
       HttpResponse.json({ challenge: challenge() }, { status: 202 }),
     ),
-    http.get("*/api/v1/customers/me", () => HttpResponse.json(profile)),
+    http.get("*/api/v1/customers/me", () =>
+      mode === "staff"
+        ? denySelf()
+        : HttpResponse.json(
+            scenario === "profile-no-phone"
+              ? { ...ownerProfile, phone: null }
+              : ownerProfile,
+          ),
+    ),
     http.get("*/api/v1/customers/me/national-id", () =>
       HttpResponse.json(
         { nationalIdMasked },
@@ -148,12 +172,15 @@ export function prepareUIUXPreview() {
       );
     }),
     http.get("*/api/v1/accounts", async () => {
+      if (mode === "staff") return denySelf();
       if (scenario === "slow") await delay(1500);
       return HttpResponse.json(
-        scenario === "empty" ? { ...accounts, items: [] } : accounts,
+        scenario === "empty" ? { ...ownerAccounts, items: [] } : ownerAccounts,
       );
     }),
-    http.get("*/api/v1/accounts/:id", () => HttpResponse.json(account)),
+    http.get("*/api/v1/accounts/:id", () =>
+      HttpResponse.json(mode === "staff" ? account : ownerAccount),
+    ),
     http.get("*/api/v1/limits", async () => {
       if (scenario === "slow") await delay(1500);
       return HttpResponse.json(limitsFixture);

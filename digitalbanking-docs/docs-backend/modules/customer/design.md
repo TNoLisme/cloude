@@ -8,16 +8,16 @@ Nguồn: `digitalbanking-docs/docs-common/03. SRS.md` (FR-008–011, FR-039, FR-
 
 ## 2. Phạm vi và trách nhiệm
 
-Customer là write-owner của `banking.customer`: ánh xạ duy nhất `user_id -> customer_id`, quản lý PII hồ sơ và trạng thái `ACTIVE`/`INACTIVE`, cung cấp hồ sơ đã mask cho chủ sở hữu/staff và snapshot tối thiểu cho Identity, Account, Admin. Identity sở hữu `app_user`, session, authentication, roles; Account sở hữu account và balance/ownership; Transfer sở hữu money path/idempotency transfer; Audit sở hữu audit log; Admin sở hữu quyền nhân viên và approval. Không truy cập trực tiếp bảng/implementation của module khác.
+Customer là write-owner của `banking.customer`: ánh xạ duy nhất `user_id -> customer_id`, quản lý PII hồ sơ và trạng thái `ACTIVE`/`INACTIVE`, cung cấp hồ sơ self có phone đầy đủ theo DEC-SELF-FULL-NUMBERS-20261212, hồ sơ staff masked và snapshot tối thiểu cho Identity, Account, Admin. Identity sở hữu `app_user`, session, authentication, roles; Account sở hữu account và balance/ownership; Transfer sở hữu money path/idempotency transfer; Audit sở hữu audit log; Admin sở hữu quyền nhân viên và approval. Không truy cập trực tiếp bảng/implementation của module khác.
 
 | Requirement | Phạm vi Customer | Điều kiện đạt |
 |---|---|---|
 | FR-008, UC-004, AC-005 | GET profile của user hiện tại | Response đúng `CustomerProfile`, không đọc chéo customer |
-| FR-039, AC-023, CT-API-017 | PII encryption/masking | Không rò raw phone/email hoặc ciphertext/key trong response/log |
+| FR-039, AC-023, CT-API-017 | PII encryption/masking | Chỉ self response có phone theo DEC-SELF-FULL-NUMBERS-20261212; email/staff/log vẫn masked, không rò ciphertext/key |
 | FR-049, AC-027 | Staff lookup | `CUSTOMER_READ` + scope, deny/audit khi sai quyền |
 | FR-011, AC-024 | Hỗ trợ Account ownership | CustomerQuery tối thiểu, Account tự enforce ownership |
 
-**Ngoài phạm vi hiện hành:** POST tạo customer từ client, update/delete hồ sơ tùy ý, KYC/CIF và tìm kiếm staff. CCCD optional đã có V32 và self-service với recent MFA; không mở full PII disclosure qua profile chung. Đây là các đề xuất/điểm mở, không được tự thêm API, bảng hoặc status.
+**Ngoài phạm vi hiện hành:** POST tạo customer từ client, update/delete hồ sơ tùy ý, KYC/CIF và tìm kiếm staff. CCCD optional đã có V32 và self-service với recent MFA; chỉ self HTTP profile có phone đầy đủ theo DEC-SELF-FULL-NUMBERS-20261212, không mở full PII qua profile staff/chung. Đây là các đề xuất/điểm mở, không được tự thêm API, bảng hoặc status.
 
 <a id="3-hiện-trạng-mã-nguồn-dev2"></a>
 
@@ -63,7 +63,7 @@ Interface hiện hành: CustomerQuery.findByUserId/findByCustomerId trả Option
 
 | Endpoint | Role | Trả về |
 |---|---|---|
-| `GET /api/v1/customers/me` (`API-CUS-01`) | CUSTOMER self, từ principal | 200 `CustomerProfile`, 401/403/404/5xx |
+| `GET /api/v1/customers/me` (`API-CUS-01`) | CUSTOMER self, từ principal | 200 `OwnerCustomerProfile` (giữ CustomerProfile fields + phone nullable), 401/403/404/5xx |
 | `GET /api/v1/admin/customers/{customerId}` (`API-ADM-01`) | OPERATIONS/ADMIN/AUDITOR có CUSTOMER_READ và scope | 200 masked `CustomerProfile`, 400/401/403/404/5xx |
 | `GET /api/v1/admin/customers/{customerId}/accounts` (`API-ADM-02`) | ACCOUNT_READ, staff scope | Account/ops composition sở hữu; Customer chỉ cung cấp lookup |
 
@@ -115,3 +115,11 @@ CustomerProfile: `customerId`, `userId`, `fullName`, `phoneMasked?`, `emailMaske
 ## 10. Implementation gates
 
 Gate A: chốt source conflicts và dependency API/DDL. Gate B: migration → entity/repository → crypto/query ports. Gate C: self REST → staff REST. Gate D: integration và security/regression evidence. Backlog P2 không nằm trên critical path khi chưa được duyệt. Xem [tasks/README.md](tasks/README.md).
+
+## DEC-SELF-FULL-NUMBERS-20261212 — 12/12/2026
+
+Chốt người điều hành12/12/2026: self phone đầy đủ/null tại hồ sơ; STK chính chủ đầy đủ tại home/account/source selector/history account filter. Không mở phone/accountNumber cho staff hoặc counterparty/history/receipt. Email/CCCD/OTP/quyền/DB schema không đổi. Hiện trực tiếp, không OTP riêng khi đọc; no-store và không plaintext log/persistent storage.
+
+Implementation FE-02-01-SELF-FULL-NUMBERS: CustomerProfileController chỉ role CUSTOMER self → CustomerProfileService.getMyProfileWithPhone → requireOwned rồi giải mã, OwnerCustomerProfileResponse bọc masked DTO với JsonUnwrapped; staff DTO/service không thêm phone. AccountController list/self detail → OwnerAccountReadService: gọi AccountAccessService trước; port JdbcOwnerAccountNumbers truy vấn account_no_enc theo customer_id và tập account_id đã xác thực, giải mã+kiểm định dạng/last4, thiếu hàng/crypto lỗi fail-closed. Owner HTTP DTO bọc masked AccountSummary/Detail; AccountQuery/customer.api/AccountRef không chứa trường đầy đủ. DTO/application wrappers redacted toString. Không migration, không thay permission hay tiền/OTP. Không ghi owner BE/Security đã duyệt từ chốt người dùng.
+
+Phiếu: docs-frontend/evidence/FE-02-01-SELF-FULL-NUMBERS/2026-12-12-4ddaf17c/run-01.md. Các evidence cũ thuộc revision gốc, không chứng minh bản sửa mới.

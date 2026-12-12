@@ -72,7 +72,7 @@ export function V1HomeOverview({
             onChange={setSelectedId}
             options={accounts.map((item) => ({
               value: item.accountId,
-              label: item.accountNumberMasked,
+              label: item.accountNumber ?? item.accountNumberMasked,
             }))}
           />
         </div>

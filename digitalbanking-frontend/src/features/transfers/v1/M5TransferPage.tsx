@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Button, Descriptions, Form, Input, Select } from "antd";
-import { Heading, Panel, date } from "../../../components/shared";
+import { Heading, Panel } from "../../../components/shared";
 import { formatMoney, wholeVndToMoney } from "../../../shared/lib/money";
 import styles from "./TransferForm.module.css";
 import summaryStyles from "./TransferSummary.module.css";
-import { ArrowLeftOutlined } from "@ant-design/icons";
+import {
+  ArrowLeftOutlined,
+  ClockCircleOutlined,
+  MobileOutlined,
+} from "@ant-design/icons";
+import otpStyles from "../../../shared/ui/OtpChallenge.module.css";
+import { OtpCodeInput } from "../../../shared/ui/OtpCodeInput";
 import type { createV1CustomerReadApi } from "../../accounts/v1/customer-read-api";
 import type { createV1LimitsReadApi } from "../../limits/v1/limits-read-api";
 import { RecipientResolvePanel } from "./RecipientResolvePanel";
@@ -126,6 +132,13 @@ export function M5TransferPage({
     !quota.isError &&
     !!quota.data;
   const challenge = state.phase === "challenge" || state.phase === "verifying";
+  const otpSeconds = Math.max(
+    0,
+    Math.ceil(
+      (Date.parse(state.challenge?.expiresAt ?? "") - Date.now()) / 1000,
+    ) || 0,
+  );
+  const otpCountdown = `${String(Math.floor(otpSeconds / 60)).padStart(2, "0")}:${String(otpSeconds % 60).padStart(2, "0")}`;
   const page = useRef<HTMLDivElement>(null);
   const previousStep = useRef<string | null>(null);
   const step = challenge
@@ -326,7 +339,7 @@ export function M5TransferPage({
                   onChange={setSource}
                   options={active.map((a) => ({
                     value: a.accountId,
-                    label: `${a.accountNumberMasked} · ${formatMoney(a.availableBalance)}`,
+                    label: `${a.accountNumber ?? a.accountNumberMasked} · ${formatMoney(a.availableBalance)}`,
                   }))}
                 />
               </div>
@@ -362,7 +375,7 @@ export function M5TransferPage({
                       .filter((a) => a.accountId !== source)
                       .map((a) => ({
                         value: a.accountId,
-                        label: a.accountNumberMasked,
+                        label: a.accountNumber ?? a.accountNumberMasked,
                       }))}
                   />
                 </div>
@@ -472,53 +485,96 @@ export function M5TransferPage({
         />
       )}
       {challenge && (
-        <div data-transfer-step="challenge">
-          <Panel narrow title="Xác thực chuyển tiền">
-            <p>
-              Nhập mã OTP để xác nhận chuyển tiền.
-              {state.challenge?.expiresAt &&
-                ` Mã có hiệu lực đến ${date(state.challenge.expiresAt)}.`}
-            </p>
-            <label htmlFor="transfer-otp">Mã OTP</label>
-            <Input
-              id="transfer-otp"
-              maxLength={8}
-              value={otp}
-              autoComplete="one-time-code"
-              inputMode="numeric"
-              disabled={!controller.canVerify()}
-              onChange={(e) => setOtp(e.target.value)}
-            />
-            <Button
-              disabled={!otp || !controller.canVerify()}
-              onClick={() => {
+        <section
+          className={otpStyles.transfer}
+          data-transfer-step="challenge"
+          aria-labelledby="transfer-otp-title"
+        >
+          <div
+            className={otpStyles.countdown}
+            role="timer"
+            aria-label="Thời gian còn lại của mã OTP"
+            data-expired={otpSeconds === 0}
+          >
+            <ClockCircleOutlined aria-hidden="true" />
+            <span>Còn lại</span>
+            <strong>{otpCountdown}</strong>
+          </div>
+          <div className={otpStyles.card}>
+            <header className={otpStyles.header}>
+              <div className={otpStyles.illustration} aria-hidden="true">
+                <MobileOutlined className={otpStyles.phone} />
+                <span className={otpStyles.bubble}>•••</span>
+              </div>
+              <h2 id="transfer-otp-title" tabIndex={-1}>
+                Xác thực chuyển tiền
+              </h2>
+              <p>
+                Nhập mã OTP gửi tới{" "}
+                <strong>
+                  {state.challenge?.maskedDestination ??
+                    "kênh xác thực đã đăng ký"}
+                </strong>{" "}
+                để xác nhận chuyển tiền.
+              </p>
+            </header>
+            <div className={otpStyles.status} role="status" aria-live="polite">
+              {otpSeconds === 0
+                ? "Mã OTP đã hết hạn. Vui lòng gửi lại mã nếu được phép hoặc hủy xác minh."
+                : null}
+            </div>
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (!otp || !controller.canVerify()) return;
                 const value = otp;
                 setOtp("");
                 void controller.verify(value);
               }}
+              aria-busy={controller.isBusy()}
             >
-              Xác minh OTP
-            </Button>
-            <Button
-              disabled={!controller.canResend()}
-              onClick={() => {
-                setOtp("");
-                void controller.resend();
-              }}
-            >
-              Gửi lại OTP
-            </Button>
-            <Button
-              disabled={controller.isBusy()}
-              onClick={() => {
-                setOtp("");
-                controller.cancelUncreated();
-              }}
-            >
-              Hủy xác minh
-            </Button>
-          </Panel>
-        </div>
+              <label htmlFor="transfer-otp">Mã OTP</label>
+              <OtpCodeInput
+                id="transfer-otp"
+                value={otp}
+                disabled={!controller.canVerify()}
+                onChange={(e) => setOtp(e.target.value)}
+              />
+              <Button
+                className={otpStyles.submit}
+                type="primary"
+                htmlType="submit"
+                block
+                loading={state.phase === "verifying"}
+                disabled={!otp || !controller.canVerify()}
+              >
+                Xác minh OTP
+              </Button>
+            </form>
+            <div className={otpStyles.actions}>
+              <Button
+                type="link"
+                disabled={!controller.canResend()}
+                onClick={() => {
+                  setOtp("");
+                  void controller.resend();
+                }}
+              >
+                Gửi lại OTP
+              </Button>
+              <Button
+                type="link"
+                disabled={controller.isBusy()}
+                onClick={() => {
+                  setOtp("");
+                  controller.cancelUncreated();
+                }}
+              >
+                Hủy xác minh
+              </Button>
+            </div>
+          </div>
+        </section>
       )}
       {state.phase === "unknown" && (
         <div data-transfer-step="unknown">

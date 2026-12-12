@@ -41,7 +41,7 @@ Module `customer` sở hữu độc quyền bảng **`banking.customer`** (`04. 
 
 | Mã API | Method & Path | Quyền truy cập | Hành vi cốt lõi |
 |---|---|---|---|
-| `API-CUS-01` | `GET /api/v1/customers/me` | `CUSTOMER` (`ACCOUNT_READ_SELF`) | Trả về hồ sơ cá nhân của chính khách hàng đang đăng nhập. Các trường nhạy cảm luôn được che dấu theo chuẩn `07` §2.6 (`maskedNationalId: "********1234"`, `maskedPhone: "********123"`, `maskedEmail: "n***@example.com"`). |
+| `API-CUS-01` | `GET /api/v1/customers/me` | CUSTOMER self (`ACCOUNT_READ_SELF`) | OwnerCustomerProfile: fullName/phone chính chủ đầy đủ (phone nullable), giữ phoneMasked/emailMasked; CCCD theo API riêng vẫn masked. DEC-SELF-FULL-NUMBERS-20261212, no-store, không OTP riêng khi xem; staff không có field phone. |
 | `API-ADM-01` | `GET /api/v1/admin/customers/{customerId}` | `OPERATIONS`, `ADMIN`, `AUDITOR` (`CUSTOMER_READ`) | Nhân viên vận hành/quản trị/kiểm toán tra cứu thông tin hồ sơ khách hàng đã che dấu PII phục vụ hỗ trợ và đối soát (`DEC-ID-001`). Nếu `CUSTOMER` gọi vào endpoint này $\rightarrow$ trả về `403 AUTH_FORBIDDEN` + ghi audit `SECURITY_ACCESS_DENIED` (`C3`). |
 
 ---

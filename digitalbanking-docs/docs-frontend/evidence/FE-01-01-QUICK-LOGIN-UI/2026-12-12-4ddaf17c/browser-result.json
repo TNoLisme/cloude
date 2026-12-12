@@ -1,0 +1,29 @@
+[
+  {
+    "width": 1440,
+    "gap": 60,
+    "noHorizontalOverflow": true,
+    "keyboardAndUsernameValidation": true,
+    "pendingDisabled": true,
+    "capabilityHidden": true,
+    "pageErrors": []
+  },
+  {
+    "width": 768,
+    "gap": 60,
+    "noHorizontalOverflow": true,
+    "keyboardAndUsernameValidation": true,
+    "pendingDisabled": true,
+    "capabilityHidden": true,
+    "pageErrors": []
+  },
+  {
+    "width": 360,
+    "gap": 60,
+    "noHorizontalOverflow": true,
+    "keyboardAndUsernameValidation": true,
+    "pendingDisabled": true,
+    "capabilityHidden": true,
+    "pageErrors": []
+  }
+]

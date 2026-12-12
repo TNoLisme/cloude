@@ -27,7 +27,7 @@ export function AccountDetail({ account }: { account: V1AccountDetail }) {
           {
             key: "number",
             label: "Số tài khoản",
-            children: account.accountNumberMasked,
+            children: account.accountNumber ?? account.accountNumberMasked,
           },
           { key: "currency", label: "Loại tiền", children: account.currency },
           { key: "status", label: "Trạng thái", children: <Tag>{status}</Tag> },

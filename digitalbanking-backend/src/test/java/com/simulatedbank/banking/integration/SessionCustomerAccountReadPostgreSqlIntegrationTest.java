@@ -180,9 +180,10 @@ class SessionCustomerAccountReadPostgreSqlIntegrationTest {
         assertThat(profile.path("fullName").asText()).isEqualTo(OWNER_NAME);
         assertThat(profile.path("phoneMasked").asText()).isEqualTo("********123");
         assertThat(profile.path("emailMasked").asText()).isEqualTo("l***@example.com");
-        assertThat(fields(profile)).containsExactlyInAnyOrder("customerId", "userId", "fullName", "phoneMasked",
+        assertThat(fields(profile)).containsExactlyInAnyOrder("customerId", "userId", "fullName", "phone", "phoneMasked",
                 "emailMasked", "status", "createdAt", "updatedAt");
-        assertThat(profile.toString()).doesNotContain(OWNER_PHONE, OWNER_EMAIL);
+        assertThat(profile.path("phone").asText()).isEqualTo(OWNER_PHONE);
+        assertThat(profile.toString()).doesNotContain(OWNER_EMAIL);
 
         JsonNode list = get("/accounts?status=LOCKED", token, "int03-c01-list").ok();
         assertThat(list.path("items")).hasSize(1);
@@ -193,7 +194,8 @@ class SessionCustomerAccountReadPostgreSqlIntegrationTest {
         assertMaskedAccount(detail, ownAccount, "1234", "LOCKED");
         assertThat(fields(detail.path("owner"))).containsExactlyInAnyOrder("customerId", "status");
         assertThat(detail.path("owner").path("status").asText()).isEqualTo("ACTIVE");
-        assertThat(detail.toString()).doesNotContain(OWNER_NAME, "0011001234", "0066005678");
+        assertThat(detail.path("accountNumber").asText()).isEqualTo("0011001234");
+        assertThat(detail.toString()).doesNotContain(OWNER_NAME, "0066005678");
         assertThat(businessSnapshot()).isEqualTo(before);
         assertThat(denyCount()).isEqualTo(denies);
     }
@@ -367,10 +369,12 @@ class SessionCustomerAccountReadPostgreSqlIntegrationTest {
         for (String roleToken : List.of(ops, admin, audit)) {
             JsonNode staffAccount = get(detail, roleToken, "int03-t02-detail").ok();
             assertMaskedAccount(staffAccount, locked, "4321", "LOCKED");
+            assertThat(staffAccount.has("accountNumber")).isFalse();
             assertThat(staffAccount.path("owner").path("status").asText()).isEqualTo("ACTIVE");
             JsonNode result = get(target + "/accounts?status=LOCKED", roleToken, "int03-t02-list").ok();
             assertThat(result.path("items")).hasSize(1);
             assertMaskedAccount(result.path("items").get(0), locked, "4321", "LOCKED");
+            assertThat(result.path("items").get(0).has("accountNumber")).isFalse();
         }
 
         JsonNode auditorProfile = get(target, audit, "int03-t01-auditor").ok();

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Digital Banking API
-  version: 1.9.0
+  version: 1.10.0
   summary: Hợp đồng API MVP cho Digital Banking
   description: >-
     Hợp đồng máy đọc được của Digital Banking MVP. Tài liệu ngữ nghĩa và quy tắc
@@ -559,7 +559,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/CustomerProfile'
+                $ref: '#/components/schemas/OwnerCustomerProfile'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -593,7 +593,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AccountsResponse'
+                $ref: '#/components/schemas/OwnerAccountsResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -628,7 +628,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AccountDetail'
+                anyOf:
+                  - $ref: '#/components/schemas/AccountDetail'
+                  - $ref: '#/components/schemas/OwnerAccountDetail'
+                description: Owner có accountNumber đầy đủ; staff không có field accountNumber.
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -3980,6 +3983,44 @@ components:
           $ref: '#/components/schemas/ID'
         status:
           $ref: '#/components/schemas/CustomerStatus'
+    OwnerCustomerProfile:
+      allOf:
+        - $ref: '#/components/schemas/CustomerProfile'
+        - type: object
+          required: [phone]
+          properties:
+            phone:
+              type: [string, 'null']
+              description: SĐT đầy đủ của chính chủ, giữ số 0 đầu; null khi chưa có. Chỉ GET /customers/me.
+    OwnerAccountSummary:
+      allOf:
+        - $ref: '#/components/schemas/AccountSummary'
+        - type: object
+          required: [accountNumber]
+          properties:
+            accountNumber:
+              type: string
+              pattern: '^[0-9]{6,20}$'
+              description: STK đầy đủ của chính chủ sau ownership check. Không trả cho staff/giao dịch.
+    OwnerAccountDetail:
+      allOf:
+        - $ref: '#/components/schemas/AccountDetail'
+        - type: object
+          required: [accountNumber]
+          properties:
+            accountNumber:
+              type: string
+              pattern: '^[0-9]{6,20}$'
+    OwnerAccountsResponse:
+      type: object
+      required: [items, asOf]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OwnerAccountSummary'
+        asOf:
+          $ref: '#/components/schemas/Instant'
     CustomerProfile:
       type: object
       required: [customerId, userId, fullName, status, createdAt, updatedAt]

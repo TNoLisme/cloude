@@ -39,6 +39,13 @@ public class CustomerProfileService {
     private final CustomerPiiService piiService;
     private final CustomerAuditPort audit;
 
+    @Transactional(readOnly = true)
+    public CustomerPiiService.OwnerProfile getMyProfileWithPhone(long actorUserId) {
+        // Preserve the existing principal binding and C3 denial path before disclosure.
+        var authorized = getMyProfile(actorUserId);
+        return piiService.getForOwnerWithPhone(authorized.getCustomerId(), actorUserId);
+    }
+
     public CustomerProfileService(CustomerQuery customerQuery, CustomerPiiService piiService, CustomerAuditPort audit) {
         this.customerQuery = customerQuery;
         this.piiService = piiService;

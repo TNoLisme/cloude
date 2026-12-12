@@ -23,17 +23,31 @@ const profile = z.object({
   customerId: id,
   userId: id,
   fullName: z.string(),
+  phone: z.string().nullable().optional(),
   phoneMasked: z.string().nullable().optional(),
   emailMasked: z.string().nullable().optional(),
   status: z.string(),
   createdAt: instant,
   updatedAt: instant,
 });
-const accounts = z.object({ items: z.array(account), asOf: instant });
 const detail = account.extend({
   owner: z.object({ customerId: id, status: z.string() }),
   createdAt: instant,
   updatedAt: instant,
+});
+// Accept absent fields during a staged rollout, while retaining masked staff schemas.
+const ownerAccount = account.extend({
+  accountNumber: z
+    .string()
+    .regex(/^[0-9]{6,20}$/)
+    .optional(),
+});
+const ownerAccounts = z.object({ items: z.array(ownerAccount), asOf: instant });
+const ownerDetail = detail.extend({
+  accountNumber: z
+    .string()
+    .regex(/^[0-9]{6,20}$/)
+    .optional(),
 });
 
 export function readAccountDetail(
@@ -45,7 +59,7 @@ export function readAccountDetail(
   return client
     .request(`/accounts/${accountId}`, { signal })
     .then((response) => {
-      const parsed = detail.safeParse(response.data);
+      const parsed = ownerDetail.safeParse(response.data);
       if (
         response.status !== 200 ||
         !parsed.success ||
@@ -80,7 +94,8 @@ export function createV1CustomerReadApi(config: {
   return {
     client,
     profile: (signal?: AbortSignal) => read("/customers/me", profile, signal),
-    accounts: (signal?: AbortSignal) => read("/accounts", accounts, signal),
+    accounts: (signal?: AbortSignal) =>
+      read("/accounts", ownerAccounts, signal),
     detail: (accountId: string, signal?: AbortSignal) =>
       readAccountDetail(client, accountId, signal),
     invalidate: client.invalidate,
@@ -89,7 +104,7 @@ export function createV1CustomerReadApi(config: {
 }
 
 export type V1CustomerProfile = z.infer<typeof profile>;
-export type V1AccountSummary = z.infer<typeof account>;
-export type V1AccountDetail = z.infer<typeof detail>;
+export type V1AccountSummary = z.infer<typeof ownerAccount>;
+export type V1AccountDetail = z.infer<typeof ownerDetail>;
 
 export const v1AccountDetailSchema = detail;
