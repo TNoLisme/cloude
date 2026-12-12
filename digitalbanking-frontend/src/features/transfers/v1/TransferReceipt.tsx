@@ -5,6 +5,7 @@ import { Panel, date } from "../../../components/shared";
 import type { ApiClient } from "../../../shared/api/client";
 import { formatMoney } from "../../../shared/lib/money";
 import { readTransferStatus, type TransferStatus } from "./transfer-status-api";
+import styles from "./TransferSummary.module.css";
 
 export function TransferReceipt({
   client,
@@ -41,53 +42,62 @@ export function TransferReceipt({
         status === "COMPLETED" ? "Chuyển tiền thành công" : "Giao dịch thất bại"
       }
     >
-      <div className="banking-status-icon" data-failed={status === "FAILED"}>
-        <Icon name={status === "COMPLETED" ? "check" : "close"} />
+      <div className={styles.summary}>
+        <div className="banking-status-icon" data-failed={status === "FAILED"}>
+          <Icon name={status === "COMPLETED" ? "check" : "close"} />
+        </div>
+        {result && (
+          <div className={styles.amountBlock}>
+            <span>Số tiền chuyển</span>
+            <p className={styles.amount}>
+              {formatMoney(result.amount)} <small>({result.currency})</small>
+            </p>
+          </div>
+        )}
+        <Descriptions
+          className={styles.details}
+          layout="vertical"
+          colon={false}
+          column={1}
+          items={[
+            { key: "reference", label: "Mã giao dịch", children: reference },
+            ...(status === "FAILED"
+              ? [
+                  {
+                    key: "status",
+                    label: "Trạng thái",
+                    children: "Thất bại",
+                  },
+                ]
+              : []),
+            ...(result
+              ? [
+                  {
+                    key: "source",
+                    label: "Tài khoản nguồn",
+                    children: result.sourceAccount.accountNumberMasked,
+                  },
+                  {
+                    key: "destination",
+                    label: "Tài khoản nhận",
+                    children: result.destinationAccount.accountNumberMasked,
+                  },
+                  {
+                    key: "created",
+                    label: result.completedAt
+                      ? "Thời gian hoàn thành giao dịch"
+                      : "Thời điểm tạo",
+                    children: (
+                      <time dateTime={result.completedAt ?? result.createdAt}>
+                        {date(result.completedAt ?? result.createdAt)}
+                      </time>
+                    ),
+                  },
+                ]
+              : []),
+          ]}
+        />
       </div>
-      {result && (
-        <p className="banking-receipt-amount">{formatMoney(result.amount)}</p>
-      )}
-      <Descriptions
-        column={1}
-        items={[
-          { key: "reference", label: "Mã giao dịch", children: reference },
-          {
-            key: "status",
-            label: "Trạng thái",
-            children: status === "COMPLETED" ? "Hoàn tất" : "Thất bại",
-          },
-          ...(result
-            ? [
-                {
-                  key: "amount",
-                  label: "Số tiền",
-                  children: `${formatMoney(result.amount)} (${result.currency})`,
-                },
-                {
-                  key: "source",
-                  label: "Tài khoản nguồn",
-                  children: result.sourceAccount.accountNumberMasked,
-                },
-                {
-                  key: "destination",
-                  label: "Tài khoản nhận",
-                  children: result.destinationAccount.accountNumberMasked,
-                },
-                {
-                  key: "created",
-                  label: result.completedAt
-                    ? "Thời điểm hoàn tất"
-                    : "Thời điểm tạo",
-                  children: (
-                    <time dateTime={result.completedAt ?? result.createdAt}>
-                      {date(result.completedAt ?? result.createdAt)}
-                    </time>
-                  ),
-                },
-              ]
-            : []),
-        ]}
-      />
       {!receipt && detail.isPending && <p role="status">Đang tải biên nhận…</p>}
       {!result && (receipt || !detail.isPending) && (
         <Alert

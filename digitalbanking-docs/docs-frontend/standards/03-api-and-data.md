@@ -127,3 +127,7 @@ DEC-INT-024: transfer chỉ retry POST thủ công cùng immutable key/body, t�
 ## FE-MONEY-INTEGER-UI — 10/12/2026
 
 Theo yêu cầu người dùng trong chat10/12: FE hiển thị tiền nguyên VND khi phần lẻ bằng00 (25.000.000 ₫); nếu API có phần lẻ khác0, giữ chính xác phần lẻ, không làm tròn/cắt. Đây là lựa chọn người dùng trả lời trực tiếp trong cùng chat. Ô nhập tiền nhận chữ số nguyên không âm (transfer/limit vẫn phải >0 và đúng trần/policy), placeholder/inputMode numeric; không chấp nhận dấu thập phân/âm/ký pháp khoa học. Helper wholeVndToMoney chuẩn hóa leading zeros, kiểm Money precision và thêm .00 cho request; schema/API/BE không đổi. Các filter URL/API vẫn canonical Money; hydrate input từ giá trị .00 thành số nguyên. Payload review/retry/idempotency dùng body đã canonical, không Number conversion. Formatter formatMoney/formatMinorUnits dùng BigInt, aggregate có thể vượt giới hạn một field Money. [Phiếu chạy](../evidence/FE-MONEY-INTEGER-UI/2026-12-10-8e7429e/run-01.md). Chưa review UI cuối hoặc nghiệm thu API thật.
+
+### Ngoại lệ form login — 12/12/2026
+
+Theo chỉ đạo người dùng, form login chỉ hiện câu tiếng Việt chung cho AUTH_INVALID_CREDENTIALS; không hiển thị mã hỗ trợ/code, các lỗi API khác hay map errors.field từ server vào form login. Validation local vẫn giữ; controller tiếp tục phân loại lỗi, tuân thủ Retry-After và không tự retry. Ngoại lệ chỉ áp dụng form login, không đổi OTP hoặc màn bootstrap riêng. [Phiếu quyết định và checks](../evidence/FE-01-01-LOGIN-MESSAGES/2026-12-12-f9e549f7/run-01.md).

@@ -117,3 +117,9 @@ Vùng authenticated thêm mục Bảo mật vào /security/passcode: tên thiế
 ## FE-FND-03-UIUX — 04/12/2026
 
 Login passcode dùng FieldFeedback/aria, submit validation và focus field đầu. Chuyển phương thức focus h1, trở về password focus nút chuyển; secret vẫn xóa sau request. Layout/font/colors theo token chung, input mobile16px. Phạm vi triển khai và kiểm chứng tại [[digitalbanking-docs/docs-frontend/management/23-uiux-improvements.md]]; lệnh/kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UIUX/2026-12-04-c1092cc/run-01.md]]. Cho phép triển khai trong chat 04/12 không thay phê duyệt UI cuối hoặc FE-TEST-03; API thật/merge vẫn theo task nguồn.
+
+## FE-01-01-LOGIN-MESSAGES — 12/12/2026
+
+Theo yêu cầu người dùng trong chat 12/12/2026, màn login dùng chung v1/v2 chỉ hiển thị phản hồi đăng nhập thất bại cho AUTH_INVALID_CREDENTIALS: “Tên đăng nhập hoặc mật khẩu không hợp lệ.” Không phân biệt username tồn tại hay password sai; không hiện code/correlationId/mã hỗ trợ, lỗi API khác hoặc thông báo flow (logout/session/challenge cũ) trên form login. Bỏ nút “Kiểm tra lại phiên”. Dòng “Đăng ký và khôi phục tài khoản đang chờ hoàn thiện hợp đồng.” đã vắng mặt từ 30/11 và tiếp tục không hiển thị. Validation nhập liệu, submit lock và Retry-After giữ nguyên; bootstrap là màn riêng, lỗi OTP giữ nguyên. Đoạn này thay quy tắc hiển thị login tương ứng trong lịch sử phía trên; không đổi contract BE hoặc mở đăng ký/recovery.
+
+Source: AuthScreens.tsx (V2LoginForm), AuthFlow.tsx. Bản sửa trên nền f9e549f7, chưa commit; chờ review UI, chưa kiểm browser/API thật trong lượt này. [Phiếu chạy](../../evidence/FE-01-01-LOGIN-MESSAGES/2026-12-12-f9e549f7/run-01.md).

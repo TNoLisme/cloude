@@ -120,12 +120,14 @@ describe("auth v2 UI wiring to real session primitives and MSW", () => {
       screen.getByRole("button", { name: "Kết thúc phiên kiểm thử" }),
     );
     await screen.findByLabelText("Tên đăng nhập");
-    expect(screen.getByText("Đã đăng xuất.")).toBeTruthy();
+    expect(screen.queryByRole("status")).toBeNull();
   });
   it("keeps username and clears password after invalid credentials", async () => {
     mount();
     await login("fixture-invalid");
     await screen.findByText("Tên đăng nhập hoặc mật khẩu không hợp lệ.");
+    expect(screen.queryByText("Mã hỗ trợ")).toBeNull();
+    expect(screen.queryByText("AUTH_INVALID_CREDENTIALS")).toBeNull();
     expect(
       (screen.getByLabelText("Tên đăng nhập") as HTMLInputElement).value,
     ).toBe("fixture-invalid");
@@ -133,6 +135,52 @@ describe("auth v2 UI wiring to real session primitives and MSW", () => {
       "",
     );
   });
+  it.each([
+    [423, "AUTH_ACCOUNT_LOCKED"],
+    [401, "AUTH_SESSION_EXPIRED"],
+    [400, "VALIDATION_ERROR"],
+    [429, "RATE_LIMITED"],
+    [503, "SERVICE_UNAVAILABLE"],
+    [0, "NETWORK_ERROR"],
+  ])(
+    "hides non-credential login failure %s/%s and support codes",
+    async (status, code) => {
+      server.use(
+        http.post(`${base}/auth/login`, () =>
+          status === 0
+            ? HttpResponse.error()
+            : HttpResponse.json(
+                {
+                  type: "about:blank",
+                  title: code,
+                  status,
+                  code,
+                  correlationId: "synthetic-support",
+                  retryable: false,
+                  errors: [
+                    { field: "username", message: "server-field-message" },
+                  ],
+                },
+                {
+                  status,
+                  headers: { "Content-Type": "application/problem+json" },
+                },
+              ),
+        ),
+      );
+      mount();
+      await login();
+      await waitFor(() =>
+        expect(
+          (screen.getByLabelText("Mật khẩu") as HTMLInputElement).value,
+        ).toBe(""),
+      );
+      expect(screen.queryByRole("alert")).toBeNull();
+      expect(screen.queryByText("synthetic-support")).toBeNull();
+      expect(screen.queryByText("server-field-message")).toBeNull();
+      expect(screen.queryByText(code)).toBeNull();
+    },
+  );
   it("keeps a network bootstrap error distinct from anonymous and supports explicit retry", async () => {
     selectV2MockScenario("bootstrap-error");
     mount();
@@ -225,12 +273,12 @@ describe("auth v2 UI wiring to real session primitives and MSW", () => {
     mount("/auth/challenge?authPreview=v2");
     await screen.findByLabelText("Tên đăng nhập");
     expect(
-      screen.getByText(
+      screen.queryByText(
         "Yêu cầu xác minh không còn hiệu lực trên trang này. Vui lòng đăng nhập lại.",
       ),
-    ).toBeTruthy();
+    ).toBeNull();
   });
-  it("reports logout failure without claiming server revocation", async () => {
+  it("returns to a quiet login after logout failure without a session recheck button", async () => {
     mount();
     await login();
     await screen.findByRole("heading", { name: "Phiên kiểm thử" });
@@ -240,10 +288,12 @@ describe("auth v2 UI wiring to real session primitives and MSW", () => {
     );
     await screen.findByLabelText("Tên đăng nhập");
     expect(
-      screen.getByText(/chưa xác nhận thu hồi phiên trên máy chủ/),
-    ).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Kiểm tra lại phiên" }));
-    await screen.findByRole("heading", { name: "Phiên kiểm thử" });
+      screen.queryByText(/chưa xác nhận thu hồi phiên trên máy chủ/),
+    ).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: "Kiểm tra lại phiên" }),
+    ).toBeNull();
+    expect(screen.queryByText(/Đăng ký và khôi phục tài khoản/)).toBeNull();
   });
   it("is safe under StrictMode bootstrap effect replay", async () => {
     mount("/login?authPreview=v2", true);

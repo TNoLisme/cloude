@@ -92,7 +92,8 @@ it("mounts the actual preview host, clears old cache, restores its fixture on re
   ).toBeTruthy();
   expect(location.pathname).toBe("/customer/history");
   fireEvent.click(screen.getByRole("button", { name: "Đăng xuất" }));
-  await screen.findByText("Đã đăng xuất.");
+  await screen.findByLabelText("Tên đăng nhập");
+  expect(screen.queryByText("Đã đăng xuất.")).toBeNull();
   expect(sessionStorage.getItem(v2FixtureStorageKey)).toBeNull();
   expect(location.pathname).toBe("/login");
 });

@@ -4,6 +4,8 @@ import { Alert, Button, Descriptions, Form, Input, Select } from "antd";
 import { Heading, Panel, date } from "../../../components/shared";
 import { formatMoney, wholeVndToMoney } from "../../../shared/lib/money";
 import styles from "./TransferForm.module.css";
+import summaryStyles from "./TransferSummary.module.css";
+import { ArrowLeftOutlined } from "@ant-design/icons";
 import type { createV1CustomerReadApi } from "../../accounts/v1/customer-read-api";
 import type { createV1LimitsReadApi } from "../../limits/v1/limits-read-api";
 import { RecipientResolvePanel } from "./RecipientResolvePanel";
@@ -383,45 +385,55 @@ export function M5TransferPage({
           {review && (
             <div data-transfer-step="review">
               <Panel narrow title="Xem lại giao dịch">
-                <p className={styles.reviewAmount}>
-                  {formatMoney(review.amount)}
-                </p>
-                <Descriptions
-                  column={1}
-                  items={[
-                    {
-                      key: "source",
-                      label: "Từ tài khoản",
-                      children: active.find(
-                        (a) => a.accountId === review.sourceAccountId,
-                      )?.accountNumberMasked,
-                    },
-                    {
-                      key: "recipient",
-                      label: "Người nhận",
-                      children: own
-                        ? "Tài khoản của tôi"
-                        : verified?.recipient.recipientName,
-                    },
-                    {
-                      key: "dest",
-                      label: "Tài khoản nhận",
-                      children: own
-                        ? active.find((a) => a.accountId === destination)
-                            ?.accountNumberMasked
-                        : verified?.recipient.accountNumberMasked,
-                    },
-                    {
-                      key: "desc",
-                      label: "Nội dung",
-                      children: review.description,
-                    },
-                  ]}
-                />
-                <p>
-                  Mục đích chuyển tiền:{" "}
-                  {purposeLabels[review.purposeCategory ?? "UNKNOWN"]}
-                </p>
+                <div className={summaryStyles.summary}>
+                  <div className={summaryStyles.amountBlock}>
+                    <span>Số tiền chuyển</span>
+                    <p className={summaryStyles.amount}>
+                      {formatMoney(review.amount)}
+                    </p>
+                  </div>
+                  <Descriptions
+                    className={summaryStyles.details}
+                    layout="vertical"
+                    colon={false}
+                    column={1}
+                    items={[
+                      {
+                        key: "source",
+                        label: "Từ tài khoản",
+                        children: active.find(
+                          (a) => a.accountId === review.sourceAccountId,
+                        )?.accountNumberMasked,
+                      },
+                      {
+                        key: "recipient",
+                        label: "Người nhận",
+                        children: own
+                          ? "Tài khoản của tôi"
+                          : verified?.recipient.recipientName,
+                      },
+                      {
+                        key: "dest",
+                        label: "Tài khoản nhận",
+                        children: own
+                          ? active.find((a) => a.accountId === destination)
+                              ?.accountNumberMasked
+                          : verified?.recipient.accountNumberMasked,
+                      },
+                      {
+                        key: "purpose",
+                        label: "Mục đích chuyển tiền",
+                        children:
+                          purposeLabels[review.purposeCategory ?? "UNKNOWN"],
+                      },
+                      {
+                        key: "desc",
+                        label: "Nội dung",
+                        children: review.description || "Không có nội dung",
+                      },
+                    ]}
+                  />
+                </div>
                 {import.meta.env.VITE_ADVISORY_SCENARIOS === "true" && (
                   <PreTransferAdvisoryPanel
                     client={reader.client}
@@ -551,15 +563,20 @@ export function M5TransferPage({
         </div>
       )}
       {["completed", "failed", "rejected", "blocked"].includes(state.phase) && (
-        <Button
-          onClick={() => {
-            setReview(undefined);
-            setOtp("");
-            controller.reset();
-          }}
-        >
-          Về form chuyển tiền
-        </Button>
+        <div className={summaryStyles.nextTransaction}>
+          <Button
+            type="primary"
+            size="large"
+            icon={<ArrowLeftOutlined aria-hidden="true" />}
+            onClick={() => {
+              setReview(undefined);
+              setOtp("");
+              controller.reset();
+            }}
+          >
+            Thực hiện giao dịch khác
+          </Button>
+        </div>
       )}
     </div>
   );

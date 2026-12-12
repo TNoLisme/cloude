@@ -1382,10 +1382,31 @@ Nguồn chat10/12/2026: “push code fe mới sửa lên nhánh fe và chuẩn b
 
 Nguồn chat10/12/2026: người dùng đưa quy trình “push code xong thì tạo PR vào audit-E2E, đợi CI xanh hết rồi merge để CD deploy AWS”; sau khi được giải thích các bước, yêu cầu “bạn có thể giúp tôi thực hiện và theo dõi quá trình không”. Cho push nhánh tích hợp, tạo PR audit-E2E, theo dõi CI, merge khi mọi check/review bắt buộc đạt, theo dõi CI/CD/AWS. Chỉ đạo này mở rộng phạm vi chỉ chuẩn bị ở DEC-FE-PUBLISH-AUDIT-PREP-20261210. Không push trực tiếp audit, bypass protection/check/review, force push, thay cấu hình nghiệp vụ/DB hoặc ghi nghiệm thu chuyên môn/E2E từ CI. Phiếu FE-REL-AUDIT-PR/2026-12-10-0bf67466/run-01.md ghi kết quả thực tế.
 
+## DEC-AUDIT-EC2-HANDOFF-20261210
+
+Nguồn trả lời câu hỏi trong chat10/12/2026: người dùng chọn “Chốt FE và ECR; quản trị viên sẽ deploy EC2 riêng”. Chốt phạm vi lượt triển khai ở frontend S3/CloudFront và backend image ECR sau PR #24/CI xanh; EC2 do quản trị viên thực hiện riêng. Không thêm SSH credential/biến deploy, không rerun để tự deploy EC2, không ghi container BE/health/migration/E2E trên EC2 đã nghiệm thu. Image sha-1f117d6 và digest ghi trong FE-REL-AUDIT-PR/2026-12-10-0bf67466/release-summary.md dùng bàn giao.
+
+## DEC-LOGIN-MESSAGES-20261212
+
+Nguồn chat người dùng 12/12/2026: “đối với màn đăng nhập không hiển thị thông báo hay mã lỗi chỉ hiển thị khi đăng nhập sai mật khẩu hay sai tên đăng nhập và bỏ phần kiểm tra lại phiên kèm dòng \" Đăng ký và khôi phục tài khoản đang chờ hoàn thiện hợp đồng.\"”. Áp dụng UI login dùng chung v1/v2: chỉ câu chung AUTH_INVALID_CREDENTIALS, ẩn mã hỗ trợ và lỗi API khác/flow notice ở anonymous, bỏ nút kiểm tra lại phiên. Ghi chú contract đã bỏ từ 30/11. Giữ validation local và xử lý session/OTP/Retry-After; không sửa BE, contract hoặc ghi sign-off chuyên môn. Evidence: digitalbanking-docs/docs-frontend/evidence/FE-01-01-LOGIN-MESSAGES/2026-12-12-f9e549f7/run-01.md.
+
 ## DEC-AUDIT-TO-MAIN-20261212
 
-Nguồn chat12/12/2026: “đưa code nhánh audit e2e qua nhánh main”. Cho chuẩn bị PR/merge sau checks và review bắt buộc. main/audit phân kỳ14/53 commit; dùng nhánh riêng từ main ghép audit để giữ lịch sử, xử lý duy nhất conflict tracker bằng evidence hai phía. Chỉnh login dirty local12/12 không có trong audit, không thuộc merge. Workflow main tự chạy CI/CD hiện có; giữ EC2 giao quản trị và không suy ra nghiệm thu nghiệp vụ. Phiếu FE-REL-AUDIT-TO-MAIN/2026-12-12-f9e549f7/run-01.md.
+Nguồn chat người dùng12/12/2026: “đưa code nhánh audit e2e qua nhánh main”. Cho tạo PR audit-E2E→main và merge khi checks/review bắt buộc đạt, giữ lịch sử/các commit riêng main. Không bao gồm chỉnh login dirty local12/12 chưa có trên audit, không suy ra nghiệm thu toàn bộ UI/BE/BA/Security. Workflow push main hiện kích hoạt CI/CD; theo dõi kết quả, giữ phạm vi EC2 giao quản trị từ10/12. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-REL-AUDIT-TO-MAIN/2026-12-12-f9e549f7/run-01.md.
 
+Kết quả DEC-AUDIT-TO-MAIN-20261212: PR #26 merged9c52b055 lúc01:47:31 Asia/Bangkok12/12 sau CI FE/BE/Docker đạt; lịch sử audit đã vào main và source FE/BE khớp audit. User authorization áp dụng mốc merge nhánh này; không ghi duyệt UI/BE/BA/Security. CI/CD push main mới đang chạy khi ghi kết quả.
+
+## DEC-CUSTOMER-COMPLETED-HISTORY-20261212
+
+Nguồn chat người dùng12/12/2026: “tôi muốn sửa fe là trong lịch sử giao dịch chỉ hiển thị các giao dịch đã hoàn thành không hiển thị các giao dịch thất bại hay đang được thực hiện chỉ hiển thị giao dịch thành công”. Áp dụng danh sách customer HistoryView v1 và preview dùng chung: luôn query status=COMPLETED trước phân trang, bỏ lựa chọn trạng thái, URL FAILED/PENDING không thay đổi tập kết quả. Giữ cột trạng thái/detail và staff lookup theo contract hiện có. Đây là chỉ đạo FE mới thay phạm vi danh sách trước đó, không tự ghi BA/BE/Security đã duyệt thay đổi common, không thay schema/backend. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-04-01-COMPLETED-HISTORY/2026-12-12-f9e549f7/run-01.md.
+
+## DEC-PROFILE-PHONE-REQUEST-20261212
+
+Nguồn chat người dùng12/12/2026: “trong trang hồ sơ thì hiển thị số điện thoại chứ không che số điện thoại”. Đã rõ mong muốn hiển thị số đầy đủ trong hồ sơ customer. BE/common07/YAML hiện chỉ cho phoneMasked, dùng chung CustomerProfile DTO với staff; FE không có số đầy đủ. Đề xuất thêm phone nullable chỉ cho GET /customers/me của chính chủ, giữ phoneMasked compatibility và staff masked; chờ người điều hành chốt phương án contract trước code phụ thuộc theo AGENTS.md mục3. Không ghi người dùng đã duyệt payload mới hoặc BA/BE/Security sign-off. Phiếu: digitalbanking-docs/docs-frontend/evidence/FE-02-01-PROFILE-PHONE/2026-12-12-f9e549f7/run-01.md.
+
+## DEC-TRANSFER-REVIEW-RECEIPT-UI-20261212
+
+Nguồn chat người dùng12/12/2026: bỏ trạng thái trên màn chuyển tiền thành công; đổi “Về form chuyển tiền” thành “Thực hiện giao dịch khác”, thiết kế box có icon quay lại; đổi “Thời điểm hoàn tất” thành “Thời gian hoàn thành giao dịch”; thiết kế lại màn thành công và xem lại thông tin cho nổi bật, dễ đọc. Triển khai FE v1 M5/TransferReceipt theo field hiện có, giữ masking/server time/intent/OTP/retry và guard. Khi chưa có completedAt vẫn ghi thời điểm tạo đúng nghĩa. Đây là chỉ đạo UI, chưa duyệt kết quả UI hoặc BA/BE/Security, không đổi common/API/module contract. Phiếu FE-03-02-RECEIPT-UI/2026-12-12-f9e549f7/run-01.md.
 
 ## DEC-DOC-CORRECTION-20261212
 
@@ -1400,3 +1421,7 @@ Nguồn chat12/12/2026: “Kiểm tra lại hết tất cả tài liệu và cod
 ## DEC-DOC-SEMANTIC-CORRECTION-20261212
 
 Nguồn chat12/12/2026: “Tôi yêu cầu sửa lại hết các conflict mà, giữ nguyên ERD,... làm gì trong khi chúng conflict rõ ràng. Tôi không bảo bạn phải xoá hết đi viết lại, tôi chỉ cần sửa lại những gì conflict”, tiếp theo “Tất cả các tài liệu hiện tại đang conflict chứ không phải mỗi ERD”. Phạm vi là toàn bộ docs ngoài frontend theo yêu cầu ban đầu; không có ngoại lệ bảo toàn ERD/schema/chương/số dòng khi nội dung sai. Sửa trực tiếp từng phần mâu thuẫn theo code chốt, gồm cấu trúc quan hệ, bảng, ràng buộc, ví dụ, use case, sequence, kiến trúc và runbook; không dùng ghi chú cuối tài liệu để giữ mô tả sai trong phần chính. Các câu “giữ ERD” ở ghi nhận trước là cách hiểu sai của agent, không phải chỉ đạo người dùng. Kết quả tại [semantic correction](digitalbanking-docs/docs-backend/workofteam/DOC-ALIGN-2026-12-12-semantic-correction.md).
+
+## DEC-FE-NEW-CODE-MAIN-20261212
+
+Nguồn chat người dùng 12/12/2026: “push code mới lên nhánh main giúp tôi”. Cho commit/push và đưa các chỉnh FE login/history/transfer receipt đang có lên main sau kiểm tra. Giữ nội dung mới của main, không force push, không suy ra nghiệm thu UI/BE/BA/Security hoặc FE-TEST-03. Profile phone vẫn chờ contract, không thêm implementation. Kết quả tại docs-frontend/evidence/FE-REL-NEW-CODE-MAIN/2026-12-12-f9e549f7/run-01.md.

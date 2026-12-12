@@ -136,8 +136,23 @@ it("opens customer history and a masked transaction detail without transfer acti
     screen.queryByRole("button", { name: /xác nhận|chuyển tiền/i }),
   ).toBeNull();
 });
-it("keeps a contract status filter and shows a safe missing detail", async () => {
-  mount("/customer/history?customerPreview=v2&status=COMPLETED");
+it.each(["", "&status=FAILED", "&status=PENDING"])(
+  "shows only completed customer history despite a legacy status URL: %s",
+  async (legacyStatus) => {
+    mount(`/customer/history?customerPreview=v2${legacyStatus}`);
+    expect(await screen.findByText("Nguyễn Thị B")).toBeTruthy();
+    expect(screen.queryByText("Trần Văn C")).toBeNull();
+    expect(screen.queryByRole("combobox", { name: "Trạng thái" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Lọc" }));
+    await waitFor(() =>
+      expect(new URLSearchParams(location.search).get("status")).toBe(
+        "COMPLETED",
+      ),
+    );
+  },
+);
+it("shows a safe missing transaction detail", async () => {
+  mount("/customer/history?customerPreview=v2");
   expect(await screen.findByText("Nguyễn Thị B")).toBeTruthy();
   expect(screen.queryByText("Trần Văn C")).toBeNull();
   cleanup();

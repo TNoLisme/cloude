@@ -1,0 +1,37 @@
+{
+  "frontend": [
+    "2026-12-10T08:30:07.9592098Z OpenAPI v1 generated types match the contract.",
+    "2026-12-10T08:30:08.7614054Z OpenAPI v2 generated types match the contract.",
+    "2026-12-10T08:30:13.7680992Z All matched files use Prettier code style!",
+    "2026-12-10T08:32:35.7111056Z  Test Files  65 passed | 2 skipped (67)",
+    "2026-12-10T08:32:35.7113376Z       Tests  452 passed | 2 skipped (454)",
+    "2026-12-10T08:32:53.6508406Z ✓ built in 7.76s"
+  ],
+  "backend": [
+    "2026-12-10T08:29:49.7943024Z > Task :clean",
+    "2026-12-10T08:29:57.5939685Z > Task :compileJava",
+    "2026-12-10T08:29:58.5927453Z > Task :processResources",
+    "2026-12-10T08:29:58.5927983Z > Task :classes",
+    "2026-12-10T08:29:58.5928451Z > Task :resolveMainClassName",
+    "2026-12-10T08:29:59.3941653Z > Task :bootJar",
+    "2026-12-10T08:30:04.5947868Z > Task :compileTestJava",
+    "2026-12-10T08:30:09.6979848Z > Task :processTestResources",
+    "2026-12-10T08:30:09.6980212Z > Task :testClasses",
+    "2026-12-10T08:30:39.6925372Z > Task :test",
+    "2026-12-10T08:45:29.0971529Z > Task :jacocoTestReport",
+    "2026-12-10T08:45:29.0989649Z > Task :check",
+    "2026-12-10T08:45:29.0991193Z BUILD SUCCESSFUL in 15m 49s",
+    "2026-12-10T08:45:29.5507945Z 9 actionable tasks: 9 executed",
+    "2026-12-10T08:46:05.0950424Z #12 28.97 > Task :dependencies",
+    "2026-12-10T08:46:13.6991125Z #12 37.39 BUILD SUCCESSFUL in 37s",
+    "2026-12-10T08:46:33.5607939Z #16 19.20 > Task :compileJava",
+    "2026-12-10T08:46:39.6051431Z #16 25.40 > Task :processResources",
+    "2026-12-10T08:46:39.6052040Z #16 25.40 > Task :classes",
+    "2026-12-10T08:46:39.7054892Z #16 25.50 > Task :resolveMainClassName",
+    "2026-12-10T08:46:42.4058327Z #16 28.20 > Task :bootJar",
+    "2026-12-10T08:46:42.4066117Z #16 28.20 BUILD SUCCESSFUL in 28s",
+    "2026-12-10T08:46:42.4066604Z #16 28.20 4 actionable tasks: 4 executed",
+    "2026-12-10T08:46:44.0098639Z #18 exporting to image",
+    "2026-12-10T08:46:45.7537771Z #18 naming to docker.io/library/digitalbanking-backend:ci done"
+  ]
+}

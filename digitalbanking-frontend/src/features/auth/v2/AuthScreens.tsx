@@ -5,7 +5,7 @@ import { ClockCircleOutlined, MobileOutlined } from "@ant-design/icons";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ApiError, formErrors } from "../../../shared/api/client";
+import { ApiError } from "../../../shared/api/client";
 import {
   loginSchema,
   otpSchema,
@@ -206,9 +206,6 @@ export function V2LoginForm({
     } catch (failure) {
       setFailure(failure);
       setRetryAt(waitUntil(failure));
-      if (failure instanceof ApiError)
-        for (const e of formErrors(failure, ["username", "password"]))
-          setError(e.field as "username" | "password", { message: e.message });
     } finally {
       resetField("password", { keepError: true });
       locked.current = false;
@@ -219,7 +216,16 @@ export function V2LoginForm({
     <>
       <p className="login-welcome">Chào mừng bạn đến với</p>
       <h1 tabIndex={-1}>Digital Banking</h1>
-      <AuthError error={error} />
+      {error instanceof ApiError &&
+        error.code === "AUTH_INVALID_CREDENTIALS" && (
+          <div role="alert">
+            <Alert
+              type="error"
+              showIcon
+              message={descriptions.AUTH_INVALID_CREDENTIALS}
+            />
+          </div>
+        )}
       <form onSubmit={submit} noValidate aria-busy={busy}>
         <Form.Item
           label="Tên đăng nhập"

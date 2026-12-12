@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-12-10T09:18:54.948Z",
+  "origin": "https://d16vng0h5ovplr.cloudfront.net",
+  "requests": "GET only, no credentials/cookies or login submission",
+  "results": [
+    {
+      "path": "/login",
+      "status": 200,
+      "contentType": "text/html",
+      "bodyLength": 514,
+      "bodySha256": "3f7633beca6fec718ea26dcb1bdcbb57b9477c12eb4c2e07d574552af2e52379",
+      "isHtml": true,
+      "headers": {
+        "server": "AmazonS3",
+        "cache": "Error from cloudfront",
+        "age": "376"
+      }
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "status": 200,
+      "contentType": "application/json",
+      "bodyLength": 17,
+      "bodySha256": "4b6685558c345235f81d789ff8721cd4b1d8ceca59b13ef0d29568c38b5055cb",
+      "isHtml": false,
+      "headers": {
+        "server": null,
+        "cache": "Miss from cloudfront",
+        "age": null
+      },
+      "safeFields": {
+        "webauthn": true
+      }
+    },
+    {
+      "path": "/api/v1/auth/session",
+      "status": 401,
+      "contentType": "application/problem+json;charset=UTF-8",
+      "bodyLength": 345,
+      "bodySha256": "a47f3269a7f3516fd7e558d63656e54e4b478e0e0287736f90bbe367a429aa57",
+      "isHtml": false,
+      "headers": {
+        "server": null,
+        "cache": "Error from cloudfront",
+        "age": null
+      },
+      "safeFields": {
+        "code": "AUTH_SESSION_EXPIRED",
+        "status": 401,
+        "title": "Auth session expired"
+      }
+    }
+  ]
+}

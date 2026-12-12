@@ -1,4 +1,4 @@
-import { Alert, Button, Descriptions, Select, Spin } from "antd";
+import { Alert, Button, Descriptions, Spin } from "antd";
 import { useState } from "react";
 import { FilterOutlined } from "@ant-design/icons";
 import { useQuery } from "@tanstack/react-query";
@@ -49,11 +49,7 @@ export function HistoryView({
   const location = useLocation(),
     navigate = useNavigate();
   const params = new URLSearchParams(location.search);
-  const status = ["PENDING", "COMPLETED", "FAILED"].includes(
-    params.get("status") ?? "",
-  )
-    ? (params.get("status") ?? "")
-    : "";
+  const status = "COMPLETED";
   const accountId = params.get("accountId") ?? "";
   const direction = ["DEBIT", "CREDIT", "INTERNAL"].includes(
     params.get("direction") ?? "",
@@ -82,15 +78,11 @@ export function HistoryView({
     /^(0|[1-9][0-9]*)$/.test(rawPage) && Number.isSafeInteger(Number(rawPage))
       ? Number(rawPage)
       : 0;
-  const goList = (
-    nextStatus = status,
-    nextPage = page,
-    overrides?: Record<string, string>,
-  ) => {
+  const goList = (nextPage = page, overrides?: Record<string, string>) => {
     const query = new URLSearchParams(
       mode === "v1" ? undefined : { [mode]: "v2" },
     );
-    if (nextStatus) query.set("status", nextStatus);
+    query.set("status", status);
     if (nextPage) query.set("page", String(nextPage));
     for (const key of [
       "accountId",
@@ -133,7 +125,7 @@ export function HistoryView({
     setFilterError("");
     const atStart = (value: string) =>
       value ? new Date(`${value}T00:00:00+07:00`).toISOString() : "";
-    goList(status, 0, {
+    goList(0, {
       ...draft,
       minAmount: wholeVndToMoney(draft.minAmount) ?? "",
       maxAmount: wholeVndToMoney(draft.maxAmount) ?? "",
@@ -161,11 +153,7 @@ export function HistoryView({
         ? v1History.list(
             {
               page,
-              status: (status || undefined) as
-                | "PENDING"
-                | "COMPLETED"
-                | "FAILED"
-                | undefined,
+              status,
               accountId: accountId || undefined,
               direction: (direction || undefined) as
                 | "DEBIT"
@@ -183,7 +171,7 @@ export function HistoryView({
             client,
             {
               page,
-              status: status || undefined,
+              status,
               accountId: accountId || undefined,
               direction: direction || undefined,
               from: from || undefined,
@@ -222,12 +210,12 @@ export function HistoryView({
         title={reference ? "Chi tiết giao dịch" : "Lịch sử giao dịch"}
         sub={
           mode === "v1"
-            ? "Lịch sử giao dịch của bạn."
-            : "Dữ liệu giao dịch mô phỏng của bạn."
+            ? "Các giao dịch đã hoàn tất của bạn."
+            : "Các giao dịch mô phỏng đã hoàn tất của bạn."
         }
       />
       {reference ? (
-        <Button onClick={() => goList(status, page)}>Về lịch sử</Button>
+        <Button onClick={() => goList(page)}>Về lịch sử</Button>
       ) : (
         <section
           className={styles.filterBox}
@@ -243,23 +231,6 @@ export function HistoryView({
             </div>
           </header>
           <div className={styles.filters}>
-            {mode !== "v1" && (
-              <>
-                <label htmlFor="history-status">Trạng thái</label>
-                <Select
-                  id="history-status"
-                  aria-label="Trạng thái"
-                  value={status}
-                  options={[
-                    { value: "", label: "Tất cả" },
-                    { value: "PENDING", label: "Đang xử lý" },
-                    { value: "COMPLETED", label: "Hoàn tất" },
-                    { value: "FAILED", label: "Thất bại" },
-                  ]}
-                  onChange={(value) => goList(value, 0)}
-                />
-              </>
-            )}
             <label htmlFor="history-account">Tài khoản</label>
             <select
               id="history-account"
@@ -427,7 +398,7 @@ export function HistoryView({
           <div className={styles.paging}>
             <Button
               disabled={list.data.page.first}
-              onClick={() => goList(status, page - 1)}
+              onClick={() => goList(page - 1)}
             >
               Trang trước
             </Button>
@@ -437,7 +408,7 @@ export function HistoryView({
             </span>
             <Button
               disabled={list.data.page.last}
-              onClick={() => goList(status, page + 1)}
+              onClick={() => goList(page + 1)}
             >
               Trang sau
             </Button>

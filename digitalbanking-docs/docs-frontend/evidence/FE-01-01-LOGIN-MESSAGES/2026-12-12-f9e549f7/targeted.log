@@ -1,0 +1,51 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/auth/v2/AuthFlow.test.tsx (22 tests) 41736ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > renders the approved metadata-only summary for CUSTOMER without inferring business navigation  951ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > shows bootstrap loading before anonymous login and validates required fields in Vietnamese  5675ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > logs in with username, renders an injected test-only authenticated slot and logs out  2826ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > keeps username and clears password after invalid credentials  1451ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > hides non-credential login failure 423/AUTH_ACCOUNT_LOCKED and support codes  1148ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > hides non-credential login failure 401/AUTH_SESSION_EXPIRED and support codes  1687ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > hides non-credential login failure 400/VALIDATION_ERROR and support codes  777ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > hides non-credential login failure 429/RATE_LIMITED and support codes  872ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > hides non-credential login failure 503/SERVICE_UNAVAILABLE and support codes  778ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > hides non-credential login failure 0/NETWORK_ERROR and support codes  807ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > keeps a network bootstrap error distinct from anonymous and supports explicit retry  846ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > can intentionally return to login from bootstrap failure  950ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > prevents double login while a response is delayed  2120ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > handles 202/incorrect OTP/resend and keeps attempts governed by server metadata  9691ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > shows an expired challenge and only offers a restart  3902ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > a direct challenge URL without memory context returns to login  342ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > returns to a quiet login after logout failure without a session recheck button  3831ms
+   ✓ auth v2 UI wiring to real session primitives and MSW > is safe under StrictMode bootstrap effect replay  1863ms
+   ✓ retains the staff role route after session bootstrap  695ms
+ ❯ src/mocks/AuthPreview.test.tsx (3 tests | 1 failed) 42292ms
+   × mounts the actual preview host, clears old cache, restores its fixture on remount and clears it on logout 26893ms
+     → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ runs MFA through the actual preview host and exposes only an explicit synthetic OTP helper  13145ms
+   ✓ keeps a staff fixture in the session summary without opening customer screens  2236ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/mocks/AuthPreview.test.tsx > mounts the actual preview host, clears old cache, restores its fixture on remount and clears it on logout
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/mocks/AuthPreview.test.tsx:74:1
+     72|   return screen.getByRole("heading", { name, level: 1 });
+     73| }
+     74| it("mounts the actual preview host, clears old cache, restores its fix…
+       | ^
+     75|   history.replaceState(null, "", "/login?authPreview=v2");
+     76|   queryClient.setQueryData(["old-user-private-data"], { balance: "123"…
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 24 passed (25)
+   Start at  01:05:47
+   Duration  139.42s (transform 1.88s, setup 0ms, collect 51.97s, tests 84.03s, environment 2.14s, prepare 313ms)
+
