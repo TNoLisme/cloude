@@ -1,15 +1,17 @@
-# BE-AUD-03 — Báo cáo Kiểm chứng Lưu trữ & Giữ Pháp lý (`Retention & Legal Hold`)
+# BE-AUD-03 — Kế hoạch kiểm ban đầu về lưu giữ và bảo toàn chứng cứ
 
 > **Dự án:** Digital Banking MVP · **Owner:** Thịnh
 > **Mã tài liệu:** `BE-MOD-AUDIT-03-REPORT`
 > **Phiên bản:** 1.0
 > **Ngày cập nhật:** 18/11/2026
-> **Trạng thái:** Đã lên kế hoạch (`Planned` — cổng an toàn chặn purge đang bật; chờ triển khai ở giai đoạn sau tích hợp core)
+> **Trạng thái:** Hồ sơ kế hoạch lịch sử ngày 18/11/2026, không phải hiện trạng triển khai. Runtime copy-only/hold V30 và bằng chứng sau đó xem [FINAL](../../../../docs-common/design/FINAL-2026-12-05.md) và [FINAL-FIX](../../../../integration-e2e-audit/evidence/FINAL-FIX/2026-12-05-140548/run.md). Không đổi các dòng Planned dưới đây thành PASS.
 > **Đặc tả công việc:** [BE-AUD-03-retention-legal-hold.md](BE-AUD-03-retention-legal-hold.md)
 
 ---
 
-## 1. Ma trận Kiểm chứng Dự kiến (`Verification Matrix`)
+## 1. Ma trận Kiểm chứng Dự kiến tại mốc lịch sử
+
+Các ca phân giải scope/purge/checkpoint sau cắt chuỗi dưới đây thuộc thiết kế cũ, không phải tiêu chí runtime copy-only đã chọn tại FINAL. Đặc tả hiện hành giữ nguồn và chặn toàn bộ archive khi có hold ACTIVE.
 
 | Hạng mục kiểm tra | Thủ tục kiểm thử | Kết quả mong đợi | Trạng thái |
 |---|---|---|---|

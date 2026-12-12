@@ -4,7 +4,7 @@
 > **Mã tài liệu:** `BE-MOD-AUDIT-01` (`Task: BE-AUD-01`)
 > **Phiên bản:** 1.0
 > **Ngày cập nhật:** 18/11/2026
-> **Trạng thái:** Đã triển khai component (90 tests Audit + 44 tests Common JCS + ArchUnit PASS — chờ ghép nối caller liên module)
+> **Trạng thái:** Đặc tả ghi nhật ký bắt buộc và xử lý lỗi. Xem [chỉ mục Audit](../README.md) và [kiểm chứng tích hợp T2](../../../workofteam/integration%20modules/BE-INT-07-verification.md).
 > **Owner:** Thịnh · **Reviewer:** Phương (`common`, `ledger`), Đạt (`identity`, `admin`), Vũ (`transfer`)
 > **Nguồn tham chiếu:** [[digitalbanking-docs/docs-common/design/01. audit-traceability.md]], [[digitalbanking-docs/docs-common/04. Database design & analysis.md]] (§4.6), [[digitalbanking-docs/docs-backend/00. architecture & conventions.md]], [[digitalbanking-docs/docs-common/09. Test plan.md]], [[digitalbanking-docs/docs-backend/modules/common/CURRENT-STATE.md]], [[digitalbanking-docs/docs-backend/modules/common/TKCT.md]], [[DECISIONS.md]] (`DEC-COM-001/002`, `DEC-TRF-007`)
 
@@ -50,7 +50,7 @@ Tuân thủ kiến trúc Hexagonal (`adapter/in -> application -> domain` và `a
 - **`AuditRecordRef`** (`com.simulatedbank.banking.audit.application.port.AuditRecordRef`): Record bất biến `(long auditId, String recordHash, short hashVersion)`.
 - **`AuditRecordWriterPort`** (`com.simulatedbank.banking.audit.application.port.AuditRecordWriterPort`): Outbound port định nghĩa thao tác ghi bản ghi kiểm toán.
 - **`AuditRecorder`** (`com.simulatedbank.banking.audit.application.AuditRecorder`): Quản lý ranh giới giao dịch `@Transactional(propagation = Propagation.MANDATORY)`, kiểm tra phân loại `C1`/`C2`, thực thi `AuditEventValidator.validate`, đánh dấu `rollback-only` nếu phát sinh lỗi và ủy quyền ghi DB cho `AuditRecordWriterPort`.
-- **`AuditJdbcWriter`** (`com.simulatedbank.banking.audit.adapter.out.AuditJdbcWriter`): Hiện thực `AuditRecordWriterPort`, kiểm tra mức cô lập `SHOW transaction_isolation == 'read committed'`, lấy khóa tuần tự `SELECT pg_advisory_xact_lock(hashtextextended('audit:chain', 0))`, đọc `prev_hash`, tính `record_hash` và thực hiện `INSERT ... RETURNING audit_id`.
+- **`AuditJdbcWriter`** (`com.simulatedbank.banking.audit.adapter.out.AuditJdbcWriter`): Hiện thực `AuditRecordWriterPort`, kiểm tra mức cô lập `SHOW transaction_isolation == 'read committed'`, lấy khóa tuần tự `SELECT pg_advisory_xact_lock(4707744067222718542)`, đọc `prev_hash`, tính `record_hash` và thực hiện `INSERT ... RETURNING audit_id`.
 
 Hợp đồng cổng nội bộ cung cấp cho các module khác (`design/05` §11.1):
 
@@ -90,7 +90,7 @@ Bộ kiểm tra cưỡng chế các quy tắc:
 1. Kiểm tra tính hợp lệ của `AuditEvent` trước khi lấy khóa DB.
 2. Trong giao dịch nghiệp vụ của caller (`T1`, `T2` hoặc giao dịch phê duyệt `admin`), caller hoàn tất và `flush` toàn bộ các câu lệnh ghi nghiệp vụ trước.
 3. Ở pha cuối cùng trước khi commit, caller gọi `recordInTransaction` (trong `T2`, ghi tuần tự từng sự kiện `FRAUD_FLAG_CREATED` `C2` theo `flag_id ASC`, sau đó ghi sự kiện `TRANSFER_COMPLETED`/`FAILED` `C1`).
-4. `AuditJdbcWriter` lấy khóa `pg_advisory_xact_lock(hashtextextended('audit:chain', 0))`, đọc `prev_hash`, chèn bản ghi vào `banking.audit_log` và trả về `AuditRecordRef`.
+4. Các bên ghi Audit dùng chung khóa chuỗi để mỗi bản ghi nối tiếp đúng bản ghi trước nó, kể cả khi nhiều giao dịch cùng ghi. `AuditJdbcWriter` lấy khóa `pg_advisory_xact_lock(4707744067222718542)`, đọc `prev_hash`, chèn bản ghi vào `banking.audit_log` và trả về `AuditRecordRef`.
 5. Nếu xảy ra bất kỳ lỗi nào khi ghi audit `C1`/`C2`, giao dịch của caller bị đánh dấu `rollback-only` và rollback toàn bộ (`fail-closed`).
 
 ---

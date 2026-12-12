@@ -5,7 +5,7 @@
 > **Phiên bản:** 1.0
 > **Ngày cập nhật:** 18/11/2026
 > **Trạng thái:** Đã kiểm chứng thành phần (`Component Verified` — 171 tests PASS trên PostgreSQL 16 Testcontainers; chờ mở REST Controller & Export)
-> **Đặc tả công việc:** [BE-AUD-02-query-export-verification.md](BE-AUD-02-query-export-verification.md)
+> **Đặc tả công việc:** [BE-AUD-02-query-export-verification.md](../BE-AUD-02-query-export-verification.md)
 
 ---
 
@@ -48,11 +48,4 @@ Lệnh tái lập toàn bộ bộ kiểm thử của module `audit` và ranh gi�
 
 ---
 
-## 3. Phân tích Thiết kế Persistence & Ranh giới Kiến trúc (`BE-ARCH-00` §3, §4, §6, §8)
-
-| Thành phần | Quy ước áp dụng | Quyết định kỹ thuật | Bài kiểm thử bảo vệ |
-|---|---|---|---|
-| `AuditQueryPort` & `AuditRecordWriterPort` (`application.port`) | `BE-ARCH-00` §4.2 | Tách biệt hoàn toàn tầng `application` khỏi `JdbcTemplate` và câu lệnh SQL native; sử dụng các Java `record` thuần dữ liệu bất biến (`AuditRecordSummary`, `AuditRecordPage`, `AuditRecordDetail`, `AuditRecordRef`). | `AuditQueryServiceTest`, `AuditWriterIT`, `AuditBoundaryArchTest` |
-| `AuditQueryJdbcStore`, `AuditQuerySql`, `AuditChainJdbcVerifier` (`adapter.out`) | `BE-ARCH-00` §4.2, `05. Technical stack.md` §4.3, `BE-CON-39/40` | Sử dụng `JdbcTemplate` với câu lệnh SQL tham số hóa và fixed projection cho bảng append-only `audit_log` (truy xuất trực tiếp các cột `JSONB` và quét keyset theo lô 1.000 dòng mà không gây tích tụ bộ nhớ đệm cấp 1 của JPA). | `AuditQueryJdbcStoreIT`, `AuditChainVerifierTest` |
-| `AuditDetailProjection` (`application`) | `design/01` §5.6, `design/04` §7 | Xử lý hiện tượng PostgreSQL thêm khoảng trắng khi xuất `jsonb::text` bằng cách giới hạn văn bản thô `<= 64 KiB` trước khi parse và JSON nén `<= 32 KiB` sau khi parse, đồng thời cưỡng chế allowlist 14 loại thực thể và tối đa `4096` nút. | `AuditDetailProjectionTest`, `AuditQueryJdbcStoreIT` |
-| `AuditQueryService` (`application`) | `BE-CON-14`, `BE-CON-46`, `07` §8.6 | Trải phẳng (`flatten`) các trường của `AuditSummary` lên cấp gốc của `AuditDetailView` (đánh dấu `@JsonIgnore` trên accessor phụ `summary()`) để khớp tuyệt đối với định nghĩa `allOf: AuditSummary` trong OpenAPI. | `AuditQueryServiceTest` |
+Chi tiết lựa chọn lưu trữ và ánh xạ tới bài kiểm thử nằm trong [task triển khai](../BE-AUD-02-query-export-verification.md).

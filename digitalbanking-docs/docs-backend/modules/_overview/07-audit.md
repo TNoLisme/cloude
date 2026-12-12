@@ -64,6 +64,6 @@ Module `audit` cung cấp các giao diện ghi và truy vấn bằng chứng ki�
 
 **Tài liệu chi tiết module `audit`:**
 - [Chỉ mục Module Audit](../audit/README.md)
-- [BE-AUD-01 — Audit Writer](../audit/BE-AUD-01-audit-writer.md) ([Báo cáo kiểm chứng](../audit/BE-AUD-01-verification-report.md))
-- [BE-AUD-02 — Query, Export & Verifier](../audit/BE-AUD-02-query-export-verification.md) ([Báo cáo kiểm chứng](../audit/BE-AUD-02-verification-report.md))
-- [BE-AUD-03 — Retention & Legal Hold](../audit/BE-AUD-03-retention-legal-hold.md) ([Báo cáo kiểm chứng](../audit/BE-AUD-03-verification-report.md))
+- [BE-AUD-01 — Audit Writer](../audit/tasks/BE-AUD-01-audit-writer.md) ([Báo cáo kiểm chứng](../audit/tasks/evidence/BE-AUD-01-verification-report.md))
+- [BE-AUD-02 — Query, Export & Verifier](../audit/tasks/BE-AUD-02-query-export-verification.md) ([Báo cáo kiểm chứng](../audit/tasks/evidence/BE-AUD-02-verification-report.md))
+- [BE-AUD-03 — Retention & Legal Hold](../audit/tasks/BE-AUD-03-retention-legal-hold.md) ([Báo cáo kiểm chứng](../audit/tasks/BE-AUD-03-historical-test-plan.md))

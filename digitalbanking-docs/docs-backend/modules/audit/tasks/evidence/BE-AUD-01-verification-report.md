@@ -5,7 +5,7 @@
 > **Phiên bản:** 1.0
 > **Ngày cập nhật:** 18/11/2026
 > **Trạng thái:** Đã kiểm chứng thành phần (`Component Verified` — 139 tests PASS trên PostgreSQL 16 Testcontainers)
-> **Đặc tả công việc:** [BE-AUD-01-audit-writer.md](BE-AUD-01-audit-writer.md)
+> **Đặc tả công việc:** [BE-AUD-01-audit-writer.md](../BE-AUD-01-audit-writer.md)
 
 ---
 

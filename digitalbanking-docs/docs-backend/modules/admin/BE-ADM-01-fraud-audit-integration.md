@@ -10,6 +10,8 @@
 
 ---
 
+**Tình huống nghiệp vụ.** Trong phần Thịnh phối hợp với Đạt, Operations mở một cờ, đọc nguyên nhân và ghi quyết định. Fraud quản lý trạng thái cờ, Audit ghi ai đã xử lý. Hai thay đổi phải cùng thành công để hồ sơ hậu kiểm luôn có dấu vết. Việc phê duyệt thay đổi hạn mức hoặc vai trò là luồng riêng của Admin, có người lập và người duyệt.
+
 ## 1. Phạm vi và Phân định Quyền Sở hữu (`Ownership`)
 
 - **Đạt (`admin`, `identity`, `customer`, `account`):** Sở hữu bảng `banking.approval_request`, điều phối luồng Maker-Checker (`API-LIM-02/03`, `API-ROL-01/02`, `API-APR-01/02`), các API tra cứu vận hành (`API-ADM-01/02`) và port `IdentityRoleCommand` (`DEC-ID-011`).

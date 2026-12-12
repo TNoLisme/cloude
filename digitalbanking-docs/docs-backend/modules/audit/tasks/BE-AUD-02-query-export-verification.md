@@ -4,7 +4,7 @@
 > **Mã tài liệu:** `BE-MOD-AUDIT-02` (`Task: BE-AUD-02`)
 > **Phiên bản:** 1.0
 > **Ngày cập nhật:** 18/11/2026
-> **Trạng thái:** Đã triển khai component tra cứu & kiểm định chuỗi băm (171 tests PASS — chờ ghép nối REST Controller & Export)
+> **Trạng thái:** Đặc tả tra cứu, xuất và kiểm định. Báo cáo 171 tests ghi nhận lượt kiểm riêng thành phần tra cứu và kiểm định chuỗi.
 > **Owner:** Thịnh · **Reviewer:** Đạt (`identity`, `admin`), Phương (`common`, `ledger`), Vũ (`transfer`)
 > **Nguồn tham chiếu:** [[digitalbanking-docs/docs-common/07. API contracts.md]] (§8.6), [[digitalbanking-docs/openapi/digital-banking-v1.yaml]], [[digitalbanking-docs/docs-common/design/01. audit-traceability.md]] (§7, §9, §13), [[digitalbanking-docs/docs-backend/modules/common/CURRENT-STATE.md]], [[digitalbanking-docs/docs-backend/modules/common/TKCT.md]], [[DECISIONS.md]] (`DEC-COM-001`, `DEC-ID-001`)
 
@@ -35,7 +35,7 @@ Module tái sử dụng các thành phần sẵn có của `common`:
 | `AuditQueryJdbcStore` & `AuditQuerySql` | `audit.adapter.out` | Hiện thực `AuditQueryPort` bằng truy vấn SQL tham số hóa, danh sách cột tường minh (không dùng `SELECT *`, truy vấn danh sách không đọc cột snapshot lớn) và thứ tự sắp xếp tất định `(occurred_at, audit_id)`. |
 | `AuditChainVerifier` | `audit.verification` | Tái chuẩn hóa `canonical_payload` qua `JcsCanonicalizer`, đối chiếu từng trường trong payload với các cột tương ứng của dòng DB, kiểm tra `hash_version`, `prev_hash` và `record_hash`. |
 | `AuditChainJdbcVerifier` | `audit.adapter.out` | Quét tuần tự bảng `banking.audit_log` theo lô keyset (`audit_id ASC`, mặc định `1.000` bản ghi/lô) tới mốc `upperAuditId` mà không làm tràn bộ nhớ đệm. |
-| `AuditExportService` & `AuditController` | `audit.application` / `audit.adapter.in` | Thực thi xuất file `CSV`/`JSONL` có giới hạn (`maxRows <= 10.000`) và mở các endpoint REST sau khi ghép nối adapter phân quyền. |
+| `AuditExportService` & `AuditController` | `audit.application` / `audit.adapter.in` | Thực thi xuất file `CSV`/`JSONL` có giới hạn (`maxRows <= 10.000`) qua các endpoint REST có kiểm tra quyền. |
 
 ---
 
@@ -77,3 +77,14 @@ Module tái sử dụng các thành phần sẵn có của `common`:
 |---|---|---|
 | `v0.1`–`v0.3` | 11–14/11/2026 | Khởi tạo đặc tả tra cứu, xuất dữ liệu và kiểm định chuỗi băm; đồng bộ với `common` và OpenAPI. |
 | `v1.0` | 18/11/2026 | Chuẩn hóa văn phong tiếng Việt, cập nhật kiến trúc `AuditQueryPort` / `AuditDetailProjection` / `AuditChainJdbcVerifier` và đồng bộ phân quyền `DEC-ID-001`. |
+
+
+## Lựa chọn kỹ thuật và phép kiểm liên quan
+
+
+| Thành phần | Quy ước áp dụng | Quyết định kỹ thuật | Bài kiểm thử bảo vệ |
+|---|---|---|---|
+| `AuditQueryPort` & `AuditRecordWriterPort` (`application.port`) | `BE-ARCH-00` §4.2 | Tách biệt hoàn toàn tầng `application` khỏi `JdbcTemplate` và câu lệnh SQL native; sử dụng các Java `record` thuần dữ liệu bất biến (`AuditRecordSummary`, `AuditRecordPage`, `AuditRecordDetail`, `AuditRecordRef`). | `AuditQueryServiceTest`, `AuditWriterIT`, `AuditBoundaryArchTest` |
+| `AuditQueryJdbcStore`, `AuditQuerySql`, `AuditChainJdbcVerifier` (`adapter.out`) | `BE-ARCH-00` §4.2, `05. Technical stack.md` §4.3, `BE-CON-39/40` | Sử dụng `JdbcTemplate` với câu lệnh SQL tham số hóa và fixed projection cho bảng append-only `audit_log` (truy xuất trực tiếp các cột `JSONB` và quét keyset theo lô 1.000 dòng mà không gây tích tụ bộ nhớ đệm cấp 1 của JPA). | `AuditQueryJdbcStoreIT`, `AuditChainVerifierTest` |
+| `AuditDetailProjection` (`application`) | `design/01` §5.6, `design/04` §7 | Xử lý hiện tượng PostgreSQL thêm khoảng trắng khi xuất `jsonb::text` bằng cách giới hạn văn bản thô `<= 64 KiB` trước khi parse và JSON nén `<= 32 KiB` sau khi parse, đồng thời cưỡng chế allowlist 14 loại thực thể và tối đa `4096` nút. | `AuditDetailProjectionTest`, `AuditQueryJdbcStoreIT` |
+| `AuditQueryService` (`application`) | `BE-CON-14`, `BE-CON-46`, `07` §8.6 | Trải phẳng (`flatten`) các trường của `AuditSummary` lên cấp gốc của `AuditDetailView` (đánh dấu `@JsonIgnore` trên accessor phụ `summary()`) để khớp tuyệt đối với định nghĩa `allOf: AuditSummary` trong OpenAPI. | `AuditQueryServiceTest` |
