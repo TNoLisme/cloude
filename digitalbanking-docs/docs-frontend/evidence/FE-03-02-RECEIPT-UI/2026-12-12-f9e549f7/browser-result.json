@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-12T05:33:05.818Z",
+  "mode": "MSW synthetic, no real backend",
+  "results": [
+    {
+      "width": 1440,
+      "status": "PASS",
+      "checks": [
+        "review exact amount and verified recipient",
+        "success no status row",
+        "completion time label",
+        "return icon and reset",
+        "no horizontal overflow/pageerror"
+      ]
+    },
+    {
+      "width": 768,
+      "status": "PASS",
+      "checks": [
+        "review exact amount and verified recipient",
+        "success no status row",
+        "completion time label",
+        "return icon and reset",
+        "no horizontal overflow/pageerror"
+      ]
+    },
+    {
+      "width": 360,
+      "status": "PASS",
+      "checks": [
+        "review exact amount and verified recipient",
+        "success no status row",
+        "completion time label",
+        "return icon and reset",
+        "no horizontal overflow/pageerror"
+      ]
+    }
+  ]
+}

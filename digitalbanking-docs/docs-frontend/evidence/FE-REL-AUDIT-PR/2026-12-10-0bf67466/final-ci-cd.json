@@ -1,0 +1,225 @@
+{
+  "mergeSha": "1f117d62d9c927b6289716da34a8d186ef4e8c93",
+  "runs": {
+    "workflow_runs": [
+      {
+        "id": 48508202821,
+        "name": "CD",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 4,
+        "jobs_url": "https://api.github.com/repos/TNoLisme/cloude/actions/runs/48508202821/jobs",
+        "logs_url": "https://api.github.com/repos/TNoLisme/cloude/actions/runs/48508202821/logs",
+        "workflow_id": 443593649
+      },
+      {
+        "id": 48508202834,
+        "name": "CI",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 24,
+        "jobs_url": "https://api.github.com/repos/TNoLisme/cloude/actions/runs/48508202834/jobs",
+        "logs_url": "https://api.github.com/repos/TNoLisme/cloude/actions/runs/48508202834/logs",
+        "workflow_id": 443130228
+      }
+    ]
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 149019402537,
+        "name": "changes",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48508202834,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run set -euo pipefail",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          }
+        ]
+      },
+      {
+        "id": 149019479569,
+        "name": "frontend",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48508202834,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run pnpm/action-setup@f53f5227a9e83886ab598c617f3c170fab62f0d3",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run pnpm install --frozen-lockfile",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run pnpm check",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Post Run pnpm/action-setup@f53f5227a9e83886ab598c617f3c170fab62f0d3",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 149019479735,
+        "name": "backend",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48508202834,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run backend checks",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Build backend Docker image",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ]
+      }
+    ]
+  },
+  "scopeDecision": "Chốt FE và ECR; quản trị viên sẽ deploy EC2 riêng",
+  "logSummaries": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "job_id": 149019479569,
+        "summary": [
+          "2026-12-10T08:51:13.3935358Z  Test Files  65 passed | 2 skipped (67)",
+          "2026-12-10T08:51:13.3937758Z       Tests  452 passed | 2 skipped (454)",
+          "2026-12-10T08:51:25.5448550Z ✓ built in 5.25s"
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "job_id": 149019479735,
+        "summary": [
+          "2026-12-10T09:07:16.1621513Z BUILD SUCCESSFUL in 18m 4s",
+          "2026-12-10T09:08:03.9660652Z #12 40.96 BUILD SUCCESSFUL in 40s",
+          "2026-12-10T09:08:35.2058545Z #16 30.39 BUILD SUCCESSFUL in 30s",
+          "2026-12-10T09:08:39.6313281Z #18 naming to docker.io/library/digitalbanking-backend:ci done"
+        ]
+      }
+    }
+  ]
+}

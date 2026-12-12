@@ -584,3 +584,43 @@ Kết quả FE-REL-FRONTEND-PUSH10/12: source frontend5e4074c7 đã push và xá
 ## FE-REL-AUDIT-PR — 10/12/2026
 
 Theo chỉ đạo mới trong chat, thực hiện push integration→PR audit-E2E→đợi CI/checks/review đạt→merge→theo dõi CD/AWS. Đang thực hiện; không bypass checks hoặc ghi nghiệm thu nghiệp vụ. [Phiếu](../evidence/FE-REL-AUDIT-PR/2026-12-10-0bf67466/run-01.md).
+
+FE-REL-AUDIT-PR10/12: PR #24 đã merge1f117d62 sau CI #23 xanh (FE452pass/2skip, BE check/Docker pass). CD #4 xanh ở mức workflow: FE syncS3/invalidation và ECR image publish đạt; SSH EC2 skipped do thiếu4Secrets vàEC2_DEPLOY_PATH, chưa ghi BE AWS đã deploy. Đang chờ người vận hành chọn/cấu hình, vẫn theo dõi CI sau merge #24. [Báo cáo](../evidence/FE-REL-AUDIT-PR/2026-12-10-0bf67466/release-summary.md).
+
+Chốt FE-REL-AUDIT-PR10/12 theo phản hồi user “Chốt FE và ECR; quản trị viên sẽ deploy EC2 riêng”: PR #24 merged1f117d62, CI #23 trước merge và #24 sau merge đều success; CD #4 success ở FE S3/CloudFront và ECR image sha-1f117d6. EC2 skipped, giao quản trị và không ghi đã deploy/health/migration/E2E AWS. Hoàn tất phạm vi thao tác PR/CI/CD FE-ECR đã chốt; các task nghiệp vụ và nghiệm thu giữ riêng. final-ci-cd.json/release-summary.md ghi bằng chứng cuối; biên bản sau merge còn local.
+
+## FE-DEPLOY-LOGIN-CHECK — 10/12/2026
+
+User hỏi cách đăng nhập và cung cấp https://d16vng0h5ovplr.cloudfront.net/login. Browser form username/password đúng; GET capabilities200 JSON và session401 Problem AUTH_SESSION_EXPIRED khi chưa đăng nhập. Hướng dẫn dùng account/password DB deploy, OTP theo kênh môi trường; chưa có credentials Cloud, không dùng helper QA local/OTP mẫu hoặc thử login. Không đổi code/BE/config. [Phiếu và probe](../evidence/FE-DEPLOY-LOGIN-CHECK/2026-12-10-f9e549f7/run-01.md).
+
+## FE-01-01-LOGIN-MESSAGES — 12/12/2026
+
+Task con FE-01-01: chỉnh form login dùng chung v1/v2 theo chat người dùng: chỉ hiện thông báo sai username/password, không code/mã hỗ trợ/thông báo phiên; bỏ nút kiểm tra lại phiên, giữ ghi chú đăng ký/recovery vắng mặt. Không đổi BE hoặc contract. Đang kiểm tra; UI kết quả chưa duyệt, chưa browser/API thật, task cha và GAP không tự đóng. [Phiếu chạy](../evidence/FE-01-01-LOGIN-MESSAGES/2026-12-12-f9e549f7/run-01.md).
+
+Kết quả FE-01-01-LOGIN-MESSAGES: chờ review UI; AuthFlow 22/22 và lint/typecheck/API generated/format/build đạt. AuthPreview 2/3 ở budget mặc định 20s; rerun riêng với timeout60s đạt3/3, journey22.5s nên giữ vấn đề timing. Full suite/gate chưa xanh; chưa browser/API thật hoặc commit/push/merge. Phiếu và logs ở liên kết task phía trên.
+
+## FE-REL-AUDIT-TO-MAIN — 12/12/2026
+
+Theo chat người dùng, đưa audit-E2E sang main qua PR và kiểm tra trước merge. Remote main bea52f66 / audit1f117d62, phân kỳ14/53 commit. Giữ lịch sử main, không đưa chỉnh login dirty local vào PR này. Đang chuẩn bị; chưa merge/nghiệm thu UI/E2E. [Phiếu](../evidence/FE-REL-AUDIT-TO-MAIN/2026-12-12-f9e549f7/run-01.md).
+
+FE-REL-AUDIT-TO-MAIN12/12: hoàn tất đồng bộ code nhánh qua PR #26, merge9c52b055 sau CI #26 success (changes/FE/BE/Docker đạt). Chỉ conflict tracker, giữ bằng chứng hai phía. Audit1f117d62 là ancestor của main, FE/BE source không diff; main giữ lịch sử riêng. PR #25 đã đóng vì được thay bằng #26. CI #27/CD #18 sau merge đang chạy khi ghi; chưa kết luận deploy/E2E. Chỉnh login local12/12 chưa nằm trong audit/main. [Kết quả và lệnh xác minh](../evidence/FE-REL-AUDIT-TO-MAIN/2026-12-12-f9e549f7/run-01.md).
+
+### FE-05-01 — Chẩn đoán hạn mức hosted 12/12/2026
+
+Theo yêu cầu chỉ giải thích, không sửa code: ảnh demo_customer_1 hiện hai effective fields chưa có thông tin, phù hợp với thiếu cấu hình hạn mức đang hiệu lực. Đã đối chiếu FE/BE/contract/default provisioning; chưa có response/DB hosted để kết luận chưa backfill hay cấu hình không còn hiệu lực. Không sửa ứng dụng/dữ liệu, không đóng task cha hoặc nghiệm thu integration. [Phiếu chẩn đoán](../evidence/FE-05-01-DIAGNOSIS/2026-12-12-f9e549f/run-01.md).
+
+### FE-04-01-COMPLETED-HISTORY — 12/12/2026
+
+Theo chat người dùng: lịch sử customer chỉ hiện thành công COMPLETED, không hiện FAILED/PENDING. Đã cố định status trong HistoryView v1/preview và URL điều hướng, lọc API trước phân trang; giữ detail/staff/API schema. Đang kiểm tra component và gates; chưa duyệt UI/browser/API hosted, không đóng FE-04-01 hoặc mốc tích hợp/merge. [Phiếu chạy](../evidence/FE-04-01-COMPLETED-HISTORY/2026-12-12-f9e549f7/run-01.md).
+
+Kết quả FE-04-01-COMPLETED-HISTORY: lint/typecheck/API generated/format/build và diff-check đạt; tests liên quan khi chạy tách đạt adapter3/3, preview12/12, dashboard10/10. Lượt chung ban đầu19pass/6fail (timeout/receipt M5), rerun từng nhóm với maxWorkers1/testTimeout60s đạt; chưa coi full suite/default20s gate xanh. Chờ review UI/browser/API hosted; chưa deploy. Chi tiết lệnh/kết quả trong phiếu trên.
+
+### FE-02-01-PROFILE-PHONE — 12/12/2026
+
+Yêu cầu hiện số điện thoại đầy đủ trong hồ sơ customer. Điều tra source xong: BE trả phoneMasked, contract self hiện vẫn mask và DTO dùng chung staff. Phần code bị chặn chờ chốt đề xuất field phone nullable chỉ cho GET /customers/me, staff tiếp tục masked; không tự nới permission/schema. Chưa sửa ứng dụng, chưa API/browser/tests mới. [Phiếu và phương án](../evidence/FE-02-01-PROFILE-PHONE/2026-12-12-f9e549f7/run-01.md).
+
+## FE-03-02-RECEIPT-UI — 12/12/2026
+
+Theo chat người dùng12/12: màn thành công bỏ dòng Trạng thái, đổi nhãn completedAt thành “Thời gian hoàn thành giao dịch” (thiếu completedAt vẫn ghi Thời điểm tạo), đổi nút về form thành “Thực hiện giao dịch khác” với icon quay lại và box riêng. Review và receipt dùng TransferSummary.module.css: số tiền lớn trên nền nhẹ, nhãn trên/giá trị đậm bên dưới, phân cách từng trường, xuống dòng cho dữ liệu dài và mobile. Receipt chỉ dùng field server/reference/status khớp; số tài khoản vẫn masked, không dựng dữ liệu từ form. Review giữ recipient đã xác minh, nội dung và mục đích; nút xác nhận/sửa, OTP/retry/guard giữ nguyên. Chờ review UI, không thay nghiệm thu task cha/API thật. [Phiếu chạy](../evidence/FE-03-02-RECEIPT-UI/2026-12-12-f9e549f7/run-01.md).
+
+Kết quả FE-03-02-RECEIPT-UI12/12: Chờ review UI/mock; lint/typecheck/build/format/diff đạt; component19/19 và Chrome MSW review→success→reset1440/768/360 đạt. [Phiếu và ảnh](../evidence/FE-03-02-RECEIPT-UI/2026-12-12-f9e549f7/run-01.md). Không đóng FE-03-01/02 hoặc nghiệm thu API thật.

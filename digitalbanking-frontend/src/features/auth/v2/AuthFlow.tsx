@@ -94,6 +94,11 @@ export function V2AuthFlow({
   }, [bootstrap, cancelBoot]);
   useEffect(() => {
     if (
+      previousPhase.current !== "authenticated" &&
+      state.phase === "authenticated"
+    )
+      setNotice("");
+    if (
       previousPhase.current === "authenticated" &&
       state.phase === "anonymous" &&
       !logoutLock.current
@@ -243,7 +248,7 @@ export function V2AuthFlow({
   }
   const content = (
     <>
-      {notice && (
+      {notice && (state.auth || state.challenge) && (
         <Alert
           className="flow-alert"
           role="status"
@@ -258,21 +263,10 @@ export function V2AuthFlow({
         renderAuthenticated(state.auth, logout, ending)
       ) : state.challenge ? (
         <V2ChallengeForm session={session} response={state.challenge} />
+      ) : renderLogin ? (
+        renderLogin(session)
       ) : (
-        <>
-          {renderLogin ? (
-            renderLogin(session)
-          ) : (
-            <V2LoginForm session={session} />
-          )}
-          <Button
-            className="spaced"
-            type="link"
-            onClick={() => void bootstrap()}
-          >
-            Kiểm tra lại phiên
-          </Button>
-        </>
+        <V2LoginForm session={session} />
       )}
     </>
   );

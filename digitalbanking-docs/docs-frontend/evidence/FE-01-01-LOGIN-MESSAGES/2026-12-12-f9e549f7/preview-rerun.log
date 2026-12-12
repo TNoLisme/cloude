@@ -1,0 +1,13 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/mocks/AuthPreview.test.tsx (3 tests) 33034ms
+   ✓ mounts the actual preview host, clears old cache, restores its fixture on remount and clears it on logout  22485ms
+   ✓ runs MFA through the actual preview host and exposes only an explicit synthetic OTP helper  7878ms
+   ✓ keeps a staff fixture in the session summary without opening customer screens  2654ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:08:29
+   Duration  58.89s (transform 1.54s, setup 0ms, collect 23.67s, tests 33.03s, environment 1.40s, prepare 248ms)
+

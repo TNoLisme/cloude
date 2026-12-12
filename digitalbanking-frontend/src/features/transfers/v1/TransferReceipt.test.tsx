@@ -53,7 +53,7 @@ function show(status: "COMPLETED" | "FAILED", initial?: TransferStatus) {
 }
 function expectFields() {
   expect(screen.getByText(reference)).toBeTruthy();
-  expect(screen.getByText("99.999.999.999.999.999,99 ₫ (VND)")).toBeTruthy();
+  expect(screen.getByText("99.999.999.999.999.999,99 ₫")).toBeTruthy();
   expect(screen.getByText("**** **** 0011")).toBeTruthy();
   expect(screen.getByText("**** **** 0022")).toBeTruthy();
   expect(screen.getByText(date(receipt.createdAt))).toBeTruthy();
@@ -65,7 +65,7 @@ it("renders success/replay fields and exact Money without another request", () =
   server.use(http.get(`${base}/transfers/${reference}`, get));
   show("COMPLETED", receipt);
   expectFields();
-  expect(screen.getByText("Hoàn tất")).toBeTruthy();
+  expect(screen.queryByText("Trạng thái")).toBeNull();
   expect(get).not.toHaveBeenCalled();
 });
 it("reads failed receipt once by reference when terminal Problem omitted its fields", async () => {

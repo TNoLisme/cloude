@@ -62,3 +62,7 @@ Khi terminal receipt được gắn trong transfer, focus heading kết quả; u
 ## FE-FND-03-UI-REFRESH — 05/12/2026
 
 TransferReceipt có icon terminal theo status và Money lớn nếu server receipt khớp reference/status; các fields nguồn/đích masked/time từ server như cũ. FAILED chỉ reference vẫn GET một lần qua query như trước. Unknown của M5 có icon cảnh báo/thông tin khác thành công, giữ retry/check guards; không dựng tên người nhận/nội dung không có trong DTO. Source, ranh giới và đối chiếu tại [[digitalbanking-docs/docs-frontend/management/25-banking-ui-refresh.md]]; kết quả thật tại [[digitalbanking-docs/docs-frontend/evidence/FE-FND-03-UI-REFRESH/2026-12-05-c1092cc/run-01.md]]. UI cuối/browser/API acceptance và task cha chưa nghiệm thu.
+
+## FE-03-02-RECEIPT-UI — 12/12/2026
+
+Theo chat người dùng12/12: màn thành công bỏ dòng Trạng thái, đổi nhãn completedAt thành “Thời gian hoàn thành giao dịch” (thiếu completedAt vẫn ghi Thời điểm tạo), đổi nút về form thành “Thực hiện giao dịch khác” với icon quay lại và box riêng. Review và receipt dùng TransferSummary.module.css: số tiền lớn trên nền nhẹ, nhãn trên/giá trị đậm bên dưới, phân cách từng trường, xuống dòng cho dữ liệu dài và mobile. Receipt chỉ dùng field server/reference/status khớp; số tài khoản vẫn masked, không dựng dữ liệu từ form. Review giữ recipient đã xác minh, nội dung và mục đích; nút xác nhận/sửa, OTP/retry/guard giữ nguyên. Chờ review UI, không thay nghiệm thu task cha/API thật. [Phiếu chạy](../../evidence/FE-03-02-RECEIPT-UI/2026-12-12-f9e549f7/run-01.md).

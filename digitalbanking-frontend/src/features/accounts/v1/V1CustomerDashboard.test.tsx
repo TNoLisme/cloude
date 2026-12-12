@@ -37,7 +37,9 @@ it.each([
   vi.stubEnv("VITE_ADVISORY_SCENARIOS", "true");
   const completedAt =
     scenario === "submit/receipt-completed" ? "2026-12-05T10:02:00Z" : null;
-  const timeLabel = completedAt ? "Thời điểm hoàn tất" : "Thời điểm tạo";
+  const timeLabel = completedAt
+    ? "Thời gian hoàn thành giao dịch"
+    : "Thời điểm tạo";
   localStorage.clear();
   Object.defineProperty(navigator, "locks", {
     configurable: true,
@@ -165,9 +167,11 @@ it.each([
     fireEvent.click(confirm);
     expect(await screen.findByText("Chuyển tiền thành công")).toBeTruthy();
     expect(advisory?.[1]?.signal?.aborted).toBe(true);
-    const timestamp = screen.getByText(new RegExp(timeLabel));
+    expect(screen.getByText(new RegExp(timeLabel))).toBeTruthy();
     expect(
-      timestamp.closest("tr")?.querySelector("time")?.getAttribute("datetime"),
+      document
+        .querySelector('[data-transfer-step="result"] time')
+        ?.getAttribute("datetime"),
     ).toBe(completedAt ?? account.createdAt);
     const posts = fetcher.mock.calls.filter(
       ([url]) => String(url) === "/api/v1/transfers",
@@ -250,47 +254,72 @@ function mount(path: string, fetcher: typeof fetch) {
   };
 }
 
-it("opens approved M3 history and limits screens through v1 reads", async () => {
-  const fetcher = vi.fn<typeof fetch>().mockImplementation(async (url) => {
-    const path = String(url);
-    if (path.startsWith("/api/v1/transactions?"))
-      return Response.json({
-        items: historyItems,
-        page: {
-          number: 0,
-          size: 20,
-          totalElements: 2,
-          totalPages: 1,
-          first: true,
-          last: true,
-        },
-        asOf: "2026-11-13T03:00:00Z",
-      });
-    if (path === "/api/v1/limits") return Response.json(limitsFixture);
-    if (path === "/api/v1/accounts") return Response.json(accounts);
-    throw new Error(`Unexpected request: ${path}`);
-  });
-  const unmount = mount("/customer/history", fetcher);
-  expect(await screen.findByText("Giao dịch của tôi")).toBeTruthy();
-  expect(screen.queryByRole("combobox", { name: "Trạng thái" })).toBeNull();
-  expect(screen.queryByText(/^Cập nhật:/)).toBeNull();
-  expect(
-    screen
-      .getByRole("link", { name: "Lịch sử giao dịch" })
-      .getAttribute("aria-current"),
-  ).toBe("page");
-  expect(
-    screen
-      .getByRole("link", { name: "Bỏ qua điều hướng" })
-      .getAttribute("href"),
-  ).toBe("#customer-main");
-  fireEvent.click(screen.getByRole("link", { name: "Hạn mức" }));
-  expect(await screen.findByText("Hạn mức hiệu lực")).toBeTruthy();
-  expect(
-    fetcher.mock.calls.some(([url]) => String(url) === "/api/v1/limits"),
-  ).toBe(true);
-  unmount();
-});
+it.each(["", "?status=FAILED", "?status=PENDING"])(
+  "opens completed M3 history and limits through v1 reads: %s",
+  async (legacyStatus) => {
+    const fetcher = vi.fn<typeof fetch>().mockImplementation(async (url) => {
+      const path = String(url);
+      if (path.startsWith("/api/v1/transactions?")) {
+        const query = new URL(path, "http://fixture").searchParams;
+        const page = Number(query.get("page"));
+        return Response.json({
+          items: historyItems.filter(
+            (item) => item.status === query.get("status"),
+          ),
+          page: {
+            number: page,
+            size: 20,
+            totalElements: 21,
+            totalPages: 2,
+            first: page === 0,
+            last: page === 1,
+          },
+          asOf: "2026-11-13T03:00:00Z",
+        });
+      }
+      if (path === "/api/v1/limits") return Response.json(limitsFixture);
+      if (path === "/api/v1/accounts") return Response.json(accounts);
+      throw new Error(`Unexpected request: ${path}`);
+    });
+    const unmount = mount(`/customer/history${legacyStatus}`, fetcher);
+    expect(await screen.findByText("Giao dịch của tôi")).toBeTruthy();
+    expect(await screen.findByText("Nguyễn Thị B")).toBeTruthy();
+    expect(screen.queryByText("Trần Văn C")).toBeNull();
+    expect(
+      fetcher.mock.calls.some(([url]) =>
+        String(url).includes("status=COMPLETED"),
+      ),
+    ).toBe(true);
+    expect(screen.queryByRole("combobox", { name: "Trạng thái" })).toBeNull();
+    expect(screen.queryByText(/^Cập nhật:/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Trang sau" }));
+    expect(await screen.findByText("Trang 2/2")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Lọc" }));
+    expect(await screen.findByText("Trang 1/2")).toBeTruthy();
+    for (const [url] of fetcher.mock.calls) {
+      if (String(url).startsWith("/api/v1/transactions?"))
+        expect(
+          new URL(String(url), "http://fixture").searchParams.get("status"),
+        ).toBe("COMPLETED");
+    }
+    expect(
+      screen
+        .getByRole("link", { name: "Lịch sử giao dịch" })
+        .getAttribute("aria-current"),
+    ).toBe("page");
+    expect(
+      screen
+        .getByRole("link", { name: "Bỏ qua điều hướng" })
+        .getAttribute("href"),
+    ).toBe("#customer-main");
+    fireEvent.click(screen.getByRole("link", { name: "Hạn mức" }));
+    expect(await screen.findByText("Hạn mức hiệu lực")).toBeTruthy();
+    expect(
+      fetcher.mock.calls.some(([url]) => String(url) === "/api/v1/limits"),
+    ).toBe(true);
+    unmount();
+  },
+);
 
 it("reads masked v1 accounts, opens account overview, and reads profile", async () => {
   const fetcher = vi.fn<typeof fetch>().mockImplementation(async (url) => {
