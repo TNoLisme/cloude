@@ -65,3 +65,10 @@ Vite API chạy ở 127.0.0.1:5197, backend ở 127.0.0.1:28090 với PostgreSQL
 ## 6. Kết quả lần chạy
 
 Kết quả QA local ghi ở trên. Demo dùng tài khoản tổng hợp với PIN mặc định theo quyết định A2. PIN dùng chung dành cho demo. Giữ mốc review độc lập và xác minh triển khai Cloud mở cho đến khi có kết quả cụ thể.
+
+### Đối chiếu sau push và chạy lại
+
+- Push đầu tại `07b289078d6824f633c9c68527051cd75ab9ca5a` thành công. [GitHub CI](https://github.com/TNoLisme/cloude/actions/runs/49170887754) qua frontend, backend báo 1 lỗi và 3 ca bỏ qua trong 2.771 ca. Ca lỗi duy nhất là `AppPropertiesTest` ở profile `test` vì assertion cũ so sánh toàn bộ Security với mặc định. Đã cập nhật test để kiểm rõ cấu hình PIN tắt riêng trên profile test, bật ở local/demo mặc định và tắt được bằng biến môi trường.
+- `./gradlew test --tests '*AppPropertiesTest' --tests '*TransactionPin*' --no-daemon` chạy lại đạt 47/47, không lỗi hoặc bỏ qua. Tổng này gồm cả các kiểm thử ranh giới module do Gradle tự thêm.
+- [GitHub CD](https://github.com/TNoLisme/cloude/actions/runs/49170887778) đã sync FE lên S3, yêu cầu invalidation CloudFront và push image `sha-07b2890` lên ECR. Workflow bỏ qua SSH tới EC2 vì không nhận được `EC2_SSH_PRIVATE_KEY`. Cloud đã kiểm GET public login/capabilities HTTP 200. Xác minh runtime PIN trên EC2 còn mở.
+- Môi trường demo Local tách riêng với DB mới và bind loopback được khởi động tại `http://127.0.0.1:5197/login`. Smoke đăng nhập/MFA và GET trạng thái PIN thành công, V41 đã áp dụng, số giao dịch trước demo là 0.

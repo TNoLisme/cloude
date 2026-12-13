@@ -52,6 +52,8 @@ class AppPropertiesTest {
             assertThat(properties.security().cookie().path()).isEqualTo("/");
             assertThat(properties.security().otp()).isNotNull();
             assertThat(properties.security().stepUp()).isNotNull();
+            assertThat(properties.security().transactionPin())
+                    .isEqualTo(new AppProperties.Security.TransactionPin(true, 300, 5, 10));
             assertThat(properties.crypto().previousKeys()).isEmpty();
             assertThat(properties.transfer()).isNotNull();
             assertThat(properties.fraud()).isNotNull();
@@ -75,9 +77,14 @@ class AppPropertiesTest {
                                 .isEqualTo(defaults.security());
                         assertThat(actual.security().cookie().secure()).isTrue();
                         assertThat(actual.security().corsAllowedOrigins()).isEmpty();
+                    } else if (profile.equals("test")) {
+                        assertThat(actual.security()).usingRecursiveComparison()
+                                .ignoringFields("transactionPin.enabled")
+                                .isEqualTo(defaults.security());
                     } else {
                         assertThat(actual.security()).isEqualTo(defaults.security());
                     }
+                    assertThat(actual.security().transactionPin().enabled()).isEqualTo(!profile.equals("test"));
                     assertThat(actual.transfer()).isEqualTo(defaults.transfer());
                     assertThat(actual.fraud()).isEqualTo(defaults.fraud());
                     assertThat(actual.jobs()).isEqualTo(defaults.jobs());
@@ -98,7 +105,8 @@ class AppPropertiesTest {
                                 "APP_LOCKOUT_DURATION_MINUTES", "12",
                                 "APP_LOCKOUT_MAX_LOCKS_IN_WINDOW", "4",
                                 "APP_LOCKOUT_WINDOW_HOURS", "48",
-                                "APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE", "40"))))
+                                "APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE", "40",
+                                "APP_TRANSACTION_PIN_ENABLED", "false"))))
                 .run(context -> {
                     assertThat(context).hasNotFailed();
                     AppProperties properties = context.getBean(AppProperties.class);
@@ -108,6 +116,7 @@ class AppPropertiesTest {
                     assertThat(properties.security().lockout().maxLocksInWindow()).isEqualTo(4);
                     assertThat(properties.security().lockout().lockWindowHours()).isEqualTo(48);
                     assertThat(properties.security().rateLimit().transferPerCustomerPerMinute()).isEqualTo(40);
+                    assertThat(properties.security().transactionPin().enabled()).isFalse();
                     assertThat(context.getBean(Clock.class).getZone()).isEqualTo(ZoneOffset.UTC);
                 });
     }
