@@ -190,3 +190,11 @@ Theo chat người dùng, step-up chuyển tiền dùng kiểu OTP login: card/i
 ## Số tài khoản và điều hướng khách hàng · 13/12/2026
 
 Bộ chọn nguồn và tài khoản nhận cùng chủ có nút mắt độc lập. Che toàn bộ chữ số mặc định và khi sang bước xem lại. Giữ giá trị gửi theo accountId. Không đổi thông tin người nhận khác chủ, dữ liệu xem lại và biên lai. [Phiếu kiểm tra](../evidence/FE-02-01-ACCOUNT-VISIBILITY/2026-12-13-31798035/run-01.md).
+
+## FE-03-01-TRANSACTION-PIN — 14/12/2026
+
+Theo DEC-TX-PIN-20261214 và OpenAPI 1.10.0, sau khi người dùng bấm **Xác nhận chuyển tiền**, M5 đọc trạng thái PIN của phiên CUSTOMER. Nếu chưa thiết lập, yêu cầu mật khẩu đăng nhập và PIN mới 6 chữ số rồi mới xác thực PIN cho giao dịch. Khi đã thiết lập, hiển thị tóm tắt giao dịch, số lần thử và thời gian khóa do server trả. Khi server tắt tính năng, form xác nhận chuyển tiền theo hành vi cũ.
+
+Xác thực PIN thành công cấp proof 5 phút. Chỉ giữ proof và khóa idempotency trong bộ nhớ của yêu cầu. OTP 428 và retry tiếp tục dùng cùng payload, key và proof còn hạn. Nếu proof hết hạn và còn trong cửa sổ retry, yêu cầu xác thực lại trên cùng intent. BE kiểm proof trước T0. Ngưỡng Step-up vẫn từ 10 triệu đồng/lệnh hoặc tổng dự kiến ngày trên 20 triệu đồng, tùy điều kiện hạn mức hiện hành.
+
+Kịch bản: chuyển nhỏ PIN → kết quả, giao dịch đủ hạn mức PIN → OTP → kết quả, nhập sai đến lúc khóa, thiết lập bằng mật khẩu và đổi PIN tại Bảo mật. Xem [phiếu chạy](../evidence/FE-03-01-TRANSACTION-PIN/2026-12-14-16884b60/run-01.md).

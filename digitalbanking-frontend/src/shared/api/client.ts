@@ -18,6 +18,7 @@ export type Problem = Pick<
   | "transferStatus"
   | "failureCode"
   | "lockedUntil"
+  | "remainingAttempts"
 > & {
   code: string;
 };
@@ -127,6 +128,7 @@ type Options = {
   csrfToken?: string;
   idempotencyKey?: string;
   stepUpChallengeId?: string;
+  transactionPinToken?: string;
   advisoryCapability?:
     | "scenarios-v1"
     | "scenarios-v2"
@@ -210,6 +212,14 @@ export function createApiClient(config: {
     if (method !== "GET" && token) headers.set("X-CSRF-Token", token);
     if (options.idempotencyKey !== undefined)
       headers.set("Idempotency-Key", options.idempotencyKey);
+    if (options.transactionPinToken !== undefined) {
+      if (
+        method !== "POST" ||
+        !/^[A-Za-z0-9._:-]{16,255}$/.test(options.transactionPinToken)
+      )
+        throw new ApiError("INVALID_REQUEST", emptyMeta());
+      headers.set("X-Transaction-Pin-Token", options.transactionPinToken);
+    }
     if (options.stepUpChallengeId !== undefined) {
       if (
         method !== "POST" ||

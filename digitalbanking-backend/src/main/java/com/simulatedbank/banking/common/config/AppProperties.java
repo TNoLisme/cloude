@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Max;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.ConstructorBinding;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.validation.annotation.Validated;
 
@@ -51,8 +52,26 @@ public record AppProperties(
             @DefaultValue Otp otp,
             @DefaultValue @Valid RateLimit rateLimit,
             @DefaultValue @Valid Http http,
-            @DefaultValue StepUp stepUp
+            @DefaultValue StepUp stepUp,
+            @DefaultValue @Valid TransactionPin transactionPin
     ) {
+        @ConstructorBinding
+        public Security {}
+
+        public Security(Cookie cookie, List<String> corsAllowedOrigins, Session session, Lockout lockout,
+                Otp otp, RateLimit rateLimit, Http http, StepUp stepUp) {
+            this(cookie, corsAllowedOrigins, session, lockout, otp, rateLimit, http, stepUp,
+                    new TransactionPin(false, 300, 5, 10));
+        }
+
+        public record TransactionPin(
+                @DefaultValue("true") boolean enabled,
+                @DefaultValue("300") @Positive int proofTtlSeconds,
+                @DefaultValue("5") @Positive @Max(32767) int maxFailedAttempts,
+                @DefaultValue("10") @Positive int lockDurationMinutes
+        ) {
+        }
+
         public record Cookie(
                 @DefaultValue("DB_SESSION") String name,
                 @DefaultValue("false") boolean secure,

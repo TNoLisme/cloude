@@ -6,9 +6,9 @@
 
 > **Phiên bản lịch sử:** 1.4.0 — baseline ứng dụng BE audit trên /api/v1
 
-> **Phiên bản hiện hành:** 1.10.0 — self phone/accountNumber theo DEC-SELF-FULL-NUMBERS-20261212; giữ capability additive `scenarios-v4` (Provider-led two-tier warning với rule làm input & fallback) trên nền `scenarios-v3` (1.8.0) và contract audit 1.5.0; không thay nghiệm thu MVP
+> **Phiên bản hiện hành:** 1.10.0 — bổ sung PIN giao dịch v1 theo DEC-TX-PIN-20261214, gồm API-AUTH-09–11 và proof header trên POST transfers. Gồm các trường self phone/accountNumber theo DEC-SELF-FULL-NUMBERS-20261212 và giữ capability additive `scenarios-v4` (Provider-led two-tier warning với rule làm input & fallback) trên nền `scenarios-v3` (1.8.0) và contract audit 1.5.0; không thay nghiệm thu MVP
 > **Trạng thái:** Baseline backend bàn giao QA theo DEC-INT-020. Điều kiện cấu hình của từng phương thức Auth ghi bên dưới.
-> **Cập nhật:** 07/12/2026
+> **Cập nhật:** 14/12/2026
 
 ## 1. Mục đích
 

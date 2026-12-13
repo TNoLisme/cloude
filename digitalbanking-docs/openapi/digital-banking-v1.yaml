@@ -399,6 +399,96 @@ paths:
         '503':
           $ref: '#/components/responses/ServiceUnavailable'
 
+  /auth/transaction-pin:
+    get:
+      tags: [Auth]
+      summary: Đọc trạng thái mã PIN giao dịch của khách hàng
+      operationId: getTransactionPinStatus
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Trạng thái mã PIN. Cache-Control no-store.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionPinStatusResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+    post:
+      tags: [Auth]
+      summary: Thiết lập hoặc đổi mã PIN giao dịch
+      operationId: upsertTransactionPin
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionPinUpsertRequest'
+      responses:
+        '200':
+          description: PIN đã lưu và proof cũ đã bị thu hồi. Cache-Control no-store.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionPinStatusResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '423':
+          $ref: '#/components/responses/Locked'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /auth/transaction-pin/verify:
+    post:
+      tags: [Auth]
+      summary: Xác thực mã PIN cho một yêu cầu chuyển tiền
+      operationId: verifyTransactionPin
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionPinVerifyRequest'
+      responses:
+        '200':
+          description: Proof cho đúng user và binding. Cache-Control no-store.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionPinVerifyResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '423':
+          $ref: '#/components/responses/Locked'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /auth/logout:
     post:
       tags: [Auth]
@@ -873,8 +963,11 @@ paths:
         428 sau gateway ACK và SENT được lưu cho generation hiện tại; lỗi
         dispatch hoặc quota store không sẵn sàng trả 503. Với key mới, Customer
         INACTIVE nhận 403 trước khi resolve đích hoặc phát OTP.
+        Khi PIN giao dịch được bật, proof hợp lệ là điều kiện trước T0.
+        Dùng lại proof trong TTL cho cùng intent sau 428 hoặc khi retry.
       operationId: createTransfer
       parameters:
+        - $ref: '#/components/parameters/TransactionPinToken'
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/IdempotencyKey'
         - $ref: '#/components/parameters/CsrfToken'
@@ -2642,6 +2735,14 @@ components:
       schema:
         type: string
         pattern: '^[A-Za-z0-9._:-]{1,64}$'
+    TransactionPinToken:
+      name: X-Transaction-Pin-Token
+      in: header
+      required: false
+      description: Proof bắt buộc khi server bật PIN giao dịch. Không lưu hoặc log giá trị header.
+      schema:
+        type: string
+        pattern: '^[A-Za-z0-9._:-]{16,255}$'
     IdempotencyKey:
       name: Idempotency-Key
       in: header
@@ -3634,6 +3735,9 @@ components:
           $ref: '#/components/schemas/TransferFailureCode'
         lockedUntil:
           $ref: '#/components/schemas/Instant'
+        remainingAttempts:
+          type: integer
+          minimum: 0
     ValidationErrorItem:
       type: object
       required: [field, code, message]
@@ -4155,6 +4259,75 @@ components:
       enum: [UNKNOWN, FAMILY_SUPPORT, RENT, INVOICE, DEPOSIT, SALARY, GIFT, TRANSFER_OWN, OTHER]
       default: UNKNOWN
       description: Mục đích người gửi tự khai, backend xác minh cùng chủ độc lập.
+    TransactionPinStatusResponse:
+      type: object
+      required: [enabled, configured, locked, lockedUntil, remainingAttempts, maxAttempts]
+      properties:
+        enabled:
+          type: boolean
+        configured:
+          type: boolean
+        locked:
+          type: boolean
+        lockedUntil:
+          type: [string, 'null']
+          format: date-time
+        remainingAttempts:
+          type: integer
+          minimum: 0
+        maxAttempts:
+          type: integer
+          minimum: 1
+    TransactionPinUpsertRequest:
+      type: object
+      additionalProperties: false
+      required: [newPin]
+      oneOf:
+        - required: [currentPin]
+        - required: [currentPassword]
+      properties:
+        newPin:
+          type: string
+          pattern: '^[0-9]{6}$'
+          writeOnly: true
+        currentPin:
+          type: string
+          pattern: '^[0-9]{6}$'
+          writeOnly: true
+        currentPassword:
+          type: string
+          minLength: 1
+          maxLength: 128
+          writeOnly: true
+    TransactionPinVerifyRequest:
+      type: object
+      additionalProperties: false
+      required: [pin, idempotencyKey, sourceAccountId, destination, amount, currency]
+      properties:
+        pin:
+          type: string
+          pattern: '^[0-9]{6}$'
+          writeOnly: true
+        idempotencyKey:
+          type: string
+          pattern: '^[A-Za-z0-9._:~-]{1,255}$'
+        sourceAccountId:
+          $ref: '#/components/schemas/ID'
+        destination:
+          $ref: '#/components/schemas/Destination'
+        amount:
+          $ref: '#/components/schemas/Money'
+        currency:
+          $ref: '#/components/schemas/Currency'
+    TransactionPinVerifyResponse:
+      type: object
+      required: [pinToken, expiresAt]
+      properties:
+        pinToken:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{43}$'
+        expiresAt:
+          $ref: '#/components/schemas/Instant'
     TransferCreateRequest:
       type: object
       additionalProperties: false

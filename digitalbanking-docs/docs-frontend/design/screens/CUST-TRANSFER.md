@@ -204,3 +204,9 @@ Control quay lại trong source/preview của màn kế thừa BackButton/BackLi
 ## Số tài khoản và điều hướng khách hàng · 13/12/2026
 
 Che số tài khoản nguồn và số tài khoản nhận cùng chủ trong cả danh sách lẫn mục đã chọn. Mỗi bộ chọn có nút mắt riêng. Nhãn TK theo thứ tự danh sách nguồn giúp phân biệt các tài khoản. Giữ cách hiển thị thông tin người nhận khác chủ và các bước xác nhận. [Phiếu kiểm tra](../../evidence/FE-02-01-ACCOUNT-VISIBILITY/2026-12-13-31798035/run-01.md).
+
+## Xác thực PIN giao dịch v1 — 14/12/2026
+
+- Từ thẻ **Xem lại giao dịch**, nút **Xác nhận chuyển tiền** mới đọc trạng thái PIN. Khi cần thiết lập, panel thu mật khẩu đăng nhập, PIN mới và xác nhận PIN.
+- Panel **Xác thực mã PIN giao dịch** hiển thị người nhận, số tiền, trường nhập che với bàn phím số, số lần thử hoặc thời điểm hết khóa. **Quay lại** xóa PIN và trở về review. Sau xác thực PIN, luồng nhận kết quả hoặc tiếp tục OTP theo phản hồi 428.
+- Khi proof hết hạn trong cửa sổ retry, màn đối chiếu cho phép xác thực lại PIN cho đúng yêu cầu đang giữ. Focus chuyển tới tiêu đề panel khi đổi bước.

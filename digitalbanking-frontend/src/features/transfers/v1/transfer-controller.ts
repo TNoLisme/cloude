@@ -15,6 +15,7 @@ import {
   type TransferStatus,
 } from "./transfer-status-api";
 import { type TransferRecoveryGate } from "./transfer-recovery";
+import { verifyTransactionPin } from "../../auth/v1/transaction-pin-api";
 
 type Phase =
   | "idle"
@@ -37,6 +38,7 @@ export type TransferState = {
   receipt?: TransferStatus;
   meta?: ResponseMeta;
   bodyCorrelationId?: string;
+  pinRefreshRequired?: boolean;
 };
 export type RetryPolicy = { maxManual: number; withinMs: number };
 type Attempt = {
@@ -49,6 +51,7 @@ const definitePreT1 = new Set([
   "REQUEST_TOO_LARGE",
   "UNSUPPORTED_MEDIA_TYPE",
   "AUTH_FORBIDDEN",
+  "STEP_UP_CHALLENGE_MISMATCH",
   "ACCOUNT_NOT_FOUND",
   "ACCOUNT_INACTIVE",
   "INSUFFICIENT_BALANCE",
@@ -82,6 +85,7 @@ export function createTransferController(config: {
     | {
         body: TransferInput;
         key: string;
+        transactionPinToken?: string;
         started: number;
         manual: number;
         uncertain: boolean;
@@ -183,6 +187,20 @@ export function createTransferController(config: {
     if (disposed || !intent) return;
     if (error instanceof ApiError) {
       cooldown(error);
+      if (
+        intent.transactionPinToken &&
+        error.code === "AUTH_CHALLENGE_EXPIRED" &&
+        error.meta.status === 410
+      ) {
+        emit({
+          phase: "unknown",
+          pinRefreshRequired: true,
+          message:
+            "Hiệu lực xác thực PIN đã hết. Xác thực lại để gửi cùng yêu cầu.",
+          reference: intent.reference,
+        });
+        return;
+      }
       const reference = error.problem?.reference;
       if (typeof reference === "string" && isTransferReference(reference))
         bind(reference);
@@ -250,7 +268,12 @@ export function createTransferController(config: {
     busy = true;
     emit({ phase: "submitting", reference: intent.reference });
     try {
-      const outcome = await api.create(intent.body, intent.key, request.signal);
+      const outcome = await api.create(
+        intent.body,
+        intent.key,
+        request.signal,
+        intent.transactionPinToken,
+      );
       if (disposed || started !== generation) return;
       if (outcome.kind === "completed")
         knownOutcome(outcome.receipt, outcome.meta);
@@ -312,7 +335,10 @@ export function createTransferController(config: {
     canVerify,
     canResend,
     isBusy: () => busy,
-    start(input: TransferInput) {
+    start(
+      input: TransferInput,
+      options?: { idempotencyKey?: string; transactionPinToken?: string },
+    ) {
       if (disposed || state.phase !== "idle" || intent) return;
       const parsed = transferInputSchema.parse({
         ...input,
@@ -324,7 +350,10 @@ export function createTransferController(config: {
       });
       intent = {
         body,
-        key: (config.key ?? crypto.randomUUID.bind(crypto))(),
+        key:
+          options?.idempotencyKey ??
+          (config.key ?? crypto.randomUUID.bind(crypto))(),
+        transactionPinToken: options?.transactionPinToken,
         started: now(),
         manual: 0,
         uncertain: false,
@@ -358,8 +387,38 @@ export function createTransferController(config: {
           });
         });
     },
-    async retry() {
+    async retry(pin?: string) {
       if (!canRetry() || !intent) return;
+      if (state.pinRefreshRequired) {
+        if (!pin) return;
+        const started = generation;
+        const request = signal();
+        busy = true;
+        emit({ ...state });
+        try {
+          const proof = await verifyTransactionPin(
+            config.client,
+            config.csrf(),
+            pin,
+            intent.body,
+            intent.key,
+            request.signal,
+          );
+          if (disposed || started !== generation || !intent) return;
+          intent.transactionPinToken = proof.pinToken;
+        } finally {
+          done(request);
+          busy = false;
+          if (started === generation) emit({ ...state });
+        }
+      }
+      if (!canRetry() || !intent) return;
+      intent.manual++;
+      await send();
+    },
+    async retryAfterPinDisabled() {
+      if (!canRetry() || !intent || !state.pinRefreshRequired) return;
+      intent.transactionPinToken = undefined;
       intent.manual++;
       await send();
     },

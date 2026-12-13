@@ -83,6 +83,7 @@ export function createTransferApi(client: ApiClient, csrf: () => string) {
       payload: TransferInput,
       key: string,
       signal: AbortSignal,
+      transactionPinToken?: string,
     ): Promise<TransferOutcome> {
       const input = transferInputSchema.parse(payload);
       try {
@@ -90,6 +91,7 @@ export function createTransferApi(client: ApiClient, csrf: () => string) {
           method: "POST",
           body: input,
           idempotencyKey: key,
+          transactionPinToken,
           csrfToken: csrf(),
           signal,
         });

@@ -141,6 +141,8 @@ app:
       transfer-per-customer-per-minute: ${APP_TRANSFER_RATE_LIMIT_PER_CUSTOMER_PER_MINUTE:30}
       audit-export-per-user-per-hour: ${APP_AUDIT_EXPORT_PER_USER_PER_HOUR:5}
       read-per-user-per-minute: ${APP_GLOBAL_API_PER_SUBJECT_PER_MINUTE:120}
+    transaction-pin:
+      enabled: ${APP_TRANSACTION_PIN_ENABLED:true}
     step-up:
       single-amount-vnd: 10000000
       daily-amount-vnd: 20000000

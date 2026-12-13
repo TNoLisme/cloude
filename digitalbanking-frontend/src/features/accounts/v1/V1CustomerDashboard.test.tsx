@@ -79,6 +79,15 @@ it.each([
             { once: true },
           );
         });
+      if (path === "/api/v1/auth/transaction-pin")
+        return Response.json({
+          enabled: false,
+          configured: false,
+          locked: false,
+          lockedUntil: null,
+          remainingAttempts: 5,
+          maxAttempts: 5,
+        });
       if (path === "/api/v1/transfers")
         return Response.json(
           {
@@ -172,6 +181,11 @@ it.each([
     fireEvent.click(confirm);
     fireEvent.click(confirm);
     expect(await screen.findByText("Chuyển tiền thành công")).toBeTruthy();
+    expect(
+      fetcher.mock.calls.filter(
+        ([url]) => url === "/api/v1/auth/transaction-pin",
+      ),
+    ).toHaveLength(1);
     expect(advisory?.[1]?.signal?.aborted).toBe(true);
     expect(screen.getByText(new RegExp(timeLabel))).toBeTruthy();
     expect(

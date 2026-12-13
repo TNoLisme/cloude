@@ -9,6 +9,7 @@ services:
       postgres:
         condition: service_healthy
     environment:
+      APP_TRANSACTION_PIN_ENABLED: ${APP_TRANSACTION_PIN_ENABLED:-true}
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-local}
       SERVER_PORT: 8080
       APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Ho_Chi_Minh}

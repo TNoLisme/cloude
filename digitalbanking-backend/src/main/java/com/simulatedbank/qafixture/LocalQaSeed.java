@@ -76,6 +76,7 @@ public class LocalQaSeed {
                     seedAdvisoryRecipients(jdbc, encryption, hmac, receiver);
                 }
                 if (historyFixture) seedHistory(jdbc, audit, clock, environment);
+                seedTransactionPins(jdbc, passwords);
                 return;
             }
             if (!existing.isEmpty()) throw new IllegalStateException("QA fixtures require a fresh or previously seeded QA database");
@@ -94,7 +95,27 @@ public class LocalQaSeed {
                 seedHistoryCustomers(jdbc, passwords, encryption, hmac, password);
                 seedHistory(jdbc, audit, clock, environment);
             }
+            seedTransactionPins(jdbc, passwords);
         });
+    }
+
+    private static void seedTransactionPins(JdbcTemplate jdbc, PasswordHasher passwords) {
+        var unconfigured = jdbc.queryForList("""
+                SELECT u.user_id FROM banking.app_user u
+                WHERE u.user_type = 'CUSTOMER' AND NOT EXISTS (
+                    SELECT 1 FROM banking.user_transaction_pin p WHERE p.user_id = u.user_id)
+                """, Long.class);
+        char[] pin = "123456".toCharArray();
+        try {
+            for (long userId : unconfigured) {
+                jdbc.update("""
+                        INSERT INTO banking.user_transaction_pin (user_id, pin_hash) VALUES (?, ?)
+                        ON CONFLICT (user_id) DO NOTHING
+                        """, userId, passwords.hash(pin));
+            }
+        } finally {
+            Arrays.fill(pin, '\0');
+        }
     }
 
     private static void seedForwardCustomer(JdbcTemplate jdbc, PasswordHasher passwords, PiiCryptoService encryption,

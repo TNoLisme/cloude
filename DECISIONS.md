@@ -1,5 +1,14 @@
 # Quyết định dự án
 
+## DEC-TX-PIN-20261214
+
+Nguồn quyết định: yêu cầu đính kèm và chat người điều hành ngày 14/12/2026.
+
+- A1. Mọi yêu cầu tạo chuyển tiền phải có xác thực PIN giao dịch sáu chữ số khi tính năng bật. Sau PIN, giao dịch từ 10.000.000 VND/lệnh hoặc tổng dự kiến ngày trên 20.000.000 VND tiếp tục qua Step-up hiện hành.
+- A2. V41 seed PIN demo `123456` bằng Argon2id cho CUSTOMER đang có. LocalQaSeed bổ sung idempotent cho fixture mới. Khách hàng chưa có PIN thiết lập bằng mật khẩu đăng nhập tại Bảo mật hoặc ngay trong chuyển tiền. Khi đổi PIN có thể dùng PIN hiện tại hoặc mật khẩu đăng nhập.
+- A3. Hỗ trợ Local và Cloud/EC2, bật mặc định qua `APP_TRANSACTION_PIN_ENABLED` và tắt mặc định ở profile test. Giữ T0/T1/T2, core transfer, OTP, ledger, limits, advisory, Admin và migration V1–V40.
+- Người điều hành ngày 14/12/2026 ủy quyền chạy kiểm tra, commit và push trực tiếp `origin/main` cho mốc này. Sign-off độc lập BA/BE/Security và nghiệm thu browser theo FE-TEST-03 còn mở tới khi có bằng chứng tương ứng.
+
 ## Hợp nhất audit-E2E ngày 08/12/2026
 
 **Bối cảnh lịch sử trước stash pop:** User yêu cầu “thực hiện merge đi”, sau đó xác nhận giữ stash AI, xử lý merge hiện tại để user commit trước rồi mới pop stash. Lượt đó không apply/pop/drop stash, không tự commit/push. Audit V1–V33 giữ nguyên; migration advisory baseline chuyển V34–V38 để tránh trùng version. Sau stash pop, binding AI chuyển V32→V39; tích hợp và test revision mới được theo dõi riêng. DB advisory cũ không áp chuỗi mới trực tiếp; kiểm bằng DB test cô lập. Mapping và giới hạn tại [hồ sơ merge](digitalbanking-docs/docs-backend/modules/fraud/archive/advisory-audit-merge-2026-12-08.md). Những mốc migration trong evidence lịch sử không bị viết lại thành kết quả mới.

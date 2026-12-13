@@ -5,6 +5,7 @@ import com.simulatedbank.banking.common.context.RequestContext;
 import com.simulatedbank.banking.common.context.RequestContextHolder;
 import com.simulatedbank.banking.common.error.BankingBusinessException;
 import com.simulatedbank.banking.common.error.ErrorCode;
+import com.simulatedbank.banking.identity.api.TransactionPinPort;
 import com.simulatedbank.banking.transfer.adapter.inbound.TransferCreateInput;
 import com.simulatedbank.banking.transfer.application.FraudFlagView;
 import com.simulatedbank.banking.transfer.application.MaskedAccount;
@@ -60,8 +61,15 @@ public class TransferController {
     private final TransferCreateService createService;
     private final TransferQueryService queryService;
     private final int maxBodyBytes;
+    private final TransactionPinPort transactionPins;
 
     public TransferController(TransferCreateService createService, TransferQueryService queryService, int maxBodyBytes) {
+        this(createService, queryService, maxBodyBytes, TransactionPinPort.disabled());
+    }
+
+    public TransferController(TransferCreateService createService, TransferQueryService queryService, int maxBodyBytes,
+            TransactionPinPort transactionPins) {
+        this.transactionPins = transactionPins;
         this.createService = createService;
         this.queryService = queryService;
         this.maxBodyBytes = maxBodyBytes;
@@ -70,9 +78,14 @@ public class TransferController {
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> create(@RequestBody byte[] body,
             @RequestHeader(name = "Idempotency-Key", required = false) List<String> idempotencyKeys,
+            @RequestHeader(name = "X-Transaction-Pin-Token", required = false) String transactionPinToken,
             Principal principal) throws MethodArgumentNotValidException {
         TransferActor actor = actor(principal);
         TransferCreateInput.Validated input = parse(body, idempotencyKeys);
+        transactionPins.requireValidTransferProof(actor.userId(), new TransactionPinPort.TransferBinding(
+                input.idempotencyKey(), input.sourceAccountId(), input.destination().type().name(),
+                input.destination().value(), input.amount().value().toPlainString(), input.amount().currency()),
+                transactionPinToken);
         return mapOutcome(createService.create(actor, input));
     }
 

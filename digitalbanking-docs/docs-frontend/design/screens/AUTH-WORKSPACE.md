@@ -104,3 +104,7 @@ Host authenticated dùng Banking Essential và DeviceWorkspace. Staff giữ /sta
 ## Control quay lại — 12/12/2026
 
 Control quay lại trong source/preview của màn kế thừa BackButton/BackLink có ArrowLeftOutlined, nền xanh nhạt, min44px, hover/focus/disabled và chữ wrap theo [shared navigation](../shared/02-layouts-and-navigation.md). Giữ destination/callback/flow/permissions hiện có; không đổi API. [phiếu và ảnh](../../evidence/FE-04-01-TX-READABILITY/2026-12-12-31798035/run-01.md).
+
+## Quản lý PIN giao dịch tại Bảo mật — 14/12/2026
+
+Thẻ **Mã PIN giao dịch** trên `/security/devices` dành cho CUSTOMER. Thẻ hiển thị **Đã thiết lập**, **Chưa thiết lập** hoặc **Đang tạm khóa** kèm thời điểm. Form inline gồm bằng chứng xác thực, PIN mới và xác nhận PIN mới. Thiết lập cần mật khẩu đăng nhập. Đổi PIN cho phép chọn PIN hiện tại hoặc mật khẩu đăng nhập. Các trường bí mật được xóa khi gửi hoặc rời form.
