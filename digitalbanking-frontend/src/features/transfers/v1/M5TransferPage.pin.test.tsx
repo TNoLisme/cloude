@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { openTransferReview } from "./M5TransferPage.test-fixture";
 
 const status = {
@@ -48,6 +54,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   localStorage.clear();
   Reflect.deleteProperty(navigator, "locks");
   vi.unstubAllEnvs();
@@ -188,3 +195,83 @@ it("submits without a PIN header only when the server reports the feature disabl
   await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(2));
   expect(fetcher.mock.calls[1][0]).toBe("/api/v1/transfers");
 });
+
+it("uses the server attempt count after a lock expires without leaving the PIN screen", async () => {
+  vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "Date"] });
+  const lockedUntil = new Date(Date.now() + 2_000).toISOString();
+  const fetcher = vi.fn<typeof fetch>(async (url) =>
+    String(url).endsWith("/verify")
+      ? problem("AUTH_INVALID_CREDENTIALS", 401, { remainingAttempts: 4 })
+      : Response.json({
+          ...status,
+          locked: true,
+          lockedUntil,
+          remainingAttempts: 0,
+        }),
+  );
+  await openTransferReview(fetcher);
+  click("Xác nhận chuyển tiền");
+  const field = (await screen.findByLabelText(
+    "Mã PIN giao dịch",
+  )) as HTMLInputElement;
+  expect(field.disabled).toBe(true);
+  act(() => vi.advanceTimersByTime(2_000));
+  expect(field.disabled).toBe(false);
+  submitPin("000000");
+  await screen.findByText("Mã PIN giao dịch không đúng.");
+  expect(screen.getByText(/Số lần thử còn lại/).textContent).toBe(
+    "Số lần thử còn lại: 4.",
+  );
+});
+
+it.each(["seconds", "date"])(
+  "respects PIN Retry-After (%s) for the button and form, then allows a manual retry",
+  async (format) => {
+    vi.useFakeTimers({
+      toFake: ["setInterval", "clearInterval", "Date", "performance"],
+    });
+    vi.setSystemTime(new Date("2026-12-14T00:00:00Z"));
+    let attempts = 0;
+    const fetcher = vi.fn<typeof fetch>(async (url) => {
+      if (String(url).endsWith("/auth/transaction-pin"))
+        return Response.json(status);
+      if (!String(url).endsWith("/transaction-pin/verify"))
+        throw new Error("Unexpected route");
+      if (++attempts > 1)
+        return problem("AUTH_INVALID_CREDENTIALS", 401, {
+          remainingAttempts: 4,
+        });
+      const response = problem("RATE_LIMITED", 429);
+      response.headers.set(
+        "Retry-After",
+        format === "seconds"
+          ? "60"
+          : new Date(Date.now() + 60_000).toUTCString(),
+      );
+      return response;
+    });
+    await openTransferReview(fetcher);
+    click("Xác nhận chuyển tiền");
+    const field = (await screen.findByLabelText(
+      "Mã PIN giao dịch",
+    )) as HTMLInputElement;
+    submitPin("000001");
+    await screen.findByText("Vui lòng chờ trước khi thử lại.");
+    expect(field.disabled).toBe(true);
+    expect(field.value).toBe("");
+    const button = screen.getByRole("button", {
+      name: "Xác nhận PIN",
+    }) as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    act(() => vi.advanceTimersByTime(59_000));
+    expect(screen.getByText("Có thể thử lại sau 1 giây.")).toBeTruthy();
+    submitPin("000002");
+    expect(attempts).toBe(1);
+    act(() => vi.advanceTimersByTime(1_000));
+    expect(field.disabled).toBe(false);
+    expect(attempts).toBe(1);
+    submitPin("000003");
+    await screen.findByText("Số lần thử còn lại: 4.");
+    expect(attempts).toBe(2);
+  },
+);

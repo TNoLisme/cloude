@@ -331,6 +331,11 @@ export function createTransferController(config: {
       };
     },
     waitSeconds,
+    applyPinRateLimit(error: ApiError) {
+      if (error.meta.status !== 429) return false;
+      cooldown(error);
+      return waitSeconds() > 0;
+    },
     canRetry,
     canVerify,
     canResend,

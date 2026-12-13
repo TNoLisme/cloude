@@ -195,9 +195,11 @@ export function M5TransferPage({
   const pinLocked =
     !!pinStep?.status.lockedUntil &&
     Date.parse(pinStep.status.lockedUntil) > Date.now();
+  const waitSeconds = controller.waitSeconds();
+  const pinDisabled = pinBusy || pinLocked || waitSeconds > 0;
 
   async function runPinAction(action: (signal: AbortSignal) => Promise<void>) {
-    if (pinRequest.current) return;
+    if (pinRequest.current || controller.waitSeconds() > 0) return;
     const request = new AbortController();
     pinRequest.current = request;
     setPinBusy(true);
@@ -206,32 +208,38 @@ export function M5TransferPage({
       await action(request.signal);
     } catch (error) {
       if (request.signal.aborted) return;
-      setPinError(transactionPinError(error));
       if (error instanceof ApiError) {
+        if (controller.applyPinRateLimit(error)) return;
         const remaining = error.problem?.remainingAttempts;
         const until = error.problem?.lockedUntil;
         const lockedUntil =
           typeof until === "string" && Number.isFinite(Date.parse(until))
             ? until
             : null;
-        setPinStep(
-          (current) =>
-            current && {
-              ...current,
-              status: {
-                ...current.status,
-                remainingAttempts:
-                  typeof remaining === "number" &&
-                  Number.isInteger(remaining) &&
-                  remaining >= 0 &&
-                  remaining <= current.status.maxAttempts
-                    ? remaining
-                    : current.status.remainingAttempts,
-                lockedUntil: lockedUntil ?? current.status.lockedUntil,
-              },
+        setPinStep((current) => {
+          if (!current) return current;
+          const { status } = current;
+          const hasCount =
+            typeof remaining === "number" &&
+            Number.isInteger(remaining) &&
+            remaining >= 0 &&
+            remaining <= status.maxAttempts;
+          if (!hasCount && !lockedUntil) return current;
+          return {
+            ...current,
+            status: {
+              ...status,
+              remainingAttempts: hasCount
+                ? remaining
+                : status.remainingAttempts,
+              locked: !!lockedUntil,
+              lockedUntil,
             },
-        );
+          };
+        });
+        if (lockedUntil && pinStep) return;
       }
+      setPinError(transactionPinError(error));
     } finally {
       pinRequest.current = null;
       if (!request.signal.aborted) setPinBusy(false);
@@ -255,7 +263,12 @@ export function M5TransferPage({
   }
 
   function confirmPin() {
-    if (!review || !pinStep || !transactionPinSchema.safeParse(pin).success)
+    if (
+      pinDisabled ||
+      !review ||
+      !pinStep ||
+      !transactionPinSchema.safeParse(pin).success
+    )
       return;
     setPin("");
     return runPinAction(async (signal) => {
@@ -622,7 +635,7 @@ export function M5TransferPage({
                   </Button>
                   <Button
                     type="primary"
-                    disabled={pinBusy}
+                    disabled={pinBusy || waitSeconds > 0}
                     loading={pinBusy}
                     onClick={() => void openPin()}
                   >
@@ -660,7 +673,7 @@ export function M5TransferPage({
                     autoComplete="off"
                     maxLength={6}
                     value={pin}
-                    disabled={pinBusy || pinLocked}
+                    disabled={pinDisabled}
                     aria-describedby="transfer-pin-attempts"
                     onChange={(event) => setPin(event.target.value)}
                   />
@@ -682,7 +695,8 @@ export function M5TransferPage({
                     htmlType="submit"
                     loading={pinBusy}
                     disabled={
-                      pinLocked || !transactionPinSchema.safeParse(pin).success
+                      pinDisabled ||
+                      !transactionPinSchema.safeParse(pin).success
                     }
                   >
                     Xác nhận PIN
@@ -841,7 +855,7 @@ export function M5TransferPage({
           </Panel>
         </div>
       )}
-      <CooldownNotice seconds={controller.waitSeconds()} />
+      <CooldownNotice seconds={waitSeconds} />
       {["completed", "failed"].includes(state.phase) && state.reference && (
         <div data-transfer-step="result">
           <TransferReceipt
