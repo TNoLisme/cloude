@@ -193,7 +193,7 @@ Bộ chọn nguồn và tài khoản nhận cùng chủ có nút mắt độc l�
 
 ## FE-03-01-TRANSACTION-PIN — 14/12/2026
 
-Theo DEC-TX-PIN-20261214 và OpenAPI 1.10.0, sau khi người dùng bấm **Xác nhận chuyển tiền**, M5 đọc trạng thái PIN của phiên CUSTOMER. Nếu chưa thiết lập, yêu cầu mật khẩu đăng nhập và PIN mới 6 chữ số rồi mới xác thực PIN cho giao dịch. Khi đã thiết lập, hiển thị tóm tắt giao dịch, số lần thử và thời gian khóa do server trả. Khi server tắt tính năng, form xác nhận chuyển tiền theo hành vi cũ.
+Theo DEC-TX-PIN-20261214 và OpenAPI 1.10.0, sau khi người dùng bấm **Xác nhận chuyển tiền**, M5 đọc trạng thái PIN của phiên CUSTOMER. Nếu chưa thiết lập, yêu cầu mật khẩu đăng nhập và PIN mới 6 chữ số rồi mới xác thực PIN cho giao dịch. Khi đã thiết lập, hiển thị tóm tắt giao dịch, số lần thử và thời gian khóa do server trả. Khi xác thực lần đầu hoặc xác thực lại, hiển thị 6 ô như OTP, mỗi ô che một chữ số. Giữ số 0 đầu và chờ người dùng xác nhận trước khi gửi. Khi server tắt tính năng, form xác nhận chuyển tiền theo hành vi cũ.
 
 Xác thực PIN thành công cấp proof 5 phút. Chỉ giữ proof và khóa idempotency trong bộ nhớ của yêu cầu. OTP 428 và retry tiếp tục dùng cùng payload, key và proof còn hạn. Nếu proof hết hạn và còn trong cửa sổ retry, yêu cầu xác thực lại trên cùng intent. BE kiểm proof trước T0. Ngưỡng Step-up vẫn từ 10 triệu đồng/lệnh hoặc tổng dự kiến ngày trên 20 triệu đồng, tùy điều kiện hạn mức hiện hành.
 

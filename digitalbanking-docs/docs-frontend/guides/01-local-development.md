@@ -382,4 +382,6 @@ Khởi động lại BE trên volume hiện tại để Flyway áp V41. Với Co
 
 Demo: đăng nhập `qa-sender` bằng mật khẩu QA và OTP từ hộp SMS QA. Chọn nguồn đuôi 0011, đích `000000000012` (`qa-receiver`) và chuyển 50.000 VND bằng PIN demo `123456` nếu PIN chưa đổi. Với giao dịch 10.000.000 VND, kiểm tra trước số dư và hạn mức hiệu lực tối thiểu 10.000.000 VND/lệnh, sau đó nhập thêm OTP. LocalQaSeed cấp hạn mức 20.000.000 VND/lệnh và 50.000.000 VND/ngày cho fixture mới. Sau demo có thể đổi PIN trong **Bảo mật**.
 
+Tại bước xác nhận PIN chuyển tiền, thử nhập mã bắt đầu bằng số 0, xóa một chữ số rồi nhập đủ 6 số. Kiểm tra mỗi ô chỉ hiện dấu chấm và nút xác nhận bật khi đủ 6 số. Chọn **Quay lại** để hủy và kiểm tra mã được xóa khi mở lại.
+
 Để kiểm tra bộ đếm PIN mà không cần khóa tài khoản thật, chạy `pnpm test src/features/transfers/v1/M5TransferPage.pin.test.tsx` trong thư mục frontend. Test dùng đồng hồ giả lập để kiểm tra số lượt sau khi hết khóa, chặn nút và submit form trong thời gian `Retry-After` (số giây hoặc ngày giờ HTTP), sau đó cho phép thử lại thủ công.

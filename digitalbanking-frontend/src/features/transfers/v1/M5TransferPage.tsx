@@ -648,7 +648,10 @@ export function M5TransferPage({
         </>
       )}
       {pinStep && review && (
-        <div data-transfer-step="pin">
+        <div
+          data-transfer-step="pin"
+          className={pinStep.status.configured ? otpStyles.transfer : undefined}
+        >
           {pinStep.status.configured ? (
             <Panel narrow title="Xác thực mã PIN giao dịch">
               <p className={styles.reviewAmount}>
@@ -666,12 +669,9 @@ export function M5TransferPage({
               >
                 <div className={styles.field}>
                   <label htmlFor="transfer-pin">Mã PIN giao dịch</label>
-                  <Input
+                  <OtpCodeInput
                     id="transfer-pin"
-                    type="password"
-                    inputMode="numeric"
-                    autoComplete="off"
-                    maxLength={6}
+                    variant="pin"
                     value={pin}
                     disabled={pinDisabled}
                     aria-describedby="transfer-pin-attempts"

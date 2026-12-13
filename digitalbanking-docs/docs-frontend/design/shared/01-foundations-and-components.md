@@ -141,6 +141,8 @@ Phạm vi chỉ trình bày; quyền, masking, API/payload, validation, dữ li�
 
 shared/ui/OtpCodeInput.tsx và OtpChallenge.module.css phục vụ login và M5 step-up: input thật controlled có ref/onBlur, caret/paste/autofill, tối đa8 chữ số;6 ô mặc định/8 ô khi value dài hơn6, ô phụ aria-hidden. CSS card/header/illustration/countdown/code/actions có chung token; heading hỗ trợ h1 login và h2 transfer. Transfer có wrapper560px và submit48px riêng. Không gom controller/purpose/endpoint, không lưu OTP vào storage. [Phiếu](../../evidence/FE-03-01-OTP-UI/2026-12-12-4ddaf17c/run-01.md).
 
+Ngày 14/12/2026, `OtpCodeInput` có thêm `variant="pin"` cho xác nhận chuyển tiền. Dùng một input mật khẩu có nhãn, bàn phím số, `autoComplete="off"` và tối đa 6 chữ số ASCII. Sáu ô hiển thị chỉ chứa dấu chấm hoặc để trống và được ẩn với trình đọc màn hình. Giữ vị trí nhập, chọn, dán và xóa qua input gốc. OTP mặc định vẫn hỗ trợ 6–8 chữ số với `one-time-code`. [Ảnh và kiểm tra](../../evidence/FE-03-01-TRANSACTION-PIN/2026-12-14-2e7354a3/run-02.md).
+
 ## FE-04-01-TX-READABILITY — 12/12/2026
 
 TransactionAmount (src/shared/ui) dùng formatter Money chính xác hiện có, CREDIT → +/token success xanh #237a52; DEBIT → −/token error đỏ #b53a3a. INTERNAL/enum không biết giữ trung tính không dấu, vì không được tự chọn góc nhìn khác API. Dấu hỗ trợ phân biệt ngoài màu. Áp các số tiền theo direction response ở history customer list/detail/recent, home v1 và staff list/detail. Số dư, hạn mức, review và receipt không có direction không suy diễn thành dòng tiền đã ghi nhận. Không đổi amount/payload/BE/precision/timezone. Back controls theo shared navigation, chờ review UI; [phiếu và ảnh](../../evidence/FE-04-01-TX-READABILITY/2026-12-12-31798035/run-01.md).

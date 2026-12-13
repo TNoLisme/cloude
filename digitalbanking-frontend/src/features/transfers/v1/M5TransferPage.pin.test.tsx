@@ -73,6 +73,35 @@ const submitPin = (value: string) => {
   );
 };
 
+it("shows six masked PIN slots and waits for explicit confirmation", async () => {
+  const fetcher = vi.fn<typeof fetch>(async () => Response.json(status));
+  await openTransferReview(fetcher);
+  click("Xác nhận chuyển tiền");
+  const field = (await screen.findByLabelText(
+    "Mã PIN giao dịch",
+  )) as HTMLInputElement;
+  const slots = field.nextElementSibling!;
+  const confirm = screen.getByRole("button", {
+    name: "Xác nhận PIN",
+  }) as HTMLButtonElement;
+  expect(field.type).toBe("password");
+  expect(field.inputMode).toBe("numeric");
+  expect(field.autocomplete).toBe("off");
+  expect(field.maxLength).toBe(6);
+  expect(slots.getAttribute("aria-hidden")).toBe("true");
+  expect(slots.children).toHaveLength(6);
+  enter("Mã PIN giao dịch", "01");
+  expect(slots.textContent).toBe("••");
+  expect(confirm.disabled).toBe(true);
+  enter("Mã PIN giao dịch", "01a");
+  expect(field.value).toBe("01");
+  enter("Mã PIN giao dịch", "012345");
+  expect(field.value).toBe("012345");
+  expect(slots.textContent).toBe("••••••");
+  expect(confirm.disabled).toBe(false);
+  expect(fetcher).toHaveBeenCalledTimes(1);
+});
+
 it("reads PIN status only on confirmation and binds both OTP transfer attempts to the verified PIN intent", async () => {
   const creates: { key: string | null; proof: string | null; body: unknown }[] =
     [];
@@ -122,6 +151,10 @@ it("reads PIN status only on confirmation and binds both OTP transfer attempts t
   submitPin("123456");
   await screen.findByRole("heading", { name: "Xác thực chuyển tiền" });
   expect(screen.queryByLabelText("Mã PIN giao dịch")).toBeNull();
+  const otp = screen.getByLabelText("Mã OTP") as HTMLInputElement;
+  expect(otp.autocomplete).toBe("one-time-code");
+  enter("Mã OTP", "01234567");
+  expect(otp.nextElementSibling?.textContent).toBe("01234567");
   enter("Mã OTP", "654321");
   click("Xác minh OTP");
   await waitFor(() => expect(creates).toHaveLength(2));
