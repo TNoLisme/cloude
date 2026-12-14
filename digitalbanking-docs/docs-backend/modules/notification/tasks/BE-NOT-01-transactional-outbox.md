@@ -12,7 +12,8 @@
 
 **Tình huống nghiệp vụ.** Ví dụ khách đã chuyển tiền thành công nhưng cổng SMS tạm ngắt. Giao dịch vẫn hoàn tất. Hệ thống giữ việc cần gửi và thử lại theo lịch để tránh xử lý tiền lần thứ hai. OTP phục vụ bước xác thực trước giao dịch, nên được gửi riêng sau khi Identity đã lưu yêu cầu xác thực.
 
-## 1. Mục tiêu và Phạm vi
+
+## 1. Mục tiêu và phạm vi
 
 Phạm vi GO-LIVE của FR-041 dùng SMS simulated adapter, không bao gồm inbox/email. Các enum kênh trong schema dưới đây không chứng minh các kênh đó đã được cung cấp. OTP gửi đồng bộ sau commit challenge; không đi chung outbox kết quả chuyển tiền.
 
@@ -24,7 +25,31 @@ Thực hiện các yêu cầu `FR-041..043`, `AC-025`, `NFR-008`:
 
 ---
 
-## 2. Tái sử dụng Nền tảng `common`
+Phạm vi yêu cầu của task là FR-041–043; AC-025; NFR-008. Thiết kế toàn module nằm ở [design.md](../design.md), thứ tự phụ thuộc và tiêu chí theo dõi tại [kế hoạch task](README.md).
+
+## 2. Nguồn và phụ thuộc
+
+Nguồn cần đối chiếu gồm SRS, Database, API contracts, thiết kế liên quan trong docs-common và OpenAPI. Các mã quyết định cụ thể được giữ trong nguồn tham chiếu đầu tài liệu và phần đặc tả của task. Khi nguồn mâu thuẫn, ghi lại mục bị ảnh hưởng để owner phân xử trước khi thay đổi hành vi.
+
+| Phụ thuộc | Hợp đồng và trách nhiệm |
+|---|---|
+| Module phối hợp | Identity quản lý lifecycle challenge; Transfer cung cấp outcome và transaction T2; CustomerDeliveryContact cung cấp contact theo purpose/consent; Common cung cấp context. |
+| Common | Dùng context, lỗi an toàn, cấu hình và các primitive đã có. |
+| QA và owner liên quan | Đối chiếu cùng vector với provider thật và lưu revision/môi trường của từng lượt. |
+
+## 3. Đầu việc và tiêu chí nghiệm thu
+
+Các mã dưới đây là mã truy vết tài liệu bổ sung ngày 13/12/2026. Chúng nhóm lại yêu cầu đã có để đối chiếu; kết quả lịch sử vẫn gắn với tên test trong báo cáo gốc.
+
+| ID | Công việc | Đầu ra và điều kiện nghiệm thu |
+|---|---|---|
+| NOT-01.1 | Ghi outbox cùng kết quả tiền | Validate masked payload, chèn trong T2, giữ unique transfer/customer/type/channel; lỗi enqueue làm hoàn tác T2, replay không tạo outcome mới. |
+| NOT-01.2 | Claim, gửi và thử lại | Claim từng item trước gửi; gateway ngoài transaction; cập nhật có fencing token. Retry có giới hạn, giữ khóa gửi qua các lần giao lại. Lỗi gửi sau commit giữ kết quả tiền. |
+| NOT-01.3 | OTP và cấu hình release | Gửi OTP sau commit challenge qua gateway riêng. Identity xử lý hủy/retry challenge. Release dùng SMS simulated, simulator bật tường minh; không lưu OTP bản rõ trong outbox. |
+
+<a id="2-tái-sử-dụng-nền-tảng-common"></a>
+
+## 4. Tái sử dụng Nền tảng `common`
 
 - **Ngữ cảnh truy vết:** Đọc `correlationId` từ `RequestContextHolder` khi xếp hàng trong `T2`, lưu vào cột `notification.correlation_id` và gắn lại vào `RequestContextHolder` trên luồng thực thi của worker `T3`.
 - **Che dấu PII:** Kết hợp `PiiMaskingUtils` của `common` với bộ kiểm tra `NotificationPayloadValidator` để đảm bảo cột `payload_masked` chỉ chứa các trường đã che dấu (`reference`, `amount`, `currency`, `maskedAccountNo`, `balanceAfter`), tuyệt đối không chứa số tài khoản đầy đủ, SĐT, email, mật khẩu hay mã OTP.
@@ -35,9 +60,11 @@ Thực hiện các yêu cầu `FR-041..043`, `AC-025`, `NFR-008`:
 
 ---
 
-## 3. Hợp đồng Giao tiếp Nội bộ & Cấu trúc Bảng `banking.notification`
+<a id="3-hợp-đồng-giao-tiếp-nội-bộ--cấu-trúc-bảng-bankingnotification"></a>
 
-### 3.1. Các Public Ports trong `com.simulatedbank.banking.notification.api`
+## 5. Hợp đồng Giao tiếp Nội bộ & Cấu trúc Bảng `banking.notification`
+
+### Các Public Ports trong `com.simulatedbank.banking.notification.api`
 
 1. **`NotificationOutboxPort`:**
    ```java
@@ -52,7 +79,7 @@ Thực hiện các yêu cầu `FR-041..043`, `AC-025`, `NFR-008`:
    - Cung cấp phương thức gửi mã OTP đồng bộ bên ngoài giao dịch DB (sau khi `identity` đã commit `auth_challenge` ở trạng thái `CREATED`).
    - Mã OTP chỉ được truyền qua mảng `char[]` tạm thời trong bộ nhớ và xóa trắng ngay sau khi gửi; không bao giờ lưu mã OTP bản rõ vào bảng `banking.notification` hoặc ghi ra log.
 
-### 3.2. Cấu trúc Bảng `banking.notification` (`04` §4.7.3, canonical migrations `V16/V22`, `DEC-TRF-011`)
+### Cấu trúc Bảng `banking.notification` (`04` §4.7.3, canonical migrations `V16/V22`, `DEC-TRF-011`)
 
 | Cột | Kiểu & Ràng buộc | Mô tả |
 |---|---|---|
@@ -74,7 +101,9 @@ Thực hiện các yêu cầu `FR-041..043`, `AC-025`, `NFR-008`:
 
 ---
 
-## 4. Ngữ nghĩa Gửi Thông báo và Tiến trình Worker `T3` (`NotificationOutboxWorker`)
+<a id="4-ngữ-nghĩa-gửi-thông-báo-và-tiến-trình-worker-t3-notificationoutboxworker"></a>
+
+## 6. Ngữ nghĩa Gửi Thông báo và Tiến trình Worker `T3` (`NotificationOutboxWorker`)
 
 1. **Bảo vệ ranh giới giao dịch của Worker:**
    - `NotificationOutboxWorker.processBatch` và `deliverItem` kiểm tra đảm bảo luồng gọi hiện tại **không nằm trong bất kỳ giao dịch DB nào đang mở** (ném `IllegalStateException` fail-fast nếu bị gọi nhầm từ trong giao dịch đang giữ khóa).
@@ -96,23 +125,18 @@ Thực hiện các yêu cầu `FR-041..043`, `AC-025`, `NFR-008`:
 
 ---
 
-## 5. Quy ước Kích hoạt Simulator (`Explicit Opt-In`)
+<a id="5-quy-ước-kích-hoạt-simulator-explicit-opt-in"></a>
+
+## 7. Quy ước Kích hoạt Simulator (`Explicit Opt-In`)
 
 - `SimulatedNotificationGateway` chỉ được đăng ký khi bật tường minh qua profile `simulator` hoặc thuộc tính `app.notification.simulator.enabled=true` (và khi chưa có bean `NotificationDeliveryPort` thật).
 - `NotificationOutboxWorker` được gắn `@ConditionalOnBean(NotificationDeliveryPort.class)`: nếu môi trường chưa cấu hình cổng gửi thông báo, worker sẽ không tự động chạy ngầm.
 
 ---
 
-## 6. Change Log
+<a id="lựa-chọn-kỹ-thuật-và-phép-kiểm-liên-quan"></a>
 
-| Phiên bản | Ngày | Thay đổi |
-|---|---|---|
-| `v0.1`–`v0.4` | 11–14/11/2026 | Khởi tạo đặc tả Transactional Outbox, cơ chế lease/fencing token và đối chiếu schema `04` §4.7.3. |
-| `v1.0` | 18/11/2026 | Chuẩn hóa văn phong tiếng Việt, đồng bộ đầy đủ quyết định `DEC-TRF-011` (`UNIQUE (transfer_id, customer_id, notification_type, channel)`, lease 30s, poll 2s, batch 50, max 5 retries, `resolveNotificationDestination`), `DEC-ID-006` (`OtpGateway`) và chuỗi migration `V10` (`DEC-COM-001`). |
-
-
-## Lựa chọn kỹ thuật và phép kiểm liên quan
-
+## 8. Lựa chọn kỹ thuật và phép kiểm liên quan
 
 | Thành phần / Phương thức | Bản chất thao tác | Công nghệ áp dụng | Lý do kỹ thuật | Bài kiểm thử |
 |---|---|---|---|---|
@@ -121,3 +145,28 @@ Thực hiện các yêu cầu `FR-041..043`, `AC-025`, `NFR-008`:
 | `NotificationPersistencePort` & `NotificationDeliveryPort` (`application.port`) | Đảo ngược phụ thuộc (`Dependency Inversion`) | **Hexagonal Outbound Ports** | Tách biệt hoàn toàn tầng `application` khỏi `adapter.out`; lớp cấu hình `NotificationConfiguration` đặt tại gói `notification.configuration`. | `NotificationConfigurationTest`, `ModuleBoundaryArchTest` |
 
 ---
+
+## 9. Kế hoạch kiểm thử và bằng chứng
+
+| Đầu việc | Tình huống cần đối chiếu | Oracle |
+|---|---|---|
+| NOT-01.1 | Ghi outbox cùng kết quả tiền ở luồng thành công, biên và khi lỗi | Validate masked payload, chèn trong T2, giữ unique transfer/customer/type/channel; lỗi enqueue làm hoàn tác T2, replay không tạo outcome mới. |
+| NOT-01.2 | Claim, gửi và thử lại ở luồng thành công, biên và khi lỗi | Claim từng item trước gửi; gateway ngoài transaction; cập nhật có fencing token. Retry có giới hạn, giữ khóa gửi qua các lần giao lại. Lỗi gửi sau commit giữ kết quả tiền. |
+| NOT-01.3 | OTP và cấu hình release ở luồng thành công, biên và khi lỗi | Gửi OTP sau commit challenge qua gateway riêng. Identity xử lý hủy/retry challenge. Release dùng SMS simulated, simulator bật tường minh; không lưu OTP bản rõ trong outbox. |
+
+Báo cáo và artifact được dẫn tại [bằng chứng của task](evidence/BE-NOT-01-verification-report.md). Test độc lập kiểm contract/mapping và hành vi thành phần. Kiểm transaction, khóa và dữ liệu liên module phải đối chiếu PostgreSQL cùng provider thật. Mỗi lượt ghi lệnh thực tế, revision, môi trường, expected, actual, artifact và giới hạn.
+
+## 10. Phối hợp và điều kiện đóng
+
+Đối chiếu từng tiêu chí mục 3 với báo cáo và artifact được dẫn ở phần kiểm thử và phạm vi provider/môi trường được ghi trong report. Mốc kiểm riêng thành phần, tích hợp và xác nhận người phụ trách được theo dõi riêng trong [kế hoạch](README.md). Trạng thái của một lần kiểm lịch sử được giữ theo phiên bản của lần đó.
+
+## Change Log
+
+| Phiên bản | Ngày | Thay đổi |
+|---|---|---|
+| `v0.1`–`v0.4` | 11–14/11/2026 | Khởi tạo đặc tả Transactional Outbox, cơ chế lease/fencing token và đối chiếu schema `04` §4.7.3. |
+| `v1.0` | 18/11/2026 | Chuẩn hóa văn phong tiếng Việt, đồng bộ đầy đủ quyết định `DEC-TRF-011` (`UNIQUE (transfer_id, customer_id, notification_type, channel)`, lease 30s, poll 2s, batch 50, max 5 retries, `resolveNotificationDestination`), `DEC-ID-006` (`OtpGateway`) và chuỗi migration `V10` (`DEC-COM-001`). |
+
+| Ngày | Thay đổi cấu trúc |
+|---|---|
+| 13/12/2026 | Chuẩn hóa mục tiêu, nguồn/phụ thuộc, đầu việc/AC, đặc tả, kiểm chứng và điều kiện đóng theo cấu trúc task Transfer. Giữ nội dung và kết quả lịch sử. |

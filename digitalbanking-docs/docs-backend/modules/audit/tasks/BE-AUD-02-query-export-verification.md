@@ -10,7 +10,8 @@
 
 ---
 
-## 1. Mục tiêu và Phạm vi
+
+## 1. Mục tiêu và phạm vi
 
 Thực hiện các yêu cầu `FR-036..038`, `AC-020..022`, `NFR-021`:
 - Tra cứu danh sách và xem chi tiết bản ghi kiểm toán đã che dấu PII (`GET /api/v1/audit`, `GET /api/v1/audit/{auditId}`).
@@ -24,7 +25,31 @@ Module tái sử dụng các thành phần sẵn có của `common`:
 
 ---
 
-## 2. Cấu trúc Thành phần theo Kiến trúc Hexagonal (`BE-ARCH-00` §4.2)
+Phạm vi yêu cầu của task là FR-034–038; AC-018–022. Thiết kế toàn module nằm ở [design.md](../design.md), thứ tự phụ thuộc và tiêu chí theo dõi tại [kế hoạch task](README.md).
+
+## 2. Nguồn và phụ thuộc
+
+Nguồn cần đối chiếu gồm SRS, Database, API contracts, thiết kế liên quan trong docs-common và OpenAPI. Các mã quyết định cụ thể được giữ trong nguồn tham chiếu đầu tài liệu và phần đặc tả của task. Khi nguồn mâu thuẫn, ghi lại mục bị ảnh hưởng để owner phân xử trước khi thay đổi hành vi.
+
+| Phụ thuộc | Hợp đồng và trách nhiệm |
+|---|---|
+| Module phối hợp | Identity cấp AUDIT_READ/AUDIT_EXPORT; Audit Writer ghi sự kiện xuất; Common cung cấp lỗi và masking. |
+| Common | Dùng context, lỗi an toàn, cấu hình và các primitive đã có. |
+| QA và owner liên quan | Đối chiếu cùng vector với provider thật và lưu revision/môi trường của từng lượt. |
+
+## 3. Đầu việc và tiêu chí nghiệm thu
+
+Các mã dưới đây là mã truy vết tài liệu bổ sung ngày 13/12/2026. Chúng nhóm lại yêu cầu đã có để đối chiếu; kết quả lịch sử vẫn gắn với tên test trong báo cáo gốc.
+
+| ID | Công việc | Đầu ra và điều kiện nghiệm thu |
+|---|---|---|
+| AUD-02.1 | Tra cứu có quyền và giới hạn | Bộ lọc/phân trang/sort theo hợp đồng; projection allowlist và dữ liệu đã che. Bản ghi vắng trả AUDIT_NOT_FOUND. |
+| AUD-02.2 | Xuất dữ liệu có dấu vết | Chỉ quyền AUDIT_EXPORT của Auditor; kiểm maxRows, ghi AUDIT_EXPORTED trước khi trả file. Vượt giới hạn trả EXPORT_TOO_LARGE. |
+| AUD-02.3 | Kiểm toàn vẹn | Verifier kiểm prev_hash/record_hash/hash version và payload theo giới hạn snapshot. Sequence gap do rollback và thời gian không đơn điệu được xử lý đúng. |
+
+<a id="2-cấu-trúc-thành-phần-theo-kiến-trúc-hexagonal-be-arch-00-42"></a>
+
+## 4. Cấu trúc Thành phần theo Kiến trúc Hexagonal (`BE-ARCH-00` §4.2)
 
 | Thành phần | Tầng / Package | Trách nhiệm |
 |---|---|---|
@@ -39,48 +64,44 @@ Module tái sử dụng các thành phần sẵn có của `common`:
 
 ---
 
-## 3. Quy tắc Tra cứu và Kiểm định Chuỗi băm (`Data & Hash Verification`)
+<a id="3-quy-tắc-tra-cứu-và-kiểm-định-chuỗi-băm-data--hash-verification"></a>
 
-### 3.1. Kiểm định chuỗi băm (`AuditChainVerifier` & `AuditChainJdbcVerifier`)
+## 5. Quy tắc Tra cứu và Kiểm định Chuỗi băm (`Data & Hash Verification`)
+
+### Kiểm định chuỗi băm (`AuditChainVerifier` & `AuditChainJdbcVerifier`)
 - Không bao giờ băm trực tiếp chuỗi `jsonb::text` do PostgreSQL trả về (vì PostgreSQL có thể thay đổi khoảng trắng hoặc thứ tự khóa trong `JSONB`). Thay vào đó, đọc `canonical_payload`, phân tích cú pháp và tái chuẩn hóa qua `common.crypto.JcsCanonicalizer`, sau đó tính `SHA-256` cùng `prev_hash`.
 - Kiểm tra đồng thời:
   1. `hash_version` được hỗ trợ (`version = 1`) và khớp giữa cột DB với trường trong `canonical_payload`.
   2. Mã băm tính lại khớp tuyệt đối với cột `record_hash`.
-  3. Cột `prev_hash` khớp với `record_hash` của bản ghi hợp lệ liền trước theo thứ tự `audit_id ASC` (hoặc bằng 64 ký tự `'0'` đối với bản ghi đầu tiên). Khoảng trống `audit_id` do giao dịch bị rollback là hợp lệ, nhưng việc xóa mất một bản ghi đã commit ở giữa chuỗi sẽ làm đứt liên kết `prev_hash` và bị phát hiện ngay lập tức.
+  3. Cột `prev_hash` khớp với `record_hash` của bản ghi hợp lệ liền trước theo thứ tự `audit_id ASC` (hoặc bằng 64 ký tự `'0'` đối với bản ghi đầu tiên). Khoảng trống `audit_id` do giao dịch bị rollback là hợp lệ, nhưng việc xóa mất một bản ghi đã commit ở giữa chuỗi sẽ làm đứt liên kết `prev_hash` và được phát hiện khi chạy kiểm định chuỗi.
   4. Toàn bộ 15 trường dữ liệu trong `canonical_payload` khớp hoàn toàn với các cột tương ứng trên bảng `banking.audit_log` (phát hiện cả trường hợp sửa trực tiếp cột hiển thị mà không sửa `canonical_payload`).
 
-### 3.2. Quy tắc tra cứu (`AuditSearchQuery` & `AuditQueryService`)
+### Quy tắc tra cứu (`AuditSearchQuery` & `AuditQueryService`)
 - Mọi bộ lọc kết hợp theo phép `AND`; tham số `reference` ánh xạ vào `entity_type = 'TRANSFER' AND entity_id = :reference`.
 - Thứ tự sắp xếp mặc định là `occurredAt,desc` (hỗ trợ cả `occurredAt,asc`), kèm khóa phụ `audit_id` cùng chiều để đảm bảo thứ tự trang ổn định khi có nhiều sự kiện trùng mốc thời gian.
 - Thao tác đọc tra cứu không ghi thêm bản ghi vào `audit_log`.
 
 ---
 
-## 4. Hợp đồng REST API, Phân quyền RBAC và Luồng Xuất Dữ liệu (`Export Flow`)
+<a id="4-hợp-đồng-rest-api-phân-quyền-rbac-và-luồng-xuất-dữ-liệu-export-flow"></a>
 
-### 4.1. Phân quyền theo `07` §3.4 & §8.6 (`DEC-ID-001`)
+## 6. Hợp đồng REST API, Phân quyền RBAC và Luồng Xuất Dữ liệu (`Export Flow`)
+
+### Phân quyền theo `07` §3.4 & §8.6 (`DEC-ID-001`)
 - `GET /api/v1/audit` (`API-AUD-01`) và `GET /api/v1/audit/{auditId}` (`API-AUD-02`): yêu cầu quyền **`AUDIT_READ`** (cấp cho các role `OPERATIONS`, `ADMIN`, `AUDITOR`).
 - `GET /api/v1/audit/export` (`API-AUD-03`): yêu cầu quyền **`AUDIT_EXPORT`** (chỉ cấp duy nhất cho role **`AUDITOR`**; `ADMIN` không có quyền xuất dữ liệu kiểm toán).
 
-### 4.2. Quy trình xuất dữ liệu an toàn (`API-AUD-03`)
+### Quy trình xuất dữ liệu an toàn (`API-AUD-03`)
 1. Kiểm tra quyền `AUDIT_EXPORT` và tính hợp lệ của bộ lọc (`maxRows` từ `1` đến `10.000`, định dạng `CSV` hoặc `JSONL`).
-2. Chốt mốc `upperAuditId` đã commit tại thời điểm bắt đầu và đọc theo lô keyset tối đa `1.000` dòng với điều kiện `audit_id <= upperAuditId`.
-3. Đọc thăm dò tối đa `maxRows + 1` dòng: nếu xuất hiện dòng thứ `maxRows + 1`, hủy ngay tệp tạm và trả về **`413 EXPORT_TOO_LARGE`** (tuyệt đối không cắt bớt dữ liệu âm thầm).
-4. Ghi dữ liệu ra tệp tạm riêng biệt ngoài thư mục web tĩnh, tính mã băm `SHA-256` trên toàn bộ byte của tệp và đóng giao dịch đọc (không giữ khóa advisory toàn cục trong lúc tạo tệp).
-5. Mở giao dịch ngắn `READ COMMITTED`, gọi `AuditRecorder.recordInTransaction` để ghi và **commit thành công** sự kiện `AUDIT_EXPORTED` (`C2`) trước khi gửi bất kỳ byte dữ liệu nào của tệp về client. Nếu ghi audit `C2` thất bại, xóa tệp tạm và trả về `500 AUDIT_WRITE_FAILED`.
+2. Trong transaction đọc snapshot, truy vấn trang đầu tối đa 100 dòng và kiểm tra tổng số bản ghi khớp bộ lọc. Nếu tổng vượt `maxRows`, trả **`413 EXPORT_TOO_LARGE`**, không xuất kết quả bị cắt bớt.
+3. Đọc các trang còn lại trong cùng snapshot, gom danh sách vào bộ nhớ, mã hóa thành byte CSV hoặc JSONL và tính `SHA-256` trên các byte đó. Hiện tại không tạo tệp tạm.
+4. Ghi và **commit thành công** sự kiện `AUDIT_EXPORTED` (`C2`) trong transaction riêng trước khi gửi byte về client. Nếu ghi audit thất bại, không trả nội dung xuất thành công.
 
 ---
 
-## 5. Change Log
+<a id="lựa-chọn-kỹ-thuật-và-phép-kiểm-liên-quan"></a>
 
-| Phiên bản | Ngày | Thay đổi |
-|---|---|---|
-| `v0.1`–`v0.3` | 11–14/11/2026 | Khởi tạo đặc tả tra cứu, xuất dữ liệu và kiểm định chuỗi băm; đồng bộ với `common` và OpenAPI. |
-| `v1.0` | 18/11/2026 | Chuẩn hóa văn phong tiếng Việt, cập nhật kiến trúc `AuditQueryPort` / `AuditDetailProjection` / `AuditChainJdbcVerifier` và đồng bộ phân quyền `DEC-ID-001`. |
-
-
-## Lựa chọn kỹ thuật và phép kiểm liên quan
-
+## 7. Lựa chọn kỹ thuật và phép kiểm liên quan
 
 | Thành phần | Quy ước áp dụng | Quyết định kỹ thuật | Bài kiểm thử bảo vệ |
 |---|---|---|---|
@@ -88,3 +109,28 @@ Module tái sử dụng các thành phần sẵn có của `common`:
 | `AuditQueryJdbcStore`, `AuditQuerySql`, `AuditChainJdbcVerifier` (`adapter.out`) | `BE-ARCH-00` §4.2, `05. Technical stack.md` §4.3, `BE-CON-39/40` | Sử dụng `JdbcTemplate` với câu lệnh SQL tham số hóa và fixed projection cho bảng append-only `audit_log` (truy xuất trực tiếp các cột `JSONB` và quét keyset theo lô 1.000 dòng mà không gây tích tụ bộ nhớ đệm cấp 1 của JPA). | `AuditQueryJdbcStoreIT`, `AuditChainVerifierTest` |
 | `AuditDetailProjection` (`application`) | `design/01` §5.6, `design/04` §7 | Xử lý hiện tượng PostgreSQL thêm khoảng trắng khi xuất `jsonb::text` bằng cách giới hạn văn bản thô `<= 64 KiB` trước khi parse và JSON nén `<= 32 KiB` sau khi parse, đồng thời cưỡng chế allowlist 14 loại thực thể và tối đa `4096` nút. | `AuditDetailProjectionTest`, `AuditQueryJdbcStoreIT` |
 | `AuditQueryService` (`application`) | `BE-CON-14`, `BE-CON-46`, `07` §8.6 | Trải phẳng (`flatten`) các trường của `AuditSummary` lên cấp gốc của `AuditDetailView` (đánh dấu `@JsonIgnore` trên accessor phụ `summary()`) để khớp tuyệt đối với định nghĩa `allOf: AuditSummary` trong OpenAPI. | `AuditQueryServiceTest` |
+
+## 8. Kế hoạch kiểm thử và bằng chứng
+
+| Đầu việc | Tình huống cần đối chiếu | Oracle |
+|---|---|---|
+| AUD-02.1 | Tra cứu có quyền và giới hạn ở luồng thành công, biên và khi lỗi | Bộ lọc/phân trang/sort theo hợp đồng; projection allowlist và dữ liệu đã che. Bản ghi vắng trả AUDIT_NOT_FOUND. |
+| AUD-02.2 | Xuất dữ liệu có dấu vết ở luồng thành công, biên và khi lỗi | Chỉ quyền AUDIT_EXPORT của Auditor; kiểm maxRows, ghi AUDIT_EXPORTED trước khi trả file. Vượt giới hạn trả EXPORT_TOO_LARGE. |
+| AUD-02.3 | Kiểm toàn vẹn ở luồng thành công, biên và khi lỗi | Verifier kiểm prev_hash/record_hash/hash version và payload theo giới hạn snapshot. Sequence gap do rollback và thời gian không đơn điệu được xử lý đúng. |
+
+Báo cáo và artifact được dẫn tại [bằng chứng của task](evidence/BE-AUD-02-verification-report.md). Test độc lập kiểm contract/mapping và hành vi thành phần. Kiểm transaction, khóa và dữ liệu liên module phải đối chiếu PostgreSQL cùng provider thật. Mỗi lượt ghi lệnh thực tế, revision, môi trường, expected, actual, artifact và giới hạn.
+
+## 9. Phối hợp và điều kiện đóng
+
+Đối chiếu từng tiêu chí mục 3 với báo cáo và artifact được dẫn ở phần kiểm thử và phạm vi provider/môi trường được ghi trong report. Mốc kiểm riêng thành phần, tích hợp và xác nhận người phụ trách được theo dõi riêng trong [kế hoạch](README.md). Trạng thái của một lần kiểm lịch sử được giữ theo phiên bản của lần đó.
+
+## Change Log
+
+| Phiên bản | Ngày | Thay đổi |
+|---|---|---|
+| `v0.1`–`v0.3` | 11–14/11/2026 | Khởi tạo đặc tả tra cứu, xuất dữ liệu và kiểm định chuỗi băm; đồng bộ với `common` và OpenAPI. |
+| `v1.0` | 18/11/2026 | Chuẩn hóa văn phong tiếng Việt, cập nhật kiến trúc `AuditQueryPort` / `AuditDetailProjection` / `AuditChainJdbcVerifier` và đồng bộ phân quyền `DEC-ID-001`. |
+
+| Ngày | Thay đổi cấu trúc |
+|---|---|
+| 13/12/2026 | Chuẩn hóa mục tiêu, nguồn/phụ thuộc, đầu việc/AC, đặc tả, kiểm chứng và điều kiện đóng theo cấu trúc task Transfer. Giữ nội dung và kết quả lịch sử. |

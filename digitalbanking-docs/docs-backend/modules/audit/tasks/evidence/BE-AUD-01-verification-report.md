@@ -9,7 +9,27 @@
 
 ---
 
-## 1. Ma trận Kiểm chứng (`Verification Matrix`)
+## 1. Trạng thái và phạm vi
+
+Báo cáo giữ kết quả thành phần tại mốc 18/11/2026. Các dòng chờ tích hợp bên dưới phản ánh thời điểm đó. Đầu việc AUD-01.1–3 được nhóm lại trong task ngày 13/12; tên bài kiểm thử gốc và cặp expected/actual trong ma trận bên dưới dùng để đối chiếu từng tiêu chí.
+
+## 2. Nguồn yêu cầu và tiêu chí nghiệm thu
+
+[Thiết kế module](../../design.md) và [kế hoạch task](../README.md) ghi mã BR/FR/AC, trách nhiệm và đầu ra. Ma trận kiểm chứng ở mục 5 dẫn tới tên test cụ thể. Với các ca transaction liên module, đối chiếu thêm [report tích hợp](../../../../workofteam/integration%20modules/BE-INT-07-verification.md).
+
+## 3. Môi trường và phiên bản nguồn
+
+Môi trường được ghi trong báo cáo gốc là kiểm thử thành phần, PostgreSQL 16 qua Testcontainers và dữ liệu tổng hợp. Các yêu cầu Java/Docker và lệnh được giữ trong mục 5 khi bản gốc có ghi. Bản báo cáo ngày 18/11 chưa gắn một SHA cố định cho toàn bộ kết quả; tra evidence của mốc tích hợp để lấy revision tương ứng. Đợt sắp xếp ngày 13/12 chỉ đọc artifact đã có.
+
+## 4. Quy trình đối chiếu
+
+1. Chọn tiêu chí trong task, tìm dòng kiểm chứng và tên test ở mục 5.
+2. Đọc điều kiện và kết quả mong đợi, rồi đối chiếu kết quả thực tế cùng phạm vi môi trường của lượt chạy.
+3. Khi cần tái lập, dùng lệnh trong phần kết quả gốc và chuẩn bị dependency của suite. Lưu lượt chạy mới theo revision và môi trường mới.
+
+## 5. Expected, Actual và artifact gốc
+
+### Ma trận Kiểm chứng (`Verification Matrix`)
 
 | Hạng mục kiểm tra | Lệnh thực thi | Kết quả mong đợi | Kết quả thực tế | Trạng thái |
 |---|---|---|---|---|
@@ -22,7 +42,7 @@
 
 ---
 
-## 2. Bằng chứng Kỹ thuật Đã Triển khai
+### Bằng chứng Kỹ thuật Đã Triển khai
 
 1. **Chuẩn hóa Snapshot ngay khi khởi tạo (`AuditSnapshotValues`):**
    - Chuẩn hóa mọi định danh (`ID`) thành chuỗi số, số tiền (`Money`) thành chuỗi thập phân cố định 2 chữ số lẻ và bộ đếm thành số nguyên an toàn ngay khi tạo bản sao bất biến `AuditEvent`.
@@ -36,10 +56,21 @@
 
 ---
 
-## 3. Change Log
+### Change Log
 
 | Phiên bản | Ngày | Thay đổi |
 |---|---|---|
 | `v0.1`–`v0.5` | 11–14/11/2026 | Triển khai và kiểm chứng `AuditEventValidator`, `AuditCanonicalJson`, `AuditHashing` và `AuditWriterIT` (139 tests PASS). |
 | `v0.6`–`v0.8` | 15/11/2026 | Tách `AuditRecordWriterPort`, `AuditRecordRef` (`application/port`) và `AuditJdbcWriter` (`adapter/out`) theo đúng chuẩn kiến trúc `BE-ARCH-00` §4.2. |
 | `v1.0` | 18/11/2026 | Chuẩn hóa báo cáo kiểm chứng tiếng Việt và đồng bộ lộ trình ghép nối `DEC-COM-001`. |
+
+
+## 6. Giới hạn và bàn giao tích hợp
+
+Các số lượng PASS ở đây thuộc snapshot thành phần. Caller thật, quyền HTTP, browser, delivery và dữ liệu tiền chỉ được kết luận khi report tích hợp tương ứng có assertion. [Report tích hợp](../../../../workofteam/integration%20modules/BE-INT-07-verification.md) và [kế hoạch task](../README.md) dẫn đường đọc tiếp. Những ghi nhận lịch sử về tên khóa, migration và chờ ghép giữ nguyên ý nghĩa theo ngày của báo cáo.
+
+## Change Log
+
+| Ngày | Thay đổi |
+|---|---|
+| 13/12/2026 | Bổ sung phạm vi, nguồn/tiêu chí, môi trường/revision, cách đối chiếu và giới hạn theo cấu trúc evidence Transfer. Giữ bảng expected/actual và số liệu gốc. |

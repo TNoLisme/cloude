@@ -12,7 +12,8 @@
 
 **Tình huống nghiệp vụ.** Một cờ là hồ sơ cần nhân viên xem xét. Khi lệnh chuyển chạm ngưỡng đã cấu hình, hệ thống lưu giao dịch, quy tắc và phiên bản đã khớp. Operations mở cờ, xem dữ kiện và chọn quyết định. Hệ thống lưu quyết định cùng nhật ký người thực hiện. Trạng thái cờ và trạng thái tiền được theo dõi riêng để một kết luận hậu kiểm không làm thay đổi số dư.
 
-## 1. Mục tiêu và Phạm vi
+
+## 1. Mục tiêu và phạm vi
 
 Thực hiện các yêu cầu `FR-044..048`, `AC-026`, `AC-027`:
 - Đánh giá quy tắc phát hiện gian lận tất định (`deterministic rule evaluation`) bên trong giao dịch chuyển tiền `T2`.
@@ -23,7 +24,31 @@ Module `fraud` sở hữu độc quyền hai bảng `banking.fraud_rule_config` 
 
 ---
 
-## 2. Tái sử dụng Nền tảng `common`
+Phạm vi yêu cầu của task là FR-044–048; AC-026/027. Thiết kế toàn module nằm ở [design.md](../design.md), thứ tự phụ thuộc và tiêu chí theo dõi tại [kế hoạch task](README.md).
+
+## 2. Nguồn và phụ thuộc
+
+Nguồn cần đối chiếu gồm SRS, Database, API contracts, thiết kế liên quan trong docs-common và OpenAPI. Các mã quyết định cụ thể được giữ trong nguồn tham chiếu đầu tài liệu và phần đặc tả của task. Khi nguồn mâu thuẫn, ghi lại mục bị ảnh hưởng để owner phân xử trước khi thay đổi hành vi.
+
+| Phụ thuộc | Hợp đồng và trách nhiệm |
+|---|---|
+| Module phối hợp | Transfer cung cấp intent và giữ customer guard; Identity cung cấp principal/quyền; Audit ghi C2 cùng transaction; Admin/Operations sử dụng dịch vụ review. |
+| Common | Dùng context, lỗi an toàn, cấu hình và các primitive đã có. |
+| QA và owner liên quan | Đối chiếu cùng vector với provider thật và lưu revision/môi trường của từng lượt. |
+
+## 3. Đầu việc và tiêu chí nghiệm thu
+
+Các mã dưới đây là mã truy vết tài liệu bổ sung ngày 13/12/2026. Chúng nhóm lại yêu cầu đã có để đối chiếu; kết quả lịch sử vẫn gắn với tên test trong báo cáo gốc.
+
+| ID | Công việc | Đầu ra và điều kiện nghiệm thu |
+|---|---|---|
+| FRD-01.1 | Đánh giá và phiên bản quy tắc | Giá trị lớn từ ngưỡng cấu hình; tần suất >5 intent trong (terminalAt−600s, terminalAt]. Replay không tạo intent mới. Cờ giữ rule/version và dữ kiện đã lọc. |
+| FRD-01.2 | Lưu dữ liệu và cô lập lỗi | Cờ duy nhất theo transfer/rule/version. Lỗi engine chỉ được tiếp tục sau khi phục hồi savepoint và xác nhận transaction dùng được. Lỗi Audit bắt buộc hoàn tác toàn T2. |
+| FRD-01.3 | Tra cứu và thẩm định | Chỉ Operations được ghi quyết định. OPEN/UNDER_REVIEW được xử lý, cờ terminal hoặc đang khóa trả 409. Quyết định và Audit cùng commit; BLOCK hậu kiểm giữ nguyên tiền đã chuyển. |
+
+<a id="2-tái-sử-dụng-nền-tảng-common"></a>
+
+## 4. Tái sử dụng Nền tảng `common`
 
 - **Ngữ cảnh truy vết:** `RequestContextHolder` cung cấp `correlationId` và `requestId`.
 - **Xử lý lỗi:** Sử dụng `ErrorCode` (`FRAUD_BLOCKED` `422`, `FRAUD_FLAG_NOT_FOUND` `404`, `FRAUD_FLAG_ALREADY_CLOSED` `409`) và `ProblemWriter` của `common`. Sự kiện `FRAUD_ENGINE_ERROR` là mã sự kiện vận hành nội bộ (`C4`), không phải mã lỗi công khai trả cho client.
@@ -32,9 +57,11 @@ Module `fraud` sở hữu độc quyền hai bảng `banking.fraud_rule_config` 
 
 ---
 
-## 3. Hợp đồng Giao tiếp Nội bộ & Bộ Quy tắc Chuẩn (`DEC-TRF-009`)
+<a id="3-hợp-đồng-giao-tiếp-nội-bộ--bộ-quy-tắc-chuẩn-dec-trf-009"></a>
 
-### 3.1. Hợp đồng Port đánh giá trong `T2`
+## 5. Hợp đồng Giao tiếp Nội bộ & Bộ Quy tắc Chuẩn (`DEC-TRF-009`)
+
+### Hợp đồng Port đánh giá trong `T2`
 
 ```java
 public interface FraudEvaluation {
@@ -45,7 +72,7 @@ public interface FraudEvaluation {
 
 `Facts` gồm `transferId`, `customerId`, `sourceId`, `destinationId`, `amount`, `currency`, `terminalAt`, `correlationId`. Bộ đánh giá đếm lịch sử intent qua projection của Transfer.
 
-### 3.2. Danh mục Quy tắc Gian lận Chuẩn (`DEC-TRF-009`)
+### Danh mục Quy tắc Gian lận Chuẩn (`DEC-TRF-009`)
 
 | Quy tắc (`rule_type`) | Điều kiện kích hoạt chuẩn | Hành vi trong MVP |
 |---|---|---|
@@ -57,9 +84,11 @@ V27 cập nhật seed V21 chưa bị sửa sang ngưỡng 50 triệu; giữ rule
 
 ---
 
-## 4. Mô hình Dữ liệu, Ranh giới Giao dịch `T2` và Chính sách Cô lập Lỗi
+<a id="4-mô-hình-dữ-liệu-ranh-giới-giao-dịch-t2-và-chính-sách-cô-lập-lỗi"></a>
 
-### 4.1. Cấu trúc Bảng theo canonical migrations (`V15`, seed/config `V21`, policy update `V27`)
+## 6. Mô hình Dữ liệu, Ranh giới Giao dịch `T2` và Chính sách Cô lập Lỗi
+
+### Cấu trúc Bảng theo canonical migrations (`V15`, seed/config `V21`, policy update `V27`)
 
 - **`banking.fraud_rule_config`:**
   - Khóa chính tổ hợp `(rule_code, version)` (`FraudRuleConfigId`), `rule_type IN ('LARGE_VALUE','HIGH_FREQUENCY','UNUSUAL_PATTERN')`, `threshold_amount`, `threshold_count`, `window_seconds`, `severity IN ('LOW','MEDIUM','HIGH','CRITICAL')`, `enabled`, `effective_from`, `effective_to`, `created_by`, `approved_by`, `created_at`.
@@ -67,7 +96,7 @@ V27 cập nhật seed V21 chưa bị sửa sang ngưỡng 50 triệu; giữ rule
   - Khóa chính `flag_id BIGINT IDENTITY`, `transfer_id`, khóa ngoại tổ hợp `(rule_code, rule_version)`, `severity`, `status IN ('OPEN','UNDER_REVIEW','ALLOWED','BLOCKED','CLOSED')`, `matched_value JSONB` (cho phép NULL theo schema), `reviewed_by`, `reviewed_at`, `decision IN ('ALLOW','BLOCK','ESCALATE','CLOSE')`, `notes VARCHAR(500)`, `correlation_id`, `created_at`.
   - Ràng buộc duy nhất: `UNIQUE (transfer_id, rule_code, rule_version)`.
 
-### 4.2. Thực thi trong `T2`, Savepoint Fail-Open và Kiểm toán `C2` (`DEC-TRF-007`)
+### Thực thi trong `T2`, Savepoint Fail-Open và Kiểm toán `C2` (`DEC-TRF-007`)
 
 1. Bước đánh giá gian lận chạy đồng bộ trong `T2` sau khi đã giữ `Customer Guard`, khóa dòng `transfer`, khóa hai tài khoản (`account_id ASC`) và khóa `limit_usage`, nhưng trước bước ghi nợ/ghi có tài khoản.
 2. **Cô lập lỗi có điều kiện:** JDBC savepoint khôi phục các lỗi thuộc diện phục hồi, phát log/metric `FRAUD_ENGINE_ERROR` và trả `ENGINE_ERROR`. Lỗi constraint, contention, cancellation, connection, cấu hình chồng lấn hoặc transaction rollback-only không mặc định bị bỏ qua; xem [thiết kế Fraud §8](../../../../docs-common/design/03.%20fraud-detection-rules.md).
@@ -75,7 +104,9 @@ V27 cập nhật seed V21 chưa bị sửa sang ngưỡng 50 triệu; giữ rule
 
 ---
 
-## 5. Hợp đồng REST API & Thẩm định Cờ Gian lận (`07` §8.7)
+<a id="5-hợp-đồng-rest-api--thẩm-định-cờ-gian-lận-07-87"></a>
+
+## 7. Hợp đồng REST API & Thẩm định Cờ Gian lận (`07` §8.7)
 
 | Endpoint | Quyền truy cập (`DEC-ID-001`) | Hành vi & Hợp đồng |
 |---|---|---|
@@ -84,16 +115,9 @@ V27 cập nhật seed V21 chưa bị sửa sang ngưỡng 50 triệu; giữ rule
 
 ---
 
-## 6. Change Log
+<a id="lựa-chọn-kỹ-thuật-và-phép-kiểm-liên-quan"></a>
 
-| Phiên bản | Ngày | Thay đổi |
-|---|---|---|
-| `v0.1`–`v0.4` | 11–14/11/2026 | Khởi tạo đặc tả rule engine, review workflow và đối chiếu schema `04` §4.7 / OpenAPI. |
-| `v1.0` | 18/11/2026 | Chuẩn hóa văn phong tiếng Việt, đồng bộ ngưỡng `HIGH_FREQUENCY` (`> 5` lệnh trong `600s` theo `DEC-TRF-009`), thứ tự ghi audit `C2` (`DEC-TRF-007`) và chuỗi migration `V10` (`DEC-COM-001`). |
-
-
-## Lựa chọn kỹ thuật và phép kiểm liên quan
-
+## 8. Lựa chọn kỹ thuật và phép kiểm liên quan
 
 | Thành phần / Phương thức | Bản chất thao tác | Công nghệ áp dụng | Lý do kỹ thuật | Bài kiểm thử |
 |---|---|---|---|---|
@@ -103,3 +127,28 @@ V27 cập nhật seed V21 chưa bị sửa sang ngưỡng 50 triệu; giữ rule
 | `FraudPersistencePort` & `FraudReviewService` | Đảo ngược phụ thuộc (`Dependency Inversion`) | **Hexagonal Outbound Port** | `FraudReviewService` (`application`) chỉ phụ thuộc vào `FraudPersistencePort` (`application.port`), được kiểm tra tự động bởi `ModuleBoundaryArchTest`. | `FraudFlagIT`, `ModuleBoundaryArchTest` |
 
 ---
+
+## 9. Kế hoạch kiểm thử và bằng chứng
+
+| Đầu việc | Tình huống cần đối chiếu | Oracle |
+|---|---|---|
+| FRD-01.1 | Đánh giá và phiên bản quy tắc ở luồng thành công, biên và khi lỗi | Giá trị lớn từ ngưỡng cấu hình; tần suất >5 intent trong (terminalAt−600s, terminalAt]. Replay không tạo intent mới. Cờ giữ rule/version và dữ kiện đã lọc. |
+| FRD-01.2 | Lưu dữ liệu và cô lập lỗi ở luồng thành công, biên và khi lỗi | Cờ duy nhất theo transfer/rule/version. Lỗi engine chỉ được tiếp tục sau khi phục hồi savepoint và xác nhận transaction dùng được. Lỗi Audit bắt buộc hoàn tác toàn T2. |
+| FRD-01.3 | Tra cứu và thẩm định ở luồng thành công, biên và khi lỗi | Chỉ Operations được ghi quyết định. OPEN/UNDER_REVIEW được xử lý, cờ terminal hoặc đang khóa trả 409. Quyết định và Audit cùng commit; BLOCK hậu kiểm giữ nguyên tiền đã chuyển. |
+
+Báo cáo và artifact được dẫn tại [bằng chứng của task](evidence/BE-FRD-01-verification-report.md). Test độc lập kiểm contract/mapping và hành vi thành phần. Kiểm transaction, khóa và dữ liệu liên module phải đối chiếu PostgreSQL cùng provider thật. Mỗi lượt ghi lệnh thực tế, revision, môi trường, expected, actual, artifact và giới hạn.
+
+## 10. Phối hợp và điều kiện đóng
+
+Đối chiếu từng tiêu chí mục 3 với báo cáo và artifact được dẫn ở phần kiểm thử và phạm vi provider/môi trường được ghi trong report. Mốc kiểm riêng thành phần, tích hợp và xác nhận người phụ trách được theo dõi riêng trong [kế hoạch](README.md). Trạng thái của một lần kiểm lịch sử được giữ theo phiên bản của lần đó.
+
+## Change Log
+
+| Phiên bản | Ngày | Thay đổi |
+|---|---|---|
+| `v0.1`–`v0.4` | 11–14/11/2026 | Khởi tạo đặc tả rule engine, review workflow và đối chiếu schema `04` §4.7 / OpenAPI. |
+| `v1.0` | 18/11/2026 | Chuẩn hóa văn phong tiếng Việt, đồng bộ ngưỡng `HIGH_FREQUENCY` (`> 5` lệnh trong `600s` theo `DEC-TRF-009`), thứ tự ghi audit `C2` (`DEC-TRF-007`) và chuỗi migration `V10` (`DEC-COM-001`). |
+
+| Ngày | Thay đổi cấu trúc |
+|---|---|
+| 13/12/2026 | Chuẩn hóa mục tiêu, nguồn/phụ thuộc, đầu việc/AC, đặc tả, kiểm chứng và điều kiện đóng theo cấu trúc task Transfer. Giữ nội dung và kết quả lịch sử. |

@@ -9,7 +9,27 @@
 
 ---
 
-## 1. Ma trận Kiểm chứng (`Verification Matrix`)
+## 1. Trạng thái và phạm vi
+
+Báo cáo giữ kết quả thành phần tại mốc 18/11/2026. Các dòng chờ tích hợp bên dưới phản ánh thời điểm đó. Đầu việc NOT-01.1–3 được nhóm lại trong task ngày 13/12; tên bài kiểm thử gốc và cặp expected/actual trong ma trận bên dưới dùng để đối chiếu từng tiêu chí.
+
+## 2. Nguồn yêu cầu và tiêu chí nghiệm thu
+
+[Thiết kế module](../../design.md) và [kế hoạch task](../README.md) ghi mã BR/FR/AC, trách nhiệm và đầu ra. Ma trận kiểm chứng ở mục 5 dẫn tới tên test cụ thể. Với các ca transaction liên module, đối chiếu thêm [report tích hợp](../../../../workofteam/integration%20modules/BE-INT-08-verification.md).
+
+## 3. Môi trường và phiên bản nguồn
+
+Môi trường được ghi trong báo cáo gốc là kiểm thử thành phần, PostgreSQL 16 qua Testcontainers và dữ liệu tổng hợp. Các yêu cầu Java/Docker và lệnh được giữ trong mục 5 khi bản gốc có ghi. Bản báo cáo ngày 18/11 chưa gắn một SHA cố định cho toàn bộ kết quả; tra evidence của mốc tích hợp để lấy revision tương ứng. Đợt sắp xếp ngày 13/12 chỉ đọc artifact đã có.
+
+## 4. Quy trình đối chiếu
+
+1. Chọn tiêu chí trong task, tìm dòng kiểm chứng và tên test ở mục 5.
+2. Đọc điều kiện và kết quả mong đợi, rồi đối chiếu kết quả thực tế cùng phạm vi môi trường của lượt chạy.
+3. Khi cần tái lập, dùng lệnh trong phần kết quả gốc và chuẩn bị dependency của suite. Lưu lượt chạy mới theo revision và môi trường mới.
+
+## 5. Expected, Actual và artifact gốc
+
+### Ma trận Kiểm chứng (`Verification Matrix`)
 
 | Hạng mục kiểm tra | Bài kiểm thử / Thủ tục | Kết quả mong đợi | Kết quả thực tế | Trạng thái |
 |---|---|---|---|---|
@@ -29,7 +49,7 @@
 
 **Đối chiếu ngày 12/12 đối với dòng rollback T2.** Tại commit `72b00b9d` ngày 18/11, tên method ở bảng trên không khớp source. Method `t2RollbackLeavesZeroNotificationRows` có phần thân nhưng thiếu `@Test`. Riêng ghi nhận PASS ngày 18/11 chưa đủ để xác nhận JUnit đã chạy ca này. Sau khi khôi phục đăng ký test, JUnit của VP-02 ghi nhận thành công ca **1. T2 rollback leaves zero notification rows**. [Phân tích VP-02](../../../../../integration-e2e-audit/evidence/VP-02/2026-12-03-195549-vp02-repair-bdee2c9/run.md) · [JUnit của lượt backend-check-success](../../../../../integration-e2e-audit/evidence/VP-02/2026-12-03-195549-vp02-repair-bdee2c9/backend-check-success/junit/TEST-com.simulatedbank.banking.notification.application.NotificationTransactionalOutboxIT.xml)
 
-## 2. Lệnh Tái lập Kiểm thử
+### Lệnh Tái lập Kiểm thử
 
 Từ thư mục `digitalbanking-backend/` (yêu cầu Java 21 và Docker cho Testcontainers):
 
@@ -50,10 +70,21 @@ Từ thư mục `digitalbanking-backend/` (yêu cầu Java 21 và Docker cho Tes
 
 Chi tiết lựa chọn lưu trữ và ánh xạ tới bài kiểm thử nằm trong [task triển khai](../BE-NOT-01-transactional-outbox.md).
 
-## 4. Change Log
+### Change Log
 
 | Phiên bản | Ngày | Thay đổi |
 |---|---|---|
 | `v0.1`–`v0.10` | 11–15/11/2026 | Triển khai `NotificationPayloadValidator`, `NotificationRetryPolicy`, `NotificationOutboxService`, `NotificationOutboxWorker` và kiểm thử PostgreSQL Testcontainers. |
 | `v0.11`–`v0.14` | 15/11/2026 | Hoàn thiện `NotificationEntity`, `NotificationJpaRepository`, `NotificationMapper`, `NotificationPersistencePort`, `NotificationDeliveryPort` và rule ArchUnit (72 tests Notification PASS). |
 | `v1.0` | 18/11/2026 | Chuẩn hóa báo cáo tiếng Việt, loại bỏ đường dẫn máy cá nhân và đồng bộ quyết định `DEC-COM-001`, `DEC-ID-006`, `DEC-TRF-011`. |
+
+
+## 6. Giới hạn và bàn giao tích hợp
+
+Các số lượng PASS ở đây thuộc snapshot thành phần. Caller thật, quyền HTTP, browser, delivery và dữ liệu tiền chỉ được kết luận khi report tích hợp tương ứng có assertion. [Report tích hợp](../../../../workofteam/integration%20modules/BE-INT-08-verification.md) và [kế hoạch task](../README.md) dẫn đường đọc tiếp. Những ghi nhận lịch sử về tên khóa, migration và chờ ghép giữ nguyên ý nghĩa theo ngày của báo cáo.
+
+## Change Log
+
+| Ngày | Thay đổi |
+|---|---|
+| 13/12/2026 | Bổ sung phạm vi, nguồn/tiêu chí, môi trường/revision, cách đối chiếu và giới hạn theo cấu trúc evidence Transfer. Giữ bảng expected/actual và số liệu gốc. |

@@ -127,3 +127,7 @@ Theo yêu cầu tiếp theo của Thịnh, các module dùng README làm trang t
 ### Đối chiếu sau review độc lập ngày 12/12
 
 Theo yêu cầu của Thịnh trong chat, đã sửa trách nhiệm đếm intent, khóa chuỗi Audit và chú thích bằng chứng rollback T2 của Notification. Thiết kế Advisory nêu đánh đổi khi điểm thấp bỏ cảnh báo rule. Thiết kế Notification dẫn ca lỗi OTP và lỗi SMS kết quả trong BE-INT-08. README Fraud dẫn tới bằng chứng theo ba thời điểm. Các hồ sơ archive dễ nhầm đã có nhãn lịch sử. Nền 16884b60, working tree có thay đổi trước lượt này. Đã kiểm 91 đích liên kết tương đối trong 13 tài liệu, đích heading mới và testcase rollback trong JUnit backend-check-success của VP-02. Kết quả thuộc lượt chạy đã lưu.
+
+### Chuẩn hóa nội dung theo mẫu Transfer ngày 13/12/2026
+
+Yêu cầu của Thịnh trong chat bao gồm cả sườn mục và nội dung trong file. Đã đối chiếu các loại hồ sơ trong Transfer: thiết kế, task 01–07, kế hoạch, các nhóm matrix/proposal/verification/handoff và ops. Ba module dùng thiết kế bảy nhóm mục, có tasks/README theo dõi phụ thuộc, sáu task có nguồn/dependency/đầu việc/AC và heading chuyên môn, bốn report thành phần có phạm vi/môi trường/revision/expected/actual/giới hạn. Các mã đầu việc bổ sung phục vụ truy vết tài liệu, không thay tên test lịch sử. Giữ nguyên các số liệu đã lưu; bản gốc chưa có SHA thì ghi thiếu dữ kiện. Kiểm 215 đích file tương đối thuộc phần hiện hành đều tồn tại. Không chạy test ứng dụng trong lượt chỉnh cấu trúc này.

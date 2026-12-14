@@ -11,7 +11,36 @@ Nguồn ngữ nghĩa chung là [DESIGN-ADV-06](../../../../docs-common/design/06
 
 Quy tắc chọn mức cảnh báo và ý nghĩa với khách nằm trong [thiết kế nghiệp vụ](../design.md). Các lượt kiểm và giới hạn môi trường nằm trong [chỉ mục bằng chứng](evidence/BE-AI-verification-index.md).
 
-## Contract và tương thích
+
+## 1. Mục tiêu và phạm vi
+
+Cảnh báo nháp Rule và SystemOne. Chỉ đọc lịch sử được phép theo mốc thời gian thống nhất, phân biệt thiếu dữ liệu với giá trị 0. Rule C1–C5 và burst theo đúng phiên bản chính sách.
+
+Phạm vi yêu cầu của task là Extension theo DEC-AI-04/05; ma trận DESIGN-ADV-07. Thiết kế toàn module nằm ở [design.md](../design.md), thứ tự phụ thuộc và tiêu chí theo dõi tại [kế hoạch task](README.md).
+
+## 2. Nguồn và phụ thuộc
+
+Nguồn cần đối chiếu gồm SRS, Database, API contracts, thiết kế liên quan trong docs-common và OpenAPI. Các mã quyết định cụ thể được giữ trong nguồn tham chiếu đầu tài liệu và phần đặc tả của task. Khi nguồn mâu thuẫn, ghi lại mục bị ảnh hưởng để owner phân xử trước khi thay đổi hành vi.
+
+| Phụ thuộc | Hợp đồng và trách nhiệm |
+|---|---|
+| Module phối hợp | Transfer kiểm quyền/ownership và cung cấp projection; Fraud đánh giá; FE hiển thị theo capability; SystemOne nhận aggregate; staff đọc trace theo quyền. |
+| Common | Dùng context, lỗi an toàn, cấu hình và các primitive đã có. |
+| QA và owner liên quan | Đối chiếu cùng vector với provider thật và lưu revision/môi trường của từng lượt. |
+
+## 3. Đầu việc và tiêu chí nghiệm thu
+
+Các mã dưới đây là mã truy vết tài liệu bổ sung ngày 13/12/2026. Chúng nhóm lại yêu cầu đã có để đối chiếu; kết quả lịch sử vẫn gắn với tên test trong báo cáo gốc.
+
+| ID | Công việc | Đầu ra và điều kiện nghiệm thu |
+|---|---|---|
+| AI-05.1 | Dữ kiện và kết quả rule | Chỉ đọc lịch sử được phép theo mốc thời gian thống nhất, phân biệt thiếu dữ liệu với giá trị 0. Rule C1–C5 và burst theo đúng phiên bản chính sách. |
+| AI-05.2 | Kết hợp provider và tương thích | Điểm hợp lệ chọn NONE/YELLOW/RED theo cấu hình. Thiếu điểm hợp lệ dùng kết quả rule. Thiếu điều kiện gọi phải bỏ provider. Response v4 và client cũ giữ contract riêng. |
+| AI-05.3 | Giải thích và bảo vệ dữ liệu | Customer chỉ nhận sáu trường v4. Trace best-effort, staff đọc theo quyền. Đổi nháp phải bỏ kết quả cũ; Confirm và OTP hoạt động theo Transfer. |
+
+<a id="contract-và-tương-thích"></a>
+
+## 4. Contract và tương thích
 
 - OpenAPI1.9.0; endpoint vẫn `POST /api/v1/transfer-risk-assessment`.
 - FE hiện gửi `X-Advisory-Capability: scenarios-v4` và `includeClassifier=true`.
@@ -21,7 +50,9 @@ Quy tắc chọn mức cảnh báo và ý nghĩa với khách nằm trong [thi�
 
 Nguồn ngữ nghĩa: [API contracts](../../../../docs-common/07.%20API%20contracts.md), [design advisory](../../../../docs-common/design/06.%20transfer-advisory.md), [OpenAPI](../../../../openapi/digital-banking-v1.yaml).
 
-## Kiến trúc và dữ liệu
+<a id="kiến-trúc-và-dữ-liệu"></a>
+
+## 5. Kiến trúc và dữ liệu
 
 Transfer kiểm actor/ownership nguồn, resolve đích rồi lấy projections read-only tại cùng mốc T. Fraud public API `PreTransferAdvisory` sở hữu đánh giá scenario/provider; caller Transfer không phụ thuộc Fraud domain/config trực tiếp. Rule ưu tiên C5→C2→C3→C4→C1; burst toàn customer được xét theo capability. Không giữ DB transaction trong lúc gọi provider.
 
@@ -43,7 +74,9 @@ Phạm vi chỉ tài khoản đích R, không phải toàn bộ tài khoản cù
 
 Snapshot tương ứng được lưu trong trace/admin. Khách không được xem lịch sử chi tiết của bên nhận.
 
-## Timeout, cấu hình và vận hành
+<a id="timeout-cấu-hình-và-vận-hành"></a>
+
+## 6. Timeout, cấu hình và vận hành
 
 | Lớp | Giá trị hiện hành | Giới hạn |
 |---|---|---|
@@ -57,10 +90,34 @@ Spring Boot không tự đọc .env. Backend trực tiếp cần environment/pro
 
 Không áp chuỗi mới lên DB QA cũ có Flyway history khác. Audit V1–V33 giữ nguyên; advisory V34–V38; V39 hiện là `transfer_advisory_reference` (read-only projection, revoke DML), V40 thêm dual threshold và trace columns. V32/worker binding trong run07/12 chỉ là lịch sử, không phải cơ chế hiện hành.
 
-## Trace, RBAC và giới hạn
+<a id="trace-rbac-và-giới-hạn"></a>
+
+## 7. Trace, RBAC và giới hạn
 
 Trace lưu kết quả rule/provider, facts/completeness, policy/threshold versions, model/prompt, timing, warning level và decision source. App không có API sửa đánh giá.
 
 Transfer lưu advisory draft metadata tại T1; staff query resolve liên kết qua Transfer-owned read-only projection và exact binding. Không dùng lại worker link/update/bảng binding cũ. Trace enqueue vẫn best-effort; thiếu trace/link không chứng minh khách chưa chuyển tiền. Related passes chỉ là các record đã lưu, không bảo đảm đúng hai lượt.
 
 Staff cần FRAUD_READ/FRAUD_REVIEW; customer bị403. Retention/purge, production rollout và owner review chưa tự được đóng bởi quyền triển khai QA.
+
+## 8. Kế hoạch kiểm thử và bằng chứng
+
+| Đầu việc | Tình huống cần đối chiếu | Oracle |
+|---|---|---|
+| AI-05.1 | Dữ kiện và kết quả rule ở luồng thành công, biên và khi lỗi | Chỉ đọc lịch sử được phép theo mốc thời gian thống nhất, phân biệt thiếu dữ liệu với giá trị 0. Rule C1–C5 và burst theo đúng phiên bản chính sách. |
+| AI-05.2 | Kết hợp provider và tương thích ở luồng thành công, biên và khi lỗi | Điểm hợp lệ chọn NONE/YELLOW/RED theo cấu hình. Thiếu điểm hợp lệ dùng kết quả rule. Thiếu điều kiện gọi phải bỏ provider. Response v4 và client cũ giữ contract riêng. |
+| AI-05.3 | Giải thích và bảo vệ dữ liệu ở luồng thành công, biên và khi lỗi | Customer chỉ nhận sáu trường v4. Trace best-effort, staff đọc theo quyền. Đổi nháp phải bỏ kết quả cũ; Confirm và OTP hoạt động theo Transfer. |
+
+Báo cáo và artifact được dẫn tại [bằng chứng của task](evidence/BE-AI-verification-index.md). Test độc lập kiểm contract/mapping và hành vi thành phần. Kiểm transaction, khóa và dữ liệu liên module phải đối chiếu PostgreSQL cùng provider thật. Mỗi lượt ghi lệnh thực tế, revision, môi trường, expected, actual, artifact và giới hạn.
+
+## 9. Phối hợp và điều kiện đóng
+
+Đối chiếu từng tiêu chí mục 3 với báo cáo và artifact được dẫn ở phần kiểm thử và phạm vi provider/môi trường được ghi trong report. Mốc kiểm riêng thành phần, tích hợp và xác nhận người phụ trách được theo dõi riêng trong [kế hoạch](README.md). Trạng thái của một lần kiểm lịch sử được giữ theo phiên bản của lần đó.
+
+## Change Log
+
+
+
+| Ngày | Thay đổi cấu trúc |
+|---|---|
+| 13/12/2026 | Chuẩn hóa mục tiêu, nguồn/phụ thuộc, đầu việc/AC, đặc tả, kiểm chứng và điều kiện đóng theo cấu trúc task Transfer. Giữ nội dung và kết quả lịch sử. |
