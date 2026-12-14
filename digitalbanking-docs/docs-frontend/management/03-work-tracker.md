@@ -712,3 +712,7 @@ Theo chat, che toàn bộ số tài khoản chính chủ v1 mặc định, bấm
 ## FE-REL-UI-MAIN — 13/12/2026
 
 Người dùng yêu cầu push main sau các điều chỉnh giao diện. Bản xuất bản gồm các thay đổi FE, tài liệu và kiểm tra nêu trên. Chưa đóng task cha hoặc xác nhận môi trường thật. [Phiếu trước khi push](../evidence/FE-REL-UI-MAIN/2026-12-13-31798035/run-01.md).
+
+## FE-REL-V1-AI-ADVISORY / FE-03-01 — 14/12/2026
+
+Khôi phục cấu hình CD cho cảnh báo v4, phân biệt thiếu số dư và vượt hạn mức sau PIN. Chrome + Spring + PostgreSQL QA đạt C1–C5, burst, ba giao dịch 15 triệu qua PIN và OTP. Một lượt SystemOne hosted thành công với kết quả không cảnh báo. Đang kiểm chứng triển khai, chưa nghiệm thu FE-TEST-03. [Phiếu, ảnh và đối chiếu](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-14-5c4e302d/run-01.md).

@@ -1490,3 +1490,7 @@ Theo chat ngày 13/12/2026, che toàn bộ số tài khoản chính chủ khi m�
 ## DEC-UI-PUSH-MAIN-20261213
 
 Nguồn chat ngày 13/12/2026, người dùng yêu cầu “giúp tôi push nhánh main”. Xuất bản giao diện khách hàng và nhân viên cùng tài liệu FE hiện tại, giữ lịch sử main. Chưa có xác nhận nghiệm thu hay kết quả CI/CD cho phiên bản mới. [Phiếu phát hành](digitalbanking-docs/docs-frontend/evidence/FE-REL-UI-MAIN/2026-12-13-31798035/run-01.md).
+
+## DEC-ADV-CD-20261214 — Cảnh báo khi xem lại và khoản chuyển 15 triệu
+
+Chat ngày 14/12/2026, người điều hành xác nhận khung vàng C3 trong ảnh và khoản thử 15 triệu. Chỉ đạo ban đầu “Bật cho bản CD và chạy E2E local với dữ liệu tổng hợp, chưa deploy”. Chọn proxy SystemOne theo QA cũ cho một lượt thử tổng hợp. Chỉ đạo sau “Xong rồi deploy đi” cho triển khai bản sửa qua CD hiện hành. Giữ SystemOne hosted theo cấu hình riêng của máy chủ, không đưa khóa vào Git, không đổi DEC-AI-04, hạn mức, PIN hoặc OTP. [Phiếu kiểm](digitalbanking-docs/docs-frontend/evidence/FE-REL-V1-AI-ADVISORY/2026-12-14-5c4e302d/run-01.md).

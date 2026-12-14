@@ -57,6 +57,15 @@ const definitePreT1 = new Set([
   "INSUFFICIENT_BALANCE",
   "LIMIT_EXCEEDED",
 ]);
+
+function transferFailureMessage(code: string, fallback: string) {
+  if (code === "INSUFFICIENT_BALANCE")
+    return "Số dư khả dụng không đủ. Hãy kiểm tra số dư tài khoản nguồn.";
+  if (code === "LIMIT_EXCEEDED")
+    return "Vượt hạn mức chuyển tiền. Hãy kiểm tra hạn mức mỗi giao dịch và hạn mức còn lại trong ngày.";
+  return fallback;
+}
+
 export function createTransferController(config: {
   client: ApiClient;
   csrf: () => string;
@@ -220,7 +229,7 @@ export function createTransferController(config: {
         emit({
           phase: "rejected",
           code: error.code,
-          message: error.message,
+          message: transferFailureMessage(error.code, error.message),
           meta: error.meta,
           bodyCorrelationId: error.problem?.correlationId,
         });
@@ -298,13 +307,17 @@ export function createTransferController(config: {
         } catch {
           /* Keep warning on storage error. */
         }
+        const code = outcome.failureCode ?? outcome.code;
         emit({
           phase: "failed",
           reference: outcome.reference,
-          code: outcome.failureCode ?? outcome.code,
+          code,
           meta: outcome.meta,
           bodyCorrelationId: outcome.bodyCorrelationId,
-          message: "Hệ thống xác nhận giao dịch thất bại.",
+          message: transferFailureMessage(
+            code,
+            "Hệ thống xác nhận giao dịch thất bại.",
+          ),
         });
         finish();
       } else if (outcome.kind === "challenge")

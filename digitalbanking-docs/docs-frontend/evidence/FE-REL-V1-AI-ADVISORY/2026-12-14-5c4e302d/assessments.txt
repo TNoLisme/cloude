@@ -1,0 +1,16 @@
+ assessment_id | classifier_status | classifier_http_status |     rule_status      |     final_status     | decision_source | total_duration_ms
+---------------+-------------------+------------------------+----------------------+----------------------+-----------------+-------------------
+             1 | SUCCESS           |                    200 | WARNING              | WARNING              | PROVIDER        |                86
+             2 | SUCCESS           |                    200 | WARNING              | WARNING              | PROVIDER        |                27
+             3 | SUCCESS           |                    200 | WARNING              | WARNING              | PROVIDER        |                18
+             4 | SUCCESS           |                    200 | WARNING              | WARNING              | PROVIDER        |                17
+             5 | SKIPPED           |                        | INSUFFICIENT_HISTORY | INSUFFICIENT_HISTORY | NONE            |                11
+             6 | HTTP_ERROR        |                    503 | WARNING              | WARNING              | RULE            |                13
+             7 | HTTP_ERROR        |                    503 | WARNING              | WARNING              | RULE            |                14
+             8 | SUCCESS           |                    200 | WARNING              | NO_WARNING           | PROVIDER        |                15
+             9 | SUCCESS           |                    200 | WARNING              | WARNING              | PROVIDER        |                13
+            10 | SKIPPED           |                        | WARNING              | WARNING              | RULE            |                 9
+            11 | SUCCESS           |                    200 | INSUFFICIENT_HISTORY | WARNING              | PROVIDER        |                10
+            12 | SUCCESS           |                    200 | WARNING              | WARNING              | PROVIDER        |                12
+            13 | SUCCESS           |                    200 | WARNING              | NO_WARNING           | PROVIDER        |              2037
+(13 rows)

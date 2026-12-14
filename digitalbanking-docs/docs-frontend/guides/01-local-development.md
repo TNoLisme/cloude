@@ -385,3 +385,17 @@ Demo: đăng nhập `qa-sender` bằng mật khẩu QA và OTP từ hộp SMS QA
 Tại bước xác nhận PIN chuyển tiền, thử nhập mã bắt đầu bằng số 0, xóa một chữ số rồi nhập đủ 6 số. Kiểm tra mỗi ô chỉ hiện dấu chấm và nút xác nhận bật khi đủ 6 số. Chọn **Quay lại** để hủy và kiểm tra mã được xóa khi mở lại.
 
 Để kiểm tra bộ đếm PIN mà không cần khóa tài khoản thật, chạy `pnpm test src/features/transfers/v1/M5TransferPage.pin.test.tsx` trong thư mục frontend. Test dùng đồng hồ giả lập để kiểm tra số lượt sau khi hết khóa, chặn nút và submit form trong thời gian `Retry-After` (số giây hoặc ngày giờ HTTP), sau đó cho phép thử lại thủ công.
+
+### Cảnh báo v4 trên CD và QA · 14/12/2026
+
+Thay hướng dẫn hai lượt DEC-AI-03. CD truyền cờ cho Vite khi build và cho hai biến Compose khi triển khai SSH. Máy chủ cần dùng compose.yaml đã cập nhật. Nếu triển khai EC2 riêng, cần bật cả APP_TRANSFER_ADVISORY_ENABLED=true và APP_TRANSFER_ADVISORY_SCENARIOS_ENABLED=true trong môi trường backend rồi tạo lại service. Bật riêng route sẽ trả UNAVAILABLE cho v4. SystemOne chỉ bật trên máy chủ có cấu hình đã duyệt và secret riêng. Khi tắt provider, rule vẫn đánh giá.
+
+Với backend QA đã seed và cổng proxy tương ứng, chạy từ FE:
+
+```sh
+VITE_ENABLE_MOCKS=false VITE_ADVISORY_SCENARIOS=true pnpm build
+node scripts/check-advisory-build.mjs
+API_PROXY_TARGET=http://127.0.0.1:18080 pnpm preview --port 5173
+```
+
+Kiểm tra một POST v4 khi bấm Tiếp tục. Tham khảo [dữ liệu và thời hạn C3](../../docs-backend/modules/fraud/demo/BE-AI-07-cases-and-demo.md) và [phiếu E2E](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-14-5c4e302d/run-01.md). Lệnh build thường vẫn tắt chức năng khi không cấu hình.

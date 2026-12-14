@@ -211,3 +211,7 @@ Che số tài khoản nguồn và số tài khoản nhận cùng chủ trong c�
 - Panel **Xác thực mã PIN giao dịch** hiển thị người nhận, số tiền, 6 ô PIN trên một hàng theo kiểu OTP, số lần thử hoặc thời điểm hết khóa. Mỗi chữ số hiện thành dấu chấm. Viền xanh đánh dấu vị trí nhập. Nút **Xác nhận PIN** chỉ bật khi đủ 6 số và được phép thử. **Quay lại** xóa PIN và trở về review. Sau xác thực PIN, luồng nhận kết quả hoặc tiếp tục OTP theo phản hồi 428.
 - Khi proof hết hạn trong cửa sổ retry, màn đối chiếu cho phép xác thực lại PIN cho đúng yêu cầu đang giữ. Focus chuyển tới tiêu đề panel khi đổi bước.
 - Sau khi hết khóa ngay trên màn hình, hiển thị số lượt còn lại theo phản hồi xác thực mới nhất. Khi nhận 429 có thời gian chờ, dùng thông báo đếm ngược chung, khóa ô PIN và nút **Xác nhận PIN**. Người dùng có thể **Quay lại**. Nút xác nhận ở bước xem lại vẫn chờ hết thời gian này. Hết thời gian chờ, mở lại thao tác và không tự gửi mã.
+
+### Kiểm tra bản CD · 14/12/2026
+
+Cảnh báo vàng C3 nhắc đối chiếu tổng tiền và các khoản đã chuyển tới cùng tài khoản ngay trước hai nút hành động. Thông báo sau PIN phân biệt số dư khả dụng không đủ và vượt hạn mức theo giao dịch hoặc ngày, kể cả trên kết quả FAILED có mã. Không hiển thị nội dung lỗi thô. [Ảnh C3](../../evidence/FE-REL-V1-AI-ADVISORY/2026-12-14-5c4e302d/c3-15m.png) · [Biên nhận](../../evidence/FE-REL-V1-AI-ADVISORY/2026-12-14-5c4e302d/receipt-15000000.png).

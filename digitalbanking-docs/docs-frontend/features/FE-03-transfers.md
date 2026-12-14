@@ -200,3 +200,7 @@ Xác thực PIN thành công cấp proof 5 phút. Chỉ giữ proof và khóa id
 Kịch bản: chuyển nhỏ PIN → kết quả, giao dịch đủ hạn mức PIN → OTP → kết quả, nhập sai đến lúc khóa, thiết lập bằng mật khẩu và đổi PIN tại Bảo mật. Xem [phiếu chạy](../evidence/FE-03-01-TRANSACTION-PIN/2026-12-14-16884b60/run-01.md).
 
 Ngày 14/12/2026, bổ sung hai ca cho FE-03-01-TRANSACTION-PIN. Sau khi hết khóa, phản hồi mới có `remainingAttempts` hợp lệ thay thế bộ đếm cũ. Nếu API trạng thái hoặc xác thực PIN trả 429 có `Retry-After` còn hiệu lực, FE đếm ngược và chặn gửi đến hết hạn, kể cả khi xác thực lại cho cùng giao dịch. Người dùng chủ động thử lại. Xem [phiếu sửa lỗi](../evidence/FE-03-01-TRANSACTION-PIN/2026-12-14-1c4d9530/run-02.md).
+
+### Kiểm tra giao dịch và kết quả sau PIN · 14/12/2026
+
+Bản CD bật đánh giá v4 trên màn xem lại. Cảnh báo C3 phụ thuộc kết luận cuối của API. Khoản 15 triệu trong hạn mức vẫn thực hiện bước xác thực do máy chủ yêu cầu. Với 422 từ chối trước khi tạo lệnh hoặc FAILED có mã giao dịch, FE giải thích riêng INSUFFICIENT_BALANCE và LIMIT_EXCEEDED theo mã API. Giữ nguyên xử lý kết quả chưa xác định. [E2E](../evidence/FE-REL-V1-AI-ADVISORY/2026-12-14-5c4e302d/run-01.md).

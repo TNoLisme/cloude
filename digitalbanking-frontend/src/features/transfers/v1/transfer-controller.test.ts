@@ -193,6 +193,33 @@ it("keeps 422 terminal replay FAILED and never turns it into a success toast", a
   expect(recovery.read()).toBe("clear");
   expect(terminal).toHaveBeenCalledTimes(1);
 });
+it.each([
+  ["INSUFFICIENT_BALANCE", "Số dư khả dụng không đủ"],
+  ["LIMIT_EXCEEDED", "Vượt hạn mức"],
+])(
+  "explains %s before creation and on a failed receipt",
+  async (code, reason) => {
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(problem(code, 422))
+      .mockResolvedValueOnce(
+        problem("TRANSFER_FAILED", 422, {
+          reference: ref,
+          transferStatus: "FAILED",
+          failureCode: code,
+        }),
+      );
+    const { controller } = setup(fetcher);
+    for (const phase of ["rejected", "failed"]) {
+      controller.start({ ...payload, amount: "15000000.00" });
+      await vi.waitFor(() =>
+        expect(controller.getSnapshot().phase).toBe(phase),
+      );
+      expect(controller.getSnapshot().message).toContain(reason);
+      controller.reset();
+    }
+  },
+);
 it("separates pre-T1 rejection from unknown, and refuses a malformed terminal proof", async () => {
   const fetcher = vi
     .fn<typeof fetch>()

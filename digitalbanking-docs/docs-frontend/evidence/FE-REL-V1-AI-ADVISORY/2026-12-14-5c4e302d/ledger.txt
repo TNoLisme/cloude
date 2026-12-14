@@ -1,0 +1,12 @@
+ transfer_id |  status   |   amount    | step_up | legs | net  | traces
+-------------+-----------+-------------+---------+------+------+--------
+          10 | COMPLETED | 15000000.00 | t       |    2 | 0.00 |      1
+          11 | COMPLETED | 15000000.00 | t       |    2 | 0.00 |      1
+          13 | COMPLETED | 15000000.00 | t       |    2 | 0.00 |      1
+(3 rows)
+
+       action       | count
+--------------------+-------
+ TRANSFER_COMPLETED |     3
+ TRANSFER_CREATED   |     3
+(2 rows)
