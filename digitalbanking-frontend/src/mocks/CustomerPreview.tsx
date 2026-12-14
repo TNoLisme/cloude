@@ -1,3 +1,4 @@
+import { BackButton } from "../shared/ui/BackAction";
 import { useEffect, useState } from "react";
 import { Button, Descriptions, Select, Spin, Alert } from "antd";
 import { Icon, Illustration } from "../components/icons";
@@ -367,9 +368,9 @@ export function CustomerDashboard({
                   }
                 />
                 {view === "detail" && (
-                  <Button onClick={() => go("/customer")}>
+                  <BackButton onClick={() => go("/customer")}>
                     Quay lại danh sách
-                  </Button>
+                  </BackButton>
                 )}
                 {current.isPending && (
                   <div role="status">

@@ -59,7 +59,7 @@ it("only enables a role proposal for a target returned by the real directory con
     name: "Xem lại đề xuất",
   }) as HTMLButtonElement;
   expect(review.disabled).toBe(true);
-  await screen.findByRole("option", { name: "22 · OPERATIONS" });
+  await screen.findByRole("option", { name: "22 · Vận hành" });
   fireEvent.change(screen.getByLabelText("Mã người dùng"), {
     target: { value: "22" },
   });
@@ -103,12 +103,12 @@ it("clears selection when moving to another server-controlled page", async () =>
           },
   }));
   mount(request);
-  await screen.findByRole("option", { name: "22 · OPERATIONS" });
+  await screen.findByRole("option", { name: "22 · Vận hành" });
   fireEvent.change(screen.getByLabelText("Mã người dùng"), {
     target: { value: "22" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Nhân viên tiếp theo" }));
-  await screen.findByRole("option", { name: "23 · AUDITOR" });
+  await screen.findByRole("option", { name: "23 · Kiểm toán viên" });
   expect(
     (
       screen.getByRole("button", {
@@ -116,7 +116,7 @@ it("clears selection when moving to another server-controlled page", async () =>
       }) as HTMLButtonElement
     ).disabled,
   ).toBe(true);
-  expect(screen.queryByRole("option", { name: "22 · OPERATIONS" })).toBeNull();
+  expect(screen.queryByRole("option", { name: "22 · Vận hành" })).toBeNull();
   await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
 });
 it("keeps mutation disabled when the directory is unavailable", async () => {
@@ -158,7 +158,7 @@ it("locks a previously selected target after a failed background refresh", async
     defaultOptions: { queries: { retry: false } },
   });
   mount(request, query);
-  await screen.findByRole("option", { name: "22 · OPERATIONS" });
+  await screen.findByRole("option", { name: "22 · Vận hành" });
   fireEvent.change(screen.getByLabelText("Mã người dùng"), {
     target: { value: "22" },
   });

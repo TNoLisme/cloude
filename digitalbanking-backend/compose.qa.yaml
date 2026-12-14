@@ -1,6 +1,7 @@
 services:
   backend:
     environment:
+      APP_TRANSACTION_PIN_ENABLED: ${APP_TRANSACTION_PIN_ENABLED:-true}
       SPRING_PROFILES_ACTIVE: local
       APP_QA_SEED: "true"
       APP_QA_PASSWORD: ${APP_QA_PASSWORD:?Set a disposable QA password of at least 16 characters}

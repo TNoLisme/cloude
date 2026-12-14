@@ -123,10 +123,10 @@ it.each(["OPERATIONS", "ADMIN", "AUDITOR"] as const)(
     );
     mount("/staff/transactions", [role]);
     await screen.findByRole("link", { name: reference });
-    fireEvent.change(screen.getByRole("textbox", { name: "Customer ID" }), {
+    fireEvent.change(screen.getByRole("textbox", { name: "Mã khách hàng" }), {
       target: { value: "2001" },
     });
-    fireEvent.change(screen.getByRole("textbox", { name: "Account ID" }), {
+    fireEvent.change(screen.getByRole("textbox", { name: "Mã tài khoản" }), {
       target: { value: account.accountId },
     });
     fireEvent.click(screen.getByRole("button", { name: "Lọc" }));

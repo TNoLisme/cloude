@@ -1,3 +1,4 @@
+import { BackButton } from "../../shared/ui/BackAction";
 import { useRef, useState } from "react";
 import {
   Alert,
@@ -417,7 +418,7 @@ export function TransferPage() {
                       <Input.TextArea rows={3} maxLength={140} />
                     </Form.Item>
                     <div className="form-actions">
-                      <Button
+                      <BackButton
                         disabled={action.disabled}
                         onClick={() => {
                           setStep(0);
@@ -426,7 +427,7 @@ export function TransferPage() {
                         }}
                       >
                         Quay lại
-                      </Button>
+                      </BackButton>
                       <ActionButton action={action} htmlType="submit">
                         Tiếp tục
                       </ActionButton>
@@ -449,7 +450,7 @@ export function TransferPage() {
                 Số dư chỉ cập nhật sau khi hệ thống xác nhận giao dịch hoàn tất.
               </Note>
               <div className="form-actions">
-                <Button
+                <BackButton
                   disabled={action.disabled}
                   onClick={() => {
                     if (!flow.intent) return;
@@ -460,7 +461,7 @@ export function TransferPage() {
                   }}
                 >
                   Quay lại
-                </Button>
+                </BackButton>
                 <ActionButton action={action} htmlType="submit">
                   Xác nhận chuyển
                 </ActionButton>

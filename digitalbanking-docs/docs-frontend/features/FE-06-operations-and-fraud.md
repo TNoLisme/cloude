@@ -145,3 +145,7 @@ Route /staff/advisory được giữ khi khôi phục phiên staff. Có thể m�
 ## UI staff — 10/12/2026
 
 Thiết kế lại card/form/button/icon theo yêu cầu người dùng, chỉ trình bày. Hành vi nghiệp vụ và contract không đổi. Shared và screen design ghi phạm vi; [phiếu thực thi](../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md). Chờ review UI.
+
+## Giao diện nhân viên bằng tiếng Việt · 13/12/2026
+
+Cờ rủi ro dùng tên loại quy tắc, mức độ và trạng thái thẩm định bằng tiếng Việt. Lịch sử đánh giá trước khi chuyển tiền thể hiện riêng kết luận, số tiền, tài khoản đã che, thời gian, phương pháp và phản hồi SystemOne. Không có cảnh báo, chưa đủ lịch sử và không thể đánh giá là ba kết quả khác nhau. Nhãn tra cứu khách hàng và tài khoản dùng tiếng Việt. [Phiếu kiểm tra](../evidence/FE-STAFF-VI/2026-12-13-31798035/run-01.md).

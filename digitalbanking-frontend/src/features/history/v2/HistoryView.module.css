@@ -133,11 +133,136 @@
   gap: 14px;
   margin-top: 18px;
 }
-.amount {
-  font-size: 28px;
-  font-weight: 700;
+.backRow {
+  margin-bottom: 24px;
+}
+.detailCard {
+  max-width: 840px;
+  margin: 0 auto 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px #173b5e06;
+}
+.detailHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--color-border);
+}
+.detailHeader h2 {
+  margin: 0;
+  font-size: 20px;
   color: var(--color-heading);
+}
+.detailIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  font-size: 21px;
+  flex-shrink: 0;
+}
+.amountHero {
+  margin: 24px 32px 0;
+  padding: 28px 20px;
+  border-radius: 16px;
   text-align: center;
+  background: var(--color-surface-muted);
+}
+.amountHero[data-direction="CREDIT"] {
+  background: var(--color-success-subtle);
+}
+.amountHero[data-direction="DEBIT"] {
+  background: #fff3f2;
+}
+.amountHero > span {
+  color: var(--color-text-helper);
+  font-size: 14px;
+}
+.amountHero p {
+  margin: 8px 0 16px;
+  line-height: 1.25;
+}
+.detailAmount {
+  font-size: clamp(26px, 4vw, 38px);
+  letter-spacing: -0.7px;
+}
+.longAmount {
+  font-size: clamp(16px, 4.8vw, 30px);
+  white-space: nowrap;
+}
+.transactionTime {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  color: var(--color-text-helper);
+  font-size: 14px;
+}
+.transactionTime time {
+  font-weight: 600;
+  color: var(--color-heading);
+}
+.detailGrid {
+  margin: 8px 32px 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+}
+.detailGrid > div {
+  min-width: 0;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.detailGrid > div:last-child {
+  border-bottom: 0;
+}
+.detailGrid dt {
+  font-size: 14px;
+  color: var(--color-text-helper);
+  margin-bottom: 8px;
+}
+.detailGrid dd {
+  margin: 0;
+  color: var(--color-heading);
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.detailGrid .reference {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+}
+.fullWidth {
+  grid-column: 1 / -1;
+}
+@media (max-width: 600px) {
+  .detailHeader {
+    padding: 20px;
+  }
+  .detailHeader h2 {
+    font-size: 18px;
+  }
+  .amountHero {
+    margin: 20px 16px 0;
+    padding: 24px 12px;
+  }
+  .detailGrid {
+    margin: 8px 20px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .transactionTime time {
+    flex-basis: 100%;
+  }
 }
 .tableRegion {
   width: 100%;

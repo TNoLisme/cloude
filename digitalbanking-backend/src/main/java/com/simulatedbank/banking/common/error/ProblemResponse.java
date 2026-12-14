@@ -32,7 +32,7 @@ public record ProblemResponse(URI type, String title, int status, String detail,
     static Map<String, Object> checkedExtensions(ErrorCode code, Map<String, Object> extensions) {
         Map<String, Object> copy = Map.copyOf(extensions);
         Set<String> allowed = Set.of("challenge", "reference", "transferStatus", "failureCode", "lockedUntil",
-                "retryAfterSeconds");
+                "retryAfterSeconds", "remainingAttempts");
         if (!allowed.containsAll(copy.keySet())) {
             throw new IllegalArgumentException("Unsupported problem extension");
         }
@@ -48,8 +48,14 @@ public record ProblemResponse(URI type, String title, int status, String detail,
         if (copy.containsKey("challenge")) {
             checkChallenge(copy.get("challenge"));
         }
-        if (copy.containsKey("lockedUntil") && code != ErrorCode.AUTH_ACCOUNT_LOCKED) {
-            throw new IllegalArgumentException("Lock expiry requires AUTH_ACCOUNT_LOCKED");
+        if (copy.containsKey("lockedUntil")
+                && code != ErrorCode.AUTH_ACCOUNT_LOCKED && code != ErrorCode.AUTH_CHALLENGE_LOCKED) {
+            throw new IllegalArgumentException("Lock expiry requires an account or challenge lock");
+        }
+        if (copy.containsKey("remainingAttempts")
+                && ((code != ErrorCode.AUTH_INVALID_CREDENTIALS && code != ErrorCode.AUTH_CHALLENGE_LOCKED)
+                    || !(copy.get("remainingAttempts") instanceof Integer remaining) || remaining < 0)) {
+            throw new IllegalArgumentException("Remaining attempts requires an authentication failure and a nonnegative count");
         }
         if (copy.containsKey("lockedUntil") && !(copy.get("lockedUntil") instanceof Instant)) {
             throw new IllegalArgumentException("Lock expiry must be an Instant");

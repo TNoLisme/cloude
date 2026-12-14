@@ -143,3 +143,17 @@ Phạm vi chỉ trình bày; quyền, masking, API/payload, validation, dữ li�
 ### Customer header — bỏ Bảo mật lặp lại / 12/12/2026
 
 Theo ảnh/chat người dùng, V1CustomerDashboard topbar giữ brand/lời chào/tên người dùng và Đăng xuất; bỏ nút Bảo mật ở topActions. Menu desktop/mobile vẫn giữ link Bảo mật /security/devices theo securitySettings; SecurityWorkspaceShell/staff và route policy không đổi. Không chỉnh CSS hoặc quyền. Chrome mock1440/768/360 xác minh header không còn nút trùng, logout vẫn hiện và menu mở được trang Bảo mật. [Phiếu/ảnh](../../evidence/FE-02-01-HEADER-SECURITY/2026-12-12-4ddaf17c/run-01.md). Chờ review UI.
+
+## FE-04-01-TX-READABILITY — 12/12/2026
+
+Theo chat/ảnh người dùng12/12, các control mang nghĩa quay lại dùng src/shared/ui/BackAction.tsx: BackButton (AntD) và BackLink (Router Link), ArrowLeftOutlined trang trí + nhãn chữ hiện có, nền xanh nhạt/viền xanh/radius12, min-height44px, hover/focus rõ và wrap chữ. Giữ callback/to/disabled và quy trình cũ, không dùng history(-1) ngầm hoặc thêm request. Áp customer account/history, auth recovery, staff lookup/audit/approval/roles, security shell, lỗi403/404 và các preview có control tương ứng; các màn kế thừa style chung. Nút Thực hiện giao dịch khác đã có arrow-left/nền primary giữ thiết kế hiện có. Chờ review UI; [phiếu và ảnh](../../evidence/FE-04-01-TX-READABILITY/2026-12-12-31798035/run-01.md).
+
+
+## FE-STAFF-RESPONSIBILITIES — 13/12/2026
+
+V1StaffWorkspace hiển thị các vai trò của user.roles bằng tiếng Việt cạnh tên. CHECKER hiện riêng khi có trong user.privileges. Chỉ nhắc khả năng duyệt theo phạm vi nếu phiên có quyền mở approvals. Menu Tạo đề xuất dẫn tới /staff/maker-checker, Yêu cầu phê duyệt dẫn tới /staff/approvals. Auditor thấy Nhật ký kiểm toán trước các tra cứu. Tài khoản kiêm nhiệm vẫn giữ các mục theo vai trò được cấp. Nhãn và nút tự xuống dòng trên màn nhỏ. [Phiếu và ảnh](../../evidence/FE-STAFF-RESPONSIBILITIES/2026-12-13-31798035/run-01.md). Chờ người dùng review UI.
+
+
+## Số tài khoản và điều hướng khách hàng · 13/12/2026
+
+Bỏ nút “Về khu vực làm việc” trong SecurityWorkspaceShell phía khách hàng, giữ đường về Trang chủ qua trình đơn. Nút quay lại của nhân viên vẫn giữ nguyên. [Phiếu kiểm tra](../../evidence/FE-02-01-ACCOUNT-VISIBILITY/2026-12-13-31798035/run-01.md).

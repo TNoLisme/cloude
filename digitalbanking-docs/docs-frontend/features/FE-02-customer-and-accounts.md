@@ -157,3 +157,8 @@ Theo chat người dùng, bỏ nút Bảo mật ở thanh lời chào customer v
 ### FE-02-01-SELF-FULL-NUMBERS — 12/12/2026
 
 Chốt người điều hành12/12/2026: self phone đầy đủ/null tại hồ sơ; STK chính chủ đầy đủ tại home/account/source selector/history account filter. Không mở phone/accountNumber cho staff hoặc counterparty/history/receipt. Email/CCCD/OTP/quyền/DB schema không đổi. Hiện trực tiếp, không OTP riêng khi đọc; no-store và không plaintext log/persistent storage. GET self dùng OwnerCustomerProfile/OwnerAccountsResponse/OwnerAccountDetail theo v1.10.0; giữ DTO cũ cho staff. Chốt mới thay ghi chú PROFILE-PHONE chờ quyết định. Hành vi rollout và fallback ở API standard; [phiếu](../evidence/FE-02-01-SELF-FULL-NUMBERS/2026-12-12-4ddaf17c/run-01.md). Chưa owner sign-off hoặc nghiệm thu task cha.
+
+
+## Số tài khoản và điều hướng khách hàng · 13/12/2026
+
+Số tài khoản chính chủ được che toàn bộ khi vào trang chủ và thông tin tài khoản. Trang chủ có hai nút mắt độc lập. Khi đổi tài khoản, số và số dư trở về trạng thái che. Thông tin tài khoản có một nút mắt cho tổng số dư, số dư từng tài khoản, số tài khoản trong danh sách và ô tra cứu. Hồ sơ vẫn hiện số chính chủ do API trả về. [Phiếu kiểm tra](../evidence/FE-02-01-ACCOUNT-VISIBILITY/2026-12-13-31798035/run-01.md).

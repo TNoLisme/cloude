@@ -1,0 +1,13 @@
+
+ RUN  v3.2.4 C:/project/cloude/digitalbanking-frontend
+
+ ✓ src/features/approvals/v1/RoleDirectory.test.tsx (4 tests) 4180ms
+   ✓ only enables a role proposal for a target returned by the real directory contract  1831ms
+   ✓ clears selection when moving to another server-controlled page  1222ms
+   ✓ keeps mutation disabled when the directory is unavailable  305ms
+   ✓ locks a previously selected target after a failed background refresh  819ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  22:44:23
+   Duration  27.30s (transform 767ms, setup 0ms, collect 21.26s, tests 4.18s, environment 1.28s, prepare 170ms)

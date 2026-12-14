@@ -1,5 +1,13 @@
 # ADMIN-ROLES — Quản trị role và privilege
 
+## Bố cục form v1 — 12/12/2026
+
+`/staff/roles`, component `RoleProposal` trong `src/features/approvals/v1/RoleApprovalActions.tsx` dùng CSS module riêng. Ba fieldset/legend đánh số: Nhân viên → Nội dung thay đổi → Lý do đề xuất. Nhóm cách nhau 32px, label/control gap10px, pagination flex wrap gap12px; thao tác/vai trò hai cột gap24px. Native select rộng hết vùng nhập, cao tối thiểu48px, giữ label và focus-visible. Lý do không bắt buộc, 4 hàng, max500 và bộ đếm, mô tả qua aria-describedby.
+
+Desktop: form và tóm tắt hai cột, sidebar300px/gap36px. Tóm tắt lấy ID hợp lệ/thao tác/role hoặc CHECKER từ state sẵn có, nhắc người duyệt độc lập; không suy diễn kết quả đã áp dụng. Viewport≤1100px về một cột; ≤600px các field xếp dọc và footer CTA full width. Footer tách bằng đường viền, nhắc kiểm tra và nút Xem lại đề xuất có icon mũi tên. Quyền, payload, cursor/reset selection, điều kiện khóa, review/OTP giữ nguyên.
+
+Yêu cầu chat12/12: các trường thoáng hơn và giao diện bớt đơn giản. Đã xem ảnh Chromium1440/768/360 với session/directory tổng hợp, không tràn ngang; review nhánh CHECKER mở được, không có POST. Chờ review UI; không nghiệm thu API thật. [Phiếu và ảnh](../../evidence/FE-08-01-ROLE-LAYOUT/2026-12-12-31798035/run-01.md). Phần preview v2 lịch sử bên dưới giữ nguyên.
+
 > Trong bản FE-REL-V1-AUDIT-14, combobox nhân viên đích lấy staff directory phân trang. FE khóa lựa chọn khi BE từ chối và loại actor hiện tại khỏi danh sách.
 
 | Thuộc tính | Giá trị |
@@ -69,3 +77,16 @@ Role/privilege và maker–checker giữ policy/action/review/challenge hiện c
 Theo yêu cầu người dùng trong chat10/12, staff dùng nền xanh xám, header card xanh nhạt, viền/shadow nhẹ, icon outline cạnh tiêu đề và nhãn; khoảng cách body18px, panel24px, input nền nhạt, ID dài wrap. CSS `src/shared/ui/staff-appearance.css` scoped `.staff-workspace` dùng chung cho workspace v1 và các preview staff sẵn có. `Panel.icon` là tùy chọn trang trí, giữ heading/text/label. Maker–checker grid min440px, gap24px, field gap8px; màn hẹp tự về một cột. Button có trạng thái hover/focus/disabled/loading, chữ được wrap, hỗ trợ reduced motion. Nút đăng xuất v1 staff/customer có icon và nền đỏ nhạt. Modal vận hành dùng `.staff-maintenance` riêng để áp style qua portal, tab teal nhạt, label trên input, primary action rõ ràng. Tham khảo pattern button của [shadcn/ui](https://github.com/shadcn-ui/ui) và [tài liệu button](https://ui.shadcn.com/docs/components/button), triển khai bằng Ant Design hiện có, không thêm dependency.
 
 Phạm vi chỉ trình bày; quyền, masking, API/payload, validation, dữ liệu và quy trình approval giữ nguyên. Chờ người dùng review UI; kết quả và giới hạn tại [phiếu chạy](../../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md).
+
+## Control quay lại — 12/12/2026
+
+Control quay lại trong source/preview của màn kế thừa BackButton/BackLink có ArrowLeftOutlined, nền xanh nhạt, min44px, hover/focus/disabled và chữ wrap theo [shared navigation](../shared/02-layouts-and-navigation.md). Giữ destination/callback/flow/permissions hiện có; không đổi API. [phiếu và ảnh](../../evidence/FE-04-01-TX-READABILITY/2026-12-12-31798035/run-01.md).
+
+
+## FE-STAFF-RESPONSIBILITIES — 13/12/2026
+
+Nhãn Quản trị viên và đặc quyền CHECKER (nếu có) nằm ở đầu workspace. Mục Quản trị vai trò giữ form hiện hành. Đề xuất thay đổi quyền do chính mình tạo hoặc nhắm vào chính mình bị loại khỏi vùng có thể duyệt. Màn chi tiết nêu lý do khi chỉ được đọc. [Phiếu và ảnh](../../evidence/FE-STAFF-RESPONSIBILITIES/2026-12-13-31798035/run-01.md). Chờ người dùng review UI.
+
+## Giao diện nhân viên bằng tiếng Việt · 13/12/2026
+
+Bộ chọn nhân viên và phần tóm tắt hiển thị vai trò bằng tiếng Việt. Phân biệt việc gán vai trò với cấp quyền phê duyệt. Mã quyền chỉ dùng trong hợp đồng và kiểm tra phân quyền. [Phiếu kiểm tra](../../evidence/FE-STAFF-VI/2026-12-13-31798035/run-01.md).

@@ -298,6 +298,7 @@ export const makerCheckerHandlers = [
       size = Number(q.get("size") ?? 20);
     const all = [...approvals.values()]
       .filter(visible)
+      .filter((x) => !q.has("makerId") || q.get("makerId") === x.maker.userId)
       .filter(
         (x) => !q.get("requestType") || q.get("requestType") === x.requestType,
       )

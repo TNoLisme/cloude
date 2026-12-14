@@ -135,3 +135,16 @@ Theo chỉ đạo người dùng trong chat12/12/2026, danh sách lịch sử cu
 ### FE-04-01-COLLAPSIBLE-FILTER — 12/12/2026
 
 Theo chat người dùng, bộ lọc lịch sử customer có Thu gọn/Mở rộng ở header, mặc định mở. Ẩn chỉ phần nhập/nút Lọc, giữ draft và filter đã áp dụng, URL/query/page và tập COMPLETED. Không reset filter hay refetch chỉ do toggle; kết quả và điều hướng vẫn dùng được, keyboard/screen reader có expanded/controls. Không lưu preference qua reload hoặc đổi API/BE/staff. [Design](../design/screens/CUST-HISTORY.md), [phiếu/checks](../evidence/FE-04-01-COLLAPSIBLE-FILTER/2026-12-12-4ddaf17c/run-01.md).
+
+## Chi tiết dễ đọc và số tiền theo chiều — 12/12/2026
+
+Chốt chat/ảnh12/12 thay lựa chọn giữ status customer detail trước đây: CUST-TX bỏ dòng Trạng thái và Chiều giao dịch, đổi nhãn Tạo lúc thành Thời gian giao dịch (vẫn createdAt server). Số tiền nằm trong vùng tóm tắt với thời gian; metadata dùng dl grid nhãn trên/giá trị dưới, desktop2 cột/mobile1 cột, mã/nội dung dài wrap. Direction vẫn được giữ trong API và dùng cho +xanh CREDIT/−đỏ DEBIT, INTERNAL trung tính, không biến amount thành số âm trong request. History list và staff vẫn giữ trạng thái/chiều chữ hiện có. Back giữ filter/page, thêm icon/nền theo shared BackAction. Chờ review UI/mock; [phiếu](../evidence/FE-04-01-TX-READABILITY/2026-12-12-31798035/run-01.md).
+
+## Giao diện nhân viên bằng tiếng Việt · 13/12/2026
+
+Bộ lọc giao dịch của nhân viên dùng “Mã khách hàng” và “Mã tài khoản”. Giữ nguyên truy vấn customerId, accountId và điều kiện lọc theo chiều. [Phiếu kiểm tra](../evidence/FE-STAFF-VI/2026-12-13-31798035/run-01.md).
+
+
+## Số tài khoản và điều hướng khách hàng · 13/12/2026
+
+Bộ lọc theo tài khoản của chính chủ mặc định che số. Bấm mắt để xem, thu gọn bộ lọc để che lại. Truy vấn chỉ dùng accountId. Dữ liệu bên giao dịch và biên lai vẫn theo bản đã che trên máy chủ. [Phiếu kiểm tra](../evidence/FE-02-01-ACCOUNT-VISIBILITY/2026-12-13-31798035/run-01.md).

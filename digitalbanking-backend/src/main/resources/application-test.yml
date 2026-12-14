@@ -10,6 +10,9 @@ spring:
     clean-disabled: false
 
 app:
+  security:
+    transaction-pin:
+      enabled: false
   transfer:
     enabled: false
   crypto:

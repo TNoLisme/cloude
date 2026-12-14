@@ -1,9 +1,13 @@
+import { AccountVisibilityButton } from "../../../shared/ui/AccountVisibilityButton";
+import { ownerNumber } from "../../../shared/lib/owner-number";
+import { useState } from "react";
 import { Descriptions, Tag } from "antd";
 import { Panel, date } from "../../../components/shared";
 import { formatMoney } from "../../../shared/lib/money";
 import type { V1AccountDetail } from "./customer-read-api";
 
 export function AccountDetail({ account }: { account: V1AccountDetail }) {
+  const [visible, setVisible] = useState(false);
   const status =
     account.status === "ACTIVE"
       ? "Đang hoạt động"
@@ -14,7 +18,14 @@ export function AccountDetail({ account }: { account: V1AccountDetail }) {
           : "Trạng thái chưa hỗ trợ";
   return (
     <Panel narrow title="Tài khoản VND">
-      <p className="balance-value">{formatMoney(account.availableBalance)}</p>
+      <p className="balance-value">
+        {visible ? formatMoney(account.availableBalance) : "••••••••"}{" "}
+        <AccountVisibilityButton
+          subject="số dư và số tài khoản"
+          visible={visible}
+          onChange={setVisible}
+        />
+      </p>
       <Descriptions
         column={1}
         colon={false}
@@ -27,7 +38,7 @@ export function AccountDetail({ account }: { account: V1AccountDetail }) {
           {
             key: "number",
             label: "Số tài khoản",
-            children: account.accountNumber ?? account.accountNumberMasked,
+            children: ownerNumber(account, visible),
           },
           { key: "currency", label: "Loại tiền", children: account.currency },
           { key: "status", label: "Trạng thái", children: <Tag>{status}</Tag> },

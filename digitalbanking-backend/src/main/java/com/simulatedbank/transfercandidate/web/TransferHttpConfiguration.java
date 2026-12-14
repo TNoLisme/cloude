@@ -1,6 +1,7 @@
 package com.simulatedbank.transfercandidate.web;
 
 import com.simulatedbank.banking.common.config.AppProperties;
+import com.simulatedbank.banking.identity.api.TransactionPinPort;
 import com.simulatedbank.banking.transfer.application.AccountOwnershipPort;
 import com.simulatedbank.banking.transfer.application.AuditEventPort;
 import com.simulatedbank.banking.transfer.application.FraudFlagReadPort;
@@ -13,6 +14,7 @@ import com.simulatedbank.banking.transfer.application.TransferStaffScope;
 import com.simulatedbank.banking.transfer.application.TransferTelemetry;
 import io.micrometer.core.instrument.MeterRegistry;
 import java.time.Clock;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.annotation.Bean;
 
 /** Explicit Transfer HTTP registration. The application scan does not activate this configuration. */
@@ -41,7 +43,8 @@ public class TransferHttpConfiguration {
 
     @Bean
     public TransferController transferController(TransferCreateService createService, TransferQueryService queryService,
-            AppProperties properties) {
-        return new TransferController(createService, queryService, properties.security().http().maxRequestBodyBytes());
+            AppProperties properties, ObjectProvider<TransactionPinPort> transactionPins) {
+        return new TransferController(createService, queryService, properties.security().http().maxRequestBodyBytes(),
+                transactionPins.getIfAvailable(TransactionPinPort::disabled));
     }
 }

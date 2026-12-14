@@ -1,3 +1,4 @@
+import { BackLink } from "./BackAction";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Brand } from "../../components/shared";
@@ -79,9 +80,11 @@ export function SecurityWorkspaceShell({
       <div className={styles.workspace}>
         <header className={styles.topbar}>
           <span>{user.displayName}</span>
-          <Link className="ant-btn ant-btn-default" to={back}>
-            Về khu vực làm việc
-          </Link>
+          {!customer && (
+            <BackLink className="ant-btn ant-btn-default" to={back}>
+              Về khu vực làm việc
+            </BackLink>
+          )}
         </header>
         {children}
       </div>

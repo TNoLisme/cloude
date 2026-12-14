@@ -1,6 +1,14 @@
-import { Alert, Button, Descriptions, Spin } from "antd";
+import { AccountNumberField } from "../../../shared/ui/AccountNumberField";
+import { ownerNumber } from "../../../shared/lib/owner-number";
+import { Alert, Button, Spin } from "antd";
 import { useState } from "react";
-import { DownOutlined, FilterOutlined, UpOutlined } from "@ant-design/icons";
+import {
+  DownOutlined,
+  FilterOutlined,
+  UpOutlined,
+  ClockCircleOutlined,
+  SwapOutlined,
+} from "@ant-design/icons";
 import { useQuery } from "@tanstack/react-query";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
@@ -8,7 +16,8 @@ import { historyApi } from "./history-api";
 import type { createV1HistoryReadApi } from "../v1/history-read-api";
 import type { createV1CustomerReadApi } from "../../accounts/v1/customer-read-api";
 import { customerApi } from "../../accounts/v2/customer-api";
-import { formatMoney } from "../../../shared/lib/money";
+import { TransactionAmount } from "../../../shared/ui/TransactionAmount";
+import { BackButton } from "../../../shared/ui/BackAction";
 import {
   wholeVndToMoney,
   moneyToWholeVndInput,
@@ -73,6 +82,7 @@ export function HistoryView({
     maxAmount: moneyToWholeVndInput(maxAmount),
   });
   const [filterError, setFilterError] = useState("");
+  const [showNumbers, setShowNumbers] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(true);
   const rawPage = params.get("page") ?? "0";
   const page =
@@ -216,7 +226,9 @@ export function HistoryView({
         }
       />
       {reference ? (
-        <Button onClick={() => goList(page)}>Về lịch sử</Button>
+        <div className={styles.backRow}>
+          <BackButton onClick={() => goList(page)}>Về lịch sử</BackButton>
+        </div>
       ) : (
         <section
           className={styles.filterBox}
@@ -241,7 +253,10 @@ export function HistoryView({
               }
               aria-expanded={filtersOpen}
               aria-controls="history-filter-fields"
-              onClick={() => setFiltersOpen((open) => !open)}
+              onClick={() => {
+                setShowNumbers(false);
+                setFiltersOpen((open) => !open);
+              }}
             >
               {filtersOpen ? "Thu gọn bộ lọc" : "Mở rộng bộ lọc"}
             </Button>
@@ -249,27 +264,36 @@ export function HistoryView({
           <div id="history-filter-fields" hidden={!filtersOpen}>
             <div className={styles.filters}>
               <label htmlFor="history-account">Tài khoản</label>
-              <select
-                id="history-account"
-                value={draft.accountId}
-                onChange={(event) =>
-                  setDraft({
-                    ...draft,
-                    accountId: event.target.value,
-                    direction: "",
-                  })
-                }
+              <AccountNumberField
+                visible={showNumbers}
+                onChange={setShowNumbers}
+                canReveal={!!v1Customer && !!accountList.data?.items.length}
               >
-                <option value="">Tất cả</option>
-                {accountList.data?.items.map((account) => (
-                  <option key={account.accountId} value={account.accountId}>
-                    {"accountNumber" in account &&
-                    typeof account.accountNumber === "string"
-                      ? account.accountNumber
-                      : account.accountNumberMasked}
-                  </option>
-                ))}
-              </select>
+                <select
+                  id="history-account"
+                  value={draft.accountId}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      accountId: event.target.value,
+                      direction: "",
+                    })
+                  }
+                >
+                  <option value="">Tất cả</option>
+                  {accountList.data?.items.map((account, index, items) => (
+                    <option key={account.accountId} value={account.accountId}>
+                      {v1Customer
+                        ? ownerNumber(
+                            account,
+                            showNumbers,
+                            items.length > 1 ? index + 1 : undefined,
+                          )
+                        : account.accountNumberMasked}
+                    </option>
+                  ))}
+                </select>
+              </AccountNumberField>
               <label htmlFor="history-direction">Chiều giao dịch</label>
               <select
                 id="history-direction"
@@ -400,7 +424,10 @@ export function HistoryView({
                       </td>
                       <td>{label(item.direction, directionText)}</td>
                       <td className={styles.moneyCell}>
-                        {formatMoney(item.amount)}
+                        <TransactionAmount
+                          amount={item.amount}
+                          direction={item.direction}
+                        />
                       </td>
                       <td>
                         <span
@@ -437,56 +464,59 @@ export function HistoryView({
         </Panel>
       )}
       {reference && detail.data && (
-        <Panel narrow title="Thông tin giao dịch">
-          <p className={styles.amount}>{formatMoney(detail.data.amount)}</p>
-          <Descriptions
-            column={1}
-            colon={false}
-            items={[
-              {
-                key: "reference",
-                label: "Mã giao dịch",
-                children: detail.data.reference,
-              },
-              {
-                key: "direction",
-                label: "Chiều giao dịch",
-                children: label(detail.data.direction, directionText),
-              },
-              {
-                key: "status",
-                label: "Trạng thái",
-                children: label(detail.data.status, statusText),
-              },
-              {
-                key: "counterparty",
-                label: "Đối tác",
-                children: detail.data.counterparty.displayName,
-              },
-              {
-                key: "number",
-                label: "Tài khoản đối tác",
-                children: detail.data.counterparty.accountNumberMasked,
-              },
-              {
-                key: "description",
-                label: "Nội dung",
-                children: detail.data.description || "—",
-              },
-              {
-                key: "purpose",
-                label: "Mục đích chuyển tiền",
-                children:
-                  purposeLabels[detail.data.purposeCategory ?? "UNKNOWN"],
-              },
-              {
-                key: "created",
-                label: "Tạo lúc",
-                children: date(detail.data.createdAt),
-              },
-            ]}
-          />
-        </Panel>
+        <section
+          className={styles.detailCard}
+          aria-labelledby="transaction-info-title"
+        >
+          <header className={styles.detailHeader}>
+            <span className={styles.detailIcon} aria-hidden="true">
+              <SwapOutlined />
+            </span>
+            <h2 id="transaction-info-title">Thông tin giao dịch</h2>
+          </header>
+          <div
+            className={styles.amountHero}
+            data-direction={detail.data.direction}
+          >
+            <span>Số tiền giao dịch</span>
+            <p>
+              <TransactionAmount
+                className={`${styles.detailAmount} ${detail.data.amount.length > 17 ? styles.longAmount : ""}`}
+                amount={detail.data.amount}
+                direction={detail.data.direction}
+              />
+            </p>
+            <div className={styles.transactionTime}>
+              <ClockCircleOutlined aria-hidden="true" />
+              <span>Thời gian giao dịch</span>
+              <time dateTime={detail.data.createdAt}>
+                {date(detail.data.createdAt)}
+              </time>
+            </div>
+          </div>
+          <dl className={styles.detailGrid}>
+            <div className={styles.fullWidth}>
+              <dt>Mã giao dịch</dt>
+              <dd className={styles.reference}>{detail.data.reference}</dd>
+            </div>
+            <div>
+              <dt>Đối tác</dt>
+              <dd>{detail.data.counterparty.displayName}</dd>
+            </div>
+            <div>
+              <dt>Tài khoản đối tác</dt>
+              <dd>{detail.data.counterparty.accountNumberMasked}</dd>
+            </div>
+            <div className={styles.fullWidth}>
+              <dt>Nội dung</dt>
+              <dd>{detail.data.description || "—"}</dd>
+            </div>
+            <div className={styles.fullWidth}>
+              <dt>Mục đích chuyển tiền</dt>
+              <dd>{purposeLabels[detail.data.purposeCategory ?? "UNKNOWN"]}</dd>
+            </div>
+          </dl>
+        </section>
       )}
     </>
   );
@@ -546,7 +576,10 @@ export function RecentTransactions({
                   <strong>{item.counterparty.displayName}</strong>
                   <small>{date(item.createdAt)}</small>
                 </span>
-                <strong>{formatMoney(item.amount)}</strong>
+                <TransactionAmount
+                  amount={item.amount}
+                  direction={item.direction}
+                />
               </button>
             ))}
           </div>

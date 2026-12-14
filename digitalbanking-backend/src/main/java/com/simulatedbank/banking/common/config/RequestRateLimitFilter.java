@@ -63,6 +63,12 @@ final class RequestRateLimitFilter extends OncePerRequestFilter {
                             limits.transferPerCustomerPerMinute(), Duration.ofMinutes(1));
                 } else if (session != null && path.equals("/api/v1/auth/step-up/verify")) {
                     retry = limiter.acquire("step-up", session.userId(), limits.stepUpPerUserPer5Minutes(), Duration.ofMinutes(5));
+                } else if (session != null && path.equals("/api/v1/auth/transaction-pin")) {
+                    retry = limiter.acquire("transaction-pin-management", session.userId(),
+                            limits.loginPerUsernamePerMinute(), Duration.ofMinutes(1));
+                } else if (session != null && path.equals("/api/v1/auth/transaction-pin/verify")) {
+                    retry = limiter.acquire("transaction-pin-verify", session.userId(),
+                            limits.otpVerifyPerUserPerMinute(), Duration.ofMinutes(1));
                 } else if (path.matches("/api/v1/auth/challenges/[^/]+/resend")) {
                     retry = limiter.acquire("otp-resend-ip", request.getRemoteAddr(),
                             limits.otpVerifyPerUserPerMinute(), Duration.ofMinutes(1));

@@ -1,3 +1,4 @@
+import { BackLink } from "../shared/ui/BackAction";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Alert, Button, Result } from "antd";
 import {
@@ -6,7 +7,6 @@ import {
   Outlet,
   Route,
   Routes,
-  Link,
   useLocation,
 } from "react-router-dom";
 function PreviewRouteSignal() {
@@ -167,11 +167,7 @@ export function App() {
                   status="403"
                   title="Bạn không có quyền truy cập"
                   subTitle="Khu vực này yêu cầu quyền phù hợp."
-                  extra={
-                    <Link to="/">
-                      <Button type="primary">Về khu vực của bạn</Button>
-                    </Link>
-                  }
+                  extra={<BackLink to="/">Về khu vực của bạn</BackLink>}
                 />
               }
             />
@@ -181,7 +177,7 @@ export function App() {
                 <Result
                   status="404"
                   title="Không tìm thấy nội dung"
-                  extra={<Link to="/">Về trang chính</Link>}
+                  extra={<BackLink to="/">Về trang chính</BackLink>}
                 />
               }
             />

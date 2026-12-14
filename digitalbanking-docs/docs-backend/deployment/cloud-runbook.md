@@ -116,3 +116,9 @@ Record actual rebuild duration against `RTO ≤ 30m`; if target misses, mark lim
 - Preserve logs/evidence.
 - Stop VM khi không cần để kiểm soát cost.
 - Record resource state và restart command.
+
+## V41 — PIN giao dịch (Demo/EC2)
+
+CD trên main đồng bộ FE lên S3, invalidation CloudFront và deploy image BE qua ECR/EC2. Cấu hình PIN mặc định bật ngay trong image. Khi BE khởi động, Flyway áp V41 trên DB hiện tại. Theo dõi health và migration version 41, sau đó dùng session CUSTOMER gọi `GET /api/v1/auth/transaction-pin` qua route CloudFront để thấy 200, `enabled: true` và trạng thái PIN. Kiểm tra tầng proxy chuyển tiếp cookie, CSRF và `X-Transaction-Pin-Token` cho API chuyển tiền. Đợi invalidation xong rồi tải lại FE.
+
+V41 seed PIN demo dùng chung `123456` cho CUSTOMER đang tồn tại theo DEC-TX-PIN-20261214. Chỉ dùng fixture tổng hợp để demo. Xác nhận SMS OTP và hạn mức 10 triệu/lệnh cho actor demo nếu chạy kịch bản Step-up. Cơ chế tắt khẩn cấp cần biến `APP_TRANSACTION_PIN_ENABLED=false` thực sự được truyền vào container. Nếu máy EC2 dùng Compose cũ, cập nhật mapping env của service backend trước khi recreate container. Giữ volume PostgreSQL khi triển khai và khi tắt tính năng.

@@ -1,3 +1,4 @@
+import { BackButton } from "../../../shared/ui/BackAction";
 import { LogoutOutlined } from "@ant-design/icons";
 import { useState, type ReactNode } from "react";
 import { Alert, Button, Spin } from "antd";
@@ -307,7 +308,9 @@ export function V1CustomerDashboard({
               />
             )}
           {view === "detail" && (
-            <Button onClick={() => go("/customer")}>Quay lại danh sách</Button>
+            <BackButton onClick={() => go("/customer")}>
+              Quay lại danh sách
+            </BackButton>
           )}
           {view !== "history" &&
             view !== "recovery" &&

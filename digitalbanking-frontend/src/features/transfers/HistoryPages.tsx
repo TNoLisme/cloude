@@ -1,3 +1,4 @@
+import { BackLink } from "../../shared/ui/BackAction";
 import { useState } from "react";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { Button, Form, Input, Select, Table, Descriptions, Alert } from "antd";
@@ -338,7 +339,7 @@ export function TransferDetailPage() {
               <Button onClick={() => void query.refetch()}>
                 Kiểm tra trạng thái
               </Button>
-              <Link to="/customer/transfers">Về lịch sử</Link>
+              <BackLink to="/customer/transfers">Về lịch sử</BackLink>
             </div>
           </Panel>
         )

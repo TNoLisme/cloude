@@ -244,7 +244,7 @@ describe("AdvisoryAssessmentTracePanel", () => {
     renderWorkspace("/staff/advisory", fetcher);
     fireEvent.click(await screen.findByText("#201"));
     expect(
-      await screen.findByText(/mức cảnh báo đỏ do provider quyết định/i),
+      await screen.findByText(/mức cảnh báo đỏ do nhà cung cấp quyết định/i),
     ).toBeTruthy();
     expect(screen.getByText(/vàng 0.7 \/ đỏ 0.9/i)).toBeTruthy();
     expect(
@@ -288,12 +288,16 @@ describe("AdvisoryAssessmentTracePanel", () => {
     renderWorkspace("/staff/advisory", fetcher);
 
     expect(
-      await screen.findByText(
-        /Truy vết đánh giá advisory \(Rule \+ SystemOne\)/i,
-      ),
+      await screen.findByText(/Lịch sử đánh giá trước khi chuyển tiền/i),
     ).toBeTruthy();
     expect(await screen.findByText("#101")).toBeTruthy();
     expect(screen.getByText("#102")).toBeTruthy();
+    expect(
+      screen.getByRole("button", {
+        name: /#101.*Chỉ dùng quy tắc.*350.000 ₫.*Thanh toán hóa đơn.*Có cảnh báo/,
+      }),
+    ).toBeTruthy();
+    expect(screen.queryByText("RULE_ONLY")).toBeNull();
     expect(screen.getAllByText(/Không có điểm/i).length).toBeGreaterThan(0);
 
     fireEvent.click(screen.getByText("#101"));
@@ -331,13 +335,13 @@ describe("AdvisoryAssessmentTracePanel", () => {
 
     renderWorkspace("/staff/advisory", fetcher);
     expect(
-      await screen.findByText(/Không thể tải dữ liệu truy vết advisory/i),
+      await screen.findByText(/Không thể tải lịch sử đánh giá rủi ro/i),
     ).toBeTruthy();
 
     fireEvent.click(screen.getByText("Thử lại"));
     expect(
       await screen.findByText(
-        /Không có bản ghi đánh giá advisory nào trong phạm vi lọc/i,
+        /Không có bản ghi đánh giá rủi ro nào trong phạm vi lọc/i,
       ),
     ).toBeTruthy();
 
@@ -380,7 +384,7 @@ describe("AdvisoryAssessmentTracePanel", () => {
       );
 
     renderWorkspace("/staff/advisory", fetcher);
-    const draftInput = screen.getByLabelText("Draft ID");
+    const draftInput = screen.getByLabelText("Mã bản nháp");
     fireEvent.change(draftInput, { target: { value: "draft-abc" } });
     fireEvent.click(screen.getByText("Áp dụng bộ lọc"));
 

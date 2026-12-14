@@ -1,3 +1,4 @@
+import { decisionBlockReason } from "./model";
 import { useState } from "react";
 import { Button, Descriptions, Input, Select } from "antd";
 import { useQueryClient } from "@tanstack/react-query";
@@ -108,7 +109,7 @@ export function LimitProposal({
           <Descriptions
             column={1}
             items={[
-              { key: "customer", label: "Customer ID", children: customerId },
+              { key: "customer", label: "Mã khách hàng", children: customerId },
             ]}
           />
           <label htmlFor="limit-account">Phạm vi hạn mức</label>
@@ -225,12 +226,8 @@ export function LimitDecision({
       ? payload.accountId === null && detail.targetId === payload.customerId
       : detail.targetType === "ACCOUNT" &&
         detail.targetId === payload.accountId);
-  const mayDecide =
-    targetMatches &&
-    payload.current !== undefined &&
-    detail.status === "PENDING" &&
-    detail.maker.userId !== user.userId &&
-    user.privileges.includes("CHECKER");
+  const blocked = decisionBlockReason(user, detail);
+  const mayDecide = targetMatches && payload.current !== undefined && !blocked;
   return (
     <>
       {targetMatches && (
@@ -299,7 +296,14 @@ export function LimitDecision({
           ))}
         </>
       ) : (
-        <Button disabled>Duyệt / từ chối</Button>
+        <>
+          <p id="approval-block-reason">
+            {blocked ?? "Chưa đủ thông tin để duyệt đề xuất này."}
+          </p>
+          <Button disabled aria-describedby="approval-block-reason">
+            Duyệt / từ chối
+          </Button>
+        </>
       )}
       {action?.kind === "decide" && (
         <ApprovalActionDialog

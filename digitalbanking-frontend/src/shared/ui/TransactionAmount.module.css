@@ -1,0 +1,14 @@
+.amount {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.amount[data-flow="in"] {
+  color: var(--color-success, #237a52);
+}
+.amount[data-flow="out"] {
+  color: var(--color-error, #b53a3a);
+}
+.amount[data-flow="neutral"] {
+  color: var(--color-heading, #173b5e);
+}

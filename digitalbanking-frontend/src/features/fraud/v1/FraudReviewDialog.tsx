@@ -1,3 +1,4 @@
+import { flagStates, flagDecisions } from "../../../shared/lib/staff-labels";
 import { useEffect, useRef, useState } from "react";
 import { Alert, Button, Input, Modal } from "antd";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
@@ -6,10 +7,10 @@ import { fraudApi, fraudFlagSchema, type FraudFlag } from "../v2/fraud-api";
 
 type Review = components["schemas"]["FraudReviewRequest"];
 const decisions = {
-  ALLOW: { label: "Cho phép", status: "ALLOWED" },
-  BLOCK: { label: "Chặn cờ", status: "BLOCKED" },
-  ESCALATE: { label: "Chuyển thẩm định", status: "UNDER_REVIEW" },
-  CLOSE: { label: "Đóng cờ", status: "CLOSED" },
+  ALLOW: { label: flagDecisions.ALLOW, status: "ALLOWED" },
+  BLOCK: { label: flagDecisions.BLOCK, status: "BLOCKED" },
+  ESCALATE: { label: flagDecisions.ESCALATE, status: "UNDER_REVIEW" },
+  CLOSE: { label: flagDecisions.CLOSE, status: "CLOSED" },
 } as const satisfies Record<
   Review["decision"],
   { label: string; status: FraudFlag["status"] }
@@ -180,7 +181,7 @@ export function FraudReviewDialog({
       ]}
     >
       <p>
-        Cờ #{flag.flagId} · {flag.transferReference} · {flag.status}
+        Cờ #{flag.flagId} · {flag.transferReference} · {flagStates[flag.status]}
       </p>
       <label htmlFor="fraud-decision">Quyết định</label>
       <select

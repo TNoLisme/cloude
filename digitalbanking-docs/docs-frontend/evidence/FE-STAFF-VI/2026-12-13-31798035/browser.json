@@ -1,0 +1,164 @@
+{
+  "calls": [
+    {
+      "key": "approvals",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities"
+    },
+    {
+      "key": "approvals",
+      "method": "GET",
+      "path": "/api/v1/auth/session"
+    },
+    {
+      "key": "approvals",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?page=0&size=20"
+    },
+    {
+      "key": "approvals",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals/103"
+    },
+    {
+      "key": "maker-checker",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities"
+    },
+    {
+      "key": "maker-checker",
+      "method": "GET",
+      "path": "/api/v1/auth/session"
+    },
+    {
+      "key": "maker-checker",
+      "method": "GET",
+      "path": "/api/v1/admin/approvals?page=0&size=20&makerId=11"
+    },
+    {
+      "key": "risk",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities"
+    },
+    {
+      "key": "risk",
+      "method": "GET",
+      "path": "/api/v1/auth/session"
+    },
+    {
+      "key": "risk",
+      "method": "GET",
+      "path": "/api/v1/fraud-flags?page=0&size=20"
+    },
+    {
+      "key": "advisory",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities"
+    },
+    {
+      "key": "advisory",
+      "method": "GET",
+      "path": "/api/v1/auth/session"
+    },
+    {
+      "key": "advisory",
+      "method": "GET",
+      "path": "/api/v1/admin/advisory-assessments?page=0&size=20&sort=assessedAt%2Cdesc"
+    },
+    {
+      "key": "audit",
+      "method": "GET",
+      "path": "/api/v1/auth/capabilities"
+    },
+    {
+      "key": "audit",
+      "method": "GET",
+      "path": "/api/v1/auth/session"
+    },
+    {
+      "key": "audit",
+      "method": "GET",
+      "path": "/api/v1/audit?page=0&size=20"
+    }
+  ],
+  "screens": [
+    {
+      "key": "approvals",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "key": "approvals",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "key": "approvals",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "key": "maker-checker",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "key": "maker-checker",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "key": "maker-checker",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "key": "risk",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "key": "risk",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "key": "risk",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "key": "advisory",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "key": "advisory",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "key": "advisory",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "key": "audit",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "key": "audit",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "key": "audit",
+      "width": 360,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "browser": "151.0.7922.34",
+  "pass": true
+}

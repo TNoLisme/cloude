@@ -1,3 +1,8 @@
+import {
+  accountStates,
+  reasons as reasonNames,
+} from "../../../shared/lib/staff-labels";
+import { decisionBlockReason } from "./model";
 import { useState } from "react";
 import { Alert, Button, Descriptions, Space } from "antd";
 import { useNavigate } from "react-router-dom";
@@ -60,11 +65,11 @@ export function AccountStatusProposal({
           .filter((s) => s !== account.status)
           .map((s) => (
             <option key={s} value={s}>
-              {s}
+              {accountStates[s]}
             </option>
           ))}
       </select>
-      <label htmlFor="account-status-reason">Mã lý do</label>
+      <label htmlFor="account-status-reason">Lý do</label>
       <select
         id="account-status-reason"
         value={reason}
@@ -75,7 +80,7 @@ export function AccountStatusProposal({
       >
         {reasons.map((r) => (
           <option key={r} value={r}>
-            {r}
+            {reasonNames[r]}
           </option>
         ))}
       </select>
@@ -98,8 +103,9 @@ export function AccountStatusProposal({
           action={action}
           review={
             <p>
-              Tài khoản #{account.accountId}: {account.status} → {status};{" "}
-              {reason}. Chưa thay đổi cho tới khi có phê duyệt.
+              Tài khoản #{account.accountId}: {accountStates[account.status]} →{" "}
+              {accountStates[status]}; {reasonNames[reason]}. Chưa thay đổi cho
+              tới khi có phê duyệt.
             </p>
           }
           onClose={() => setAction(undefined)}
@@ -143,11 +149,8 @@ export function AccountStatusDecision({
       />
     );
   const p = payload.data;
-  const mayDecide =
-    mayManage(user) &&
-    user.privileges.includes("CHECKER") &&
-    detail.maker.userId !== user.userId &&
-    detail.status === "PENDING";
+  const blocked = decisionBlockReason(user, detail);
+  const mayDecide = !blocked;
   return (
     <>
       <Descriptions
@@ -157,15 +160,20 @@ export function AccountStatusDecision({
           {
             key: "status",
             label: "Trạng thái",
-            children: `${p.previousStatus} → ${p.status}`,
+            children: `${accountStates[p.previousStatus]} → ${accountStates[p.status]}`,
           },
-          { key: "reason", label: "Mã lý do", children: p.reasonCode },
+          {
+            key: "reason",
+            label: "Lý do",
+            children: reasonNames[p.reasonCode],
+          },
         ]}
       />
       <Alert
         type="info"
         message="Hệ thống kiểm lại phiên bản và số dư lúc áp dụng. Đóng tài khoản là thao tác cuối cùng, không thể mở lại."
       />
+      {blocked && <p>{blocked}</p>}
       {mayDecide && (
         <Space>
           {(["APPROVE", "REJECT"] as const).map((decision) => (
@@ -196,8 +204,8 @@ export function AccountStatusDecision({
               {action.kind === "decide" && action.body.decision === "REJECT"
                 ? "Từ chối"
                 : "Duyệt"}{" "}
-              tài khoản #{p.accountId}: {p.previousStatus} → {p.status};{" "}
-              {p.reasonCode}
+              tài khoản #{p.accountId}: {accountStates[p.previousStatus]} →{" "}
+              {accountStates[p.status]}; {reasonNames[p.reasonCode]}
             </p>
           }
           onClose={() => setAction(undefined)}

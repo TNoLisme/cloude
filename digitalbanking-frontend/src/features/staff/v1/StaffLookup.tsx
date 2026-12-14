@@ -1,3 +1,6 @@
+import { accountStates, displayCode } from "../../../shared/lib/staff-labels";
+import { TransactionAmount } from "../../../shared/ui/TransactionAmount";
+import { BackLink } from "../../../shared/ui/BackAction";
 import {
   SearchOutlined,
   FilterOutlined,
@@ -100,7 +103,7 @@ export function StaffAccountRead({
     <>
       <Heading
         title="Chi tiết tài khoản"
-        sub="Tra cứu chỉ đọc theo Account ID."
+        sub="Tra cứu chỉ đọc theo mã tài khoản."
       />
       <Panel
         icon={<SearchOutlined aria-hidden="true" />}
@@ -115,7 +118,7 @@ export function StaffAccountRead({
           }}
         >
           <label>
-            Account ID
+            Mã tài khoản
             <input
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
@@ -127,7 +130,11 @@ export function StaffAccountRead({
         </form>
       </Panel>
       {id && !valid && (
-        <Alert type="warning" role="alert" message="Account ID không hợp lệ." />
+        <Alert
+          type="warning"
+          role="alert"
+          message="Mã tài khoản không hợp lệ."
+        />
       )}
       {valid && detail.isPending && (
         <div role="status">
@@ -149,21 +156,24 @@ export function StaffAccountRead({
           <Descriptions
             column={1}
             items={[
-              { key: "id", label: "Account ID", children: data.accountId },
+              { key: "id", label: "Mã tài khoản", children: data.accountId },
               {
                 key: "owner",
-                label: "Customer ID",
+                label: "Mã khách hàng",
                 children: data.owner.customerId,
               },
               {
                 key: "ownerStatus",
                 label: "Trạng thái khách hàng",
-                children: data.owner.status,
+                children: displayCode(
+                  { ACTIVE: "Đang hoạt động", INACTIVE: "Không hoạt động" },
+                  data.owner.status,
+                ),
               },
               {
                 key: "status",
                 label: "Trạng thái tài khoản",
-                children: data.status,
+                children: displayCode(accountStates, data.status),
               },
               {
                 key: "available",
@@ -243,8 +253,8 @@ function FilterForm({
       }}
     >
       {[
-        ["customerId", "Customer ID"],
-        ["accountId", "Account ID"],
+        ["customerId", "Mã khách hàng"],
+        ["accountId", "Mã tài khoản"],
         ["from", "Từ thời điểm (ISO, bao gồm)"],
         ["to", "Đến thời điểm (ISO, không bao gồm)"],
         ["minAmount", "Số tiền tối thiểu"],
@@ -282,7 +292,7 @@ function FilterForm({
         </select>
       </label>
       <label>
-        Chiều giao dịch (cần Account ID)
+        Chiều giao dịch (cần mã tài khoản)
         <select name="direction" defaultValue={params.get("direction") ?? ""}>
           <option value="">Tất cả</option>
           {Object.entries(directions).map(([value, text]) => (
@@ -373,9 +383,9 @@ export function StaffTransactionRead({ user, client, ending }: Props) {
         </form>
       </Panel>
       {ref ? (
-        <Link to={`/staff/transactions${location.search}`}>
+        <BackLink to={`/staff/transactions${location.search}`}>
           Về danh sách giao dịch
-        </Link>
+        </BackLink>
       ) : (
         <Panel icon={<FilterOutlined aria-hidden="true" />} title="Bộ lọc">
           <fieldset disabled={ending}>
@@ -426,8 +436,12 @@ export function StaffTransactionRead({ user, client, ending }: Props) {
                     {item.reference}
                   </Link>
                   <span>
-                    {formatMoney(item.amount)} · {label(item.status, statuses)}{" "}
-                    · {label(item.direction, directions)}
+                    <TransactionAmount
+                      amount={item.amount}
+                      direction={item.direction}
+                    />{" "}
+                    · {label(item.status, statuses)} ·{" "}
+                    {label(item.direction, directions)}
                   </span>
                   <span>
                     {item.counterparty.displayName} ·{" "}
@@ -477,7 +491,12 @@ export function StaffTransactionRead({ user, client, ending }: Props) {
               {
                 key: "amount",
                 label: "Số tiền",
-                children: formatMoney(data.amount),
+                children: (
+                  <TransactionAmount
+                    amount={data.amount}
+                    direction={data.direction}
+                  />
+                ),
               },
               {
                 key: "status",

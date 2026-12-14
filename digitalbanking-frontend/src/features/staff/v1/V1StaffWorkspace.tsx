@@ -1,4 +1,22 @@
 import {
+  accountStates,
+  displayCode,
+  roleNames,
+  requestNames,
+  approvalStatuses,
+  entities,
+  flagSeverities,
+  flagStates,
+  ruleTypes,
+  flagDecisions,
+} from "../../../shared/lib/staff-labels";
+import {
+  ApprovalRowContent,
+  StatusLabel,
+  StaffPager,
+} from "../../../shared/ui/StaffRecords";
+import { BackButton } from "../../../shared/ui/BackAction";
+import {
   AuditOutlined,
   CheckSquareOutlined,
   DatabaseOutlined,
@@ -12,6 +30,12 @@ import {
 } from "@ant-design/icons";
 import { StaffAccountRead, StaffTransactionRead } from "./StaffLookup";
 import { AuditRead } from "../../audit/v1/AuditSearch";
+import {
+  ApprovalScope,
+  scopeFilters,
+  inScope,
+  type Scope,
+} from "../../approvals/v1/ApprovalScope";
 import { MakerCheckerWorkspace } from "../../approvals/v1/MakerCheckerWorkspace";
 import { AccountStatusDecision } from "../../approvals/v1/AccountStatusActions";
 import { RetentionDecision } from "../../approvals/v1/RetentionDecision";
@@ -123,13 +147,13 @@ function CustomerRead({
     <>
       <Heading
         title="Thông tin khách hàng"
-        sub="Tra cứu chỉ đọc theo customerId trong phạm vi quyền của phiên."
+        sub="Xem hồ sơ và tài khoản theo mã khách hàng trong phạm vi được cấp quyền."
       />
       <Panel
         icon={<SearchOutlined aria-hidden="true" />}
-        title="Tra cứu theo ID"
+        title="Tra cứu theo mã khách hàng"
       >
-        <label htmlFor="staff-customer-id">Customer ID</label>
+        <label htmlFor="staff-customer-id">Mã khách hàng</label>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <Input
             prefix={<UserOutlined aria-hidden="true" />}
@@ -153,7 +177,7 @@ function CustomerRead({
         <Alert
           type="warning"
           role="alert"
-          message="Customer ID không hợp lệ."
+          message="Mã khách hàng không hợp lệ."
         />
       )}
       {valid && mayProfile && (
@@ -171,7 +195,7 @@ function CustomerRead({
               items={[
                 {
                   key: "id",
-                  label: "Customer ID",
+                  label: "Mã khách hàng",
                   children: profile.data.customerId,
                 },
                 {
@@ -225,7 +249,8 @@ function CustomerRead({
                     >
                       {item.accountNumberMasked}
                     </Link>{" "}
-                    · {formatMoney(item.availableBalance)} · {item.status}
+                    · {formatMoney(item.availableBalance)} ·{" "}
+                    {displayCode(accountStates, item.status)}
                   </li>
                 ))}
               </ul>
@@ -253,6 +278,7 @@ function ApprovalRead({
     /^\/staff\/approvals\/([^/]+)$/,
   )?.[1];
   const [page, setPage] = useState(0);
+  const [scope, setScope] = useState<Scope>("all");
   const [requestType, setRequestType] = useState<
     | "LIMIT_CHANGE"
     | "ROLE_CHANGE"
@@ -261,12 +287,18 @@ function ApprovalRead({
     | undefined
   >();
   const list = useQuery({
-    queryKey: staffKey(user, "approvals", page, requestType),
+    queryKey: staffKey(user, "approvals", scope, page, requestType),
     queryFn: ({ signal }) =>
-      approvalApi.list(client, { page, requestType }, signal),
+      approvalApi.list(
+        client,
+        { page, requestType, ...scopeFilters(scope, user) },
+        signal,
+      ),
     enabled: !approvalId,
     ...queryOptions,
   });
+  const rows =
+    list.data?.items.filter((row) => inScope(scope, user, row)) ?? [];
   const detail = useQuery({
     queryKey: staffKey(user, "approval", approvalId),
     queryFn: ({ signal }) =>
@@ -285,11 +317,11 @@ function ApprovalRead({
           icon={<FileSearchOutlined aria-hidden="true" />}
           title="Chi tiết"
         >
-          <Button onClick={() => void navigate("/staff/approvals")}>
+          <BackButton onClick={() => void navigate("/staff/approvals")}>
             Về danh sách
-          </Button>
+          </BackButton>
           {!isApiId(approvalId) && (
-            <Alert type="warning" message="Approval ID không hợp lệ." />
+            <Alert type="warning" message="Mã yêu cầu không hợp lệ." />
           )}
           {detail.isPending && isApiId(approvalId) && <Spin />}
           {detail.isError && (
@@ -301,23 +333,27 @@ function ApprovalRead({
               items={[
                 {
                   key: "id",
-                  label: "Approval ID",
+                  label: "Mã yêu cầu",
                   children: detail.data.approvalId,
                 },
                 {
                   key: "type",
                   label: "Loại yêu cầu",
-                  children: detail.data.requestType,
+                  children: requestNames[detail.data.requestType],
                 },
                 {
                   key: "target",
                   label: "Đối tượng",
-                  children: `${detail.data.targetType} · ${detail.data.targetId}`,
+                  children: `${entities[detail.data.targetType]} · ${detail.data.targetId}`,
                 },
                 {
                   key: "status",
                   label: "Trạng thái",
-                  children: detail.data.status,
+                  children: (
+                    <StatusLabel code={detail.data.status}>
+                      {approvalStatuses[detail.data.status]}
+                    </StatusLabel>
+                  ),
                 },
                 {
                   key: "maker",
@@ -358,7 +394,7 @@ function ApprovalRead({
                   : []),
                 {
                   key: "correlation",
-                  label: "Correlation ID",
+                  label: "Mã truy vết",
                   children: detail.data.correlationId,
                 },
               ]}
@@ -416,60 +452,68 @@ function ApprovalRead({
       ) : (
         <Panel
           icon={<CheckSquareOutlined aria-hidden="true" />}
-          title="Danh sách"
+          title="Theo dõi và xử lý"
         >
-          <Select
-            aria-label="Loại yêu cầu"
-            value={requestType ?? "ALL"}
-            style={{ width: 200 }}
+          <ApprovalScope
+            actor={user}
+            scope={scope}
             onChange={(value) => {
-              setRequestType(
-                value === "LIMIT_CHANGE" ||
-                  value === "ROLE_CHANGE" ||
-                  value === "ACCOUNT_STATUS_CHANGE" ||
-                  value === "RETENTION_HOLD"
-                  ? value
-                  : undefined,
-              );
+              setScope(value);
               setPage(0);
             }}
-            options={[
-              { value: "ALL", label: "Tất cả" },
-              { value: "LIMIT_CHANGE", label: "Hạn mức" },
-              { value: "ROLE_CHANGE", label: "Vai trò" },
-              { value: "RETENTION_HOLD", label: "Legal hold" },
-              { value: "ACCOUNT_STATUS_CHANGE", label: "Trạng thái tài khoản" },
-            ]}
           />
+          <div className="staff-filter">
+            <label htmlFor="approval-type">Loại yêu cầu</label>
+            <Select
+              id="approval-type"
+              value={requestType ?? "ALL"}
+              onChange={(value) => {
+                setRequestType(
+                  (
+                    Object.keys(requestNames) as (keyof typeof requestNames)[]
+                  ).find((type) => type === value),
+                );
+                setPage(0);
+              }}
+              options={[
+                { value: "ALL", label: "Tất cả loại yêu cầu" },
+                ...Object.entries(requestNames).map(([value, label]) => ({
+                  value,
+                  label,
+                })),
+              ]}
+            />
+          </div>
           {list.isPending && <Spin />}
           {list.isError && (
             <Problem error={list.error} retry={() => void list.refetch()} />
           )}
-          {list.data &&
-            (list.data.items.length ? (
-              <ul>
-                {list.data.items.map((item) => (
+          {list.isSuccess &&
+            (rows.length ? (
+              <ul className="staff-records">
+                {rows.map((item) => (
                   <li key={item.approvalId}>
-                    <Link to={`/staff/approvals/${item.approvalId}`}>
-                      #{item.approvalId}
-                    </Link>{" "}
-                    · {item.requestType} · {item.status} ·{" "}
-                    {date(item.createdAt)}
+                    <Link
+                      className="staff-record"
+                      to={`/staff/approvals/${item.approvalId}`}
+                    >
+                      <ApprovalRowContent item={item} userId={user.userId} />
+                    </Link>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p>Không có yêu cầu trong phạm vi được phép.</p>
+              <p role="status">
+                {scope === "review"
+                  ? "Không có yêu cầu bạn có thể duyệt trên trang này."
+                  : "Không có yêu cầu phù hợp."}
+              </p>
             ))}
-          <Button disabled={!page} onClick={() => setPage(page - 1)}>
-            Trước
-          </Button>
-          <Button
-            disabled={!list.data || list.data.page.last}
-            onClick={() => setPage(page + 1)}
-          >
-            Sau
-          </Button>
+          <StaffPager
+            page={page}
+            last={!list.data || list.data.page.last}
+            onChange={setPage}
+          />
         </Panel>
       )}
     </>
@@ -519,41 +563,53 @@ function FraudRead({
     <>
       <Heading
         title="Cờ rủi ro"
-        sub="Tra cứu trạng thái cờ và kết quả thẩm định."
+        sub="Cờ rủi ro là dấu hiệu cần rà soát. Kết quả thẩm định cờ không thay đổi trạng thái giao dịch."
       />
       <Panel icon={<ControlOutlined aria-hidden="true" />} title="Bộ lọc">
-        <Select
-          aria-label="Trạng thái cờ"
-          value={status ?? "ALL"}
-          style={{ width: 200 }}
-          onChange={(value) => {
-            setStatus(fraudStatuses.find((item) => item === value));
-            setPage(0);
-            select(null);
-          }}
-          options={[
-            { value: "ALL", label: "Tất cả" },
-            ...fraudStatuses.map((value) => ({ value, label: value })),
-          ]}
-        />
-        <Select
-          aria-label="Mức độ"
-          value={severity ?? "ALL"}
-          style={{ width: 200 }}
-          onChange={(value) => {
-            setSeverity(fraudSeverities.find((item) => item === value));
-            setPage(0);
-            select(null);
-          }}
-          options={[
-            { value: "ALL", label: "Tất cả" },
-            ...fraudSeverities.map((value) => ({ value, label: value })),
-          ]}
-        />
+        <div className="staff-filters">
+          <div>
+            <label htmlFor="flag-state">Trạng thái cờ</label>
+            <Select
+              id="flag-state"
+              value={status ?? "ALL"}
+              onChange={(value) => {
+                setStatus(fraudStatuses.find((item) => item === value));
+                setPage(0);
+                select(null);
+              }}
+              options={[
+                { value: "ALL", label: "Tất cả trạng thái" },
+                ...fraudStatuses.map((value) => ({
+                  value,
+                  label: flagStates[value],
+                })),
+              ]}
+            />
+          </div>
+          <div>
+            <label htmlFor="flag-severity">Mức độ rủi ro</label>
+            <Select
+              id="flag-severity"
+              value={severity ?? "ALL"}
+              onChange={(value) => {
+                setSeverity(fraudSeverities.find((item) => item === value));
+                setPage(0);
+                select(null);
+              }}
+              options={[
+                { value: "ALL", label: "Tất cả mức độ" },
+                ...fraudSeverities.map((value) => ({
+                  value,
+                  label: flagSeverities[value],
+                })),
+              ]}
+            />
+          </div>
+        </div>
       </Panel>
       <Panel
         icon={<CheckSquareOutlined aria-hidden="true" />}
-        title="Danh sách"
+        title="Danh sách cờ rủi ro"
       >
         {list.isPending && <Spin />}
         {list.isError && (
@@ -561,37 +617,44 @@ function FraudRead({
         )}
         {list.data &&
           (list.data.items.length ? (
-            <ul>
+            <ul className="staff-records">
               {list.data.items.map((item) => (
                 <li key={item.flagId}>
-                  <Button type="link" onClick={() => select(item.flagId)}>
-                    #{item.flagId}
-                  </Button>{" "}
-                  · {item.rule.code} · {item.severity} · {item.status}
+                  <button
+                    type="button"
+                    className="staff-record"
+                    aria-expanded={selectedId === item.flagId}
+                    onClick={() => select(item.flagId)}
+                  >
+                    <span className="staff-record-main">
+                      <strong>
+                        #{item.flagId} · {ruleTypes[item.rule.type]}
+                      </strong>
+                      <small>
+                        {item.transferReference} · {date(item.createdAt)}
+                      </small>
+                    </span>
+                    <span className="staff-level">
+                      Mức độ <strong>{flagSeverities[item.severity]}</strong>
+                    </span>
+                    <StatusLabel code={item.status}>
+                      {flagStates[item.status]}
+                    </StatusLabel>
+                  </button>
                 </li>
               ))}
             </ul>
           ) : (
             <p>Không có cờ rủi ro trong phạm vi được phép.</p>
           ))}
-        <Button
-          disabled={!page}
-          onClick={() => {
+        <StaffPager
+          page={page}
+          last={!list.data || list.data.page.last}
+          onChange={(next) => {
             select(null);
-            setPage(page - 1);
+            setPage(next);
           }}
-        >
-          Trước
-        </Button>
-        <Button
-          disabled={!list.data || list.data.page.last}
-          onClick={() => {
-            select(null);
-            setPage(page + 1);
-          }}
-        >
-          Sau
-        </Button>
+        />
       </Panel>
       {selected && (
         <Panel title="Chi tiết cờ rủi ro">
@@ -600,12 +663,31 @@ function FraudRead({
             items={[
               {
                 key: "reference",
-                label: "Reference",
+                label: "Mã giao dịch",
                 children: selected.transferReference,
               },
-              { key: "rule", label: "Quy tắc", children: selected.rule.code },
-              { key: "severity", label: "Mức độ", children: selected.severity },
-              { key: "status", label: "Trạng thái", children: selected.status },
+              {
+                key: "rule",
+                label: "Quy tắc",
+                children: (
+                  <>
+                    {ruleTypes[selected.rule.type]}
+                    <small className="staff-code">
+                      {selected.rule.code} · Phiên bản {selected.rule.version}
+                    </small>
+                  </>
+                ),
+              },
+              {
+                key: "severity",
+                label: "Mức độ",
+                children: flagSeverities[selected.severity],
+              },
+              {
+                key: "status",
+                label: "Trạng thái",
+                children: flagStates[selected.status],
+              },
               {
                 key: "created",
                 label: "Tạo lúc",
@@ -613,7 +695,7 @@ function FraudRead({
               },
               {
                 key: "correlation",
-                label: "Correlation ID",
+                label: "Mã truy vết",
                 children: selected.correlationId,
               },
               ...(selected.reviewedBy
@@ -639,7 +721,7 @@ function FraudRead({
                     {
                       key: "decision",
                       label: "Quyết định",
-                      children: selected.decision,
+                      children: flagDecisions[selected.decision],
                     },
                   ]
                 : []),
@@ -682,6 +764,7 @@ export function V1StaffWorkspace({
   const mayAccounts = canReadStaffCustomerAccounts(user);
   const mayApprovals =
     user.userType === "STAFF" &&
+    !user.roles.includes("CUSTOMER") &&
     user.roles.some((role) => role === "OPERATIONS" || role === "ADMIN");
   const mayFraud =
     user.userType === "STAFF" &&
@@ -689,6 +772,13 @@ export function V1StaffWorkspace({
       ["OPERATIONS", "ADMIN", "AUDITOR"].includes(role),
     );
   const mayAudit = mayFraud;
+  const isAuditor = user.roles.includes("AUDITOR");
+  const auditLink = mayAudit && (
+    <NavLink to="/staff/audit">
+      <AuditOutlined aria-hidden="true" />
+      Nhật ký kiểm toán
+    </NavLink>
+  );
   const mayProposeRole = canManageRoles(user);
   const mayAdvisory = canReadAdvisoryAssessments(user);
   const section =
@@ -720,7 +810,8 @@ export function V1StaffWorkspace({
       </a>
       <aside className={styles.sidebar}>
         <Brand compact />
-        <nav className={styles.nav} aria-label="Điều hướng staff">
+        <nav className={styles.nav} aria-label="Điều hướng nhân viên">
+          {isAuditor && auditLink}
           {(mayProfile || mayAccounts) && (
             <NavLink to="/staff/customers">
               <TeamOutlined aria-hidden="true" />
@@ -748,7 +839,7 @@ export function V1StaffWorkspace({
           {mayApprovals && (
             <NavLink to="/staff/maker-checker">
               <ControlOutlined aria-hidden="true" />
-              Tạo và duyệt thay đổi
+              Tạo đề xuất
             </NavLink>
           )}
           {mayFraud && (
@@ -760,15 +851,10 @@ export function V1StaffWorkspace({
           {mayAdvisory && (
             <NavLink to="/staff/advisory">
               <FileSearchOutlined aria-hidden="true" />
-              Truy vết advisory
+              Lịch sử đánh giá rủi ro
             </NavLink>
           )}
-          {mayAudit && (
-            <NavLink to="/staff/audit">
-              <AuditOutlined aria-hidden="true" />
-              Nhật ký kiểm toán
-            </NavLink>
-          )}
+          {!isAuditor && auditLink}
         </nav>
       </aside>
       <div className={styles.workspace}>
@@ -778,7 +864,18 @@ export function V1StaffWorkspace({
             <UserOutlined aria-hidden="true" />
             <span>
               <strong>{user.displayName}</strong>
-              <small>Khu vực nhân viên</small>
+              <small className="staff-identity">
+                {user.roles.map((role) => (
+                  <span key={role}>{roleNames[role]}</span>
+                ))}
+                {user.privileges.includes("CHECKER") && (
+                  <span className="staff-checker">
+                    {mayApprovals
+                      ? "Có quyền duyệt theo phạm vi"
+                      : "Đặc quyền phê duyệt"}
+                  </span>
+                )}
+              </small>
             </span>
           </div>
           {securityTools}
@@ -810,6 +907,7 @@ export function V1StaffWorkspace({
           )}
           {section === "approvals" && mayApprovals && (
             <ApprovalRead
+              key={[user.userId, ...user.roles, ...user.privileges].join("|")}
               user={user}
               client={client}
               csrf={auth.session.csrfToken}

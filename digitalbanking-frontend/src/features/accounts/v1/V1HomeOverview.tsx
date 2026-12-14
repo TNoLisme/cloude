@@ -1,3 +1,5 @@
+import { ownerNumber } from "../../../shared/lib/owner-number";
+import { TransactionAmount } from "../../../shared/ui/TransactionAmount";
 import { useState } from "react";
 import { Alert, Button, Select, Spin } from "antd";
 import { useQuery } from "@tanstack/react-query";
@@ -23,6 +25,7 @@ export function V1HomeOverview({
   limits: ReturnType<typeof createV1LimitsReadApi>;
 }) {
   const navigate = useNavigate();
+  const [showNumbers, setShowNumbers] = useState(false);
   const [selectedId, setSelectedId] = useState(accounts[0]?.accountId);
   const [direction, setDirection] = useState<"DEBIT" | "CREDIT">("DEBIT");
   const account =
@@ -69,10 +72,14 @@ export function V1HomeOverview({
           <Select
             id="home-account"
             value={account.accountId}
-            onChange={setSelectedId}
-            options={accounts.map((item) => ({
+            key={String(showNumbers)}
+            onChange={(id) => {
+              setSelectedId(id);
+              setShowNumbers(false);
+            }}
+            options={accounts.map((item, index) => ({
               value: item.accountId,
-              label: item.accountNumber ?? item.accountNumberMasked,
+              label: ownerNumber(item, showNumbers, index + 1),
             }))}
           />
         </div>
@@ -82,6 +89,8 @@ export function V1HomeOverview({
           <HomeAccountSummary
             key={`${userId}-${account.accountId}`}
             account={account}
+            showNumbers={showNumbers}
+            onShowNumbers={setShowNumbers}
             onDetails={() =>
               void navigate(`/customer/accounts/${account.accountId}`)
             }
@@ -199,13 +208,11 @@ export function V1HomeOverview({
                           <span>{item.counterparty.accountNumberMasked}</span>
                           <small>{date(item.createdAt)}</small>
                         </span>
-                        <strong
+                        <TransactionAmount
                           className={styles.amount}
-                          data-incoming={incoming}
-                        >
-                          {incoming ? "+" : "−"}
-                          {formatMoney(item.amount)}
-                        </strong>
+                          amount={item.amount}
+                          direction={item.direction}
+                        />
                         <Icon name="chevronRight" size="sm" />
                       </button>
                     </li>

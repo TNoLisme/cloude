@@ -104,6 +104,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/auth/transaction-pin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Đọc trạng thái mã PIN giao dịch của khách hàng */
+        get: operations["getTransactionPinStatus"];
+        put?: never;
+        /** Thiết lập hoặc đổi mã PIN giao dịch */
+        post: operations["upsertTransactionPin"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/transaction-pin/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Xác thực mã PIN cho một yêu cầu chuyển tiền */
+        post: operations["verifyTransactionPin"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/logout": {
         parameters: {
             query?: never;
@@ -317,7 +352,7 @@ export interface paths {
         put?: never;
         /**
          * Tạo chuyển tiền nội bộ
-         * @description Yêu cầu Idempotency-Key. Có thể trả 201 COMPLETED, 422 FAILED, 428 STEP_UP_REQUIRED, 500 AUDIT_WRITE_FAILED hoặc 409 idempotency. Cùng actor/key/hash terminal replay nguyên status/body gốc 201 hoặc 422 kèm Idempotent-Replayed; record chưa terminal trả 409 Retry-After, worker recovery nội bộ xử lý. Record terminal hết TTL nhưng chưa purge vẫn replay/conflict; sau purge key có thể tạo yêu cầu mới. Step-up chỉ trả 428 sau gateway ACK và SENT được lưu cho generation hiện tại; lỗi dispatch hoặc quota store không sẵn sàng trả 503. Với key mới, Customer INACTIVE nhận 403 trước khi resolve đích hoặc phát OTP.
+         * @description Yêu cầu Idempotency-Key. Có thể trả 201 COMPLETED, 422 FAILED, 428 STEP_UP_REQUIRED, 500 AUDIT_WRITE_FAILED hoặc 409 idempotency. Cùng actor/key/hash terminal replay nguyên status/body gốc 201 hoặc 422 kèm Idempotent-Replayed; record chưa terminal trả 409 Retry-After, worker recovery nội bộ xử lý. Record terminal hết TTL nhưng chưa purge vẫn replay/conflict; sau purge key có thể tạo yêu cầu mới. Step-up chỉ trả 428 sau gateway ACK và SENT được lưu cho generation hiện tại; lỗi dispatch hoặc quota store không sẵn sàng trả 503. Với key mới, Customer INACTIVE nhận 403 trước khi resolve đích hoặc phát OTP. Khi PIN giao dịch được bật, proof hợp lệ là điều kiện trước T0. Dùng lại proof trong TTL cho cùng intent sau 428 hoặc khi retry.
          */
         post: operations["createTransfer"];
         delete?: never;
@@ -1169,6 +1204,7 @@ export interface components {
             transferStatus?: components["schemas"]["TransferStatus"];
             failureCode?: components["schemas"]["TransferFailureCode"];
             lockedUntil?: components["schemas"]["Instant"];
+            remainingAttempts?: number;
         } & {
             [key: string]: unknown;
         };
@@ -1384,6 +1420,32 @@ export interface components {
          * @enum {string}
          */
         TransferPurpose: "UNKNOWN" | "FAMILY_SUPPORT" | "RENT" | "INVOICE" | "DEPOSIT" | "SALARY" | "GIFT" | "TRANSFER_OWN" | "OTHER";
+        TransactionPinStatusResponse: {
+            enabled: boolean;
+            configured: boolean;
+            locked: boolean;
+            /** Format: date-time */
+            lockedUntil: string | null;
+            remainingAttempts: number;
+            maxAttempts: number;
+        };
+        TransactionPinUpsertRequest: {
+            newPin: string;
+            currentPin?: string;
+            currentPassword?: string;
+        } & (unknown | unknown);
+        TransactionPinVerifyRequest: {
+            pin: string;
+            idempotencyKey: string;
+            sourceAccountId: components["schemas"]["ID"];
+            destination: components["schemas"]["Destination"];
+            amount: components["schemas"]["Money"];
+            currency: components["schemas"]["Currency"];
+        };
+        TransactionPinVerifyResponse: {
+            pinToken: string;
+            expiresAt: components["schemas"]["Instant"];
+        };
         TransferCreateRequest: {
             sourceAccountId: components["schemas"]["ID"];
             destination: components["schemas"]["Destination"];
@@ -2054,6 +2116,8 @@ export interface components {
     parameters: {
         /** @description Trace ID; server sinh mới nếu thiếu */
         CorrelationId: string;
+        /** @description Proof bắt buộc khi server bật PIN giao dịch. Không lưu hoặc log giá trị header. */
+        TransactionPinToken: string;
         /** @description Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255 ký tự, pattern hợp lệ, không chứa PII. Admin scope là actor + operation + resource (empty resource cho proposal, approvalId cho decision); cùng key + cùng canonical hash replay response gốc, khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là 409 IDEMPOTENCY_IN_PROGRESS. */
         IdempotencyKey: string;
         /** @description challengeId đã VERIFIED; bắt buộc sau 428 cho hành động nhạy cảm */
@@ -2341,6 +2405,95 @@ export interface operations {
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["InternalServerError"];
             503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    getTransactionPinStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Trạng thái mã PIN. Cache-Control no-store. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionPinStatusResponse"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    upsertTransactionPin: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransactionPinUpsertRequest"];
+            };
+        };
+        responses: {
+            /** @description PIN đã lưu và proof cũ đã bị thu hồi. Cache-Control no-store. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionPinStatusResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            423: components["responses"]["Locked"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    verifyTransactionPin: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bắt buộc với cookie session cho request thay đổi dữ liệu */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransactionPinVerifyRequest"];
+            };
+        };
+        responses: {
+            /** @description Proof cho đúng user và binding. Cache-Control no-store. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionPinVerifyResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            423: components["responses"]["Locked"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     logout: {
@@ -2698,6 +2851,8 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
+                /** @description Proof bắt buộc khi server bật PIN giao dịch. Không lưu hoặc log giá trị header. */
+                "X-Transaction-Pin-Token"?: components["parameters"]["TransactionPinToken"];
                 /** @description Trace ID; server sinh mới nếu thiếu */
                 "X-Correlation-ID"?: components["parameters"]["CorrelationId"];
                 /** @description Bắt buộc cho POST /transfers và Admin proposal/decision writes. 1-255 ký tự, pattern hợp lệ, không chứa PII. Admin scope là actor + operation + resource (empty resource cho proposal, approvalId cho decision); cùng key + cùng canonical hash replay response gốc, khác hash là 409 IDEMPOTENCY_CONFLICT, record RECEIVED là 409 IDEMPOTENCY_IN_PROGRESS. */

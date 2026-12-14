@@ -1,3 +1,4 @@
+import { approvalStatuses } from "../../../shared/lib/staff-labels";
 import { ApiError, type ApiClient } from "../../../shared/api/client";
 import {
   stepUpChallengeSchema,
@@ -116,7 +117,7 @@ export function createApprovalController(o: {
       if (disposed) return;
       emit({
         phase: "done",
-        message: `Hệ thống trả trạng thái ${parsed.data.status}.`,
+        message: `Trạng thái yêu cầu · ${approvalStatuses[parsed.data.status]}.`,
         result: parsed.data,
         challenge: undefined,
       });
@@ -244,13 +245,15 @@ export function createApprovalController(o: {
     async retry() {
       if (busy || disposed || state.phase !== "unknown") return;
       if (now() < waitUntil) {
-        emit({ message: "Hãy chờ hết Retry-After trước khi thử lại." });
+        emit({
+          message: "Vui lòng chờ hết thời gian giới hạn trước khi thử lại.",
+        });
         return;
       }
       if (state.retries >= 3 || now() - started >= 900_000) {
         emit({
           phase: "blocked",
-          message: "Đã hết ngân sách retry. Hãy đối chiếu trước thao tác mới.",
+          message: "Đã hết số lần thử lại. Hãy đối chiếu trước thao tác mới.",
         });
         return;
       }
@@ -267,7 +270,10 @@ export function createApprovalController(o: {
         return;
       const c = state.challenge;
       if (now() < waitUntil) {
-        emit({ message: "Hãy chờ hết Retry-After trước khi xác thực lại." });
+        emit({
+          message:
+            "Vui lòng chờ hết thời gian giới hạn trước khi xác thực lại.",
+        });
         return;
       }
       if (Date.parse(c.expiresAt) <= Date.now() || now() - started >= 900_000) {
@@ -338,7 +344,7 @@ export function createApprovalController(o: {
       } catch {
         emit({
           message:
-            "Tab khác còn thao tác hoặc không có guard an toàn. Chưa thể mở thao tác mới.",
+            "Một thẻ khác đang xử lý hoặc hệ thống chưa thể xác nhận thao tác an toàn. Chưa thể mở thao tác mới.",
         });
       }
     },

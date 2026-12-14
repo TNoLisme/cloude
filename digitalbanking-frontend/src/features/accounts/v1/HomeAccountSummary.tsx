@@ -1,3 +1,5 @@
+import { AccountVisibilityButton } from "../../../shared/ui/AccountVisibilityButton";
+import { ownerNumber } from "../../../shared/lib/owner-number";
 import { useState } from "react";
 import { Button } from "antd";
 import { Icon } from "../../../components/icons";
@@ -7,9 +9,13 @@ import styles from "./V1HomeOverview.module.css";
 
 export function HomeAccountSummary({
   account,
+  showNumbers,
+  onShowNumbers,
   onDetails,
 }: {
   account: V1AccountSummary;
+  showNumbers: boolean;
+  onShowNumbers: (value: boolean) => void;
   onDetails: () => void;
 }) {
   const [hidden, setHidden] = useState(true);
@@ -19,10 +25,21 @@ export function HomeAccountSummary({
         <h2>Tài khoản thanh toán</h2>
         <span>{account.currency}</span>
       </div>
-      <Button type="text" onClick={onDetails} className={styles.accountNumber}>
-        {account.accountNumber ?? account.accountNumberMasked}
-        <Icon name="chevronRight" size="sm" />
-      </Button>
+      <div className={styles.numberRow}>
+        <Button
+          type="text"
+          onClick={onDetails}
+          aria-label={!showNumbers ? "Xem thông tin tài khoản" : undefined}
+          className={styles.accountNumber}
+        >
+          {ownerNumber(account, showNumbers)}
+          <Icon name="chevronRight" size="sm" />
+        </Button>
+        <AccountVisibilityButton
+          visible={showNumbers}
+          onChange={onShowNumbers}
+        />
+      </div>
       <p className={styles.balanceLabel}>Số dư khả dụng</p>
       <div className={styles.balanceRow}>
         <strong aria-live="polite">

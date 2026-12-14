@@ -171,3 +171,12 @@ Quyết định từ chat người dùng: chỉ hiện lỗi sai tên đăng nh�
 ### FE-01-01-QUICK-LOGIN-UI — 12/12/2026
 
 Theo ảnh và yêu cầu người dùng: tách lựa chọn PIN/sinh trắc/FIDO khỏi submit mật khẩu bằng phân cách/khoảng cách, trình bày box có icon/nhãn chính-phụ/mũi tên. Giữ toàn bộ điều kiện capability/browser/device, username validation, pending/cooldown và loginWithDevice; chỉ đổi UI, không đổi API/security. Chờ người dùng review. [Design](../design/screens/AUTH-LOGIN.md), [phiếu và checks](../evidence/FE-01-01-QUICK-LOGIN-UI/2026-12-12-4ddaf17c/run-01.md).
+
+
+## Số tài khoản và điều hướng khách hàng · 13/12/2026
+
+Khu vực Bảo mật của khách hàng bỏ liên kết “Về khu vực làm việc”. Điều hướng Trang chủ vẫn có trong trình đơn. Không thay đổi nút quay lại hay quyền của nhân viên. [Phiếu kiểm tra](../evidence/FE-02-01-ACCOUNT-VISIBILITY/2026-12-13-31798035/run-01.md).
+
+## Mã PIN giao dịch trong Bảo mật — 14/12/2026
+
+Tại `/security/devices`, CUSTOMER xem trạng thái PIN giao dịch và thiết lập bằng mật khẩu đăng nhập nếu chưa có PIN. Khi đổi PIN, chọn PIN hiện tại hoặc mật khẩu đăng nhập. Đổi PIN thành công thu hồi proof chuyển tiền đã cấp. Mã PIN giao dịch dùng cho chuyển tiền, tách khỏi passcode đăng nhập thiết bị. Nguồn: DEC-TX-PIN-20261214 và API-AUTH-09–11.

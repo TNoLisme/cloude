@@ -59,19 +59,28 @@ function mount(actor = p2Actors[0]) {
   );
   return { ...view, guard, query };
 }
+function clickButton(label: string) {
+  const button = screen.getByText(label).closest("button");
+  if (!button || button.disabled)
+    throw new Error("Nút chưa sẵn sàng: " + label);
+  fireEvent.click(button);
+}
 function fillLimit() {
-  fireEvent.change(screen.getByRole("textbox", { name: "Customer ID" }), {
-    target: { value: "2001" },
-  });
   fireEvent.change(
-    screen.getByRole("textbox", { name: "Hạn mức mỗi giao dịch (VND)" }),
+    screen.getByLabelText("Mã khách hàng", { selector: "input" }),
+    {
+      target: { value: "2001" },
+    },
+  );
+  fireEvent.change(
+    screen.getByLabelText("Hạn mức mỗi giao dịch (VND)", { selector: "input" }),
     { target: { value: "5000000" } },
   );
   fireEvent.change(
-    screen.getByRole("textbox", { name: "Hạn mức ngày (VND)" }),
+    screen.getByLabelText("Hạn mức ngày (VND)", { selector: "input" }),
     { target: { value: "20000000" } },
   );
-  fireEvent.click(screen.getByRole("button", { name: "Kiểm tra yêu cầu" }));
+  clickButton("Kiểm tra yêu cầu");
 }
 it("reviews a limit, locks fields during step-up, then shows server PENDING", async () => {
   mount();
@@ -79,17 +88,20 @@ it("reviews a limit, locks fields during step-up, then shows server PENDING", as
   fillLimit();
   expect(screen.getByText("Kiểm tra trước khi gửi")).toBeTruthy();
   expect(screen.getByText("5.000.000 ₫")).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Xác nhận gửi" }));
+  clickButton("Xác nhận gửi");
   await screen.findByText("Xác thực thao tác");
   expect(
-    (screen.getByRole("textbox", { name: "Customer ID" }) as HTMLInputElement)
-      .disabled,
+    (
+      screen.getByLabelText("Mã khách hàng", {
+        selector: "input",
+      }) as HTMLInputElement
+    ).disabled,
   ).toBe(true);
   fireEvent.change(screen.getByLabelText("Mã OTP"), {
     target: { value: "123456" },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Xác thực và tiếp tục" }));
-  await screen.findByText("Hệ thống trả trạng thái PENDING.");
+  clickButton("Xác thực và tiếp tục");
+  await screen.findByText("Trạng thái yêu cầu · Chờ duyệt.");
   await screen.findByText("Yêu cầu #8100");
   expect(
     screen.queryByRole("button", { name: "Kiểm tra quyết định" }),
@@ -147,8 +159,8 @@ it("removes all review/actions after an authoritative 403", async () => {
       ),
     ),
   );
-  fireEvent.click(screen.getByRole("button", { name: "Xác nhận gửi" }));
-  await screen.findByText(/Bạn không có quyền thực hiện P2/);
+  clickButton("Xác nhận gửi");
+  await screen.findByText(/Bạn không có quyền xử lý đề xuất/);
   expect(screen.queryByText("5.000.000 ₫")).toBeNull();
   expect(screen.queryByText("hidden-private")).toBeNull();
   expect(
@@ -160,16 +172,19 @@ it("removes all review/actions after an authoritative 403", async () => {
 it("rejects malformed money before opening review", async () => {
   mount();
   await screen.findByText("Không có yêu cầu phù hợp.");
-  fireEvent.change(screen.getByRole("textbox", { name: "Customer ID" }), {
-    target: { value: "2001" },
-  });
   fireEvent.change(
-    screen.getByRole("textbox", { name: "Hạn mức mỗi giao dịch (VND)" }),
+    screen.getByLabelText("Mã khách hàng", { selector: "input" }),
+    {
+      target: { value: "2001" },
+    },
+  );
+  fireEvent.change(
+    screen.getByLabelText("Hạn mức mỗi giao dịch (VND)", { selector: "input" }),
     { target: { value: "1.001" } },
   );
-  fireEvent.click(screen.getByRole("button", { name: "Kiểm tra yêu cầu" }));
+  clickButton("Kiểm tra yêu cầu");
   expect(
-    within(screen.getByRole("alert")).getByText(/Kiểm tra ID/),
+    within(screen.getByRole("alert")).getByText(/Kiểm tra mã/),
   ).toBeTruthy();
   expect(screen.queryByRole("button", { name: "Xác nhận gửi" })).toBeNull();
 });

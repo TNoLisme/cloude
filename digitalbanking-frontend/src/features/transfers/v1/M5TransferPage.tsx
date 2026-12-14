@@ -1,7 +1,9 @@
+import { AccountNumberField } from "../../../shared/ui/AccountNumberField";
+import { ownerNumber } from "../../../shared/lib/owner-number";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Button, Descriptions, Form, Input, Select } from "antd";
-import { Heading, Panel } from "../../../components/shared";
+import { Heading, Panel, date } from "../../../components/shared";
 import { formatMoney, wholeVndToMoney } from "../../../shared/lib/money";
 import styles from "./TransferForm.module.css";
 import summaryStyles from "./TransferSummary.module.css";
@@ -31,6 +33,15 @@ import { transferRecovery } from "./transfer-recovery";
 import { TransferReceipt } from "./TransferReceipt";
 import { Icon } from "../../../components/icons";
 import { CooldownNotice } from "../../../shared/ui/feedback";
+import { ApiError } from "../../../shared/api/client";
+import { TransactionPinForm } from "../../auth/v1/TransactionPinPanel";
+import {
+  getTransactionPinStatus,
+  transactionPinError,
+  transactionPinSchema,
+  verifyTransactionPin,
+  type TransactionPinStatus,
+} from "../../auth/v1/transaction-pin-api";
 
 // FE owner approval, chat 28/11/2026. OTP continuation is not an error retry.
 export const M5_RETRY_POLICY = Object.freeze({
@@ -77,6 +88,8 @@ export function M5TransferPage({
     const timer = setInterval(() => tick((n) => n + 1), 1000);
     return () => clearInterval(timer);
   }, []);
+  const [showSource, setShowSource] = useState(false);
+  const [showDestination, setShowDestination] = useState(false);
   const [source, setSource] = useState("");
   const [own, setOwn] = useState(false);
   const [destination, setDestination] = useState("");
@@ -92,6 +105,16 @@ export function M5TransferPage({
   const [review, setReview] = useState<TransferInput>();
   const advisoryMemory = useRef<AdvisoryMemory | undefined>(undefined);
   const [otp, setOtp] = useState("");
+  const [pinStep, setPinStep] = useState<{
+    status: TransactionPinStatus;
+    key: string;
+    retry: boolean;
+  }>();
+  const [pin, setPin] = useState("");
+  const [pinError, setPinError] = useState("");
+  const [pinBusy, setPinBusy] = useState(false);
+  const pinRequest = useRef<AbortController | null>(null);
+  useEffect(() => () => pinRequest.current?.abort(), []);
   const accounts = useQuery({
     queryKey: ["v1", userId, "transfer-accounts"],
     queryFn: ({ signal }) => reader.accounts(signal),
@@ -107,6 +130,7 @@ export function M5TransferPage({
     accounts.data?.items.filter(
       (a) => a.status === "ACTIVE" && a.currency === "VND",
     ) ?? [];
+  const destinations = active.filter((a) => a.accountId !== source);
   const editing = state.phase === "idle" && !review;
   // Keep the user's input separate from the exact Money string sent to the API.
   const apiAmount = wholeVndToMoney(amount) ?? "";
@@ -141,15 +165,17 @@ export function M5TransferPage({
   const otpCountdown = `${String(Math.floor(otpSeconds / 60)).padStart(2, "0")}:${String(otpSeconds % 60).padStart(2, "0")}`;
   const page = useRef<HTMLDivElement>(null);
   const previousStep = useRef<string | null>(null);
-  const step = challenge
-    ? "challenge"
-    : state.phase === "idle"
-      ? review
-        ? "review"
-        : "editing"
-      : ["completed", "failed"].includes(state.phase)
-        ? "result"
-        : state.phase;
+  const step = pinStep
+    ? "pin"
+    : challenge
+      ? "challenge"
+      : state.phase === "idle"
+        ? review
+          ? "review"
+          : "editing"
+        : ["completed", "failed"].includes(state.phase)
+          ? "result"
+          : state.phase;
   useEffect(() => {
     if (
       step === "editing" &&
@@ -157,13 +183,123 @@ export function M5TransferPage({
       previousStep.current !== "editing"
     ) {
       document.getElementById("transfer-amount")?.focus();
-    } else if (["review", "challenge", "unknown", "result"].includes(step)) {
+    } else if (
+      ["review", "pin", "challenge", "unknown", "result"].includes(step)
+    ) {
       page.current
         ?.querySelector<HTMLElement>(`[data-transfer-step="${step}"] h2`)
         ?.focus();
     }
     previousStep.current = step;
   }, [step]);
+  const pinLocked =
+    !!pinStep?.status.lockedUntil &&
+    Date.parse(pinStep.status.lockedUntil) > Date.now();
+  const waitSeconds = controller.waitSeconds();
+  const pinDisabled = pinBusy || pinLocked || waitSeconds > 0;
+
+  async function runPinAction(action: (signal: AbortSignal) => Promise<void>) {
+    if (pinRequest.current || controller.waitSeconds() > 0) return;
+    const request = new AbortController();
+    pinRequest.current = request;
+    setPinBusy(true);
+    setPinError("");
+    try {
+      await action(request.signal);
+    } catch (error) {
+      if (request.signal.aborted) return;
+      if (error instanceof ApiError) {
+        if (controller.applyPinRateLimit(error)) return;
+        const remaining = error.problem?.remainingAttempts;
+        const until = error.problem?.lockedUntil;
+        const lockedUntil =
+          typeof until === "string" && Number.isFinite(Date.parse(until))
+            ? until
+            : null;
+        setPinStep((current) => {
+          if (!current) return current;
+          const { status } = current;
+          const hasCount =
+            typeof remaining === "number" &&
+            Number.isInteger(remaining) &&
+            remaining >= 0 &&
+            remaining <= status.maxAttempts;
+          if (!hasCount && !lockedUntil) return current;
+          return {
+            ...current,
+            status: {
+              ...status,
+              remainingAttempts: hasCount
+                ? remaining
+                : status.remainingAttempts,
+              locked: !!lockedUntil,
+              lockedUntil,
+            },
+          };
+        });
+        if (lockedUntil && pinStep) return;
+      }
+      setPinError(transactionPinError(error));
+    } finally {
+      pinRequest.current = null;
+      if (!request.signal.aborted) setPinBusy(false);
+    }
+  }
+
+  function openPin(retry = false) {
+    if (!review) return;
+    return runPinAction(async (signal) => {
+      const status = await getTransactionPinStatus(reader.client, signal);
+      if (signal.aborted) return;
+      if (status.enabled) {
+        setPinStep({ status, key: crypto.randomUUID(), retry });
+      } else if (retry) {
+        await controller.retryAfterPinDisabled();
+      } else {
+        advisoryMemory.current = undefined;
+        controller.start(review);
+      }
+    });
+  }
+
+  function confirmPin() {
+    if (
+      pinDisabled ||
+      !review ||
+      !pinStep ||
+      !transactionPinSchema.safeParse(pin).success
+    )
+      return;
+    setPin("");
+    return runPinAction(async (signal) => {
+      if (pinStep.retry) {
+        await controller.retry(pin);
+      } else {
+        const proof = await verifyTransactionPin(
+          reader.client,
+          csrf.current,
+          pin,
+          review,
+          pinStep.key,
+          signal,
+        );
+        if (signal.aborted) return;
+        advisoryMemory.current = undefined;
+        controller.start(review, {
+          idempotencyKey: pinStep.key,
+          transactionPinToken: proof.pinToken,
+        });
+      }
+      if (!signal.aborted) setPinStep(undefined);
+    });
+  }
+
+  function closePin() {
+    setPin("");
+    setPinError("");
+    setPinStep(undefined);
+  }
+
   const readyHint = accounts.isPending
     ? "Đang tải tài khoản nguồn."
     : accounts.isError
@@ -263,11 +399,14 @@ export function M5TransferPage({
             disabled={!ready}
             aria-describedby="transfer-readiness"
             onClick={() => {
-              if (parsed.success && ready)
+              if (parsed.success && ready) {
+                setShowSource(false);
+                setShowDestination(false);
                 setReview({
                   ...parsed.data,
                   advisoryDraftId: crypto.randomUUID(),
                 });
+              }
             }}
           >
             Tiếp tục
@@ -286,6 +425,7 @@ export function M5TransferPage({
               ? 0
               : [
                     "review",
+                    "pin",
                     "challenge",
                     "admitting",
                     "submitting",
@@ -304,7 +444,7 @@ export function M5TransferPage({
           );
         })}
       </ol>
-      {state.phase === "idle" && (
+      {state.phase === "idle" && !pinStep && (
         <>
           <div hidden={!!review} className={styles.editor}>
             <Panel narrow title="Thông tin chuyển tiền">
@@ -330,18 +470,32 @@ export function M5TransferPage({
               )}
               <div className={styles.field}>
                 <label htmlFor="transfer-source">Tài khoản nguồn</label>
-                <Select
-                  id="transfer-source"
-                  aria-required="true"
-                  style={{ width: "100%" }}
-                  disabled={!editing}
-                  value={source || undefined}
-                  onChange={setSource}
-                  options={active.map((a) => ({
-                    value: a.accountId,
-                    label: `${a.accountNumber ?? a.accountNumberMasked} · ${formatMoney(a.availableBalance)}`,
-                  }))}
-                />
+                <AccountNumberField
+                  visible={showSource}
+                  onChange={setShowSource}
+                  subject="số tài khoản nguồn"
+                  canReveal={active.length > 0}
+                >
+                  <Select
+                    key={String(showSource)}
+                    id="transfer-source"
+                    optionRender={({ label }) => (
+                      <span className={styles.sourceOption}>{label}</span>
+                    )}
+                    aria-required="true"
+                    style={{ width: "100%" }}
+                    disabled={!editing}
+                    value={source || undefined}
+                    onChange={(id) => {
+                      setSource(id);
+                      setShowDestination(false);
+                    }}
+                    options={active.map((a, index) => ({
+                      value: a.accountId,
+                      label: `${ownerNumber(a, showSource, active.length > 1 ? index + 1 : undefined)} · ${formatMoney(a.availableBalance)}`,
+                    }))}
+                  />
+                </AccountNumberField>
               </div>
               <div className={styles.field}>
                 <label htmlFor="transfer-kind">Hình thức chuyển</label>
@@ -352,6 +506,7 @@ export function M5TransferPage({
                   value={own ? "own" : "bank"}
                   onChange={(v) => {
                     setOwn(v === "own");
+                    setShowDestination(false);
                     setDestination("");
                     setVerified(undefined);
                   }}
@@ -364,20 +519,30 @@ export function M5TransferPage({
               {own && (
                 <div className={styles.field}>
                   <label htmlFor="transfer-destination">Tài khoản nhận</label>
-                  <Select
-                    id="transfer-destination"
-                    aria-required="true"
-                    style={{ width: "100%" }}
-                    disabled={!editing}
-                    value={destination || undefined}
-                    onChange={setDestination}
-                    options={active
-                      .filter((a) => a.accountId !== source)
-                      .map((a) => ({
+                  <AccountNumberField
+                    visible={showDestination}
+                    onChange={setShowDestination}
+                    subject="số tài khoản nhận"
+                    canReveal={destinations.length > 0}
+                  >
+                    <Select
+                      key={String(showDestination)}
+                      id="transfer-destination"
+                      aria-required="true"
+                      style={{ width: "100%" }}
+                      disabled={!editing}
+                      value={destination || undefined}
+                      onChange={setDestination}
+                      options={destinations.map((a) => ({
                         value: a.accountId,
-                        label: a.accountNumber ?? a.accountNumberMasked,
+                        label: ownerNumber(
+                          a,
+                          showDestination,
+                          active.length > 1 ? active.indexOf(a) + 1 : undefined,
+                        ),
                       }))}
-                  />
+                    />
+                  </AccountNumberField>
                 </div>
               )}
               {!own && (
@@ -455,16 +620,24 @@ export function M5TransferPage({
                     memory={advisoryMemory}
                   />
                 )}
+                {pinError && (
+                  <Alert role="alert" type="error" message={pinError} />
+                )}
                 <div className={styles.reviewActions}>
-                  <Button onClick={() => setReview(undefined)}>
+                  <Button
+                    disabled={pinBusy}
+                    onClick={() => {
+                      setPinError("");
+                      setReview(undefined);
+                    }}
+                  >
                     Sửa thông tin
                   </Button>
                   <Button
                     type="primary"
-                    onClick={() => {
-                      advisoryMemory.current = undefined;
-                      controller.start(review);
-                    }}
+                    disabled={pinBusy || waitSeconds > 0}
+                    loading={pinBusy}
+                    onClick={() => void openPin()}
                   >
                     Xác nhận chuyển tiền
                   </Button>
@@ -474,10 +647,80 @@ export function M5TransferPage({
           )}
         </>
       )}
+      {pinStep && review && (
+        <div
+          data-transfer-step="pin"
+          className={pinStep.status.configured ? otpStyles.transfer : undefined}
+        >
+          {pinStep.status.configured ? (
+            <Panel narrow title="Xác thực mã PIN giao dịch">
+              <p className={styles.reviewAmount}>
+                {formatMoney(review.amount)}
+              </p>
+              <p>
+                Người nhận:{" "}
+                {own ? "Tài khoản của tôi" : verified?.recipient.recipientName}
+              </p>
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void confirmPin();
+                }}
+              >
+                <div className={styles.field}>
+                  <label htmlFor="transfer-pin">Mã PIN giao dịch</label>
+                  <OtpCodeInput
+                    id="transfer-pin"
+                    variant="pin"
+                    value={pin}
+                    disabled={pinDisabled}
+                    aria-describedby="transfer-pin-attempts"
+                    onChange={(event) => setPin(event.target.value)}
+                  />
+                  <p id="transfer-pin-attempts" role="status">
+                    {pinLocked && pinStep.status.lockedUntil
+                      ? `Đang tạm khóa đến ${date(pinStep.status.lockedUntil)}.`
+                      : `Số lần thử còn lại: ${pinStep.status.lockedUntil ? pinStep.status.maxAttempts : pinStep.status.remainingAttempts}.`}
+                  </p>
+                </div>
+                {pinError && (
+                  <Alert role="alert" type="error" message={pinError} />
+                )}
+                <div className={styles.reviewActions}>
+                  <Button disabled={pinBusy} onClick={closePin}>
+                    Quay lại
+                  </Button>
+                  <Button
+                    type="primary"
+                    htmlType="submit"
+                    loading={pinBusy}
+                    disabled={
+                      pinDisabled ||
+                      !transactionPinSchema.safeParse(pin).success
+                    }
+                  >
+                    Xác nhận PIN
+                  </Button>
+                </div>
+              </form>
+            </Panel>
+          ) : (
+            <Panel narrow title="Thiết lập mã PIN giao dịch">
+              <TransactionPinForm
+                client={reader.client}
+                csrfToken={csrfToken}
+                status={pinStep.status}
+                onSaved={(status) => setPinStep({ ...pinStep, status })}
+                onCancel={closePin}
+              />
+            </Panel>
+          )}
+        </div>
+      )}
       {["admitting", "submitting", "verifying"].includes(state.phase) && (
         <p role="status">Đang xử lý, vui lòng chờ.</p>
       )}
-      {state.message && (
+      {state.message && !pinStep && (
         <Alert
           role="alert"
           type={state.phase === "unknown" ? "warning" : "info"}
@@ -576,7 +819,7 @@ export function M5TransferPage({
           </div>
         </section>
       )}
-      {state.phase === "unknown" && (
+      {state.phase === "unknown" && !pinStep && (
         <div data-transfer-step="unknown">
           <div className="banking-status-icon">
             <Icon name="history" />
@@ -586,11 +829,18 @@ export function M5TransferPage({
               Giao dịch đang được kiểm tra. Hãy kiểm tra trạng thái trước khi
               chuyển tiền lần nữa.
             </p>
+            {pinError && <Alert role="alert" type="error" message={pinError} />}
             <Button
-              disabled={!controller.canRetry()}
-              onClick={() => void controller.retry()}
+              disabled={!controller.canRetry() || pinBusy}
+              onClick={() =>
+                void (state.pinRefreshRequired
+                  ? openPin(true)
+                  : controller.retry())
+              }
             >
-              Thử lại giao dịch
+              {state.pinRefreshRequired
+                ? "Xác thực lại mã PIN"
+                : "Thử lại giao dịch"}
             </Button>
             <Button
               disabled={
@@ -605,7 +855,7 @@ export function M5TransferPage({
           </Panel>
         </div>
       )}
-      <CooldownNotice seconds={controller.waitSeconds()} />
+      <CooldownNotice seconds={waitSeconds} />
       {["completed", "failed"].includes(state.phase) && state.reference && (
         <div data-transfer-step="result">
           <TransferReceipt

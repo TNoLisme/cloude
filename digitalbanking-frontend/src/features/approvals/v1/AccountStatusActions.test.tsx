@@ -74,7 +74,7 @@ it("reviews the account target and sends only canonical status/reason to its rou
   fireEvent.click(screen.getByRole("button", { name: "Đề xuất trạng thái" }));
   const dialog = await screen.findByRole("dialog");
   expect(within(dialog).getByText("Xác nhận đề xuất trạng thái")).toBeTruthy();
-  expect(dialog.textContent).toContain("ACTIVE → CLOSED");
+  expect(dialog.textContent).toContain("Đang hoạt động → Đã đóng");
   fireEvent.click(within(dialog).getByRole("button", { name: "Xác nhận" }));
   await vi.waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1));
   const [url, options] = fetcher.mock.calls[0];

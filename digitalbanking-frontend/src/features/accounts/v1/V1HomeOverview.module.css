@@ -32,12 +32,30 @@
 .accountHeader > span {
   font-size: 13px;
 }
+.numberRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+.numberRow > :global(.ant-btn) {
+  color: white;
+  flex-shrink: 0;
+}
+.numberRow > :global(.ant-btn:hover) {
+  background: #ffffff15 !important;
+  color: white !important;
+}
 .accountCard .accountNumber {
   display: flex;
   padding: 0;
   justify-content: space-between;
-  width: 100%;
-  margin: 16px 0 24px;
+  min-width: 0;
+  flex: 1;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
   color: white;
   font-size: 19px;
 }

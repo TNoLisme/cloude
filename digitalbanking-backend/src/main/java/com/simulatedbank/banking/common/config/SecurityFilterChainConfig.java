@@ -143,6 +143,9 @@ public class SecurityFilterChainConfig {
                                                 "/api/v1/auth/otp/verify",
                                                 "/api/v1/auth/challenges/*/resend")
                                         .permitAll()
+                                        .requestMatchers("/api/v1/auth/transaction-pin",
+                                                "/api/v1/auth/transaction-pin/verify")
+                                        .hasRole("CUSTOMER")
                                         .requestMatchers(
                                                 HttpMethod.GET, "/api/v1/customers/me/national-id")
                                         .access(
@@ -360,7 +363,8 @@ public class SecurityFilterChainConfig {
                         "X-Correlation-ID",
                         "Idempotency-Key",
                         "X-CSRF-Token",
-                        "X-Step-Up-Challenge"));
+                        "X-Step-Up-Challenge",
+                        "X-Transaction-Pin-Token"));
         configuration.setExposedHeaders(
                 List.of(
                         "X-Correlation-ID",

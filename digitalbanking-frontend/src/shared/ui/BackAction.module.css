@@ -1,0 +1,38 @@
+.back.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  height: auto;
+  max-width: 100%;
+  padding: 11px 18px;
+  border: 1px solid #bed1e9;
+  border-radius: 12px;
+  background: var(--color-primary-subtle, #eaf2fc);
+  color: var(--color-heading, #173b5e);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  white-space: normal;
+  text-decoration: none;
+  box-shadow: 0 2px 4px #173b5e08;
+}
+.back.back:not(:disabled):hover {
+  background: #dbeafa;
+  border-color: var(--color-primary, #2868b2);
+  color: var(--color-primary, #2868b2);
+}
+.back.back:focus-visible {
+  outline: 3px solid var(--color-focus, #2868b2);
+  outline-offset: 3px;
+}
+.back.back:disabled {
+  color: #7a8796;
+  background: #f0f2f5;
+  border-color: var(--color-border, #e1e7ef);
+  box-shadow: none;
+}
+.back.back > :global(.anticon) {
+  flex: 0 0 auto;
+}

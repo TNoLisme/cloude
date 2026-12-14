@@ -1,3 +1,4 @@
+import { BackLink } from "../../shared/ui/BackAction";
 import { useRef, useState } from "react";
 import { Alert, Button, Form, Input, Segmented, Result } from "antd";
 import {
@@ -204,7 +205,7 @@ export function RecoveryPage() {
           Xác minh lại
         </Button>
         <div className="auth-bottom">
-          <Link to="/login">Về đăng nhập</Link>
+          <BackLink to="/login">Về đăng nhập</BackLink>
         </div>
       </>
     );
@@ -324,9 +325,9 @@ export function RecoveryPage() {
             Đổi thông tin / yêu cầu mã mới
           </Button>
         ) : (
-          <Link to="/login">
+          <BackLink to="/login">
             {stage === "request" ? "Về đăng nhập" : "Hủy và về đăng nhập"}
-          </Link>
+          </BackLink>
         )}
       </div>
     </>

@@ -110,6 +110,7 @@ Mỗi dòng ghi owner theo vai trò. Khi nhận việc bổ sung tên người, 
 | FE-03-01-MOCK | Preview customer form/review theo TransferCreateRequest, không gửi lệnh | FE | YAML v2 FE/mock và fixture account; GAP-02/08/09 khóa create/step-up | Chờ review UI/mock — browser default/review/empty đã xem | [[digitalbanking-docs/docs-frontend/evidence/FE-03-01-MOCK/2026-11-22-07ccdaf/result.md]]; không có handler POST /transfers |
 | FE-03-01-TRANSFER-UI | Form chuyển nội bộ, tự tra tên, nhập số tiền nguyên và bỏ chú thích kỹ thuật | FE | Yêu cầu chat 30/11/2026; resolver/Money v1 hiện có, GAP-02/08/09 | Chờ review UI — component/API QA/browser đạt phạm vi form và review | [Run-01 và ảnh](../evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-01.md), [run-02 nhập số tiền nguyên](../evidence/FE-03-01-TRANSFER-UI/2026-11-30-c1092cc/run-02.md); không thay nghiệm thu M5 hoặc gửi tiền từ browser lượt này. |
 | FE-03-02 | Same-key retry, pending/timeout/reload và receipt | FE + QA | FE-03-01, GAP-09 | Đang làm — đã nối mutation/retry/result vào guard, chưa nghiệm thu | 3 manual retry/15 phút monotonic; không key mới unknown; API/component đạt, browser và BE stress còn mở. DEC-INT-024, management/18, M5 run-04. |
+| FE-03-01-TRANSACTION-PIN | PIN giao dịch 6 số trước chuyển tiền v1 | FE / Identity / Transfer | DEC-TX-PIN-20261214, V41, API-AUTH-09–11 | API/Chrome QA bản đầu đạt · bản sửa chờ browser, review và xác minh Cloud | Kiểm proof trước T0. Giao dịch lớn tiếp tục OTP. [Run-01](../evidence/FE-03-01-TRANSACTION-PIN/2026-12-14-16884b60/run-01.md). [Run-02](../evidence/FE-03-01-TRANSACTION-PIN/2026-12-14-1c4d9530/run-02.md) sửa bộ đếm sau hết khóa và chờ Retry-After. [PIN 6 ô](../evidence/FE-03-01-TRANSACTION-PIN/2026-12-14-2e7354a3/run-02.md) đã kiểm tra Chrome với MSW, chờ duyệt UI. |
 | FE-03-02-RECEIPT | P1 — Biên nhận chuyển tiền v1 | FE | FE-03-02; AC-014/023, contract createTransfer/getTransfer | FE checks đạt — còn browser/API thật và review UI | Bổ sung thời điểm tạo, tài khoản che, Money/status; FAILED đọc GET nếu thiếu receipt. [Run-01](../evidence/FE-03-02-RECEIPT/2026-12-03-c1092cc/run-01.md). |
 | FE-03-02-RECOVERY-UI | Bỏ màn kiểm tra kết quả chuyển tiền khỏi customer | FE | Yêu cầu chat 29/11/2026 và luồng GAP-09 đã chốt | Đã bỏ menu · chờ chốt vị trí đối chiếu | Cần chọn gộp vào lịch sử hoặc chỉ ẩn sidebar. [Run-01](../evidence/FE-03-02-RECOVERY-UI/2026-11-29-c1092cc/run-01.md). |
 | FE-04-01 | History filter/page/detail theo reference | FE | FE-02-01, FE-FND-02 | Chưa bắt đầu | [[digitalbanking-docs/docs-frontend/features/FE-04-transaction-history.md]] |
@@ -675,3 +676,39 @@ Kết quả SELF-FULL-NUMBERS12/12: implementation theo chốt đã có; BE loca
 ## FE-REL-SELF-NUMBERS-CLOUD — 12/12/2026
 
 Theo yêu cầu push main và theo dõi cloud: xuất bản quick login/transfer OTP/history filter/header/self phone-STK cùng contract/docs/evidence; chờ full CI FE/BE/Docker trước merge, theo dõi CD hiện có và ghi rõ EC2 nếu skipped. Không đóng task cha/owner/human UAT từ thao tác release. [Phiếu](../evidence/FE-REL-SELF-NUMBERS-CLOUD/2026-12-12-4ddaf17c/run-01.md).
+
+Kết quả release12/12: PR #28 đã merge main d43fa690; CI PR #32 và CI main #33 success cả FE/BE/Docker, CD #21 success. FE CloudFront đã phục vụ root asset mới; BE ECR sha-d43fa69 đã publish. SSH EC2 skipped vì thiếu cấu hình, quản trị triển khai riêng theo chốt hiện hành. Chưa xác minh runtime BE mới/hosted flow hoặc nghiệm thu task cha. [Biên bản cuối](../evidence/FE-REL-SELF-NUMBERS-CLOUD/2026-12-12-4ddaf17c/release-summary.md) bổ sung local sau merge, chưa push receipt-only.
+
+## FE-04-01-TX-READABILITY — 12/12/2026
+
+Theo chat/ảnh người dùng: customer detail bỏ trạng thái/dòng chiều, đổi nhãn thời gian, bố cục amount/time/detail dễ đọc. Dùng shared +xanh/−đỏ theo CREDIT/DEBIT ở history/home/staff; INTERNAL trung tính. Shared back controls có icon/nền xanh, giữ flow. Đang kiểm tra UI/mock; không đổi BE/contract hoặc đóng task cha. [Phiếu](../evidence/FE-04-01-TX-READABILITY/2026-12-12-31798035/run-01.md).
+
+Kết quả TX-READABILITY12/12: Chờ review UI/mock; full FE65file/464test pass,2live opt-in skip,0fail; lint/type/API/format/build đạt. Chrome1440/768/360 đạt signed amount/color, INTERNAL neutral, detail groups/time/no status-direction, back icon/background/keyboard/filter preservation và text/money dài. Detail browser dùng fetch stub đúng contract vì UIUXPreview chưa có handler v1 detail; không hosted API acceptance hoặc đóng task cha. Source/docs/evidence dirty, chưa commit/push/merge mới. [Phiếu/ảnh](../evidence/FE-04-01-TX-READABILITY/2026-12-12-31798035/run-01.md).
+
+## FE-08-01-ROLE-LAYOUT — 12/12/2026
+
+Task con FE-08-01 theo yêu cầu chat/ảnh: thiết kế form quản trị vai trò thoáng hơn, có phân cấp. Ba fieldset đánh số, select rộng đều, thao tác/vai trò hai cột, textarea4hàng/count, summary và footer CTA; responsive xếp dọc. Giữ contract/permission/validation/cursor/OTP/controller. Browser dữ liệu tổng hợp1440/768/360 không tràn ngang, review CHECKER mở đúng, không có request ghi; targeted4/4 đạt. Checks chung đang hoàn tất, chờ review UI; không đóng task cha/GAP/integration hoặc merge. [Phiếu/ảnh](../evidence/FE-08-01-ROLE-LAYOUT/2026-12-12-31798035/run-01.md).
+
+Kết quả ROLE-LAYOUT12/12: targeted RoleDirectory4/4 và browser1440/768/360 đạt, review CHECKER mở đúng, không request ghi; lint/typecheck/API/format/build đạt (build có warning chunk lớn). Full regression dừng sau file customer dashboard có3timeout20s, chưa xanh/chưa chạy hết suite; không tăng timeout hoặc sửa ca ngoài phạm vi. Đã triển khai, chờ review UI; không API thật/commit/push/merge. Chi tiết/ảnh/log trong phiếu trên.
+
+## FE-08-RBAC-REVIEW — 13/12/2026
+
+Đọc source/docs theo câu hỏi về maker/checker/Auditor: các gate đã xem phù hợp common07, CHECKER là privilege và phân tách maker/checker theo approval; chung shell không đồng nghĩa chung danh tính. Đề xuất làm rõ roles/CHECKER ở header, phân vùng tạo/theo dõi/duyệt và Auditor read/export. Chưa triển khai hoặc được duyệt policy mới; không runtime tests, không đóng GAP/task cha. [Phiếu review](../evidence/FE-08-RBAC-REVIEW/2026-12-13-31798035/run-01.md).
+
+
+## FE-STAFF-RESPONSIBILITIES — 13/12/2026
+
+Theo quyết định trong chat sau FE-08-RBAC-REVIEW, đã triển khai nhãn vai trò và CHECKER, tách tạo/theo dõi/duyệt, ưu tiên kiểm toán cho Auditor, giải thích trạng thái chỉ đọc. Chromium tổng hợp đã kiểm tra menu, URL trực tiếp, maker khác checker/đích và 8 ảnh ở 360/768/1440. Lint, typecheck, API, format, build đạt. Hồi quy 466 đạt, 4 lỗi và 2 bỏ qua. Cả 4 ca đạt khi chạy riêng, chưa có lượt tổng đạt toàn bộ. Chờ review UI, chưa nghiệm thu BE, không đóng FE-05-02, FE-07-01, FE-08-01, GAP-07 hoặc merge. [Phiếu và kết quả](../evidence/FE-STAFF-RESPONSIBILITIES/2026-12-13-31798035/run-01.md).
+
+## FE-STAFF-VI — 13/12/2026
+
+Đã Việt hóa và sắp xếp lại năm danh sách nhân viên v1, đồng bộ bộ lọc, chi tiết và xác nhận liên quan. Giữ mã hợp đồng, quyền và phân tách người đề xuất với người duyệt. Chromium dữ liệu tổng hợp đạt 15/15 ở 360, 768 và 1440 px. Lint, kiểu dữ liệu, OpenAPI, định dạng và bản dựng đạt. Lượt tuần tự 96/97, các ca lỗi đã đạt khi kiểm tra lại theo nhóm. Chưa chạy toàn bộ kiểm thử FE. Chờ review UI, không đóng FE-04-01-STAFF-LOOKUP, FE-05-02, FE-06-01/02, FE-07-01, FE-08-01 hay GAP. Chưa nghiệm thu BE hoặc merge. [Phiếu chạy và ảnh](../evidence/FE-STAFF-VI/2026-12-13-31798035/run-01.md).
+
+
+## FE-02-01-ACCOUNT-VISIBILITY — 13/12/2026
+
+Theo chat, che toàn bộ số tài khoản chính chủ v1 mặc định, bấm mắt để xem, đồng bộ số và số dư trong Thông tin tài khoản. Hồ sơ luôn hiển thị theo dữ liệu được cấp. Bỏ nút về khu vực làm việc trong Bảo mật của khách hàng. Đã kiểm tra Chromium MSW 1440/768/360, thay đổi bộ chọn và điều hướng. Lượt tuần tự 19/21, 5/5 ca chạy lại đạt, gồm hai ca hết thời gian. TypeScript, lint, API, định dạng và build đạt. Chờ duyệt UI, chưa xác nhận tích hợp hay đóng task cha. [Phiếu và ảnh](../evidence/FE-02-01-ACCOUNT-VISIBILITY/2026-12-13-31798035/run-01.md).
+
+## FE-REL-UI-MAIN — 13/12/2026
+
+Người dùng yêu cầu push main sau các điều chỉnh giao diện. Bản xuất bản gồm các thay đổi FE, tài liệu và kiểm tra nêu trên. Chưa đóng task cha hoặc xác nhận môi trường thật. [Phiếu trước khi push](../evidence/FE-REL-UI-MAIN/2026-12-13-31798035/run-01.md).

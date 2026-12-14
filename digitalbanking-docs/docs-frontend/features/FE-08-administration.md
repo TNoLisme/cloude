@@ -1,5 +1,7 @@
 # FE-08 — Quản trị vai trò và đặc quyền
 
+> Cập nhật UI12/12/2026: form v1 `/staff/roles` chia ba nhóm nhân viên/nội dung thay đổi/lý do, tăng khoảng cách, có tóm tắt bên cạnh và footer xem lại riêng; mobile xếp dọc. Chỉ trình bày, không đổi API/permission/validation/approval controller. Chờ review UI theo [phiếu FE-08-01-ROLE-LAYOUT](../evidence/FE-08-01-ROLE-LAYOUT/2026-12-12-31798035/run-01.md), [design hiện hành](../design/screens/ADMIN-ROLES.md).
+
 > Trong bản FE-REL-V1-AUDIT-14, maker chọn nhân viên đích từ staff directory phân trang theo cursor, theo quyền BE và luồng review hiện có. Xem [bàn giao](../management/26-audit-be-v14-compatibility.md).
 
 | Thuộc tính | Giá trị |
@@ -117,3 +119,12 @@ GO-LIVE / DEC-GOLIVE-002: /staff/roles mở ở production v1 cho Admin, không 
 ## UI staff — 10/12/2026
 
 Thiết kế lại card/form/button/icon theo yêu cầu người dùng, chỉ trình bày. Hành vi nghiệp vụ và contract không đổi. Shared và screen design ghi phạm vi; [phiếu thực thi](../evidence/FE-STAFF-UI-REFINE/2026-12-10-8e7429e/run-01.md). Chờ review UI.
+
+
+## FE-STAFF-RESPONSIBILITIES — 13/12/2026
+
+Hiện vai trò và CHECKER độc lập. Yêu cầu đổi quyền chỉ có thể duyệt bởi Admin có CHECKER, đúng trạng thái và khác người tạo lẫn đích. FE giải thích điều kiện chưa đạt ngay tại chi tiết và giữ kiểm tra nội dung trước khi cho duyệt. [Phiếu và ảnh](../evidence/FE-STAFF-RESPONSIBILITIES/2026-12-13-31798035/run-01.md). Chờ người dùng review UI.
+
+## Giao diện nhân viên bằng tiếng Việt · 13/12/2026
+
+Hiển thị tên vai trò, thao tác cấp hoặc thu hồi và đặc quyền phê duyệt bằng tiếng Việt ở bộ chọn, bước xem lại và chi tiết. Không thay đổi quyền của phiên hay điều kiện người duyệt độc lập. [Phiếu kiểm tra](../evidence/FE-STAFF-VI/2026-12-13-31798035/run-01.md).

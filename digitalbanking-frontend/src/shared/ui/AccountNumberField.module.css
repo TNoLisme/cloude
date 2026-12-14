@@ -1,0 +1,31 @@
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.row > button {
+  color: var(--color-heading);
+  min-width: 42px;
+  min-height: 42px;
+}
+.row > select {
+  width: 100%;
+  min-width: 0;
+}
+
+.row :global(.ant-select-single) {
+  height: auto;
+  min-height: 48px;
+}
+.row :global(.ant-select-single .ant-select-selector) {
+  min-height: 48px;
+  padding-block: 8px;
+}
+.row :global(.ant-select-single .ant-select-selection-item) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  line-height: 1.45;
+}
